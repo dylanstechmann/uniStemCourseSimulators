@@ -3,11 +3,11 @@
   "id": "robotics",
   "legacy_code": "ME 320",
   "title": "Robotics & Mechatronics",
-  "description": "Frames, kinematics, dynamics, sensing, actuation, planning, and feedback combined in a biomedical or laboratory automation design workflow.",
+  "description": "Frames, kinematics, dynamics, sensing, actuation, planning, feedback and humanoid shared-workspace operations combined in a biomedical or laboratory automation design workflow.",
   "domain": "Mechanical engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.6.0",
+  "version": "0.8.1",
   "license": "MIT OR CC-BY-4.0",
   "content_origin": {
     "kind": "legacy-prototype",
@@ -16,7 +16,9 @@
     "migration_version": "1.0",
     "modifications": [
       "Expanded the power hint to state the calculation method and units without changing the question or answer.",
-      "Linked the first four lesson objective pairs to outcomes 1–4 and added direct practice for transform-composition order, torque from angular acceleration, and safety margins under sensing uncertainty."
+      "Linked the first four lesson objective pairs to outcomes 1–4 and added direct practice for transform-composition order, torque from angular acceleration, and safety margins under sensing uncertainty.",
+      "Original CC BY 4.0 exercise developed with substantial AI assistance on 2026-11-28. Added a survey-replay extension to week 2. Learners replay a synthetic eight-fix corridor, separate displacement from path length and duration between fixes from accumulated nominal intervals, and write an aggregate-only receipt that flags one low-confidence fix without republishing coordinates. No comparator or owner-project materials imported.",
+      "Original CC BY 4.0 exercise developed with substantial AI assistance on 2026-11-29. Added a humanoid-operations lesson and a shared-workspace audit lab with a new synthetic eight-task CSV. Learners compare humanoid, wheeled and tracked form factors, compute same-zone conflicts, overlap and idle time, verify clearance, e-stop and handoff-evidence completeness, and distinguish simulation-only autonomy from safety certification. No owner-repository code, CAD, row, parameter or approval was imported."
     ]
   },
   "prerequisites": {
@@ -51,6 +53,11 @@
       "id": "robotics-outcome-4",
       "description": "Design a sensing and control loop with failure limits.",
       "bloom": "create"
+    },
+    {
+      "id": "robotics-outcome-5",
+      "description": "Evaluate humanoid-versus-mobile form factors and shared-workspace evidence for confined-space tasks without treating simulation or schedule arithmetic as safety certification.",
+      "bloom": "evaluate"
     }
   ],
   "lesson_objectives": [
@@ -614,11 +621,59 @@
         "robotics-outcome-3",
         "robotics-outcome-4"
       ]
+    },
+    {
+      "id": "robotics-22-objective-1",
+      "description": "Compare humanoid, wheeled and tracked form factors for inspection carry, tool handoff and valve operation in confined spaces.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "robotics-outcome-5"
+      ]
+    },
+    {
+      "id": "robotics-22-objective-2",
+      "description": "Schedule shared human-robot work with access zones, clearance and e-stop gates, and compute conflict pairs and overlap time.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-outcome-5"
+      ]
+    },
+    {
+      "id": "robotics-22-objective-3",
+      "description": "Evaluate handoff evidence and explain why simulation-only autonomy is not safety certification or construction authorization.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "robotics-outcome-5"
+      ]
+    },
+    {
+      "id": "robotics-lab-02-objective-1",
+      "description": "Compute same-zone conflict pairs, pair-overlap minutes, idle time and naive robot utilization from a synthetic task schedule.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-outcome-5"
+      ]
+    },
+    {
+      "id": "robotics-lab-02-objective-2",
+      "description": "Verify clearance, e-stop and handoff-evidence completeness and identify tasks that cannot be released.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "robotics-outcome-5"
+      ]
+    },
+    {
+      "id": "robotics-lab-02-objective-3",
+      "description": "Report schedule findings per scenario without pooling correlated rows or claiming safety certification.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "robotics-outcome-5"
+      ]
     }
   ],
   "duration": {
-    "instructional_weeks": 14,
-    "equivalent_structure": "Proposed 14-week scope with expanded or original instructional text for every scheduled lesson. Workload and qualified review are absent; not evidence of semester equivalence.",
+    "instructional_weeks": 15,
+    "equivalent_structure": "Proposed 15-week scope with expanded or original instructional text for every scheduled lesson. Week 15 adds a humanoid-operations extension and a synthetic shared-workspace audit; workload and qualified review are absent, so this is not evidence of semester equivalence.",
     "weeks": [
       {
         "week": 1,
@@ -778,6 +833,18 @@
           "robotics-case",
           "robotics-project-milestones",
           "robotics-21-practice"
+        ]
+      },
+      {
+        "week": 15,
+        "title": "Humanoid operations and shared-workspace safety (extension)",
+        "lesson_ids": [
+          "robotics-22",
+          "robotics-lab-02"
+        ],
+        "assessment_ids": [
+          "robotics-22-practice",
+          "robotics-lab-02-practice"
         ]
       }
     ]
@@ -1596,6 +1663,76 @@
           ]
         }
       ]
+    },
+    {
+      "id": "robotics-module-22",
+      "title": "Humanoid robot operations and shared-workspace safety",
+      "source_ids": [
+        "owner-open-construction-equipment",
+        "owner-habitat-resource-sandbox",
+        "owner-machine-cad-agent"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-22",
+          "title": "Humanoid robot operations and shared-workspace safety",
+          "reading": "modules/22-humanoid-robot-operations-and-shared-workspace-safety.md",
+          "objectives": [
+            "robotics-22-objective-1",
+            "robotics-22-objective-2",
+            "robotics-22-objective-3"
+          ],
+          "worked_example": "In the synthetic eight-task schedule, T01 and T02 overlap in zone A from minute 45 to 60, a 15-minute conflict. Four same-zone pairs give 60 overlap minutes, the task union leaves 60 idle minutes and 5 of 8 rows have complete clearance, e-stop and evidence records. T02, T04 and T05 are blocked; the arithmetic is not a safety certification.",
+          "question_ids": [
+            "robotics-22:conflict-pairs",
+            "robotics-22:overlap-minutes",
+            "robotics-22:form-factor-tradeoff",
+            "robotics-22:estop-boundary",
+            "robotics-22:handoff-evidence",
+            "robotics-22:simulation-boundary"
+          ],
+          "card_ids": [
+            "robotics-22-card-1",
+            "robotics-22-card-2",
+            "robotics-22-card-3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics-module-lab-02",
+      "title": "Shared-workspace audit lab",
+      "source_ids": [
+        "owner-open-construction-equipment",
+        "owner-habitat-resource-sandbox",
+        "owner-machine-cad-agent"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-lab-02",
+          "title": "Shared-workspace audit lab: humanoid concept tasks",
+          "reading": "labs/humanoid-workspace.md",
+          "objectives": [
+            "robotics-lab-02-objective-1",
+            "robotics-lab-02-objective-2",
+            "robotics-lab-02-objective-3"
+          ],
+          "worked_example": "The synthetic eight-task schedule has 4 conflict pairs, 60 pair-overlap minutes, 60 idle minutes, 240 robot-concept task minutes and 50% naive robot utilization. Five rows are fully gated; T02 fails evidence, T04 fails clearance, and T05 fails e-stop and evidence. The schedule is descriptive, not a safety case.",
+          "question_ids": [
+            "robotics-lab-02:idle-minutes",
+            "robotics-lab-02:utilization-percent",
+            "robotics-lab-02:fully-gated-rows",
+            "robotics-lab-02:blocked-rows",
+            "robotics-lab-02:scheduling-gates",
+            "robotics-lab-02:reporting-boundary"
+          ],
+          "card_ids": [
+            "robotics-lab-02-card-1",
+            "robotics-lab-02-card-2",
+            "robotics-lab-02-card-3"
+          ]
+        }
+      ]
     }
   ],
   "assessments": [
@@ -2139,6 +2276,52 @@
         "robotics-21:depth-2"
       ],
       "points": 7
+    },
+    {
+      "id": "robotics-22-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Humanoid operations and shared-workspace safety (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 15,
+      "objective_ids": [
+        "robotics-22-objective-1",
+        "robotics-22-objective-2",
+        "robotics-22-objective-3",
+        "robotics-outcome-5"
+      ],
+      "question_ids": [
+        "robotics-22:conflict-pairs",
+        "robotics-22:overlap-minutes",
+        "robotics-22:form-factor-tradeoff",
+        "robotics-22:estop-boundary",
+        "robotics-22:handoff-evidence",
+        "robotics-22:simulation-boundary"
+      ],
+      "points": 7
+    },
+    {
+      "id": "robotics-lab-02-practice",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Shared-workspace audit lab (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 15,
+      "objective_ids": [
+        "robotics-lab-02-objective-1",
+        "robotics-lab-02-objective-2",
+        "robotics-lab-02-objective-3",
+        "robotics-outcome-5"
+      ],
+      "question_ids": [
+        "robotics-lab-02:idle-minutes",
+        "robotics-lab-02:utilization-percent",
+        "robotics-lab-02:fully-gated-rows",
+        "robotics-lab-02:blocked-rows",
+        "robotics-lab-02:scheduling-gates",
+        "robotics-lab-02:reporting-boundary"
+      ],
+      "points": 7
     }
   ],
   "grading_policy": {
@@ -2248,6 +2431,21 @@
       "version": "0.6.0",
       "date": "2026-10-22",
       "summary": "Added three original distributed-link energy/dynamics,workless constraint/release and continuous whole-link clearance foundations with four connected reports and twenty checkpoints/cards. Developed original full-trajectory work,contact admissibility and clipped computed-torque evidence. All models are synthetic; package remains partial,unreviewed and formative-only."
+    },
+    {
+      "version": "0.7.0",
+      "date": "2026-11-28",
+      "summary": "Added a worked survey-replay extension to the week-2 frames lesson, with a new synthetic eight-fix corridor ledger (labs/survey-replay.csv) registered as a learner resource: displacement versus path length, duration between fixes versus accumulated nominal intervals, one 25-second gap, one low-confidence fix and an aggregate-only receipt. No new questions, objectives or assessments; the package remains partial, unreviewed and formative-only."
+    },
+    {
+      "version": "0.8.0",
+      "date": "2026-11-29",
+      "summary": "Added a concept-only humanoid-operations lesson and shared-workspace audit lab with a new synthetic eight-task CSV. The lesson compares humanoid, wheeled and tracked form factors for confined-space inspection carry, tool handoff and valve operation, and treats access zones, clearance, e-stop records and handoff evidence as explicit gates. The lab computes four same-zone conflict pairs, 60 overlap minutes, 60 idle minutes, 50% naive robot utilization and five fully gated rows, and blocks T02, T04 and T05. Simulation-only autonomy is not safety certification; no real hardware, balance model, construction authorization or owner-repository material is imported. The package remains partial, unreviewed and formative-only."
+    },
+    {
+      "version": "0.8.1",
+      "date": "2026-11-29",
+      "summary": "Corrected the humanoid shared-workspace lesson and lab: the half-open non-overlap example now starts at minute 105, and the T05 summary now names both the failed e-stop check and incomplete evidence. Removed self-answering counts from two public practice stems, corrected the open-construction-equipment register row labels to RI-001 through RI-022 with work packages BW-001 through BW-022, and aligned the lab worked example with the same T05 release status. No answer key, objective, assessment or item count changed. The package remains partial, unreviewed and formative-only."
     }
   ],
   "limitations": [
@@ -2261,14 +2459,18 @@
     "The optional trajectory-margin portfolio project is ungraded. Its milestone drafts are private self-checks; no software check evaluates the learner’s written derivation, diagram or interpretation. The proposed schedule and time estimate have not been measured.",
     "Three foundations and four open reports deepen uniform-rod Euler–Lagrange dynamics, workless constraints and unilateral release, whole-link between-sample bounds and clipped computed torque. The first three prototype readings remain concise primers with longer companions;the fourth already has a longer contact treatment. Mobile/nonholonomic systems, vision, full contact/impact/friction algorithms and real hardware identification remain outside the narrower planar-manipulator boundary;measured workload and qualified review remain open.",
     "Uniform rods use stipulated g=1 m/s²;frozen generalized masses, wall/circle states, rate limits and deterministic geometry bounds are invented. A conditional clearance proof does not establish physical protective performance. Browser checkpoints do not grade diagrams, proofs, code, trajectory/contact integration or full reports;one synthetic near-extension lab does not establish an experimental sequence.",
-    "Of the 131 numerical answers, 11 require units, 57 check significant figures and 0 check dimensions. New continuous checkpoints request three significant figures in named reporting units;written reasoning and model validity are not automatically evaluated."
+    "Of the 131 numerical answers, 11 require units, 57 check significant figures and 0 check dimensions. New continuous checkpoints request three significant figures in named reporting units;written reasoning and model validity are not automatically evaluated.",
+    "The humanoid extension is concept-only. It has no real humanoid hardware, walking or balance model, contact or grasp dynamics, stopping-distance measurement, protective-function validation or construction authorization. Every owner open-construction-equipment gate remains unresolved; the machine-cad-agent Pocket Pal concept has no hardware and no manufacturing release. The shared-workspace CSV is synthetic and its PASS cells are declared records, not measurements."
   ],
   "intentionally_omitted": [
-    "Graded assessments, a full laboratory sequence, an active graded project, measured workload and qualified human review remain outstanding."
+    "Graded assessments, a full laboratory sequence, an active graded project, measured workload and qualified human review remain outstanding.",
+    "Real humanoid hardware, balance and contact dynamics, protective-function design and validation, commissioning, construction authorization and measured human-robot workload."
   ],
   "learner_resources": [
     "assignments/trajectory-margin-rehearsal.csv",
     "assignments/trajectory-timing-candidates.csv",
-    "labs/near-extension-reports.csv"
+    "labs/near-extension-reports.csv",
+    "labs/survey-replay.csv",
+    "labs/humanoid-workspace.csv"
   ]
 }

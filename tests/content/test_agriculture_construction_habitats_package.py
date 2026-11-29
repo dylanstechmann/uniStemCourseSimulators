@@ -1,6 +1,6 @@
 """Agriculture/habitat survey: independent keys, source links, synthetic ledgers and honest boundaries.
 
-All 24 numeric answers are recomputed here from displayed inputs, independently of the
+All 33 numeric answers are recomputed here from displayed inputs, independently of the
 question-bank formulas. CSV residuals are also recomputed row by row. These are
 agent-run structural/arithmetic checks, not scientific, engineering or owner review.
 """
@@ -9,12 +9,14 @@ from __future__ import annotations
 import csv
 import json
 import re
+from hashlib import sha256
 from pathlib import Path
 
 import jsonschema
 import pytest
 from referencing import Registry, Resource
 
+from courselab.content import ContentRepository
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
 
@@ -69,29 +71,45 @@ NUMERIC_KEYS = {
     "8:r02-rehearsal-dli": (220 * 14 * 3600 / 1e6, 220 * 14 * 3600 / 1000),
     "8:r03-closing-water": (90 + 20 + 28 - 46, 90 + 20 + 28),
     "8:r04-outage-energy": (0.30 * 6, 0.30 * 6 * 60),
+    "9:o01-unserved-energy": (0.40 * 6 - min(3.0, min(0.40, 0.25) * 6), 0.40 * 6 - 0.25),
+    "9:o02-unserved-energy": (0.50 * 8 - min(2.0, min(0.50, 0.60) * 8), 0.50 * 8 - 0.60 * 8),
+    "9:o03-remaining-storage": (3.0 - min(3.0, min(0.30, 0.75) * 4), 3.0 - 0.75 * 4),
+    "10:s01-i2-energy-end": (14.5 + 8 - (25 * 0.10 + 6 + 2), 14.5 + 8 - (25 * 0.10 + 6)),
+    "10:s02-total-unserved": (2 * 1.0 + 2 * 1.0 + 1 * 1.0, 2 + 2),
+    "10:s02-i3-water-end": (23 + 6 - 20, 23 + 6),
+    "11:s02-i2-food-served": (min(4, (1.0 + 3.0 - 20 * 0.10) / 1.0), 4),
+    "11:s02-i2-spares-unserved": (2 - min(2, max(0, 1.0 + 3.0 - 20 * 0.10 - 4 * 1.0)), 0),
+    "11:s01-i3-storage-end": (12 + 6 - (20 * 0.10 + 5 + 2), 12 + 6 - (2 + 5)),
 }
 
 
 def test_structure_assessment_and_generated_schemas():
-    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.1.0", "partial", "unreviewed")
+    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.4.1", "partial", "unreviewed")
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
-    assert len(MANIFEST["modules"]) == 6 and len(LESSONS) == 8
-    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3]
-    assert len(BANK) == 48 and len(CARDS) == 24 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 56
+    assert len(MANIFEST["modules"]) == 7 and len(LESSONS) == 11
+    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 4, 2]
+    assert len(BANK) == 66 and len(CARDS) == 33 and len(CASES) == 6
+    assert sum(q["points"] for q in BANK.values()) == 77
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
     scheduled = [lid for week in MANIFEST["duration"]["weeks"] for lid in week["lesson_ids"]]
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
-    for number, lesson in enumerate(LESSONS, start=1):
-        assert lesson["id"] == (f"{CID}-project-guide" if number == 8 else f"{CID}-{number}")
+    expected_lesson_ids = [f"{CID}-{number}" for number in range(1, 8)] + [f"{CID}-9", f"{CID}-project-guide", f"{CID}-10", f"{CID}-11"]
+    assert [lesson["id"] for lesson in LESSONS] == expected_lesson_ids
+    for lesson in LESSONS:
         assert len(lesson["objectives"]) == 3 and len(lesson["question_ids"]) == 6 and len(lesson["card_ids"]) == 3
-    for number in range(1, 9):
-        assessment = next(a for a in MANIFEST["assessments"] if f"{CID}-{number}-practice" == a["id"] or (number == 8 and a["id"] == f"{CID}-project-rehearsal-practice"))
+    for lesson in LESSONS:
+        assessment_id = (
+            f"{CID}-project-rehearsal-practice"
+            if lesson["id"] == f"{CID}-project-guide"
+            else f"{lesson['id']}-practice"
+        )
+        assessment = next(a for a in MANIFEST["assessments"] if a["id"] == assessment_id)
         assert assessment["mode"] == "practice" and assessment["points"] == 7
-        assert set(assessment["question_ids"]) == set(LESSONS[number - 1]["question_ids"])
-        assert set(assessment["objective_ids"]) == {*LESSONS[number - 1]["objectives"], f"{CID}-outcome-{number}"}
+        assert set(assessment["question_ids"]) == set(lesson["question_ids"])
+        outcome_ids = {oid for oid in lesson["objectives"] for oid in OBJECTIVES[oid]["course_outcome_ids"]}
+        assert set(assessment["objective_ids"]) == {*lesson["objectives"], *outcome_ids}
     mapped = {oid for a in MANIFEST["assessments"] for oid in a["objective_ids"]}
     assert set(OBJECTIVES) <= mapped and OUTCOMES <= mapped
     practised = {oid for q in BANK.values() for oid in q["objective_ids"]}
@@ -127,7 +145,7 @@ def test_every_objective_has_cards_and_original_practice_provenance():
 def test_all_numeric_keys_are_independently_recomputed_and_executable():
     numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
     assert numeric == {item_id(key) for key in NUMERIC_KEYS}
-    assert len(numeric) == 24
+    assert len(numeric) == 33
     for key, (expected, wrong) in NUMERIC_KEYS.items():
         item = BANK[item_id(key)]
         spec = item["solution_spec"]
@@ -159,12 +177,13 @@ def test_source_registry_links_identifiers_and_prerequisite_mappings():
         "zong-2017-plant-cbe", "zong-2017-plant-cbe-correction-2025", "jin-2019-rice-base-editor-off-target",
         "owner-rural-florida-agriculture", "owner-iran-vertical-agriculture",
         "owner-open-construction-equipment", "owner-habitat-resource-sandbox",
+        "owner-base-editing-evidence",
     }
     for sid in expected:
         source = REGISTRY[sid]
         assert source["url"].startswith("https://") and source["reuse_mode"] == "link-only-reference"
         assert source["permissions"] == {"linking": True, "quotation": False, "adaptation": False, "redistribution": False}
-        expected_courses = [CID, "materials-engineering-fabrication"] if sid == "owner-open-construction-equipment" else ([CID, "chemical-process-design-scale-up"] if sid in {"owner-rural-florida-agriculture", "owner-habitat-resource-sandbox"} else [CID])
+        expected_courses = ([CID, "materials-engineering-fabrication", "robotics"] if sid == "owner-open-construction-equipment" else ([CID, "chemical-process-design-scale-up", "robotics"] if sid == "owner-habitat-resource-sandbox" else ([CID, "chemical-process-design-scale-up"] if sid == "owner-rural-florida-agriculture" else ([CID, "genetics"] if sid == "owner-base-editing-evidence" else [CID]))))
         assert source["mapped_courses"] == expected_courses and source["imported_assets"] == []
         assert source["mapped_modules"]
     assert REGISTRY["zong-2017-plant-cbe"]["version"].endswith("DOI 10.1038/nbt.3811; PMID 28244994")
@@ -177,7 +196,7 @@ def test_source_registry_links_identifiers_and_prerequisite_mappings():
         assert f"{CID}-module-{module}" in REGISTRY[sid]["mapped_modules"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["genetics", "biochemistry", "physics-mechanics"]
     mapping = json.loads((COURSE / "source-map.json").read_text())
-    assert len(mapping["modules"]) == 6 and all(m["original_content"] for m in mapping["modules"])
+    assert len(mapping["modules"]) == 7 and all(m["original_content"] for m in mapping["modules"])
     assert all("no source prose, figure, table, code, protocol or dataset imported" in m["modifications"][0] for m in mapping["modules"])
 
 
@@ -225,7 +244,7 @@ def test_synthetic_project_csv_recomputes_all_rehearsal_rows():
 
 
 def test_original_substantive_readings_have_explicit_honest_boundaries():
-    assert len(READINGS) == 8
+    assert len(READINGS) == 11
     for lid, text in READINGS.items():
         assert len(text.split()) >= 400, lid
         assert "synthetic" in text.lower(), lid
@@ -237,7 +256,7 @@ def test_original_substantive_readings_have_explicit_honest_boundaries():
     assert "do not pool" in READINGS[f"{CID}-7"].lower()
     assert "zero-point" in READINGS[f"{CID}-project-guide"]
     limitations = " ".join(MANIFEST["limitations"])
-    assert "Of the 24 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
+    assert "Of the 33 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
     assert "not independent replicates" in limitations
 
 
@@ -256,3 +275,59 @@ def test_no_operational_editing_nutrient_construction_or_life_support_protocol()
     assert "no nutrient formulation" in combined
     assert "no real construction instructions" in combined
     assert "not independent replicates" in combined
+
+
+def test_site_comparison_resource_fixture_and_course_links():
+    repository = ContentRepository(ROOT / "content")
+    course_resource = "labs/site-comparison.csv"
+    payload = repository.learner_resource(CID, course_resource)
+    assert payload == (COURSE / course_resource).read_bytes()
+
+    lab = repository.lesson(CID, f"{CID}-7").markdown
+    replay = repository.lesson("programming", "programming-8").markdown
+    pairing = repository.lesson("statistics", "statistics-9").markdown
+    assert f"/api/v1/courses/{CID}/resources/{course_resource}" in lab
+    assert "#/course/programming/lesson/programming-8" in lab
+    assert "#/course/statistics/lesson/statistics-9" in lab
+    assert f"#/course/{CID}/lesson/{CID}-7" in replay
+    assert f"#/course/{CID}/lesson/{CID}-7" in pairing
+    assert sha256(payload).hexdigest() in replay
+
+    rows = load_csv(course_resource)
+    assert {(row["site"], row["start_h"]) for row in rows} == {
+        (site, hour) for site in ("earth", "moon", "mars") for hour in ("0", "6", "12")
+    }
+    assert len(rows) == 9
+    assert all(row["data_status"] == "synthetic-original" for row in rows)
+    missing, = [row for row in rows if row["temperature_status"] == "missing"]
+    assert (missing["site"], missing["end_h"]) == ("moon", "12")
+
+
+@pytest.mark.parametrize(("site", "removed_supply", "closes", "first_low", "first_unmet", "total_unmet"), [
+    ("earth", set(), (30, 22, 24), None, None, 0),
+    ("moon", set(), (12, 0, 0), 12, 12, 12),
+    ("mars", set(), (26, 16, 0), 18, None, 0),
+    ("earth", {"external_l"}, (16, 8, 0), 18, None, 0),
+    ("moon", {"last_reclaimed_l"}, (12, 0, 0), 12, 12, 20),
+])
+def test_site_comparison_self_check(site, removed_supply, closes, first_low, first_unmet, total_unmet):
+    rows = [row for row in load_csv("labs/site-comparison.csv") if row["site"] == site]
+    stock = int(rows[0]["initial_l"])
+    observed = []
+    low = []
+    shortages = []
+    for row in rows:
+        time = int(row["end_h"])
+        external = 0 if "external_l" in removed_supply else int(row["external_l"])
+        reclaimed = 0 if time == 18 and "last_reclaimed_l" in removed_supply else int(row["reclaimed_l"])
+        stock += external + reclaimed - int(row["demand_l"])
+        if stock < 0:
+            shortages.append((time, -stock))
+            stock = 0
+        observed.append(stock)
+        if stock < 8:
+            low.append(time)
+    assert tuple(observed) == closes
+    assert next(iter(low), None) == first_low
+    assert next((time for time, _ in shortages), None) == first_unmet
+    assert sum(litres for _, litres in shortages) == total_unmet

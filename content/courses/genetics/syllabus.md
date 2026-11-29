@@ -1,6 +1,6 @@
 # Genetics & Genomics
 
-**Maturity: partial. Version: 0.9.0.**
+**Maturity: partial. Version: 0.10.1.**
 
 Move from Mendelian inheritance and recombination to microbial genetics, gene regulation, mobile elements and experimental inference. Advanced human causal-inference applications are optional extensions.
 
@@ -65,3 +65,5 @@ The schedule above is proposed, not measured, and has not been reviewed by a qua
 Read source-map.json for module provenance and content/SOURCES_AND_LICENSES.md for the software/content license boundary. MIT OCW 7.03 Genetics, Fall 2004 is a public curriculum comparator ([calendar](https://ocw.mit.edu/courses/7-03-genetics-fall-2004/pages/calendar/)); no course text or assessment was copied, and no affiliation or equivalency is implied. Other listed source courses remain link-only comparators. The 0.9.0 crosswalk adds the [Columbia University BIOL UN3031 Spring 2023 lecture schedule](https://biology.columbia.edu/sites/default/files/content/Syllabi/UN3031%20Genetics%20Sp23.pdf), read 2026-10-30, as a link-only comparator; it sets topic scope only, and no text, problem or figure is imported.
 
 Current inventory: 31 reading/activity routes, 165 public practice items and 110 retrieval cards. Counts do not establish semester depth. This personal hobby and learning project uses substantial AI assistance; no qualified approval or owner walkthrough is inferred.
+
+The 0.10.0 extension adds a worked outcome-coverage audit to the week-12 association reading: a synthetic twelve-row domain table (`labs/outcome-coverage.csv`, a new learner resource) tallies recorded outcomes, catalog gaps and source-reported absences per domain over full-study denominators, and a repaired-catalog branch shows how coverage changes without moving an explicit negative. No new questions, objectives, assessments or weeks were added, and the package remains partial, unreviewed and formative-only.

@@ -155,7 +155,7 @@ def test_new_checkpoint_numeric_answers_recompute_and_grade(qid):
 
 def test_new_coursework_is_scheduled_and_delivered_without_activating_grades():
     assert len(NEW) == 34
-    assert MANIFEST["version"] == "0.6.0"
+    assert MANIFEST["version"] == "0.7.0"
     assert MANIFEST["review"]["status"] == "unreviewed" and MANIFEST["maturity"] == "partial"
     weeks = MANIFEST["duration"]["weeks"]
     assert len(weeks) == 14
@@ -205,7 +205,7 @@ def test_current_package_snapshot_pins_version_and_hashes():
     from course_package_digest import compute_digest
     actual = compute_digest("programming")
     snapshot = (ROOT / "docs/PROGRAMMING_REVIEW_SNAPSHOT.md").read_text()
-    assert actual["content_version"] == "0.6.0"
+    assert actual["content_version"] == "0.7.0"
     assert actual["package_sha256"] in snapshot
     assert actual["manifest_sha256"] in snapshot
     assert (ROOT / "docs/PROGRAMMING_REVIEW_SNAPSHOT-0.5.0.md").is_file()

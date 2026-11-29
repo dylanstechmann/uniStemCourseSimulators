@@ -51,6 +51,33 @@ Suppose a six-row file has two valid records, one blank mass, one zero volume, o
 
 For a separate synthetic calibration, convert a reading of 2.4 arbitrary units using baseline 0.4 and scale 2 arbitrary units per mg/mL. The corrected concentration is (2.4−0.4)/2=1 mg/mL. Applying this correction before parsing, or forgetting the baseline, changes the scientific meaning even if the code runs without exceptions.
 
+## Extension: contract for a finite-stock replay
+
+Use the Earth, Moon and Mars extension in the [habitat audit lab](../../agriculture-construction-habitats/labs/habitat-audit-lab.md). A useful replay has three boundaries: the exact source bytes, the table admitted to calculation, and the report produced by the calculation. A file can have the expected fields and still be the wrong input for an archived replay. A precisely identified file can also fail a semantic check.
+
+The reference SHA-256 of the distributed CSV is `ec984419617fc72127f8889967b484be6713ad871fa2a2be1d29d64f276fa6f1`. It refers to the file as distributed, including its line endings. Work from a copy when making changes.
+
+Write a contract for this fixture before implementing it:
+
+1. Identify the file by a SHA-256 digest of its exact bytes. In a verification run, compare with a digest held independently of the incoming file. Then parse the same bytes you hashed under the declared UTF-8 and CSV rules.
+2. Require the expected columns and exactly one row for every `(site, start_h)` combination in the exercise. Within each site check the three contiguous six-hour intervals. A missing first `initial_l` and a populated later one both violate the start-state contract. Require finite, nonnegative quantities in the four water amount columns wherever values are required.
+3. Build a sorted, validated sequence. Make the ledger recurrence a pure function of that sequence and a named scenario choice. Record the policy for equality at the reserve floor and the time convention for first events. Preserve temperature missingness as a status. Distinguish an unobserved quantity from the explicit zero arrivals in the data.
+4. Return per-site results in a documented order, along with the input digest, parser and model version, and scenario choice. An event time can be absent if the event never occurs in the modeled horizon. The first event at hour zero would be a different value.
+
+Trace the following cases. State where execution stops and whether any numeric ledger should be produced.
+
+| Input | Expected behavior |
+| --- | --- |
+| Correct bytes and expected digest | Validate and replay. A repeated replay with the same rules returns the same values. |
+| All rows present, reordered before submission with the original expected digest | Reject at the identity check. If separately accepted as a new source with its own digest, sorting yields the same numeric ledger with different source provenance. |
+| Second lunar row repeated, correctly hashed as a new file | Fail the uniqueness check for `(moon, 6)`. |
+| Third Mars row's reclaimed-arrival token is blank, correctly hashed as a new file | Fail quantity validation. This cannot be reported as the baseline with 0 L reclaimed. |
+| Unchanged bytes replayed under the no-spare choice | Same source digest. The lunar final-interval assumption changes and the report records that choice. |
+
+For a self-check, sketch a receipt for the baseline and for the no-spare branch. Both reference the same source digest and should show 12 L and 20 L lunar unmet demand respectively. A storage timestamp is optional metadata outside the reproducible values. Changing a byte tests identity checking. A duplicated row tests input semantics even when the file's digest was computed correctly. An independent hand calculation tests the model. Each check establishes a different part of the claim.
+
+The same distinctions apply to offline drone telemetry, simulation bundles, renderer exports and cataloged research artifacts. A byte digest identifies content relative to a reference. A separate validation rule and an independently calculated expectation are needed to interpret it. This exercise uses original data and adapts no problem from [MIT OCW 2.086, Fall 2014](https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/pages/calendar/). Unit IV provides a numerical state-evolution comparison. The file identity and audit rules here are local extensions, while the ODE solver sequence is covered separately in this package.
+
 ## Common mistakes
 
 Treating a missing token as zero changes the data. Mutating a raw dictionary in place makes later stages depend on call order. Dividing before checking volume can produce an exception without useful row context. Accepting every successful float conversion admits nonfinite values. Repeating unit conversion in two stages produces a thousand-fold error. Recording only a cleaned file without exclusion reasons prevents reconstruction of the selected observations.

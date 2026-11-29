@@ -1,6 +1,6 @@
 # Geroscience course review handoff
 
-This handoff targets Geroscience & Regenerative Biology, package version 0.6.0. The [review snapshot](GEROSCIENCE_REVIEW_SNAPSHOT.md) identifies the exact public files. The package remains partial, unreviewed and formative-only; no reviewer or approval is recorded.
+This handoff targets Geroscience & Regenerative Biology, package version 0.7.1. The [review snapshot](GEROSCIENCE_REVIEW_SNAPSHOT.md) identifies the exact public files. The package remains partial, unreviewed and formative-only; no reviewer or approval is recorded. Version 0.7.1 adds link-only owner-repository cross-links for regen-workbench and artificial-womb-models; no protocol, dataset or clinical claim is imported.
 
 ## Review scope
 

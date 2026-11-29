@@ -1,6 +1,6 @@
 # Robotics & Mechatronics course review handoff
 
-This handoff targets Robotics & Mechatronics, package version 0.6.0. The [review snapshot](ROBOTICS_REVIEW_SNAPSHOT.md) identifies the exact public files. The package remains partial, unreviewed and formative-only; no reviewer or approval is recorded.
+This handoff targets Robotics & Mechatronics, package version 0.8.1. The [review snapshot](ROBOTICS_REVIEW_SNAPSHOT.md) identifies the exact public files; the [0.8.0 snapshot](ROBOTICS_REVIEW_SNAPSHOT-0.8.0.md) remains archived. The package remains partial, unreviewed and formative-only; no reviewer or approval is recorded. Version 0.8.0 adds a concept-only humanoid-operations lesson and a synthetic shared-workspace audit lab; no real hardware, safety certification or construction authorization is claimed. Version 0.8.1 is a correction release: it fixes the half-open non-overlap example, names both failed checks for T05, removes self-answering counts from two practice stems, corrects the register row labels to RI-001 through RI-022 with work packages BW-001 through BW-022, and aligns the lab worked example. No answer key, count, objective or claim changed.
 
 ## Review scope
 

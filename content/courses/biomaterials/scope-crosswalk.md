@@ -16,3 +16,7 @@ The core instruction is biomaterial chemistry and architecture, protein adsorpti
 The comparison is link-only. No third-party text, images, problems or data were imported.
 
 The 0.5.0 comparison used the accessible 3.051J Spring 2006 lecture-topic index, not the unavailable calendar or linked PDF contents. Original reaction/site-balance and assay/population derivations fill verified shallow mechanisms without claiming the complete undergraduate or graduate comparator. Reports connect distinct parameters and endpoint constraints; no source problem or data is imported.
+
+## Owner repository link-only cross-links (0.5.1)
+
+The [bioprinting-workbench](https://github.com/dylanstechmann/bioprinting-workbench) repository is a personal hobby and learning project linked only as context for the [porous scaffolds](modules/06-porosity-stiffness-and-permeability.md) module. No code, CAD, print parameter, protocol, dataset or validation claim is imported. This mapping does not establish review, equivalence or endorsement.

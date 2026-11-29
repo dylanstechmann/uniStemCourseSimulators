@@ -8,10 +8,10 @@ No course or candidate is activated by this command. `--check` detects report dr
 
 | Package | Version | Maturity | Declared review | Grading | Inactive drafts |
 | --- | --- | --- | --- | --- | ---: |
-| agriculture-construction-habitats | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| agriculture-construction-habitats | 0.4.1 | partial | unreviewed | formative-only | 0 |
 | biochemistry | 0.7.0 | partial | unreviewed | formative-only | 11 |
-| biomaterials | 0.5.0 | partial | unreviewed | formative-only | 0 |
-| bioreactors | 0.6.0 | partial | unreviewed | formative-only | 0 |
+| biomaterials | 0.5.1 | partial | unreviewed | formative-only | 0 |
+| bioreactors | 0.7.1 | partial | unreviewed | formative-only | 0 |
 | calculus-1 | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | calculus-2 | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | calculus-3 | 0.7.0 | partial | unreviewed | formative-only | 0 |
@@ -24,8 +24,8 @@ No course or candidate is activated by this command. `--check` detects report dr
 | differential-equations | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | general-chemistry-1 | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | general-chemistry-2 | 0.6.0 | partial | unreviewed | formative-only | 0 |
-| genetics | 0.9.0 | partial | unreviewed | formative-only | 0 |
-| geroscience | 0.7.0 | partial | unreviewed | formative-only | 0 |
+| genetics | 0.10.1 | partial | unreviewed | formative-only | 0 |
+| geroscience | 0.7.1 | partial | unreviewed | formative-only | 0 |
 | lab-biosafety | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | lab-measurement | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | linear-algebra | 0.5.0 | partial | unreviewed | formative-only | 0 |
@@ -35,11 +35,11 @@ No course or candidate is activated by this command. `--check` detects report dr
 | physics-em | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | physics-mechanics | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | physiology | 0.7.0 | partial | unreviewed | formative-only | 0 |
-| programming | 0.6.0 | partial | unreviewed | formative-only | 0 |
-| robotics | 0.6.0 | partial | unreviewed | formative-only | 0 |
+| programming | 0.7.0 | partial | unreviewed | formative-only | 0 |
+| robotics | 0.8.1 | partial | unreviewed | formative-only | 0 |
 | signals-control | 0.6.0 | partial | unreviewed | formative-only | 0 |
 | statics-materials | 0.8.0 | partial | unreviewed | formative-only | 0 |
-| statistics | 0.7.0 | partial | unreviewed | formative-only | 0 |
+| statistics | 0.9.0 | partial | unreviewed | formative-only | 0 |
 | transport | 0.7.0 | partial | unreviewed | formative-only | 0 |
 
 ## Candidate inventory

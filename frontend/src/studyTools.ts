@@ -6,6 +6,7 @@ export type StudyToolId =
   | "diffusion"
   | "ohm"
   | "habitat-ledger"
+  | "habitat-outage"
   | "crystal-diffraction"
   | "stream-balance"
   | "tolerance-stack"
@@ -132,7 +133,8 @@ export const studyTools: StudyTool[] = [
     title: "RC charging and discharging",
     description:
       "Compare voltage during charging with voltage and stored energy during discharge through the same resistor.",
-    equation: "τ = RC; charging V/Vstep = 1 − exp(−t/τ); discharge V/V₀ = exp(−t/τ); E/E₀ = (V/V₀)²",
+    equation:
+      "τ = RC; charging V/Vstep = 1 − exp(−t/τ); discharge V/V₀ = exp(−t/τ); E/E₀ = (V/V₀)²",
     assumptions:
       "One ideal capacitor starts at zero volts and charges toward a constant source voltage. A second, initially charged capacitor discharges through the same resistance with the source removed. With 100 kΩ and 10 μF, enter 0.693147 s. The discharging capacitor then retains about 50% of its initial voltage and 25% of its initial energy because stored energy is proportional to voltage squared.",
     fields: [
@@ -429,6 +431,33 @@ export const studyTools: StudyTool[] = [
       "circuits",
     ],
   },
+  {
+    id: "habitat-outage",
+    title: "Habitat outage budget",
+    description:
+      "Check whether a backup source can supply a constant electrical load throughout a synthetic outage.",
+    equation:
+      "Demand = load × time. Delivered energy = min(usable energy, load × time, power limit × time).",
+    assumptions:
+      "Use power and stored energy available at the load after reserves and losses. The demand is constant, partial service is allowed, and the store receives no recharge during the interval. These results cover electricity only.",
+    fields: [
+      { id: "load", label: "Critical load (kW)", initial: "0.35", minimum: 0 },
+      { id: "hours", label: "Outage duration (h)", initial: "8", minimum: 0 },
+      {
+        id: "power",
+        label: "Backup power limit (kW)",
+        initial: "0.25",
+        minimum: 0,
+      },
+      {
+        id: "energy",
+        label: "Usable stored energy (kWh)",
+        initial: "3",
+        minimum: 0,
+      },
+    ],
+    courseIds: ["agriculture-construction-habitats", "circuits"],
+  },
 ];
 
 export type StudyToolResult = {
@@ -658,6 +687,25 @@ export function calculateStudyTool(
           { label: "Cpk (declared stable process)", value: cpk, unit: "" },
         ];
       }
+      break;
+    }
+    case "habitat-outage": {
+      const demand = values.load * values.hours;
+      const deliverablePower = Math.min(values.load, values.power);
+      const delivered = Math.min(
+        values.energy,
+        deliverablePower * values.hours,
+      );
+      result = [
+        { label: "Energy required", value: demand, unit: "kWh" },
+        { label: "Energy delivered", value: delivered, unit: "kWh" },
+        { label: "Unserved energy", value: demand - delivered, unit: "kWh" },
+        {
+          label: "Stored energy remaining",
+          value: values.energy - delivered,
+          unit: "kWh",
+        },
+      ];
       break;
     }
     case "habitat-ledger": {

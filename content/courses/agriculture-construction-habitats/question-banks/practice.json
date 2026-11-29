@@ -1619,6 +1619,615 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "agriculture-construction-habitats-9:o01-unserved-energy",
+      "type": "numeric",
+      "prompt": "Synthetic outage row O01 has a 0.40 kW critical load for 6 h, a 0.25 kW backup power limit and 3.0 kWh of usable stored energy. What unserved energy in kWh does the declared calculator model give? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-9-objective-1"
+      ],
+      "feedback": {
+        "hint": "Compare the power-limited delivery with the stored energy before subtracting.",
+        "solution": "Demand = 0.40 × 6 = 2.4 kWh. Deliverable power = min(0.40, 0.25) = 0.25 kW, so at most 0.25 × 6 = 1.5 kWh can be delivered. Stored energy is larger, so delivered = 1.5 kWh and unserved = 2.4 − 1.5 = 0.9 kWh.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-9 numeric practice developed with substantial AI assistance on 2026-11-28; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.9,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-9:o02-unserved-energy",
+      "type": "numeric",
+      "prompt": "Synthetic outage row O02 has a 0.50 kW critical load for 8 h, a 0.60 kW backup power limit and 2.0 kWh of usable stored energy. What unserved energy in kWh does the declared calculator model give? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-9-objective-2"
+      ],
+      "feedback": {
+        "hint": "The power limit exceeds the load; check whether the store lasts the full interval.",
+        "solution": "Demand = 0.50 × 8 = 4.0 kWh. Deliverable power = min(0.50, 0.60) = 0.50 kW, so the power cap is 4.0 kWh. Delivered = min(2.0, 4.0) = 2.0 kWh, and unserved = 4.0 − 2.0 = 2.0 kWh. The store lasts 2.0/0.50 = 4 h.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-9 numeric practice developed with substantial AI assistance on 2026-11-28; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-9:o03-remaining-storage",
+      "type": "numeric",
+      "prompt": "Synthetic outage row O03 has a 0.30 kW critical load for 4 h, a 0.75 kW backup power limit and 3.0 kWh of usable stored energy. What stored energy in kWh remains after the interval? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-9-objective-1"
+      ],
+      "feedback": {
+        "hint": "When backup power exceeds the load, deliver only the load and subtract that energy from storage.",
+        "solution": "Demand = 0.30 × 4 = 1.2 kWh. Deliverable power = min(0.30, 0.75) = 0.30 kW, so delivered = min(3.0, 1.2) = 1.2 kWh. Remaining stored energy = 3.0 − 1.2 = 1.8 kWh.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-9 numeric practice developed with substantial AI assistance on 2026-11-28; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1.8,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-9:power-versus-energy-limit",
+      "type": "single_choice",
+      "prompt": "Rows O01 and O02 are synthetic. Which comparison correctly describes their limiting conditions under the calculator model?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-9-objective-2"
+      ],
+      "feedback": {
+        "hint": "Separate the power cap from the stored-energy cap for each row.",
+        "solution": "O01's 0.25 kW limit is below its 0.40 kW load, so power caps delivery at 1.5 kWh while 1.5 kWh remains stored. O02's 0.60 kW limit exceeds its 0.50 kW load, so the 2.0 kWh store is exhausted after 4 h and 2.0 kWh is unserved.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-9 decision practice developed with substantial AI assistance on 2026-11-28; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "O01 is power-limited because 0.25 kW is below the 0.40 kW load, while O02 is energy-limited because its 2.0 kWh store is exhausted before 8 h.",
+        "O01 is energy-limited because 3.0 kWh is larger than 1.5 kWh, while O02 is power-limited because 0.60 kW exceeds 0.50 kW.",
+        "Both rows are power-limited because their backup power limits are below their stored energy.",
+        "Neither row has unserved energy because both have nonzero stored energy."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-9:zero-unserved-boundary",
+      "type": "single_choice",
+      "prompt": "A synthetic row returns zero unserved energy in the outage calculator. What does that result establish?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-9-objective-3"
+      ],
+      "feedback": {
+        "hint": "Keep arithmetic closure separate from reliability and life-support evidence.",
+        "solution": "Zero unserved energy means the declared constant-load inputs satisfy this electricity-only arithmetic. It does not establish real reliability, reserve adequacy, safe occupancy, habitability or life-support performance.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-9 decision practice developed with substantial AI assistance on 2026-11-28; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "The declared constant-load model balances for that interval; it does not establish reliability, habitability or life-support performance.",
+        "The habitat is cleared for people during a real outage.",
+        "The backup system has passed an emergency-power reliability test.",
+        "No further engineering review is needed because the arithmetic closes."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-9:calculator-assumptions",
+      "type": "multiple_select",
+      "prompt": "Which statements describe the declared assumptions or limits of the synthetic outage-budget calculator? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-9-objective-1",
+        "agriculture-construction-habitats-9-objective-2",
+        "agriculture-construction-habitats-9-objective-3"
+      ],
+      "feedback": {
+        "hint": "Check the load profile, the treatment of stored energy and what the result can support.",
+        "solution": "The model uses a constant electrical load, allows partial service, assumes no recharge during the interval and treats stored energy as usable after reserves and losses. A zero unserved result remains a bounded arithmetic statement, not proof of real outage performance.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-9 evidence practice developed with substantial AI assistance on 2026-11-28; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "The critical electrical load is constant across the interval.",
+        "Partial service is allowed, so unserved energy is reported rather than forcing full delivery.",
+        "The store receives no recharge during the outage interval.",
+        "Usable stored energy is treated as already net of reserves and losses at the load.",
+        "A zero unserved result proves the habitat can support people through any real outage."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-10:s01-i2-energy-end",
+      "type": "numeric",
+      "prompt": "Synthetic scenario S01 interval 1 ends with 14.5 kWh of storage. Interval 2 adds 8 kWh of generation and serves 25 L water, 6 kg food and 2 spares at the declared coefficients. What storage in kWh remains at the end of interval 2? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-10-objective-1"
+      ],
+      "feedback": {
+        "hint": "Carry the previous interval reserve and serve in the declared priority order.",
+        "solution": "The synthetic replay and declared coefficients give this value.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original sustainability-reserve practice developed with substantial AI assistance on 2026-11-29; all scenarios, reserves, inputs, requests and floors are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 12.0,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-10:s02-total-unserved",
+      "type": "numeric",
+      "prompt": "In synthetic scenario S02, intervals 2 and 3 leave 2 kg food, 2 spares and 1 spare unserved. Using the declared kWh-equivalent coefficients, what is the scenario total unserved in kWh-equivalent? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-10-objective-2"
+      ],
+      "feedback": {
+        "hint": "Carry the previous interval reserve and serve in the declared priority order.",
+        "solution": "The synthetic replay and declared coefficients give this value.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original sustainability-reserve practice developed with substantial AI assistance on 2026-11-29; all scenarios, reserves, inputs, requests and floors are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-10:s02-i3-water-end",
+      "type": "numeric",
+      "prompt": "Synthetic scenario S02 interval 3 starts with 23 L of water, receives 6 L and serves 20 L. What water reserve in litres remains at the end of interval 3? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-10-objective-2"
+      ],
+      "feedback": {
+        "hint": "Carry the previous interval reserve and serve in the declared priority order.",
+        "solution": "The synthetic replay and declared coefficients give this value.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original sustainability-reserve practice developed with substantial AI assistance on 2026-11-29; all scenarios, reserves, inputs, requests and floors are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 9.0,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-10:first-floor-crossing",
+      "type": "single_choice",
+      "prompt": "Which statement identifies the first reserve-floor crossing in synthetic scenario S02?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-10-objective-2"
+      ],
+      "feedback": {
+        "hint": "Separate synthetic ledger arithmetic from sustainability or safety claims.",
+        "solution": "The correct choice follows the lesson and lab model.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original sustainability-reserve practice developed with substantial AI assistance on 2026-11-29; all scenarios, reserves, inputs, requests and floors are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Interval 1 crosses the 3.0 kWh energy floor when storage ends at 1.0 kWh; interval 3 later crosses the 15 L water floor at 9 L.",
+        "Interval 2 crosses the water floor while the energy reserve remains above its floor.",
+        "No floor is crossed because every interval serves some water.",
+        "Interval 3 crosses the food floor at 12 kg."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-10:model-assumptions",
+      "type": "multiple_select",
+      "prompt": "Which statements describe the declared synthetic reserve model? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-10-objective-1",
+        "agriculture-construction-habitats-10-objective-2"
+      ],
+      "feedback": {
+        "hint": "Separate synthetic ledger arithmetic from sustainability or safety claims.",
+        "solution": "The correct choice follows the lesson and lab model.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original sustainability-reserve practice developed with substantial AI assistance on 2026-11-29; all scenarios, reserves, inputs, requests and floors are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "One shared energy budget serves water, food and spares requests.",
+        "Water treatment uses 0.10 kWh per litre, food production 1.00 kWh per kilogram and spares fabrication 1.00 kWh per unit.",
+        "The priority order is water, then food, then spares.",
+        "Reserves carry from one interval to the next and a floor is crossed only when the end reserve is strictly below it.",
+        "Each resource has an independent energy budget, so one category cannot crowd out another."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-10:sustainability-boundary",
+      "type": "single_choice",
+      "prompt": "A synthetic scenario finishes with every reserve above its floor and zero unserved requests. What does that result establish?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-10-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate synthetic ledger arithmetic from sustainability or safety claims.",
+        "solution": "The correct choice follows the lesson and lab model.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original sustainability-reserve practice developed with substantial AI assistance on 2026-11-29; all scenarios, reserves, inputs, requests and floors are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "The declared ledger arithmetic is satisfied; it does not establish sustainability, self-sufficiency, reserve adequacy, habitability or life-support performance.",
+        "The habitat is sustainable because the reserves did not cross their floors.",
+        "The system is safe for people because no request was unserved.",
+        "No further engineering or environmental review is needed."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-11:s02-i2-food-served",
+      "type": "numeric",
+      "prompt": "Synthetic scenario S02 interval 2 has 4.0 kWh available after generation and storage. Serving 20 L of water uses 2.0 kWh; the food request is 4 kg at 1.00 kWh per kilogram. How many kilograms of food are served? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-11-objective-1"
+      ],
+      "feedback": {
+        "hint": "Carry the previous interval reserve and serve in the declared priority order.",
+        "solution": "The synthetic replay and declared coefficients give this value.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original sustainability-reserve practice developed with substantial AI assistance on 2026-11-29; all scenarios, reserves, inputs, requests and floors are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-11:s02-i2-spares-unserved",
+      "type": "numeric",
+      "prompt": "Using the same S02 interval 2 state, no energy remains after water and food are served. Two spare units were requested. How many spare units are unserved? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-11-objective-2"
+      ],
+      "feedback": {
+        "hint": "Carry the previous interval reserve and serve in the declared priority order.",
+        "solution": "The synthetic replay and declared coefficients give this value.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original sustainability-reserve practice developed with substantial AI assistance on 2026-11-29; all scenarios, reserves, inputs, requests and floors are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-11:s01-i3-storage-end",
+      "type": "numeric",
+      "prompt": "Synthetic scenario S01 interval 3 starts with 12.0 kWh of storage, receives 6 kWh of generation and serves 20 L water, 5 kg food and 2 spares. What storage in kWh remains? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-11-objective-1"
+      ],
+      "feedback": {
+        "hint": "Carry the previous interval reserve and serve in the declared priority order.",
+        "solution": "The synthetic replay and declared coefficients give this value.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original sustainability-reserve practice developed with substantial AI assistance on 2026-11-29; all scenarios, reserves, inputs, requests and floors are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 9.0,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-11:scenario-floor-summary",
+      "type": "single_choice",
+      "prompt": "Which summary correctly describes the three synthetic scenarios?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-11-objective-2"
+      ],
+      "feedback": {
+        "hint": "Separate synthetic ledger arithmetic from sustainability or safety claims.",
+        "solution": "The correct choice follows the lesson and lab model.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original sustainability-reserve practice developed with substantial AI assistance on 2026-11-29; all scenarios, reserves, inputs, requests and floors are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "S02 crosses energy and water floors; S01 stays above every floor; S03 stays above every floor and ends exactly at the spares floor.",
+        "All three scenarios cross the energy floor.",
+        "S01 crosses the food floor but S02 does not.",
+        "S03 crosses the spares floor because it ends at the floor."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-11:reporting-practices",
+      "type": "multiple_select",
+      "prompt": "Which reporting practices fit the synthetic replay? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-11-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate synthetic ledger arithmetic from sustainability or safety claims.",
+        "solution": "The correct choice follows the lesson and lab model.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original sustainability-reserve practice developed with substantial AI assistance on 2026-11-29; all scenarios, reserves, inputs, requests and floors are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Report each scenario and interval separately with its inputs, served and unserved requests, reserves and floor status.",
+        "Treat the linked interval rows as non-independent and avoid pooling them into a failure rate or confidence interval.",
+        "Use descriptive per-scenario counts such as how many scenarios crossed a floor.",
+        "Pool all nine rows into one sustainability score because they use the same coefficients.",
+        "State that passing ledgers are not sustainability evidence."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-11:passing-ledger-boundary",
+      "type": "single_choice",
+      "prompt": "What is the correct interpretation of a synthetic scenario that stays above every reserve floor?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-11-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate synthetic ledger arithmetic from sustainability or safety claims.",
+        "solution": "The correct choice follows the lesson and lab model.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original sustainability-reserve practice developed with substantial AI assistance on 2026-11-29; all scenarios, reserves, inputs, requests and floors are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "It satisfies the declared bookkeeping rules for that scenario; it is not evidence of real sustainability, resilience or safe operation.",
+        "It proves the real reserve is adequate for an actual habitat.",
+        "It proves the food and water systems are self-sufficient.",
+        "It authorizes construction or occupancy."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
     }
   ]
 }

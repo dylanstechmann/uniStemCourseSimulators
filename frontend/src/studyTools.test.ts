@@ -97,6 +97,23 @@ describe("scientific study calculations", () => {
     expect(result[1].unit).toBe("mW");
   });
 
+  it("distinguishes the backup power limit from stored energy during an outage", () => {
+    const outputs = (overrides: Record<string, string>) =>
+      calculate("habitat-outage", overrides).map((row) => row.value);
+    const [required, delivered, unserved, remaining] = outputs({});
+    expect(required).toBeCloseTo(2.8);
+    expect(delivered).toBe(2);
+    expect(unserved).toBeCloseTo(0.8);
+    expect(remaining).toBe(1);
+    expect(outputs({ load: "1", power: "2", energy: "3" })).toEqual([
+      8, 3, 5, 0,
+    ]);
+    expect(outputs({ hours: "0" })).toEqual([0, 0, 0, 3]);
+    expect(outputs({ power: "0", load: "1" })).toEqual([8, 0, 8, 3]);
+    expect(outputs({ load: "0" })).toEqual([0, 0, 0, 3]);
+    expect(() => outputs({ energy: "-1" })).toThrow(/at least 0/);
+  });
+
   it("registers the habitat ledger defaults and related courses", () => {
     const tool = studyTools.find((item) => item.id === "habitat-ledger")!;
     expect(tool.fields.map((field) => [field.id, field.initial])).toEqual([
@@ -249,8 +266,8 @@ describe("scientific study calculations", () => {
 });
 
 describe("materials and chemical engineering study tools", () => {
-  it("registers eleven tools with the four new course relationships", () => {
-    expect(studyTools).toHaveLength(11);
+  it("registers twelve tools with the four engineering course relationships", () => {
+    expect(studyTools).toHaveLength(12);
     expect(
       studyTools.find((tool) => tool.id === "crystal-diffraction")?.courseIds,
     ).toEqual(["materials-science"]);

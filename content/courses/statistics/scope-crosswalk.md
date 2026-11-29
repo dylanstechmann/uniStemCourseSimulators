@@ -1,6 +1,6 @@
 # Probability, Biostatistics & Experimental Design scope crosswalk
 
-This crosswalk compares the local package, version 0.7.0, with two published courses: MIT OpenCourseWare 18.05 Introduction to Probability and Statistics, Spring 2022 ([calendar](https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/calendar/)), and the University of South Carolina STAT 205 Elementary Statistics for the Biological and Life Sciences, Fall 2011 ([syllabus and schedule](https://people.stat.sc.edu/hansont/stat205/SyllabusF11.pdf), taught by Dr. Tim Hanson). It was compiled with AI assistance on 2026-10-31 from session titles and the syllabus's topic list. It is an agent-run comparison, not a review by the owner or a statistics instructor, and topic alignment establishes no equivalence, credit or endorsement.
+This crosswalk compares the local package through version 0.9.0, with two published courses: MIT OpenCourseWare 18.05 Introduction to Probability and Statistics, Spring 2022 ([calendar](https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/calendar/)), and the University of South Carolina STAT 205 Elementary Statistics for the Biological and Life Sciences, Fall 2011 ([syllabus and schedule](https://people.stat.sc.edu/hansont/stat205/SyllabusF11.pdf), taught by Dr. Tim Hanson). It was compiled with AI assistance on 2026-10-31 from session titles and the syllabus's topic list; the official USC PDF rows and MIT syllabus/calendar were freshly re-read on 2026-11-28 for the 0.9.0 comparison. It is an agent-run comparison, not a review by the owner or a statistics instructor, and topic alignment establishes no equivalence, credit or endorsement.
 
 18.05 is a calculus-based course with a strong Bayesian unit. STAT 205 is a non-calculus course for life-science students, with a unit on 2 × 2 tables and diagnostic testing. Status labels: **covered** means a local reading develops the topic with a worked example and practice; **shallow** means part of it is taught; **absent** means no local instruction; **local extension** means neither comparator names it.
 
@@ -17,9 +17,9 @@ This crosswalk compares the local package, version 0.7.0, with two published cou
 | Stratified 2 × 2 tables, Mantel–Haenszel, Simpson's paradox | — | Nov 8 | [26](modules/26-categorical-outcomes-two-by-two-tables.md) | Covered in 0.7.0 for the Mantel–Haenszel odds ratio; the Cochran–Mantel–Haenszel test statistic is not developed |
 | One-way analysis of variance | Class 19 (ANOVA) | Nov 10 | [27](modules/27-one-way-analysis-of-variance.md) | Covered in 0.7.0; previously absent |
 | Simple and multiple linear regression | Class 26 | Nov 15–17 | [12](modules/12-regression-calibration-and-residuals.md), [21](modules/multiple-regression-residualization-and-prediction.md) | Covered |
-| Logistic regression | — | Nov 22 | — | Absent |
+| Logistic regression | Not listed on syllabus/calendar | Nov 22 | [28](modules/28-logistic-regression-and-binary-outcome-likelihood.md) | Covered in 0.9.0 for a one-predictor likelihood/Newton treatment; broader GLM inference remains absent |
 | Survival analysis | — | Nov 29 | [6](modules/06-time-to-event-data-and-kaplan-meier.md) | Covered |
-| Sensitivity, specificity, predictive values | — | Dec 1 | [14](modules/14-base-rates-positive-predictive-value-and-replication.md) | Covered for predictive values; ROC curves are absent |
+| Sensitivity, specificity, predictive values and ROC | Not listed on syllabus/calendar | Dec 1 | [14](modules/14-base-rates-positive-predictive-value-and-replication.md), [29](modules/29-roc-auc-and-held-out-decision-evaluation.md) | Covered in 0.9.0 for empirical ROC/AUC and decision boundaries; AUC uncertainty and formal decision analysis remain absent |
 | Multiple testing and false discovery rate; experimental design and pseudoreplication | — | — | [7](modules/07-multiple-testing-and-false-discovery-rate.md), [4](modules/04-experimental-design-regression-and-reproducibility.md), [the nested-designs lab](labs/01-pseudoreplication-and-nested-designs.md) | Local extension |
 | Computing in R | Class 25, studios | Throughout | — | Absent by design: calculations are by hand or calculator |
 | Problem sets and exams | Eleven problem sets, two exams and a final | Weekly homework and three exams | Open practice and four ungraded assignments | Absent by design: formative only |
@@ -28,9 +28,14 @@ This crosswalk compares the local package, version 0.7.0, with two published cou
 
 Both comparators teach χ² methods; STAT 205 also teaches 2 × 2 tables in depth and ANOVA, and 18.05 pairs χ² with ANOVA in one class. The package had neither. A new week-5 reading, lesson 26, develops the 2 × 2 table, the three measures of association with an interval for the odds ratio, the χ² test with its expected-count rule, Fisher's exact test from the hypergeometric distribution, and Simpson's paradox with the Mantel–Haenszel odds ratio. A new week-6 reading, lesson 27, develops one-way ANOVA from the partition of sums of squares, the F test and η², follow-up comparisons with pooled variance and a Bonferroni adjustment, and ANOVA from summary statistics.
 
+In 0.8.0, [lesson 9](modules/09-variability-technical-error-and-pseudoreplication.md) adds descriptive paired comparisons under unequal frame counts and incomplete object coverage. MIT 18.05's sampling and paired-inference topics provide context. A missing-data model, a population estimate and any associated inference remain deferred.
+
+## What 0.9.0 changed
+
+The fresh 2026-11-28 read confirms that STAT 205 schedules logistic regression on November 22 and sensitivity, specificity and ROC curves on December 1. MIT 18.05's official syllabus/calendar list Bernoulli variables, likelihood/MLE and linear/multiple regression, but no logistic-regression or ROC session. Lesson 28 now supplies original Bernoulli likelihood, logit/odds conversions, score/Hessian and one Newton update, predictor-scale odds ratios, case-control intercept limits and separation. Lesson 29 supplies empirical ROC thresholds with ties, geometric and pair-concordance AUC, reversed scores, discrimination/calibration and threshold/held-out/group boundaries. Neither addition reproduces a comparator's full model fitting, assessment or computing sequence. All tables and questions are original; source use is link-only and no assets are imported.
+
 ## Remaining gaps
 
-- Logistic regression and ROC curves (STAT 205, Nov 22 and Dec 1).
 - The Cochran–Mantel–Haenszel test, McNemar's test, and tables larger than 2 × 2.
 - Tukey's procedure, two-way and repeated-measures ANOVA.
 - Statistical computing in R, graded work, measured workload and review by a qualified person.

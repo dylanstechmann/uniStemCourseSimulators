@@ -1,6 +1,6 @@
 # Agriculture, Construction and Closed-Loop Habitats scope crosswalk
 
-This crosswalk covers version 0.1.0, an eight-route partial survey grouped into six blocks. It was compiled with AI assistance on 2026-11-26 from the local readings and public official course-page titles/descriptions. It is an **agent-run comparison**, not scientific, engineering or owner review. Topic alignment establishes no equivalence, credit, endorsement or physical validation.
+This crosswalk covers version 0.4.1, a ten-route partial survey grouped into seven blocks. It was compiled with AI assistance on 2026-11-26 from the local readings and public official course-page titles/descriptions. It is an **agent-run comparison**, not scientific, engineering or owner review. Topic alignment establishes no equivalence, credit, endorsement or physical validation.
 
 ## Comparator boundaries
 
@@ -23,7 +23,9 @@ This crosswalk covers version 0.1.0, an eight-route partial survey grouped into 
 | Load paths and mechanics | [Lesson 5](modules/05-construction-load-paths-work-breakdown.md): **shallow** | Existing mechanics prerequisite supports conceptual force routing and equilibrium. Real member/foundation analysis, structural codes and physical validation are absent. |
 | WBS, dependencies, schedule and project control | Lesson 5 and [project](assignments/integrative-habitat-project-guide.md): **shallow** | MIT 1.040's planning and monitoring scope informs the comparator. Only deterministic finish-to-start and change-gate exercises are local; financing, OBS/CBS, uncertainty, earned value and disputes are deferred. |
 | Closed-loop habitat energy, water and outages | [Lesson 6](modules/06-closed-loop-habitat-balances.md): **covered as synthetic balance models** | NASA ECLSS is link-only context for real multidisciplinary subsystems. Air revitalization, water quality, fire, human factors, testing and life-support verification are not taught or claimed. |
-| Data audit and evidence independence | [Audit lab](labs/habitat-audit-lab.md): **covered for one synthetic CSV** | Per-row residuals, missing sensors and reused-template limitations are included. Statistical reliability estimation and physical sensor validation are deferred. |
+| Outage-budget arithmetic and power/energy limits | [Outage-budget lab](labs/habitat-outage-budget.md): **covered as a synthetic constant-load calculator exercise** | NASA ECLSS and MIT 1.040 remain link-only context. Reliability distributions, reserve-adequacy standards, load studies and emergency operations are absent. |
+| Data audit and evidence independence | [Audit lab](labs/habitat-audit-lab.md): **covered for two synthetic audit CSVs** | Per-row residuals, missing sensors and reused-template limitations are included. Statistical reliability estimation and physical sensor validation are deferred. |
+| Coupled sustainability and resource reserves | [Lesson 10](modules/07-closed-loop-sustainability-and-resource-reserves.md) and [replay lab](labs/sustainability-replay.md): **covered as synthetic reserve bookkeeping** | A shared energy budget serves water, food and spares requests in a declared order; reserves carry between intervals and explicit floors are checked. Sustainability, reserve adequacy, resource quality and real operating rules are absent. |
 | Integrative project evidence | [Optional guide](assignments/integrative-habitat-project-guide.md): **covered as zero-point paper/data rehearsal** | Five milestones integrate local boundaries only. No real build, field trial, professional review or operational handoff is supplied. |
 
 ## Link-only sources by block
@@ -33,9 +35,10 @@ This crosswalk covers version 0.1.0, an eight-route partial survey grouped into 
 | 1 | MIT 1.74 comparator; USDA NRCS Subpart T broader context; owner rural-florida-agriculture and iran-vertical-agriculture as linked personal explorations. No site data or design copied. |
 | 2 | USDA Subpart T and owner iran-vertical-agriculture link-only context. Every numerical fixture and timer example is newly invented. |
 | 3 | MIT 1.74, USDA Subpart T and both agricultural owner repositories link only. Local ledgers are synthetic and non-prescriptive. |
-| 4 | Zong 2017 DOI 10.1038/nbt.3811 / PMID 28244994; correction DOI 10.1038/s41587-025-02671-3 / PMID 40275090; Jin 2019 DOI 10.1126/science.aaw7166 / PMID 30819931. Existing `genetics-703`, `biochemistry` and MIT 1.74 records support prerequisites/context. No identifiers are inherited from `base-editing-evidence`. |
+| 4 | Zong 2017 DOI 10.1038/nbt.3811 / PMID 28244994; correction DOI 10.1038/s41587-025-02671-3 / PMID 40275090; Jin 2019 DOI 10.1126/science.aaw7166 / PMID 30819931. Existing `genetics-703`, `biochemistry` and MIT 1.74 records support prerequisites/context. The owner base-editing-evidence repository is linked only as hobby/learning evidence-appraisal context; no identifier, review memo, sequence or protocol is imported from it. |
 | 5 | MIT 1.040 and existing `mechanics` record link only; owner open-construction-equipment linked as a personal project without imported code, parameters or approval. |
-| 6 | NASA ECLSS, MIT 1.040 and owner habitat-resource-sandbox link only. The audit and rehearsal CSVs are original synthetic files. |
+| 6 | NASA ECLSS, MIT 1.040 and owner habitat-resource-sandbox link only. The audit, rehearsal, three-site comparison and outage-budget CSVs are original synthetic files. The outage-budget lab uses the shared constant-load calculator and adds power-limited and storage-exhaustion cases. The comparison adds interval stock carryover, distinct threshold clocks and a competing-recipient reconciliation. Its resource-accounting boundary draws on the water topic of MIT 1.74 class 3 and the review discipline of MIT 1.040. Physical reliability and site selection remain outside the exercise. |
+| 7 | NASA ECLSS, MIT 1.040 and owner habitat-resource-sandbox link only. The nine-row sustainability-replay CSV and the shared energy budget are original synthetic teaching constructions. The owner shared-bus exercise is a conceptual analogy for priority and shedding, not an imported model or result. Passing ledgers are not sustainability evidence. |
 
 ## Remaining gaps
 
@@ -44,4 +47,6 @@ This crosswalk covers version 0.1.0, an eight-route partial survey grouped into 
 - Operational plant-editing methods and independent expert assessment of molecular evidence.
 - Site-specific civil/structural/electrical engineering, detailed construction management, permitting and inspection.
 - Real ECLSS architecture, treatment quality, human factors, reliability analysis, emergency response and human-rated verification.
+- Outage reliability, reserve-adequacy and emergency-power engineering; the calculator is arithmetic bookkeeping only.
+- Real sustainability assessment, resource-quality and treatment performance, demand growth, environmental and economic analysis, and operational reserve procedures.
 - Qualified scientific/engineering review, measured workload, physical data collection and any graded assessment.

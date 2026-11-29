@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSES = ROOT / "content/courses"
-RESOLVED = ("#/course/", "#/bench/", "/api/v1/courses/", "https://", "http://", "mailto:")
+RESOLVED = ("#/course/", "#/bench/", "#/tools/", "/api/v1/courses/", "https://", "http://", "mailto:")
 BENCH_PROTOCOLS = ROOT / "content/bench/protocols"
 SOURCE_LINK = re.compile(r"(?<![!\\])\[([^\[\]\n]*)\]\(([^()\s]+)\)")
 CELL_BIOLOGY_PROVENANCE = {

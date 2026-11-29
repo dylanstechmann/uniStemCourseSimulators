@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "agriculture-construction-habitats",
   "title": "Agriculture, Construction and Closed-Loop Habitats (partial interdisciplinary survey)",
-  "description": "An eight-route, six-block partial survey joining agricultural site and resource boundaries, lighting and energy, water and control evidence, plant base-editing evidence, construction planning, closed-loop balances, a synthetic audit lab and an optional integrative project. It is unreviewed and formative-only, with no operational editing, construction or life-support instruction.",
+  "description": "A ten-route, seven-block partial survey joining agricultural site and resource boundaries, lighting and energy, water and control evidence, plant base-editing evidence, construction planning, closed-loop balances, synthetic audit, outage-budget and sustainability-reserve labs, and an optional integrative project. It is unreviewed and formative-only, with no operational editing, construction, sustainability or life-support instruction.",
   "domain": "Agricultural, construction and habitat systems",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.4.1",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,10 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "Original readings, synthetic datasets, worked examples, practice, retrieval cards and zero-point cases developed with substantial AI assistance on 2026-11-26. All third-party sources and owner repositories are link-only; no source content, code or data imported."
+      "Original readings, synthetic datasets, worked examples, practice, retrieval cards and zero-point cases developed with substantial AI assistance on 2026-11-26. All third-party sources and owner repositories are link-only; no source content, code or data imported.",
+      "Original CC BY 4.0 exercise developed with substantial AI assistance on 2026-11-28. Added a finite-stock extension to the habitat audit lab. Learners reconcile synthetic Earth, Moon and Mars water deliveries, calculate separate reserve-floor and unmet-demand clocks, compare no-import and no-spare branches, and account once for a shared reclaimed-water stream. No comparator or owner-project materials imported.",
+      "Original CC BY 4.0 exercise developed with substantial AI assistance on 2026-11-28. Added a constant-load outage-budget lab with six synthetic scenarios and a CSV, linked to the shared habitat outage calculator. Learners compute demand, delivered energy, unserved energy and remaining stored energy, including power-limited and storage-exhaustion cases. No comparator or owner-project materials imported.",
+      "Original CC BY 4.0 exercise developed with substantial AI assistance on 2026-11-29. Added a closed-loop sustainability and resource-reserve lesson and a nine-row synthetic replay lab coupling a shared energy budget to water, food and spares reserves. Learners apply a declared priority order, compute served and unserved requests, carry reserves, check explicit floors and report per-scenario results; passing ledgers are explicitly not sustainability evidence. No comparator or owner-project materials imported."
     ]
   },
   "prerequisites": {
@@ -265,11 +268,85 @@
       "course_outcome_ids": [
         "agriculture-construction-habitats-outcome-8"
       ]
+    },
+    {
+      "id": "agriculture-construction-habitats-9-objective-1",
+      "description": "Compute demand, delivered energy and unserved energy for a synthetic outage from load, duration, backup power and stored energy.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "agriculture-construction-habitats-outcome-6"
+      ]
+    },
+    {
+      "id": "agriculture-construction-habitats-9-objective-2",
+      "description": "Distinguish a power-limited shortfall from an energy-limited shortfall and determine when stored energy is exhausted before the interval ends.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "agriculture-construction-habitats-outcome-6"
+      ]
+    },
+    {
+      "id": "agriculture-construction-habitats-9-objective-3",
+      "description": "Evaluate outage-budget results against constant-load and no-recharge assumptions without making reliability, habitability or life-support claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "agriculture-construction-habitats-outcome-6"
+      ]
+    },
+    {
+      "id": "agriculture-construction-habitats-10-objective-1",
+      "description": "Reconcile coupled energy, water, food and spares reserves across linked intervals with explicit inputs, served requests and reserve floors.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "agriculture-construction-habitats-outcome-6"
+      ]
+    },
+    {
+      "id": "agriculture-construction-habitats-10-objective-2",
+      "description": "Apply a declared priority order and shared energy budget to compute served and unserved requests, including a reserve-floor crossing.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "agriculture-construction-habitats-outcome-6"
+      ]
+    },
+    {
+      "id": "agriculture-construction-habitats-10-objective-3",
+      "description": "Evaluate reserve-floor results descriptively per scenario without claiming sustainability, reliability, habitability or life-support performance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "agriculture-construction-habitats-outcome-6"
+      ]
+    },
+    {
+      "id": "agriculture-construction-habitats-11-objective-1",
+      "description": "Replay a coupled energy, water, food and spares ledger across linked intervals with carried reserves and explicit floors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "agriculture-construction-habitats-outcome-6",
+        "agriculture-construction-habitats-outcome-7"
+      ]
+    },
+    {
+      "id": "agriculture-construction-habitats-11-objective-2",
+      "description": "Compute served and unserved requests under a declared priority order and identify the first reserve-floor crossing in each scenario.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "agriculture-construction-habitats-outcome-6",
+        "agriculture-construction-habitats-outcome-7"
+      ]
+    },
+    {
+      "id": "agriculture-construction-habitats-11-objective-3",
+      "description": "Report results per scenario and explain why passing ledgers are not sustainability evidence.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "agriculture-construction-habitats-outcome-7"
+      ]
     }
   ],
   "duration": {
-    "instructional_weeks": 8,
-    "equivalent_structure": "A proposed, unmeasured eight-block sequence of eight lesson routes grouped into six thematic blocks. The audit and optional project sit with closed-loop integration in block six; this is a partial survey, not a reviewed or complete university course.",
+    "instructional_weeks": 9,
+    "equivalent_structure": "A proposed, unmeasured nine-block sequence of eleven lesson routes grouped into seven thematic blocks. The audit, outage-budget, sustainability-reserve lab and optional project sit with closed-loop integration in the final blocks; this is a partial survey, not a reviewed or complete university course.",
     "weeks": [
       {
         "week": 1,
@@ -333,12 +410,14 @@
       },
       {
         "week": 7,
-        "title": "Synthetic-data habitat audit lab",
+        "title": "Synthetic-data habitat audit and outage-budget labs",
         "lesson_ids": [
-          "agriculture-construction-habitats-7"
+          "agriculture-construction-habitats-7",
+          "agriculture-construction-habitats-9"
         ],
         "assessment_ids": [
-          "agriculture-construction-habitats-7-practice"
+          "agriculture-construction-habitats-7-practice",
+          "agriculture-construction-habitats-9-practice"
         ]
       },
       {
@@ -350,6 +429,18 @@
         "assessment_ids": [
           "agriculture-construction-habitats-project-rehearsal-practice",
           "agriculture-construction-habitats-integrative-project"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Closed-loop sustainability and resource reserves",
+        "lesson_ids": [
+          "agriculture-construction-habitats-10",
+          "agriculture-construction-habitats-11"
+        ],
+        "assessment_ids": [
+          "agriculture-construction-habitats-10-practice",
+          "agriculture-construction-habitats-11-practice"
         ]
       }
     ]
@@ -597,6 +688,30 @@
           ]
         },
         {
+          "id": "agriculture-construction-habitats-9",
+          "title": "Habitat outage-budget lab",
+          "reading": "labs/habitat-outage-budget.md",
+          "objectives": [
+            "agriculture-construction-habitats-9-objective-1",
+            "agriculture-construction-habitats-9-objective-2",
+            "agriculture-construction-habitats-9-objective-3"
+          ],
+          "worked_example": "For original synthetic row O02, a 0.50 kW load for 8 h needs 4.0 kWh. The 0.60 kW backup limit exceeds the load, so the 2.0 kWh store is drained in 4 h; delivered energy is 2.0 kWh, unserved energy is 2.0 kWh and remaining stored energy is 0 kWh. This is a bounded bookkeeping result, not a measured runtime or reliability claim.",
+          "question_ids": [
+            "agriculture-construction-habitats-9:o01-unserved-energy",
+            "agriculture-construction-habitats-9:o02-unserved-energy",
+            "agriculture-construction-habitats-9:o03-remaining-storage",
+            "agriculture-construction-habitats-9:power-versus-energy-limit",
+            "agriculture-construction-habitats-9:zero-unserved-boundary",
+            "agriculture-construction-habitats-9:calculator-assumptions"
+          ],
+          "card_ids": [
+            "agriculture-construction-habitats-9-card-1",
+            "agriculture-construction-habitats-9-card-2",
+            "agriculture-construction-habitats-9-card-3"
+          ]
+        },
+        {
           "id": "agriculture-construction-habitats-project-guide",
           "title": "Optional integrative project guide: bounded habitat evidence package",
           "reading": "assignments/integrative-habitat-project-guide.md",
@@ -618,6 +733,65 @@
             "agriculture-construction-habitats-8-card-1",
             "agriculture-construction-habitats-8-card-2",
             "agriculture-construction-habitats-8-card-3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agriculture-construction-habitats-module-7",
+      "title": "Closed-loop sustainability and resource reserves",
+      "source_ids": [
+        "mit-ocw-1-040-spring-2004",
+        "nasa-eclss",
+        "owner-habitat-resource-sandbox"
+      ],
+      "lessons": [
+        {
+          "id": "agriculture-construction-habitats-10",
+          "title": "Closed-loop sustainability and resource reserves",
+          "reading": "modules/07-closed-loop-sustainability-and-resource-reserves.md",
+          "objectives": [
+            "agriculture-construction-habitats-10-objective-1",
+            "agriculture-construction-habitats-10-objective-2",
+            "agriculture-construction-habitats-10-objective-3"
+          ],
+          "worked_example": "In synthetic S02, interval 2 starts at 1.0 kWh storage and receives 3.0 kWh, so 4.0 kWh is available. Serving 20 L water uses 2.0 kWh; the 4 kg food request is capped at 2.0 kg and two spares go unserved. Storage ends at 0 kWh, below the 3.0 kWh floor. The scenario later crosses the 15 L water floor at 9 L.",
+          "question_ids": [
+            "agriculture-construction-habitats-10:s01-i2-energy-end",
+            "agriculture-construction-habitats-10:s02-total-unserved",
+            "agriculture-construction-habitats-10:s02-i3-water-end",
+            "agriculture-construction-habitats-10:first-floor-crossing",
+            "agriculture-construction-habitats-10:model-assumptions",
+            "agriculture-construction-habitats-10:sustainability-boundary"
+          ],
+          "card_ids": [
+            "agriculture-construction-habitats-10-card-1",
+            "agriculture-construction-habitats-10-card-2",
+            "agriculture-construction-habitats-10-card-3"
+          ]
+        },
+        {
+          "id": "agriculture-construction-habitats-11",
+          "title": "Sustainability replay lab: coupled reserves under a shared energy budget",
+          "reading": "labs/sustainability-replay.md",
+          "objectives": [
+            "agriculture-construction-habitats-11-objective-1",
+            "agriculture-construction-habitats-11-objective-2",
+            "agriculture-construction-habitats-11-objective-3"
+          ],
+          "worked_example": "S02 interval 2 serves 2.0 kg food and leaves 2.0 spare units unserved after water takes 2.0 kWh of the 4.0 kWh available. The scenario total unserved is 5.0 kWh-equivalent; S02 interval 3 ends water at 9 L, below the 15 L floor. These are descriptive synthetic results, not sustainability evidence.",
+          "question_ids": [
+            "agriculture-construction-habitats-11:s02-i2-food-served",
+            "agriculture-construction-habitats-11:s02-i2-spares-unserved",
+            "agriculture-construction-habitats-11:s01-i3-storage-end",
+            "agriculture-construction-habitats-11:scenario-floor-summary",
+            "agriculture-construction-habitats-11:reporting-practices",
+            "agriculture-construction-habitats-11:passing-ledger-boundary"
+          ],
+          "card_ids": [
+            "agriculture-construction-habitats-11-card-1",
+            "agriculture-construction-habitats-11-card-2",
+            "agriculture-construction-habitats-11-card-3"
           ]
         }
       ]
@@ -779,6 +953,28 @@
       "points": 7
     },
     {
+      "id": "agriculture-construction-habitats-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: Habitat outage-budget lab",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "agriculture-construction-habitats-9-objective-1",
+        "agriculture-construction-habitats-9-objective-2",
+        "agriculture-construction-habitats-9-objective-3",
+        "agriculture-construction-habitats-outcome-6"
+      ],
+      "question_ids": [
+        "agriculture-construction-habitats-9:o01-unserved-energy",
+        "agriculture-construction-habitats-9:o02-unserved-energy",
+        "agriculture-construction-habitats-9:o03-remaining-storage",
+        "agriculture-construction-habitats-9:power-versus-energy-limit",
+        "agriculture-construction-habitats-9:zero-unserved-boundary",
+        "agriculture-construction-habitats-9:calculator-assumptions"
+      ],
+      "points": 7
+    },
+    {
       "id": "agriculture-construction-habitats-project-rehearsal-practice",
       "type": "practice",
       "mode": "practice",
@@ -809,6 +1005,51 @@
       "objective_ids": [],
       "question_ids": [],
       "points": 0
+    },
+    {
+      "id": "agriculture-construction-habitats-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: Closed-loop sustainability and resource reserves",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "agriculture-construction-habitats-10-objective-1",
+        "agriculture-construction-habitats-10-objective-2",
+        "agriculture-construction-habitats-10-objective-3",
+        "agriculture-construction-habitats-outcome-6"
+      ],
+      "question_ids": [
+        "agriculture-construction-habitats-10:s01-i2-energy-end",
+        "agriculture-construction-habitats-10:s02-total-unserved",
+        "agriculture-construction-habitats-10:s02-i3-water-end",
+        "agriculture-construction-habitats-10:first-floor-crossing",
+        "agriculture-construction-habitats-10:model-assumptions",
+        "agriculture-construction-habitats-10:sustainability-boundary"
+      ],
+      "points": 7
+    },
+    {
+      "id": "agriculture-construction-habitats-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: Sustainability replay lab",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "agriculture-construction-habitats-11-objective-1",
+        "agriculture-construction-habitats-11-objective-2",
+        "agriculture-construction-habitats-11-objective-3",
+        "agriculture-construction-habitats-outcome-6",
+        "agriculture-construction-habitats-outcome-7"
+      ],
+      "question_ids": [
+        "agriculture-construction-habitats-11:s02-i2-food-served",
+        "agriculture-construction-habitats-11:s02-i2-spares-unserved",
+        "agriculture-construction-habitats-11:s01-i3-storage-end",
+        "agriculture-construction-habitats-11:scenario-floor-summary",
+        "agriculture-construction-habitats-11:reporting-practices",
+        "agriculture-construction-habitats-11:passing-ledger-boundary"
+      ],
+      "points": 7
     }
   ],
   "grading_policy": {
@@ -826,7 +1067,10 @@
   "syllabus": "syllabus.md",
   "learner_resources": [
     "labs/habitat-audit.csv",
-    "assignments/habitat-project-rehearsal.csv"
+    "assignments/habitat-project-rehearsal.csv",
+    "labs/site-comparison.csv",
+    "labs/habitat-outage-budget.csv",
+    "labs/sustainability-replay.csv"
   ],
   "review": {
     "status": "unreviewed",
@@ -849,24 +1093,47 @@
       "version": "0.1.0",
       "date": "2026-11-26",
       "summary": "New partial, unreviewed, formative-only interdisciplinary survey: eight routes in six blocks, eight original substantive readings, 48 public practice items worth 56 points, 24 retrieval cards, two original synthetic CSVs, one zero-point integrative case and five zero-point project milestones. All third-party sources and owner repositories are link-only. No operational plant editing, nutrient recipe, real construction or life-support instruction is supplied."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-11-28",
+      "summary": "Added a finite-stock extension to the habitat audit lab. Learners reconcile synthetic Earth, Moon and Mars water deliveries, calculate separate reserve-floor and unmet-demand clocks, compare no-import and no-spare branches, and account once for a shared reclaimed-water stream."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-11-28",
+      "summary": "Added an original zero-point outage-budget lab and six-scenario synthetic CSV using the shared habitat outage calculator. Lesson 9 adds three objectives, six formative items, three retrieval cards and a practice route; the module links the calculator and states its constant-load, no-recharge, electricity-only boundaries."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-11-29",
+      "summary": "Added a closed-loop sustainability and resource-reserve lesson and a nine-row synthetic replay lab. A shared energy budget serves water, food and spares requests in a declared priority order; reserves carry between intervals and explicit floors are checked. Scenario S02 crosses an energy floor early and a water floor later, while S01 and S03 stay above every floor. The lesson and lab report per scenario, reject pooled inference from linked rows and state that passing ledgers are not sustainability evidence. The package remains partial, unreviewed and formative-only."
+    },
+    {
+      "version": "0.4.1",
+      "date": "2026-11-29",
+      "summary": "Corrected the sustainability replay regression so the S02 unserved comparison is weighted by the declared water, food and spares coefficients instead of adding unlike units directly. The weighted S02 total remains 5.0 kWh-equivalent because no S02 water request is unserved; the lesson, lab, answer keys, counts and claims are unchanged. The package remains partial, unreviewed and formative-only."
     }
   ],
   "limitations": [
-    "This eight-route, six-block package is a partial interdisciplinary survey, not a complete or measured university course. It is unreviewed and formative-only; no competency, credit, qualification or institutional authorization is established.",
+    "This nine-route, six-block package is a partial interdisciplinary survey, not a complete or measured university course. It is unreviewed and formative-only; no competency, credit, qualification or institutional authorization is established.",
     "All scenarios, site values, plant counts, structural models, resource balances and CSV rows are original synthetic teaching data. Arithmetic closure is not physical validation, field performance, safety, habitability or life-support evidence.",
     "Plant DNA editing is one evidence-literacy component only. The package supplies no guide/target design, delivery or regeneration procedure, sequence, operational parameter or laboratory protocol.",
     "Water and material inventories teach conservation accounting only; no nutrient formulation, concentration target or dosing recipe is provided. Sensor and control examples do not authorize autonomous operation.",
     "Construction content is limited to conceptual load paths, work breakdown, dependencies and human review gates. It supplies no site-specific engineering, member design, physical work instructions or inspection approval.",
-    "Habitat energy and water exercises are bounded spreadsheet models. They make no human-rating, life-support, environmental-safety, self-sufficiency or emergency-performance claim.",
+    "Habitat energy and water exercises, including the outage-budget calculator's constant-load, no-recharge, electricity-only model, are bounded spreadsheet calculations. They make no human-rating, life-support, environmental-safety, reliability, self-sufficiency or emergency-performance claim.",
     "Synthetic audit rows may share scenario templates and are not independent replicates. Findings are reported per scenario without pooled reliability intervals or real-world causal inference.",
-    "Of the 24 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions.",
-    "Third-party publications, official web materials and the four owner repositories are link-only. No third-party or owner-repository prose, figure, table, code, dataset or operational design is imported, and no endorsement or qualified review is implied."
+    "Of the 33 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions.",
+    "Third-party publications, official web materials and the four owner repositories are link-only. No third-party or owner-repository prose, figure, table, code, dataset or operational design is imported, and no endorsement or qualified review is implied.",
+    "The sustainability-reserve lesson and lab are synthetic bookkeeping under a shared energy budget. Passing ledgers, zero unserved requests and reserves above declared floors are not sustainability, self-sufficiency, resilience, reserve-adequacy, habitability or life-support evidence. The nine interval rows are linked by carried reserves and reuse arithmetic templates; they are not independent replicates."
   ],
   "intentionally_omitted": [
     "Guide/target design, editing delivery and regeneration steps, laboratory protocols and sequence-level exercises.",
     "Nutrient formulations, dosing recipes and crop-specific operating prescriptions.",
     "Real construction instructions, member sizing, site-specific structural calculations and physical-work authorization.",
     "Human-rated habitat design, life-support certification, medical or emergency guidance and claims of safe occupancy.",
-    "Graded assessment, measured workload, qualified review, field trials and independently collected physical data."
+    "Graded assessment, measured workload, qualified review, field trials and independently collected physical data.",
+    "Outage reliability distributions, reserve-adequacy standards, load-duration modelling and emergency operating procedures.",
+    "Real sustainability assessment, reserve-adequacy standards, resource-quality and treatment performance, demand growth, environmental and economic analysis, and operational reserve procedures."
   ]
 }

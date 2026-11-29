@@ -43,7 +43,7 @@ const lessons = [
     id: `${courseId}-7`,
     title: "Synthetic-data habitat audit lab",
     evidence: "habitat-audit.csv",
-    resources: ["labs/habitat-audit.csv"],
+    resources: ["labs/habitat-audit.csv", "labs/site-comparison.csv"],
   },
   {
     id: `${courseId}-project-guide`,

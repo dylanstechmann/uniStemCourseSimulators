@@ -7328,6 +7328,783 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "statistics-28:log-likelihood-start",
+      "type": "numeric",
+      "prompt": "For the six-row organoid table in lesson 28, what is the logistic log-likelihood at β₀ = β₁ = 0? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-28-objective-1"
+      ],
+      "solution_spec": {
+        "answer": -4.16,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recompute from the displayed raw values and keep full precision until the final rounding.",
+        "solution": "Every row has p = 1/2, so ℓ = 6 log(1/2) = −4.158883…, reported as −4.16.",
+        "lesson_ids": [
+          "statistics-28"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-28:probability-from-logit",
+      "type": "numeric",
+      "prompt": "A synthetic monitoring record has linear predictor η = 0.25. What probability does the logistic link give? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-28-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.562,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recompute from the displayed raw values and keep full precision until the final rounding.",
+        "solution": "p = 1/(1 + e^(−0.25)) = 0.562176…, reported as 0.562.",
+        "lesson_ids": [
+          "statistics-28"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-28:odds-from-probability",
+      "type": "numeric",
+      "prompt": "A modeled binary outcome has probability p = 0.80. What are its odds p/(1 − p)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-28-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4,
+        "unit": "",
+        "tolerance": 0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recompute from the displayed raw values and keep full precision until the final rounding.",
+        "solution": "Odds = 0.80/0.20 = 4.",
+        "lesson_ids": [
+          "statistics-28"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-28:score-slope",
+      "type": "numeric",
+      "prompt": "Using the six raw rows in lesson 28 at β₀ = β₁ = 0, what is the predictor component of the score, U₁ = Σxᵢ(yᵢ − pᵢ)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-28-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1,
+        "unit": "",
+        "tolerance": 0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recompute from the displayed raw values and keep full precision until the final rounding.",
+        "solution": "Σxᵢyᵢ = 3 and Σxᵢ = 4, so U₁ = 3 − 4/2 = 1.",
+        "lesson_ids": [
+          "statistics-28"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-28:hessian-xx",
+      "type": "numeric",
+      "prompt": "For the same six rows at the zero starting point, what is the predictor–predictor Hessian entry H₁₁ = −Σxᵢ²pᵢ(1 − pᵢ)? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-28-objective-2"
+      ],
+      "solution_spec": {
+        "answer": -2.5,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recompute from the displayed raw values and keep full precision until the final rounding.",
+        "solution": "Σxᵢ² = 10 and each pᵢ(1 − pᵢ) = 1/4, so H₁₁ = −10/4 = −2.50.",
+        "lesson_ids": [
+          "statistics-28"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-28:newton-intercept",
+      "type": "numeric",
+      "prompt": "Compute the first Newton update from the lesson’s raw six-row table. What is the updated intercept β₀⁽¹⁾? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-28-objective-2"
+      ],
+      "solution_spec": {
+        "answer": -0.364,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recompute from the displayed raw values and keep full precision until the final rounding.",
+        "solution": "β⁽¹⁾ = (I⁽⁰⁾)⁻¹(0,1)ᵀ, so β₀⁽¹⁾ = −1/2.75 = −0.363636…, reported as −0.364.",
+        "lesson_ids": [
+          "statistics-28"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-28:newton-slope",
+      "type": "numeric",
+      "prompt": "For the same Newton update, what is β₁⁽¹⁾? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-28-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.545,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recompute from the displayed raw values and keep full precision until the final rounding.",
+        "solution": "β₁⁽¹⁾ = 1.5/2.75 = 0.545454…, reported as 0.545.",
+        "lesson_ids": [
+          "statistics-28"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-28:newton-log-likelihood",
+      "type": "numeric",
+      "prompt": "Using the raw six-row table and the unrounded updated coefficients β₀⁽¹⁾ = −1/2.75 and β₁⁽¹⁾ = 1.5/2.75, what is the new log-likelihood? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-28-objective-2"
+      ],
+      "solution_spec": {
+        "answer": -3.88,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recompute from the displayed raw values and keep full precision until the final rounding.",
+        "solution": "Recompute ηᵢ and pᵢ for all six rows; Σ[yᵢηᵢ − log(1 + e^ηᵢ)] = −3.879781…, reported as −3.88.",
+        "lesson_ids": [
+          "statistics-28"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-28:one-unit-odds-ratio",
+      "type": "numeric",
+      "prompt": "Using the unrounded one-step slope β₁ = 1.5/2.75, what is the odds ratio for a one-unit increase in x? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-28-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.73,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recompute from the displayed raw values and keep full precision until the final rounding.",
+        "solution": "OR = exp(1.5/2.75) = 1.725392…, reported as 1.73.",
+        "lesson_ids": [
+          "statistics-28"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-28:predictor-scale",
+      "type": "single_choice",
+      "prompt": "At the one-step slope in lesson 28, which statement about a two-unit increase in x is correct?",
+      "options": [
+        "It multiplies odds by exp(β₁)/2.",
+        "It multiplies odds by exp(2β₁) ≈ 2.977.",
+        "It multiplies probability by 2 exactly.",
+        "It subtracts 2β₁ from the log-odds."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistics-28-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Identify what the stated model and sampling design can support.",
+        "solution": "A two-unit increase adds 2β₁ to log-odds and multiplies odds by exp(2β₁), not probability by two.",
+        "lesson_ids": [
+          "statistics-28"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-28:design-interpretation",
+      "type": "single_choice",
+      "prompt": "Which interpretation of a synthetic observational case-control logistic fit is most defensible?",
+      "options": [
+        "The intercept always gives population prevalence and the slope proves causation.",
+        "The slope is a risk ratio and case-control sampling has no effect on interpretation.",
+        "Under stated assumptions, a slope can summarize an odds association; the unadjusted intercept does not estimate population prevalence when case/control sampling fractions are chosen, and association alone is not causation.",
+        "A nonzero coefficient makes the binary outcome deterministic."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistics-28-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2
+      },
+      "feedback": {
+        "hint": "Identify what the stated model and sampling design can support.",
+        "solution": "Chosen case/control sampling can shift the intercept; odds association, population absolute risk and causal effect are distinct claims.",
+        "lesson_ids": [
+          "statistics-28"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-28:separation",
+      "type": "single_choice",
+      "prompt": "Four independent synthetic records are (x,y) = (0,0), (0,0), (1,1), (1,1). What happens to an intercept-plus-slope logistic MLE?",
+      "options": [
+        "The unique MLE is β₀ = β₁ = 0.",
+        "The slope MLE is exactly one and proves a large causal effect.",
+        "The likelihood is identically zero for every finite coefficient pair.",
+        "No finite maximizer exists: the likelihood approaches its supremum as separation drives fitted probabilities toward zero and one."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistics-28-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3
+      },
+      "feedback": {
+        "hint": "Identify what the stated model and sampling design can support.",
+        "solution": "Complete separation gives a limiting supremum rather than a finite MLE; large coefficients or warnings require investigation, not causal interpretation.",
+        "lesson_ids": [
+          "statistics-28"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-29:auc",
+      "type": "numeric",
+      "prompt": "For the eight raw Research Desk rows in lesson 29, what is empirical AUC using the stated ROC trapezoids and half credit for ties? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-29-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.719,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recompute from the displayed raw values and keep full precision until the final rounding.",
+        "solution": "The ROC area and exhaustive pair calculation both give 23/32 = 0.71875, reported as 0.719.",
+        "lesson_ids": [
+          "statistics-29"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-29:pair-credit",
+      "type": "numeric",
+      "prompt": "For the same eight rows, what is the total concordance credit over all 16 positive/negative pairs, with 1 for concordant, 0 for discordant and 1/2 for a tie? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-29-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 11.5,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recompute from the displayed raw values and keep full precision until the final rounding.",
+        "solution": "Positive-score row credits are 4 + 3.5 + 2.5 + 1.5 = 11.5 across 16 pairs.",
+        "lesson_ids": [
+          "statistics-29"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-29:reversed-auc",
+      "type": "numeric",
+      "prompt": "If every score in the lesson-29 table is negated and larger negated scores are still called higher, what is AUC? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-29-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.281,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recompute from the displayed raw values and keep full precision until the final rounding.",
+        "solution": "Reversal swaps concordant and discordant pairs but retains ties, so AUC = 1 − 23/32 = 9/32 = 0.28125, reported as 0.281.",
+        "lesson_ids": [
+          "statistics-29"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-29:tpr-at-0-8",
+      "type": "numeric",
+      "prompt": "Using predict-positive when s ≥ 0.8 in the lesson-29 table, what is the true-positive rate? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-29-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.5,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recompute from the displayed raw values and keep full precision until the final rounding.",
+        "solution": "Two of four positives have scores at least 0.8, so TPR = 2/4 = 0.500.",
+        "lesson_ids": [
+          "statistics-29"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-29:fpr-at-0-8",
+      "type": "numeric",
+      "prompt": "Using predict-positive when s ≥ 0.8 in the lesson-29 table, what is the false-positive rate? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-29-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.25,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recompute from the displayed raw values and keep full precision until the final rounding.",
+        "solution": "One of four negatives has score at least 0.8, so FPR = 1/4 = 0.250.",
+        "lesson_ids": [
+          "statistics-29"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-29:ppv-at-0-8",
+      "type": "numeric",
+      "prompt": "At the same 0.8 threshold, what is positive predictive value TP/(TP + FP)? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-29-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.667,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recompute from the displayed raw values and keep full precision until the final rounding.",
+        "solution": "TP = 2 and FP = 1, so PPV = 2/3 = 0.666666…, reported as 0.667. This is not AUC.",
+        "lesson_ids": [
+          "statistics-29"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-29:tie-convention",
+      "type": "single_choice",
+      "prompt": "Scores 0.8 occur for one positive and one negative in the ROC table. Under the lesson convention, how are they handled?",
+      "options": [
+        "Both enter together at t = 0.8, producing one new ROC vertex; pair AUC gives their cross-class pair half credit.",
+        "The positive is always placed first, creating an extra vertical segment and changing AUC.",
+        "The negative is always discarded from ROC but retained for AUC.",
+        "The threshold is changed separately for each row until accuracy is largest."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistics-29-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Identify what the stated model and sampling design can support.",
+        "solution": "A distinct-score threshold includes every tied unit together, and cross-class ties receive half credit in pair concordance.",
+        "lesson_ids": [
+          "statistics-29"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-29:discrimination-calibration",
+      "type": "single_choice",
+      "prompt": "Every score is replaced by a strictly increasing transformation while labels stay fixed. Which statement is correct?",
+      "options": [
+        "AUC must increase because the transformed model is more calibrated.",
+        "ROC ordering and AUC stay unchanged, but calibration and a fixed numeric threshold need not stay unchanged.",
+        "PPV at the same numeric threshold must stay unchanged.",
+        "The transformed scores prove that the model predicts actual event frequencies."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistics-29-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Identify what the stated model and sampling design can support.",
+        "solution": "Strictly increasing transformations preserve ranking and ties; they do not establish probability calibration or preserve a fixed numeric cutoff.",
+        "lesson_ids": [
+          "statistics-29"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-29:threshold-decision",
+      "type": "single_choice",
+      "prompt": "Why does a high empirical AUC not by itself choose a decision threshold?",
+      "options": [
+        "Any ROC point has identical TPR and FPR.",
+        "AUC always determines prevalence and the best PPV.",
+        "Threshold choice also depends on the operating goal, class mix, predictive values and costs of different errors.",
+        "The highest-AUC model must be perfectly calibrated."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistics-29-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2
+      },
+      "feedback": {
+        "hint": "Identify what the stated model and sampling design can support.",
+        "solution": "AUC summarizes ranking across thresholds; a specific decision needs an operating objective and population-specific consequences.",
+        "lesson_ids": [
+          "statistics-29"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-29:held-out-separation",
+      "type": "single_choice",
+      "prompt": "Several models and thresholds are compared on development data, and the best rule is frozen. Which final evaluation is appropriate?",
+      "options": [
+        "Select whichever threshold maximizes held-out accuracy and report it as untouched evaluation.",
+        "Use the development AUC as the final threshold-specific result.",
+        "Move individual frames between development and held-out sets until their distributions match.",
+        "Evaluate the frozen rule on held-out independent units not used for selection; if those results change the rule, obtain a new independent final evaluation."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistics-29-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3
+      },
+      "feedback": {
+        "hint": "Identify what the stated model and sampling design can support.",
+        "solution": "Selection and final evaluation must be separated; consulting held-out results to revise the rule turns them into selection data.",
+        "lesson_ids": [
+          "statistics-29"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-29:grouped-units",
+      "type": "single_choice",
+      "prompt": "A drone exercise has many frames per flight. Flight-level generalization is the target. What is the appropriate split?",
+      "options": [
+        "Keep each flight entirely in development or final evaluation, and report flights—not frames—as the independent groups.",
+        "Randomly split frames so every flight appears on both sides.",
+        "Treat every frame as independent because its row identifier is unique.",
+        "Use only the highest-scoring frame from each flight in both sets."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistics-29-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Identify what the stated model and sampling design can support.",
+        "solution": "Disjoint flight groups prevent shared-flight leakage and match the stated unit of generalization.",
+        "lesson_ids": [
+          "statistics-29"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-29:scenario-transfer",
+      "type": "single_choice",
+      "prompt": "A synthetic organoid score has a favorable held-out AUC in one teaching scenario. What conclusion is supported?",
+      "options": [
+        "The same threshold and PPV are guaranteed at every site.",
+        "The result describes discrimination in that scenario; transfer to another instrument, prevalence, donor mix or future setting requires new evaluation.",
+        "The score is clinically validated.",
+        "The model will have identical calibration in every future scenario."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistics-29-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Identify what the stated model and sampling design can support.",
+        "solution": "Held-out evaluation is bounded by its units and scenario; AUC does not establish transportability or clinical validity.",
+        "lesson_ids": [
+          "statistics-29"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
+        ]
+      }
     }
   ]
 }

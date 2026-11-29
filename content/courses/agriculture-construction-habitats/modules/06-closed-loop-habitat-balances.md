@@ -40,6 +40,14 @@ An outage balance first names which loads are considered critical and why. Light
 
 A robust report separates at least three questions: Does power suffice at each moment? Does energy suffice over the interval? Do temperature, water and other conditions remain within evidence-based limits? This course addresses only simplified versions of the first two and cannot answer the third for a real habitat.
 
+## Outage-budget practice with a bounded calculator
+
+The [habitat outage budget lab](../labs/habitat-outage-budget.md) turns this arithmetic into six invented scenarios with a downloadable CSV. The linked [habitat outage calculator](#/tools/habitat-outage) uses a constant critical load, a backup power limit, an outage duration and a usable stored-energy amount. It reports demand, delivered energy, unserved energy and remaining stored energy.
+
+The distinction between power and energy is the point of the exercise. A source whose power limit is below the load can leave demand unserved while stored energy remains, because the store cannot be drained faster than the limit. Conversely, a source whose power limit exceeds the load can serve the full load until the store is exhausted. The lab includes both a power-limited case and a case where storage runs out before the outage ends.
+
+These are synthetic bookkeeping results under declared assumptions: constant load, partial service allowed, no recharge during the interval, usable energy already net of reserves and losses, and electricity only. They are not measurements, reliability estimates, reserve-adequacy findings, sustainability assessments, life-support performance evidence or habitability claims. A zero unserved result means only that the declared inputs satisfy this arithmetic. The lab reports each scenario separately and does not pool the reused templates into an interval or failure-rate estimate.
+
 ## Common mistakes
 
 - Equating a recovery percentage with quality, autonomy or life-support performance.

@@ -236,3 +236,16 @@ Chemical Process Design & Scale-Up 0.1.0 adds original AI-assisted design basis/
 - The owner’s [open-perfusion-rig](https://github.com/dylanstechmann/open-perfusion-rig), [perfusion-calibration-lab](https://github.com/dylanstechmann/perfusion-calibration-lab), [habitat-resource-sandbox](https://github.com/dylanstechmann/habitat-resource-sandbox) and [rural-florida-agriculture](https://github.com/dylanstechmann/rural-florida-agriculture) repositories are personal hobby and learning projects, linked only for model/measurement, independent-run, resource-ledger and scenario-governance context. No code or artifacts are copied and no owner review or validation is implied.
 
 The package and two CSVs are original CC BY 4.0 with disclosed AI assistance. Sources are link-only in this package and establish no university equivalence, endorsement, physical validation, engineering/safety/inspection/quality/regulatory review or release authority. See `content/courses/chemical-process-design-scale-up/scope-crosswalk.md` and `source-map.json`.
+
+## Owner repository link-only cross-links (2026-11-29)
+
+The following owner repositories are personal hobby and learning projects. They are registered as link-only references in `content/sources/registry.json`, with `imported_assets: []`, and are cited only for context in the named courses/modules. No repository prose, code, CAD, protocol, sequence, profile, dataset, parameter, clinical claim or validation result is copied, and no owner review or endorsement is implied.
+
+- [regen-workbench](https://github.com/dylanstechmann/regen-workbench) — geroscience regenerative-evidence context (`geroscience-module-12`).
+- [bioprinting-workbench](https://github.com/dylanstechmann/bioprinting-workbench) — biomaterials scaffold-fabrication and bioreactors bioprinting-evidence context (`biomaterials-module-6`, `bioreactors-module-2`).
+- [organoid-phenotyping](https://github.com/dylanstechmann/organoid-phenotyping) — bioreactors phenotyping and measurement-evidence context (`bioreactors-module-7`).
+- [organoid-oxygen-lab](https://github.com/dylanstechmann/organoid-oxygen-lab) — bioreactors synthetic oxygen-profile handoff context (`bioreactors-module-2`).
+- [base-editing-evidence](https://github.com/dylanstechmann/base-editing-evidence) — genetics targeting-evidence and agriculture/habitat plant base-editing evidence-appraisal context (`genetics-module-26`, `agriculture-construction-habitats-module-4`).
+- [artificial-womb-models](https://github.com/dylanstechmann/artificial-womb-models) — geroscience developmental and artificial-womb evidence context (`geroscience-module-3`).
+
+Linking does not import source rights, establish qualified review, physical validation, clinical translation, endorsement or release authority.

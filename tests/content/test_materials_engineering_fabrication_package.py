@@ -200,7 +200,7 @@ def test_verified_comparator_reused_and_owner_source_links():
         source = REGISTRY[sid]
         assert source["url"] == url and source["reuse_mode"] in {"link-only-comparator", "link-only-reference"}
         assert source["permissions"] == {"linking": True, "quotation": False, "adaptation": False, "redistribution": False}
-        expected_courses = [CID, "chemical-process-design-scale-up"] if sid in {"mit-ocw-3-032-fall-2007-syllabus", "nist-sematech-process-monitoring-control"} else [CID]
+        expected_courses = [CID, "chemical-process-design-scale-up"] if sid in {"mit-ocw-3-032-fall-2007-syllabus", "nist-sematech-process-monitoring-control"} else ([CID, "robotics"] if sid == "owner-machine-cad-agent" else [CID])
         assert source["mapped_courses"] == expected_courses and source["imported_assets"] == []
         assert source["accessed_at"] == "2026-11-26"
     reused = {
@@ -217,7 +217,7 @@ def test_verified_comparator_reused_and_owner_source_links():
     for sid, repo in [("owner-machine-cad-agent", "machine-cad-agent"), ("owner-diaper-changing-machines", "diaper-changing-machines")]:
         source = REGISTRY[sid]
         assert source["url"] == f"https://github.com/dylanstechmann/{repo}"
-        expected_courses = [CID, "chemical-process-design-scale-up"] if sid in {"mit-ocw-3-032-fall-2007-syllabus", "nist-sematech-process-monitoring-control"} else [CID]
+        expected_courses = [CID, "chemical-process-design-scale-up"] if sid in {"mit-ocw-3-032-fall-2007-syllabus", "nist-sematech-process-monitoring-control"} else ([CID, "robotics"] if sid == "owner-machine-cad-agent" else [CID])
         assert source["mapped_courses"] == expected_courses and source["imported_assets"] == []
     mapping = json.loads((COURSE / "source-map.json").read_text())
     assert len(mapping["modules"]) == 6 and all(m["original_content"] for m in mapping["modules"])

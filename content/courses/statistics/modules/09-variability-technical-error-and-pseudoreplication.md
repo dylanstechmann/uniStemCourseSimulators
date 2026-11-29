@@ -56,6 +56,26 @@ The question to ask is which variance term dominates. When σ_b is large relativ
 - Wells in one plate, images from one well and sections from one animal are nested; analyzing them as independent inflates confidence.
 - The right analysis averages within units first (or uses a model that includes the unit as a random effect) and carries the number of units into the inference.
 
+## Extension: paired summaries with unequal coverage
+
+A team compares two image-analysis methods on archived calibration objects. The objects are the units for this question. Multiple frames of one object are repeated readings, and the same frames within each object are to be used for both methods. Every number in this exercise is invented. The study asks how the two algorithms differ on these records.
+
+Suppose the predeclared list has three objects. The table gives the means over matched frames in each object. Object C has baseline frames but no usable comparison frames, so there is no within-object mean difference for that object.
+
+| Object | Matched frames | Mean A on matched frames | Mean B on matched frames |
+| --- | ---: | ---: | ---: |
+| A | 9 | 10 | 15 |
+| B | 1 | 10 | 9 |
+| C | 0 | unavailable | unavailable |
+
+Declare the estimand before choosing weights. The descriptive mean of the observed object differences is (5 − 1)/2 = **2 score units**, with paired coverage **2 of 3 objects**. The mean difference per matched frame is (9 × 5 − 1)/10 = **4.4 score units** over 10 matched frames. The per-frame number gives more weight to A. It answers a frame-weighted question and carries no evidence of ten independent objects. Neither summary tells you C's paired difference.
+
+Suppose a recovered comparison for C supplies two matched frames with means 12 for A and 6 for B. Recompute both summaries, coverage and the frame denominator. The complete-object mean changes to (5 − 1 − 6)/3 = **−2/3 score units**, and matched-frame coverage is now 12 frames across **3 of 3 objects**. The frame-weighted mean is (45 − 1 − 12)/12 = **8/3 score units**. The different signs arise from different weights. The sign change in the object mean also shows why incomplete coverage must travel with the first number. The exercise does not specify a sampling process, so a population interval is outside the data given.
+
+For a handoff, name the unit, the planned and covered denominators, the match key, the missing reason and how each average weights the data. When reviewing an evidence catalog, distinguish absence of a catalog row from a source that explicitly reports an absent result. In a replay panel, pair scenarios by their declared shared template and report the per-scenario differences, preserving the limited scope of the comparison. The [habitat audit lab](../../agriculture-construction-habitats/labs/habitat-audit-lab.md) gives a separate exercise on units that share a fixture. The standard-error model above remains a balanced repeated-measures derivation. This extension develops descriptive reporting for an unequal, incomplete table.
+
+[MIT OCW 18.05, Spring 2022](https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/calendar/) supplies a comparison for sampling and inference. This worked table and the coverage exercise are original. They cover descriptive estimates with stated weights, while the comparator includes a broader inference sequence.
+
 ## Common mistakes
 
 - Counting technical replicates as biological replicates.

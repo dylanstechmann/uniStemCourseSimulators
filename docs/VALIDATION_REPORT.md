@@ -6943,3 +6943,64 @@ Final canonical identities, each recomputed with `PYTHONDONTWRITEBYTECODE=1 .ven
 | `chemical-process-design-scale-up` | 0.1.0 | 17 | 260,105 | `ca0d476a968e5b9a30c6a0be6ce11a9c5ae6583267cd9014ba2d785fc16665ee` | `04a87213a7da06c9be9036504e65f99453d667b03406248d8483b85c95727972` |
 
 No dependency was installed or updated, no audit fix was run, and no commit, push or sibling-repository edit occurred. The pre-existing `implementation_plan.md` modification, untracked `.local/`, lockfile and all other dirty/untracked state were preserved. These final software/content checks do not close the qualified scientific, engineering, accessibility, workload or release reviews listed above.
+
+
+## Statistics 0.9.0 logistic/ROC and Bioreactors correction (2026-11-28)
+
+| Actual command/check | Result |
+| --- | --- |
+| `.venv/bin/python -B -m pytest -q tests/content/test_statistics_logistic_and_roc_lessons.py tests/content/test_bioreactors_oxygen_budget_extension.py` | Initial implementation check: **34 passed, 3 failed**; after test-only fixes for nested `pytest.approx`, stable extreme-logistic evaluation and module lookup: **37 passed**. |
+| `.venv/bin/python -B -m pytest -q tests/content/test_statistics_*.py tests/content/test_new_geroscience_and_statistics_lessons.py tests/content/test_bioreactors_*.py` | Final bounded run: **655 passed**. An earlier run was **653 passed, 1 failed** because the prose correction changed the Bioreactors archive; its current digest was regenerated and the focused rerun passed **9 tests** before the clean final run. |
+| `.venv/bin/python -B tools/validate_content.py --json` | PASS: **33 courses, 729 lessons, 4,319 questions, 2,464 cards, 201 cases; zero errors and zero warnings**. |
+| `.venv/bin/python -B tools/objective_coverage.py --check docs/COURSE_GAP_REPORT.md`; `.venv/bin/python -B tools/assessment_candidates.py --check docs/ASSESSMENT_CANDIDATE_REPORT.md` | Both PASS after regeneration with the existing generators. The report retains the pre-existing `statistics-27-objective-4` no-practice-item note. |
+| `.venv/bin/python -B -m pytest -q tests/content/test_assessment_candidates.py tests/content/test_course_plan_completion.py` | **43 passed**. |
+| `test_content_validation.py` affected selection (`-k` inventory/outcomes/syllabi/formative/source/schedule/source-map checks) | **12 passed, 89 deselected**. Two unfiltered attempts at that slow module hit 120-second and 300-second command caps after 8 and 20 tests respectively; no full-module completion is claimed. |
+| Final-review focused rerun: `.venv/bin/python -B -m pytest -q -p no:cacheprovider tests/content/test_statistics_logistic_and_roc_lessons.py tests/content/test_bioreactors_oxygen_budget_extension.py` | **38 passed in 9.52 seconds**, including the distributed single-choice positions and real-grader acceptance/rejection checks. |
+| `npm test -- --run src/components/MarkdownReader.test.tsx` from `frontend/` | **6 passed**; the new regression reads the actual Bioreactors source and parses its critical-radius formula with KaTeX. |
+| `npm test` and `npm run lint` from `frontend/` | **22 files / 138 tests passed**; ESLint and Prettier checks passed. |
+| Focused Ruff, generated-report `--check` commands and `git diff --check` / `git diff --cached --check` | All passed on the final-review tree. |
+
+The deterministic Statistics 0.9.0 digest is 41 files / 711,971 bytes, archive SHA-256 `aa3b1cd9e0051746a815ed31fc3a91538b178745f89d0bf086de4e72b0c60cb4`, manifest SHA-256 `05d05b7494e7aec370405c2c5a446b7ec7a6ce2d10dedec7cc34d3f91f901915`. Bioreactors 0.7.0 remains 35 files / 529,169 bytes; its corrected archive SHA-256 is `593716fe408b18ea78a7794245628d4c328ff869ec7f9870c5720854b550a9ad`. These are local agent-run checks only: no hosted CI, Compose run, protected-fixture execution, manual accessibility review, scientific/statistical review or reviewer signoff is claimed. No functional frontend/backend product-code behavior changed in this batch.
+
+## Agriculture/habitat 0.3.0 outage-budget lab and shared calculator (2026-11-28)
+
+Applied the pending `uniStemCourseSimulators.patch` on HEAD `3bd051a8a4e3cfaad8ab81a0bc843f62a18d55ac` (branch `finish-cell-culture-practice`) with `git apply --check --whitespace=error-all` passing before the apply. The patch adds the twelfth public study tool, `habitat-outage`, with the default 0.35 kW load, 8 h duration, 0.25 kW backup power limit and 3 kWh usable stored energy; the default arithmetic is demand 2.8 kWh, delivered 2.0 kWh, unserved 0.8 kWh and remaining 1.0 kWh. The existing dirty/untracked worktree was preserved; nothing was staged, committed or pushed.
+
+The Agriculture, Construction and Closed-Loop Habitats package moves from 0.2.0 to 0.3.0. It adds lesson 9, `labs/habitat-outage-budget.md` and `labs/habitat-outage-budget.csv` with six original synthetic scenarios, three lesson objectives, six formative items, three retrieval cards, a seven-point practice assessment and a learner-resource entry. The scenarios cover a power-limited shortfall with stored energy remaining (O01), storage exhaustion before the interval ends (O02), backup power above load with full service (O03), an exact energy match (O04), zero duration (O05) and zero load (O06). Module 06 links the lab and the `#/tools/habitat-outage` calculator and states the constant-load, no-recharge, electricity-only boundary.
+
+| Actual command/check | Result |
+| --- | --- |
+| `git apply --check --whitespace=error-all /workspace/habitat-portfolio-2026-11-28/patches/uniStemCourseSimulators.patch` then `git apply --whitespace=error-all` | PASS; patch applied cleanly. |
+| `npm test` from `frontend/` | **22 files / 140 tests passed**. |
+| `npm run build` and `npm run lint` from `frontend/` | Build PASS (902 modules, existing large-chunk advisory); ESLint and Prettier PASS. |
+| `.venv/bin/python -m pytest tests/content/test_agriculture_construction_habitats_package.py tests/content/test_agriculture_construction_habitats_outage_budget_extension.py -q` | **23 passed**. |
+| Focused package/report run: the two ACH suites plus `test_course_plan_completion.py`, `test_assessment_candidates.py` and `test_bioreactors_oxygen_budget_extension.py` | **74 passed**. |
+| `.venv/bin/python -m pytest tests/content/test_content_validation.py -q` | **101 passed in 1,382.18 s (23:02)**. An earlier combined two-file command hit the 600 s command cap after 51 passes; the module was rerun separately to completion. |
+| Affected selection before the full run: `.venv/bin/python -m pytest tests/content/test_content_validation.py -q -k "preserved_inventory or syllabus_must or syllabi_list or learner_resource or week_schedule or manifest_defined_practice or csv_numeric or duplicate_module_source_maps or assessment_outcomes or syllabus_and_crosswalk"` | **16 passed, 85 deselected in 217.01 s**. |
+| `.venv/bin/python tools/validate_content.py` | PASS: **33 courses, 730 lessons, 4,325 questions, 2,467 cards, 201 cases; zero errors and zero warnings**. |
+| `.venv/bin/python tools/objective_coverage.py --check docs/COURSE_GAP_REPORT.md`; `.venv/bin/python tools/assessment_candidates.py --check docs/ASSESSMENT_CANDIDATE_REPORT.md` | Both PASS after regeneration. The gap report retains the pre-existing `statistics-27-objective-4` no-practice-item note. |
+| `.venv/bin/python -m pytest tests/content/test_package_line_endings.py tests/content/test_learner_visible_number_formatting.py -q` | **6 passed**. |
+| `.venv/bin/ruff check tests/content/test_agriculture_construction_habitats_package.py tests/content/test_agriculture_construction_habitats_outage_budget_extension.py`; `git diff --check` | Both PASS. |
+| `.venv/bin/python tools/course_package_digest.py --course-id agriculture-construction-habitats` | 0.3.0; **20 files; 234,862 bytes**; archive SHA-256 `4d983d5193afbeeb110e34b3bc0795e8579079f8adbcac18c94f6b5e6dbe00a8`; manifest SHA-256 `bfa07112738bd54ee092b6469160adcb98a556d6ae6c1ce6faa085da949c92f2`. |
+
+Inventory before this increment was 33 courses / 729 lessons / 4,319 questions / 2,464 cards / 201 cases; after it is 33 / 730 / 4,325 / 2,467 / 201. The Agriculture package itself moves from 8 lessons, 24 objectives, 48 practice items and 24 cards to 9 lessons, 27 objectives, 54 practice items and 27 cards, with practice points rising from 56 to 63. The outage-budget CSV is served byte-for-byte as a learner resource and its six rows are independently recomputed in the new extension test, including the O02 storage-exhaustion time and the O03 power-above-load case. The numeric keys are graded by the production grader and rejected when perturbed.
+
+Docker/Compose/PostgreSQL and the application server were unavailable, so no Playwright E2E run was attempted; this increment does not claim browser coverage. The package remains partial, unreviewed and formative-only. The calculator and lab are synthetic electricity bookkeeping, not reliability, reserve-adequacy, sustainability, habitability or life-support evidence. No sibling repository was edited, and no commit, push or stage occurred.
+
+
+## Robotics 0.8.1 and Agriculture/habitat 0.4.1 review corrections (2026-11-29)
+
+Corrected the six independent-review findings without changing the course, lesson, item, card, case or assessment counts. Robotics 0.8.0 to 0.8.1 changes the half-open non-overlap example to minute 105; names both the failed e-stop check and incomplete evidence for T05 in the lesson, lab and lab worked example; removes the self-answering counts from the two humanoid practice stems; and relabels the open-construction-equipment register rows as RI-001 through RI-022 with work packages BW-001 through BW-022. Agriculture/habitat 0.4.0 to 0.4.1 weights the S02 unserved regression sum by the declared category coefficients; the weighted S02 total remains 5.0 kWh-equivalent because no S02 water request is unserved. No answer key, tolerance, objective, item count, schedule or claim changed.
+
+| Actual command/check | Result |
+| --- | --- |
+| `.venv/bin/python -B -m pytest -q -p no:cacheprovider tests/content/test_robotics_*.py tests/content/test_agriculture_construction_habitats_*.py tests/content/test_lesson_links_resolve.py tests/content/test_package_line_endings.py tests/content/test_course_plan_completion.py tests/content/test_assessment_candidates.py` | **245 passed in 441.54 s**. After two test files were lint-cleaned without changing assertions, the two affected suites reran **12 passed in 8.77 s**. |
+| `.venv/bin/python tools/validate_content.py` | PASS: **33 courses, 734 lessons, 4,349 questions, 2,479 cards, 201 cases; zero errors and zero warnings**. Inventory is unchanged by this correction. |
+| `.venv/bin/python tools/objective_coverage.py --check docs/COURSE_GAP_REPORT.md`; `.venv/bin/python tools/assessment_candidates.py --check docs/ASSESSMENT_CANDIDATE_REPORT.md` | Both PASS; the candidate report was regenerated for the two patch versions. The gap report retains the pre-existing `statistics-27-objective-4` no-practice-item note. |
+| `npm test` from `frontend/` | **22 files / 140 tests passed in 68.09 s** on the final run. An earlier run under heavy host load hit a 5 s timeout in one MarkdownReader test; that file then passed 6/6 in isolation before the final clean full run. |
+| `npm run build` and `npm run lint` from `frontend/` | Build PASS (902 modules, existing large-chunk advisory); ESLint and Prettier PASS. |
+| Focused Ruff on the seven touched test files; `git diff --check` and `git diff --cached --check` | All PASS. |
+| `.venv/bin/python tools/course_package_digest.py --course-id robotics` | 0.8.1; **39 files; 574,702 bytes**; archive SHA-256 `0c1bbcb03921b862379fb47aa6c776a6b67345bc624d1241af86036eddb9c3fe`; manifest SHA-256 `ccb411f91dbc34dc5e554b0f1d834fdd487ac4d2d945b4e48bc110e558114dc4`. |
+| `.venv/bin/python tools/course_package_digest.py --course-id agriculture-construction-habitats` | 0.4.1; **23 files; 286,183 bytes**; archive SHA-256 `c3938e78102773a0386c1036ddfe7286b3734000490b958cd87ae83b5777542c`; manifest SHA-256 `23d804fb6ec3332e38e1285dae24d30ef1353125209999d66020e2d3887f9833`. |
+
+The previous Robotics 0.8.0 snapshot is preserved as `docs/ROBOTICS_REVIEW_SNAPSHOT-0.8.0.md`; the current snapshot and both review handoffs are repinned. These are agent-run consistency checks, not independent robotics, human-factors, safety, sustainability or engineering review. No commit, push or stage occurred.

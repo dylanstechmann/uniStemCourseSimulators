@@ -6117,6 +6117,411 @@
           "Original synthetic planar robotics practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
         ]
       }
+    },
+    {
+      "id": "robotics-22:conflict-pairs",
+      "type": "numeric",
+      "prompt": "The synthetic eight-task schedule in humanoid-workspace.csv is evaluated with the declared audit rule. How many same-zone conflict pairs does it contain? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-22-objective-2"
+      ],
+      "feedback": {
+        "hint": "Recompute from the declared half-open intervals and release rule.",
+        "solution": "The synthetic CSV and the declared rules give this value.",
+        "lesson_ids": [
+          "robotics-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original humanoid shared-workspace practice developed with substantial AI assistance on 2026-11-29; all tasks, zones, checks and durations are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 4,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "robotics-22:overlap-minutes",
+      "type": "numeric",
+      "prompt": "Each of the four synthetic same-zone conflicts lasts 15 minutes. What is the total pair-overlap time in minutes? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-22-objective-2"
+      ],
+      "feedback": {
+        "hint": "Recompute from the declared half-open intervals and release rule.",
+        "solution": "The synthetic CSV and the declared rules give this value.",
+        "lesson_ids": [
+          "robotics-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original humanoid shared-workspace practice developed with substantial AI assistance on 2026-11-29; all tasks, zones, checks and durations are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 60,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "robotics-22:form-factor-tradeoff",
+      "type": "single_choice",
+      "prompt": "Which statement best compares humanoid, wheeled and tracked form factors for confined-space work?",
+      "points": 1,
+      "objective_ids": [
+        "robotics-22-objective-1"
+      ],
+      "feedback": {
+        "hint": "Separate declared records from measured evidence.",
+        "solution": "The correct choice follows the lesson and lab definitions.",
+        "lesson_ids": [
+          "robotics-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original humanoid shared-workspace practice developed with substantial AI assistance on 2026-11-29; all tasks, zones, checks and durations are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "A humanoid shape may reach human-laid-out tools and valves, but balance, contact and clearance still require task-specific evidence; wheeled and tracked bases have different floor, step and turning tradeoffs.",
+        "A humanoid shape proves balance and safe contact because it resembles a person.",
+        "A wheeled base is always safer because it cannot fall over.",
+        "Tracked bases are always preferable in confined spaces because they have more traction."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "robotics-22:estop-boundary",
+      "type": "single_choice",
+      "prompt": "What does an e-stop check mean in the synthetic workspace register?",
+      "points": 1,
+      "objective_ids": [
+        "robotics-22-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate declared records from measured evidence.",
+        "solution": "The correct choice follows the lesson and lab definitions.",
+        "lesson_ids": [
+          "robotics-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original humanoid shared-workspace practice developed with substantial AI assistance on 2026-11-29; all tasks, zones, checks and durations are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "It is a declared record that must be complete before release; it is not a validated protective function, stop-distance measurement or certification.",
+        "It proves the machine stops before every person in the zone.",
+        "It replaces the need for a clearance check.",
+        "It authorizes physical operation once the box says PASS."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "robotics-22:handoff-evidence",
+      "type": "multiple_select",
+      "prompt": "Which items belong in a synthetic tool-handoff evidence chain? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "robotics-22-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate declared records from measured evidence.",
+        "solution": "The correct choice follows the lesson and lab definitions.",
+        "lesson_ids": [
+          "robotics-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original humanoid shared-workspace practice developed with substantial AI assistance on 2026-11-29; all tasks, zones, checks and durations are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Task identity, zone and planned interval",
+        "Holder before transfer and holder after transfer",
+        "Clearance, e-stop and evidence-completeness records",
+        "A verbal assurance that the handoff went well",
+        "The tool identity and the transfer moment"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "robotics-22:simulation-boundary",
+      "type": "single_choice",
+      "prompt": "A simulated humanoid completes a supervised-autonomy rehearsal without a modeled collision. What does that result establish?",
+      "points": 1,
+      "objective_ids": [
+        "robotics-22-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate declared records from measured evidence.",
+        "solution": "The correct choice follows the lesson and lab definitions.",
+        "lesson_ids": [
+          "robotics-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original humanoid shared-workspace practice developed with substantial AI assistance on 2026-11-29; all tasks, zones, checks and durations are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "It is one narrow piece of design evidence; it does not establish real stopping, sensing, grasp or human-safety performance, and it is not safety certification.",
+        "The humanoid is certified for shared human workspaces.",
+        "The real machine will stop before a person because the simulator did.",
+        "Construction work may begin because the simulated schedule closed."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "robotics-lab-02:idle-minutes",
+      "type": "numeric",
+      "prompt": "The synthetic eight-task schedule occupies a union of 420 minutes in a 480-minute shift. How many idle minutes remain? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-lab-02-objective-1"
+      ],
+      "feedback": {
+        "hint": "Recompute from the declared half-open intervals and release rule.",
+        "solution": "The synthetic CSV and the declared rules give this value.",
+        "lesson_ids": [
+          "robotics-lab-02"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original humanoid shared-workspace practice developed with substantial AI assistance on 2026-11-29; all tasks, zones, checks and durations are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 60,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "robotics-lab-02:utilization-percent",
+      "type": "numeric",
+      "prompt": "Four synthetic humanoid-concept tasks last 60 minutes each in a 480-minute shift. What is the naive robot utilization in percent? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-lab-02-objective-1"
+      ],
+      "feedback": {
+        "hint": "Recompute from the declared half-open intervals and release rule.",
+        "solution": "The synthetic CSV and the declared rules give this value.",
+        "lesson_ids": [
+          "robotics-lab-02"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original humanoid shared-workspace practice developed with substantial AI assistance on 2026-11-29; all tasks, zones, checks and durations are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 50,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "robotics-lab-02:fully-gated-rows",
+      "type": "numeric",
+      "prompt": "Using the synthetic humanoid-workspace.csv schedule and the declared release rule, how many rows have a passing clearance check, a passing e-stop check and complete evidence? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-lab-02-objective-2"
+      ],
+      "feedback": {
+        "hint": "Recompute from the declared half-open intervals and release rule.",
+        "solution": "The synthetic CSV and the declared rules give this value.",
+        "lesson_ids": [
+          "robotics-lab-02"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original humanoid shared-workspace practice developed with substantial AI assistance on 2026-11-29; all tasks, zones, checks and durations are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 5,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "robotics-lab-02:blocked-rows",
+      "type": "single_choice",
+      "prompt": "Which synthetic rows are blocked by the declared release rule?",
+      "points": 1,
+      "objective_ids": [
+        "robotics-lab-02-objective-2"
+      ],
+      "feedback": {
+        "hint": "Separate declared records from measured evidence.",
+        "solution": "The correct choice follows the lesson and lab definitions.",
+        "lesson_ids": [
+          "robotics-lab-02"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original humanoid shared-workspace practice developed with substantial AI assistance on 2026-11-29; all tasks, zones, checks and durations are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "T02 (incomplete evidence), T04 (failed clearance) and T05 (failed e-stop and incomplete evidence)",
+        "T01, T03 and T06 only",
+        "All humanoid-concept rows",
+        "No rows, because every task has a duration"
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "robotics-lab-02:scheduling-gates",
+      "type": "multiple_select",
+      "prompt": "Which statements describe the declared shared-workspace audit rules? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "robotics-lab-02-objective-1",
+        "robotics-lab-02-objective-2"
+      ],
+      "feedback": {
+        "hint": "Separate declared records from measured evidence.",
+        "solution": "The correct choice follows the lesson and lab definitions.",
+        "lesson_ids": [
+          "robotics-lab-02"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original humanoid shared-workspace practice developed with substantial AI assistance on 2026-11-29; all tasks, zones, checks and durations are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Two tasks conflict only when their intervals overlap and their zones match.",
+        "A task with a failed clearance, failed e-stop or incomplete evidence is blocked from release.",
+        "A blocked task is removed from the conflict and idle arithmetic.",
+        "The same-time overlap in two different zones is a zone conflict.",
+        "Idle time is the part of the shift not covered by any task interval."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "robotics-lab-02:reporting-boundary",
+      "type": "single_choice",
+      "prompt": "How should the synthetic workspace results be reported?",
+      "points": 1,
+      "objective_ids": [
+        "robotics-lab-02-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate declared records from measured evidence.",
+        "solution": "The correct choice follows the lesson and lab definitions.",
+        "lesson_ids": [
+          "robotics-lab-02"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original humanoid shared-workspace practice developed with substantial AI assistance on 2026-11-29; all tasks, zones, checks and durations are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Per task and per scenario, with declared definitions, blocked rows retained and no pooled failure-rate or safety-certification claim.",
+        "As a human-robot collaboration failure rate with a confidence interval.",
+        "As proof that the humanoid concept is ready for commissioning.",
+        "As a single productivity score for all eight tasks."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
     }
   ]
 }

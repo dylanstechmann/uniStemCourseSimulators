@@ -1,6 +1,6 @@
 # Synthetic-data habitat audit lab
 
-**Status:** Original zero-point lab in partial version 0.1.0; unreviewed and formative-only. Every row in `habitat-audit.csv` is original synthetic data. No row is a physical measurement, independent experiment or life-support result.
+**Status:** Original zero-point lab in partial version 0.2.0; unreviewed and formative-only. Every row in `habitat-audit.csv` is original synthetic data. No row is a physical measurement, independent experiment or life-support result.
 
 ## Learning objectives
 
@@ -43,6 +43,44 @@ Keep the sign. A positive energy residual means supply exceeds declared loads; a
 ## Expected self-check
 
 A complete audit contains all six rows, both formulas, A03's two nonzero residuals, A04's missing-temperature flag, the two outage durations and a statement that reused templates do not create independent evidence. It also explains why zero balance residuals cannot establish water quality, structural safety, actuator response or life-support performance.
+
+## Extension: compare finite stocks on Earth, the Moon and Mars
+
+Download [site-comparison.csv](site-comparison.csv) as a separate dataset. These nine invented rows are three 18-hour scenarios on the same demand schedule. The site names label scenarios. The numbers represent stipulated inputs and carry no environmental or habitat design data. Use the first exercise above to check arithmetic residuals, then use this one to distinguish arithmetic closure from filling demand and retaining stock.
+
+Each row covers one interval from `start_h` to `end_h`. Only the first row of each site has an `initial_l` value. After that, the previous closing stock is the next opening stock. `external_l` crosses the system boundary. `reclaimed_l` is an internal transfer into the modeled reservoir. `demand_l` is a request. `treatment_state` and `temperature_status` describe the supplied records. The latter gives the availability of evidence and contains no temperature measurement.
+
+Use this sequence, with arrivals credited at the start of each interval and no reservoir capacity limit in this exercise:
+
+1. Available stock = opening stock + external arrival + reclaimed arrival.
+2. Delivered = the smaller of available stock and demand. Unmet = demand − delivered.
+3. Closing stock = available stock − delivered. Mark the first interval end where closing stock is strictly below the exercise's 8 L floor.
+4. Check that opening + arrivals = delivered + closing at every interval. Record the first interval end with unmet demand separately from the floor crossing.
+
+For the first lunar row, 20 + 0 + 8 gives 28 L available. It delivers 16 L and closes at 12 L. The second row has zero arrivals. It delivers 12 L against a 16 L request, closes at 0 L, and leaves 4 L unmet. Its balance still closes: 12 L in stock equals 12 L delivered plus 0 L remaining. The temperature record is missing in that interval. The row supports a water bookkeeping result and leaves temperature unknown.
+
+### Make two controlled changes
+
+- For Earth, remove only external arrivals. Compare first floor crossing and total unmet with the baseline. This isolates the dependence of the toy ledger on the declared deliveries.
+- For the Moon, leave treatment unavailable in the final interval and remove only that interval's reclaimed arrival. Compute the change in water delivered and unmet. Label this a hypothetical no-spare branch. The missing reading in the original second interval remains missing.
+
+Then test competing allocations separately. In the first Earth interval, 8 L enters the modeled reservoir as reclaimed transfer. A farm planner asks for 5 L from that same stream. If the diversion is allowed in a new branch, the reservoir receives 3 L and the farm receives 5 L. The reservoir closes at 25 L in that branch. Retaining its baseline 8 L credit would record 13 L from an 8 L source. Keep the farm receipt and reservoir receipt in one reconciliation and give any construction-equipment energy a separate boundary.
+
+### Self-check
+
+Report the clocks at the end of each completed interval. Use “none in 18 h” when the event never occurs within the replay.
+
+| Replay | Closing stocks at 6, 12, 18 h (L) | First below floor | First unmet | Total unmet (L) |
+| --- | --- | --- | --- | --- |
+| Earth | 30, 22, 24 | none | none | 0 |
+| Moon | 12, 0, 0 | 12 h | 12 h | 12 |
+| Mars | 26, 16, 0 | 18 h | none | 0 |
+| Earth, external arrivals removed | 16, 8, 0 | 18 h | none | 0 |
+| Moon, no spare | 12, 0, 0 | 12 h | 12 h | 20 |
+
+The no-spare branch loses 8 L of deliveries. Earth without imports reaches exactly 8 L at hour 12 and crosses the strict floor at hour 18. Mars also crosses the floor without an unmet request in these rows. Report delivered quantities, shortfalls and missing evidence before comparing scenarios. A longer run would require new assumptions about energy, consumables, waste and deliveries. An 18-hour balance establishes only the bookkeeping shown here.
+
+Continue with the [replay contract exercise](../../programming/modules/08-contracts-parsing-and-pure-functions.md) to specify the input and failure rules, or with the [paired evidence exercise](../../statistics/modules/09-variability-technical-error-and-pseudoreplication.md) to make the reporting denominator explicit.
 
 ## Common mistakes
 

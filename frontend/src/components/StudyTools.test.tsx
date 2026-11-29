@@ -70,6 +70,29 @@ describe("study tools", () => {
     );
   });
 
+  it("shows an outage energy shortfall while stored energy remains", async () => {
+    const user = userEvent.setup();
+    render(<StudyTools toolId="habitat-outage" courses={[]} />);
+    expect(
+      screen.getByRole("link", { name: "Habitat outage budget" }),
+    ).toHaveAttribute("aria-current", "page");
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    expect(
+      screen.getByText("Unserved energy").nextElementSibling,
+    ).toHaveTextContent("0.8 kWh");
+    expect(
+      screen.getByText("Stored energy remaining").nextElementSibling,
+    ).toHaveTextContent("1 kWh");
+    const power = screen.getByRole("spinbutton", {
+      name: "Backup power limit (kW)",
+    });
+    await user.clear(power);
+    await user.type(power, "0.35{Enter}");
+    expect(
+      screen.getByText("Unserved energy").nextElementSibling,
+    ).toHaveTextContent("0 kWh");
+  });
+
   it("omits endurance at full recovery and links the habitat course", async () => {
     const user = userEvent.setup();
     const courses: CourseSummary[] = [
@@ -131,8 +154,7 @@ describe("study tools", () => {
     await user.click(screen.getByRole("button", { name: "Calculate" }));
     expect(
       screen.getByRole("heading", {
-        name: "RC charging and discharging",
-        exact: true,
+        name: /^RC charging and discharging$/,
       }),
     ).toBeVisible();
     expect(

@@ -1,6 +1,6 @@
 # Biomaterials & Tissue Engineering
 
-**Maturity: partial. Version: 0.5.0.**
+**Maturity: partial. Version: 0.5.1.**
 
 This partial, application-focused undergraduate course develops core biomaterials and cell-material reasoning through material properties, protein adsorption, scaffold transport/degradation, host-response evidence and failure. Tissue engineering is a selected application thread in weeks 9–14, not comprehensive training in regeneration mechanisms, scaffold fabrication, clinical translation or implant design.
 

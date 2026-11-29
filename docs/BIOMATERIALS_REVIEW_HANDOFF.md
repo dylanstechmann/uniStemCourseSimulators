@@ -1,6 +1,6 @@
 # Biomaterials course review handoff
 
-This handoff targets Biomaterials & Tissue Engineering, package version 0.4.0. The [review snapshot](BIOMATERIALS_REVIEW_SNAPSHOT.md) identifies the exact public files. The package remains partial, unreviewed and formative-only; no reviewer or approval is recorded.
+This handoff targets Biomaterials & Tissue Engineering, package version 0.5.1. The [review snapshot](BIOMATERIALS_REVIEW_SNAPSHOT.md) identifies the exact public files. The package remains partial, unreviewed and formative-only; no reviewer or approval is recorded. Version 0.5.1 adds a link-only owner-repository cross-link for bioprinting-workbench; no code, print parameter, protocol or validation claim is imported.
 
 ## Review scope
 
