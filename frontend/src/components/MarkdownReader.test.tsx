@@ -1,4 +1,7 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import katex from "katex";
 import { describe, expect, it, vi } from "vitest";
 import {
   MarkdownReader,
@@ -78,6 +81,26 @@ describe("MarkdownReader content boundary", () => {
     expect(visible).not.toContain("\\frac");
     expect(container.textContent).not.toContain("\\(");
     expect(container.querySelector(".katex-error")).toBeNull();
+  });
+
+  it("parses the Bioreactors critical-radius formula with single TeX slashes", () => {
+    const markdown = readFileSync(
+      resolve(
+        process.cwd(),
+        "../content/courses/bioreactors/modules/02-oxygen-transfer-and-consumption.md",
+      ),
+      "utf8",
+    );
+    const match = markdown.match(/\$\$R_\{crit\}=([\s\S]*?),\$\$/);
+    expect(match).not.toBeNull();
+    const formula = match?.[1];
+    expect(formula).toBe("\\sqrt{6D\\,(c_{bulk}-c_{min})/\\text{uptake}}");
+    const rendered = katex.renderToString(formula ?? "", {
+      displayMode: true,
+      throwOnError: true,
+    });
+    expect(rendered).toContain("katex");
+    expect(rendered).not.toContain("katex-error");
   });
 
   it("leaves delimiters inside code untouched", () => {

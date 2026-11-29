@@ -1,6 +1,6 @@
 # Programming & Numerical Methods for Bioengineering
 
-**Maturity: partial. Version: 0.6.0.**
+**Maturity: partial. Version: 0.7.0.**
 
 Reproducible scientific computing, data structures, visualization, numerical integration, model fitting, and error analysis for experimental and engineered systems.
 
@@ -25,7 +25,7 @@ The calendar preserves stable lesson IDs and groups new foundations with the rel
 | Week | Readings and activities |
 | --- | --- |
 | 1 | [Data structures, units, and reproducible code](modules/01-data-structures-units-and-reproducible-code.md) |
-| 2 | [Input contracts, parsing and pure scientific functions](modules/08-contracts-parsing-and-pure-functions.md) |
+| 2 | [Input contracts, parsing and pure scientific functions](modules/08-contracts-parsing-and-pure-functions.md), including a finite-stock replay contract |
 | 3 | [Testing a scientific function: known answers, tolerances, seeds and provenance](modules/05-testing-scientific-functions-and-provenance.md) |
 | 4 | [How long will it take? Algorithmic cost, scaling and choosing data structures for research code](modules/06-algorithmic-cost-and-scaling.md); [Assignment 1: validated observation tables](assignments/coursework-01-contracts.md) |
 | 5 | [Array shapes, broadcasting and memory-aware reductions](modules/09-array-shapes-broadcasting-and-memory.md) |

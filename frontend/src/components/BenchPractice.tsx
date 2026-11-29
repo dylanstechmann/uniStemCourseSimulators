@@ -1,5 +1,13 @@
-import { useEffect, useState } from "react";
+import {
+  Component,
+  lazy,
+  Suspense,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import { api, errorMessage } from "../api";
+import HemocytometerField from "./HemocytometerField";
 import type {
   BenchAction,
   BenchActionSpec,
@@ -10,7 +18,32 @@ import type {
   BenchRun,
 } from "../types";
 
+const PipetteBench3D = lazy(() => import("./PipetteBench3D"));
+const AsepticBench3D = lazy(() => import("./AsepticBench3D"));
+
 type Mode = "guided" | "practice";
+
+class OptionalSceneBoundary extends Component<
+  { children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? (
+      <section className="card" role="status">
+        Optional 3D view unavailable. Continue using the action form,
+        bench-state tables, event log and debrief below.
+      </section>
+    ) : (
+      this.props.children
+    );
+  }
+}
 
 function newSeed() {
   return Math.floor(Math.random() * 2_000_000_000);
@@ -167,6 +200,42 @@ function ProtocolRunner({ id }: { id: string }) {
         </p>
       )}
 
+      {run && id === "micropipette-gravimetric-verification" && (
+        <OptionalSceneBoundary>
+          <Suspense
+            fallback={
+              <section className="card" role="status">
+                Loading the optional 3D bench…
+              </section>
+            }
+          >
+            <PipetteBench3D run={run} />
+          </Suspense>
+        </OptionalSceneBoundary>
+      )}
+
+      {run && id === "aseptic-medium-change-with-hidden-contamination" && (
+        <OptionalSceneBoundary>
+          <Suspense
+            fallback={
+              <section className="card" role="status">
+                Loading the optional 3D cabinet…
+              </section>
+            }
+          >
+            <AsepticBench3D panels={run.panels} />
+          </Suspense>
+        </OptionalSceneBoundary>
+      )}
+
+      {run && id === "hemocytometer-cell-count-viability" && (
+        <HemocytometerField
+          run={run}
+          busy={busy}
+          onAct={(action) => void submit([...actions, action])}
+        />
+      )}
+
       {run && (
         <div className="bench-grid">
           <div>
@@ -191,8 +260,8 @@ function ProtocolRunner({ id }: { id: string }) {
                 <table key={panel.title} className="bench-panel">
                   <caption>{panel.title}</caption>
                   <tbody>
-                    {panel.rows.map(([label, value]) => (
-                      <tr key={label}>
+                    {panel.rows.map(([label, value], index) => (
+                      <tr key={`${label}:${index}`}>
                         <th scope="row">{label}</th>
                         <td>{value}</td>
                       </tr>
@@ -368,11 +437,14 @@ function ParamInput({
       {param.label}
       {param.unit ? ` (${param.unit})` : ""}{" "}
       <input
-        type="number"
-        inputMode="decimal"
+        type={param.type === "identifier" ? "text" : "number"}
+        inputMode={param.type === "identifier" ? "text" : "decimal"}
         step={param.type === "integer" ? 1 : "any"}
         min={param.min}
         max={param.max}
+        maxLength={param.type === "identifier" ? 32 : undefined}
+        pattern={param.type === "identifier" ? "[A-Za-z0-9_-]+" : undefined}
+        required={param.type === "identifier"}
         value={String(value)}
         onChange={(event) => onChange(event.target.value)}
       />

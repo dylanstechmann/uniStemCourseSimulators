@@ -243,7 +243,7 @@ def test_lessons_are_scheduled_after_the_lessons_they_build_on():
         stated(text, "gives no genetic-counselling or medical advice", "synthetic")
     stated(R29, "checked for its record and abstract", "its scanned text was not read")
     assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"], MANIFEST["grading_policy"]["mode"]) == (
-        "0.9.0", "partial", "unreviewed", "formative-only")
+        "0.10.1", "partial", "unreviewed", "formative-only")
     objectives = {o["id"]: o for o in MANIFEST["lesson_objectives"]}
     outcomes = {o["id"] for o in MANIFEST["outcomes"]}
     lessons = {x["id"]: x for m in MANIFEST["modules"] for x in m["lessons"]}

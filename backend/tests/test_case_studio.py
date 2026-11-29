@@ -194,8 +194,12 @@ def test_all_authored_courses_expose_their_existing_case_studies():
     }
     # Physics E&M authored six milestones for its six project tasks.
     milestone_cases["physics-em"] = 6
+    additional_cases = {"cell-culture-practice": 7, "agriculture-construction-habitats": 5, "materials-science": 5, "chemical-engineering-foundations": 5, "materials-engineering-fabrication": 5,
+        "chemical-process-design-scale-up": 5}
     for summary in courses:
         course = repository.course(summary.id)
-        assert len(course.case_studies) == 1 + milestone_cases.get(summary.id, 0)
+        assert len(course.case_studies) == (
+            1 + milestone_cases.get(summary.id, 0) + additional_cases.get(summary.id, 0)
+        )
         assert len(course.case_studies[0].criteria) >= 3
         assert all(case.mode == "self-assessment" for case in course.case_studies)

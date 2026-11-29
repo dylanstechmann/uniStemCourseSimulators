@@ -317,7 +317,7 @@ def test_factorial_raw_table_contrasts_residuals_and_simple_effects():
 
 def test_model_packets_and_synthetic_tables_deliver_as_open_practice():
     assert len(NEW) == 20
-    assert MANIFEST["version"] == "0.6.0" and MANIFEST["maturity"] == "partial"
+    assert MANIFEST["version"] == "0.7.1" and MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed"
     scheduled = [lid for w in MANIFEST["duration"]["weeks"] for lid in w["lesson_ids"]]
     assert len(scheduled) == len(set(scheduled)) == 24

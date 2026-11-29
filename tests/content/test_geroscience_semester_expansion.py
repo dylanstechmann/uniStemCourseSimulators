@@ -163,7 +163,7 @@ def test_lineage_mixture_domains_background_and_nonidentifiable_equal_detection(
 
 
 def test_geroscience_delivery_source_chronology_and_access_boundaries():
-    assert len(NEW) == 10 and MANIFEST["version"] == "0.7.0"
+    assert len(NEW) == 10 and MANIFEST["version"] == "0.7.1"
     assert (
         MANIFEST["maturity"] == "partial"
         and MANIFEST["review"]["status"] == "unreviewed"

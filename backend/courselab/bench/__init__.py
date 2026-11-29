@@ -8,15 +8,27 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
+from .aseptic_change import AsepticMediumChange
 from .autoclave import AutoclaveValidation
 from .bsc import BiosafetyCabinetSession
+from .cell_count import HemocytometerCount
+from .contamination import ContaminationDiagnosis
+from .cryopreservation import CryopreservationRun
 from .engine import ActionRejected, ProtocolInvalid, ProtocolModel, replay
 from .exposure import ExposureResponse
+from .hpsc_maintenance import HpscMaintenance
+from .media_prep import SupplementedMediumPreparation
+from .passaging import AdherentPassage
 from .pipette import PipetteVerification
 from .plate_count import AerobicPlateCount
 
 MODELS: dict[str, type[ProtocolModel]] = {
-    model.protocol_id: model for model in (PipetteVerification, AerobicPlateCount, BiosafetyCabinetSession, AutoclaveValidation, ExposureResponse)
+    model.protocol_id: model for model in (
+        PipetteVerification, AerobicPlateCount, BiosafetyCabinetSession,
+        AutoclaveValidation, ExposureResponse, HemocytometerCount, AsepticMediumChange,
+        SupplementedMediumPreparation, AdherentPassage, CryopreservationRun, ContaminationDiagnosis,
+        HpscMaintenance,
+    )
 }
 
 __all__ = ["ActionRejected", "BenchLibrary", "ProtocolInvalid", "replay"]
@@ -47,7 +59,7 @@ class Option(_Strict):
 class Param(_Strict):
     name: str
     label: str
-    type: Literal["number", "integer", "boolean", "choice"]
+    type: Literal["number", "integer", "boolean", "choice", "identifier"]
     min: float | None = None
     max: float | None = None
     unit: str | None = None

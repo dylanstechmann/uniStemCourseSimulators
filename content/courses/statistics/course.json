@@ -7,7 +7,7 @@
   "domain": "Quantitative methods",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.7.0",
+  "version": "0.9.0",
   "license": "MIT OR CC-BY-4.0",
   "content_origin": {
     "kind": "legacy-prototype",
@@ -19,7 +19,9 @@
       "Expanded week 4 with repeated-sampling coverage, a paired-mean t interval calculation, precision versus magnitude, practical thresholds, effect-size scales, bias limits, and regression to the mean. Mapped both existing objectives and the unchanged practice assessment to outcome 3; the interval and effect-size question prompts and keys remain unchanged. Added MIT OpenCourseWare 18.05 Reading 23a as a link-only reference.",
       "Expanded week 6 with null and alternative hypotheses, conditional p-value interpretation, Type I and II error, power, analysis-plan dependence, family-wise error, Bonferroni control, and confirmatory versus exploratory distinctions. Mapped both objectives and the formative assessment to outcomes 2 and 3. Corrected the two preserved multiplicity items to the multiplicity objective and added one p-value interpretation item so both objectives have direct practice evidence. Added MIT OpenCourseWare 18.05 NHST II and Problem Set 9 Solutions as link-only references.",
       "Expanded week 8 with assignment and observational units, randomization, blocking, replication levels, regression models for treatment and nuisance factors, residual diagnostics, and reproducible analysis. Mapped both objectives and the practice assessment to outcomes 1, 2 and 4. Corrected the preserved sample-size question's objective association and added a blocked-randomization item so both objectives have direct practice evidence. Added MIT OpenCourseWare Reading 26 and an open PLOS Biology paper on experimental units as link-only references.",
-      "Added an original continuous-prior Beta–Binomial lesson in the existing week 13, with conjugate posterior updates, a posterior-mean calculation, an integrated predictive count, prior-sensitivity comparison, nine formative items and four retrieval cards. The MIT 18.05 Spring 2022 calendar and Reading 15 are link-only curriculum and technical references; no source asset or assessment was imported. The course remains partial, unreviewed and formative-only."
+      "Added an original continuous-prior Beta–Binomial lesson in the existing week 13, with conjugate posterior updates, a posterior-mean calculation, an integrated predictive count, prior-sensitivity comparison, nine formative items and four retrieval cards. The MIT 18.05 Spring 2022 calendar and Reading 15 are link-only curriculum and technical references; no source asset or assessment was imported. The course remains partial, unreviewed and formative-only.",
+      "Original CC BY 4.0 exercise developed with substantial AI assistance on 2026-11-28. Added a paired-evidence exercise to week 2. Learners compute object- and frame-weighted descriptive differences with unequal counts, retain paired coverage, and recompute when a missing pair becomes available. No comparator or owner-project materials imported.",
+      "Added two original synthetic lessons filling the documented logistic-regression and ROC gaps: week 9 develops Bernoulli likelihood, logit transformations, score/Hessian and a transparent Newton step with design/separation limits; week 13 develops empirical ROC geometry and pair concordance with ties, reversed scores, calibration/decision boundaries and grouped held-out evaluation. Each has three objectives, twelve public formative questions and four retrieval cards. Comparators were freshly re-read on 2026-11-28 and remain link-only; the course remains partial, unreviewed and formative-only."
     ]
   },
   "prerequisites": {
@@ -847,6 +849,61 @@
         "statistics-outcome-2",
         "statistics-outcome-3"
       ]
+    },
+    {
+      "id": "statistics-28-objective-1",
+      "description": "Convert among log-odds, odds and probability, and construct a binary-outcome likelihood from observed records.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistics-outcome-2",
+        "statistics-outcome-10"
+      ]
+    },
+    {
+      "id": "statistics-28-objective-2",
+      "description": "Compute the score, Hessian and a Newton update for a small intercept-plus-one-predictor logistic model, including an odds ratio on a stated predictor scale.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistics-outcome-3",
+        "statistics-outcome-10"
+      ]
+    },
+    {
+      "id": "statistics-28-objective-3",
+      "description": "Bound interpretation for observational associations, case-control sampling and separation, including when no finite maximum-likelihood estimate exists.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "statistics-outcome-2",
+        "statistics-outcome-3"
+      ]
+    },
+    {
+      "id": "statistics-29-objective-1",
+      "description": "Construct empirical ROC threshold points with an explicit equality and tie convention, and compute AUC by area and exhaustive pair concordance.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistics-outcome-2",
+        "statistics-outcome-3"
+      ]
+    },
+    {
+      "id": "statistics-29-objective-2",
+      "description": "Explain reversed scores, discrimination versus calibration, and why AUC alone does not choose a threshold, predictive value or decision-cost trade-off.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistics-outcome-2",
+        "statistics-outcome-3"
+      ]
+    },
+    {
+      "id": "statistics-29-objective-3",
+      "description": "Separate threshold/model selection from final held-out evaluation and identify independent groups and scenario-transfer limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "statistics-outcome-1",
+        "statistics-outcome-2",
+        "statistics-outcome-4"
+      ]
     }
   ],
   "duration": {
@@ -951,14 +1008,16 @@
       },
       {
         "week": 9,
-        "title": "Least squares, calibration curves and inverse prediction",
+        "title": "Least squares, calibration curves, inverse prediction and binary-outcome likelihood",
         "lesson_ids": [
           "statistics-12",
-          "statistics-21"
+          "statistics-21",
+          "statistics-28"
         ],
         "assessment_ids": [
           "statistics-12-practice",
-          "statistics-21-practice"
+          "statistics-21-practice",
+          "statistics-28-practice"
         ]
       },
       {
@@ -995,18 +1054,20 @@
       },
       {
         "week": 13,
-        "title": "From p-values to evidence: base rates and discrete and continuous Bayesian updating",
+        "title": "From p-values to evidence: Bayesian updating and held-out ROC evaluation",
         "lesson_ids": [
           "statistics-14",
           "statistics-16",
           "statistics-17",
-          "statistics-20"
+          "statistics-20",
+          "statistics-29"
         ],
         "assessment_ids": [
           "statistics-14-practice",
           "statistics-16-practice",
           "statistics-17-practice",
-          "statistics-20-practice"
+          "statistics-20-practice",
+          "statistics-29-practice"
         ]
       },
       {
@@ -2015,6 +2076,90 @@
           ]
         }
       ]
+    },
+    {
+      "id": "statistics-module-28",
+      "title": "Logistic regression and binary-outcome likelihood",
+      "source_ids": [
+        "statistics-usc-stat205",
+        "statistics-semester-calendar",
+        "statistics-semester-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "statistics-28",
+          "title": "Logistic regression and binary-outcome likelihood",
+          "reading": "modules/28-logistic-regression-and-binary-outcome-likelihood.md",
+          "objectives": [
+            "statistics-28-objective-1",
+            "statistics-28-objective-2",
+            "statistics-28-objective-3"
+          ],
+          "worked_example": "Six synthetic records with x values −1, 0, 0, 1, 2, 2 and outcomes 0, 0, 1, 1, 1, 0 start with likelihood 1/64 and log-likelihood −4.159. At zero coefficients the score is (0,1) and Hessian has diagonal entries −1.5 and −2.5. One Newton update gives intercept −0.363636 and slope 0.545455, increasing log-likelihood to −3.880; this single step is not declared a converged fit.",
+          "question_ids": [
+            "statistics-28:log-likelihood-start",
+            "statistics-28:probability-from-logit",
+            "statistics-28:odds-from-probability",
+            "statistics-28:score-slope",
+            "statistics-28:hessian-xx",
+            "statistics-28:newton-intercept",
+            "statistics-28:newton-slope",
+            "statistics-28:newton-log-likelihood",
+            "statistics-28:one-unit-odds-ratio",
+            "statistics-28:predictor-scale",
+            "statistics-28:design-interpretation",
+            "statistics-28:separation"
+          ],
+          "card_ids": [
+            "statistics-28-card-1",
+            "statistics-28-card-2",
+            "statistics-28-card-3",
+            "statistics-28-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistics-module-29",
+      "title": "ROC, AUC and held-out decision evaluation",
+      "source_ids": [
+        "statistics-usc-stat205",
+        "statistics-semester-calendar",
+        "statistics-semester-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "statistics-29",
+          "title": "ROC, AUC and held-out decision evaluation",
+          "reading": "modules/29-roc-auc-and-held-out-decision-evaluation.md",
+          "objectives": [
+            "statistics-29-objective-1",
+            "statistics-29-objective-2",
+            "statistics-29-objective-3"
+          ],
+          "worked_example": "Eight synthetic Research Desk records contain four positives with scores 0.9, 0.8, 0.6, 0.4 and four negatives with scores 0.8, 0.6, 0.4, 0.2. With equality positive and tied scores entering together, ROC trapezoids give area 23/32 = 0.71875. Exhaustive positive/negative pairs give total credit 11.5 over 16 pairs, exactly the same AUC; reversed scores give 9/32 = 0.28125.",
+          "question_ids": [
+            "statistics-29:auc",
+            "statistics-29:pair-credit",
+            "statistics-29:reversed-auc",
+            "statistics-29:tpr-at-0-8",
+            "statistics-29:fpr-at-0-8",
+            "statistics-29:ppv-at-0-8",
+            "statistics-29:tie-convention",
+            "statistics-29:discrimination-calibration",
+            "statistics-29:threshold-decision",
+            "statistics-29:held-out-separation",
+            "statistics-29:grouped-units",
+            "statistics-29:scenario-transfer"
+          ],
+          "card_ids": [
+            "statistics-29-card-1",
+            "statistics-29-card-2",
+            "statistics-29-card-3",
+            "statistics-29-card-4"
+          ]
+        }
+      ]
     }
   ],
   "assessments": [
@@ -2706,6 +2851,69 @@
         "statistics-27:assumptions"
       ],
       "points": 11
+    },
+    {
+      "id": "statistics-28-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Practice: logistic regression and binary-outcome likelihood (open, ungraded)",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "statistics-28-objective-1",
+        "statistics-28-objective-2",
+        "statistics-28-objective-3",
+        "statistics-outcome-2",
+        "statistics-outcome-10",
+        "statistics-outcome-3"
+      ],
+      "question_ids": [
+        "statistics-28:log-likelihood-start",
+        "statistics-28:probability-from-logit",
+        "statistics-28:odds-from-probability",
+        "statistics-28:score-slope",
+        "statistics-28:hessian-xx",
+        "statistics-28:newton-intercept",
+        "statistics-28:newton-slope",
+        "statistics-28:newton-log-likelihood",
+        "statistics-28:one-unit-odds-ratio",
+        "statistics-28:predictor-scale",
+        "statistics-28:design-interpretation",
+        "statistics-28:separation"
+      ],
+      "points": 12
+    },
+    {
+      "id": "statistics-29-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Practice: roc, auc and held-out decision evaluation (open, ungraded)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "statistics-29-objective-1",
+        "statistics-29-objective-2",
+        "statistics-29-objective-3",
+        "statistics-outcome-2",
+        "statistics-outcome-3",
+        "statistics-outcome-1",
+        "statistics-outcome-4"
+      ],
+      "question_ids": [
+        "statistics-29:auc",
+        "statistics-29:pair-credit",
+        "statistics-29:reversed-auc",
+        "statistics-29:tpr-at-0-8",
+        "statistics-29:fpr-at-0-8",
+        "statistics-29:ppv-at-0-8",
+        "statistics-29:tie-convention",
+        "statistics-29:discrimination-calibration",
+        "statistics-29:threshold-decision",
+        "statistics-29:held-out-separation",
+        "statistics-29:grouped-units",
+        "statistics-29:scenario-transfer"
+      ],
+      "points": 12
     }
   ],
   "grading_policy": {
@@ -2830,12 +3038,22 @@
       "version": "0.7.0",
       "date": "2026-10-31",
       "summary": "Compared the package with the University of South Carolina STAT 205 (Fall 2011) schedule as well as the MIT 18.05 Spring 2022 calendar, and added two original readings both teach and the package lacked: categorical outcomes (2 × 2 tables, risk difference, risk ratio and odds ratio, χ² and Fisher's exact tests, Simpson's paradox and the Mantel–Haenszel odds ratio) in week 5 and one-way analysis of variance in week 6, with 20 practice items and eight retrieval cards, and a scope crosswalk. All data are synthetic. The package remains partial, unreviewed and formative-only."
+    },
+    {
+      "version": "0.8.0",
+      "date": "2026-11-28",
+      "summary": "Added a paired-evidence exercise to week 2. Learners compute object- and frame-weighted descriptive differences with unequal counts, retain paired coverage, and recompute when a missing pair becomes available."
+    },
+    {
+      "version": "0.9.0",
+      "date": "2026-11-28",
+      "summary": "Added original week-9 logistic-regression/binary-likelihood and week-13 ROC/AUC/held-out-evaluation lessons after freshly re-reading the USC STAT 205 Fall 2011 schedule and MIT 18.05 Spring 2022 syllabus/calendar. Each lesson has three objectives, twelve public formative questions and four retrieval cards. All examples are synthetic; link-only sources supplied no assets. The package remains partial, unreviewed and formative-only."
     }
   ],
   "limitations": [
-    "The four expanded prototype readings accompany seventeen other topic readings, four connected reports, one synthetic lab and the optional project guide; this package is not equivalent to a full university semester.",
+    "The four expanded prototype readings accompany nineteen other topic readings, four connected reports, one synthetic lab and the optional project guide; this package is not equivalent to a full university semester.",
     "A proposed 14-week schedule exists but is unmeasured and unreviewed. There is one synthetic-data virtual lab and four open connected reports but no experimental laboratory sequence, midterm, cumulative final or graded integrative project.",
-    "Practice items remain short formative checks (two to three per expanded prototype unit and two to nine per original lesson); they do not demonstrate comprehensive outcome coverage or mastery, and objective associations remain provisional.",
+    "Practice items remain short formative checks (two to three per expanded prototype unit and two to twelve per original lesson); they do not demonstrate comprehensive outcome coverage or mastery, and objective associations remain provisional.",
     "Bloom labels and structured prerequisite edges are initial authoring classifications awaiting subject-matter review.",
     "Question answers and solution feedback are intentionally public practice authoring specifications, not restricted exam keys.",
     "Total workload and weekly duration are unknown; former nominal credit values and hardcoded reading times do not establish workload.",
@@ -2845,11 +3063,12 @@
     "The optional confirmatory-protocol dossier project is ungraded. Its milestone drafts are private self-checks; no software check evaluates the learner’s written derivation, diagram or interpretation. The proposed schedule and time estimate have not been measured.",
     "Four foundations and four connected open reports deepen supported joint laws/total variance, selected censored exponential likelihood and binomial MLE, known-variance normal conjugacy, multiple-regression algebra/prediction and exact finite coverage/randomization. These selected models do not reproduce the comparator’s full probability/distribution/theory/problem-set/studio/exam sequence; measured workload and qualified review remain open.",
     "All records and normalized tables are invented. Censoring is stipulated noninformative and parameter-independent; normal observation variance is known by assumption. Constructed least-squares residuals do not establish empirical independent normal errors. Checkpoints evaluate selected responses, not code, proofs, plots, reports, causal identification or real biological model validity.",
-    "Of the 161 numerical answers, 2 require units, 80 check significant figures and 1 checks dimensions. New continuous responses request three significant figures in named reporting units; exact allocation and degree counts have no significant-figure requirement."
+    "Of the 176 numerical answers, 2 require units, 93 check significant figures and 1 checks dimensions. New continuous responses request three significant figures in named reporting units; exact allocation and degree counts have no significant-figure requirement.",
+    "The logistic lesson is a hand-checkable one-predictor introduction rather than full generalized-linear-model inference; the ROC lesson is empirical and supplies no AUC uncertainty, calibration fit or validated decision threshold. All classifier contexts and outcomes are invented, and no real performance or clinical claim is made."
   ],
   "intentionally_omitted": [
     "Graded assessments and a laboratory sequence are not authored yet (one synthetic-data virtual lab exists); the original lessons extend a partial package.",
-    "Named by the USC STAT 205 comparator but not taught here: logistic regression, ROC curves, the Cochran–Mantel–Haenszel test statistic and statistical computing in R. Tukey's procedure, two-way and repeated-measures ANOVA and tables larger than 2 × 2 are also omitted. See the scope crosswalk."
+    "Named by the USC STAT 205 comparator but not taught here: the Cochran–Mantel–Haenszel test statistic and statistical computing in R. Tukey's procedure, two-way and repeated-measures ANOVA and tables larger than 2 × 2 are also omitted. See the scope crosswalk."
   ],
   "learner_resources": [
     "assignments/confirmatory-protocol-rehearsal.csv",

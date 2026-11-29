@@ -35,6 +35,35 @@ Functional evidence addresses a different layer. A candidate variant may alter e
 
 For a synthetic GWAS result, state the estimated effect and interval, note the study population and model, and say whether the signal replicated. Then identify the region's LD structure and explain what the fine-mapping model can and cannot distinguish. Finally, name the next functional evidence needed to test a proposed mechanism. Keep each claim at its evidence level: association, localization, molecular consequence, and mechanism are related but distinct conclusions.
 
+## Extension: an outcome-coverage audit with unequal evidence
+
+Download the synthetic audit table [outcome-coverage.csv](/api/v1/courses/genetics/resources/labs/outcome-coverage.csv). Every row is invented for this exercise; no row describes a real study, dataset, registry or person. The reference SHA-256 of the distributed CSV is `3b9b41c6a0e7fc5776aaaf136d286d6e3e1b612a467c341db73d68e111fe0741`. It refers to the file as distributed, including its line endings. Work from a copy when making changes.
+
+Twelve study rows span three invented domains — `metabolic`, `neurodevelopmental` and `hematologic` — with four studies each. A non-empty `recorded_outcome` is a source-recorded finding; an empty one records that no positive finding was recorded. `catalog_row_present` says whether the internal outcome catalog carries a row for the study. `source_reports_absence` marks a source that explicitly reports the outcome as absent or not observed. An empty token is not an explicit negative, and neither is ever a measured zero.
+
+Tally each domain over its full four-study denominator, never over the subset with recorded outcomes:
+
+| Domain | Studies | Recorded outcomes | Fully cataloged | No catalog row | Source-reported absence | Covered share |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| metabolic | 4 | 4 | 3 | 1 | 0 | 3/4 (75%) |
+| neurodevelopmental | 4 | 2 | 1 | 1 | 2 | 1/4 (25%) |
+| hematologic | 4 | 3 | 2 | 1 | 1 | 2/4 (50%) |
+| all domains | 12 | 9 | 6 | 3 | 3 | 6/12 (50%) |
+
+"Fully cataloged" means a recorded outcome that also has a catalog row: nine studies record outcomes, and only six of those findings appear in the catalog. The covered share uses the full denominator — 3/4, 1/4, 2/4, and 6/12 overall. A denominator taken over only the nine studies with recorded outcomes would report 6/9 and overstate coverage; the three explicit absences are studies too.
+
+Keep the two flagged categories apart. A recorded finding with no catalog row (G-004, G-006, G-011) is an index gap: the evidence exists and the catalog is incomplete, so the repair is a catalog update. A source-reported absence (G-007, G-008, G-012) is a reported negative result: nothing is missing, and creating a catalog row for an outcome the source says was not observed would misrepresent the evidence. Merging the six flagged rows under one "problem" label would hide that they need two different actions.
+
+### Controlled change
+
+Suppose a curated import repairs the three catalog gaps by adding rows for G-004, G-006 and G-011. Recorded outcomes stay at 9 and explicit absences stay at 3; fully cataloged rises from 6 to 9, and the covered share becomes 4/4, 2/4, 3/4 — 9/12 overall. The three absence rows never move: an explicit negative is not an uncovered finding.
+
+### Self-check
+
+Report, per domain and overall: the study count, recorded outcomes, fully cataloged findings, catalog gaps, explicit absences, and the covered share over full denominators; then the repaired-catalog branch with its changed and unchanged tallies. Use "0" or "none" explicitly rather than leaving a cell blank.
+
+This is a descriptive audit of an invented table. It carries no odds ratios, p-values, population inference or clinical interpretation, and it says nothing about any real study, person or registry. The [association lab](../labs/01-association-study-and-population-structure.md) develops the study-level analysis; this extension audits only whether an evidence index describes its sources honestly. The [paired evidence exercise](../../statistics/modules/09-variability-technical-error-and-pseudoreplication.md) keeps the covered denominator explicit ([statistics-9](#/course/statistics/lesson/statistics-9)), and the [replay contract exercise](../../programming/modules/08-contracts-parsing-and-pure-functions.md) separates an empty token from an explicit zero at the parsing boundary ([programming-8](#/course/programming/lesson/programming-8)). These are separate synthetic exercises and no data crosses between them.
+
 ## Common reasoning errors
 
 - Treating statistical significance as a measure of importance or proof of causality.

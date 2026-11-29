@@ -77,6 +77,9 @@ def check_parameters(spec: dict, params: Any) -> dict:
         elif kind == "choice":
             if value not in [option["value"] for option in item["options"]]:
                 raise ActionRejected(f"{item['label']} must be one of the listed options")
+        elif kind == "identifier":
+            if not isinstance(value, str) or not value.isascii() or not all(c.isalnum() or c in "-_" for c in value) or not 1 <= len(value) <= 32:
+                raise ActionRejected(f"{item['label']} must be a short identifier using letters, numbers, hyphens or underscores")
         else:  # pragma: no cover - the schema forbids other kinds
             raise ProtocolInvalid(f"Unknown parameter type {kind}")
         clean[name] = value
@@ -123,6 +126,10 @@ class ProtocolModel(ABC):
     def evaluate(self, state: dict) -> dict[str, tuple[bool | None, str]]:
         """Checkpoint id -> (met, detail). None means the checkpoint did not apply in this run."""
 
+    def present_view(self, view: dict) -> dict:
+        """Default identity presentation hook; models may return a display copy."""
+        return view
+
     def reveal(self, state: dict) -> list[str]:
         """Hidden facts shown in the debrief once the run has finished."""
         return []
@@ -149,14 +156,16 @@ class RunView:
     log: list[dict]
     guidance: list[str] | None
     debrief: dict | None
+    presenter: Any = field(default=None, repr=False, compare=False)
 
     def view(self) -> dict:
-        return {
+        view = {
             "protocol_id": self.protocol_id, "protocol_version": self.protocol_version,
             "seed": self.seed, "mode": self.mode, "finished": self.finished,
             "clock_minutes": round(self.clock_minutes, 2), "panels": self.panels,
             "log": self.log, "guidance": self.guidance, "debrief": self.debrief,
         }
+        return self.presenter(view) if self.presenter is not None else view
 
 
 def debrief(model: ProtocolModel, state: dict) -> dict:
@@ -192,6 +201,7 @@ def replay(model: ProtocolModel, seed: int, mode: str, actions: list[dict]) -> R
         mode=mode, finished=state["finished"], clock_minutes=state["clock"],
         panels=model.visible(state), log=log, guidance=guidance,
         debrief=debrief(model, state) if state["finished"] else None,
+        presenter=model.present_view,
     )
 
 

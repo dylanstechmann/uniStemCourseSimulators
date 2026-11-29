@@ -1,6 +1,6 @@
 # Programming & Numerical Methods review handoff
 
-This handoff targets Programming package version 0.6.0. The [review snapshot](PROGRAMMING_REVIEW_SNAPSHOT.md) identifies the exact public files. The course remains partial, unreviewed and formative-only; no reviewer or approval is recorded.
+This handoff targets Programming package version 0.6.0. The [review snapshot](PROGRAMMING_REVIEW_SNAPSHOT-0.6.0.md) identifies the exact public files. The course remains partial, unreviewed and formative-only; no reviewer or approval is recorded.
 
 ## Review scope
 

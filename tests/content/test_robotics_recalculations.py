@@ -264,6 +264,11 @@ def expected_answers():
             "robotics-lab-01:uniform-scale": scale,
             "robotics-lab-01:achieved-inward": -velocity[0] * 1000,
             "robotics-lab-01:straight-radial-torque": 0,
+            "robotics-22:conflict-pairs": 4,
+            "robotics-22:overlap-minutes": 60,
+            "robotics-lab-02:idle-minutes": 60,
+            "robotics-lab-02:utilization-percent": 50,
+            "robotics-lab-02:fully-gated-rows": 5,
         }
     )
     return result
@@ -274,7 +279,7 @@ EXPECTED = expected_answers()
 
 def test_every_numeric_item_has_separate_calculation():
     assert set(EXPECTED) == {key for key, q in BANK.items() if q["type"] == "numeric"}
-    assert len(EXPECTED) == 74
+    assert len(EXPECTED) == 79
 
 
 @pytest.mark.parametrize("key", sorted(EXPECTED))
@@ -648,7 +653,7 @@ def test_sensing_bound_and_case_qualifications_are_explicit():
 def test_schedule_once_formative_labels_and_all_package_schedules():
     assert MANIFEST["version"] == MANIFEST["history"][-1]["version"]
     weeks = MANIFEST["duration"]["weeks"]
-    assert [w["week"] for w in weeks] == list(range(1, 15))
+    assert [w["week"] for w in weeks] == list(range(1, 16))
     lessons = [
         lesson["id"] for module in MANIFEST["modules"] for lesson in module["lessons"]
     ]
@@ -670,7 +675,7 @@ def test_schedule_once_formative_labels_and_all_package_schedules():
         json.loads(p.read_text(encoding="utf-8"))
         for p in (ROOT / "content/courses").glob("*/course.json")
     ]
-    assert len(courses) == 27 and all(c["duration"]["weeks"] for c in courses)
+    assert len(courses) == 33 and all(c["duration"]["weeks"] for c in courses)
 
 
 def test_computed_torque_lesson_statements_match_newton_euler_and_simulation():

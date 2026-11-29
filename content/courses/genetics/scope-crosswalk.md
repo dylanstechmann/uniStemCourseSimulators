@@ -1,6 +1,6 @@
 # Genetics & Genomics scope crosswalk
 
-This crosswalk compares the local package, version 0.9.0, with two published genetics courses: MIT OpenCourseWare 7.03 Genetics, Fall 2004 ([calendar](https://ocw.mit.edu/courses/7-03-genetics-fall-2004/pages/calendar/), 35 lectures), and Columbia University BIOL UN3031/GR5031 Genetics, Spring 2023 ([lecture and assignment schedule](https://biology.columbia.edu/sites/default/files/content/Syllabi/UN3031%20Genetics%20Sp23.pdf), 24 lectures in four units). It was compiled with AI assistance on 2026-10-30 from the lecture titles and the local readings and practice. It is an agent-run comparison, not a review by the owner or by a genetics instructor. It does not compare lecture content beyond those titles, problem sets, exams or workload, and topic alignment establishes no equivalence, credit or endorsement.
+This crosswalk compares the local package, version 0.10.1, with two published genetics courses: MIT OpenCourseWare 7.03 Genetics, Fall 2004 ([calendar](https://ocw.mit.edu/courses/7-03-genetics-fall-2004/pages/calendar/), 35 lectures), and Columbia University BIOL UN3031/GR5031 Genetics, Spring 2023 ([lecture and assignment schedule](https://biology.columbia.edu/sites/default/files/content/Syllabi/UN3031%20Genetics%20Sp23.pdf), 24 lectures in four units). It was compiled with AI assistance on 2026-10-30 from the lecture titles and the local readings and practice. It is an agent-run comparison, not a review by the owner or by a genetics instructor. It does not compare lecture content beyond those titles, problem sets, exams or workload, and topic alignment establishes no equivalence, credit or endorsement.
 
 Two scope notes apply. MIT 7.03 is the closer match in sequence and gives seven lectures (25–31) to population, human and statistical genetics, against about two at Columbia. Columbia UN3031 spends a unit on genetic approaches to biological problems (allelic classes, screens, mosaics and pathways), which widens the topic list toward model-organism genetics. Status labels: **covered** means a local reading develops the topic with a worked example and practice; **shallow** means a local reading teaches part of the topic; **absent** means no local instruction; **local extension** means the package teaches a topic neither comparator names. Local numbers are lesson IDs (genetics-N), and each links to its reading.
 
@@ -37,6 +37,10 @@ Two scope notes apply. MIT 7.03 is the closer match in sequence and gives seven 
 
 Both comparators teach chromosome rearrangements and the genetics of cancer, and the package had neither as a reading. The aneuploidy lesson covered whole-chromosome errors only, and cancer appeared only in passing in the transposition and genome lessons. A new week-6 reading, lesson 28, follows the aneuploidy lesson. It classifies deletions, duplications, inversions and translocations, maps a recessive mutation by pseudodominance over overlapping deletions, derives unequal crossing over, traces inversion-loop crossovers to their unbalanced products, computes translocation semisterility and pseudolinkage, and reads copy number and mosaic fraction from log₂ ratios. A new week-8 reading, lesson 29, follows the somatic-mutation lesson. It separates oncogenes from tumor suppressors, works Knudson's two-hit argument with Poisson statistics, relates the slope of log incidence against log age to the number of steps in the multistage model, quantifies mutators and clonal expansion, and distinguishes the routes to loss of heterozygosity. Together they add eight objectives, 24 practice items and eight retrieval cards.
 
+## What 0.10.0 added
+
+The week-12 association reading gains a worked outcome-coverage audit over a new synthetic twelve-row table (`labs/outcome-coverage.csv`, a learner resource): per-domain tallies that keep a missing catalog row distinct from a source-reported absent result, over full-study denominators. Neither comparator names such an audit; it is a local extension.
+
 ## Remaining gaps
 
 - Mechanisms and classes of mutation, Muller's allelic classes and the design of forward genetic screens (Columbia Lec 14, 18–19; MIT Lec 11).
@@ -45,3 +49,7 @@ Both comparators teach chromosome rearrangements and the genetics of cancer, and
 - Bacterial defense systems and the experiments that established the genetic code (Columbia Lec 15–16).
 - Drift and multi-locus population models, and cancer genomics beyond the two-hit, multistage and loss-of-heterozygosity foundations.
 - Graded homework and exams, measured workload, and review by a qualified person.
+
+## Owner repository link-only cross-links (0.10.1)
+
+The [base-editing-evidence](https://github.com/dylanstechmann/base-editing-evidence) repository is a personal hobby and learning project linked only as context for evidence appraisal in the [transgenes and homologous gene targeting](modules/26-transgenes-and-homologous-gene-targeting.md) module. No review memo, sequence, guide design, protocol, dataset or clinical claim is imported, and no identifier is inherited from that repository. This mapping does not establish review, equivalence or endorsement.

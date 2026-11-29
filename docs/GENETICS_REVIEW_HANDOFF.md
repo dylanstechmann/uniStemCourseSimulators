@@ -1,6 +1,6 @@
 # Genetics & Genomics course review handoff
 
-This handoff targets Genetics & Genomics, package version 0.9.0. The [review snapshot](GENETICS_REVIEW_SNAPSHOT.md) identifies the exact public files; the [0.8.0 snapshot](GENETICS_REVIEW_SNAPSHOT-0.8.0.md) and earlier ones are archived. The package remains partial, unreviewed and formative-only; no reviewer or approval is recorded.
+This handoff targets Genetics & Genomics, package version 0.10.1. The [review snapshot](GENETICS_REVIEW_SNAPSHOT.md) identifies the exact public files; the [0.8.0 snapshot](GENETICS_REVIEW_SNAPSHOT-0.8.0.md) and earlier ones are archived. The package remains partial, unreviewed and formative-only; no reviewer or approval is recorded. Version 0.10.1 adds a link-only owner-repository cross-link for base-editing-evidence; no sequence, protocol or clinical claim is imported.
 
 ## Review scope
 

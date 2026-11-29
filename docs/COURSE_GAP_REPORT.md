@@ -6,6 +6,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 
 | Package | Maturity | Lessons | Objectives | Practice items | Cards | Objectives with no assessment mapping | Objectives with no practice item | Objectives linked to no outcome | Course outcomes | Outcomes no lesson objective links to | Outcomes no assessment lists |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| agriculture-construction-habitats | partial | 11 | 33 | 66 | 33 | 0 | 0 | 0 | 8 | 0 | 0 |
 | biochemistry | partial | 45 | 97 | 290 | 170 | 0 | 0 | 0 | 6 | 0 | 0 |
 | biomaterials | partial | 22 | 58 | 122 | 73 | 0 | 0 | 0 | 4 | 0 | 0 |
 | bioreactors | partial | 24 | 65 | 132 | 82 | 0 | 0 | 0 | 4 | 0 | 0 |
@@ -13,7 +14,10 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | calculus-2 | partial | 24 | 63 | 146 | 79 | 0 | 0 | 0 | 5 | 0 | 0 |
 | calculus-3 | partial | 25 | 67 | 161 | 86 | 0 | 0 | 0 | 5 | 0 | 0 |
 | cell-biology | partial | 45 | 69 | 183 | 96 | 0 | 0 | 0 | 4 | 0 | 0 |
+| cell-culture-practice | partial | 8 | 40 | 96 | 32 | 0 | 0 | 0 | 10 | 0 | 0 |
 | cellular-biomechanics | partial | 24 | 64 | 131 | 79 | 0 | 0 | 0 | 7 | 0 | 0 |
+| chemical-engineering-foundations | partial | 8 | 24 | 48 | 24 | 0 | 0 | 0 | 8 | 0 | 0 |
+| chemical-process-design-scale-up | partial | 8 | 24 | 48 | 24 | 0 | 0 | 0 | 8 | 0 | 0 |
 | circuits | partial | 29 | 84 | 158 | 99 | 0 | 0 | 0 | 5 | 0 | 0 |
 | differential-equations | partial | 25 | 68 | 152 | 86 | 0 | 0 | 0 | 4 | 0 | 0 |
 | general-chemistry-1 | partial | 24 | 69 | 160 | 87 | 0 | 0 | 0 | 4 | 0 | 0 |
@@ -23,18 +27,20 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | lab-biosafety | partial | 7 | 24 | 64 | 26 | 0 | 0 | 0 | 4 | 0 | 0 |
 | lab-measurement | partial | 7 | 24 | 64 | 26 | 0 | 0 | 0 | 4 | 0 | 0 |
 | linear-algebra | partial | 22 | 62 | 133 | 79 | 0 | 0 | 0 | 5 | 0 | 0 |
+| materials-engineering-fabrication | partial | 8 | 24 | 48 | 24 | 0 | 0 | 0 | 8 | 0 | 0 |
+| materials-science | partial | 8 | 24 | 48 | 24 | 0 | 0 | 0 | 8 | 0 | 0 |
 | organic-chemistry | partial | 23 | 68 | 155 | 84 | 0 | 0 | 0 | 4 | 0 | 0 |
 | physics-em | partial | 27 | 72 | 165 | 91 | 0 | 0 | 0 | 6 | 0 | 0 |
 | physics-mechanics | partial | 24 | 63 | 143 | 79 | 0 | 0 | 0 | 4 | 0 | 0 |
 | physiology | partial | 27 | 81 | 163 | 98 | 0 | 0 | 0 | 4 | 0 | 0 |
 | programming | partial | 28 | 78 | 145 | 93 | 0 | 0 | 0 | 5 | 0 | 0 |
-| robotics | partial | 23 | 66 | 136 | 81 | 0 | 0 | 0 | 4 | 0 | 0 |
+| robotics | partial | 25 | 72 | 148 | 87 | 0 | 0 | 0 | 5 | 0 | 0 |
 | signals-control | partial | 26 | 76 | 151 | 89 | 0 | 0 | 0 | 6 | 0 | 0 |
-| statics-materials | partial | 21 | 57 | 128 | 75 | 0 | 0 | 0 | 4 | 0 | 0 |
-| statistics | partial | 29 | 86 | 155 | 100 | 0 | 1 | 0 | 12 | 0 | 0 |
+| statics-materials | partial | 24 | 69 | 151 | 87 | 0 | 0 | 0 | 4 | 0 | 0 |
+| statistics | partial | 31 | 92 | 179 | 108 | 0 | 1 | 0 | 12 | 0 | 0 |
 | transport | partial | 25 | 68 | 150 | 85 | 0 | 0 | 0 | 7 | 0 | 0 |
 
-Totals: 27 packages, 676 lessons, 1811 objectives, 3936 practice items, 0 lesson objectives with no assessment mapping, 1 with no practice item, 0 linked to no course outcome; 0 of 138 course outcomes that no lesson objective links to, 0 that no assessment lists.
+Totals: 33 packages, 734 lessons, 2004 objectives, 4349 practice items, 0 lesson objectives with no assessment mapping, 1 with no practice item, 0 linked to no course outcome; 0 of 189 course outcomes that no lesson objective links to, 0 that no assessment lists.
 
 Each assessment with items lists the course outcomes its own items assess (item, then its tagged lesson objective,
 then that objective's outcome links), and `tools/validate_content.py` rejects an outcome that none of the

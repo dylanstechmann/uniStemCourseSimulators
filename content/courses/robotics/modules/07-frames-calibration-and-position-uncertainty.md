@@ -48,6 +48,39 @@ A synthetic plate is rotated 90° counterclockwise relative to B, with origin t_
 
 At r=0.10 m, orientation standard uncertainty 0.002 rad contributes 0.0002 m, or 0.2 mm, in its tangential component. Combining that component with independent translation standard uncertainty 0.3 mm gives approximately 0.360555 mm. If the same numbers were instead declared strict error bounds, their sum would be 0.5 mm. Neither value measures actual accuracy; both are conditional calculations from supplied synthetic assumptions.
 
+## Extension: a survey replay with an aggregate-only receipt
+
+Download the synthetic fix list [survey-replay.csv](/api/v1/courses/robotics/resources/labs/survey-replay.csv). Every coordinate is invented for this exercise; no row is a measured flight, survey or navigation record. The reference SHA-256 of the distributed CSV is `10a82ade8668a7ea20255b95b36038b3bed27004e33e17bd1ef610f028cc7279`. It refers to the file as distributed, including its line endings. Work from a copy when making changes.
+
+Eight position fixes trace a synthetic corridor. Most fixes are 10 s apart; the step from the fourth to the fifth fix is 25 s. One fix carries `low-confidence`, which describes that fix's evidence status, not a coordinate value.
+
+Replay the fixes and keep four quantities apart:
+
+1. **Displacement** joins the first fix to the last: from (0.0, 0.0) m to (10.5, 0.9) m gives √(10.5² + 0.9²) ≈ **10.5385 m**.
+2. **Path length** sums the seven segment lengths: 1.4318 + 1.5033 + 1.2649 + 2.9017 + 1.2369 + 1.1180 + 1.2369 ≈ **10.6936 m**. The path exceeds the displacement by ≈ 0.1551 m because the corridor turns.
+3. **Duration between fixes** telescopes: t_last − t_first = 85 − 0 = **85 s**, identical to the sum of the seven between-fix intervals (10 + 10 + 10 + 25 + 10 + 10 + 10).
+4. **Accumulated nominal intervals** are what a uniform-spacing assumption would report: 7 × 10 s = **70 s**, understating elapsed time by 15 s — the 25 s gap minus one nominal step.
+
+Mean speeds inherit the distinction: path length over elapsed time gives ≈ 0.126 m/s, while displacement over the same 85 s gives ≈ 0.124 m/s. Neither is a velocity of anything; they are different summary statistics over the same invented fixes.
+
+### Aggregate-only receipt
+
+Write the replay receipt with counts, totals and timestamps only: eight fixes, one low-confidence fix, first fix at t = 0 s, last at t = 85 s, elapsed 85 s, path ≈ 10.6936 m, displacement ≈ 10.5385 m. The low-confidence fix stays in every aggregate — flagging evidence status never removes or re-weights a row — and the receipt republishes no per-fix coordinates and no corridor geometry beyond the fixture itself. A per-fix coordinate table inside a receipt would turn an aggregate summary into a redistribution of raw data.
+
+### Self-check
+
+| Quantity | Value |
+| --- | ---: |
+| Fixes / low-confidence | 8 / 1 |
+| First / last timestamp | 0 s / 85 s |
+| Between-fix interval sum / elapsed | 85 s / 85 s |
+| Nominal uniform-duration total | 70 s |
+| Path length / displacement | 10.6936 m / 10.5385 m |
+| Path − displacement | ≈ 0.1551 m |
+| Mean path speed / displacement rate | ≈ 0.126 m/s / ≈ 0.124 m/s |
+
+This replay is bookkeeping over invented fixes. It establishes no navigation performance, safety envelope, localization accuracy or field-robot claim. The [replay contract exercise](../../programming/modules/08-contracts-parsing-and-pure-functions.md) distinguishes duration between fixes from accumulated sampled intervals ([programming-8](#/course/programming/lesson/programming-8)), and the [paired evidence exercise](../../statistics/modules/09-variability-technical-error-and-pseudoreplication.md) keeps units and coverage explicit before any mean is reported ([statistics-9](#/course/statistics/lesson/statistics-9)). These are separate synthetic exercises and no data crosses between them.
+
 ## Common mistakes
 
 Omitting frame labels, negating translation without rotating it, treating directions as points and confusing repeatability with calibration accuracy all change the interpretation. Using degrees in rδφ exaggerates the result. A perfectly invertible matrix can still describe an incorrect real calibration, so round-trip algebra is necessary evidence with limited scope.
