@@ -46,6 +46,12 @@ const lessons = [
     resources: ["labs/habitat-audit.csv", "labs/site-comparison.csv"],
   },
   {
+    id: `${courseId}-9`,
+    title: "Habitat outage-budget lab",
+    evidence: "unserved energy (kWh) = demand − delivered energy",
+    resources: ["labs/habitat-outage-budget.csv"],
+  },
+  {
     id: `${courseId}-project-guide`,
     title:
       "Optional integrative project guide: bounded habitat evidence package",
@@ -54,6 +60,18 @@ const lessons = [
       "labs/habitat-audit.csv",
       "assignments/habitat-project-rehearsal.csv",
     ],
+  },
+  {
+    id: `${courseId}-10`,
+    title: "Closed-loop sustainability and resource reserves",
+    evidence: "A passing ledger is not sustainability evidence",
+  },
+  {
+    id: `${courseId}-11`,
+    title:
+      "Sustainability replay lab: coupled reserves under a shared energy budget",
+    evidence: "nine rows are linked by carried reserves",
+    resources: ["labs/sustainability-replay.csv"],
   },
 ];
 
@@ -96,7 +114,7 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
     }),
   ).toBeVisible();
   await expect(
-    page.getByText("8 available lessons", { exact: true }),
+    page.getByText("11 available lessons", { exact: true }),
   ).toBeVisible();
 
   await page.goto("/");

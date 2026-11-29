@@ -267,7 +267,8 @@ def test_project_routes_are_scheduled_and_open(cid):
     assert practice["mode"] == "practice" and len(practice["question_ids"]) == 5
     assert practice["question_ids"] == lesson["question_ids"]
     assert (project["mode"], project["question_ids"], project["points"]) == ("self-assessment", [], 0)
-    assert project["id"] in manifest["duration"]["weeks"][-1]["assessment_ids"]
+    assert project["week"] in weeks
+    assert project["id"] in weeks[project["week"]]["assessment_ids"]
     cases = read(directory / manifest["case_rubrics"])["cases"]
     assert cases[0]["id"] == f"{cid}:case"
     milestones = [case for case in cases if ":project-m" in case["id"]]

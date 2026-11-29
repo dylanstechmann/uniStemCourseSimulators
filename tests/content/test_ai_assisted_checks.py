@@ -666,6 +666,23 @@ def _lab_statistics() -> dict[str, float]:
 
 _LAB = _lab_statistics()
 
+_STATISTICS_28_ROWS = [(-1, 0), (0, 0), (0, 1), (1, 1), (2, 1), (2, 0)]
+_STATISTICS_29_ROWS = [(1, 0.9), (0, 0.8), (1, 0.8), (1, 0.6), (0, 0.6), (0, 0.4), (1, 0.4), (0, 0.2)]
+
+
+def _logistic_log_likelihood(intercept: float, slope: float) -> float:
+    return sum(
+        y * (intercept + slope * x) - math.log1p(math.exp(intercept + slope * x))
+        for x, y in _STATISTICS_28_ROWS
+    )
+
+
+def _pair_credit(rows: list[tuple[int, float]]) -> float:
+    positives = [score for label, score in rows if label]
+    negatives = [score for label, score in rows if not label]
+    return sum(1 if p > n else 0 if p < n else 0.5 for p in positives for n in negatives)
+
+
 STATISTICS_NUMERIC = {
     # items written before 2026-10-08, recomputed from the numbers in their prompts
     "statistics-1:check": 10 / math.sqrt(25),
@@ -766,6 +783,23 @@ STATISTICS_NUMERIC = {
     "statistics-27:eta-squared": 120 / (120 + 280),
     "statistics-27:fwer": 1 - 0.95 ** 5,
     "statistics-27:pairwise-se": math.sqrt(2.5 * (1 / 5 + 1 / 5)),
+    # Lesson 28 (0.9.0): six-row logistic table; zero-start score [0, 1] and information [[1.5, 1], [1, 2.5]]
+    "statistics-28:log-likelihood-start": _logistic_log_likelihood(0, 0),
+    "statistics-28:probability-from-logit": 1 / (1 + math.exp(-0.25)),
+    "statistics-28:odds-from-probability": 0.8 / 0.2,
+    "statistics-28:score-slope": sum(x * y for x, y in _STATISTICS_28_ROWS) - sum(x for x, _ in _STATISTICS_28_ROWS) / 2,
+    "statistics-28:hessian-xx": -sum(x * x for x, _ in _STATISTICS_28_ROWS) / 4,
+    "statistics-28:newton-intercept": -1 / (1.5 * 2.5 - 1),
+    "statistics-28:newton-slope": 1.5 / (1.5 * 2.5 - 1),
+    "statistics-28:newton-log-likelihood": _logistic_log_likelihood(-1 / 2.75, 1.5 / 2.75),
+    "statistics-28:one-unit-odds-ratio": math.exp(1.5 / 2.75),
+    # Lesson 29 (0.9.0): eight-row ROC table with one tie at 0.8; 23/2 credit over 16 pairs
+    "statistics-29:auc": _pair_credit(_STATISTICS_29_ROWS) / 16,
+    "statistics-29:pair-credit": _pair_credit(_STATISTICS_29_ROWS),
+    "statistics-29:reversed-auc": 1 - _pair_credit(_STATISTICS_29_ROWS) / 16,
+    "statistics-29:tpr-at-0-8": 2 / 4,
+    "statistics-29:fpr-at-0-8": 1 / 4,
+    "statistics-29:ppv-at-0-8": 2 / 3,
 }
 
 
