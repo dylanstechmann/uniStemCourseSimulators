@@ -14,6 +14,48 @@ function calculate(id: StudyToolId, overrides: Record<string, string> = {}) {
 }
 
 describe("scientific study calculations", () => {
+  it("balances a water interval with a shortfall, direct supply, or overflow", () => {
+    const run = (overrides: Record<string, string>) =>
+      calculate("water-storage-interval", overrides).map((row) => row.value);
+    expect(run({})).toEqual([9, 0, 0, 2]);
+    expect(run({ recovery: "0" })).toEqual([7, 2, 0, 0]);
+    expect(run({ demand: "0" })).toEqual([0, 0, 3, 8]);
+    expect(run({ opening: "0", capacity: "0", demand: "4" })).toEqual([
+      4, 0, 2, 0,
+    ]);
+    expect(
+      run({
+        opening: "0",
+        local: "0.3",
+        recovery: "0",
+        demand: "0.30000000000000004",
+      })[1],
+    ).toBe(0);
+    expect(() => run({ opening: "9" })).toThrow(
+      /cannot exceed storage capacity/,
+    );
+    expect(() => run({ recovery: "-1" })).toThrow(/at least 0/);
+    expect(() => run({ local: "1e308", recovery: "1e308" })).toThrow(
+      /numeric range/,
+    );
+  });
+
+  it("counts shared-zone overlap and allows touching half-open bookings", () => {
+    expect(calculate("workspace-overlap").map((item) => item.value)).toEqual([
+      120, 135, 15,
+    ]);
+    expect(calculate("workspace-overlap", { startB: "120" })[2].value).toBe(0);
+    expect(
+      calculate("workspace-overlap", { startB: "70", durationB: "10" })[2]
+        .value,
+    ).toBe(10);
+    expect(() => calculate("workspace-overlap", { startB: "479" })).toThrow(
+      "480-minute shift",
+    );
+    expect(() => calculate("workspace-overlap", { durationA: "0" })).toThrow(
+      "greater than",
+    );
+  });
   it("balances stock and diluent volume, including no dilution and a zero target", () => {
     expect(calculate("dilution").map((item) => item.value)).toEqual([
       0.5, 24.5,
@@ -266,8 +308,15 @@ describe("scientific study calculations", () => {
 });
 
 describe("materials and chemical engineering study tools", () => {
-  it("registers twelve tools with the four engineering course relationships", () => {
-    expect(studyTools).toHaveLength(12);
+  it("registers the study tools and their engineering course relationships", () => {
+    expect(studyTools).toHaveLength(15);
+    expect(
+      studyTools.find((tool) => tool.id === "water-storage-interval")
+        ?.courseIds,
+    ).toEqual([
+      "agriculture-construction-habitats",
+      "chemical-engineering-foundations",
+    ]);
     expect(
       studyTools.find((tool) => tool.id === "crystal-diffraction")?.courseIds,
     ).toEqual(["materials-science"]);
@@ -571,5 +620,126 @@ describe("materials and chemical engineering study tools", () => {
     expect(() =>
       calculate("process-capability", { processState: "inferred" }),
     ).toThrow(/Select a declared/);
+  });
+});
+
+describe("storage vs generation dispatch and booking custody tool", () => {
+  const byLabel = (overrides: Record<string, string> = {}) =>
+    Object.fromEntries(
+      calculate("storage-vs-generation-dispatch", overrides).map((item) => [
+        item.label,
+        item.value,
+      ]),
+    );
+
+  it("registers course links and separates storage-limited from generation-limited outcomes", () => {
+    const tool = studyTools.find(
+      (item) => item.id === "storage-vs-generation-dispatch",
+    )!;
+    expect(tool.courseIds).toEqual([
+      "agriculture-construction-habitats",
+      "robotics",
+    ]);
+    expect(tool.assumptions).toContain("half-open intervals [start, end)");
+    expect(tool.assumptions).toContain("zero physical actuation");
+
+    const baseline = byLabel();
+    expect(baseline).toEqual({
+      "Interval 1 unmet load": 0,
+      "Interval 1 carry into storage": 4,
+      "Interval 1 spilled energy": 5,
+      "Interval 2 delivered load": 5,
+      "Interval 2 unmet load": 2,
+      "Interval 2 closing storage": 0,
+      "Interval 2 spilled energy": 0,
+      "Inert task spill margin": 2,
+      "Same-zone booking overlap": 15,
+      "Custody sequence complete (1=yes, 0=no)": 0,
+      "Bookkeeping release admissible (1=yes, 0=no)": 0,
+    });
+
+    // Raising Interval 1 generation at fixed 4 kWh storage only increases spill; Interval 2 unmet stays 2 kWh.
+    const moreGen1 = byLabel({ gen1: "14" });
+    expect(moreGen1["Interval 1 spilled energy"]).toBe(7);
+    expect(moreGen1["Interval 2 unmet load"]).toBe(2);
+
+    // Raising storage capacity from 4 to 6 kWh carries surplus into Interval 2 and eliminates the shortfall.
+    const moreStorage = byLabel({ capacity: "6" });
+    expect(moreStorage["Interval 1 carry into storage"]).toBe(6);
+    expect(moreStorage["Interval 1 spilled energy"]).toBe(3);
+    expect(moreStorage["Interval 2 unmet load"]).toBe(0);
+    expect(moreStorage["Inert task spill margin"]).toBe(0);
+
+    // Raising Interval 2 generation from 1 to 3 kWh removes the shortfall even at 4 kWh storage.
+    const moreGen2 = byLabel({ gen2: "3" });
+    expect(moreGen2["Interval 2 delivered load"]).toBe(7);
+    expect(moreGen2["Interval 2 unmet load"]).toBe(0);
+  });
+
+  it("requires non-negative spill margin, touching half-open zone bookings and complete custody sequence", () => {
+    // Touching [60, 120) and [120, 180) has zero overlap, but pending human review still blocks release.
+    const touchingPending = byLabel({ zoneStart: "120" });
+    expect(touchingPending["Same-zone booking overlap"]).toBe(0);
+    expect(touchingPending["Custody sequence complete (1=yes, 0=no)"]).toBe(0);
+    expect(
+      touchingPending["Bookkeeping release admissible (1=yes, 0=no)"],
+    ).toBe(0);
+
+    // Missing prior release also blocks release.
+    const missingRelease = byLabel({
+      zoneStart: "120",
+      custodySequence: "acquire-without-release",
+    });
+    expect(missingRelease["Custody sequence complete (1=yes, 0=no)"]).toBe(0);
+    expect(missingRelease["Bookkeeping release admissible (1=yes, 0=no)"]).toBe(
+      0,
+    );
+
+    // Complete acquire -> release -> human review with touching bookings and spill fit admits bookkeeping release.
+    const admitted = byLabel({
+      zoneStart: "120",
+      custodySequence: "acquire-release-human-review",
+    });
+    expect(admitted["Same-zone booking overlap"]).toBe(0);
+    expect(admitted["Custody sequence complete (1=yes, 0=no)"]).toBe(1);
+    expect(admitted["Bookkeeping release admissible (1=yes, 0=no)"]).toBe(1);
+
+    // Complete custody still stays blocked if zone intervals overlap (crew-compatible but same-zone conflict).
+    const zoneConflict = byLabel({
+      custodySequence: "acquire-release-human-review",
+    });
+    expect(zoneConflict["Same-zone booking overlap"]).toBe(15);
+    expect(zoneConflict["Bookkeeping release admissible (1=yes, 0=no)"]).toBe(
+      0,
+    );
+
+    // Complete custody and touching bookings stay blocked if inert energy exceeds Interval 1 spilled energy.
+    const exceedsSpill = byLabel({
+      capacity: "6",
+      inertEnergy: "4",
+      zoneStart: "120",
+      custodySequence: "acquire-release-human-review",
+    });
+    expect(exceedsSpill["Inert task spill margin"]).toBe(-1);
+    expect(exceedsSpill["Bookkeeping release admissible (1=yes, 0=no)"]).toBe(
+      0,
+    );
+  });
+
+  it("rejects opening above capacity, shift overflow, invalid custody and non-finite inputs", () => {
+    expect(() => byLabel({ opening: "5", capacity: "4" })).toThrow(
+      /Opening storage cannot exceed storage capacity/,
+    );
+    expect(() => byLabel({ zoneStart: "450", zoneDuration: "40" })).toThrow(
+      /480-minute shift/,
+    );
+    expect(() => byLabel({ inertDuration: "0" })).toThrow(/greater than 0/);
+    expect(() => byLabel({ custodySequence: "auto-actuate" })).toThrow(
+      /declared custody handoff sequence/,
+    );
+    expect(() => byLabel({ gen1: "Infinity" })).toThrow(/finite number/);
+    expect(() =>
+      byLabel({ gen1: "1e308", opening: "1e308", capacity: "1e308" }),
+    ).toThrow(/numeric range/);
   });
 });

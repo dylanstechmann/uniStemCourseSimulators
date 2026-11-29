@@ -219,6 +219,12 @@ def test_resource_is_served_byte_for_byte_and_source_map_is_link_only():
     raw_module = MODULE.read_text(encoding="utf-8")
     assert "../modules/07-closed-loop-sustainability-and-resource-reserves.md" in raw_lab
     assert "../labs/sustainability-replay.md" in raw_module
+    assert "#/tools/storage-vs-generation-dispatch" in raw_lab
+    assert "#/tools/workspace-overlap" in raw_lab
+    assert "../../robotics/labs/humanoid-workspace.md" in raw_lab
+    assert (LAB.parent / "../../robotics/labs/humanoid-workspace.md").resolve().is_file()
+    assert "acquire → release → human review" in raw_lab
+    assert "zero physical actuation" in raw_lab.lower()
 
     source = REGISTRY["owner-habitat-resource-sandbox"]
     assert source["reuse_mode"] == "link-only-reference"

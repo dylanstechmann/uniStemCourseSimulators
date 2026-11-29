@@ -5,6 +5,86 @@ import type { CourseSummary } from "../types";
 import { StudyTools } from "./StudyTools";
 
 describe("study tools", () => {
+  it("shows the shortfall when recovered water arrives after a withdrawal", async () => {
+    const user = userEvent.setup();
+    render(<StudyTools toolId="water-storage-interval" courses={[]} />);
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    expect(
+      screen.getByText("Closing stock").nextElementSibling,
+    ).toHaveTextContent("2 L");
+    const recovery = screen.getByRole("spinbutton", {
+      name: "Recovered supply received (L)",
+    });
+    await user.clear(recovery);
+    await user.type(recovery, "0{Enter}");
+    expect(
+      screen.getByText("Unmet withdrawal").nextElementSibling,
+    ).toHaveTextContent("2 L");
+    expect(
+      screen.getByText("Delivered withdrawal").nextElementSibling,
+    ).toHaveTextContent("7 L");
+  });
+
+  it("compares storage vs generation and gates inert-task booking on spill, zone timing and custody review", async () => {
+    const user = userEvent.setup();
+    render(<StudyTools toolId="storage-vs-generation-dispatch" courses={[]} />);
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    expect(
+      screen.getByText("Interval 1 spilled energy").nextElementSibling,
+    ).toHaveTextContent("5 kWh");
+    expect(
+      screen.getByText("Interval 2 unmet load").nextElementSibling,
+    ).toHaveTextContent("2 kWh");
+    expect(
+      screen.getByText("Same-zone booking overlap").nextElementSibling,
+    ).toHaveTextContent("15 min");
+    expect(
+      screen.getByText("Bookkeeping release admissible (1=yes, 0=no)")
+        .nextElementSibling,
+    ).toHaveTextContent("0");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "human review has not been recorded",
+    );
+
+    // Move existing booking to touch [60, 120) at minute 120 and record acquire -> release -> human review.
+    const zoneStart = screen.getByRole("spinbutton", {
+      name: "Existing zone booking start (min)",
+    });
+    await user.clear(zoneStart);
+    await user.type(zoneStart, "120");
+    const custody = screen.getByRole("combobox", {
+      name: "Custody handoff sequence",
+    });
+    await user.selectOptions(custody, "acquire-release-human-review");
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    expect(
+      screen.getByText("Same-zone booking overlap").nextElementSibling,
+    ).toHaveTextContent("0 min");
+    expect(
+      screen.getByText("Bookkeeping release admissible (1=yes, 0=no)")
+        .nextElementSibling,
+    ).toHaveTextContent("1");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "never constitutes physical actuation or safety certification",
+    );
+  });
+
+  it("shows a workspace conflict and resolves it when bookings touch", async () => {
+    const user = userEvent.setup();
+    render(<StudyTools toolId="workspace-overlap" courses={[]} />);
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    expect(
+      screen.getByText("Same-zone overlap").nextElementSibling,
+    ).toHaveTextContent("15 min");
+    const start = screen.getByRole("spinbutton", {
+      name: "Task B start (min)",
+    });
+    await user.clear(start);
+    await user.type(start, "120{Enter}");
+    expect(
+      screen.getByText("Same-zone overlap").nextElementSibling,
+    ).toHaveTextContent("0 min");
+  });
   it("calculates with the keyboard and clears stale results when an input changes", async () => {
     const user = userEvent.setup();
     render(<StudyTools toolId="enzyme" courses={[]} />);

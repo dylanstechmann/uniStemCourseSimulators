@@ -7330,6 +7330,70 @@
       }
     },
     {
+      "id": "statistics-27:summary-ssw",
+      "type": "numeric",
+      "prompt": "A synthetic report summarizes three independent culture groups without raw values: group A has n = 4, mean 12.0, SD 3.0; group B has n = 6, mean 15.0, SD 4.0; group C has n = 8, mean 21.0, SD 2.0. What is the within-group sum of squares SS_W? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-27-objective-4"
+      ],
+      "feedback": {
+        "hint": "Square each group standard deviation before multiplying by nⱼ − 1, then sum across groups: SS_W = Σ (nⱼ − 1)sⱼ².",
+        "solution": "(4 − 1)×3.0² + (6 − 1)×4.0² + (8 − 1)×2.0² = 3×9 + 5×16 + 7×4 = 27 + 80 + 28 = 135.",
+        "lesson_ids": [
+          "statistics-27"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biostatistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 135.0,
+        "unit": "",
+        "tolerance": 0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "statistics-27:summary-f",
+      "type": "numeric",
+      "prompt": "For the same synthetic three-group summary table (n = 4, 6, 8; means 12.0, 15.0, 21.0; SDs 3.0, 4.0, 2.0), compute the one-way ANOVA F statistic from the summary statistics alone. Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-27-objective-4"
+      ],
+      "feedback": {
+        "hint": "Compute the size-weighted grand mean ȳ = (Σ nⱼȳⱼ)/N, then SS_B = Σ nⱼ(ȳⱼ − ȳ)², MS_B = SS_B/(k − 1), MS_W = SS_W/(N − k) and F = MS_B/MS_W.",
+        "solution": "N = 18 and ȳ = (4×12 + 6×15 + 8×21)/18 = 306/18 = 17.0. SS_B = 4(−5)² + 6(−2)² + 8(4)² = 100 + 24 + 128 = 252, so MS_B = 252/2 = 126. With SS_W = 135 on 18 − 3 = 15 df, MS_W = 135/15 = 9 and F = 126/9 = 14.",
+        "lesson_ids": [
+          "statistics-27"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biostatistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 14.0,
+        "unit": "",
+        "tolerance": 0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
       "id": "statistics-28:log-likelihood-start",
       "type": "numeric",
       "prompt": "For the six-row organoid table in lesson 28, what is the logistic log-likelihood at β₀ = β₁ = 0? Enter the number only, to three significant figures.",

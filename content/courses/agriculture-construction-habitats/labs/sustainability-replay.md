@@ -81,6 +81,18 @@ Interval 3 starts at 0 kWh storage. Generation is 5.0 kWh. The 20 L water reques
 
 The S02 total unserved kWh-equivalent is 0 + 4.0 + 1.0 = 5.0. S02 is the only scenario that crosses a floor. S01 and S03 stay above every floor; S03 ends exactly at the spares floor in interval 3, which is not a crossing under the strict rule.
 
+## Formative extension: storage vs generation, same-zone bookings and custody gates
+
+Use the stateless [Storage vs generation & booking custody](#/tools/storage-vs-generation-dispatch) study tool alongside the [Shared workspace timing](#/tools/workspace-overlap) calculator to test two questions that do not change protected assessments or the synthetic CSV above:
+
+1. **Where storage and generation each change the modeled outcome.** Start from the tool’s default two-interval synthetic case: opening storage 2 kWh, storage capacity 4 kWh, interval 1 generation 12 kWh against 5 kWh core load, and interval 2 generation 1 kWh against 7 kWh core load. Interval 1 fills the 4 kWh store and spills 5 kWh, leaving interval 2 with 5 kWh available and 2 kWh unmet.
+   - Raising interval 1 generation from 12 kWh to 14 kWh at a fixed 4 kWh capacity increases spilled energy from 5 kWh to 7 kWh and leaves the 2 kWh interval-2 shortfall unchanged, because storage is already full.
+   - Raising storage capacity from 4 kWh to 6 kWh carries 6 kWh into interval 2, cuts spilled energy from 5 kWh to 3 kWh and reduces interval-2 unmet load from 2 kWh to 0 kWh.
+   - Raising interval 2 generation from 1 kWh to 3 kWh at 4 kWh storage also reduces interval-2 unmet load to 0 kWh directly, without reducing interval-1 spill.
+2. **Why two apparent crew-compatible bookings still conflict, and why custody gates stay explicit.** Suppose an inert task requiring 3 kWh is proposed to run on interval-1 spilled energy during the half-open window [60, 120) in an exclusive work zone, while another crew-assigned task holds [105, 165) in the same zone. Even though the 3 kWh request fits inside the 5 kWh spill (margin +2 kWh) and two separate operators appear crew-compatible, the same-zone overlap is 15 minutes (105 to 120), so the bookings still conflict under the exclusive-zone rule (see the [humanoid shared-workspace audit](../../robotics/labs/humanoid-workspace.md)). Shifting the second booking to [120, 180) resolves the half-open overlap to 0 minutes because adjacent intervals [60, 120) and [120, 180) touch without overlapping. Even with non-negative spill margin and zero overlap, synthetic bookkeeping release remains blocked until the full custody sequence (**acquire → release → human review**) is recorded.
+
+**Scope note:** This formative exercise is zero-point arithmetic and custody bookkeeping only. Protected assessments stay outside the exercise, and passing every check provides zero physical actuation, safety certification, construction authorization or sustainability proof.
+
 ## Reporting contract
 
 Report one table per scenario with the declared initial reserves, the interval inputs, the served and unserved requests, the storage and reserve ends, and the floor status. State the priority order and coefficients. Keep the scenarios separate. Do not combine the three scenarios into a sustainability score, a reliability estimate or a confidence interval. The nine rows are linked by carried reserves and reuse arithmetic templates; they are not independent replicates. A descriptive statement such as “one of three scenarios crossed a floor” is appropriate; a pooled interval or a Wilson interval is not.

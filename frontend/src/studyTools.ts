@@ -7,6 +7,9 @@ export type StudyToolId =
   | "ohm"
   | "habitat-ledger"
   | "habitat-outage"
+  | "workspace-overlap"
+  | "water-storage-interval"
+  | "storage-vs-generation-dispatch"
   | "crystal-diffraction"
   | "stream-balance"
   | "tolerance-stack"
@@ -458,6 +461,196 @@ export const studyTools: StudyTool[] = [
     ],
     courseIds: ["agriculture-construction-habitats", "circuits"],
   },
+  {
+    id: "workspace-overlap",
+    title: "Shared workspace timing",
+    description:
+      "Check whether two tasks reserve the same exclusive zone at overlapping times.",
+    equation: "Overlap = max(0, min(end A, end B) − max(start A, start B)).",
+    assumptions:
+      "Both tasks use one exclusive zone in an invented 480-minute shift. Intervals include their start and exclude their end, so adjacent bookings can touch. Checklist completion and physical clearance require their own evidence.",
+    fields: [
+      {
+        id: "startA",
+        label: "Task A start (min)",
+        initial: "60",
+        minimum: 0,
+        maximum: 480,
+      },
+      {
+        id: "durationA",
+        label: "Task A duration (min)",
+        initial: "60",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 480,
+      },
+      {
+        id: "startB",
+        label: "Task B start (min)",
+        initial: "105",
+        minimum: 0,
+        maximum: 480,
+      },
+      {
+        id: "durationB",
+        label: "Task B duration (min)",
+        initial: "30",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 480,
+      },
+    ],
+    courseIds: ["robotics", "agriculture-construction-habitats"],
+  },
+  {
+    id: "water-storage-interval",
+    title: "Water storage interval",
+    description:
+      "Account for an agricultural water withdrawal, a shortfall, and any water left for the next interval.",
+    equation:
+      "Available = opening stock + local supply + recovered supply. Delivered = min(available, demand).",
+    assumptions:
+      "Enter volumes in litres for one interval. Include only inflows available by the withdrawal. Assign later treatment or delivery to a later interval. The store can pass supply directly to demand. Its capacity limits what remains after withdrawal. Carry closing stock into the next interval.",
+    fields: [
+      { id: "opening", label: "Opening stock (L)", initial: "5", minimum: 0 },
+      { id: "local", label: "Local supply (L)", initial: "2", minimum: 0 },
+      {
+        id: "recovery",
+        label: "Recovered supply received (L)",
+        initial: "4",
+        minimum: 0,
+      },
+      {
+        id: "demand",
+        label: "Requested withdrawal (L)",
+        initial: "9",
+        minimum: 0,
+      },
+      {
+        id: "capacity",
+        label: "Storage capacity (L)",
+        initial: "8",
+        minimum: 0,
+      },
+    ],
+    courseIds: [
+      "agriculture-construction-habitats",
+      "chemical-engineering-foundations",
+    ],
+  },
+  {
+    id: "storage-vs-generation-dispatch",
+    title: "Storage vs generation & booking custody",
+    description:
+      "Compare cyclic generation and storage capacity across two intervals, then check whether an inert task fits spilled energy, half-open zone timing and custody handoff rules.",
+    equation:
+      "Carry = min(cap, max(0, open + gen1 − load1)); spill1 = max(0, open + gen1 − load1 − cap); overlap = max(0, min(endA, endB) − max(startA, startB)).",
+    assumptions:
+      "Two synthetic intervals with no storage losses, followed by a 480-minute exclusive zone check using half-open intervals [start, end). Two bookings that look compatible under separate crew shifts still conflict whenever their intervals overlap in the same exclusive zone. Custody requires an explicit acquire → release → human-review sequence; this is bookkeeping only and makes zero physical actuation, safety certification or sustainability claims.",
+    fields: [
+      {
+        id: "opening",
+        label: "Opening storage (kWh)",
+        initial: "2",
+        minimum: 0,
+      },
+      {
+        id: "capacity",
+        label: "Storage capacity (kWh)",
+        initial: "4",
+        minimum: 0,
+      },
+      {
+        id: "gen1",
+        label: "Interval 1 generation (kWh)",
+        initial: "12",
+        minimum: 0,
+      },
+      {
+        id: "load1",
+        label: "Interval 1 core load (kWh)",
+        initial: "5",
+        minimum: 0,
+      },
+      {
+        id: "gen2",
+        label: "Interval 2 generation (kWh)",
+        initial: "1",
+        minimum: 0,
+      },
+      {
+        id: "load2",
+        label: "Interval 2 core load (kWh)",
+        initial: "7",
+        minimum: 0,
+      },
+      {
+        id: "inertEnergy",
+        label: "Inert task energy (kWh)",
+        initial: "3",
+        minimum: 0,
+      },
+      {
+        id: "inertStart",
+        label: "Inert task start (min)",
+        initial: "60",
+        minimum: 0,
+        maximum: 480,
+      },
+      {
+        id: "inertDuration",
+        label: "Inert task duration (min)",
+        initial: "60",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 480,
+      },
+      {
+        id: "zoneStart",
+        label: "Existing zone booking start (min)",
+        initial: "105",
+        minimum: 0,
+        maximum: 480,
+      },
+      {
+        id: "zoneDuration",
+        label: "Existing zone booking duration (min)",
+        initial: "60",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 480,
+      },
+    ],
+    controls: [
+      {
+        id: "custodySequence",
+        label: "Custody handoff sequence",
+        initial: "pending-human-review",
+        options: [
+          {
+            value: "pending-human-review",
+            label: "Acquire → release (human review pending)",
+            resultNote:
+              "Custody sequence is incomplete because human review has not been recorded. Bookkeeping release stays blocked (0); no physical actuation is authorized.",
+          },
+          {
+            value: "acquire-without-release",
+            label: "Acquire only (prior release missing)",
+            resultNote:
+              "Custody sequence is broken because the prior holder has not recorded release. Bookkeeping release stays blocked (0); no physical actuation is authorized.",
+          },
+          {
+            value: "acquire-release-human-review",
+            label: "Acquire → release → human review recorded",
+            resultNote:
+              "Custody sequence is complete for synthetic bookkeeping only. Release still requires non-negative spill margin and zero same-zone overlap, and never constitutes physical actuation or safety certification.",
+          },
+        ],
+      },
+    ],
+    courseIds: ["agriculture-construction-habitats", "robotics"],
+  },
 ];
 
 export type StudyToolResult = {
@@ -687,6 +880,121 @@ export function calculateStudyTool(
           { label: "Cpk (declared stable process)", value: cpk, unit: "" },
         ];
       }
+      break;
+    }
+    case "storage-vs-generation-dispatch": {
+      const custody = input.custodySequence ?? "pending-human-review";
+      if (
+        ![
+          "pending-human-review",
+          "acquire-without-release",
+          "acquire-release-human-review",
+        ].includes(custody)
+      ) {
+        throw new Error("Select a declared custody handoff sequence.");
+      }
+      if (values.opening > values.capacity) {
+        throw new Error("Opening storage cannot exceed storage capacity.");
+      }
+      const inertEnd = values.inertStart + values.inertDuration;
+      const zoneEnd = values.zoneStart + values.zoneDuration;
+      if (Math.max(inertEnd, zoneEnd) > 480) {
+        throw new Error(
+          "Both zone bookings must finish within the 480-minute shift.",
+        );
+      }
+      const available1 = values.opening + values.gen1;
+      const delivered1 = Math.min(available1, values.load1);
+      const rawUnmet1 = values.load1 - delivered1;
+      const unmet1 = rawUnmet1 <= 1e-12 * values.load1 ? 0 : rawUnmet1;
+      const post1 = available1 - delivered1;
+      const stored1 = Math.min(post1, values.capacity);
+      const spilled1 = post1 - stored1;
+
+      const available2 = stored1 + values.gen2;
+      const delivered2 = Math.min(available2, values.load2);
+      const rawUnmet2 = values.load2 - delivered2;
+      const unmet2 = rawUnmet2 <= 1e-12 * values.load2 ? 0 : rawUnmet2;
+      const post2 = available2 - delivered2;
+      const closing = Math.min(post2, values.capacity);
+      const spilled2 = post2 - closing;
+
+      const rawSpillMargin = spilled1 - values.inertEnergy;
+      const spillMargin =
+        Math.abs(rawSpillMargin) <=
+        1e-12 * Math.max(1, spilled1, values.inertEnergy)
+          ? 0
+          : rawSpillMargin;
+      const overlap = Math.max(
+        0,
+        Math.min(inertEnd, zoneEnd) -
+          Math.max(values.inertStart, values.zoneStart),
+      );
+      const custodyPass = custody === "acquire-release-human-review" ? 1 : 0;
+      const inertSpillFit = spillMargin >= 0 ? 1 : 0;
+      const releaseAdmissible =
+        inertSpillFit === 1 && overlap === 0 && custodyPass === 1 ? 1 : 0;
+
+      result = [
+        { label: "Interval 1 unmet load", value: unmet1, unit: "kWh" },
+        { label: "Interval 1 carry into storage", value: stored1, unit: "kWh" },
+        { label: "Interval 1 spilled energy", value: spilled1, unit: "kWh" },
+        { label: "Interval 2 delivered load", value: delivered2, unit: "kWh" },
+        { label: "Interval 2 unmet load", value: unmet2, unit: "kWh" },
+        { label: "Interval 2 closing storage", value: closing, unit: "kWh" },
+        { label: "Interval 2 spilled energy", value: spilled2, unit: "kWh" },
+        { label: "Inert task spill margin", value: spillMargin, unit: "kWh" },
+        { label: "Same-zone booking overlap", value: overlap, unit: "min" },
+        {
+          label: "Custody sequence complete (1=yes, 0=no)",
+          value: custodyPass,
+          unit: "",
+        },
+        {
+          label: "Bookkeeping release admissible (1=yes, 0=no)",
+          value: releaseAdmissible,
+          unit: "",
+        },
+      ];
+      break;
+    }
+    case "water-storage-interval": {
+      if (values.opening > values.capacity)
+        throw new Error("Opening stock cannot exceed storage capacity.");
+      const supply = values.local + values.recovery;
+      const available = values.opening + supply;
+      const delivered = Math.min(available, values.demand);
+      const remaining = available - delivered;
+      const closing = Math.min(remaining, values.capacity);
+      const shortfall = values.demand - delivered;
+      // Match the habitat ledger's relative tolerance for floating-point shortfalls.
+      const unmet = shortfall <= 1e-12 * values.demand ? 0 : shortfall;
+      result = [
+        { label: "Delivered withdrawal", value: delivered, unit: "L" },
+        { label: "Unmet withdrawal", value: unmet, unit: "L" },
+        { label: "Overflow", value: remaining - closing, unit: "L" },
+        { label: "Closing stock", value: closing, unit: "L" },
+      ];
+      break;
+    }
+    case "workspace-overlap": {
+      const endA = values.startA + values.durationA;
+      const endB = values.startB + values.durationB;
+      if (Math.max(endA, endB) > 480) {
+        throw new Error("Both tasks must finish within the 480-minute shift.");
+      }
+      result = [
+        { label: "Task A ends", value: endA, unit: "min" },
+        { label: "Task B ends", value: endB, unit: "min" },
+        {
+          label: "Same-zone overlap",
+          value: Math.max(
+            0,
+            Math.min(endA, endB) - Math.max(values.startA, values.startB),
+          ),
+          unit: "min",
+        },
+      ];
       break;
     }
     case "habitat-outage": {

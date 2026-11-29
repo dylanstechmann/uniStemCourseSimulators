@@ -783,6 +783,12 @@ STATISTICS_NUMERIC = {
     "statistics-27:eta-squared": 120 / (120 + 280),
     "statistics-27:fwer": 1 - 0.95 ** 5,
     "statistics-27:pairwise-se": math.sqrt(2.5 * (1 / 5 + 1 / 5)),
+    "statistics-27:summary-ssw": 3 * 3 ** 2 + 5 * 4 ** 2 + 7 * 2 ** 2,
+    "statistics-27:summary-f": (
+        (4 * (12 - (4 * 12 + 6 * 15 + 8 * 21) / 18) ** 2
+         + 6 * (15 - (4 * 12 + 6 * 15 + 8 * 21) / 18) ** 2
+         + 8 * (21 - (4 * 12 + 6 * 15 + 8 * 21) / 18) ** 2) / 2
+    ) / ((3 * 3 ** 2 + 5 * 4 ** 2 + 7 * 2 ** 2) / 15),
     # Lesson 28 (0.9.0): six-row logistic table; zero-start score [0, 1] and information [[1.5, 1], [1, 2.5]]
     "statistics-28:log-likelihood-start": _logistic_log_likelihood(0, 0),
     "statistics-28:probability-from-logit": 1 / (1 + math.exp(-0.25)),

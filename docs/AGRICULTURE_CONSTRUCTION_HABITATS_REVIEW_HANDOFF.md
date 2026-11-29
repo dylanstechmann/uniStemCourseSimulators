@@ -4,7 +4,7 @@ This handoff targets Agriculture, Construction and Closed-Loop Habitats package 
 
 ## Package identity (0.4.1)
 
-`python tools/course_package_digest.py --course-id agriculture-construction-habitats` returns 23 files, 286,183 archive bytes, archive SHA-256 `c3938e78102773a0386c1036ddfe7286b3734000490b958cd87ae83b5777542c` and manifest SHA-256 `23d804fb6ec3332e38e1285dae24d30ef1353125209999d66020e2d3887f9833`. This digest identifies the public package; it does not approve content, depth or review status.
+`python tools/course_package_digest.py --course-id agriculture-construction-habitats` returns 23 files, 288,772 archive bytes, archive SHA-256 `ead59c403c200dcb8dceefcdbad58dc222f230c2bfe047dd860da3bb49d4f327` and manifest SHA-256 `23d804fb6ec3332e38e1285dae24d30ef1353125209999d66020e2d3887f9833`. This digest identifies the public package; it does not approve content, depth or review status.
 
 ## Delivered review scope
 
