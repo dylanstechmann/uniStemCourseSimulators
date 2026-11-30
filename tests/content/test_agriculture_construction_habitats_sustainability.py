@@ -1,4 +1,4 @@
-"""Agriculture/habitat 0.4.1 sustainability replay: coupled reserves, floors and honest boundaries.
+"""Agriculture/habitat 0.5.0 sustainability replay: coupled reserves, floors and honest boundaries.
 
 Every served, unserved, storage, reserve and floor value below is recomputed from the
 distributed CSV and the documented model, independently of the lesson and lab prose.
@@ -111,8 +111,8 @@ def replay(rows):
 
 
 def test_manifest_version_history_lessons_and_assessments():
-    assert MANIFEST["version"] == "0.4.1"
-    assert MANIFEST["history"][-1]["version"] == "0.4.1"
+    assert MANIFEST["version"] == "0.5.0"
+    assert MANIFEST["history"][-1]["version"] == "0.5.0"
     assert "sustainability" in MANIFEST["history"][-1]["summary"].lower()
     assert RESOURCE in MANIFEST["learner_resources"]
     assert all((COURSE / path).is_file() for path in MANIFEST["learner_resources"])
@@ -136,12 +136,12 @@ def test_manifest_version_history_lessons_and_assessments():
         assert set(assessment["question_ids"]) == set(lesson["question_ids"])
 
     week = next(item for item in MANIFEST["duration"]["weeks"] if item["week"] == 9)
-    assert set(week["lesson_ids"]) == {f"{CID}-10", f"{CID}-11"}
-    assert set(week["assessment_ids"]) == {f"{CID}-10-practice", f"{CID}-11-practice"}
+    assert set(week["lesson_ids"]) == {f"{CID}-10", f"{CID}-11", f"{CID}-12"}
+    assert set(week["assessment_ids"]) == {f"{CID}-10-practice", f"{CID}-11-practice", f"{CID}-12-practice"}
 
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.4.1." in syllabus
-    assert "66 items worth 77 practice points and 33 cards" in syllabus
+    assert "Version: 0.5.0." in syllabus
+    assert "72 items worth 84 practice points and 36 cards" in syllabus
     assert "sustainability" in syllabus.lower()
 
 
@@ -244,13 +244,13 @@ def test_resource_is_served_byte_for_byte_and_source_map_is_link_only():
     assert len(mapping["modules"]) == 7
     entry = next(item for item in mapping["modules"] if item["module_id"] == f"{CID}-module-7")
     assert entry["original_content"] is True
-    assert entry["source_ids"] == ["mit-ocw-1-040-spring-2004", "nasa-eclss", "owner-habitat-resource-sandbox"]
+    assert entry["source_ids"] == ["mit-ocw-1-040-spring-2004", "nasa-eclss", "owner-habitat-resource-sandbox", "owner-open-construction-equipment"]
     assert any("no source prose" in text for text in entry["modifications"])
     crosswalk = (COURSE / "scope-crosswalk.md").read_text(encoding="utf-8")
-    assert "version 0.4.1" in crosswalk
+    assert "version 0.5.0" in crosswalk
     assert "Coupled sustainability and resource reserves" in crosswalk
     assert "Passing ledgers are not sustainability evidence" in crosswalk
-    assert "ten-route" in crosswalk
+    assert "eleven-route" in crosswalk
 
 
 def test_objectives_cards_and_grader_keys_are_consistent():

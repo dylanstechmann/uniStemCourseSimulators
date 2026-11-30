@@ -2,11 +2,11 @@
 
 This record identifies an unreviewed public course package.
 
-- **Course package:** `statistics` 0.9.0
-- **Public package archive SHA-256:** `cddeab6bad5c1a3684d69ebdbc99d373b3b4e06c2b7cc2aaeb96aa0452d623dd`
-- **Manifest SHA-256:** `62121e3d8512d15435cd06e2705a829783facb34a6aaaf229407dc891ca926c7`
-- **Archive inventory:** 41 files, 714,892 bytes
+- **Course package:** `statistics` 0.9.1
+- **Public package archive SHA-256:** `41ffea4b3aef00dbc17ce3f9e11b09611528830b697b14f9db826a4ab1af92a1`
+- **Manifest SHA-256:** `77b74eaad460ecbe537a73382d7973ba681b4cf074ecd2bbf31d9bcd8a1b0bc1`
+- **Archive inventory:** 41 files, 718,820 bytes
 - **Calculated:** 2026-11-29
 - **Reproduce:** `python tools/course_package_digest.py --course-id statistics`
 
-Two original synthetic lessons develop logistic binary-outcome likelihood/Newton updating and empirical ROC/AUC/held-out evaluation (24 public formative questions and eight retrieval cards), and lesson 27 now includes two original synthetic summary-statistics one-way ANOVA practice items (`statistics-27:summary-ssw` and `statistics-27:summary-f`) closing the remaining `statistics-27-objective-4` practice gap. The package remains partial, unreviewed and formative-only. The previous snapshot remains available. [Statistics 0.8.0](STATISTICS_REVIEW_SNAPSHOT-0.8.0.md).
+Two original synthetic lesson-9 practice items now cover correlated and reused records: a single-choice evaluation of scenario reuse with shared random draws and a multiple-select reporting item contrasting descriptive per-scenario counts with invalid pooled standard errors and Wilson intervals. Lesson 9 lists nine public practice items and its practice assessment carries 11 points; no numeric key, tolerance or existing item changed, and the earlier logistic/ROC lessons (24 public formative questions and eight retrieval cards) and lesson 27 summary ANOVA items remain as previously described. The package remains partial, unreviewed and formative-only. The previous snapshot remains available. [Statistics 0.9.0](STATISTICS_REVIEW_SNAPSHOT-0.9.0.md).

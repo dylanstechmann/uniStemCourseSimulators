@@ -1329,6 +1329,78 @@
       }
     },
     {
+      "id": "statistics-9:reused-records",
+      "type": "single_choice",
+      "prompt": "A simulation reuses the same scenario template across many runs and shares its random draws, then reports the runs as independent confirmations. Which evaluation is correct?",
+      "points": 1,
+      "objective_ids": [
+        "statistics-9-objective-3"
+      ],
+      "options": [
+        "The runs are correlated and reused, so they are not independent replicates; report descriptive per-run or per-scenario counts and make no confirmatory claim.",
+        "Sharing random draws removes correlation, so the runs are independent confirmations.",
+        "The runs are independent because each run was executed separately.",
+        "A pooled standard error across all runs is the appropriate summary of precision."
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Ask which unit could vary independently, and what shared scenario templates and random draws do to the evidence.",
+        "solution": "Reusing scenarios with common random numbers makes the runs correlated. They support clearly labelled descriptive counts, not independent confirmations, pooled standard errors or interval estimates that assume independence.",
+        "lesson_ids": [
+          "statistics-9"
+        ],
+        "misconception_ids": [
+          "pseudoreplication"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": []
+      }
+    },
+    {
+      "id": "statistics-9:pooled-reporting",
+      "type": "multiple_select",
+      "prompt": "Which reporting choices fit a study whose records come from reused, correlated scenarios? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "statistics-9-objective-3"
+      ],
+      "options": [
+        "Report clearly labelled descriptive counts within each scenario.",
+        "Treat pooled-scenario standard errors and Wilson intervals as valid summaries of precision.",
+        "State that correlated records and reused scenarios are not independent observations.",
+        "Avoid confirmatory claims that the reused records were not designed to support.",
+        "Average the scenario-level results and attach a confidence interval computed as if every record were independent."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Which summaries assume the records are independent, and which statements stay descriptive?",
+        "solution": "Descriptive per-scenario counts, an explicit non-independence statement and restrained claims fit the design. Pooled standard errors, Wilson intervals and independence-based confidence intervals are invalid because the records are correlated and reused.",
+        "lesson_ids": [
+          "statistics-9"
+        ],
+        "misconception_ids": [
+          "pseudoreplication"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": []
+      }
+    },
+    {
       "id": "statistics-10:se-difference",
       "type": "numeric",
       "prompt": "Two independent groups of 6 have standard deviations 2.0 and 2.4. What is the standard error of the difference in means, √(s₁²/n₁ + s₂²/n₂)? Enter the number only.",

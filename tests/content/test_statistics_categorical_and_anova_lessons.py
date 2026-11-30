@@ -153,10 +153,10 @@ def test_new_choice_items_accept_only_the_key():
 
 
 def test_schedule_version_and_crosswalk():
-    assert MANIFEST["version"] == "0.9.0"
+    assert MANIFEST["version"] == "0.9.1"
     weeks = {w["week"]: w for w in MANIFEST["duration"]["weeks"]}
     assert weeks[5]["lesson_ids"].index("statistics-26") == weeks[5]["lesson_ids"].index("statistics-10") + 1
     assert weeks[6]["lesson_ids"].index("statistics-27") == weeks[6]["lesson_ids"].index("statistics-7") + 1
     stated(CROSSWALK, "USC STAT 205", "agent-run comparison", "Logistic regression", "Covered in 0.9.0")
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.9.0." in syllabus and "scope-crosswalk.md" in syllabus
+    assert "Version: 0.9.1." in syllabus and "scope-crosswalk.md" in syllabus

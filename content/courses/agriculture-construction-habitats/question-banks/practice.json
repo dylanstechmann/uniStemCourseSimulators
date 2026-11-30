@@ -2228,6 +2228,209 @@
       "solution_spec": {
         "answer": 0
       }
+    },
+    {
+      "id": "agriculture-construction-habitats-12:campaign-total",
+      "type": "numeric",
+      "prompt": "Synthetic support cycle D01 has a declared recurring operating load of 2.4 kWh per day and a one-time construction energy ledger of 36 kWh. What is the total energy in kWh attributed to a declared 15-day campaign (the construction energy plus 15 days of operation)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-12-objective-1"
+      ],
+      "feedback": {
+        "hint": "Add the one-time construction total to 15 days of the declared recurring load.",
+        "solution": "36 + 15 × 2.4 = 72 kWh.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original recurring-versus-construction energy practice developed with substantial AI assistance on 2026-11-29; all cycles, quantities, horizons and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 72.0,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-12:construction-break-even-days",
+      "type": "numeric",
+      "prompt": "Using the same declared D01 ledger, after how many days of recurring operation does the 2.4 kWh per day operating load alone equal the one-time 36 kWh construction energy? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-12-objective-2"
+      ],
+      "feedback": {
+        "hint": "Divide the one-time construction energy by the declared daily operating load.",
+        "solution": "36 / 2.4 = 15 days.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original recurring-versus-construction energy practice developed with substantial AI assistance on 2026-11-29; all cycles, quantities, horizons and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 15.0,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-12:amortized-construction-share",
+      "type": "numeric",
+      "prompt": "A declared 30-day review window spreads the 36 kWh one-time construction energy evenly across its days. What is the amortized construction share in kWh per day over that window? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-12-objective-2"
+      ],
+      "feedback": {
+        "hint": "Divide the one-time total by the declared window in days.",
+        "solution": "36 / 30 = 1.2 kWh per day; a different declared window gives a different share.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original recurring-versus-construction energy practice developed with substantial AI assistance on 2026-11-29; all cycles, quantities, horizons and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1.2,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-12:energy-kinds",
+      "type": "single_choice",
+      "prompt": "Which statement correctly separates the two declared energy quantities in synthetic support cycle D01?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-12-objective-1"
+      ],
+      "feedback": {
+        "hint": "Which quantity accumulates while the system runs, and which is a single build-time total?",
+        "solution": "Recurring operation accumulates at 2.4 kWh per day; the 36 kWh construction ledger is one-time and never becomes a daily load.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original recurring-versus-construction energy practice developed with substantial AI assistance on 2026-11-29; all cycles, quantities, horizons and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "The 2.4 kWh per day is a recurring operating load; the 36 kWh is a one-time construction total that does not recur daily.",
+        "The 36 kWh is the daily operating load and the 2.4 kWh is the construction total.",
+        "Both quantities recur every day, so the combined daily load is 38.4 kWh.",
+        "The construction energy stops being counted once the declared campaign begins."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-12:comparison-boundary",
+      "type": "single_choice",
+      "prompt": "The declared D01 ledger gives a 15-day break-even horizon and a 1.2 kWh per day amortized construction share over a 30-day window. What do these results establish?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-12-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate declared synthetic bookkeeping from real-project, sustainability or approval claims.",
+        "solution": "The numbers close under the declared model; they establish nothing about real projects, sustainability or construction approval.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original recurring-versus-construction energy practice developed with substantial AI assistance on 2026-11-29; all cycles, quantities, horizons and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "They satisfy the declared synthetic bookkeeping; they are not an embodied-energy assessment, sustainability evidence, construction authorization or a real-project payback claim.",
+        "The real construction project pays back its energy after exactly 15 days.",
+        "The system is sustainable because recurring operation eventually exceeds the construction energy.",
+        "The construction estimates are validated because the arithmetic closes."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-12:reporting-practices",
+      "type": "multiple_select",
+      "prompt": "Which reporting practices fit the synthetic operating-versus-construction energy comparison? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-12-objective-1",
+        "agriculture-construction-habitats-12-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate declared synthetic bookkeeping from real-project, sustainability or approval claims.",
+        "solution": "Rates keep their time base, amortized shares state their window, and the two kinds stay separate; a break-even horizon is not a real-project payback or sustainability conclusion.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original recurring-versus-construction energy practice developed with substantial AI assistance on 2026-11-29; all cycles, quantities, horizons and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Report recurring operating loads as rates with a stated time base and construction energy as a one-time total.",
+        "State the declared window whenever a construction total is converted into a daily amortized share.",
+        "Keep the two energy kinds separate instead of adding them into one number without a declared horizon.",
+        "Describe the break-even horizon as a sustainability or payback conclusion for real projects.",
+        "Report per-campaign descriptive quantities such as the total and the break-even days rather than pooled claims."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
     }
   ]
 }

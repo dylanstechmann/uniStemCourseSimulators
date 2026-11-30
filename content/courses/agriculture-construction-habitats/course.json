@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "agriculture-construction-habitats",
   "title": "Agriculture, Construction and Closed-Loop Habitats (partial interdisciplinary survey)",
-  "description": "A ten-route, seven-block partial survey joining agricultural site and resource boundaries, lighting and energy, water and control evidence, plant base-editing evidence, construction planning, closed-loop balances, synthetic audit, outage-budget and sustainability-reserve labs, and an optional integrative project. It is unreviewed and formative-only, with no operational editing, construction, sustainability or life-support instruction.",
+  "description": "An eleven-route, seven-block partial survey joining agricultural site and resource boundaries, lighting and energy, water and control evidence, plant base-editing evidence, construction planning, closed-loop balances, synthetic audit, outage-budget and sustainability-reserve labs, an operating-versus-construction energy accounting lesson, and an optional integrative project. It is unreviewed and formative-only, with no operational editing, construction, sustainability or life-support instruction.",
   "domain": "Agricultural, construction and habitat systems",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -17,7 +17,8 @@
       "Original readings, synthetic datasets, worked examples, practice, retrieval cards and zero-point cases developed with substantial AI assistance on 2026-11-26. All third-party sources and owner repositories are link-only; no source content, code or data imported.",
       "Original CC BY 4.0 exercise developed with substantial AI assistance on 2026-11-28. Added a finite-stock extension to the habitat audit lab. Learners reconcile synthetic Earth, Moon and Mars water deliveries, calculate separate reserve-floor and unmet-demand clocks, compare no-import and no-spare branches, and account once for a shared reclaimed-water stream. No comparator or owner-project materials imported.",
       "Original CC BY 4.0 exercise developed with substantial AI assistance on 2026-11-28. Added a constant-load outage-budget lab with six synthetic scenarios and a CSV, linked to the shared habitat outage calculator. Learners compute demand, delivered energy, unserved energy and remaining stored energy, including power-limited and storage-exhaustion cases. No comparator or owner-project materials imported.",
-      "Original CC BY 4.0 exercise developed with substantial AI assistance on 2026-11-29. Added a closed-loop sustainability and resource-reserve lesson and a nine-row synthetic replay lab coupling a shared energy budget to water, food and spares reserves. Learners apply a declared priority order, compute served and unserved requests, carry reserves, check explicit floors and report per-scenario results; passing ledgers are explicitly not sustainability evidence. No comparator or owner-project materials imported."
+      "Original CC BY 4.0 exercise developed with substantial AI assistance on 2026-11-29. Added a closed-loop sustainability and resource-reserve lesson and a nine-row synthetic replay lab coupling a shared energy budget to water, food and spares reserves. Learners apply a declared priority order, compute served and unserved requests, carry reserves, check explicit floors and report per-scenario results; passing ledgers are explicitly not sustainability evidence. No comparator or owner-project materials imported.",
+      "Original CC BY 4.0 lesson developed with substantial AI assistance on 2026-11-29. Added an operating-versus-one-time construction energy accounting lesson with six synthetic practice items and three retrieval cards to the sustainability block. Learners separate recurring daily operating loads from one-time construction energy, compute a declared campaign total, a break-even horizon and an amortized daily share, and report them descriptively. The owner open-construction-equipment repository remains link-only. No comparator or owner-project materials imported."
     ]
   },
   "prerequisites": {
@@ -342,11 +343,36 @@
       "course_outcome_ids": [
         "agriculture-construction-habitats-outcome-7"
       ]
+    },
+    {
+      "id": "agriculture-construction-habitats-12-objective-1",
+      "description": "Distinguish recurring operating energy loads from one-time construction energy in a declared synthetic support cycle.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "agriculture-construction-habitats-outcome-6"
+      ]
+    },
+    {
+      "id": "agriculture-construction-habitats-12-objective-2",
+      "description": "Compute campaign totals, construction break-even days and amortized daily construction shares from declared synthetic quantities.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "agriculture-construction-habitats-outcome-6"
+      ]
+    },
+    {
+      "id": "agriculture-construction-habitats-12-objective-3",
+      "description": "Evaluate operating-versus-construction comparisons descriptively without claiming sustainability, embodied-energy certification or construction approval.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "agriculture-construction-habitats-outcome-6",
+        "agriculture-construction-habitats-outcome-7"
+      ]
     }
   ],
   "duration": {
     "instructional_weeks": 9,
-    "equivalent_structure": "A proposed, unmeasured nine-block sequence of eleven lesson routes grouped into seven thematic blocks. The audit, outage-budget, sustainability-reserve lab and optional project sit with closed-loop integration in the final blocks; this is a partial survey, not a reviewed or complete university course.",
+    "equivalent_structure": "A proposed, unmeasured nine-block sequence of twelve lesson routes grouped into seven thematic blocks. The audit, outage-budget, sustainability-reserve lab, operating-energy accounting lesson and optional project sit with closed-loop integration in the final blocks; this is a partial survey, not a reviewed or complete university course.",
     "weeks": [
       {
         "week": 1,
@@ -433,14 +459,16 @@
       },
       {
         "week": 9,
-        "title": "Closed-loop sustainability and resource reserves",
+        "title": "Closed-loop sustainability, resource reserves and operating-energy accounting",
         "lesson_ids": [
           "agriculture-construction-habitats-10",
-          "agriculture-construction-habitats-11"
+          "agriculture-construction-habitats-11",
+          "agriculture-construction-habitats-12"
         ],
         "assessment_ids": [
           "agriculture-construction-habitats-10-practice",
-          "agriculture-construction-habitats-11-practice"
+          "agriculture-construction-habitats-11-practice",
+          "agriculture-construction-habitats-12-practice"
         ]
       }
     ]
@@ -743,7 +771,8 @@
       "source_ids": [
         "mit-ocw-1-040-spring-2004",
         "nasa-eclss",
-        "owner-habitat-resource-sandbox"
+        "owner-habitat-resource-sandbox",
+        "owner-open-construction-equipment"
       ],
       "lessons": [
         {
@@ -792,6 +821,30 @@
             "agriculture-construction-habitats-11-card-1",
             "agriculture-construction-habitats-11-card-2",
             "agriculture-construction-habitats-11-card-3"
+          ]
+        },
+        {
+          "id": "agriculture-construction-habitats-12",
+          "title": "Recurring operating energy versus one-time construction energy",
+          "reading": "modules/08-recurring-operating-energy-and-one-time-construction-energy.md",
+          "objectives": [
+            "agriculture-construction-habitats-12-objective-1",
+            "agriculture-construction-habitats-12-objective-2",
+            "agriculture-construction-habitats-12-objective-3"
+          ],
+          "worked_example": "For synthetic support cycle D01, the recurring operating load is 2.4 kWh per day and the one-time construction ledger is 36 kWh. A declared 15-day campaign therefore totals 36 + 15 × 2.4 = 72 kWh, and recurring operation alone equals the construction energy after 36 / 2.4 = 15 days. Spreading the construction energy over a declared 30-day review window gives 36 / 30 = 1.2 kWh per day. These are declared synthetic bookkeeping quantities, not an embodied-energy or sustainability assessment.",
+          "question_ids": [
+            "agriculture-construction-habitats-12:campaign-total",
+            "agriculture-construction-habitats-12:construction-break-even-days",
+            "agriculture-construction-habitats-12:amortized-construction-share",
+            "agriculture-construction-habitats-12:energy-kinds",
+            "agriculture-construction-habitats-12:comparison-boundary",
+            "agriculture-construction-habitats-12:reporting-practices"
+          ],
+          "card_ids": [
+            "agriculture-construction-habitats-12-card-1",
+            "agriculture-construction-habitats-12-card-2",
+            "agriculture-construction-habitats-12-card-3"
           ]
         }
       ]
@@ -1050,6 +1103,29 @@
         "agriculture-construction-habitats-11:passing-ledger-boundary"
       ],
       "points": 7
+    },
+    {
+      "id": "agriculture-construction-habitats-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: Recurring operating energy versus one-time construction energy",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "agriculture-construction-habitats-12-objective-1",
+        "agriculture-construction-habitats-12-objective-2",
+        "agriculture-construction-habitats-12-objective-3",
+        "agriculture-construction-habitats-outcome-6",
+        "agriculture-construction-habitats-outcome-7"
+      ],
+      "question_ids": [
+        "agriculture-construction-habitats-12:campaign-total",
+        "agriculture-construction-habitats-12:construction-break-even-days",
+        "agriculture-construction-habitats-12:amortized-construction-share",
+        "agriculture-construction-habitats-12:energy-kinds",
+        "agriculture-construction-habitats-12:comparison-boundary",
+        "agriculture-construction-habitats-12:reporting-practices"
+      ],
+      "points": 7
     }
   ],
   "grading_policy": {
@@ -1113,17 +1189,22 @@
       "version": "0.4.1",
       "date": "2026-11-29",
       "summary": "Corrected the sustainability replay regression so the S02 unserved comparison is weighted by the declared water, food and spares coefficients instead of adding unlike units directly. The weighted S02 total remains 5.0 kWh-equivalent because no S02 water request is unserved; the lesson, lab, answer keys, counts and claims are unchanged. The package remains partial, unreviewed and formative-only."
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-11-29",
+      "summary": "Added an original recurring-operating-energy versus one-time-construction-energy lesson to the sustainability block, with three objectives, six formative items, three retrieval cards and a practice route. Learners compute a declared campaign total, a construction break-even horizon and an amortized daily construction share, and report the comparison descriptively without a sustainability, embodied-energy or payback claim. The owner open-construction-equipment repository remains link-only. The package remains partial, unreviewed and formative-only."
     }
   ],
   "limitations": [
-    "This nine-route, six-block package is a partial interdisciplinary survey, not a complete or measured university course. It is unreviewed and formative-only; no competency, credit, qualification or institutional authorization is established.",
+    "This eleven-route, seven-block package is a partial interdisciplinary survey, not a complete or measured university course. It is unreviewed and formative-only; no competency, credit, qualification or institutional authorization is established.",
     "All scenarios, site values, plant counts, structural models, resource balances and CSV rows are original synthetic teaching data. Arithmetic closure is not physical validation, field performance, safety, habitability or life-support evidence.",
     "Plant DNA editing is one evidence-literacy component only. The package supplies no guide/target design, delivery or regeneration procedure, sequence, operational parameter or laboratory protocol.",
     "Water and material inventories teach conservation accounting only; no nutrient formulation, concentration target or dosing recipe is provided. Sensor and control examples do not authorize autonomous operation.",
     "Construction content is limited to conceptual load paths, work breakdown, dependencies and human review gates. It supplies no site-specific engineering, member design, physical work instructions or inspection approval.",
     "Habitat energy and water exercises, including the outage-budget calculator's constant-load, no-recharge, electricity-only model, are bounded spreadsheet calculations. They make no human-rating, life-support, environmental-safety, reliability, self-sufficiency or emergency-performance claim.",
     "Synthetic audit rows may share scenario templates and are not independent replicates. Findings are reported per scenario without pooled reliability intervals or real-world causal inference.",
-    "Of the 33 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions.",
+    "Of the 36 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions.",
     "Third-party publications, official web materials and the four owner repositories are link-only. No third-party or owner-repository prose, figure, table, code, dataset or operational design is imported, and no endorsement or qualified review is implied.",
     "The sustainability-reserve lesson and lab are synthetic bookkeeping under a shared energy budget. Passing ledgers, zero unserved requests and reserves above declared floors are not sustainability, self-sufficiency, resilience, reserve-adequacy, habitability or life-support evidence. The nine interval rows are linked by carried reserves and reuse arithmetic templates; they are not independent replicates."
   ],

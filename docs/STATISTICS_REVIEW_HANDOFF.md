@@ -1,15 +1,21 @@
 # Probability, Biostatistics & Experimental Design review handoff
 
-This handoff targets Statistics package version 0.9.0. The [current review snapshot](STATISTICS_REVIEW_SNAPSHOT.md) identifies the exact public files. The course remains partial, unreviewed and formative-only; no reviewer or approval is recorded.
+This handoff targets Statistics package version 0.9.1. The [current review snapshot](STATISTICS_REVIEW_SNAPSHOT.md) identifies the exact public files. The course remains partial, unreviewed and formative-only; no reviewer or approval is recorded.
 
-## Current 0.9.0 binary-outcome and evaluation scope (2026-11-28)
+## Current 0.9.1 correlated-record practice scope (2026-11-29)
+
+- Review the two new lesson-9 items: `statistics-9:reused-records` (single choice) and `statistics-9:pooled-reporting` (multiple select). Confirm that reused scenario templates and shared random draws are treated as correlated records, not independent replicates, and that pooled standard errors and Wilson intervals are rejected as precision summaries.
+- Confirm lesson 9 and its practice assessment now list nine items (assessment 11 points) and that no numeric answer key, tolerance or existing item changed. This is same-agent authoring verification, not independent statistical review.
+
+
+## Previous 0.9.0 binary-outcome and evaluation scope (2026-11-28)
 
 - Review lessons 28 and 29 in their scheduled weeks 9 and 13: logistic binary-outcome likelihood, score/Hessian and one Newton update; complete separation; empirical ROC vertices and tie handling; pair-credit AUC; threshold-specific TPR/FPR/PPV; calibration versus discrimination; held-out, grouped-unit and scenario-transfer limits.
 - Independently recompute the six-row logistic example, including the initial log-likelihood −4.159, score and information, updated coefficients, increased log-likelihood −3.880 and one-step odds ratio 1.725. Check that no finite maximizer is claimed for the separated example.
 - Recompute the eight-row ROC example from raw scores and labels: 11.5 pair credits over 16 pairs, AUC 23/32 = 0.71875, reversed AUC 9/32, and the 0.8-threshold TPR 0.5, FPR 0.25 and PPV 2/3. The focused test also exercises the real grader for every new numeric and reordered single-choice key and rejects incorrect alternatives; this remains same-agent arithmetic and grading verification, not independent statistical review.
 - Confirm all 24 items and eight cards remain public formative practice, the observations are synthetic, and held-out discrimination does not establish calibration, clinical validity, transportability or a universally optimal threshold. Model fitting workflows, broader validation designs, prose/code/report scoring, measured workload and qualified review remain open.
 
-The sections below retain earlier review evidence and targets as historical material; the current 0.9.0 snapshot and scope above govern this handoff.
+The sections below retain earlier review evidence and targets as historical material; the current 0.9.1 snapshot and scope above govern this handoff.
 
 ## Historical review scope through 0.7.0
 

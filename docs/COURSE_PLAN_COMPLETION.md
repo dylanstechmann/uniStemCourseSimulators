@@ -10,7 +10,7 @@ This is a personal hobby and learning project developed with substantial AI assi
 
 | Course and syllabus | Version | Calendar blocks | Project guide block | Guide |
 | --- | --- | ---: | ---: | --- |
-| [Agriculture, Construction and Closed-Loop Habitats (partial survey)](../content/courses/agriculture-construction-habitats/syllabus.md) | 0.4.1 | 9 | 8 | [Project guide](../content/courses/agriculture-construction-habitats/assignments/integrative-habitat-project-guide.md) |
+| [Agriculture, Construction and Closed-Loop Habitats (partial survey)](../content/courses/agriculture-construction-habitats/syllabus.md) | 0.5.0 | 9 | 8 | [Project guide](../content/courses/agriculture-construction-habitats/assignments/integrative-habitat-project-guide.md) |
 | [Biochemistry I: Proteins, Enzymes & Metabolism](../content/courses/biochemistry/syllabus.md) | 0.7.0 | 14 | 5 | [Project guide](../content/courses/biochemistry/assignments/protein-state-project-guide.md) |
 | [Biomaterials & Tissue Engineering](../content/courses/biomaterials/syllabus.md) | 0.5.1 | 14 | 12 | [Project guide](../content/courses/biomaterials/assignments/scaffold-property-project-guide.md) |
 | [Bioreactors & Tissue Culture Engineering](../content/courses/bioreactors/syllabus.md) | 0.7.1 | 14 | 8 | [Project guide](../content/courses/bioreactors/assignments/oxygen-capacity-project-guide.md) |
@@ -41,7 +41,7 @@ This is a personal hobby and learning project developed with substantial AI assi
 | [Robotics & Mechatronics](../content/courses/robotics/syllabus.md) | 0.8.1 | 15 | 13 | [Project guide](../content/courses/robotics/assignments/trajectory-margin-project-guide.md) |
 | [Signals, Systems & Feedback Control](../content/courses/signals-control/syllabus.md) | 0.6.0 | 14 | 13 | [Project guide](../content/courses/signals-control/assignments/sampled-loop-project-guide.md) |
 | [Statics & Mechanics of Materials](../content/courses/statics-materials/syllabus.md) | 0.8.0 | 14 | 8 | [Project guide](../content/courses/statics-materials/assignments/beam-strength-and-stiffness-project-guide.md) |
-| [Probability, Biostatistics & Experimental Design](../content/courses/statistics/syllabus.md) | 0.9.0 | 14 | 14 | [Project guide](../content/courses/statistics/assignments/confirmatory-protocol-project-guide.md) |
+| [Probability, Biostatistics & Experimental Design](../content/courses/statistics/syllabus.md) | 0.9.1 | 14 | 14 | [Project guide](../content/courses/statistics/assignments/confirmatory-protocol-project-guide.md) |
 | [Thermodynamics & Transport in Bioengineering](../content/courses/transport/syllabus.md) | 0.7.0 | 14 | 13 | [Project guide](../content/courses/transport/assignments/heat-generation-slab-project-guide.md) |
 
 ## Work through a plan

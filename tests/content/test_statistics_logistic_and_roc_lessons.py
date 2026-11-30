@@ -245,7 +245,7 @@ def test_exact_objectives_inventory_assessments_and_formative_boundaries():
         assert scheduled["assessment_ids"].count(assessment["id"]) == 1
         loaded = repository.lesson("statistics", lesson_id)
         assert len(loaded.questions) == 12 and len(loaded.retrieval_cards) == 4
-    assert MANIFEST["version"] == MANIFEST["history"][-1]["version"] == "0.9.0"
+    assert MANIFEST["version"] == MANIFEST["history"][-1]["version"] == "0.9.1"
     assert MANIFEST["maturity"] == "partial" and MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["review"]["reviewed_version"] is None and MANIFEST["review"]["reviewers"] == []
     assert MANIFEST["grading_policy"] == {**MANIFEST["grading_policy"], "mode": "formative-only", "categories": []}

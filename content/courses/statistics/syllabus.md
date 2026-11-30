@@ -1,6 +1,6 @@
 # Probability, Biostatistics & Experimental Design
 
-**Maturity: partial. Version: 0.9.0.**
+**Maturity: partial. Version: 0.9.1.**
 
 Probability, estimation, hypothesis testing, regression, and design principles for biological and engineering experiments, with reproducibility and uncertainty at the center.
 
@@ -30,7 +30,7 @@ This is a proposed scope, not a measured or reviewed semester. Each week lists i
 | Week | Readings and activities | Practice items | Cards |
 | --- | --- | ---: | ---: |
 | 1 | [Probability, distributions, and sampling](modules/01-probability-distributions-and-sampling.md) | 3 | 2 |
-| 2 | [Sources of variability: biological variation, technical error and the standard error](modules/09-variability-technical-error-and-pseudoreplication.md), including an unequal-coverage paired exercise; [Joint laws, conditioning and total variance](modules/joint-laws-conditioning-and-total-variance.md) | 11 | 8 |
+| 2 | [Sources of variability: biological variation, technical error and the standard error](modules/09-variability-technical-error-and-pseudoreplication.md), including an unequal-coverage paired exercise; [Joint laws, conditioning and total variance](modules/joint-laws-conditioning-and-total-variance.md) | 13 | 8 |
 | 3 | [Descriptive differences and inferential limits](modules/05-descriptive-evidence-and-causal-limits.md); [Assignment 1: probability ledgers](assignments/coursework-01-probability-ledgers.md) | 4 | 5 |
 | 4 | [Estimation, confidence intervals, and effect sizes](modules/02-estimation-confidence-intervals-and-effect-sizes.md); [Effect sizes, confidence intervals and regression to the mean: reading a result for what it can support](modules/08-effect-sizes-intervals-and-regression-to-the-mean.md); [Likelihood estimation and censored exposure](modules/likelihood-estimation-and-censored-exposure.md) | 12 | 10 |
 | 5 | [Comparing two groups: the t statistic, Welch's test, paired designs and confidence intervals for a difference](modules/10-comparing-two-groups-t-tests-and-pairing.md); [Categorical outcomes: proportions, 2 × 2 tables and confounding](modules/26-categorical-outcomes-two-by-two-tables.md) | 17 | 8 |
@@ -46,9 +46,9 @@ This is a proposed scope, not a measured or reviewed semester. Each week lists i
 
 ## Assessment and study policy
 
-Current practice inventory: 29 lesson/activity routes, 159 public practice items, 100 retrieval cards and 6 Case studio prompts, including five project milestones. Counts do not measure semester depth or independently reviewed quality.
+Current practice inventory: 31 lesson/activity routes, 183 public practice items, 108 retrieval cards and 6 Case studio prompts, including five project milestones. Counts do not measure semester depth or independently reviewed quality.
 
-The package has 29 lesson/activity routes: 23 topic readings, four connected reports, one synthetic lab and the optional project guide, with 159 public practice items and 100 retrieval cards. Lessons use short formative checks, including numeric, choice, structured-response, CSV-upload and graph items mapped to provisional objectives. Week 12 is a synthetic-data virtual lab; week 14 pairs the planning lesson with an inactive course-case draft. Activities are open, ungraded practice with no institutional or transferable credit. Workload has not been measured.
+The package has 31 lesson/activity routes: 25 topic readings, four connected reports, one synthetic lab and the optional project guide, with 183 public practice items and 108 retrieval cards. Lessons use short formative checks, including numeric, choice, structured-response, CSV-upload and graph items mapped to provisional objectives. Week 12 is a synthetic-data virtual lab; week 14 pairs the planning lesson with an inactive course-case draft. Activities are open, ungraded practice with no institutional or transferable credit. Workload has not been measured.
 
 ## Connected coursework (open, ungraded)
 

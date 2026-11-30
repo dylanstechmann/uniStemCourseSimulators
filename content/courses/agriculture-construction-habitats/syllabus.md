@@ -1,8 +1,8 @@
 # Agriculture, Construction and Closed-Loop Habitats (partial interdisciplinary survey)
 
-**Maturity: partial. Version: 0.4.1.**
+**Maturity: partial. Version: 0.5.0.**
 
-This original package offers **ten lesson routes in seven thematic blocks**: agricultural systems and site boundaries; PPFD/DLI/lighting/photoperiod/timers/energy; water and material inventories, climate, sensors and control; plant base-editing evidence; conceptual construction load paths and project dependencies; then closed-loop habitat balances, synthetic audit and outage-budget labs; and a sustainability-reserve lesson and replay lab before the optional integrative project. It is not a measured or complete university course.
+This original package offers **eleven lesson routes in seven thematic blocks**: agricultural systems and site boundaries; PPFD/DLI/lighting/photoperiod/timers/energy; water and material inventories, climate, sensors and control; plant base-editing evidence; conceptual construction load paths and project dependencies; then closed-loop habitat balances, synthetic audit and outage-budget labs; a sustainability-reserve lesson and replay lab, and an operating-versus-construction energy accounting lesson before the optional integrative project. It is not a measured or complete university course.
 
 The package was developed with substantial AI assistance. It is **partial, unreviewed and formative-only**. It confers no credit, competency record, professional qualification, field validation, construction authorization or life-support approval. All scenarios, questions, readings, worked examples and CSV values are original synthetic teaching constructions.
 
@@ -12,7 +12,7 @@ Genetics & Genomics, Biochemistry I and Physics: Mechanics are recommended for t
 
 ## Routes and schedule
 
-The nine blocks below are proposed study periods, not measured instructional weeks. Seven manifest blocks group the ten routes; block 6 contains the audit, outage and project routes, and block 7 contains the sustainability lesson and replay lab.
+The nine blocks below are proposed study periods, not measured instructional weeks. Seven manifest blocks group the eleven routes; block 6 contains the audit, outage and project routes, and block 7 contains the sustainability lesson, replay lab and operating-energy accounting lesson.
 
 | Period | Manifest block and lesson route |
 | --- | --- |
@@ -24,11 +24,11 @@ The nine blocks below are proposed study periods, not measured instructional wee
 | 6 | Block 6: [Closed-loop habitat energy, water and outage balances](modules/06-closed-loop-habitat-balances.md) |
 | 7 | Block 6: [Synthetic-data habitat audit lab](labs/habitat-audit-lab.md) and [outage-budget lab](labs/habitat-outage-budget.md), with [audit CSV](labs/habitat-audit.csv), [Earth, Moon and Mars comparison CSV](labs/site-comparison.csv) and [outage-budget CSV](labs/habitat-outage-budget.csv) |
 | 8 | Block 6: [Optional integrative project guide](assignments/integrative-habitat-project-guide.md) and [rehearsal CSV](assignments/habitat-project-rehearsal.csv) |
-| 9 | Block 7: [Closed-loop sustainability and resource reserves](modules/07-closed-loop-sustainability-and-resource-reserves.md) and [sustainability replay lab](labs/sustainability-replay.md), with [replay CSV](labs/sustainability-replay.csv) |
+| 9 | Block 7: [Closed-loop sustainability and resource reserves](modules/07-closed-loop-sustainability-and-resource-reserves.md) and [sustainability replay lab](labs/sustainability-replay.md) with [replay CSV](labs/sustainability-replay.csv), and the [operating energy versus one-time construction energy lesson](modules/08-recurring-operating-energy-and-one-time-construction-energy.md) |
 
 ## Assessment and study policy
 
-Every route has three lesson objectives, six public formative items and three retrieval cards: **66 items worth 77 practice points and 33 cards** overall. Every lesson objective and every course outcome has a public practice mapping. Numerical practice comprises 33 answers; none requires unit entry, significant-figure checking or dimensional checking in the grader, so learners must show units and derivations in their own work.
+Every route has three lesson objectives, six public formative items and three retrieval cards: **72 items worth 84 practice points and 36 cards** overall. Every lesson objective and every course outcome has a public practice mapping. Numerical practice comprises 36 answers; none requires unit entry, significant-figure checking or dimensional checking in the grader, so learners must show units and derivations in their own work.
 
 The Case studio contains **six zero-point cases**: one integrative case and five optional project milestones. All rubric criteria carry zero points and all cases are self-assessment. Nothing is graded, and there are no protected examinations, deadlines or late penalties.
 
@@ -38,7 +38,7 @@ Plant DNA editing is one evidence-literacy component only. The package covers hi
 
 Water and material exercises teach inventory accounting only. They provide no nutrient formulation, concentration target or dosing recipe. Sensor and control examples are evidence exercises and do not authorize automated facility operation.
 
-Construction exercises are limited to conceptual load paths, WBS/dependency arithmetic and human review gates. They provide no real construction instructions, member designs, site-specific calculations or inspection approval. Habitat energy, water and outage exercises make no human-rating, habitability, reliability, self-sufficiency or life-support claim. The outage-budget lab is constant-load, no-recharge, electricity-only bookkeeping; a zero unserved result is not reserve-adequacy or emergency-performance evidence. The sustainability-reserve lesson and replay lab use a shared energy budget, carried reserves and explicit floors. Passing ledgers, zero unserved requests and reserves above floors are **not sustainability evidence**, reserve adequacy, self-sufficiency, resilience, habitability or life-support performance. The nine replay rows are linked by carried reserves and reuse arithmetic templates; they are reported descriptively per scenario, never as independent physical replication.
+Construction exercises are limited to conceptual load paths, WBS/dependency arithmetic and human review gates. They provide no real construction instructions, member designs, site-specific calculations or inspection approval. Habitat energy, water and outage exercises make no human-rating, habitability, reliability, self-sufficiency or life-support claim. The outage-budget lab is constant-load, no-recharge, electricity-only bookkeeping; a zero unserved result is not reserve-adequacy or emergency-performance evidence. The sustainability-reserve lesson and replay lab use a shared energy budget, carried reserves and explicit floors. Passing ledgers, zero unserved requests and reserves above floors are **not sustainability evidence**, reserve adequacy, self-sufficiency, resilience, habitability or life-support performance. The nine replay rows are linked by carried reserves and reuse arithmetic templates; they are reported descriptively per scenario, never as independent physical replication. The operating-versus-construction energy lesson compares declared synthetic recurring operating loads with a one-time construction ledger; its campaign total, break-even horizon and amortized share are bookkeeping quantities, not an embodied-energy assessment or a real-project payback or sustainability claim.
 
 ## Sources and licensing
 

@@ -1,6 +1,6 @@
 """Agriculture/habitat survey: independent keys, source links, synthetic ledgers and honest boundaries.
 
-All 33 numeric answers are recomputed here from displayed inputs, independently of the
+All 36 numeric answers are recomputed here from displayed inputs, independently of the
 question-bank formulas. CSV residuals are also recomputed row by row. These are
 agent-run structural/arithmetic checks, not scientific, engineering or owner review.
 """
@@ -80,22 +80,25 @@ NUMERIC_KEYS = {
     "11:s02-i2-food-served": (min(4, (1.0 + 3.0 - 20 * 0.10) / 1.0), 4),
     "11:s02-i2-spares-unserved": (2 - min(2, max(0, 1.0 + 3.0 - 20 * 0.10 - 4 * 1.0)), 0),
     "11:s01-i3-storage-end": (12 + 6 - (20 * 0.10 + 5 + 2), 12 + 6 - (2 + 5)),
+    "12:campaign-total": (36 + 15 * 2.4, 36 + 15 * 2.4 * 24),
+    "12:construction-break-even-days": (36 / 2.4, 36 / 2.4 / 24),
+    "12:amortized-construction-share": (36 / 30, 36 / 30 * 24),
 }
 
 
 def test_structure_assessment_and_generated_schemas():
-    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.4.1", "partial", "unreviewed")
+    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.5.0", "partial", "unreviewed")
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
-    assert len(MANIFEST["modules"]) == 7 and len(LESSONS) == 11
-    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 4, 2]
-    assert len(BANK) == 66 and len(CARDS) == 33 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 77
+    assert len(MANIFEST["modules"]) == 7 and len(LESSONS) == 12
+    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 4, 3]
+    assert len(BANK) == 72 and len(CARDS) == 36 and len(CASES) == 6
+    assert sum(q["points"] for q in BANK.values()) == 84
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
     scheduled = [lid for week in MANIFEST["duration"]["weeks"] for lid in week["lesson_ids"]]
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
-    expected_lesson_ids = [f"{CID}-{number}" for number in range(1, 8)] + [f"{CID}-9", f"{CID}-project-guide", f"{CID}-10", f"{CID}-11"]
+    expected_lesson_ids = [f"{CID}-{number}" for number in range(1, 8)] + [f"{CID}-9", f"{CID}-project-guide", f"{CID}-10", f"{CID}-11", f"{CID}-12"]
     assert [lesson["id"] for lesson in LESSONS] == expected_lesson_ids
     for lesson in LESSONS:
         assert len(lesson["objectives"]) == 3 and len(lesson["question_ids"]) == 6 and len(lesson["card_ids"]) == 3
@@ -145,7 +148,7 @@ def test_every_objective_has_cards_and_original_practice_provenance():
 def test_all_numeric_keys_are_independently_recomputed_and_executable():
     numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
     assert numeric == {item_id(key) for key in NUMERIC_KEYS}
-    assert len(numeric) == 33
+    assert len(numeric) == 36
     for key, (expected, wrong) in NUMERIC_KEYS.items():
         item = BANK[item_id(key)]
         spec = item["solution_spec"]
@@ -244,7 +247,7 @@ def test_synthetic_project_csv_recomputes_all_rehearsal_rows():
 
 
 def test_original_substantive_readings_have_explicit_honest_boundaries():
-    assert len(READINGS) == 11
+    assert len(READINGS) == 12
     for lid, text in READINGS.items():
         assert len(text.split()) >= 400, lid
         assert "synthetic" in text.lower(), lid
@@ -256,7 +259,7 @@ def test_original_substantive_readings_have_explicit_honest_boundaries():
     assert "do not pool" in READINGS[f"{CID}-7"].lower()
     assert "zero-point" in READINGS[f"{CID}-project-guide"]
     limitations = " ".join(MANIFEST["limitations"])
-    assert "Of the 33 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
+    assert "Of the 36 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
     assert "not independent replicates" in limitations
 
 
