@@ -86,4 +86,4 @@ Treating a floor as a safety limit, treating a served request as proof that the 
 
 This lesson is synthetic bookkeeping. It does not model resource quality, treatment performance, food nutrition, spare reliability, storage losses, degradation, demand growth, environmental effects, economics, labor, governance or emergency response. It makes no sustainability, self-sufficiency, resilience, habitability or life-support claim. Passing ledgers are not sustainability evidence. Real reserve planning requires qualified engineering, scientific and operational review that this package does not supply.
 
-Continue with the [sustainability replay lab](../labs/sustainability-replay.md) for the full nine-row dataset and worked checks.
+Continue with the [sustainability replay lab](../labs/sustainability-replay.md) for the full nine-row dataset and worked checks, then the [cross-ledger reconciliation lab](../labs/cross-ledger-reconciliation.md) to keep separate streams, clocks and ledgers apart.

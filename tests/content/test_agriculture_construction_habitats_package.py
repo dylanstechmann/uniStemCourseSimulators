@@ -1,6 +1,6 @@
 """Agriculture/habitat survey: independent keys, source links, synthetic ledgers and honest boundaries.
 
-All 36 numeric answers are recomputed here from displayed inputs, independently of the
+All 40 numeric answers are recomputed here from displayed inputs, independently of the
 question-bank formulas. CSV residuals are also recomputed row by row. These are
 agent-run structural/arithmetic checks, not scientific, engineering or owner review.
 """
@@ -83,22 +83,26 @@ NUMERIC_KEYS = {
     "12:campaign-total": (36 + 15 * 2.4, 36 + 15 * 2.4 * 24),
     "12:construction-break-even-days": (36 / 2.4, 36 / 2.4 / 24),
     "12:amortized-construction-share": (36 / 30, 36 / 30 * 24),
+    "13:habitat-stress-daily-unserved": (787.515 / 6, 787.515 / 144),
+    "13:equipment-daily-operating": (52.799999 / 7, 52.799999 / 7 / 24),
+    "13:farm-declared-record-days": (3 - 1, 3),
+    "13:drone-mean-interfix-gap": (12 / 9, 12 / 10),
 }
 
 
 def test_structure_assessment_and_generated_schemas():
-    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.5.0", "partial", "unreviewed")
+    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.6.0", "partial", "unreviewed")
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
-    assert len(MANIFEST["modules"]) == 7 and len(LESSONS) == 12
-    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 4, 3]
-    assert len(BANK) == 72 and len(CARDS) == 36 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 84
+    assert len(MANIFEST["modules"]) == 7 and len(LESSONS) == 13
+    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 4, 4]
+    assert len(BANK) == 78 and len(CARDS) == 39 and len(CASES) == 6
+    assert sum(q["points"] for q in BANK.values()) == 91
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
     scheduled = [lid for week in MANIFEST["duration"]["weeks"] for lid in week["lesson_ids"]]
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
-    expected_lesson_ids = [f"{CID}-{number}" for number in range(1, 8)] + [f"{CID}-9", f"{CID}-project-guide", f"{CID}-10", f"{CID}-11", f"{CID}-12"]
+    expected_lesson_ids = [f"{CID}-{number}" for number in range(1, 8)] + [f"{CID}-9", f"{CID}-project-guide", f"{CID}-10", f"{CID}-11", f"{CID}-12", f"{CID}-13"]
     assert [lesson["id"] for lesson in LESSONS] == expected_lesson_ids
     for lesson in LESSONS:
         assert len(lesson["objectives"]) == 3 and len(lesson["question_ids"]) == 6 and len(lesson["card_ids"]) == 3
@@ -148,7 +152,7 @@ def test_every_objective_has_cards_and_original_practice_provenance():
 def test_all_numeric_keys_are_independently_recomputed_and_executable():
     numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
     assert numeric == {item_id(key) for key in NUMERIC_KEYS}
-    assert len(numeric) == 36
+    assert len(numeric) == 40
     for key, (expected, wrong) in NUMERIC_KEYS.items():
         item = BANK[item_id(key)]
         spec = item["solution_spec"]
@@ -197,6 +201,13 @@ def test_source_registry_links_identifiers_and_prerequisite_mappings():
     for sid, module in [("genetics-703", 4), ("biochemistry", 4), ("mechanics", 5)]:
         assert CID in REGISTRY[sid]["mapped_courses"]
         assert f"{CID}-module-{module}" in REGISTRY[sid]["mapped_modules"]
+    for sid in ("owner-follow-me-drone-agent", "owner-humanoid-robotics"):
+        source = REGISTRY[sid]
+        assert source["url"].startswith("https://") and source["reuse_mode"] == "link-only-reference"
+        assert source["permissions"] == {"linking": True, "quotation": False, "adaptation": False, "redistribution": False}
+        assert source["mapped_courses"] == [CID] and source["imported_assets"] == []
+        assert source["mapped_modules"] == [f"{CID}-module-7"]
+    assert f"{CID}-module-7" in REGISTRY["owner-rural-florida-agriculture"]["mapped_modules"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["genetics", "biochemistry", "physics-mechanics"]
     mapping = json.loads((COURSE / "source-map.json").read_text())
     assert len(mapping["modules"]) == 7 and all(m["original_content"] for m in mapping["modules"])
@@ -247,7 +258,7 @@ def test_synthetic_project_csv_recomputes_all_rehearsal_rows():
 
 
 def test_original_substantive_readings_have_explicit_honest_boundaries():
-    assert len(READINGS) == 12
+    assert len(READINGS) == 13
     for lid, text in READINGS.items():
         assert len(text.split()) >= 400, lid
         assert "synthetic" in text.lower(), lid
@@ -259,7 +270,7 @@ def test_original_substantive_readings_have_explicit_honest_boundaries():
     assert "do not pool" in READINGS[f"{CID}-7"].lower()
     assert "zero-point" in READINGS[f"{CID}-project-guide"]
     limitations = " ".join(MANIFEST["limitations"])
-    assert "Of the 36 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
+    assert "Of the 40 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
     assert "not independent replicates" in limitations
 
 
@@ -304,6 +315,39 @@ def test_site_comparison_resource_fixture_and_course_links():
     assert all(row["data_status"] == "synthetic-original" for row in rows)
     missing, = [row for row in rows if row["temperature_status"] == "missing"]
     assert (missing["site"], missing["end_h"]) == ("moon", "12")
+
+
+def test_cross_ledger_reconciliation_worksheet_and_lab():
+    rows = load_csv("labs/cross-ledger-reconciliation.csv")
+    assert len(rows) == 8 and len({row["stream_id"] for row in rows}) == 8
+    assert all(row["data_status"] == "synthetic-original" for row in rows)
+    by_id = {row["stream_id"]: row for row in rows}
+    assert by_id["S2"]["missing_records"] == "1" and by_id["S2"]["headline_total"] == "3"
+    assert by_id["S2"]["readiness_state"] == "incomplete-totals"
+    assert (by_id["S3"]["window_value"], by_id["S3"]["window_unit"]) == ("6", "days")
+    assert float(by_id["S4"]["headline_total"]) == pytest.approx(787.515)
+    assert by_id["S4"]["readiness_state"] == "fail-closed-rejected"
+    assert (by_id["S5"]["gates_total"], by_id["S5"]["gates_resolved"]) == ("15", "0")
+    assert by_id["S5"]["readiness_state"] == "gates-unresolved"
+    for sid in ("S6", "S7"):
+        assert by_id[sid]["headline_total"] == "10" and by_id[sid]["skipped_points"] == "2"
+        assert by_id[sid]["coverage_confirmed"] == "false"
+    assert (by_id["S6"]["window_value"], by_id["S7"]["window_value"]) == ("11", "12")
+    assert by_id["S8"]["readiness_state"] == "fabrication-blocked"
+
+    lab = READINGS[f"{CID}-13"]
+    for fragment in (
+        "no join",
+        "missing rather than empty",
+        "cannot localize a gap",
+        "coverage-unconfirmed",
+        "rejected fail-closed",
+        "fifteen unresolved human gates",
+        "symbolic only",
+        "evidence at most",
+    ):
+        assert fragment in lab, fragment
+    assert "131.2525" in lab and "7.542857" in lab
 
 
 @pytest.mark.parametrize(("site", "removed_supply", "closes", "first_low", "first_unmet", "total_unmet"), [

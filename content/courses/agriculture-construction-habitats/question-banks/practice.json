@@ -2431,6 +2431,207 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "agriculture-construction-habitats-13:habitat-stress-daily-unserved",
+      "type": "numeric",
+      "prompt": "The worksheet's habitat stress stream (S4) records 787.515 kWh of unserved shared-bus energy over its declared six-day window. What is the unserved energy per 24-hour day inside that stream, in kWh, rounded to four decimal places? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-13-objective-1"
+      ],
+      "feedback": {
+        "hint": "Divide the stream's own total by its own six-day window; do not borrow another row's clock.",
+        "solution": "787.515 kWh / 6 days = 131.2525 kWh per day. The rate describes only this declared replay and is not comparable to another stream's rate without a reviewed mapping.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original cross-ledger reconciliation practice developed with substantial AI assistance on 2026-11-30; all streams, quantities and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 131.2525,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-13:equipment-daily-operating",
+      "type": "numeric",
+      "prompt": "The worksheet's equipment stream (S5) records 52.799999 kWh delivered over its declared seven-day recurring operating cycle, with one-time construction energy excluded. What is the delivered energy per day inside that stream, in kWh, rounded to six decimal places? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-13-objective-1"
+      ],
+      "feedback": {
+        "hint": "Use the seven-day recurring window; construction energy is not part of this ledger.",
+        "solution": "52.799999 kWh / 7 days = 7.542857 kWh per day of recurring operating energy. One-time construction energy stays in its own ledger and is not folded into this rate.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original cross-ledger reconciliation practice developed with substantial AI assistance on 2026-11-30; all streams, quantities and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 7.542857,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-13:farm-declared-record-days",
+      "type": "numeric",
+      "prompt": "The worksheet's farm stream (S2) covers a three-day storm window. One day declares no yard-task list and is marked missing; the other two days declare task records. How many of the three days have declared task records? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-13-objective-1"
+      ],
+      "feedback": {
+        "hint": "A missing record is not a declared record and not a zero.",
+        "solution": "Two days declare task records; the third day is missing, not empty, so it is excluded from the declared count instead of being written as zero.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original cross-ledger reconciliation practice developed with substantial AI assistance on 2026-11-30; all streams, quantities and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 2,
+        "unit": "",
+        "tolerance": 0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-13:drone-mean-interfix-gap",
+      "type": "numeric",
+      "prompt": "The worksheet's spread survey (S7) records ten fixes over a twelve-second synthetic track. With ten fixes there are nine inter-fix gaps. What is the mean inter-fix gap, in seconds, rounded to four decimal places? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-13-objective-2"
+      ],
+      "feedback": {
+        "hint": "Count gaps, not fixes, before dividing the span.",
+        "solution": "12 s / 9 gaps = 1.3333 s. The cluster survey (S6) spans eleven seconds, so its mean gap is 1.2222 s even though both surveys report the same aggregate counts; the aggregate cannot localize the unlocated skips.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original cross-ledger reconciliation practice developed with substantial AI assistance on 2026-11-30; all streams, quantities and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1.3333,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-13:coverage-gap-unlocated",
+      "type": "single_choice",
+      "prompt": "The worksheet's two corridor surveys (S6, S7) report the same ten fixes, two skips and one over-threshold gap, yet neither confirms coverage. Why can the identical aggregates not confirm a survey?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-13-objective-2"
+      ],
+      "feedback": {
+        "hint": "Ask what a count-only aggregate cannot show.",
+        "solution": "The aggregate exposes counts, not skip positions, so it cannot localize the gap or distinguish a contiguous loss from isolated losses. With unlocated skips present the skipped count is above zero, and confirmation requires zero skips; both rows stay unconfirmed.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original cross-ledger reconciliation practice developed with substantial AI assistance on 2026-11-30; all streams, quantities and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Identical aggregates mean one survey is a duplicate of the other, so neither can be confirmed.",
+        "Skipped points are unlocated, so the aggregate hides whether the loss was one contiguous gap or two isolated ones; confirmation requires zero skips.",
+        "Coverage is confirmed once the longest gap is reported, because the maximum gap localizes the loss.",
+        "The surveys differ only in duration, and duration never affects coverage."
+      ],
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-13:evidence-not-readiness",
+      "type": "multiple_select",
+      "prompt": "Which statements about the worksheet's clocks, joins and readiness states are supported? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-13-objective-1",
+        "agriculture-construction-habitats-13-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate recorded evidence from resolved gates, accepted pins and granted authorizations.",
+        "solution": "Joins need an explicit reviewed mapping rather than per-day conversion, so summing the two windows is unsupported. A fail-closed pin rejection stands until a human re-pins the profile; re-running the replay clears nothing. Unresolved gates and a false fabrication flag keep the streams at evidence-only status.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original cross-ledger reconciliation practice developed with substantial AI assistance on 2026-11-30; all streams, quantities and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "The six-day habitat deficit and the three-day farm backlog can be summed into one nine-day total once both are converted to per-day rates.",
+        "A cross-stream join requires a declared shared window, reconciled units and boundary, and human review of that mapping.",
+        "A fail-closed pin rejection is cleared automatically by re-running the same replay.",
+        "The stress export stays evidence-only until a human re-pins the reviewed profile.",
+        "Fifteen unresolved gates and a false fabrication flag mean the streams are evidence, not readiness."
+      ],
+      "solution_spec": {
+        "answer": [
+          1,
+          3,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
     }
   ]
 }
