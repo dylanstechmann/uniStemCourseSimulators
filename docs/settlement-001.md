@@ -17,23 +17,38 @@
 - **Vendored scenario file:** [`examples/settlement-001/scenario.json`](../examples/settlement-001/scenario.json)
   - Size: `6432` bytes
   - SHA-256: `7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00`
-- **Emitted contribution file:** [`examples/settlement-001/contribution.json`](../examples/settlement-001/contribution.json)
+- **Emitted contribution file (frozen Phase 2 snapshot):** [`examples/settlement-001/contribution.json`](../examples/settlement-001/contribution.json)
   - Size: `7931` bytes
   - SHA-256: `1bdfdeba1080934a0c42df7090ee28809a0f5496128a38c64aadd08d0cec53f3`
+  - Pinned by `habitat-resource-sandbox` hub balance commit `ea23ff22`
+- **Vendored hub balance CSV (for Lesson 16):** [`content/courses/agriculture-construction-habitats/labs/settlement-001-balance.csv`](../content/courses/agriculture-construction-habitats/labs/settlement-001-balance.csv)
+  - Size: `690` bytes
+  - SHA-256: `1f316d2cb7da83cb782042406801cd2b065cad6a9f2cc16baf88fc4cb5bbc594`
 - **Development disclosure:** Authored and verified by coding agents; owner review and approval of the synthetic curriculum-to-zone mapping and workstation energy assumptions remain pending.
+
+## Frozen snapshot vs live catalog
+
+`examples/settlement-001/contribution.json` is intentionally kept byte-identical to the **Phase 2 frozen snapshot** consumed by the `settlement-001` hub balance (`habitat-resource-sandbox` commit `ea23ff22`), while `tools/settlement_contribution.py` continues reading the true live `content/courses/*/course.json` catalog without any lesson exclusion filter:
+
+| State | Authored lessons | `crew_hours_per_day` (30 d) | `electricity_kwh_per_day` (`× 0.15 kW`) | Status |
+| --- | ---: | ---: | ---: | --- |
+| Phase 2 frozen snapshot (`examples/settlement-001/contribution.json`) | `738` | `24.6` | `3.69` | Frozen & pinned (`1bdfdeba...`, `7931` bytes) |
+| Live catalog after Lesson 16 (`agriculture-construction-habitats` 0.9.0) | `739` (`+1`) | `24.633333` | `3.695` | Live deterministic emission |
+
+Re-emission of `contribution.json` to pick up Lesson 16 (and any subsequent curriculum updates) is deferred to a future `settlement-002` wave so cross-repository `settlement-001` pins remain consistent.
 
 ## CLI Commands
 
 All commands use Python 3 standard library only and operate deterministically from `content/courses/*/course.json` and the vendored scenario file:
 
 ```sh
-# Emit canonical settlement-contribution/1 JSON
-python3 tools/settlement_contribution.py emit --out examples/settlement-001/contribution.json
-
-# Verify scenario SHA-256 pin and byte-exact reproducibility of committed contribution.json
+# Verify scenario pin, frozen Phase 2 snapshot pin/schema, and deterministic live emission
 python3 tools/settlement_contribution.py check
 
-# Print the per-zone curriculum-hours & zone-coverage report (markdown or json)
+# Emit canonical settlement-contribution/1 JSON from the live catalog (for a future settlement-002 wave)
+python3 tools/settlement_contribution.py emit --out /tmp/live-contribution.json
+
+# Print the live per-zone curriculum-hours & zone-coverage report (markdown or json)
 python3 tools/settlement_contribution.py map --format markdown
 python3 tools/settlement_contribution.py map --format json
 ```

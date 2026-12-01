@@ -111,7 +111,7 @@ def replay(rows):
 
 
 def test_manifest_version_history_lesson_and_assessment():
-    assert MANIFEST["version"] == "0.8.0"
+    assert MANIFEST["version"] == "0.9.0"
     assert [entry["version"] for entry in MANIFEST["history"]] == [
         "0.1.0",
         "0.2.0",
@@ -123,8 +123,9 @@ def test_manifest_version_history_lesson_and_assessment():
         "0.6.1",
         "0.7.0",
         "0.8.0",
+        "0.9.0",
     ]
-    assert "construction gates" in MANIFEST["history"][-1]["summary"].lower()
+    assert "construction gates" in MANIFEST["history"][-2]["summary"].lower()
     assert RESOURCE in MANIFEST["learner_resources"]
     assert all((COURSE / path).is_file() for path in MANIFEST["learner_resources"])
 
@@ -164,8 +165,8 @@ def test_manifest_version_history_lesson_and_assessment():
     assert f"{CID}-15-practice" in week["assessment_ids"]
 
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.8.0." in syllabus
-    assert "90 items worth 105 practice points and 45 cards" in syllabus
+    assert "Version: 0.9.0." in syllabus
+    assert "96 items worth 112 practice points and 48 cards" in syllabus
     assert "construction gates and staged build evidence" in syllabus.lower()
 
 
@@ -252,14 +253,14 @@ def test_resource_is_served_byte_for_byte_and_links_resolve():
     assert f"#/course/{CID}/lesson/{CID}-14" in lesson
 
     crosswalk = (COURSE / "scope-crosswalk.md").read_text(encoding="utf-8")
-    assert "version 0.8.0" in crosswalk
+    assert "version 0.9.0" in crosswalk
     assert "Construction gates and staged build evidence" in crosswalk
     assert "fabrication authorization" in crosswalk.lower()
 
 
 def test_source_map_and_registry_module_9_link_only():
     mapping = json.loads((COURSE / "source-map.json").read_text(encoding="utf-8"))
-    assert len(mapping["modules"]) == 9
+    assert len(mapping["modules"]) == 10
     entry = next(item for item in mapping["modules"] if item["module_id"] == f"{CID}-module-9")
     assert entry["original_content"] is True
     assert entry["relationship"] == "original-instruction-with-link-only-references-and-comparators"

@@ -98,6 +98,12 @@ const lessons = [
     evidence: "UNRESOLVED",
     resources: ["labs/construction-gate-sequence.csv"],
   },
+  {
+    id: `${courseId}-16`,
+    title: "Settlement resource balance and cross-zone dependencies",
+    evidence: "food_kcal_per_day",
+    resources: ["labs/settlement-001-balance.csv"],
+  },
 ];
 
 function monitorApiWrites(page: Page) {
@@ -139,7 +145,7 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
     }),
   ).toBeVisible();
   await expect(
-    page.getByText("15 available lessons", { exact: true }),
+    page.getByText("16 available lessons", { exact: true }),
   ).toBeVisible();
 
   await page.goto("/");
@@ -227,7 +233,13 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
           ),
         ),
       );
-      expect(await response.text()).toContain("synthetic-original");
+      const csvText = await response.text();
+      if (resource === "labs/settlement-001-balance.csv") {
+        expect(csvText).toContain("food_kcal_per_day");
+        expect(csvText).toContain("no_assessed_values");
+      } else {
+        expect(csvText).toContain("synthetic-original");
+      }
     }
   }
 

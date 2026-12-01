@@ -33,6 +33,15 @@ CONTRIBUTION_SCHEMA = "settlement-contribution/1"
 EXPECTED_SCENARIO_ID = "settlement-001"
 EXPECTED_SCENARIO_SHA256 = "7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00"
 
+# Frozen Phase 2 snapshot pinned by habitat-resource-sandbox commit ea23ff22.
+FROZEN_PHASE2_CONTRIBUTION_SHA256 = (
+    "1bdfdeba1080934a0c42df7090ee28809a0f5496128a38c64aadd08d0cec53f3"
+)
+FROZEN_PHASE2_CONTRIBUTION_BYTES = 7931
+FROZEN_PHASE2_LESSON_COUNT = 738
+FROZEN_PHASE2_CREW_HOURS_PER_DAY = Decimal("24.6")
+FROZEN_PHASE2_ELECTRICITY_KWH_PER_DAY = Decimal("3.69")
+
 REPO_ID = "uniStemCourseSimulators"
 ZONE_ID = "training-center"
 
@@ -1044,13 +1053,73 @@ def _cmd_map(args: argparse.Namespace) -> int:
 
 
 def _cmd_check(args: argparse.Namespace) -> int:
-    args_emit = argparse.Namespace(
-        scenario=args.scenario,
-        out=args.contribution,
-        check=True,
-        no_pin=args.no_pin,
+    scenario_path = Path(args.scenario)
+    contrib_path = Path(args.contribution)
+    verify_pin = not args.no_pin
+    try:
+        scenario, scenario_sha = load_scenario(scenario_path, verify_pin=verify_pin)
+        if not contrib_path.is_file():
+            print(f"ERROR: missing contribution file: {contrib_path}", file=sys.stderr)
+            return 2
+
+        # (a) Verify committed frozen Phase 2 snapshot is schema-valid and matches pinned SHA-256.
+        frozen_obj, frozen_raw = load_strict_json(contrib_path)
+        frozen_errors = validate_contribution_invariants(frozen_obj, scenario, scenario_sha)
+        if frozen_errors:
+            print(
+                f"ERROR: frozen contribution failed schema validation: {'; '.join(frozen_errors)}",
+                file=sys.stderr,
+            )
+            return 2
+        frozen_sha = sha256_bytes(frozen_raw)
+        if verify_pin and (
+            frozen_sha != FROZEN_PHASE2_CONTRIBUTION_SHA256
+            or len(frozen_raw) != FROZEN_PHASE2_CONTRIBUTION_BYTES
+        ):
+            print(
+                f"ERROR: frozen contribution pin mismatch for {contrib_path} "
+                f"(got {len(frozen_raw)} bytes / {frozen_sha}, expected "
+                f"{FROZEN_PHASE2_CONTRIBUTION_BYTES} bytes / {FROZEN_PHASE2_CONTRIBUTION_SHA256})",
+                file=sys.stderr,
+            )
+            return 2
+
+        # (b) Verify live catalog emission is deterministic across two independent runs.
+        live_map = build_curriculum_zone_map(
+            repo_root=REPO_ROOT,
+            scenario_path=scenario_path,
+            verify_pin=verify_pin,
+        )
+        live_payload_1 = canonical_json_bytes(
+            build_contribution(
+                repo_root=REPO_ROOT,
+                scenario_path=scenario_path,
+                verify_pin=verify_pin,
+            )
+        )
+        live_payload_2 = canonical_json_bytes(
+            build_contribution(
+                repo_root=REPO_ROOT,
+                scenario_path=scenario_path,
+                verify_pin=verify_pin,
+            )
+        )
+        if live_payload_1 != live_payload_2:
+            print("ERROR: live contribution emission is non-deterministic", file=sys.stderr)
+            return 2
+    except (OSError, SettlementContributionError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+
+    live_lessons = int(live_map["totals"]["lesson_count"])
+    delta_lessons = live_lessons - FROZEN_PHASE2_LESSON_COUNT
+    delta_str = f"+{delta_lessons}" if delta_lessons >= 0 else str(delta_lessons)
+    print(
+        f"OK: frozen snapshot {contrib_path} valid ({len(frozen_raw)} bytes, sha256={frozen_sha}); "
+        f"live catalog deterministic ({live_lessons} lessons, delta vs Phase 2 snapshot "
+        f"{FROZEN_PHASE2_LESSON_COUNT}: {delta_str}, live_sha256={sha256_bytes(live_payload_1)})"
     )
-    return _cmd_emit(args_emit)
+    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -1104,7 +1173,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_map.set_defaults(func=_cmd_map)
 
-    p_check = sub.add_parser("check", help="Verify scenario pin and committed contribution bytes.")
+    p_check = sub.add_parser(
+        "check",
+        help="Verify scenario pin, frozen snapshot pin/schema, and deterministic live emission.",
+    )
     p_check.add_argument(
         "--scenario",
         default=str(DEFAULT_SCENARIO_PATH),

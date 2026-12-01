@@ -3038,6 +3038,208 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "agriculture-construction-habitats-16:electricity-net-deficit",
+      "type": "numeric",
+      "prompt": "In `settlement-001-balance.csv`, `electricity_kwh_per_day` records `supply_total = 144` and `demand_total = 982.747419`. Under the declared balance model (`net = supply_total - demand_total`), what is the net daily electricity balance in kWh per day? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-16-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract demand_total from supply_total and preserve the minus sign for a deficit.",
+        "solution": "144 - 982.747419 = -838.747419 kWh/day (a synthetic deficit).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-001 resource balance practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, service links and answers are synthetic; no external problem, code or dataset imported (labs/settlement-001-balance.csv is vendored locally from the owner's synthetic settlement-001 portfolio balance)."
+        ]
+      },
+      "solution_spec": {
+        "answer": -838.747419,
+        "unit": "",
+        "tolerance": 1e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-16:deficit-resource-count",
+      "type": "numeric",
+      "prompt": "Across the nine canonical resources in `settlement-001-balance.csv`, how many resources carry status `deficit`? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-16-objective-1"
+      ],
+      "feedback": {
+        "hint": "Count the rows with negative net and status `deficit`; exclude the two surpluses and the fully unassessed food row.",
+        "solution": "Six resources carry status `deficit`: electricity_kwh_per_day, water_l_per_day, floor_area_m2, crew_hours_per_day, drone_flight_minutes_per_day and consumables_kg_per_day.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-001 resource balance practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, service links and answers are synthetic; no external problem, code or dataset imported (labs/settlement-001-balance.csv is vendored locally from the owner's synthetic settlement-001 portfolio balance)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 6,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-16:water-net-balance",
+      "type": "numeric",
+      "prompt": "In `settlement-001-balance.csv`, `water_l_per_day` records `supply_total = 48` and `demand_total = 216.8884`. What is `net = supply_total - demand_total` in litres per day? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-16-objective-1"
+      ],
+      "feedback": {
+        "hint": "Compute supply_total minus demand_total directly from the assessed totals.",
+        "solution": "48 - 216.8884 = -168.8884 L/day.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-001 resource balance practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, service links and answers are synthetic; no external problem, code or dataset imported (labs/settlement-001-balance.csv is vendored locally from the owner's synthetic settlement-001 portfolio balance)."
+        ]
+      },
+      "solution_spec": {
+        "answer": -168.8884,
+        "unit": "",
+        "tolerance": 1e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-16:operational-not-assessed-electricity",
+      "type": "numeric",
+      "prompt": "In `settlement-001-balance.csv`, `electricity_kwh_per_day` records `not_assessed_count = 4` across the fourteen repositories. Three of those entries come by design from the `evidence_or_dimensionless_only` repositories (`artificial-womb-models`, `base-editing-evidence`, `iris-color-without-contacts`). How many `not_assessed` entries on `electricity_kwh_per_day` come from operational repositories? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-16-objective-2"
+      ],
+      "feedback": {
+        "hint": "Subtract the three evidence-only or dimensionless-model repositories from not_assessed_count.",
+        "solution": "4 - 3 = 1 operational repository (`aerial-workload-study`) reports electricity_kwh_per_day as not_assessed.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-001 resource balance practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, service links and answers are synthetic; no external problem, code or dataset imported (labs/settlement-001-balance.csv is vendored locally from the owner's synthetic settlement-001 portfolio balance)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-16:food-unassessed-boundary",
+      "type": "single_choice",
+      "prompt": "In `settlement-001-balance.csv`, `food_kcal_per_day` shows `supply_total = 0`, `demand_total = 0`, `net = 0`, `derived_count = 0`, `declared_assumption_count = 0`, `not_assessed_count = 14` and status `no_assessed_values`. What does that row establish?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-16-objective-2"
+      ],
+      "feedback": {
+        "hint": "Check `not_assessed_count` and `status` before interpreting zero totals.",
+        "solution": "No repository emitted an assessed numeric kcal/day value (all 14 entries are not_assessed); zero totals reflect absent numeric assessment and non-imputation, never zero food need or a balanced food supply.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-001 resource balance practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, service links and answers are synthetic; no external problem, code or dataset imported (labs/settlement-001-balance.csv is vendored locally from the owner's synthetic settlement-001 portfolio balance)."
+        ]
+      },
+      "options": [
+        "No repository emitted an assessed numeric kcal/day value (14 of 14 are not_assessed); zero totals mean unassessed rather than zero food need or a balanced supply.",
+        "Daily caloric food supply exactly matches daily caloric demand for all 24 residents.",
+        "The 24 reference residents require zero kilocalories per day under earth-subsurface conditions.",
+        "All 14 repositories verified that the controlled-environment farm provides sufficient food calories."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-16:participation-classes-and-boundaries",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately interpret the synthetic `settlement-001` resource balance and participation classes? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-16-objective-2",
+        "agriculture-construction-habitats-16-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate assessed arithmetic, non-imputed not_assessed entries, operational vs evidence-only scope and open human gates.",
+        "solution": "The three evidence-only or dimensionless-model repositories emit all nine physical resources as not_assessed by design; not_assessed entries are counted explicitly and never imputed; the eleven operational repositories report assessed numeric entries only where grounded fixtures or declared assumptions exist; and positive net values or wired services never resolve BG-001..015 or establish sustainability.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-001 resource balance practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, service links and answers are synthetic; no external problem, code or dataset imported (labs/settlement-001-balance.csv is vendored locally from the owner's synthetic settlement-001 portfolio balance)."
+        ]
+      },
+      "options": [
+        "The three evidence-only or dimensionless-model repositories (`artificial-womb-models`, `base-editing-evidence`, `iris-color-without-contacts`) emit all nine physical resources as `not_assessed` by design rather than as operational data gaps.",
+        "Every `not_assessed` entry is counted explicitly in `not_assessed_count` and is never imputed or coerced to zero in `supply_total` or `demand_total`.",
+        "Positive net figures on `robot_hours_per_day` (+3.511674) and `oxygen_kg_per_day` (+0.61999) are synthetic ledger arithmetic only; `BG-001..015` remain `UNRESOLVED` and `sustainability` remains `not_assessed`.",
+        "Because every declared service has a provider and `food_kcal_per_day` shows `net = 0`, the settlement is verified as sustainable and ready for construction.",
+        "The eleven operational repositories report assessed numeric entries only where grounded fixtures or explicit declared assumptions exist, leaving unmodeled resources honestly `not_assessed`."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
     }
   ]
 }

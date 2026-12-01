@@ -95,22 +95,26 @@ NUMERIC_KEYS = {
     "15:dependency-levels": (9, 15),
     "15:bg011-earliest-finish": (4 + max(13, 14), 4 + 13),
     "15:eligible-fabrication-count": (0, 15),
+    "16:electricity-net-deficit": (144 - 982.747419, 982.747419 - 144),
+    "16:deficit-resource-count": (6, 7),
+    "16:water-net-balance": (48 - 216.8884, 216.8884 - 48),
+    "16:operational-not-assessed-electricity": (4 - 3, 4),
 }
 
 
 def test_structure_assessment_and_generated_schemas():
-    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.8.0", "partial", "unreviewed")
+    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.9.0", "partial", "unreviewed")
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
-    assert len(MANIFEST["modules"]) == 9 and len(LESSONS) == 15
-    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 4, 4, 1, 1]
-    assert len(BANK) == 90 and len(CARDS) == 45 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 105
+    assert len(MANIFEST["modules"]) == 10 and len(LESSONS) == 16
+    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 4, 4, 1, 1, 1]
+    assert len(BANK) == 96 and len(CARDS) == 48 and len(CASES) == 6
+    assert sum(q["points"] for q in BANK.values()) == 112
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
     scheduled = [lid for week in MANIFEST["duration"]["weeks"] for lid in week["lesson_ids"]]
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
-    expected_lesson_ids = [f"{CID}-{number}" for number in range(1, 8)] + [f"{CID}-9", f"{CID}-project-guide", f"{CID}-10", f"{CID}-11", f"{CID}-12", f"{CID}-13", f"{CID}-14", f"{CID}-15"]
+    expected_lesson_ids = [f"{CID}-{number}" for number in range(1, 8)] + [f"{CID}-9", f"{CID}-project-guide", f"{CID}-10", f"{CID}-11", f"{CID}-12", f"{CID}-13", f"{CID}-14", f"{CID}-15", f"{CID}-16"]
     assert [lesson["id"] for lesson in LESSONS] == expected_lesson_ids
     for lesson in LESSONS:
         assert len(lesson["objectives"]) == 3 and len(lesson["question_ids"]) == 6 and len(lesson["card_ids"]) == 3
@@ -160,7 +164,7 @@ def test_every_objective_has_cards_and_original_practice_provenance():
 def test_all_numeric_keys_are_independently_recomputed_and_executable():
     numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
     assert numeric == {item_id(key) for key in NUMERIC_KEYS}
-    assert len(numeric) == 48
+    assert len(numeric) == 52
     for key, (expected, wrong) in NUMERIC_KEYS.items():
         item = BANK[item_id(key)]
         spec = item["solution_spec"]
@@ -224,7 +228,7 @@ def test_source_registry_links_identifiers_and_prerequisite_mappings():
     assert f"{CID}-module-7" in REGISTRY["owner-rural-florida-agriculture"]["mapped_modules"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["genetics", "biochemistry", "physics-mechanics"]
     mapping = json.loads((COURSE / "source-map.json").read_text())
-    assert len(mapping["modules"]) == 9 and all(m["original_content"] for m in mapping["modules"])
+    assert len(mapping["modules"]) == 10 and all(m["original_content"] for m in mapping["modules"])
     assert all("no source prose, figure, table, code, protocol or dataset imported" in m["modifications"][0] for m in mapping["modules"])
 
 
@@ -272,7 +276,7 @@ def test_synthetic_project_csv_recomputes_all_rehearsal_rows():
 
 
 def test_original_substantive_readings_have_explicit_honest_boundaries():
-    assert len(READINGS) == 15
+    assert len(READINGS) == 16
     for lid, text in READINGS.items():
         assert len(text.split()) >= 400, lid
         assert "synthetic" in text.lower(), lid
@@ -284,7 +288,7 @@ def test_original_substantive_readings_have_explicit_honest_boundaries():
     assert "do not pool" in READINGS[f"{CID}-7"].lower()
     assert "zero-point" in READINGS[f"{CID}-project-guide"]
     limitations = " ".join(MANIFEST["limitations"])
-    assert "Of the 48 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
+    assert "Of the 52 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
     assert "not independent replicates" in limitations
 
 
