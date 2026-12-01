@@ -73,6 +73,31 @@ const lessons = [
     evidence: "nine rows are linked by carried reserves",
     resources: ["labs/sustainability-replay.csv"],
   },
+  {
+    id: `${courseId}-12`,
+    title: "Recurring operating energy versus one-time construction energy",
+    evidence:
+      "campaign total = construction energy + operating days × daily operating load",
+  },
+  {
+    id: `${courseId}-13`,
+    title:
+      "Cross-ledger reconciliation lab: separate clocks, coverage gaps and evidence versus readiness",
+    evidence: "787.515 kWh of unserved shared-bus energy over six days",
+    resources: ["labs/cross-ledger-reconciliation.csv"],
+  },
+  {
+    id: `${courseId}-14`,
+    title: "Farm dispatch and recovery accounting",
+    evidence: "never counted twice",
+    resources: ["labs/farm-dispatch-recovery.csv"],
+  },
+  {
+    id: `${courseId}-15`,
+    title: "Construction gates and staged build evidence",
+    evidence: "UNRESOLVED",
+    resources: ["labs/construction-gate-sequence.csv"],
+  },
 ];
 
 function monitorApiWrites(page: Page) {
@@ -114,7 +139,7 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
     }),
   ).toBeVisible();
   await expect(
-    page.getByText("11 available lessons", { exact: true }),
+    page.getByText("15 available lessons", { exact: true }),
   ).toBeVisible();
 
   await page.goto("/");

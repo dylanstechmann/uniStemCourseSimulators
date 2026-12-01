@@ -2634,6 +2634,410 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "agriculture-construction-habitats-14:dispatch-delivered",
+      "type": "numeric",
+      "prompt": "In the original synthetic dispatch worksheet, interval F02 opens with 3.5 kWh in the shared equipment store, receives no charge and 2.0 kWh of recovered energy, and requests 6.0 kWh of dispatch. Under the declared model, what delivered energy in kWh does F02 serve? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-14-objective-1"
+      ],
+      "feedback": {
+        "hint": "Add opening, charge and recovered, then take the smaller of that total and the dispatch request.",
+        "solution": "3.5 + 0 + 2.0 = 5.5 kWh available; min(5.5, 6.0) = 5.5 kWh delivered.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original farm dispatch and recovery accounting practice developed with substantial AI assistance on 2026-12-01; all intervals, quantities, capacities and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 5.5,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-14:dispatch-spill",
+      "type": "numeric",
+      "prompt": "In the same synthetic worksheet, interval F03 opens with 6.0 kWh, receives 5.0 kWh of charge and 0.0 kWh of recovered energy, and requests only 1.0 kWh of dispatch with an 8.0 kWh declared capacity. How many kWh spill from the store in F03? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-14-objective-1"
+      ],
+      "feedback": {
+        "hint": "After delivery, cap the closing store at the declared capacity; the excess above the cap spills.",
+        "solution": "6.0 + 5.0 + 0.0 = 11.0 kWh available; 11.0 − 1.0 = 10.0 kWh before the cap; 10.0 − 8.0 = 2.0 kWh spills.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original farm dispatch and recovery accounting practice developed with substantial AI assistance on 2026-12-01; all intervals, quantities, capacities and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-14:water-shortfall",
+      "type": "numeric",
+      "prompt": "The synthetic water ledger for interval F02 opens with 4 L, receives 2 L of local supply and 1 L of recovered water, and requests 9 L. Under the declared model, what is the water shortfall in litres? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-14-objective-2"
+      ],
+      "feedback": {
+        "hint": "Add opening, local supply and recovered water, then compare that available total with the request.",
+        "solution": "4 + 2 + 1 = 7 L available; 9 − 7 = 2 L shortfall.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original farm dispatch and recovery accounting practice developed with substantial AI assistance on 2026-12-01; all intervals, quantities, capacities and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-14:water-closing",
+      "type": "numeric",
+      "prompt": "For synthetic interval F04, the water ledger opens at 4 L, receives 1 L of local supply and 8 L of recovered water, and serves the full 4 L request with a 12 L declared capacity. What closing water stock in litres is carried into the next interval? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-14-objective-2"
+      ],
+      "feedback": {
+        "hint": "Subtract delivered water from available water and cap the result at the declared capacity.",
+        "solution": "4 + 1 + 8 = 13 L available; 13 − 4 = 9 L, below the 12 L capacity.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original farm dispatch and recovery accounting practice developed with substantial AI assistance on 2026-12-01; all intervals, quantities, capacities and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 9.0,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-14:recovery-not-new-supply",
+      "type": "single_choice",
+      "prompt": "In the declared synthetic dispatch ledger, what does the recovered-energy term represent?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-14-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate a declared returned flow inside the interval from new generation or a measured saving.",
+        "solution": "Recovered energy is a declared returned flow counted once; it is not new generation, a measured fuel saving or an efficiency result.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original farm dispatch and recovery accounting practice developed with substantial AI assistance on 2026-12-01; all intervals, quantities, capacities and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Energy returned to the shared store by the interval model; it is counted once and is not new generation.",
+        "New electrical generation created during the interval, so it can be counted alongside the charge term.",
+        "Energy that was never dispatched, so it should be added to both the opening and closing stores.",
+        "A measured fuel saving that can be reported as an efficiency improvement."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-14:reporting-practices",
+      "type": "multiple_select",
+      "prompt": "Which reporting practices fit the synthetic farm dispatch and recovery ledgers? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-14-objective-1",
+        "agriculture-construction-habitats-14-objective-3"
+      ],
+      "feedback": {
+        "hint": "Report declared per-interval bookkeeping and keep recovered flows, capacities and claims in their proper place.",
+        "solution": "Report each interval separately with its limiting condition, state the declared capacity and partial-service rule, count each recovered flow once, and describe the ledgers as synthetic bookkeeping; do not pool the intervals into an efficiency, savings or reliability claim.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original farm dispatch and recovery accounting practice developed with substantial AI assistance on 2026-12-01; all intervals, quantities, capacities and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Report each interval separately with delivered, unserved, closing, spill or overflow values and the limiting condition.",
+        "State the declared capacity, request and partial-service rule behind every closing store.",
+        "Count each recovered flow once as a returned flow rather than new generation or supply.",
+        "Pool the six intervals into an efficiency, savings or reliability claim because the arithmetic closes.",
+        "Describe the ledgers as declared synthetic bookkeeping rather than measured machinery or water-system performance."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-15:critical-path-days",
+      "type": "numeric",
+      "prompt": "The declared synthetic durations along the longest dependency path to gate BG-015 are BG-002 3, BG-004 4, BG-007 3, BG-008 2, BG-010 2, BG-011 4, BG-013 2, BG-014 3 and BG-015 2 days. What earliest completion in days does the declared finish-to-start ledger give BG-015? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-15-objective-1"
+      ],
+      "feedback": {
+        "hint": "Add the declared durations along the longest chain ending at BG-015.",
+        "solution": "3 + 4 + 3 + 2 + 2 + 4 + 2 + 3 + 2 = 25 days.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original construction gates and staged build evidence practice developed with substantial AI assistance on 2026-12-01; all gates, predecessors, durations and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 25,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-15:dependency-levels",
+      "type": "numeric",
+      "prompt": "In the synthetic gate ledger a gate's level is one plus the highest level of its predecessors, and root gates are level 1. How many dependency levels does the ledger declare? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-15-objective-1"
+      ],
+      "feedback": {
+        "hint": "Follow the longest predecessor chain rather than counting the rows.",
+        "solution": "The chain reaches level 9 at BG-015, so the fifteen rows span nine dependency levels.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original construction gates and staged build evidence practice developed with substantial AI assistance on 2026-12-01; all gates, predecessors, durations and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 9,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-15:bg011-earliest-finish",
+      "type": "numeric",
+      "prompt": "Gate BG-011 follows BG-009 (earliest finish 13 days) and BG-010 (earliest finish 14 days) and declares a duration of 4 days. Under the declared model, what is the earliest finish in days for BG-011? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-15-objective-2"
+      ],
+      "feedback": {
+        "hint": "Use the larger predecessor earliest finish, not the smaller one.",
+        "solution": "4 + max(13, 14) = 18 days.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original construction gates and staged build evidence practice developed with substantial AI assistance on 2026-12-01; all gates, predecessors, durations and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 18,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-15:eligible-fabrication-count",
+      "type": "numeric",
+      "prompt": "The synthetic ledger records `eligible_for_fabrication` for every gate. How many of the fifteen gates are marked true? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-15-objective-2"
+      ],
+      "feedback": {
+        "hint": "Read the declared eligibility marker rather than inferring it from the dependency chain.",
+        "solution": "Every row is `eligible_for_fabrication: false`, so the count is 0.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original construction gates and staged build evidence practice developed with substantial AI assistance on 2026-12-01; all gates, predecessors, durations and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-15:evidence-not-authorization",
+      "type": "single_choice",
+      "prompt": "Every gate in the synthetic ledger carries `eligible_for_fabrication: false` and `gate_status: UNRESOLVED`. What do the completed dependency chains establish?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-15-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate recorded dependency order from human review and fabrication authorization.",
+        "solution": "The chains record declared dependency order only; no gate is resolved, nothing is eligible for fabrication and no construction work is authorized.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original construction gates and staged build evidence practice developed with substantial AI assistance on 2026-12-01; all gates, predecessors, durations and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "The declared dependency order only; no gate is resolved, nothing is eligible for fabrication and no construction work is authorized.",
+        "That the staged build is ready to start because the dependency chain closes.",
+        "That the fifteen gates can be marked resolved once the durations are added.",
+        "That the habitat multi-level construction has passed engineering review."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-15:reporting-practices",
+      "type": "multiple_select",
+      "prompt": "Which reporting practices fit the synthetic construction gate ledger? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-15-objective-1",
+        "agriculture-construction-habitats-15-objective-3"
+      ],
+      "feedback": {
+        "hint": "Report declared per-gate bookkeeping and keep dependency order separate from review and authorization.",
+        "solution": "Report each gate with its predecessors, level, duration and unresolved status; compute levels and earliest completion from the declared numbers; state that every gate is UNRESOLVED with eligible_for_fabrication false; and describe the ledger as original synthetic teaching data. Do not convert the chain into a schedule commitment or an authorization.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original construction gates and staged build evidence practice developed with substantial AI assistance on 2026-12-01; all gates, predecessors, durations and answers are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Report each gate with its predecessors, declared duration and unresolved status instead of pooling the chain into a readiness claim.",
+        "State that every gate is UNRESOLVED with eligible_for_fabrication false, so no fabrication, construction or member design is authorized.",
+        "Compute dependency levels and earliest completion from the declared durations and predecessors.",
+        "Convert a closed dependency chain into a schedule commitment or a construction authorization.",
+        "Describe the ledger as original synthetic teaching data with no site, structural or humanoid-operations fixture imported."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
     }
   ]
 }
