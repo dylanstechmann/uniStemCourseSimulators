@@ -21,20 +21,25 @@
 - **Emitted contribution file (frozen Phase 2 snapshot):** [`examples/settlement-002/contribution.json`](../examples/settlement-002/contribution.json)
   - Size: `37712` bytes
   - SHA-256: `b125d5c57b0f894b36237814be26483bff644e7755e4e29de0aeb0ccdb84ba8b`
+  - Pinned by `habitat-resource-sandbox` Phase 3 hub 7-site balance commit `2feab69d06a23e8ac1e15c232879393cad516d17`
   - Validated with `python3 -B /workspace/habitat-resource-sandbox/settlement_multisite.py validate-contribution examples/settlement-002/contribution.json` (exit 0)
+- **Vendored hub balance CSVs (for Lesson 17):**
+  - [`content/courses/agriculture-construction-habitats/labs/settlement-002-site-summary.csv`](../content/courses/agriculture-construction-habitats/labs/settlement-002-site-summary.csv) (`945` bytes, SHA-256 `69d83fcdc2fd104a902ecb43b885813c4e6a98acb0128f0215e8840536a3f9e5`)
+  - [`content/courses/agriculture-construction-habitats/labs/settlement-002-multisite-balance.csv`](../content/courses/agriculture-construction-habitats/labs/settlement-002-multisite-balance.csv) (`6556` bytes, SHA-256 `69cc79ec72242a33ae59ce1be3ca4ec757ac9fb83f8facecf94d3d624debc133`)
 - **Prior single-site artifact (untouched):** [`examples/settlement-001/`](../examples/settlement-001/) remains frozen at the `738`-lesson `settlement-001` snapshot documented in [`docs/settlement-001.md`](settlement-001.md).
 - **Development disclosure:** Authored and verified by coding agents; owner review and approval of the synthetic 7-site curriculum mapping and workstation energy assumptions remain pending.
 
-## Reconciliation from `settlement-001` & Frozen Snapshot Design
+## Reconciliation from `settlement-001` & Frozen Snapshot vs Live Catalog (Option A1)
 
-`settlement-002` cleanly reconciles the `738 -> 739` authored lesson delta introduced by `agriculture-construction-habitats` Lesson 16 (`0.9.0`), while keeping `examples/settlement-001/*` byte-identical to its pinned Phase 2 snapshot:
+`examples/settlement-002/contribution.json` cleanly reconciles the `738 -> 739` authored lesson delta introduced by `agriculture-construction-habitats` Lesson 16 (`0.9.0`) and is intentionally kept byte-identical to the **Phase 2 frozen snapshot** consumed by the `settlement-002` hub balance (`habitat-resource-sandbox` commit `2feab69d06a23e8ac1e15c232879393cad516d17`), while `tools/settlement_multisite.py` continues reading the true live `content/courses/*/course.json` catalog (`740` lessons after Phase 4 Lesson 17, `0.10.0`) without any lesson exclusion filter:
 
 | Artifact / State | Authored lessons | Crewed `crew_hours_per_day` (30 d) | Crewed `electricity_kwh_per_day` (`× 0.15 kW`) | Uncrewed `satellite-platform` | Status |
 | --- | ---: | ---: | ---: | --- | --- |
 | `settlement-001` frozen snapshot (`examples/settlement-001/contribution.json`) | `738` | `24.6` | `3.69` | _n/a (single-site)_ | Frozen & pinned (`1bdfdeba...`, `7931` bytes) |
-| `settlement-002` Phase 2 snapshot (`examples/settlement-002/contribution.json`) | `739` (`+1`) | `24.633333` | `3.695` | `0.0` crew-h/d, `0.0` kWh/d (`not_applicable`) | Frozen & pinned (`b125d5c5...`, `37712` bytes) |
+| `settlement-002` Phase 2 snapshot (`examples/settlement-002/contribution.json`) | `739` (`+1` vs v1) | `24.633333` | `3.695` | `0.0` crew-h/d, `0.0` kWh/d (`not_applicable`) | Frozen & pinned (`b125d5c5...`, `37712` bytes) |
+| Live catalog after Lesson 17 (`agriculture-construction-habitats` `0.10.0`) | `740` (`+1` vs Phase 2) | `24.666667` | `3.7` | `0.0` crew-h/d, `0.0` kWh/d (`not_applicable`) | Live deterministic emission |
 
-Following the same snapshot-plus-live-delta design as `tools/settlement_contribution.py`, `tools/settlement_multisite.py check` verifies both (a) the pinned Phase 2 snapshot's schema and SHA-256 digest and (b) deterministic live emission from `content/courses/*/course.json` with an explicit lesson delta against the `739`-lesson Phase 2 baseline. This allows future curriculum updates (such as adding a multi-site bottleneck lesson in `agriculture-construction-habitats`) to advance live catalog output without breaking pinned multi-site hub balances.
+Following the Option A1 snapshot-plus-live-delta design from `tools/settlement_contribution.py`, `tools/settlement_multisite.py check` verifies both (a) the pinned Phase 2 snapshot's schema and SHA-256 digest and (b) deterministic live emission from `content/courses/*/course.json` with an explicit lesson delta (`+1`, `739 -> 740`) against the `739`-lesson Phase 2 baseline. Re-emission of `contribution.json` to pick up Lesson 17 is deferred to a future `settlement-003` wave so cross-repository `settlement-002` pins remain consistent.
 
 ## CLI Commands
 

@@ -106,7 +106,7 @@ def classify_row(row: dict[str, str]) -> tuple[Decimal, str]:
 
 
 def test_manifest_version_history_lesson_and_assessment() -> None:
-    assert MANIFEST["version"] == "0.9.0"
+    assert MANIFEST["version"] == "0.10.0"
     assert [entry["version"] for entry in MANIFEST["history"]] == [
         "0.1.0",
         "0.2.0",
@@ -119,9 +119,10 @@ def test_manifest_version_history_lesson_and_assessment() -> None:
         "0.7.0",
         "0.8.0",
         "0.9.0",
+        "0.10.0",
     ]
-    assert "settlement resource balance" in MANIFEST["history"][-1]["summary"].lower()
-    assert "sustainability" in MANIFEST["history"][-1]["summary"].lower()
+    assert "settlement resource balance" in MANIFEST["history"][-2]["summary"].lower()
+    assert "sustainability" in MANIFEST["history"][-2]["summary"].lower()
     assert RESOURCE in MANIFEST["learner_resources"]
     assert all((COURSE / path).is_file() for path in MANIFEST["learner_resources"])
 
@@ -162,8 +163,8 @@ def test_manifest_version_history_lesson_and_assessment() -> None:
     assert week["assessment_ids"] == [f"{CID}-16-practice"]
 
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.9.0." in syllabus
-    assert "96 items worth 112 practice points and 48 cards" in syllabus
+    assert "Version: 0.10.0." in syllabus
+    assert "102 items worth 119 practice points and 51 cards" in syllabus
     assert "settlement resource balance and cross-zone dependencies" in syllabus.lower()
 
 
@@ -258,14 +259,14 @@ def test_resource_is_served_byte_for_byte_and_links_resolve() -> None:
     assert f"#/course/{CID}/lesson/{CID}-15" in lesson
 
     crosswalk = (COURSE / "scope-crosswalk.md").read_text(encoding="utf-8")
-    assert "version 0.9.0" in crosswalk
+    assert "version 0.10.0" in crosswalk
     assert "Settlement resource balance and cross-zone dependencies" in crosswalk
     assert "food_kcal_per_day" in crosswalk
 
 
 def test_source_map_and_registry_module_10_link_only() -> None:
     mapping = json.loads((COURSE / "source-map.json").read_text(encoding="utf-8"))
-    assert len(mapping["modules"]) == 10
+    assert len(mapping["modules"]) == 11
     entry = next(item for item in mapping["modules"] if item["module_id"] == f"{CID}-module-10")
     assert entry["original_content"] is True
     assert entry["relationship"] == "original-instruction-with-link-only-references-and-comparators"

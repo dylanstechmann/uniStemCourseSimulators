@@ -31,7 +31,7 @@ PINNED_SCENARIO_SHA256 = "7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb
 # Frozen Phase 2 snapshot pinned by habitat-resource-sandbox commit ea23ff22.
 PINNED_CONTRIBUTION_BYTES = 7931
 PINNED_CONTRIBUTION_SHA256 = "1bdfdeba1080934a0c42df7090ee28809a0f5496128a38c64aadd08d0cec53f3"
-LESSONS_ADDED_AFTER_PHASE_2 = 1
+LESSONS_ADDED_AFTER_PHASE_2 = 2
 
 
 def _read_live_manifest_counts() -> dict[str, int]:

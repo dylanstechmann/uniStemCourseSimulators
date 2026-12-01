@@ -104,6 +104,16 @@ const lessons = [
     evidence: "food_kcal_per_day",
     resources: ["labs/settlement-001-balance.csv"],
   },
+  {
+    id: `${courseId}-17`,
+    title:
+      "Multi-site settlement bottlenecks: Earth, Moon, Mars, underwater, and orbital tradeoffs",
+    evidence: "-0.030005",
+    resources: [
+      "labs/settlement-002-site-summary.csv",
+      "labs/settlement-002-multisite-balance.csv",
+    ],
+  },
 ];
 
 function monitorApiWrites(page: Page) {
@@ -145,7 +155,7 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
     }),
   ).toBeVisible();
   await expect(
-    page.getByText("16 available lessons", { exact: true }),
+    page.getByText("17 available lessons", { exact: true }),
   ).toBeVisible();
 
   await page.goto("/");
@@ -237,6 +247,12 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
       if (resource === "labs/settlement-001-balance.csv") {
         expect(csvText).toContain("food_kcal_per_day");
         expect(csvText).toContain("no_assessed_values");
+      } else if (resource === "labs/settlement-002-site-summary.csv") {
+        expect(csvText).toContain("earth-subsurface");
+        expect(csvText).toContain("satellite-platform");
+      } else if (resource === "labs/settlement-002-multisite-balance.csv") {
+        expect(csvText).toContain("mars-subsurface");
+        expect(csvText).toContain("oxygen_kg_per_day");
       } else {
         expect(csvText).toContain("synthetic-original");
       }

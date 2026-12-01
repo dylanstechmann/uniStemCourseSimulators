@@ -3240,6 +3240,209 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "agriculture-construction-habitats-17:mars-oxygen-net",
+      "type": "numeric",
+      "prompt": "In `settlement-002-multisite-balance.csv`, `mars-subsurface` records `oxygen_kg_per_day` with `supply_total = 1.65` and `demand_total = 1.680005`. Under the declared balance model (`net = supply_total - demand_total`), what is the net daily oxygen balance on `mars-subsurface` in kg per day? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-17-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract demand_total from supply_total and preserve the minus sign for the Mars oxygen deficit.",
+        "solution": "1.65 - 1.680005 = -0.030005 kg/day (a synthetic deficit, whereas earth-subsurface is +0.61999 and moon-subsurface is +0.199995).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-002 multi-site bottlenecks practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, scaling ratios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-002-site-summary.csv and labs/settlement-002-multisite-balance.csv are vendored locally from the owner's synthetic settlement-002 hub balance)."
+        ]
+      },
+      "solution_spec": {
+        "answer": -0.030005,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-17:earth-crew-hours-net",
+      "type": "numeric",
+      "prompt": "In `settlement-002-multisite-balance.csv`, `earth-subsurface` models `crew_hours_per_day` with `supply_total = 144` (24 residents at 6 shift hours/day) and `demand_total = 50.599524`. What is `net = supply_total - demand_total` in crew-hours per day? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-17-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract demand_total (50.599524) from the declared resident shift supply (144).",
+        "solution": "144 - 50.599524 = 93.400476 crew-hours/day (surplus_or_balanced on all six crewed sites).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-002 multi-site bottlenecks practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, scaling ratios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-002-site-summary.csv and labs/settlement-002-multisite-balance.csv are vendored locally from the owner's synthetic settlement-002 hub balance)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 93.400476,
+        "unit": "",
+        "tolerance": 1e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-17:mars-electricity-modules",
+      "type": "numeric",
+      "prompt": "In `settlement-002-multisite-balance.csv`, `mars-subsurface` records `electricity_kwh_per_day` with `supply_total = 120` and `demand_total = 955.206642`. Under the diagnostic scaling ratio `ceil(demand_total / supply_total)`, how many single-module electrical supply units are indicated for `mars-subsurface`? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-17-objective-3"
+      ],
+      "feedback": {
+        "hint": "Divide demand_total by supply_total (955.206642 / 120 = 7.960055...) and round up with ceil rather than truncating.",
+        "solution": "ceil(955.206642 / 120) = ceil(7.960055...) = 8 single-module units (diagnostic bookkeeping only, not hardware sizing).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-002 multi-site bottlenecks practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, scaling ratios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-002-site-summary.csv and labs/settlement-002-multisite-balance.csv are vendored locally from the owner's synthetic settlement-002 hub balance)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 8,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-17:satellite-not-applicable-repos",
+      "type": "numeric",
+      "prompt": "In `settlement-002-site-summary.csv`, uncrewed `satellite-platform` records `applicable_repos = 0` and `limited_repos = 3` across the 14 participating repositories. How many repositories are marked `not_applicable` (`not_applicable_repos`) at `satellite-platform`? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-17-objective-2"
+      ],
+      "feedback": {
+        "hint": "Read `not_applicable_repos` directly from the `satellite-platform` row (14 - 0 - 3).",
+        "solution": "11 repositories are marked not_applicable on uncrewed satellite-platform (including farm, training, drones, construction, bio-lab and the three evidence-only/dimensionless repos).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-002 multi-site bottlenecks practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, scaling ratios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-002-site-summary.csv and labs/settlement-002-multisite-balance.csv are vendored locally from the owner's synthetic settlement-002 hub balance)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 11,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-17:oxygen-flip-and-applicability",
+      "type": "single_choice",
+      "prompt": "Comparing `earth-subsurface`, `moon-subsurface`, `mars-subsurface`, `earth-underwater` and `satellite-platform` in `settlement-002-multisite-balance.csv` and `settlement-002-site-summary.csv`, which statement accurately describes the oxygen sign flip and site-physics applicability boundaries?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-17-objective-1",
+        "agriculture-construction-habitats-17-objective-2"
+      ],
+      "feedback": {
+        "hint": "Check oxygen net sign across Earth, Moon and Mars, oxygen status on satellite-platform, and which repositories are not_applicable in vacuum, underwater or uncrewed conditions.",
+        "solution": "oxygen_kg_per_day is positive on earth-subsurface (+0.61999) and moon-subsurface (+0.199995), flips to deficit on mars-subsurface (-0.030005), and is no_assessed_values (14 not_assessed) on satellite-platform; open-air drones are not_applicable on moon-subsurface, earth-underwater and satellite-platform, and resident farm/training zones are not_applicable on uncrewed satellite-platform.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-002 multi-site bottlenecks practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, scaling ratios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-002-site-summary.csv and labs/settlement-002-multisite-balance.csv are vendored locally from the owner's synthetic settlement-002 hub balance)."
+        ]
+      },
+      "options": [
+        "`oxygen_kg_per_day` is positive on `earth-subsurface` (+0.61999) and `moon-subsurface` (+0.199995), flips to deficit on `mars-subsurface` (-0.030005) and is `no_assessed_values` (14 `not_assessed`) on `satellite-platform`, while open-air drones are `not_applicable` on vacuum/subsea/satellite sites and farm/training zones are `not_applicable` on uncrewed `satellite-platform`.",
+        "`oxygen_kg_per_day` stays in surplus across all seven sites because `satellite-platform` records `net = 0` and Mars has lower gravity than Earth.",
+        "Open-air multirotor drones are `applicable` on `moon-subsurface` and `earth-underwater` with zero flight minutes only because sorties were omitted from the schedule.",
+        "Marking 11 repositories `not_applicable` on `satellite-platform` indicates missing operational CSV submissions rather than an uncrewed platform boundary."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-17:multisite-scaling-and-boundaries",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately interpret the synthetic `settlement-002` multi-site balance, diagnostic module scaling and deferred scope? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-17-objective-2",
+        "agriculture-construction-habitats-17-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate resident crew-shift bookkeeping, diagnostic ceil(demand / supply) ratios, environment-driven applicability and open deferred/human gates.",
+        "solution": "Declared 144 crew-hours/day shift supply flips crew_hours_per_day to surplus on all six crewed sites (0 on uncrewed satellite-platform); diagnostic ceil(demand / supply) ratios are arithmetic indicators (and n/a when supply is 0); environment physics governs not_applicable entries; and deep-space-ship stays deferred, BG-001..015 stay UNRESOLVED and sustainability stays not_assessed.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-002 multi-site bottlenecks practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, scaling ratios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-002-site-summary.csv and labs/settlement-002-multisite-balance.csv are vendored locally from the owner's synthetic settlement-002 hub balance)."
+        ]
+      },
+      "options": [
+        "Modeling the declared 24-resident shift supply (`144` crew-hours/day) flips `crew_hours_per_day` to `surplus_or_balanced` on all six crewed sites, while uncrewed `satellite-platform` remains `0` supply and `0` demand.",
+        "Diagnostic scaling ceilings `ceil(demand_total / supply_total)` (such as `93` floor modules on `earth-subsurface` or `8` electricity modules on `moon-subsurface` and `mars-subsurface`) are descriptive bookkeeping ratios and read `n/a` where single-module supply is `0` while demand is positive.",
+        "Integrated `deep-space-ship` remains explicitly `deferred` pending its five physical ledgers, `BG-001..015` remain `UNRESOLVED`, and `sustainability` remains `not_assessed` across all seven sites.",
+        "Multiplying the 9 m² bunker fixture by `93` floor modules and adding illustrative caloric supply bands certifies a physical 24-resident habitat design and closes `BG-001..015`.",
+        "Environment physics governs `not_applicable` classifications—open-air rotorcraft cannot operate in vacuum (`moon-subsurface`, `satellite-platform`) or underwater (`earth-underwater`), and resident training and farm zones do not apply to uncrewed `satellite-platform`."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
     }
   ]
 }
