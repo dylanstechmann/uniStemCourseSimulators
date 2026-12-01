@@ -8,7 +8,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 
 | Package | Version | Maturity | Declared review | Grading | Inactive drafts |
 | --- | --- | --- | --- | --- | ---: |
-| agriculture-construction-habitats | 0.5.0 | partial | unreviewed | formative-only | 0 |
+| agriculture-construction-habitats | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | biochemistry | 0.7.0 | partial | unreviewed | formative-only | 11 |
 | biomaterials | 0.5.1 | partial | unreviewed | formative-only | 0 |
 | bioreactors | 0.7.1 | partial | unreviewed | formative-only | 0 |
