@@ -115,7 +115,8 @@ Open http://localhost:4173. Valid previous storage is copied to a uniStemCourseS
 | `backend/` | FastAPI, SQLAlchemy, Alembic and Pytest |
 | `content/` | Original Markdown, schemas, manifests, public authoring specifications and provenance |
 | `legacy/` | Preserved static teaching/study reader |
-| `tools/` | Content validation and credential/bundle checks |
+| `tools/` | Content validation, settlement-001 curriculum mapping, and credential/bundle checks |
+| `examples/` | Synthetic cross-repo `settlement-001` scenario and `training-center` contribution ([docs/settlement-001.md](docs/settlement-001.md)) |
 | `docs/` | Audit, design, quality, deployment and validation evidence |
 
 No third-party instructional assets have been imported. Public repository authoring solutions remain discoverable; a production operator must store restricted exam keys privately. Learner DTOs and default frontend bundles exclude assessment answer specifications and unreleased solution feedback. Educational worked examples remain public readings.
