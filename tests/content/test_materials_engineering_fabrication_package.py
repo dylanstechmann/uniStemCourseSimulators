@@ -1,9 +1,9 @@
 """Independent checks for the synthetic fabrication design-review package.
 
-All 24 base numeric answers and 24 authored variants are recomputed from first
-principles, with misconception and tolerance-boundary checks. Both public CSVs
-are recomputed row by row. Agent-run checks are not engineering, statistical,
-metrology, standards, supplier or production-release review.
+All 27 base numeric answers and 27 authored variants are recomputed from first
+principles, with misconception and tolerance-boundary checks. All three public
+CSVs are recomputed row by row. Agent-run checks are not engineering,
+statistical, metrology, standards, supplier or production-release review.
 """
 from __future__ import annotations
 
@@ -88,22 +88,30 @@ NUMERIC_FORMS = {
     "8:r02-wc-clearance": (10.04 - 10.00, 10.04 + 10.00, 10.15 - 10.00, 10.15 + 10.00),
     "8:r04-rss": (math.sqrt(0.01**2 + 0.02**2 + 0.02**2), 0.01 + 0.02 + 0.02, math.sqrt(0.02**2 + 0.02**2 + 0.03**2), 0.02 + 0.02 + 0.03),
     "8:r05-lot-yield": (18 / 20 * 100, 2 / 20 * 100, 22 / 25 * 100, 3 / 25 * 100),
+    "9:catalog-slicer-gap": (45.0 - 36.0, 45.0 + 36.0, 68.0 - 56.0, 68.0 + 56.0),
+    "9:solid-mass-bound": (40.0 * 1.25, 40.0 / 1.25, 60.0 * 1.20, 60.0 / 1.20),
+    "9:measured-slicer-error": (
+        abs(40.0 - 36.0) / 40.0 * 100,
+        abs(40.0 - 36.0) / 36.0 * 100,
+        abs(64.0 - 56.0) / 64.0 * 100,
+        abs(64.0 - 56.0) / 56.0 * 100,
+    ),
 }
 
 
 def test_structure_assessment_links_and_generated_schemas():
-    assert (MANIFEST["title"], MANIFEST["version"]) == ("Materials Engineering for Fabrication", "0.1.0")
+    assert (MANIFEST["title"], MANIFEST["version"]) == ("Materials Engineering for Fabrication", "0.2.0")
     assert (MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("partial", "unreviewed")
     assert MANIFEST["license"] == "CC-BY-4.0" and MANIFEST["content_origin"]["kind"] == "original"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert "partial advanced university/industry design-review survey" in MANIFEST["description"]
     assert MANIFEST["prerequisites"]["course_ids"] == ["materials-science", "statics-materials"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["statistics", "lab-measurement", "chemical-engineering-foundations"]
-    assert len(MANIFEST["outcomes"]) == 8 and len(OBJECTIVES) == 24
-    assert len(MANIFEST["modules"]) == 6 and len(LESSONS) == 8
-    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3]
-    assert len(BANK) == 48 and len(CARDS) == 24 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 56
+    assert len(MANIFEST["outcomes"]) == 9 and len(OBJECTIVES) == 27
+    assert len(MANIFEST["modules"]) == 7 and len(LESSONS) == 9
+    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3, 1]
+    assert len(BANK) == 54 and len(CARDS) == 27 and len(CASES) == 6
+    assert sum(q["points"] for q in BANK.values()) == 63
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
@@ -113,7 +121,7 @@ def test_structure_assessment_links_and_generated_schemas():
     for number, lesson in enumerate(LESSONS, start=1):
         assert lesson["id"] == (f"{CID}-project-guide" if number == 8 else f"{CID}-{number}")
         assert len(lesson["objectives"]) == 3 and len(lesson["question_ids"]) == 6 and len(lesson["card_ids"]) == 3
-        aid = f"{CID}-{number}-practice" if number < 8 else f"{CID}-project-rehearsal-practice"
+        aid = f"{CID}-project-rehearsal-practice" if number == 8 else f"{CID}-{number}-practice"
         assessment = next(a for a in MANIFEST["assessments"] if a["id"] == aid)
         assert assessment["mode"] == "practice" and assessment["points"] == 7
         assert set(assessment["question_ids"]) == set(lesson["question_ids"])
@@ -153,7 +161,7 @@ def test_every_objective_has_cards_and_original_practice_provenance():
 def test_all_base_and_variant_numeric_keys_misconceptions_and_precision_boundaries():
     numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
     assert numeric == {item_id(key) for key in NUMERIC_FORMS}
-    assert len(numeric) == 24
+    assert len(numeric) == 27
     for key, (base_answer, base_wrong, variant_answer, variant_wrong) in NUMERIC_FORMS.items():
         item = BANK[item_id(key)]
         forms = [("base", base_answer, base_wrong), ("alternate-1", variant_answer, variant_wrong)]
@@ -219,8 +227,22 @@ def test_verified_comparator_reused_and_owner_source_links():
         assert source["url"] == f"https://github.com/dylanstechmann/{repo}"
         expected_courses = [CID, "chemical-process-design-scale-up"] if sid in {"mit-ocw-3-032-fall-2007-syllabus", "nist-sematech-process-monitoring-control"} else ([CID, "robotics"] if sid == "owner-machine-cad-agent" else [CID])
         assert source["mapped_courses"] == expected_courses and source["imported_assets"] == []
+    module7_owners = {
+        "owner-open-construction-equipment": ("open-construction-equipment", {"agriculture-construction-habitats", "robotics"}),
+        "owner-follow-me-drone-agent": ("follow-me-drone-agent", {"agriculture-construction-habitats"}),
+        "owner-open-perfusion-rig": ("open-perfusion-rig", {"chemical-process-design-scale-up"}),
+        "owner-bioprinting-workbench": ("bioprinting-workbench", {"biomaterials", "bioreactors"}),
+    }
+    for sid, (repo, preserved_courses) in module7_owners.items():
+        source = REGISTRY[sid]
+        assert source["url"] == f"https://github.com/dylanstechmann/{repo}"
+        assert source["reuse_mode"] == "link-only-reference"
+        assert source["permissions"] == {"linking": True, "quotation": False, "adaptation": False, "redistribution": False}
+        assert source["imported_assets"] == []
+        assert CID in source["mapped_courses"] and preserved_courses <= set(source["mapped_courses"])
+        assert f"{CID}-module-7" in source["mapped_modules"]
     mapping = json.loads((COURSE / "source-map.json").read_text())
-    assert len(mapping["modules"]) == 6 and all(m["original_content"] for m in mapping["modules"])
+    assert len(mapping["modules"]) == 7 and all(m["original_content"] for m in mapping["modules"])
     for module in mapping["modules"]:
         assert (COURSE / module["reading"]).is_file()
         assert set(module["source_ids"]) <= set(REGISTRY)
@@ -320,20 +342,93 @@ def test_rehearsal_csv_recomputes_all_stacks_yields_and_hold_dispositions():
     assert all(r["expected_disposition"] in {"synthetic_review_complete", "evidence_gaps_remain"} for r in rows)
 
 
+def test_readiness_ladder_csv_recomputes_bounds_ceilings_and_holds():
+    rows = load_csv("labs/readiness-ladder.csv")
+    assert len(rows) == 10 and len({r["record_id"] for r in rows}) == 10
+    assert all(r["data_status"] == "synthetic-original" for r in rows)
+    by_id = {r["record_id"]: r for r in rows}
+
+    # Concept / visual / geometry-flagged rows stay non-printable and capped at R0/R1
+    assert by_id["RL01"]["artifact_kind"] == "full_scale_concept_cad"
+    assert by_id["RL01"]["slicing_applicable"] == "false" and by_id["RL01"]["max_allowed_level"] in {"R0", "R1"}
+    assert by_id["RL02"]["artifact_kind"] == "illustrative_scene_unit_mesh"
+    assert by_id["RL02"]["slicing_applicable"] == "false" and by_id["RL02"]["max_allowed_level"] == "R0"
+    assert by_id["RL03"]["artifact_kind"] == "geometry_flagged_cad"
+    assert by_id["RL03"]["slicing_applicable"] == "false" and by_id["RL03"]["max_allowed_level"] == "R1"
+
+    # Recompute bounds, gaps, slicer errors, ceilings, and automatic hold rules per row
+    bounds, gaps, errors = {}, {}, {}
+    for row in rows:
+        rid = row["record_id"]
+        if row["evidence_source"] == "tool-slicer-estimator":
+            assert row["max_allowed_level"] == "R2", rid
+        if row["solid_volume_cm3"]:
+            bound = float(row["solid_volume_cm3"]) * float(row["nominal_density_g_cm3"])
+            assert float(row["solid_mass_bound_g"]) == pytest.approx(bound, abs=1e-9), rid
+            bounds[rid] = bound
+            if row["slicer_estimated_mass_g"]:
+                assert float(row["slicer_estimated_mass_g"]) <= bound, rid
+        if row["catalog_mass_g"] and row["slicer_estimated_mass_g"]:
+            gap = float(row["catalog_mass_g"]) - float(row["slicer_estimated_mass_g"])
+            assert float(row["catalog_slicer_gap_g"]) == pytest.approx(gap, abs=1e-9), rid
+            gaps[rid] = gap
+        if row["measured_mass_g"] and row["slicer_estimated_mass_g"]:
+            err = abs(float(row["measured_mass_g"]) - float(row["slicer_estimated_mass_g"])) / float(row["measured_mass_g"]) * 100
+            assert float(row["measured_slicer_error_pct"]) == pytest.approx(err, abs=1e-5), rid
+            errors[rid] = err
+
+        missing_uncertainty = row["claimed_level"] in {"R3", "R4"} and (
+            not row["grams_uncertainty_g"]
+            or not row["dimension_uncertainty_mm"]
+            or float(row["grams_uncertainty_g"]) <= 0
+            or float(row["dimension_uncertainty_mm"]) <= 0
+        )
+        has_pii = bool(re.search(r"@|\b\d{3}[-.]\d{4}\b", row["operator_role"])) or row["pii_flag"] != "none"
+        claimed_r5 = row["claimed_level"] == "R5"
+        exceeds_ceiling = int(row["claimed_level"][1:]) > int(row["max_allowed_level"][1:])
+        rule_hold = missing_uncertainty or has_pii or claimed_r5 or exceeds_ceiling
+        assert row["row_validation_status"] == ("hold-rule-violation" if rule_hold else "valid-at-stage-ceiling"), rid
+        expected_disp = (
+            "evidence_gaps_remain"
+            if (rule_hold or row["claimed_level"] != "R4" or row["functional_test_status"] != "passed-synthetic")
+            else "synthetic_review_complete"
+        )
+        assert row["expected_disposition"] == expected_disp, rid
+
+    assert (gaps["RL04"], gaps["RL05"]) == pytest.approx((NUMERIC_FORMS["9:catalog-slicer-gap"][0], NUMERIC_FORMS["9:catalog-slicer-gap"][2]))
+    assert (bounds["RL04"], bounds["RL05"]) == pytest.approx((NUMERIC_FORMS["9:solid-mass-bound"][0], NUMERIC_FORMS["9:solid-mass-bound"][2]))
+    assert (errors["RL06"], errors["RL07"]) == pytest.approx((NUMERIC_FORMS["9:measured-slicer-error"][0], NUMERIC_FORMS["9:measured-slicer-error"][2]))
+    assert [r["record_id"] for r in rows if r["row_validation_status"] == "hold-rule-violation"] == ["RL08", "RL09", "RL10"]
+    assert all(by_id[rid]["expected_disposition"] == "evidence_gaps_remain" for rid in ("RL08", "RL09", "RL10"))
+    assert [r["record_id"] for r in rows if r["expected_disposition"] == "synthetic_review_complete"] == ["RL07"]
+    assert "production_approved" not in {r["expected_disposition"] for r in rows}
+
+
 def test_original_substantive_readings_resources_cases_and_no_release_boundaries():
-    assert len(READINGS) == 8
+    assert len(READINGS) == 9
     for lid, text in READINGS.items():
         assert len(text.split()) >= 700, lid
         assert "synthetic" in text.lower() and "fictional" in text.lower(), lid
         assert "unreviewed" in text and "formative-only" in text, lid
-    for number in range(1, 7):
+    for number in (1, 2, 3, 4, 5, 6, 9):
         assert len(READINGS[f"{CID}-{number}"].split()) >= 800
-    assert MANIFEST["learner_resources"] == ["labs/fabrication-evidence.csv", "assignments/release-gap-rehearsal.csv"]
+    assert MANIFEST["learner_resources"] == ["labs/fabrication-evidence.csv", "assignments/release-gap-rehearsal.csv", "labs/readiness-ladder.csv"]
     assert all((COURSE / reference).is_file() for reference in MANIFEST["learner_resources"])
     assert "zero-point" in READINGS[f"{CID}-project-guide"]
+    lesson9 = READINGS[f"{CID}-9"]
+    for url in (
+        "https://github.com/dylanstechmann/follow-me-drone-agent",
+        "https://github.com/dylanstechmann/open-perfusion-rig",
+        "https://github.com/dylanstechmann/open-construction-equipment",
+        "https://github.com/dylanstechmann/bioprinting-workbench",
+        "#/course/agriculture-construction-habitats/lesson/agriculture-construction-habitats-15",
+        "#/course/agriculture-construction-habitats/lesson/agriculture-construction-habitats-16",
+        "#/course/agriculture-construction-habitats/lesson/agriculture-construction-habitats-17",
+    ):
+        assert url in lesson9, url
     limitations = " ".join(MANIFEST["limitations"])
     assert "Fabrication readiness is the review objective, never an achieved claim" in limitations
-    assert "24 base numerical answers and 24 authored variant numerical answers" in limitations
+    assert "27 base numerical answers and 27 authored variant numerical answers" in limitations
     assert "Repeated gauge measurements are not independent parts" in limitations
     assert "Mechanical Design remains a broader catalog-only planning node" in limitations
     combined = "\n".join(p.read_text(encoding="utf-8") for p in COURSE.rglob("*") if p.is_file()).lower()

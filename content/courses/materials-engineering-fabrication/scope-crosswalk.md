@@ -1,6 +1,6 @@
 # Materials Engineering for Fabrication scope crosswalk
 
-This crosswalk covers version 0.1.0, an explicitly partial advanced university/industry design-review survey with eight routes grouped into six modules. It was compiled with AI assistance on 2026-11-26 from the original local readings and official public comparator pages. It is an **agent-run comparison**, not scientific, engineering, statistical, metrology, standards or release review. Topic alignment establishes no equivalence, credit, endorsement, physical validation, supplier approval or production readiness.
+This crosswalk covers version 0.2.0, an explicitly partial advanced university/industry design-review survey with nine routes grouped into seven modules. It was compiled with AI assistance on 2026-11-26 and updated on 2026-12-01 from the original local readings and official public comparator pages. It is an **agent-run comparison**, not scientific, engineering, statistical, metrology, standards or release review. Topic alignment establishes no equivalence, credit, endorsement, physical validation, supplier approval or production readiness.
 
 ## Comparator boundaries
 
@@ -30,6 +30,7 @@ Existing MIT 3.091SC and 3.012 records provide materials foundations; `mechanics
 | Drawing/BOM, risk and supplier evidence | [Lesson 6](modules/06-release-evidence-governance.md): **covered as evidence-gap review** | Revision, risk, control-plan, lot, first-article, nonconformance and change-control links are included. Standard-specific compliance and supplier approval are excluded. |
 | Fabrication evidence lab | [Lab](labs/fabrication-evidence-lab.md): **covered for one original synthetic CSV** | Sixteen actual parts across four lots, repeated readings, clearances, stable-only capability and yields are recomputed. No physical validation or production capability exists. |
 | Release-evidence project | [Project](assignments/release-gap-analysis-project-guide.md): **covered as zero-point fictional rehearsal** | Five scenarios test evidence gates and dispositions. Only R04 is synthetic_review_complete; real authorized release remains outside. |
+| R0–R5 fabrication readiness levels and holds | [Lesson 9](modules/07-fabrication-readiness-levels.md) and [readiness ladder CSV](labs/readiness-ladder.csv): **covered as synthetic readiness-gate review** | Ten synthetic rows enforce R0/R1 concept/visual caps, R2 automated slicer bounds, mandatory R3/R4 uncertainty and role-only zero-PII attribution, and fail-closed R5 holds. Cross-linked with [agriculture-construction-habitats Lessons 15–17](#/course/agriculture-construction-habitats/lesson/agriculture-construction-habitats-15) (`BG-001..015` unresolved build gates and multi-site applicability boundaries). Real hardware testing and manual R5 release remain outside. |
 
 ## Link-only sources by module
 
@@ -41,6 +42,7 @@ Existing MIT 3.091SC and 3.012 records provide materials foundations; `mechanics
 | 4 | MIT 2.008 for assembly/design review/measurement context and existing statistics for variance/independence. No GD&T standard copied. |
 | 5 | MIT 2.830J, NIST/SEMATECH and statistics for monitoring/capability/metrology context. No source data or sampling plan imported. |
 | 6 | MIT/NIST/statistics plus three owner repositories as link-only evidence/application context. Lab/project CSVs are original synthetic files. |
+| 7 | Four owner repositories (`open-construction-equipment`, `follow-me-drone-agent`, `open-perfusion-rig`, `bioprinting-workbench`) as link-only R0–R5 readiness context plus cross-link to `agriculture-construction-habitats` Lessons 15–17. `readiness-ladder.csv` is an original synthetic file. |
 
 ## Remaining gaps
 

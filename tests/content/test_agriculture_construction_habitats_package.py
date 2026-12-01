@@ -221,11 +221,20 @@ def test_source_registry_links_identifiers_and_prerequisite_mappings():
         source = REGISTRY[sid]
         assert source["url"].startswith("https://") and source["reuse_mode"] == "link-only-reference"
         assert source["permissions"] == {"linking": True, "quotation": False, "adaptation": False, "redistribution": False}
-        assert source["mapped_courses"] == [CID] and source["imported_assets"] == []
+        expected_courses = (
+            [CID, "materials-engineering-fabrication"]
+            if sid == "owner-follow-me-drone-agent"
+            else [CID]
+        )
+        assert source["mapped_courses"] == expected_courses and source["imported_assets"] == []
         expected_modules = (
-            [f"{CID}-module-7", f"{CID}-module-9"]
-            if sid == "owner-humanoid-robotics"
-            else [f"{CID}-module-7"]
+            [f"{CID}-module-7", "materials-engineering-fabrication-module-7"]
+            if sid == "owner-follow-me-drone-agent"
+            else (
+                [f"{CID}-module-7", f"{CID}-module-9"]
+                if sid == "owner-humanoid-robotics"
+                else [f"{CID}-module-7"]
+            )
         )
         assert source["mapped_modules"] == expected_modules
     assert REGISTRY["owner-aerial-workload-study"]["url"] == "https://github.com/dylanstechmann/aerial-workload-study"

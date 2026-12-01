@@ -29,7 +29,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | lab-biosafety | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | lab-measurement | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | linear-algebra | 0.5.0 | partial | unreviewed | formative-only | 0 |
-| materials-engineering-fabrication | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| materials-engineering-fabrication | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | materials-science | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | organic-chemistry | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | physics-em | 0.7.0 | partial | unreviewed | formative-only | 0 |

@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "materials-engineering-fabrication",
   "title": "Materials Engineering for Fabrication",
-  "description": "An explicitly partial advanced university/industry design-review survey of materials engineering for fabrication: eight routes in six thematic modules spanning service-driven selection, process–structure–property/defects, comparative fabrication and joining, datums/GD&T/tolerance stacks, metrology/SPC/capability, drawing-to-release evidence, a synthetic evidence lab and a release-evidence gap-analysis project. Fabrication readiness is the review objective, never an achieved claim. It is original, unreviewed and formative-only.",
+  "description": "An explicitly partial advanced university/industry design-review survey of materials engineering for fabrication: nine routes in seven thematic modules spanning service-driven selection, process–structure–property/defects, comparative fabrication and joining, datums/GD&T/tolerance stacks, metrology/SPC/capability, drawing-to-release evidence, a synthetic evidence lab, a release-evidence gap-analysis project, and R0–R5 fabrication readiness levels with physical bounds and fail-closed holds. Fabrication readiness is the review objective, never an achieved claim. It is original, unreviewed and formative-only.",
   "domain": "Materials and manufacturing engineering",
   "level": "Year 4 / industry design review",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -75,6 +75,11 @@
       "id": "materials-engineering-fabrication-outcome-8",
       "description": "Create a reproducible fabrication release-evidence gap analysis that concludes only with bounded synthetic dispositions.",
       "bloom": "create"
+    },
+    {
+      "id": "materials-engineering-fabrication-outcome-9",
+      "description": "Classify digital and physical fabrication artifacts across R0–R5 readiness ceilings, recompute solid-volume bounds and slicer/measurement discrepancies, and enforce uncertainty, no-PII and fail-closed R5 hold gates.",
+      "bloom": "evaluate"
     }
   ],
   "lesson_objectives": [
@@ -269,11 +274,35 @@
       "course_outcome_ids": [
         "materials-engineering-fabrication-outcome-8"
       ]
+    },
+    {
+      "id": "materials-engineering-fabrication-9-objective-1",
+      "description": "Classify concept envelopes, illustrative scene-unit meshes, geometry-flagged parts, slicer estimates, measured prints and manual release across R0–R5 ceilings.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "materials-engineering-fabrication-outcome-9"
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-9-objective-2",
+      "description": "Recompute solid-volume upper-bound mass, catalog-vs-slicer mass gaps and measured-vs-slicer percentage error from synthetic ladder rows.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "materials-engineering-fabrication-outcome-9"
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-9-objective-3",
+      "description": "Enforce mandatory uncertainty fields, role-only zero-PII attribution and fail-closed R5 guards yielding evidence_gaps_remain holds on violations.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "materials-engineering-fabrication-outcome-9"
+      ]
     }
   ],
   "duration": {
-    "instructional_weeks": 8,
-    "equivalent_structure": "A proposed, unmeasured eight-period sequence of eight lesson routes grouped into six thematic modules. The synthetic evidence lab and optional project sit with the sixth integrative module. This is an explicitly partial advanced university/industry design-review survey, not a reviewed or complete course.",
+    "instructional_weeks": 9,
+    "equivalent_structure": "A proposed, unmeasured nine-period sequence of nine lesson routes grouped into seven thematic modules. The synthetic evidence lab and optional project sit with the sixth integrative module, followed by a seventh module on R0–R5 fabrication readiness levels and fail-closed holds. This is an explicitly partial advanced university/industry design-review survey, not a reviewed or complete course.",
     "weeks": [
       {
         "week": 1,
@@ -354,6 +383,16 @@
         "assessment_ids": [
           "materials-engineering-fabrication-project-rehearsal-practice",
           "materials-engineering-fabrication-release-gap-project"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Fabrication readiness levels (R0–R5), physical bounds and release-gate holds",
+        "lesson_ids": [
+          "materials-engineering-fabrication-9"
+        ],
+        "assessment_ids": [
+          "materials-engineering-fabrication-9-practice"
         ]
       }
     ]
@@ -626,6 +665,42 @@
           ]
         }
       ]
+    },
+    {
+      "id": "materials-engineering-fabrication-module-7",
+      "title": "Fabrication readiness levels (R0–R5), physical bounds and release-gate holds",
+      "source_ids": [
+        "owner-open-construction-equipment",
+        "owner-follow-me-drone-agent",
+        "owner-open-perfusion-rig",
+        "owner-bioprinting-workbench"
+      ],
+      "lessons": [
+        {
+          "id": "materials-engineering-fabrication-9",
+          "title": "Fabrication readiness levels (R0–R5), physical bounds and release-gate holds",
+          "reading": "modules/07-fabrication-readiness-levels.md",
+          "objectives": [
+            "materials-engineering-fabrication-9-objective-1",
+            "materials-engineering-fabrication-9-objective-2",
+            "materials-engineering-fabrication-9-objective-3"
+          ],
+          "worked_example": "In readiness-ladder.csv, RL04 has solid bound 40.0×1.25 = 50.0 g (bounding its 36.0 g slicer mass) and catalog-vs-slicer gap 45.0−36.0 = 9.0 g. RL06 measures 40.0 g (±0.2 g, ±0.05 mm), giving |40.0−36.0|/40.0×100 = 10.0% slicer error. RL08 (missing uncertainty), RL09 (PII email) and RL10 (tool claiming R5) all trigger automatic evidence_gaps_remain holds.",
+          "question_ids": [
+            "materials-engineering-fabrication-9:catalog-slicer-gap",
+            "materials-engineering-fabrication-9:solid-mass-bound",
+            "materials-engineering-fabrication-9:measured-slicer-error",
+            "materials-engineering-fabrication-9:readiness-ceilings",
+            "materials-engineering-fabrication-9:hold-triggers",
+            "materials-engineering-fabrication-9:readiness-boundaries"
+          ],
+          "card_ids": [
+            "materials-engineering-fabrication-9-card-1",
+            "materials-engineering-fabrication-9-card-2",
+            "materials-engineering-fabrication-9-card-3"
+          ]
+        }
+      ]
     }
   ],
   "assessments": [
@@ -806,6 +881,28 @@
       "points": 7
     },
     {
+      "id": "materials-engineering-fabrication-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: Fabrication readiness levels (R0–R5), physical bounds and release-gate holds",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "materials-engineering-fabrication-9-objective-1",
+        "materials-engineering-fabrication-9-objective-2",
+        "materials-engineering-fabrication-9-objective-3",
+        "materials-engineering-fabrication-outcome-9"
+      ],
+      "question_ids": [
+        "materials-engineering-fabrication-9:catalog-slicer-gap",
+        "materials-engineering-fabrication-9:solid-mass-bound",
+        "materials-engineering-fabrication-9:measured-slicer-error",
+        "materials-engineering-fabrication-9:readiness-ceilings",
+        "materials-engineering-fabrication-9:hold-triggers",
+        "materials-engineering-fabrication-9:readiness-boundaries"
+      ],
+      "points": 7
+    },
+    {
       "id": "materials-engineering-fabrication-release-gap-project",
       "type": "project",
       "mode": "self-assessment",
@@ -831,7 +928,8 @@
   "syllabus": "syllabus.md",
   "learner_resources": [
     "labs/fabrication-evidence.csv",
-    "assignments/release-gap-rehearsal.csv"
+    "assignments/release-gap-rehearsal.csv",
+    "labs/readiness-ladder.csv"
   ],
   "review": {
     "status": "unreviewed",
@@ -854,18 +952,24 @@
       "version": "0.1.0",
       "date": "2026-11-26",
       "summary": "New explicitly partial advanced university/industry design-review survey: eight routes in six modules, eight original substantive readings, 48 public practice items worth 56 points with 24 base numeric items and 24 authored numeric variants, 24 retrieval cards, two original synthetic CSVs, one zero-point integrative case and five zero-point project milestones. Fabrication readiness is a review objective only; no machine settings, standard-specific compliance checklist, supplier approval or production release is supplied."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-01",
+      "summary": "Added Module 7 / Lesson 9 on R0–R5 fabrication readiness levels, solid-volume upper-bound checks, catalog-vs-slicer gaps, measured-vs-slicer error with uncertainty, no-PII role-only rules, fail-closed R5 guards and synthetic readiness-ladder.csv (nine routes in seven modules, 54 public practice items worth 63 points with 27 base and 27 authored variant numeric forms, 27 retrieval cards, three public CSVs). Fabrication readiness remains a review objective only; no machine settings, standard-specific compliance checklist, supplier approval or production release is supplied."
     }
   ],
   "limitations": [
-    "This eight-route, six-module package is an explicitly partial advanced university/industry design-review survey, not a complete or measured course. It is unreviewed and formative-only; no competency, credit, professional qualification, supplier approval or institutional authorization is established.",
+    "This nine-route, seven-module package is an explicitly partial advanced university/industry design-review survey, not a complete or measured course. It is unreviewed and formative-only; no competency, credit, professional qualification, supplier approval or institutional authorization is established.",
     "Fabrication readiness is the review objective, never an achieved claim. Real readiness requires approved drawings/BOM, qualified engineering and safety review, material and process qualification, calibrated inspection and measurement-system analysis, lot traceability, nonconformance closure and named authorized human release, none of which this synthetic package grants.",
     "All components, materials, suppliers, lots, measurements, properties, risks and CSV rows are original synthetic fictional teaching constructions. Arithmetic consistency is not physical validation, process capability evidence, engineering approval or production release.",
     "No feeds/speeds, CNC toolpaths, weld parameters, cure schedules, machine setups, detailed process recipes, standard-specific compliance checklists, supplier approval, purchasing instruction or production release is supplied. Heat-treatment and cure discussion is conceptual only.",
     "Worst-case and RSS tolerance stacks are distinct. RSS is used only where statistical independence is explicitly declared; no independence is inferred from repeated measurements, common lots, shared setups or correlated dimensions.",
     "Cp/Cpk values are arithmetic exercises only for declared stable and appropriately pooled processes. They are withheld or rejected for unstable or improperly pooled records. Repeated gauge measurements are not independent parts and do not increase the part count.",
     "Synthetic cases may conclude only synthetic_review_complete when every declared teaching gate has evidence, or evidence_gaps_remain with a hold whenever evidence is missing, unstable, open or unauthorized. Neither outcome means production_approved.",
-    "Of the 24 base numerical answers and 24 authored variant numerical answers, 0 require units, 0 check significant figures and 0 check dimensions. Every base and variant key has an authored absolute tolerance and independent arithmetic/misconception/boundary tests; learners must still show units and derivations.",
-    "Every numeric item has one authored randomization variant in version 0.1.0; all 48 numeric forms and both public CSV stack/capability/yield/lot relationships are independently recomputed by package tests.",
+    "Of the 27 base numerical answers and 27 authored variant numerical answers, 0 require units, 0 check significant figures and 0 check dimensions. Every base and variant key has an authored absolute tolerance and independent arithmetic/misconception/boundary tests; learners must still show units and derivations.",
+    "Every numeric item has one authored randomization variant in version 0.2.0; all 54 numeric forms and all three public CSV stack/capability/yield/lot/readiness-ladder relationships are independently recomputed by package tests.",
+    "Automated tools set only R0–R2 readiness ceilings; non-printable full-scale concept CAD caps at R0/R1 and arbitrary-unit illustrative GLBs cap strictly at R0. R3–R4 require owner measurement records with positive uncertainty and zero-PII role-only attribution, while R5 (manual owner release) stays outside all automated tools and coursework.",
     "Mechanical Design remains a broader catalog-only planning node. This package is a related/recommended advanced fabrication review survey and does not consume or complete that node. Chemical Engineering Foundations is an optional acyclic process/monitoring cross-link only.",
     "Official MIT/NIST and reused materials, mechanics and statistics records plus owner application repositories are link-only. No third-party prose, standard, figure, table, problem, dataset, CAD or code is imported, and no endorsement or qualified review is implied."
   ],
