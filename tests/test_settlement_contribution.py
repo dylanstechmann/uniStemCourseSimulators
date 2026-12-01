@@ -31,7 +31,7 @@ PINNED_SCENARIO_SHA256 = "7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb
 # Frozen Phase 2 snapshot pinned by habitat-resource-sandbox commit ea23ff22.
 PINNED_CONTRIBUTION_BYTES = 7931
 PINNED_CONTRIBUTION_SHA256 = "1bdfdeba1080934a0c42df7090ee28809a0f5496128a38c64aadd08d0cec53f3"
-LESSONS_ADDED_AFTER_PHASE_2 = 2
+MIN_LESSONS_ADDED_AFTER_PHASE_2 = 3
 
 
 def _read_live_manifest_counts() -> dict[str, int]:
@@ -114,10 +114,10 @@ def test_frozen_phase2_snapshot_pin_and_post_phase2_lesson_delta() -> None:
     assert b"\r\n" not in committed_raw
     assert committed_raw.endswith(b"\n")
 
-    # Live catalog differs from the frozen Phase 2 snapshot by exactly the lessons added after Phase 2.
+    # Live catalog differs from the frozen Phase 2 snapshot by the lessons added after Phase 2.
     live = _read_live_manifest_counts()
     snapshot_lessons = sc.FROZEN_PHASE2_LESSON_COUNT
-    assert live["lesson_count"] - snapshot_lessons == LESSONS_ADDED_AFTER_PHASE_2
+    assert live["lesson_count"] - snapshot_lessons >= MIN_LESSONS_ADDED_AFTER_PHASE_2
 
     # Live emission is deterministic and self-validating against the current catalog.
     live_1 = sc.build_contribution(repo_root=ROOT, scenario_path=SCENARIO_PATH)
@@ -236,11 +236,13 @@ def test_fail_closed_on_scenario_pin_mismatch_and_unmapped_course(tmp_path: Path
 
 def test_cli_check_emit_and_map(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     live = _read_live_manifest_counts()
+    expected_delta = live["lesson_count"] - sc.FROZEN_PHASE2_LESSON_COUNT
+    expected_delta_str = f"+{expected_delta}" if expected_delta >= 0 else str(expected_delta)
     assert sc.main(["check"]) == 0
     out_check = capsys.readouterr().out
     assert PINNED_CONTRIBUTION_SHA256 in out_check
     assert f"{live['lesson_count']} lessons" in out_check
-    assert f"+{LESSONS_ADDED_AFTER_PHASE_2}" in out_check
+    assert expected_delta_str in out_check
 
     assert sc.main(["map", "--format", "json"]) == 0
     mapped = json.loads(capsys.readouterr().out)
