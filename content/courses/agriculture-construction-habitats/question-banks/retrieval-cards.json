@@ -375,8 +375,8 @@
     {
       "id": "agriculture-construction-habitats-13-card-2",
       "lesson_id": "agriculture-construction-habitats-13",
-      "front": "Unlocated skip",
-      "back": "A skipped survey point with no exposed position is unlocated. Aggregate counts cannot say whether the loss was contiguous or isolated, so a survey is confirmed only when the skipped count is zero.",
+      "front": "Unlocated skip and unconfirmed review queue",
+      "back": "Equal aggregate counts (10 fixes, 2 skips, 1 over-threshold gap, 3.0 s max gap) across different durations (11 s vs 12 s) expose no skip position, so gap location stays unknown. At relative minute 25 (past due minute 10) with evidence_recorded: false, acknowledged_in_simulation leaves gap-cluster-01 and gap-spread-01 unconfirmed and queued; confirmation requires zero skips.",
       "objective_ids": [
         "agriculture-construction-habitats-13-objective-2"
       ],
@@ -385,8 +385,8 @@
     {
       "id": "agriculture-construction-habitats-13-card-3",
       "lesson_id": "agriculture-construction-habitats-13",
-      "front": "Evidence versus readiness",
-      "back": "A recorded receipt, a closed balance or a green replay is evidence. Readiness needs resolved human gates, accepted pins and granted authorizations; a fail-closed rejection, unresolved gates or a false fabrication flag leaves a stream at evidence-only status.",
+      "front": "Evidence, inert custody receipts and readiness",
+      "back": "An eligible_inert_custody_receipt, a recorded receipt, a closed balance or a green replay is bookkeeping evidence only. Survey confirmation, gate resolution and readiness require resolved human gates, recorded evidence, accepted pins and granted authorizations; fail-closed rejection, unresolved gates, unconfirmed queues or a false fabrication flag stay evidence-only.",
       "objective_ids": [
         "agriculture-construction-habitats-13-objective-3"
       ],

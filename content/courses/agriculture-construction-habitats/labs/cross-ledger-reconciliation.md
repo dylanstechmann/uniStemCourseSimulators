@@ -1,6 +1,6 @@
 # Cross-ledger reconciliation lab: separate clocks, coverage gaps and evidence versus readiness
 
-**Status:** Original zero-point lab in partial version 0.6.0; unreviewed and formative-only. Every row in `cross-ledger-reconciliation.csv` is original synthetic teaching data. The owner repositories named below are personal hobby and learning projects, linked only for context; no owner file, byte, profile, route, track or result is imported into this package, and nothing here is construction, reliability, coverage-confirmation or life-support instruction.
+**Status:** Original zero-point lab in partial version 0.6.1; unreviewed and formative-only. Every row in `cross-ledger-reconciliation.csv` is original synthetic teaching data. The owner repositories named below are personal hobby and learning projects, linked only for context; no owner file, byte, profile, route, track or result is imported into this package, and nothing here is construction, reliability, coverage-confirmation or life-support instruction.
 
 ## Learning objectives
 
@@ -19,7 +19,7 @@ A **clock** is the window over which a stream records values. A **ledger** is th
 | S1, S2 | Three-day storm backlog with deferred yard-task records; a day that declares no records is marked missing, never zero | [rural-florida-agriculture](https://github.com/dylanstechmann/rural-florida-agriculture) |
 | S3, S4 | Six-day reserve replay of a shared energy bus; the stress profile raises the Earth maintenance and lift reserve from 0.2 kW to 4.0 kW | [habitat-resource-sandbox](https://github.com/dylanstechmann/habitat-resource-sandbox) |
 | S5 | Seven-day recurring operating cycle for a compact loader concept; one-time construction energy is excluded and unmutated | [open-construction-equipment](https://github.com/dylanstechmann/open-construction-equipment) |
-| S6, S7 | Corridor coverage surveys with identical aggregate counts and different skip spacing | [follow-me-drone-agent](https://github.com/dylanstechmann/follow-me-drone-agent) |
+| S6, S7 | Corridor coverage surveys with identical aggregate counts and different skip spacing, plus downstream unconfirmed review-queue and inert custody bookkeeping | [follow-me-drone-agent](https://github.com/dylanstechmann/follow-me-drone-agent), [aerial-workload-study](https://github.com/dylanstechmann/aerial-workload-study) |
 | S8 | Symbolic manual, fixed-arm and humanoid variant sweep with zero checked poses | [humanoid-robotics](https://github.com/dylanstechmann/humanoid-robotics) |
 
 ## Step 1: normalize inside one stream only
@@ -39,6 +39,21 @@ A join becomes defensible only through an explicit mapping: a declared common wi
 Rows S6 and S7 restate two corridor surveys that report identical aggregate counts: ten fixes, two skipped points and one gap over the declared threshold, with the same longest gap. The aggregates still differ in what they hide. In S6 the two dropped points are adjacent, so the track loses one contiguous stretch; in S7 they are separated, so the track loses two isolated stretches. The fix spans differ as well, so the mean inter-fix gap differs even though every reported count matches.
 
 The aggregates cannot localize a gap because skipped points are unlocated: no skip position is exposed, only counts. A survey is confirmed only when the skipped count is zero; with unlocated skips present, both rows stay `coverage-unconfirmed`. Identical aggregate counts therefore support no coverage statement at all, and a mean over unlocated gaps describes bookkeeping, not ground truth.
+
+### Downstream S6 and S7 review queue and inert custody receipts
+
+To separate count bookkeeping from downstream review and chain-of-custody records, inspect the following original synthetic review-and-custody table for S6 and S7 (kept separate from `cross-ledger-reconciliation.csv`, which remains unchanged with its eight rows S1–S8). All identifiers and states are newly authored synthetic teaching data with zero bytes imported from any owner repository:
+
+| Anonymous job ID | Stream | Due minute | Relative check minute | `evidence_recorded` | Simulated review action | Review status | Inert custody receipt check | Gap location |
+| --- | --- | ---: | ---: | --- | --- | --- | --- | --- |
+| `gap-cluster-01` | S6 | 10 | 25 | `false` | `acknowledged_in_simulation` | `unconfirmed` (queued) | `eligible_inert_custody_receipt` | `unknown` (`unlocated`) |
+| `gap-spread-01` | S7 | 10 | 25 | `false` | `acknowledged_in_simulation` | `unconfirmed` (queued) | `eligible_inert_custody_receipt` | `unknown` (`unlocated`) |
+
+Even though both jobs pass the requested evidence due minute (`10`) and are inspected at relative check minute `25`, nothing in this table resolves the coverage gap or confirms either survey:
+
+1. **Equal aggregates and different durations do not localize skips:** S6 (`11` s) and S7 (`12` s) share identical aggregate counts (`10` fixes, `2` skips, `1` over-threshold gap and a `3.0` s maximum gap), yet `gap_location` stays `unknown` (`unlocated`) for both `gap-cluster-01` and `gap-spread-01`.
+2. **Elapsed time and simulated acknowledgment do not create evidence:** At relative check minute `25`, `evidence_recorded: false` still holds. The simulated review action `acknowledged_in_simulation` records only that a simulated queue entry was acknowledged; it leaves both jobs `unconfirmed` and queued rather than accepted or resolved.
+3. **An inert custody receipt is bookkeeping, not confirmation or gate resolution:** Passing the custody check (`eligible_inert_custody_receipt`) verifies only that an inert custody receipt satisfies bookkeeping eligibility rules. It does not localize skipped points, confirm survey coverage, resolve a human review gate or establish operational readiness.
 
 ## Step 4: evidence is not readiness
 
@@ -66,7 +81,7 @@ Every row is evidence in the narrow sense that a producer recorded it. Readiness
 | S7 | 10 fixes over a 12 s span; mean gap 12 / 9 = 1.3333 s | none | unconfirmed; skips unlocated | evidence only |
 | S8 | 36 symbolic cells; 0 poses checked | none | not a survey | fabrication blocked |
 
-The three required explanations: first, the six-day habitat deficit and the three-day farm backlog cannot be joined because their windows, ledgers, boundaries and units differ and no reviewed mapping exists, so adding them would fabricate an unrecorded total. Second, identical aggregate coverage counts with unlocated skips cannot confirm a survey because the aggregate hides whether the loss was contiguous or isolated, exposes no skip positions, and confirmation requires zero skips. Third, a fail-closed pin rejection, fifteen unresolved gates and a false fabrication flag each show that recorded evidence is not readiness: the pins, gates and authorizations that readiness needs are absent.
+The three required explanations: first, the six-day habitat deficit and the three-day farm backlog cannot be joined because their windows, ledgers, boundaries and units differ and no reviewed mapping exists, so adding them would fabricate an unrecorded total. Second, identical aggregate coverage counts with unlocated skips cannot confirm a survey because the aggregate hides whether the loss was contiguous or isolated, exposes no skip positions, and confirmation requires zero skips. Third, a fail-closed pin rejection, fifteen unresolved gates and a false fabrication flag each show that recorded evidence is not readiness: the pins, gates and authorizations that readiness needs are absent. Fourth, for the downstream S6/S7 queue (`gap-cluster-01` and `gap-spread-01`), equal aggregates (`10` fixes, `2` skips, `1` over-threshold gap, `3.0` s max gap), different durations (`11` s versus `12` s), passage of due minute `10` to relative check minute `25`, `acknowledged_in_simulation` while `evidence_recorded: false`, and an `eligible_inert_custody_receipt` do not establish gap localization (`unknown`/`unlocated`), survey acceptance/confirmation (`unconfirmed`, queued) or human-gate resolution.
 
 ## Reporting contract
 
@@ -79,6 +94,7 @@ Report one row per stream with its clock, ledger, own-clock value, join status, 
 - Recording a missing task day or a skipped survey point as zero.
 - Treating identical aggregate counts as duplicate evidence or as confirmed coverage.
 - Reading a passing ledger or an unchanged replay as a resolved gate, an accepted pin or fabrication readiness.
+- Treating `acknowledged_in_simulation` at relative check minute `25` (with `evidence_recorded: false`) or `eligible_inert_custody_receipt` as gap localization, survey confirmation or a resolved human gate.
 
 ## Continue with
 
@@ -86,4 +102,4 @@ The [sustainability replay lab](sustainability-replay.md) develops coupled reser
 
 ## Scope and sources
 
-This is a synthetic reconciliation exercise, not data integration, coverage confirmation, reliability analysis, construction authorization or life-support work. [NASA ECLSS](https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss) is link-only context for real life-support subsystems. [MIT OCW 1.040](https://ocw.mit.edu/courses/1-040-project-management-spring-2004/pages/syllabus/) is a link-only comparator for review and control discipline. The owner repositories linked above are personal hobby and learning projects; their reviewed summaries are restated descriptively with no imported bytes, and linking implies no review, equivalence or endorsement.
+This is a synthetic reconciliation exercise, not data integration, coverage confirmation, reliability analysis, construction authorization or life-support work. [NASA ECLSS](https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss) is link-only context for real life-support subsystems. [MIT OCW 1.040](https://ocw.mit.edu/courses/1-040-project-management-spring-2004/pages/syllabus/) is a link-only comparator for review and control discipline. The owner repositories linked above — including [follow-me-drone-agent](https://github.com/dylanstechmann/follow-me-drone-agent), [aerial-workload-study](https://github.com/dylanstechmann/aerial-workload-study) and [humanoid-robotics](https://github.com/dylanstechmann/humanoid-robotics) — are personal hobby and learning projects provided strictly as link-only context; zero source, fixture, receipt, coordinate or site bytes are imported into this package, and linking implies no review, equivalence, coverage confirmation or endorsement.

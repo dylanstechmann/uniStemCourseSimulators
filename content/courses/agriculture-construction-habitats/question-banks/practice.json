@@ -2563,14 +2563,14 @@
     {
       "id": "agriculture-construction-habitats-13:coverage-gap-unlocated",
       "type": "single_choice",
-      "prompt": "The worksheet's two corridor surveys (S6, S7) report the same ten fixes, two skips and one over-threshold gap, yet neither confirms coverage. Why can the identical aggregates not confirm a survey?",
+      "prompt": "In the worksheet and downstream S6/S7 review table, `gap-cluster-01` (S6, 11 s) and `gap-spread-01` (S7, 12 s) share identical aggregate counts (10 fixes, 2 skips, 1 over-threshold gap, 3.0 s max gap), reach relative check minute 25 past due minute 10 with `evidence_recorded: false`, record `acknowledged_in_simulation`, and carry `eligible_inert_custody_receipt`. Why are neither survey's skips localized nor its coverage confirmed?",
       "points": 1,
       "objective_ids": [
         "agriculture-construction-habitats-13-objective-2"
       ],
       "feedback": {
-        "hint": "Ask what a count-only aggregate cannot show.",
-        "solution": "The aggregate exposes counts, not skip positions, so it cannot localize the gap or distinguish a contiguous loss from isolated losses. With unlocated skips present the skipped count is above zero, and confirmation requires zero skips; both rows stay unconfirmed.",
+        "hint": "Check whether aggregate counts expose skip positions, whether simulated acknowledgment supplies missing evidence, and what an inert custody receipt actually establishes.",
+        "solution": "Equal aggregate counts (10 fixes, 2 skips, 1 over-threshold gap, 3.0 s max gap) across different durations (11 s vs 12 s) expose no skip positions, so `gap_location` stays `unknown` (`unlocated`) and the aggregate hides contiguous versus isolated loss. At minute 25 with `evidence_recorded: false`, `acknowledged_in_simulation` leaves both jobs `unconfirmed` and queued, and `eligible_inert_custody_receipt` is inert bookkeeping rather than localization or survey confirmation, which requires zero skips.",
         "lesson_ids": [
           "agriculture-construction-habitats-13"
         ],
@@ -2580,14 +2580,15 @@
       "provenance": {
         "kind": "original",
         "modifications": [
-          "Original cross-ledger reconciliation practice developed with substantial AI assistance on 2026-11-30; all streams, quantities and answers are synthetic; no external problem, code or dataset imported."
+          "Original cross-ledger reconciliation practice developed with substantial AI assistance on 2026-11-30; all streams, quantities and answers are synthetic; no external problem, code or dataset imported.",
+          "2026-11-30 (0.6.1): revised prompt, options and feedback to cover the synthetic downstream S6/S7 unconfirmed review queue (`acknowledged_in_simulation`, `evidence_recorded: false`, minute 25) and inert custody receipt boundary (`eligible_inert_custody_receipt`) without changing item ID, type, points or counts."
         ]
       },
       "options": [
-        "Identical aggregates mean one survey is a duplicate of the other, so neither can be confirmed.",
-        "Skipped points are unlocated, so the aggregate hides whether the loss was one contiguous gap or two isolated ones; confirmation requires zero skips.",
-        "Coverage is confirmed once the longest gap is reported, because the maximum gap localizes the loss.",
-        "The surveys differ only in duration, and duration never affects coverage."
+        "Identical aggregate counts mean S6 and S7 duplicate the same track, so only the longer 12 s track can be confirmed once minute 25 passes.",
+        "Skipped points stay unlocated (`unknown`), so equal aggregates hide whether the loss was contiguous or isolated; with `evidence_recorded: false`, `acknowledged_in_simulation` at minute 25 and an `eligible_inert_custody_receipt` leave both jobs `unconfirmed` and queued rather than localized or confirmed.",
+        "A valid `eligible_inert_custody_receipt` plus a 3.0 s maximum gap localizes the skipped points and confirms coverage after due minute 10.",
+        "Recording `acknowledged_in_simulation` resolves the missing evidence at minute 25 even though the two tracks differ in duration (11 s versus 12 s)."
       ],
       "solution_spec": {
         "answer": 1
@@ -2596,15 +2597,15 @@
     {
       "id": "agriculture-construction-habitats-13:evidence-not-readiness",
       "type": "multiple_select",
-      "prompt": "Which statements about the worksheet's clocks, joins and readiness states are supported? Select all that apply.",
+      "prompt": "Which statements about the worksheet's clocks, joins, downstream S6/S7 review queue, inert custody receipts and readiness states are supported? Select all that apply.",
       "points": 2,
       "objective_ids": [
         "agriculture-construction-habitats-13-objective-1",
         "agriculture-construction-habitats-13-objective-3"
       ],
       "feedback": {
-        "hint": "Separate recorded evidence from resolved gates, accepted pins and granted authorizations.",
-        "solution": "Joins need an explicit reviewed mapping rather than per-day conversion, so summing the two windows is unsupported. A fail-closed pin rejection stands until a human re-pins the profile; re-running the replay clears nothing. Unresolved gates and a false fabrication flag keep the streams at evidence-only status.",
+        "hint": "Separate cross-stream join rules, unconfirmed simulated-acknowledgment queue status, and inert custody bookkeeping from survey confirmation, resolved human gates and readiness.",
+        "solution": "Cross-stream joins require a declared shared window, reconciled units and boundary, and human review rather than per-day rates. For `gap-cluster-01` (S6) and `gap-spread-01` (S7), passing due minute 10 to minute 25 with `evidence_recorded: false` and `acknowledged_in_simulation` leaves review status `unconfirmed` and queued with `unknown` gap location. An `eligible_inert_custody_receipt`, like a fail-closed pin rejection (S4), fifteen unresolved gates (S5) or a false fabrication flag (S8), is bookkeeping evidence only and does not confirm coverage, resolve human gates or grant operational readiness.",
         "lesson_ids": [
           "agriculture-construction-habitats-13"
         ],
@@ -2614,15 +2615,16 @@
       "provenance": {
         "kind": "original",
         "modifications": [
-          "Original cross-ledger reconciliation practice developed with substantial AI assistance on 2026-11-30; all streams, quantities and answers are synthetic; no external problem, code or dataset imported."
+          "Original cross-ledger reconciliation practice developed with substantial AI assistance on 2026-11-30; all streams, quantities and answers are synthetic; no external problem, code or dataset imported.",
+          "2026-11-30 (0.6.1): revised prompt, options and feedback to distinguish `unconfirmed`/queued review status at minute 25 despite `acknowledged_in_simulation` (`evidence_recorded: false`) and `eligible_inert_custody_receipt` bookkeeping from survey confirmation, human-gate resolution and operational readiness without changing item ID, type, points or counts."
         ]
       },
       "options": [
-        "The six-day habitat deficit and the three-day farm backlog can be summed into one nine-day total once both are converted to per-day rates.",
-        "A cross-stream join requires a declared shared window, reconciled units and boundary, and human review of that mapping.",
-        "A fail-closed pin rejection is cleared automatically by re-running the same replay.",
-        "The stress export stays evidence-only until a human re-pins the reviewed profile.",
-        "Fifteen unresolved gates and a false fabrication flag mean the streams are evidence, not readiness."
+        "Passing due minute 10 to relative check minute 25 with `acknowledged_in_simulation` resolves the S6/S7 human review gate even when `evidence_recorded: false`.",
+        "A cross-stream join requires a declared shared window, reconciled units and boundary, and human review of that mapping; different durations or per-day rates do not make streams joinable.",
+        "An `eligible_inert_custody_receipt` confirms survey acceptance and automatically clears a fail-closed pin rejection or unresolved human gate.",
+        "At minute 25 with `evidence_recorded: false`, `gap-cluster-01` (S6) and `gap-spread-01` (S7) remain `unconfirmed` and queued with `unknown` gap location despite `acknowledged_in_simulation` and `eligible_inert_custody_receipt`.",
+        "A fail-closed pin rejection (S4), fifteen unresolved human gates (S5), a false fabrication flag (S8) and an inert custody receipt each represent bookkeeping evidence rather than survey confirmation, gate resolution or operational readiness."
       ],
       "solution_spec": {
         "answer": [

@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "agriculture-construction-habitats",
   "title": "Agriculture, Construction and Closed-Loop Habitats (partial interdisciplinary survey)",
-  "description": "A twelve-route, seven-block partial survey joining agricultural site and resource boundaries, lighting and energy, water and control evidence, plant base-editing evidence, construction planning, closed-loop balances, synthetic audit, outage-budget and sustainability-reserve labs, an operating-versus-construction energy accounting lesson, a cross-ledger reconciliation lab, and an optional integrative project. It is unreviewed and formative-only, with no operational editing, construction, sustainability or life-support instruction.",
+  "description": "A thirteen-route, seven-block partial survey joining agricultural site and resource boundaries, lighting and energy, water and control evidence, plant base-editing evidence, construction planning, closed-loop balances, synthetic audit, outage-budget and sustainability-reserve labs, an operating-versus-construction energy accounting lesson, a cross-ledger reconciliation lab, and an optional integrative project. It is unreviewed and formative-only, with no operational editing, construction, sustainability or life-support instruction.",
   "domain": "Agricultural, construction and habitat systems",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -19,7 +19,8 @@
       "Original CC BY 4.0 exercise developed with substantial AI assistance on 2026-11-28. Added a constant-load outage-budget lab with six synthetic scenarios and a CSV, linked to the shared habitat outage calculator. Learners compute demand, delivered energy, unserved energy and remaining stored energy, including power-limited and storage-exhaustion cases. No comparator or owner-project materials imported.",
       "Original CC BY 4.0 exercise developed with substantial AI assistance on 2026-11-29. Added a closed-loop sustainability and resource-reserve lesson and a nine-row synthetic replay lab coupling a shared energy budget to water, food and spares reserves. Learners apply a declared priority order, compute served and unserved requests, carry reserves, check explicit floors and report per-scenario results; passing ledgers are explicitly not sustainability evidence. No comparator or owner-project materials imported.",
       "Original CC BY 4.0 lesson developed with substantial AI assistance on 2026-11-29. Added an operating-versus-one-time construction energy accounting lesson with six synthetic practice items and three retrieval cards to the sustainability block. Learners separate recurring daily operating loads from one-time construction energy, compute a declared campaign total, a break-even horizon and an amortized daily share, and report them descriptively. The owner open-construction-equipment repository remains link-only. No comparator or owner-project materials imported.",
-      "Original CC BY 4.0 exercise developed with substantial AI assistance on 2026-11-30. Added a cross-ledger reconciliation lab with an eight-row synthetic worksheet. Learners reconcile streams that use different clocks and ledgers without pooling unlike quantities, identify a coverage gap from aggregate survey counts with unlocated skips, and distinguish recorded evidence from readiness across a fail-closed pin rejection, unresolved human gates and a false fabrication flag. All owner-repository references are link-only and no fixture bytes are imported."
+      "Original CC BY 4.0 exercise developed with substantial AI assistance on 2026-11-30. Added a cross-ledger reconciliation lab with an eight-row synthetic worksheet. Learners reconcile streams that use different clocks and ledgers without pooling unlike quantities, identify a coverage gap from aggregate survey counts with unlocated skips, and distinguish recorded evidence from readiness across a fail-closed pin rejection, unresolved human gates and a false fabrication flag. All owner-repository references are link-only and no fixture bytes are imported.",
+      "Original CC BY 4.0 formative patch developed with substantial AI assistance on 2026-11-30 (0.6.1). Extended lesson 13's cross-ledger reconciliation reading, two existing formative items (`coverage-gap-unlocated` and `evidence-not-readiness`) and two retrieval cards with an original synthetic downstream S6/S7 review-and-custody table (`gap-cluster-01`, `gap-spread-01`), distinguishing aggregate count equality, `unconfirmed`/queued review status at relative minute 25 despite `acknowledged_in_simulation` (`evidence_recorded: false`), and `eligible_inert_custody_receipt` bookkeeping from gap localization, survey confirmation and human-gate resolution. Preserved `labs/cross-ledger-reconciliation.csv` and all course counts (13 routes, 78 practice items, 40 numeric answers, 91 points, 39 cards) unchanged. Added `owner-aerial-workload-study` strictly as a link-only owner reference with zero imported bytes."
     ]
   },
   "prerequisites": {
@@ -803,7 +804,8 @@
         "owner-habitat-resource-sandbox",
         "owner-open-construction-equipment",
         "owner-follow-me-drone-agent",
-        "owner-humanoid-robotics"
+        "owner-humanoid-robotics",
+        "owner-aerial-workload-study"
       ],
       "lessons": [
         {
@@ -1279,10 +1281,15 @@
       "version": "0.6.0",
       "date": "2026-11-30",
       "summary": "Added an original cross-ledger reconciliation lab to the closed-loop sustainability block, with an eight-row synthetic worksheet, three objectives, six formative items, three retrieval cards and a practice route. Learners reconcile streams that use different clocks and ledgers without pooling unlike quantities, identify a coverage gap from aggregate survey counts with unlocated skips, and distinguish recorded evidence from readiness across a fail-closed pin rejection, fifteen unresolved gates and a false fabrication flag. Owner-repository summaries remain link-only with no imported bytes. The package remains partial, unreviewed and formative-only."
+    },
+    {
+      "version": "0.6.1",
+      "date": "2026-11-30",
+      "summary": "Formative patch to lesson 13 in the closed-loop sustainability block: added an original synthetic downstream S6/S7 review-and-custody table (`gap-cluster-01`, `gap-spread-01`) and revised existing practice items `coverage-gap-unlocated` and `evidence-not-readiness` plus lesson-13 retrieval cards 2 and 3 so learners distinguish aggregate count equality, `unconfirmed`/queued review status at minute 25 despite `acknowledged_in_simulation` (`evidence_recorded: false`), and `eligible_inert_custody_receipt` bookkeeping from gap localization, survey confirmation and human-gate resolution. Preserved `labs/cross-ledger-reconciliation.csv`, module 08, and all package counts (13 routes, 78 practice items, 40 numeric answers, 91 points, 39 cards), fixed stale route-count wording to thirteen routes, and registered `owner-aerial-workload-study` strictly as link-only context with zero imported bytes. The package remains partial, unreviewed and formative-only."
     }
   ],
   "limitations": [
-    "This twelve-route, seven-block package is a partial interdisciplinary survey, not a complete or measured university course. It is unreviewed and formative-only; no competency, credit, qualification or institutional authorization is established.",
+    "This thirteen-route, seven-block package is a partial interdisciplinary survey, not a complete or measured university course. It is unreviewed and formative-only; no competency, credit, qualification or institutional authorization is established.",
     "All scenarios, site values, plant counts, structural models, resource balances and CSV rows are original synthetic teaching data. Arithmetic closure is not physical validation, field performance, safety, habitability or life-support evidence.",
     "Plant DNA editing is one evidence-literacy component only. The package supplies no guide/target design, delivery or regeneration procedure, sequence, operational parameter or laboratory protocol.",
     "Water and material inventories teach conservation accounting only; no nutrient formulation, concentration target or dosing recipe is provided. Sensor and control examples do not authorize autonomous operation.",
@@ -1290,9 +1297,9 @@
     "Habitat energy and water exercises, including the outage-budget calculator's constant-load, no-recharge, electricity-only model, are bounded spreadsheet calculations. They make no human-rating, life-support, environmental-safety, reliability, self-sufficiency or emergency-performance claim.",
     "Synthetic audit rows may share scenario templates and are not independent replicates. Findings are reported per scenario without pooled reliability intervals or real-world causal inference.",
     "Of the 40 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions.",
-    "Third-party publications, official web materials and the seven owner repositories are link-only. No third-party or owner-repository prose, figure, table, code, dataset or operational design is imported, and no endorsement or qualified review is implied.",
+    "Third-party publications, official web materials and the eight owner repositories are link-only. No third-party or owner-repository prose, figure, table, code, dataset or operational design is imported, and no endorsement or qualified review is implied.",
     "The sustainability-reserve lesson and lab are synthetic bookkeeping under a shared energy budget. Passing ledgers, zero unserved requests and reserves above declared floors are not sustainability, self-sufficiency, resilience, reserve-adequacy, habitability or life-support evidence. The nine interval rows are linked by carried reserves and reuse arithmetic templates; they are not independent replicates.",
-    "The cross-ledger reconciliation lab is synthetic bookkeeping across streams that keep different clocks, boundaries and units. Its eight worksheet rows join no owner-fixture data; the linked producer summaries are descriptive context only, and a fail-closed pin rejection, unresolved human gate or false fabrication flag keeps a stream at evidence-only status rather than readiness."
+    "The cross-ledger reconciliation lab is synthetic bookkeeping across streams that keep different clocks, boundaries and units. Its eight worksheet rows and synthetic downstream S6/S7 review-and-custody table join no owner-fixture data; the linked producer summaries are descriptive context only, and a fail-closed pin rejection, unresolved human gate, unconfirmed queued review (`acknowledged_in_simulation` with `evidence_recorded: false`), inert custody receipt (`eligible_inert_custody_receipt`) or false fabrication flag keeps a stream at evidence-only status rather than localization, confirmation or readiness."
   ],
   "intentionally_omitted": [
     "Guide/target design, editing delivery and regeneration steps, laboratory protocols and sequence-level exercises.",

@@ -1,4 +1,4 @@
-"""Agriculture/habitat 0.6.0 sustainability replay: coupled reserves, floors and honest boundaries.
+"""Agriculture/habitat 0.6.1 sustainability replay: coupled reserves, floors and honest boundaries.
 
 Every served, unserved, storage, reserve and floor value below is recomputed from the
 distributed CSV and the documented model, independently of the lesson and lab prose.
@@ -111,8 +111,10 @@ def replay(rows):
 
 
 def test_manifest_version_history_lessons_and_assessments():
-    assert MANIFEST["version"] == "0.6.0"
-    assert MANIFEST["history"][-1]["version"] == "0.6.0"
+    assert MANIFEST["version"] == "0.6.1"
+    assert MANIFEST["history"][-1]["version"] == "0.6.1"
+    assert "thirteen-route" in MANIFEST["description"]
+    assert "thirteen-route" in MANIFEST["limitations"][0]
     assert "sustainability" in MANIFEST["history"][-1]["summary"].lower()
     assert RESOURCE in MANIFEST["learner_resources"]
     assert all((COURSE / path).is_file() for path in MANIFEST["learner_resources"])
@@ -140,7 +142,9 @@ def test_manifest_version_history_lessons_and_assessments():
     assert set(week["assessment_ids"]) == {f"{CID}-10-practice", f"{CID}-11-practice", f"{CID}-12-practice", f"{CID}-13-practice"}
 
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.6.0." in syllabus
+    assert "Version: 0.6.1." in syllabus
+    assert "thirteen lesson routes in seven thematic blocks" in syllabus
+    assert "group the thirteen routes" in syllabus
     assert "78 items worth 91 practice points and 39 cards" in syllabus
     assert "sustainability" in syllabus.lower()
 
@@ -244,13 +248,25 @@ def test_resource_is_served_byte_for_byte_and_source_map_is_link_only():
     assert len(mapping["modules"]) == 7
     entry = next(item for item in mapping["modules"] if item["module_id"] == f"{CID}-module-7")
     assert entry["original_content"] is True
-    assert entry["source_ids"] == ["mit-ocw-1-040-spring-2004", "nasa-eclss", "owner-habitat-resource-sandbox", "owner-open-construction-equipment", "owner-follow-me-drone-agent", "owner-humanoid-robotics"]
+    assert entry["source_ids"] == ["mit-ocw-1-040-spring-2004", "nasa-eclss", "owner-habitat-resource-sandbox", "owner-open-construction-equipment", "owner-follow-me-drone-agent", "owner-humanoid-robotics", "owner-aerial-workload-study"]
+    aerial = REGISTRY["owner-aerial-workload-study"]
+    assert aerial["url"] == "https://github.com/dylanstechmann/aerial-workload-study"
+    assert aerial["reuse_mode"] == "link-only-reference" and aerial["imported_assets"] == []
+    assert aerial["permissions"] == {"linking": True, "quotation": False, "adaptation": False, "redistribution": False}
+    assert aerial["mapped_courses"] == [CID] and aerial["mapped_modules"] == [f"{CID}-module-7"]
     assert any("no source prose" in text for text in entry["modifications"])
     crosswalk = (COURSE / "scope-crosswalk.md").read_text(encoding="utf-8")
-    assert "version 0.6.0" in crosswalk
+    assert "version 0.6.1" in crosswalk
     assert "Coupled sustainability and resource reserves" in crosswalk
     assert "Passing ledgers are not sustainability evidence" in crosswalk
-    assert "twelve-route" in crosswalk
+    assert "thirteen-route" in crosswalk
+    assert "aerial-workload-study" in crosswalk
+    cross_lab = (COURSE / "labs/cross-ledger-reconciliation.md").read_text(encoding="utf-8")
+    assert "gap-cluster-01" in cross_lab and "gap-spread-01" in cross_lab
+    assert "eligible_inert_custody_receipt" in cross_lab and "acknowledged_in_simulation" in cross_lab
+    assert len([lesson for module in MANIFEST["modules"] for lesson in module["lessons"]]) == 13
+    assert len(BANK) == 78 and sum(q["points"] for q in BANK.values()) == 91 and len(CARDS) == 39
+    assert sum(1 for q in BANK.values() if q["type"] == "numeric") == 40
 
 
 def test_objectives_cards_and_grader_keys_are_consistent():

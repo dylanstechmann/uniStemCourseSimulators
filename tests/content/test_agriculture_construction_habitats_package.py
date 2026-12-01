@@ -91,7 +91,7 @@ NUMERIC_KEYS = {
 
 
 def test_structure_assessment_and_generated_schemas():
-    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.6.0", "partial", "unreviewed")
+    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.6.1", "partial", "unreviewed")
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert len(MANIFEST["modules"]) == 7 and len(LESSONS) == 13
     assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 4, 4]
@@ -201,12 +201,13 @@ def test_source_registry_links_identifiers_and_prerequisite_mappings():
     for sid, module in [("genetics-703", 4), ("biochemistry", 4), ("mechanics", 5)]:
         assert CID in REGISTRY[sid]["mapped_courses"]
         assert f"{CID}-module-{module}" in REGISTRY[sid]["mapped_modules"]
-    for sid in ("owner-follow-me-drone-agent", "owner-humanoid-robotics"):
+    for sid in ("owner-follow-me-drone-agent", "owner-humanoid-robotics", "owner-aerial-workload-study"):
         source = REGISTRY[sid]
         assert source["url"].startswith("https://") and source["reuse_mode"] == "link-only-reference"
         assert source["permissions"] == {"linking": True, "quotation": False, "adaptation": False, "redistribution": False}
         assert source["mapped_courses"] == [CID] and source["imported_assets"] == []
         assert source["mapped_modules"] == [f"{CID}-module-7"]
+    assert REGISTRY["owner-aerial-workload-study"]["url"] == "https://github.com/dylanstechmann/aerial-workload-study"
     assert f"{CID}-module-7" in REGISTRY["owner-rural-florida-agriculture"]["mapped_modules"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["genetics", "biochemistry", "physics-mechanics"]
     mapping = json.loads((COURSE / "source-map.json").read_text())
@@ -348,6 +349,29 @@ def test_cross_ledger_reconciliation_worksheet_and_lab():
     ):
         assert fragment in lab, fragment
     assert "131.2525" in lab and "7.542857" in lab
+    assert sha256((COURSE / "labs/cross-ledger-reconciliation.csv").read_bytes()).hexdigest() == "aadce82df65b1be696c14072d2da99b8805f1c62572c2cac213c29c3af3c61de"
+    assert sha256((COURSE / "modules/08-recurring-operating-energy-and-one-time-construction-energy.md").read_bytes()).hexdigest() == "54da7b063520bf3c37d85a6b61992c593394024fea69e519995c16b84db9ef9c"
+    for fragment in (
+        "partial version 0.6.1;",
+        "gap-cluster-01",
+        "gap-spread-01",
+        "evidence_recorded",
+        "acknowledged_in_simulation",
+        "unconfirmed",
+        "eligible_inert_custody_receipt",
+        "https://github.com/dylanstechmann/aerial-workload-study",
+    ):
+        assert fragment in lab, fragment
+    q_cov = BANK[f"{CID}-13:coverage-gap-unlocated"]
+    q_ev = BANK[f"{CID}-13:evidence-not-readiness"]
+    assert "acknowledged_in_simulation" in q_cov["prompt"] and "eligible_inert_custody_receipt" in q_cov["prompt"]
+    assert "evidence_recorded: false" in q_cov["prompt"] and "unconfirmed" in q_cov["options"][q_cov["solution_spec"]["answer"]]
+    assert "acknowledged_in_simulation" in q_ev["options"][0] and "eligible_inert_custody_receipt" in q_ev["options"][2]
+    assert "unconfirmed" in q_ev["options"][3] and "evidence_recorded: false" in q_ev["options"][3]
+    cards_by_id = {card["id"]: card for card in CARDS}
+    assert "acknowledged_in_simulation" in cards_by_id[f"{CID}-13-card-2"]["back"]
+    assert "unconfirmed" in cards_by_id[f"{CID}-13-card-2"]["back"]
+    assert "eligible_inert_custody_receipt" in cards_by_id[f"{CID}-13-card-3"]["back"]
 
 
 @pytest.mark.parametrize(("site", "removed_supply", "closes", "first_low", "first_unmet", "total_unmet"), [

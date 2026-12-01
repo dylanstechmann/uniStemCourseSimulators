@@ -1,4 +1,4 @@
-"""Agriculture/habitat 0.6.0 outage-budget extension: synthetic CSV, calculator arithmetic and boundaries.
+"""Agriculture/habitat 0.6.1 outage-budget extension: synthetic CSV, calculator arithmetic and boundaries.
 
 Every demand, delivery, unserved-energy and remaining-energy value below is recomputed
 from the distributed CSV inputs and the documented calculator model, independently of
@@ -85,7 +85,7 @@ def budget(load, hours, power, energy):
 
 
 def test_manifest_version_history_lesson_and_assessment():
-    assert MANIFEST["version"] == "0.6.0"
+    assert MANIFEST["version"] == "0.6.1"
     assert [entry["version"] for entry in MANIFEST["history"]] == [
         "0.1.0",
         "0.2.0",
@@ -94,6 +94,7 @@ def test_manifest_version_history_lesson_and_assessment():
         "0.4.1",
         "0.5.0",
         "0.6.0",
+        "0.6.1",
     ]
     assert "outage-budget" in MANIFEST["history"][2]["summary"]
     assert RESOURCE in MANIFEST["learner_resources"]
@@ -132,7 +133,7 @@ def test_manifest_version_history_lesson_and_assessment():
     assert f"{CID}-9-practice" in week["assessment_ids"]
 
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.6.0." in syllabus
+    assert "Version: 0.6.1." in syllabus
     assert "78 items worth 91 practice points and 39 cards" in syllabus
     assert "outage-budget lab" in syllabus
 
@@ -218,7 +219,7 @@ def test_resource_is_served_byte_for_byte_and_links_resolve():
     assert "sustainability" in module.lower()
 
     crosswalk = (COURSE / "scope-crosswalk.md").read_text(encoding="utf-8")
-    assert "version 0.6.0" in crosswalk
+    assert "version 0.6.1" in crosswalk
     assert "outage-budget lab" in crosswalk.lower()
     assert "reliability" in crosswalk.lower()
 
