@@ -58,7 +58,7 @@ SITE_SUMMARY_SHA256 = (
 )
 CLOSURE_BYTES = 8409
 CLOSURE_SHA256 = (
-    "0b562438bdac10ac58d888ea01ce88505e09c6579d34cb06c0c38150851853be"
+    "35b575569169488e8d92e5d7fadd0c59c5988b72dbea6f9f9d8eb27b41210338"
 )
 OVERLAY_BYTES = 5981
 OVERLAY_SHA256 = (
@@ -370,6 +370,9 @@ def test_lesson_21_numeric_variants_choice_keys_cards_and_serving() -> None:
         "101.483921",
         "53.878348%",
         "83.095825%",
+        "50.0%",
+        "b1bf34a7712a2a0507f8b34c53a48408ff60173cffa70f97eca0225ade607fa6",
+        "56b808f8bb82fdecefa9cb1d95e271379a0da8b214777a9e7b1ae2253742a9a6",
         "prefer_non_humanoid_stationary_first",
         "134.537324",
         "Nutrient salt B",
@@ -379,6 +382,7 @@ def test_lesson_21_numeric_variants_choice_keys_cards_and_serving() -> None:
         SCENARIO_V6_SHA256,
     ):
         assert token in markdown, token
+    assert "41.547913" not in markdown
 
     repo = ContentRepository(ROOT / "content")
     for rel_path in (

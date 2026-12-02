@@ -282,7 +282,12 @@ def test_vendored_coverage_csv_s3_governance_invariants_and_frozen_phase2_untouc
     assert by_hm["epigenetic_alterations"]["highest_research_evidence_depth"] == "E1_in_vitro_or_correlative"
     assert int(by_hm["epigenetic_alterations"]["non_educational_link_count"]) == 3
     assert by_hm["epigenetic_alterations"]["thin_evidence_flag"] == "true"
-    assert "regen-workbench:longevity-mitochondrial-ss31-exposure-audit" in by_hm["mitochondrial_dysfunction"]["link_ids"]
+    mito_links = set(by_hm["mitochondrial_dysfunction"]["link_ids"].split(";"))
+    assert "bioprinting-workbench:oxygen-diffusion-cross-geometry-boundary" in mito_links
+    assert "bioprinting-workbench:nad-precursor-translation-limits" in mito_links
+    assert "bioprinting-workbench:oxygen-diffusion-and-nad-boundary" not in mito_links
+    assert int(by_hm["mitochondrial_dysfunction"]["depth_count_E1_in_vitro_or_correlative"]) == 1
+    assert int(by_hm["mitochondrial_dysfunction"]["depth_count_in_silico_or_synthetic_only"]) == 1
     assert int(by_hm["mitochondrial_dysfunction"]["non_educational_link_count"]) == 5
     assert int(by_hm["mitochondrial_dysfunction"]["owner_review_pending_link_count"]) == 4
 
@@ -294,8 +299,8 @@ def test_lesson_25_numeric_variants_choice_keys_cards_reading_and_serving() -> N
             (35, 34),
         ),
         "geroscience-25:ood-brier-skill-score-collapse": (
-            (1 - 0.1643 / 0.1314, 0.250381),
-            (1 - 0.1787 / 0.1314, 0.359970),
+            (1 - 0.16427 / 0.130488, -0.250381),
+            (1 - 0.178717 / 0.130488, -0.359970),
         ),
         "geroscience-25:thin-hallmarks-and-non-disjoint-hours": (
             (5, 7),
@@ -312,6 +317,15 @@ def test_lesson_25_numeric_variants_choice_keys_cards_reading_and_serving() -> N
             assert resolved["prompt"].endswith("Enter the number only.")
             assert grade(resolved, AttemptRequest(response=str(spec["answer"]))).correct, (qid, variant_id)
             assert not grade(resolved, AttemptRequest(response=str(wrong))).correct, (qid, variant_id)
+
+    # Confirm 4-decimal Uncertainty=0.1305 rounding also grades correct while sign flip fails.
+    bss_item = BANK["geroscience-25:ood-brier-skill-score-collapse"]
+    bss_base = resolve_variant(bss_item, "base")
+    bss_alt = resolve_variant(bss_item, "alternate-1")
+    assert grade(bss_base, AttemptRequest(response=f"{1 - 0.1643 / 0.1305:.6f}")).correct
+    assert not grade(bss_base, AttemptRequest(response="0.258885")).correct
+    assert grade(bss_alt, AttemptRequest(response=f"{1 - 0.1787 / 0.1305:.6f}")).correct
+    assert not grade(bss_alt, AttemptRequest(response="0.369603")).correct
 
     for qid in (
         "geroscience-25:virtual-cell-grade-and-calibration-limit",
@@ -348,6 +362,11 @@ def test_lesson_25_numeric_variants_choice_keys_cards_reading_and_serving() -> N
         "0.9735",
         "0.1643",
         "0.1787",
+        "0.130488",
+        "−0.2589",
+        "−0.3696",
+        "bioprinting-workbench:oxygen-diffusion-cross-geometry-boundary",
+        "bioprinting-workbench:nad-precursor-translation-limits",
         "authorizing=false",
         "human_adjudication_required=true",
         "agent_self_sign_forbidden=true",
@@ -355,6 +374,8 @@ def test_lesson_25_numeric_variants_choice_keys_cards_reading_and_serving() -> N
         SCENARIO_V6_SHA256,
     ):
         assert token in markdown, token
+    assert "−0.250381" not in markdown
+    assert "−0.359970" not in markdown
 
     repo = ContentRepository(ROOT / "content")
     assert repo.learner_resource(CID, COVERAGE_RESOURCE) == (COURSE / COVERAGE_RESOURCE).read_bytes()

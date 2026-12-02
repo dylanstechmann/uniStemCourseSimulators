@@ -3,9 +3,9 @@
 This identifies a public package, not approval of biological claims or course depth.
 
 - **Course package:** `geroscience` 0.11.0
-- **Public package archive SHA-256:** `12546dc79714e9425bf34284f8bd36248ba11dc6c8396c3d82f23ca82422c33e`
-- **Manifest SHA-256:** `6bf19c3ccd6ee2b64c7f634b9215ab920edcd3869eb5c086d437174aa23b8a3c`
-- **Archive inventory:** 47 files, 814,130 bytes
+- **Public package archive SHA-256:** `2e126ed92f1116a8a4e06269b89bc30fdc82cce8dbade45c7f5f9426b48f4823`
+- **Manifest SHA-256:** `df899e958e005c405c4fc3f87c42e9b923a2a8ab369a9d9c99b7cada58d94d63`
+- **Archive inventory:** 47 files, 818,437 bytes
 - **Calculated:** 2026-12-02
 - **Reproduce:** `python tools/course_package_digest.py --course-id geroscience`
 

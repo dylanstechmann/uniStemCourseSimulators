@@ -5584,14 +5584,14 @@
     {
       "id": "geroscience-25:ood-brier-skill-score-collapse",
       "type": "numeric",
-      "prompt": "In the frozen ChEMBL mTOR probability calibration audit (internal scaffold `AUROC = 0.9735`), the Logistic model degrades on the `2026-10-04` external holdout to `Brier = 0.1643` against a constant-prevalence climatology baseline of `Brier_clim = 0.1314`. Compute the external holdout Brier Skill Score `BSS = 1 - Brier / Brier_clim` (`1 - 0.1643 / 0.1314`, signed). Enter the number only.",
+      "prompt": "In the frozen ChEMBL mTOR probability calibration audit (internal scaffold `AUROC = 0.9735`), the LogisticRegression model degrades on the `2026-10-04` external holdout to mean `Brier = 0.16427` (`0.1643`; `Rel = 0.0377`, `Res = 0.0047`) against external holdout `Brier_clim = Uncertainty = 0.130488` (`0.1305`; distinct from the `0.1305`–`0.1314` constant training-prevalence baseline). Compute the signed external holdout Brier Skill Score `BSS = 1 - Brier / Uncertainty` (`1 - 0.16427 / 0.130488`; tolerance accepts 4-decimal `1 - 0.1643 / 0.1305`). Enter the number only.",
       "points": 1,
       "objective_ids": [
         "geroscience-25-objective-2"
       ],
       "feedback": {
-        "hint": "Compute 1 - (0.1643 / 0.1314) and keep the minus sign.",
-        "solution": "1 - 0.1643 / 0.1314 = -0.250381 (negative BSS: worse than constant base-rate prevalence due to external OOD Murphy resolution collapse and ECE inflation to 0.1473).",
+        "hint": "Compute 1 - (0.16427 / 0.130488) (or 4-decimal 1 - 0.1643 / 0.1305) using external holdout Uncertainty = 0.130488 (0.1305), not the 0.1314 training-prevalence upper bound, and keep the minus sign.",
+        "solution": "1 - 0.16427 / 0.130488 = -0.258890 (calibration_audit.json exact mean BSS = -0.258885; 4-decimal 1 - 0.1643 / 0.1305 = -0.259004): negative BSS confirms worse accuracy than constant holdout prevalence due to external OOD Murphy resolution collapse (Res = 0.0047, Rel = 0.0377) and ECE inflation to 0.1473.",
         "lesson_ids": [
           "geroscience-25"
         ],
@@ -5605,7 +5605,7 @@
         ]
       },
       "solution_spec": {
-        "answer": -0.250381,
+        "answer": -0.258885,
         "unit": "",
         "tolerance": 0.002,
         "unit_required": false,
@@ -5618,9 +5618,9 @@
         "variants": [
           {
             "id": "alternate-1",
-            "prompt": "In the same frozen ChEMBL mTOR external holdout (`Brier_clim = 0.1314`), the HGB model degrades to `Brier = 0.1787` (`ECE = 0.1837`). Compute its signed Brier Skill Score `BSS = 1 - 0.1787 / 0.1314`. Enter the number only.",
+            "prompt": "In the same frozen ChEMBL mTOR external holdout (`Brier_clim = Uncertainty = 0.130488`, rounded `0.1305`), the HistGradientBoosting model degrades to mean `Brier = 0.178717` (`0.1787`; `Rel = 0.0510`, `Res = 0.0046`, `ECE = 0.1837`). Compute its signed Brier Skill Score `BSS = 1 - Brier / Uncertainty` (`1 - 0.178717 / 0.130488`; tolerance accepts 4-decimal `1 - 0.1787 / 0.1305`). Enter the number only.",
             "solution_spec": {
-              "answer": -0.35997,
+              "answer": -0.369603,
               "unit": "",
               "tolerance": 0.002,
               "unit_required": false,
@@ -5628,8 +5628,8 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Compute 1 - (0.1787 / 0.1314) and retain the negative sign.",
-              "solution": "1 - 0.1787 / 0.1314 = -0.359970 (negative BSS, confirming surrogate classifiers remain unqualified for compound prioritization).",
+              "hint": "Compute 1 - (0.178717 / 0.130488) (or 4-decimal 1 - 0.1787 / 0.1305) using holdout Uncertainty = 0.130488 (0.1305) and retain the negative sign.",
+              "solution": "1 - 0.178717 / 0.130488 = -0.369605 (calibration_audit.json exact mean BSS = -0.369603; 4-decimal 1 - 0.1787 / 0.1305 = -0.369349): negative BSS confirms surrogate classifiers remain unqualified for compound prioritization.",
               "lesson_ids": [
                 "geroscience-25"
               ],
@@ -5774,7 +5774,7 @@
       "options": [
         "All `34` unique empirical links (`35` row-summed pending across 12 hallmark rows out of `39` unique links total) stay `owner_review_status = pending` with `0` agent self-signs (`owner_reviewed_link_count == 0`).",
         "The fail-closed `owner-s3-adjudication-worksheet/1` contract enforces `authorizing=false`, `human_adjudication_required=true`, and `agent_self_sign_forbidden=true`: SHA-256 PubMed XML receipts verify provenance, not full-text scientific approval.",
-        "Headline integrity invariants stay honestly unchanged (`7/12` non-thin, `5/12` thin, `0/12` `E0`-only, `0/12` single-repo, `0/12` `E4_human_or_lifespan`), and adding `regen-workbench:longevity-mitochondrial-ss31-exposure-audit` (`E1`, `pending`) lifts `mitochondrial_dysfunction` to `5` non-ed links without inflating `E4`.",
+        "Headline integrity invariants stay honestly unchanged (`7/12` non-thin, `5/12` thin, `0/12` `E0`-only, `0/12` single-repo, `0/12` `E4_human_or_lifespan`), and splitting `bioprinting-workbench:oxygen-diffusion-and-nad-boundary` into `bioprinting-workbench:oxygen-diffusion-cross-geometry-boundary` (`in_silico_or_synthetic_only`, `not_applicable_synthetic_or_curriculum`) + `bioprinting-workbench:nad-precursor-translation-limits` (`E1_in_vitro_or_correlative`, `pending`) lifts `mitochondrial_dysfunction` from `4` to `5` non-ed links (`38` -> `39` unique portfolio links; `33` -> `34` unique pending) without inflating `E4`.",
         "Because the `42` live NCBI PubMed XML receipts pass SHA-256 verification and `S0` software agents check the schema, the agent may automatically flip all `34` empirical links to `reviewed_with_claim_limits` and claim `E4_human_or_lifespan`.",
         "Virtual-cell foundation models remain capped at `in_silico_or_synthetic_only`, counterfactual `R0` longevity automation (`48.44% -> 57.81%`, `108` h/wk `S3` floor) changes zero evidence grades, and frozen Phase-2 `examples/settlement-006/operations-contribution.json` remains byte-untouched."
       ],
