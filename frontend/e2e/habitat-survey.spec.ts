@@ -114,6 +114,17 @@ const lessons = [
       "labs/settlement-002-multisite-balance.csv",
     ],
   },
+  {
+    id: `${courseId}-18`,
+    title:
+      "Who does the work? Allocating tasks across crew, humanoids, drones and construction equipment",
+    evidence: "exceeds_settlement_002_surplus",
+    resources: [
+      "labs/settlement-003-site-summary.csv",
+      "labs/settlement-003-humanoid-gaps.csv",
+      "labs/settlement-003-task-assignments.csv",
+    ],
+  },
 ];
 
 function monitorApiWrites(page: Page) {
@@ -155,7 +166,7 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
     }),
   ).toBeVisible();
   await expect(
-    page.getByText("17 available lessons", { exact: true }),
+    page.getByText("18 available lessons", { exact: true }),
   ).toBeVisible();
 
   await page.goto("/");
@@ -253,6 +264,15 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
       } else if (resource === "labs/settlement-002-multisite-balance.csv") {
         expect(csvText).toContain("mars-subsurface");
         expect(csvText).toContain("oxygen_kg_per_day");
+      } else if (resource === "labs/settlement-003-site-summary.csv") {
+        expect(csvText).toContain("earth-surface-rural-florida");
+        expect(csvText).toContain("exceeds_settlement_002_surplus");
+      } else if (resource === "labs/settlement-003-humanoid-gaps.csv") {
+        expect(csvText).toContain("instrument_operation");
+        expect(csvText).toContain("liquid_handling");
+      } else if (resource === "labs/settlement-003-task-assignments.csv") {
+        expect(csvText).toContain("S3_crew_judgement_only");
+        expect(csvText).toContain("earth-subsurface");
       } else {
         expect(csvText).toContain("synthetic-original");
       }

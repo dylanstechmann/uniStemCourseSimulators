@@ -3443,6 +3443,313 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "agriculture-construction-habitats-18:florida-automation-percent",
+      "type": "numeric",
+      "prompt": "In `settlement-003-site-summary.csv`, `earth-surface-rural-florida` records `total_demand_hours = 84.75` and `automated_hours = 56.75` (`6` humanoid + `5` drone + `23` construction equipment + `11.25` fabrication bay + `11.5` software agent). What percentage of weekly demand is automated (`automated_hours / total_demand_hours × 100`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-18-objective-1"
+      ],
+      "feedback": {
+        "hint": "Divide automated_hours (56.75) by total_demand_hours (84.75) and multiply by 100 to convert the fraction to a percentage.",
+        "solution": "56.75 / 84.75 × 100 = 66.961652% (about 66.96%, driven by 23 h/wk of terrestrial construction equipment alongside drone, fabrication-bay, humanoid and software-agent hours).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-003 operations allocation practice and authored variant developed with substantial AI assistance on 2026-12-01; all task hours, performer allocations, skill gaps and answers are synthetic; no external problem, code or dataset imported (labs/settlement-003-site-summary.csv, labs/settlement-003-humanoid-gaps.csv and labs/settlement-003-task-assignments.csv are vendored locally from the owner's synthetic settlement-003 hub allocation)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 66.961652,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-003-site-summary.csv`, `moon-subsurface` records `total_demand_hours = 106.369427` and `automated_hours = 33.306927`. What percentage of weekly demand is automated (`automated_hours / total_demand_hours × 100`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 31.3125,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide automated_hours (33.306927) by total_demand_hours (106.369427) and multiply by 100.",
+              "solution": "33.306927 / 106.369427 × 100 = 31.3125% (about 31.31%, the lowest automation share among crewed sites because construction_equipment and drone hours are both 0).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-18:earth-subsurface-humanoid-excess",
+      "type": "numeric",
+      "prompt": "On `earth-subsurface`, `settlement-003-site-summary.csv` allocates `27.25` weekly `humanoid_hours`, while the `settlement-002` baseline robot surplus is `3.511674 × 7 = 24.581718` h/wk (`exceeds_settlement_002_surplus`). By how many hours per week does allocated humanoid time exceed the `settlement-002` baseline robot surplus? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-18-objective-3"
+      ],
+      "feedback": {
+        "hint": "Subtract the weekly settlement-002 robot surplus (24.581718 h/wk) from the allocated humanoid hours (27.25 h/wk).",
+        "solution": "27.25 - 24.581718 = 2.668282 h/wk above the settlement-002 baseline robot surplus, triggering exceeds_settlement_002_surplus.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-003 operations allocation practice and authored variant developed with substantial AI assistance on 2026-12-01; all task hours, performer allocations, skill gaps and answers are synthetic; no external problem, code or dataset imported (labs/settlement-003-site-summary.csv, labs/settlement-003-humanoid-gaps.csv and labs/settlement-003-task-assignments.csv are vendored locally from the owner's synthetic settlement-003 hub allocation)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 2.668282,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "On `orbital-station`, `settlement-003-site-summary.csv` allocates `15.5` weekly `humanoid_hours`, while the `settlement-002` baseline robot surplus is `1.888496 × 7 = 13.219472` h/wk (`exceeds_settlement_002_surplus`). By how many hours per week does allocated humanoid time exceed the `settlement-002` baseline robot surplus? Enter the number only.",
+            "solution_spec": {
+              "answer": 2.280528,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract the weekly settlement-002 orbital robot surplus (13.219472 h/wk) from the allocated humanoid hours (15.5 h/wk).",
+              "solution": "15.5 - 13.219472 = 2.280528 h/wk above the settlement-002 baseline robot surplus on orbital-station.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-18:humanoid-gap-overlap-hours",
+      "type": "numeric",
+      "prompt": "In `settlement-003-humanoid-gaps.csv`, summing `crew_and_unallocated_hours_per_week` across all six ranked skills (`152.1875 + 81 + 58 + 35 + 28 + 21`) gives `375.1875` h/wk, whereas `settlement-003-task-assignments.csv` shows `330.1875` unique `<= S2_human_in_loop` crew hours across 71 task-site units. How many weekly hours are double-counted by multi-skill overlap? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-18-objective-2"
+      ],
+      "feedback": {
+        "hint": "Subtract the unique <= S2_human_in_loop crew workload (330.1875 h/wk) from the naive six-skill sum (375.1875 h/wk).",
+        "solution": "375.1875 - 330.1875 = 45 h/wk of overlap from two dual-skill tasks across 6 sites: perfusion-oxygen-boundary-setup (24 h/wk) and culture-media-exchange (21 h/wk).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-003 operations allocation practice and authored variant developed with substantial AI assistance on 2026-12-01; all task hours, performer allocations, skill gaps and answers are synthetic; no external problem, code or dataset imported (labs/settlement-003-site-summary.csv, labs/settlement-003-humanoid-gaps.csv and labs/settlement-003-task-assignments.csv are vendored locally from the owner's synthetic settlement-003 hub allocation)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 45,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Across all 9 sites in `settlement-003-site-summary.csv`, total weekly crew workload is `447.6875` h/wk, of which `330.1875` h/wk belong to `<= S2_human_in_loop` tasks. How many weekly crew hours belong to strictly non-automatable `S3_crew_judgement_only` tasks? Enter the number only.",
+            "solution_spec": {
+              "answer": 117.5,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract the unique <= S2_human_in_loop crew hours (330.1875 h/wk) from total crew hours (447.6875 h/wk).",
+              "solution": "447.6875 - 330.1875 = 117.5 h/wk across 49 S3_crew_judgement_only task units (0 automated hours).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-18:top-humanoid-gap-hours",
+      "type": "numeric",
+      "prompt": "In `settlement-003-humanoid-gaps.csv`, what is `crew_and_unallocated_hours_per_week` for the rank-1 humanoid skill gap (`instrument_operation`, spanning 7 sites and 8 tasks)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-18-objective-2"
+      ],
+      "feedback": {
+        "hint": "Read the rank-1 row (instrument_operation) directly from labs/settlement-003-humanoid-gaps.csv.",
+        "solution": "Rank 1 is instrument_operation with 152.1875 h/wk across 7 sites and 8 tasks (5 of which are longevity-linked).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-003 operations allocation practice and authored variant developed with substantial AI assistance on 2026-12-01; all task hours, performer allocations, skill gaps and answers are synthetic; no external problem, code or dataset imported (labs/settlement-003-site-summary.csv, labs/settlement-003-humanoid-gaps.csv and labs/settlement-003-task-assignments.csv are vendored locally from the owner's synthetic settlement-003 hub allocation)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 152.1875,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-003-humanoid-gaps.csv`, what is `crew_and_unallocated_hours_per_week` for the rank-2 humanoid skill gap (`liquid_handling`, spanning 6 sites and 3 tasks)? Enter the number only.",
+            "solution_spec": {
+              "answer": 81,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Read the rank-2 row (liquid_handling) directly from labs/settlement-003-humanoid-gaps.csv.",
+              "solution": "Rank 2 is liquid_handling with 81 h/wk across 6 sites and 3 tasks (2 of which are longevity-linked).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-18:safety-gating-and-overlap",
+      "type": "single_choice",
+      "prompt": "A student sums the six rows of `settlement-003-humanoid-gaps.csv` (`375.1875` h/wk) and concludes that adding `instrument_operation` and `liquid_handling` to humanoids will also automate all `49` `S3_crew_judgement_only` task units. Which statement correctly identifies both errors?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-18-objective-1",
+        "agriculture-construction-habitats-18-objective-2"
+      ],
+      "feedback": {
+        "hint": "Check both the safety-class gate on S3 tasks and the multi-skill overlap between instrument_operation, liquid_handling and sterile_technique.",
+        "solution": "S3_crew_judgement_only tasks (117.5 h/wk) are strictly non-automatable regardless of humanoid skills, and per-skill gap hours overlap on multi-skill tasks (375.1875 vs 330.1875 unique <= S2 h/wk, a 45 h/wk overlap), so automating a multi-skill task requires every missing prerequisite skill.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-003 operations allocation practice developed with substantial AI assistance on 2026-12-01; all task hours, performer allocations, skill gaps and answers are synthetic; no external problem, code or dataset imported (labs/settlement-003-site-summary.csv, labs/settlement-003-humanoid-gaps.csv and labs/settlement-003-task-assignments.csv are vendored locally from the owner's synthetic settlement-003 hub allocation)."
+        ]
+      },
+      "options": [
+        "`S3_crew_judgement_only` tasks (`117.5` h/wk) are strictly excluded from automation by safety-class gating, and the six gap rows double-count `45` h/wk on dual-skill tasks (`375.1875` summed vs `330.1875` unique `<= S2` h/wk), meaning multi-skill tasks remain crew-bound until every missing skill is met.",
+        "`S3_crew_judgement_only` tasks are automatically transferred to humanoids whenever `unallocated_hours = 0`, and the `45` h/wk difference is unallocated overflow on `deep-space-ship`.",
+        "Summing the six skill rows understates automatable work because `S0_software_only` tasks (`106` h/wk) were left out of the humanoid gap table by mistake.",
+        "Acquiring `instrument_operation` alone removes all `152.1875` h/wk from crew immediately even on tasks that also require `liquid_handling`."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-18:crosscheck-and-r0-boundaries",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately interpret the `settlement-003` operations allocation, `settlement-002` baseline crosschecks and non-readiness boundaries? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-18-objective-1",
+        "agriculture-construction-habitats-18-objective-3"
+      ],
+      "feedback": {
+        "hint": "Check terrestrial vs subsurface automation fractions, which two sites trigger exceeds_settlement_002_surplus, and the standing R0 / BG-001..015 / sustainability boundaries.",
+        "solution": "earth-surface-rural-florida reaches 66.96% automation largely because of 23 h/wk of terrestrial construction equipment plus drones and fabrication-bay work; earth-subsurface and orbital-station both trigger exceeds_settlement_002_surplus on humanoid hours despite 0 unallocated hours; deep-space-ship remains exploratory_deferred with 0 units; and all hardware performers stay R0 simulation-only while BG-001..015 stay UNRESOLVED and sustainability stays not_assessed.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-003 operations allocation practice developed with substantial AI assistance on 2026-12-01; all task hours, performer allocations, skill gaps and answers are synthetic; no external problem, code or dataset imported (labs/settlement-003-site-summary.csv, labs/settlement-003-humanoid-gaps.csv and labs/settlement-003-task-assignments.csv are vendored locally from the owner's synthetic settlement-003 hub allocation)."
+        ]
+      },
+      "options": [
+        "`earth-surface-rural-florida` achieves `66.96%` automation (`56.75 / 84.75` h/wk) largely because `construction_equipment` (`23` h/wk) and `drone` (`5` h/wk) operate there alongside fabrication-bay and software-agent tasks, whereas crewed subsurface/orbital sites sit between `31.31%` and `39.56%`.",
+        "Even with `unallocated_hours = 0` across all 235 units, both `earth-subsurface` (`27.25 > 24.581718` h/wk) and `orbital-station` (`15.5 > 13.219472` h/wk) are flagged `exceeds_settlement_002_surplus` for weekly humanoid allocation.",
+        "Integrated `deep-space-ship` remains `exploratory_deferred` (`0` task units, `no_baseline`), all hardware performers remain `R0` / simulation-only, `BG-001..015` remain `UNRESOLVED`, and `sustainability` remains `not_assessed`.",
+        "Recording `unallocated_hours = 0` and `within_settlement_002_surplus` on `moon-subsurface` and `mars-subsurface` certifies physical humanoid deployment and resolves construction gates `BG-001..015`.",
+        "Across all 9 sites, `S0_software_only` accounts for `106` h/wk (`100%` `software_agent`) and `S3_crew_judgement_only` accounts for `117.5` h/wk (`0%` automated)."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
     }
   ]
 }

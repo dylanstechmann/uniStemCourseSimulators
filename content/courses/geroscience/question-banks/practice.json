@@ -4673,6 +4673,289 @@
           "Original synthetic geroscience practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
         ]
       }
+    },
+    {
+      "id": "geroscience-22:research-uncovered-count",
+      "type": "numeric",
+      "prompt": "In `settlement-003-longevity-coverage.csv`, across all 12 López-Otín et al. (2023) hallmarks of aging, how many hallmarks have `research_covered = false` (meaning either completely uncovered or covered only by `education_training`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "geroscience-22-objective-1"
+      ],
+      "feedback": {
+        "hint": "Count every row in labs/settlement-003-longevity-coverage.csv where research_covered is false.",
+        "solution": "Five hallmarks have research_covered = false: telomere_attrition, loss_of_proteostasis, disabled_macroautophagy, chronic_inflammation (all education_training-only) and dysbiosis (completely uncovered, 0 links).",
+        "lesson_ids": [
+          "geroscience-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-003 hallmarks portfolio-mapping practice and authored variant developed with substantial AI assistance on 2026-12-01; all portfolio counts and weekly hours are synthetic; no external problem, code or dataset imported (labs/settlement-003-longevity-coverage.csv is vendored locally from the owner's synthetic settlement-003 hub allocation)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 5,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-003-longevity-coverage.csv`, how many of the 12 López-Otín et al. (2023) hallmarks are covered strictly by `education_training` (`covered = true` and `research_covered = false`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 4,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Exclude dysbiosis (covered = false) and count only the rows where covered is true while research_covered is false.",
+              "solution": "Exactly four hallmarks are education_training-only: telomere_attrition, loss_of_proteostasis, disabled_macroautophagy and chronic_inflammation.",
+              "lesson_ids": [
+                "geroscience-22"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "geroscience-22:mitochondrial-automation-percent",
+      "type": "numeric",
+      "prompt": "In `settlement-003-longevity-coverage.csv`, the `mitochondrial_dysfunction` row records `lab_hours_per_week = 103` and `automated_hours_per_week = 39`. What percentage of those tagged weekly hours is automated (`39 / 103 × 100`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "geroscience-22-objective-2"
+      ],
+      "feedback": {
+        "hint": "Divide automated_hours_per_week (39) by lab_hours_per_week (103) and multiply by 100.",
+        "solution": "39 / 103 × 100 = 37.864078% (about 37.86% automated; 64 / 103 = 62.14% crew).",
+        "lesson_ids": [
+          "geroscience-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-003 hallmarks portfolio-mapping practice and authored variant developed with substantial AI assistance on 2026-12-01; all portfolio counts and weekly hours are synthetic; no external problem, code or dataset imported (labs/settlement-003-longevity-coverage.csv is vendored locally from the owner's synthetic settlement-003 hub allocation)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 37.864078,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-003-longevity-coverage.csv`, the `genomic_instability` row records `lab_hours_per_week = 73.5` and `automated_hours_per_week = 35`. What percentage of those tagged weekly hours is automated (`35 / 73.5 × 100`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 47.619048,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide automated_hours_per_week (35) by lab_hours_per_week (73.5) and multiply by 100.",
+              "solution": "35 / 73.5 × 100 = 47.619048% (about 47.62% automated; 38.5 / 73.5 = 52.38% crew).",
+              "lesson_ids": [
+                "geroscience-22"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "geroscience-22:stem-cell-crew-share",
+      "type": "numeric",
+      "prompt": "In `settlement-003-longevity-coverage.csv`, `stem_cell_exhaustion` carries `lab_hours_per_week = 193.6875`, `automated_hours_per_week = 30` and `crew_hours_per_week = 163.6875`. What percentage of those tagged weekly hours is assigned to crew (`163.6875 / 193.6875 × 100`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "geroscience-22-objective-2"
+      ],
+      "feedback": {
+        "hint": "Divide crew_hours_per_week (163.6875) by lab_hours_per_week (193.6875) and multiply by 100.",
+        "solution": "163.6875 / 193.6875 × 100 = 84.511133% (about 84.51% crew-assigned, reflecting microscopy, media exchange and S3 bioink-handling workloads).",
+        "lesson_ids": [
+          "geroscience-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-003 hallmarks portfolio-mapping practice and authored variant developed with substantial AI assistance on 2026-12-01; all portfolio counts and weekly hours are synthetic; no external problem, code or dataset imported (labs/settlement-003-longevity-coverage.csv is vendored locally from the owner's synthetic settlement-003 hub allocation)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 84.511133,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-003-longevity-coverage.csv`, `cellular_senescence` carries `lab_hours_per_week = 138.6875` and `crew_hours_per_week = 117.6875`. What percentage of those tagged weekly hours is assigned to crew (`117.6875 / 138.6875 × 100`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 84.858044,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide crew_hours_per_week (117.6875) by lab_hours_per_week (138.6875) and multiply by 100.",
+              "solution": "117.6875 / 138.6875 × 100 = 84.858044% (about 84.86% crew-assigned).",
+              "lesson_ids": [
+                "geroscience-22"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "geroscience-22:non-disjoint-hours-boundary",
+      "type": "single_choice",
+      "prompt": "Summing `lab_hours_per_week` across all 12 rows of `settlement-003-longevity-coverage.csv` produces `708.795` h/wk, whereas the underlying 113 longevity-tagged `(task, site)` units total `339.1075` unique h/wk. Why do these two totals differ by `369.6875` h/wk?",
+      "points": 1,
+      "objective_ids": [
+        "geroscience-22-objective-2"
+      ],
+      "feedback": {
+        "hint": "Check how multi-hallmark tasks from uniStemCourseSimulators, regen-workbench and organoid-phenotyping are counted across rows.",
+        "solution": "Each hallmark row sums every (task, site) unit tagged with that hallmark, so multi-hallmark tasks contribute their full hours to every tagged hallmark (140 h/wk overlap from uniStemCourseSimulators across 11 hallmarks, 140 h/wk from regen-workbench across 5 hallmarks, and 89.6875 h/wk from organoid-phenotyping across 2 hallmarks).",
+        "lesson_ids": [
+          "geroscience-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-003 hallmarks portfolio-mapping practice developed with substantial AI assistance on 2026-12-01; all portfolio counts and weekly hours are synthetic; no external problem, code or dataset imported (labs/settlement-003-longevity-coverage.csv is vendored locally from the owner's synthetic settlement-003 hub allocation)."
+        ]
+      },
+      "options": [
+        "Per-hallmark rows are non-disjoint: multi-hallmark tasks—such as `uniStemCourseSimulators:geroscience-curriculum-evidence-training` (11 hallmarks), `regen-workbench` desk tasks (5 hallmarks) and `organoid-phenotyping` tasks (2 hallmarks)—contribute their full weekly hours to every hallmark they tag and must not be summed as disjoint workload.",
+        "The extra `369.6875` h/wk are hidden `dysbiosis` wet-lab hours that were omitted from the `dysbiosis` row and distributed equally across the other eleven hallmarks.",
+        "The difference equals unallocated weekly hours across the 9 sites that were dropped from `task-assignments.csv`.",
+        "The `339.1075` h/wk figure counts only automated hours while `708.795` h/wk includes both automated and crew hours."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "geroscience-22:dysbiosis-gap-and-confounding",
+      "type": "single_choice",
+      "prompt": "In `settlement-003-longevity-coverage.csv`, `dysbiosis` records `covered = false`, `research_covered = false` and `0` links. Alongside López-Otín et al. (2023), what is the soundest interpretation of both this portfolio gap and observational microbiome–age studies?",
+      "points": 1,
+      "objective_ids": [
+        "geroscience-22-objective-1",
+        "geroscience-22-objective-3"
+      ],
+      "feedback": {
+        "hint": "Keep the portfolio gap honest, preserve the frozen Phase-2 baseline, and distinguish cross-sectional microbiome associations from controlled causal evidence.",
+        "solution": "Dysbiosis had zero links in the frozen Phase-2 portfolio and geroscience 0.7.1 baseline (which stays untouched in examples/settlement-003/operations-contribution.json); conceptually, cross-sectional microbiome-age shifts are heavily confounded by diet, medications, compositional closure and comorbidity, so causal claims require controlled perturbation designs rather than observational abundance snapshots.",
+        "lesson_ids": [
+          "geroscience-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-003 hallmarks portfolio-mapping practice developed with substantial AI assistance on 2026-12-01; all portfolio counts and weekly hours are synthetic; no external problem, code or dataset imported (labs/settlement-003-longevity-coverage.csv is vendored locally from the owner's synthetic settlement-003 hub allocation)."
+        ]
+      },
+      "options": [
+        "`dysbiosis` was genuinely uncovered (`0` links) in the frozen Phase-2 portfolio and `geroscience` 0.7.1 baseline (whose `operations-contribution.json` snapshot stays untouched), and causal claims about microbiome dysbiosis in aging require controlled perturbation studies because observational relative-abundance shifts are confounded by diet, medications, comorbidity and compositional closure.",
+        "Because Lesson 22 adds an educational subsection defining dysbiosis, `dysbiosis` is now `research_covered = true` and the frozen Phase-2 `operations-contribution.json` must be edited to claim `12/12` research coverage.",
+        "A cross-sectional shift in gut bacterial relative abundance between 25-year-old and 75-year-old cohorts suffices to prove that replacing those taxa reverses human aging.",
+        "Counting `11/12` covered hallmarks proves that the synthetic portfolio already validates clinical interventions for every hallmark except dysbiosis."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "geroscience-22:portfolio-evidence-boundaries",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately reflect the `settlement-003` hallmarks coverage matrix (`labs/settlement-003-longevity-coverage.csv`) and its evidence boundaries? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "geroscience-22-objective-1",
+        "geroscience-22-objective-2",
+        "geroscience-22-objective-3"
+      ],
+      "feedback": {
+        "hint": "Check the 11/12 vs 7/12 vs 5 research-uncovered counts, the strict pre-experimental evidence_levels, and why the frozen Phase-2 baseline remains untouched.",
+        "solution": "The 15-repo portfolio covers 11/12 hallmarks overall and 7/12 with non-educational links; 5 hallmarks are research-uncovered (4 education_training-only plus dysbiosis at 0 links); all evidence levels are strictly literature_evidence_only, in_silico_model or synthetic_fixture with no clinical or therapeutic claim; and the frozen Phase-2 operations-contribution.json snapshot remains untouched.",
+        "lesson_ids": [
+          "geroscience-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-003 hallmarks portfolio-mapping practice developed with substantial AI assistance on 2026-12-01; all portfolio counts and weekly hours are synthetic; no external problem, code or dataset imported (labs/settlement-003-longevity-coverage.csv is vendored locally from the owner's synthetic settlement-003 hub allocation)."
+        ]
+      },
+      "options": [
+        "Overall coverage is `11/12` hallmarks (`covered = true`), while non-educational research/modeling/evidence coverage is `7/12` (`research_covered = true`).",
+        "Five hallmarks are research-uncovered (`telomere_attrition`, `loss_of_proteostasis`, `disabled_macroautophagy`, `chronic_inflammation`, `dysbiosis`), with `dysbiosis` completely uncovered (`0` links) in the frozen Phase-2 portfolio.",
+        "Every entry in `evidence_levels` is `literature_evidence_only`, `in_silico_model` or `synthetic_fixture`, so the matrix makes no biological, wet-lab protocol, clinical or therapeutic readiness claim.",
+        "The seven `research_covered = true` hallmarks represent completed randomized human trials demonstrating lifespan extension across the portfolio.",
+        "Adding Lesson 22's educational introduction to dysbiosis (citing López-Otín et al., 2023, `doi:10.1016/j.cell.2022.11.001`) preserves the frozen Phase-2 `examples/settlement-003/operations-contribution.json` snapshot unchanged."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
     }
   ]
 }

@@ -85,7 +85,7 @@ def budget(load, hours, power, energy):
 
 
 def test_manifest_version_history_lesson_and_assessment():
-    assert MANIFEST["version"] == "0.10.0"
+    assert MANIFEST["version"] == "0.11.0"
     assert [entry["version"] for entry in MANIFEST["history"]] == [
         "0.1.0",
         "0.2.0",
@@ -99,6 +99,7 @@ def test_manifest_version_history_lesson_and_assessment():
         "0.8.0",
         "0.9.0",
         "0.10.0",
+        "0.11.0",
     ]
     assert "outage-budget" in MANIFEST["history"][2]["summary"]
     assert RESOURCE in MANIFEST["learner_resources"]
@@ -137,8 +138,8 @@ def test_manifest_version_history_lesson_and_assessment():
     assert f"{CID}-9-practice" in week["assessment_ids"]
 
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.10.0." in syllabus
-    assert "102 items worth 119 practice points and 51 cards" in syllabus
+    assert "Version: 0.11.0." in syllabus
+    assert "108 items worth 126 practice points and 54 cards" in syllabus
     assert "outage-budget lab" in syllabus
 
 
@@ -223,7 +224,7 @@ def test_resource_is_served_byte_for_byte_and_links_resolve():
     assert "sustainability" in module.lower()
 
     crosswalk = (COURSE / "scope-crosswalk.md").read_text(encoding="utf-8")
-    assert "version 0.10.0" in crosswalk
+    assert "version 0.11.0" in crosswalk
     assert "outage-budget lab" in crosswalk.lower()
     assert "reliability" in crosswalk.lower()
 
