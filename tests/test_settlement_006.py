@@ -472,7 +472,10 @@ def test_cli_check_emit_contract_validate_and_drift_detection(
     assert "14 repos" in out_check
     assert "6 retired" in out_check
     assert "prefer_non_humanoid_stationary_first" in out_check
-    assert "33 courses/747 lessons" in out_check
+    live = s6.read_live_catalog_counts(ROOT)
+    assert live["course_count"] >= s6.PINNED_PHASE2_COURSE_COUNT
+    assert live["lesson_count"] >= s6.PINNED_PHASE2_LESSON_COUNT
+    assert f"{live['course_count']} courses/{live['lesson_count']} lessons" in out_check
     assert "tasks=3" in out_check
     assert "capabilities=1" in out_check
     assert "longevity_links=1" in out_check

@@ -136,7 +136,7 @@ def fmt_modules(val: int | None) -> str:
 
 
 def test_manifest_version_history_lesson_and_assessment() -> None:
-    assert MANIFEST["version"] == "0.13.0"
+    assert MANIFEST["version"] == "0.14.0"
     assert [entry["version"] for entry in MANIFEST["history"]] == [
         "0.1.0",
         "0.2.0",
@@ -153,12 +153,13 @@ def test_manifest_version_history_lesson_and_assessment() -> None:
         "0.11.0",
         "0.12.0",
         "0.13.0",
+        "0.14.0",
     ]
-    assert "multi-site settlement bottlenecks" in MANIFEST["history"][-4]["summary"].lower()
-    assert "sustainability" in MANIFEST["history"][-4]["summary"].lower()
+    assert "multi-site settlement bottlenecks" in MANIFEST["history"][-5]["summary"].lower()
+    assert "sustainability" in MANIFEST["history"][-5]["summary"].lower()
     assert SUMMARY_RESOURCE in MANIFEST["learner_resources"]
     assert BALANCE_RESOURCE in MANIFEST["learner_resources"]
-    assert len(MANIFEST["learner_resources"]) == 20
+    assert len(MANIFEST["learner_resources"]) == 24
     assert all((COURSE / path).is_file() for path in MANIFEST["learner_resources"])
 
     lesson = next(
@@ -201,8 +202,8 @@ def test_manifest_version_history_lesson_and_assessment() -> None:
     assert week["assessment_ids"] == [f"{CID}-17-practice"]
 
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.13.0." in syllabus
-    assert "120 items worth 140 practice points and 60 cards" in syllabus
+    assert "Version: 0.14.0." in syllabus
+    assert "126 items worth 147 practice points and 63 cards" in syllabus
     assert "multi-site settlement bottlenecks" in syllabus.lower()
 
 
@@ -392,14 +393,14 @@ def test_resources_are_served_byte_for_byte_and_links_resolve() -> None:
     assert f"#/course/{CID}/lesson/{CID}-15" in lesson
 
     crosswalk = (COURSE / "scope-crosswalk.md").read_text(encoding="utf-8")
-    assert "version 0.13.0" in crosswalk
+    assert "version 0.14.0" in crosswalk
     assert "Multi-site settlement bottlenecks" in crosswalk
     assert "deep-space-ship" in crosswalk
 
 
 def test_source_map_and_registry_module_11_link_only() -> None:
     mapping = json.loads((COURSE / "source-map.json").read_text(encoding="utf-8"))
-    assert len(mapping["modules"]) == 14
+    assert len(mapping["modules"]) == 15
     entry = next(item for item in mapping["modules"] if item["module_id"] == f"{CID}-module-11")
     assert entry["original_content"] is True
     assert entry["relationship"] == "original-instruction-with-link-only-references-and-comparators"

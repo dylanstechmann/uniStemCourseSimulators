@@ -4365,6 +4365,311 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "agriculture-construction-habitats-21:passive-radiator-mass-delta",
+      "type": "numeric",
+      "prompt": "In `settlement-006-closure-trade-summary.csv`, closing the augmented `+L4` `deep-space-ship` thermal load (`18.367228` kW) at the `200 K` sunlit near-planet sink with a passive `290 K` radiator requires `69.630994 m²` (`+19.630994 m²` above the `50 m²` baseline, `0 kW` compressor). At an areal mass of `10 kg/m²`, what is the added radiator dry mass in kg (`(69.630994 - 50) * 10`, matching `augmented_delta_dry_mass_10kg_m2_kg`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-21-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract the 50 m² baseline radiator area from 69.630994 m² and multiply by 10 kg/m².",
+        "solution": "(69.630994 - 50) * 10 = 196.309938 kg (0.140362% of m_dry, with 0 kW compressor load—beating every 300/315/330 K vapor-compression heat pump, which adds +364.39 to +640.54 kg net penalty at 200 K).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-006 radiator/O₂ closure, 6-habitat electrical bus, stationary-first Allocator v4 and Florida storm-resilience practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, closure trade metrics, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-006-site-summary.csv, labs/settlement-006-closure-trade-summary.csv, labs/settlement-006-energy-thermal-overlay.csv and labs/settlement-006-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-006 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 196.309938,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-006-closure-trade-summary.csv`, closing the augmented `+L4` `deep-space-ship` thermal load at the `240 K` warm planetary high-beta stress sink with a passive `290 K` radiator requires `101.483921 m²` (`+51.483921 m²` above `50 m²`). At `10 kg/m²`, what is the added radiator dry mass in kg (`(101.483921 - 50) * 10`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 514.839214,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract 50 m² from 101.483921 m² and multiply by 10 kg/m².",
+              "solution": "(101.483921 - 50) * 10 = 514.839214 kg (0.36811% of m_dry, 0 kW compressor; still beating every 300/315/330 K heat pump at 240 K).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-21"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-21:o2-breakeven-and-stoich-ceiling",
+      "type": "numeric",
+      "prompt": "In `settlement-006-closure-trade-summary.csv` and `settlement-006-energy-thermal-overlay.csv`, `deep-space-ship` carries `2400 kg` of tanked O₂ against `20.16 kg/d` crew demand, while `75%` water recovery provides `258.116556 days` of endurance (`9.298125 kg/d` target net O₂ drawdown). What O₂ recovery percentage `r_O2*` matches the water endurance ceiling (`(1 - (2400 / 258.116556) / 20.16) * 100`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-21-objective-1"
+      ],
+      "feedback": {
+        "hint": "Divide 2400 kg by 258.116556 d to get 9.298125 kg/d net drawdown, divide by 20.16 kg/d, subtract from 1, and multiply by 100.",
+        "solution": "(1 - 9.298125 / 20.16) * 100 = 53.878348% (co_limited_water_and_oxygen at 258.116556 d; pushing O₂ closure higher leaves coupled endurance frozen at 258.116556 d because water limits).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-006 radiator/O₂ closure, 6-habitat electrical bus, stationary-first Allocator v4 and Florida storm-resilience practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, closure trade metrics, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-006-site-summary.csv, labs/settlement-006-closure-trade-summary.csv, labs/settlement-006-energy-thermal-overlay.csv and labs/settlement-006-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-006 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 53.878348,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-006-energy-thermal-overlay.csv`, exhaled crew CO₂ (`23.04 kg/d`, `M_CO2 = 44.0095 g/mol`) carries oxygen atoms of molar mass `M_O2 = 31.9988 g/mol` against `20.16 kg/d` crew O₂ demand. What is the pure chemical CO₂-reduction stoichiometric O₂ ceiling percentage (`(23.04 * 31.9988 / 44.0095) / 20.16 * 100`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 83.095825,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute max recoverable O₂ = 23.04 * (31.9988 / 44.0095) = 16.752118 kg/d, then divide by 20.16 kg/d and multiply by 100.",
+              "solution": "16.752118 / 20.16 * 100 = 83.095825%; an 85% target physically requires at least 0.383882 kg/d of non-CO₂ oxygen.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-21"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-21:bus-closure-led-and-dehum-share",
+      "type": "numeric",
+      "prompt": "In `settlement-006-closure-trade-summary.csv` and `settlement-006-energy-thermal-overlay.csv`, `moon-subsurface` requires `37.677582 kWe` of coupled incremental continuous power (`+8%` thermal-rejection coupling), falling only to `34.372782 kWe` after upgrading CEA LEDs to `4.0 umol/J`. What percentage of the lunar electrical deficit does the LED-only upgrade close (`(37.677582 - 34.372782) / 37.677582 * 100`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-21-objective-2"
+      ],
+      "feedback": {
+        "hint": "Subtract post-LED incremental power (34.372782 kWe) from coupled incremental power (37.677582 kWe), divide by 37.677582, and multiply by 100.",
+        "solution": "(37.677582 - 34.372782) / 37.677582 * 100 = 8.771263% (< 9%) because CEA dehumidification (37.96% of demand) dwarfs LEDs, proving site-matched generation closure is mandatory.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-006 radiator/O₂ closure, 6-habitat electrical bus, stationary-first Allocator v4 and Florida storm-resilience practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, closure trade metrics, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-006-site-summary.csv, labs/settlement-006-closure-trade-summary.csv, labs/settlement-006-energy-thermal-overlay.csv and labs/settlement-006-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-006 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 8.771263,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-006-energy-thermal-overlay.csv`, `mars-subsurface` records a `+8%` thermally coupled electrical deficit of `904.075323 kWh/d`. What is the required incremental continuous bus power in kWe (`904.075323 / 24`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 37.669805,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the daily coupled electrical deficit (904.075323 kWh/d) by 24 h/d.",
+              "solution": "904.075323 / 24 = 37.669805 kWe (34.365005 kWe post-4.0 LED; 56,893.07 kg Li-ion for 192 h Mars dust storm).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-21"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-21:stationary-first-charging-and-florida-rop",
+      "type": "numeric",
+      "prompt": "In `settlement-006-counterfactual-cap-inc.csv` and `settlement-006-energy-thermal-overlay.csv`, under `post_cap_inc_full_fleet_relief`, primary stationary-first Allocator v4 (`prefer_non_humanoid_stationary_first`) holds `PORTFOLIO_TOTAL` allocated Pocket Pal charging at `591 kWh/wk` (`0` `fabrication_bay` displacement) versus `693 kWh/wk` under legacy `standard` (both freeing `219.5` crew h/wk). How many kWh/wk of allocated charging does stationary-first save (`693 - 591`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-21-objective-2"
+      ],
+      "feedback": {
+        "hint": "Subtract stationary-first allocated Pocket Pal charging (591 kWh/wk) from legacy standard allocated charging (693 kWh/wk).",
+        "solution": "693 - 591 = 102 kWh/wk saved in post_cap_inc_full_fleet_relief (with 65/0/6/102 kWh/wk saved across baseline/same-fleet/targeted/full and 0 crew delta).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-006 radiator/O₂ closure, 6-habitat electrical bus, stationary-first Allocator v4 and Florida storm-resilience practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, closure trade metrics, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-006-site-summary.csv, labs/settlement-006-closure-trade-summary.csv, labs/settlement-006-energy-thermal-overlay.csv and labs/settlement-006-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-006 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 102,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In the rural Florida logistics replenishment schedule (`agronomic_ready=false`, `nutrient_dosing_recommendation_allowed=false`), `Nutrient salt B` (`9 kg` on hand) has a `12 kg` reserve floor and follows procurement reorder formula `ROP = reserve + d * L`. At synthetic drawdown `d = 0.50 kg/d` and procurement lead time `L = 14 d`, what is the reorder point `ROP` in kg (`12 + 0.50 * 14`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 19,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply drawdown rate d = 0.50 kg/d by lead time L = 14 d and add the 12 kg reserve.",
+              "solution": "12 + 0.50 * 14 = 19 kg (strictly procurement bookkeeping; 10 kg above the 9 kg on-hand stock, which already sits 3 kg below the 12 kg reserve).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-21"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-21:architecture-and-displacement-interpretation",
+      "type": "single_choice",
+      "prompt": "Which statement accurately reconciles the 6-habitat electrical bus closure study and stationary-first Allocator v4 (`prefer_non_humanoid_stationary_first`) in `settlement-006`?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-21-objective-2"
+      ],
+      "options": [
+        "CEA dehumidification accounts for 36.87-37.97% of subsurface demand while 4.0 umol/J LEDs close < 9% (7.52-8.77%), making 36-38 kWe continuous surface fission dominate Moon 354 h (104.9 t Li-ion) and Mars 192 h (56.9 t Li-ion) dark periods; meanwhile stationary-first Allocator v4 holds fabrication_bay invariant at 80.652354 h/wk across all 4 scenarios (0 cannibalization, 65/0/6/102 kWh/wk saved, 0 crew delta).",
+        "Upgrading CEA LEDs from 2.4 to 4.0 umol/J closes > 60% of the electrical deficit on moon-subsurface and mars-subsurface, eliminating the need for multi-day dark-period batteries or continuous surface generation.",
+        "Switching the primary tie-breaker to prefer_non_humanoid_stationary_first eliminates the 151 h/wk S3_crew_judgement_only floor and clears orbital-station below its unmodified frozen settlement-002 robot surplus.",
+        "Under stationary-first Allocator v4, full 8-site fleet relief still displaces 48 h/wk of fabrication_bay work onto Pocket Pal humanoids and adds 96 kWh/wk of allocated charging over targeted 3-site relief."
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check bus_led_4p0_deficit_closed_pct (< 9%), bus_dark_period_li_ion_mass_kg (104.9 t Moon, 56.9 t Mars) and fabrication_bay_allocated_hours (80.652354 across all 4 scenarios).",
+        "solution": "Option 1 accurately reflects both studies: dehumidification dominates so LED upgrades close < 9% (making continuous fission dominate Moon 354 h and Mars 192 h PV+battery banks), and stationary-first Allocator v4 keeps fabrication_bay invariant at 80.652354 h/wk (0 cannibalization, saving 65/0/6/102 kWh/wk with 0 crew delta).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-006 radiator/O₂ closure, 6-habitat electrical bus, stationary-first Allocator v4 and Florida storm-resilience practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, closure trade metrics, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-006-site-summary.csv, labs/settlement-006-closure-trade-summary.csv, labs/settlement-006-energy-thermal-overlay.csv and labs/settlement-006-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-006 hub artifacts)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-21:closure-sizing-and-non-readiness-boundaries",
+      "type": "multiple_select",
+      "prompt": "Select EVERY statement that correctly respects the `settlement-006` physical-closure, non-aggregation, Florida storm-sizing and non-readiness boundaries.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-21-objective-3"
+      ],
+      "options": [
+        "Passive 290 K radiator expansion (53.93/69.63/101.48 m²) dominates 300/315/330 K vapor-compression heat pumps across all three sink temperatures, yet every closure row keeps `physical_flight_ready=false`, `habitability_assessed=false`, `sustainability=not_assessed` and `BG-001..015 UNRESOLVED`.",
+        "Rural Florida zero-shed storm battery sizing (`C_min` up to `134.537324 kWh`; `135-140 kWh` illustrative pack under `31.351548 kWh/d` targeted load) and `Nutrient salt B` logistics ROP (`9 kg < 12 kg` reserve) remain strictly synthetic procurement/illustrative bookkeeping with `agronomic_ready=false`, `nutrient_dosing_recommendation_allowed=false` and `electrical_design_claim_allowed=false`.",
+        "On `PORTFOLIO_TOTAL` in `settlement-006-energy-thermal-overlay.csv`, only Pocket Pal charging columns are summed across the portfolio; site-specific electrical, bus-closure, solar and deep-space thermal columns stay blank because incompatible site envelopes must never be summed.",
+        "Closing the 6-habitat electrical bus with 36-38 kWe fission comparisons and achieving 0 kWh shed with a 135-140 kWh Florida battery resolves `BG-001..015`, authorizes electrical/nuclear construction, and sets `agronomic_ready=true` and `physical_flight_ready=true`.",
+        "All four counterfactual `CAP-INC` scenarios remain `R0` / simulation-only (`physical_operation_authorized=false`, `sterile_fluid_path=false`), rows share declared scenario templates rather than forming independent physical replicates, and frozen Phase-2 `examples/settlement-006/operations-contribution.json` remains byte-untouched."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Every closure study, battery sizing envelope, logistics ROP and counterfactual replay stays strictly synthetic bookkeeping with all non-readiness flags intact.",
+        "solution": "Options 1, 2, 3 and 5 state the verified settlement-006 boundaries; option 4 falsely claims synthetic sizing resolves BG-001..015 or establishes flight, electrical, nuclear or agronomic readiness.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-006 radiator/O₂ closure, 6-habitat electrical bus, stationary-first Allocator v4 and Florida storm-resilience practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, closure trade metrics, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-006-site-summary.csv, labs/settlement-006-closure-trade-summary.csv, labs/settlement-006-energy-thermal-overlay.csv and labs/settlement-006-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-006 hub artifacts)."
+        ]
+      }
     }
   ]
 }

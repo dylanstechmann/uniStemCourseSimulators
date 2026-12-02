@@ -116,22 +116,26 @@ NUMERIC_KEYS = {
     "20:florida-compound-midday-share": (31.351548 / 78 * 100, 43.351548 / 78 * 100),
     "20:deep-space-thermal-delta": (15.651524 - 15.360326, 15.360326),
     "20:fabrication-bay-displacement": (77.652354 - 29.652354, 77.652354),
+    "21:passive-radiator-mass-delta": ((69.630994 - 50) * 10, 69.630994),
+    "21:o2-breakeven-and-stoich-ceiling": ((1 - (2400 / 258.116556) / 20.16) * 100, 83.095825),
+    "21:bus-closure-led-and-dehum-share": ((37.677582 - 34.372782) / 37.677582 * 100, 37.959039),
+    "21:stationary-first-charging-and-florida-rop": (693 - 591, 591),
 }
 
 
 def test_structure_assessment_and_generated_schemas():
-    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.13.0", "partial", "unreviewed")
+    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.14.0", "partial", "unreviewed")
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
-    assert len(MANIFEST["modules"]) == 14 and len(LESSONS) == 20
-    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 4, 4, 1, 1, 1, 1, 1, 1, 1]
-    assert len(BANK) == 120 and len(CARDS) == 60 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 140
+    assert len(MANIFEST["modules"]) == 15 and len(LESSONS) == 21
+    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1]
+    assert len(BANK) == 126 and len(CARDS) == 63 and len(CASES) == 6
+    assert sum(q["points"] for q in BANK.values()) == 147
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
     scheduled = [lid for week in MANIFEST["duration"]["weeks"] for lid in week["lesson_ids"]]
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
-    expected_lesson_ids = [f"{CID}-{number}" for number in range(1, 8)] + [f"{CID}-9", f"{CID}-project-guide", f"{CID}-10", f"{CID}-11", f"{CID}-12", f"{CID}-13", f"{CID}-14", f"{CID}-15", f"{CID}-16", f"{CID}-17", f"{CID}-18", f"{CID}-19", f"{CID}-20"]
+    expected_lesson_ids = [f"{CID}-{number}" for number in range(1, 8)] + [f"{CID}-9", f"{CID}-project-guide", f"{CID}-10", f"{CID}-11", f"{CID}-12", f"{CID}-13", f"{CID}-14", f"{CID}-15", f"{CID}-16", f"{CID}-17", f"{CID}-18", f"{CID}-19", f"{CID}-20", f"{CID}-21"]
     assert [lesson["id"] for lesson in LESSONS] == expected_lesson_ids
     for lesson in LESSONS:
         assert len(lesson["objectives"]) == 3 and len(lesson["question_ids"]) == 6 and len(lesson["card_ids"]) == 3
@@ -181,7 +185,7 @@ def test_every_objective_has_cards_and_original_practice_provenance():
 def test_all_numeric_keys_are_independently_recomputed_and_executable():
     numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
     assert numeric == {item_id(key) for key in NUMERIC_KEYS}
-    assert len(numeric) == 68
+    assert len(numeric) == 72
     for key, (expected, wrong) in NUMERIC_KEYS.items():
         item = BANK[item_id(key)]
         resolved = resolve_variant(item, "base") if item.get("randomization") is not None else item
@@ -242,12 +246,12 @@ def test_source_registry_links_identifiers_and_prerequisite_mappings():
         )
         assert source["mapped_courses"] == expected_courses and source["imported_assets"] == []
         expected_modules = (
-            [f"{CID}-module-7", "materials-engineering-fabrication-module-7", f"{CID}-module-12", f"{CID}-module-13", f"{CID}-module-14"]
+            [f"{CID}-module-7", "materials-engineering-fabrication-module-7", f"{CID}-module-12", f"{CID}-module-13", f"{CID}-module-14", f"{CID}-module-15"]
             if sid == "owner-follow-me-drone-agent"
             else (
-                [f"{CID}-module-7", f"{CID}-module-9", f"{CID}-module-12", f"{CID}-module-13", f"{CID}-module-14"]
+                [f"{CID}-module-7", f"{CID}-module-9", f"{CID}-module-12", f"{CID}-module-13", f"{CID}-module-14", f"{CID}-module-15"]
                 if sid == "owner-humanoid-robotics"
-                else [f"{CID}-module-7", f"{CID}-module-12", f"{CID}-module-13", f"{CID}-module-14"]
+                else [f"{CID}-module-7", f"{CID}-module-12", f"{CID}-module-13", f"{CID}-module-14", f"{CID}-module-15"]
             )
         )
         assert source["mapped_modules"] == expected_modules
@@ -255,7 +259,7 @@ def test_source_registry_links_identifiers_and_prerequisite_mappings():
     assert f"{CID}-module-7" in REGISTRY["owner-rural-florida-agriculture"]["mapped_modules"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["genetics", "biochemistry", "physics-mechanics"]
     mapping = json.loads((COURSE / "source-map.json").read_text())
-    assert len(mapping["modules"]) == 14 and all(m["original_content"] for m in mapping["modules"])
+    assert len(mapping["modules"]) == 15 and all(m["original_content"] for m in mapping["modules"])
     assert all("no source prose, figure, table, code, protocol or dataset imported" in m["modifications"][0] for m in mapping["modules"])
 
 
@@ -303,7 +307,7 @@ def test_synthetic_project_csv_recomputes_all_rehearsal_rows():
 
 
 def test_original_substantive_readings_have_explicit_honest_boundaries():
-    assert len(READINGS) == 20
+    assert len(READINGS) == 21
     for lid, text in READINGS.items():
         assert len(text.split()) >= 400, lid
         assert "synthetic" in text.lower(), lid
@@ -315,7 +319,7 @@ def test_original_substantive_readings_have_explicit_honest_boundaries():
     assert "do not pool" in READINGS[f"{CID}-7"].lower()
     assert "zero-point" in READINGS[f"{CID}-project-guide"]
     limitations = " ".join(MANIFEST["limitations"])
-    assert "Of the 68 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
+    assert "Of the 72 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
     assert "not independent replicates" in limitations
 
 

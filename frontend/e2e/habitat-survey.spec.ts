@@ -147,6 +147,18 @@ const lessons = [
       "labs/settlement-005-energy-thermal-overlay.csv",
     ],
   },
+  {
+    id: `${courseId}-21`,
+    title:
+      "Radiator area, O₂ closure, 6-habitat electrical bus closure & Florida storm-resilience sizing",
+    evidence: "prefer_non_humanoid_stationary_first",
+    resources: [
+      "labs/settlement-006-site-summary.csv",
+      "labs/settlement-006-closure-trade-summary.csv",
+      "labs/settlement-006-energy-thermal-overlay.csv",
+      "labs/settlement-006-counterfactual-cap-inc.csv",
+    ],
+  },
 ];
 
 function monitorApiWrites(page: Page) {
@@ -188,7 +200,7 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
     }),
   ).toBeVisible();
   await expect(
-    page.getByText("20 available lessons", { exact: true }),
+    page.getByText("21 available lessons", { exact: true }),
   ).toBeVisible();
 
   await page.goto("/");
@@ -318,6 +330,24 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
         resource === "labs/settlement-005-energy-thermal-overlay.csv"
       ) {
         expect(csvText).toContain("florida_compound_midday_base_kwh_d");
+        expect(csvText).toContain("PORTFOLIO_TOTAL");
+      } else if (resource === "labs/settlement-006-site-summary.csv") {
+        expect(csvText).toContain("prefer_non_humanoid_stationary_first");
+        expect(csvText).toContain("deep-space-ship");
+      } else if (resource === "labs/settlement-006-closure-trade-summary.csv") {
+        expect(csvText).toContain("water_matched_breakeven");
+        expect(csvText).toContain("passive_radiator_290k");
+      } else if (
+        resource === "labs/settlement-006-energy-thermal-overlay.csv"
+      ) {
+        expect(csvText).toContain("bus_cea_dehum_share_of_demand_pct");
+        expect(csvText).toContain("PORTFOLIO_TOTAL");
+      } else if (
+        resource === "labs/settlement-006-counterfactual-cap-inc.csv"
+      ) {
+        expect(csvText).toContain(
+          "charging_saved_vs_legacy_standard_kwh_per_week",
+        );
         expect(csvText).toContain("PORTFOLIO_TOTAL");
       } else {
         expect(csvText).toContain("synthetic-original");
