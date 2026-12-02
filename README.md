@@ -115,8 +115,8 @@ Open http://localhost:4173. Valid previous storage is copied to a uniStemCourseS
 | `backend/` | FastAPI, SQLAlchemy, Alembic and Pytest |
 | `content/` | Original Markdown, schemas, manifests, public authoring specifications and provenance |
 | `legacy/` | Preserved static teaching/study reader |
-| `tools/` | Content validation, `settlement-001` / `settlement-002` / `settlement-003` curriculum and operations emitters, and credential/bundle checks |
-| `examples/` | Synthetic cross-repo `settlement-001` ([docs/settlement-001.md](docs/settlement-001.md)), 7-site `settlement-002` ([docs/settlement-002.md](docs/settlement-002.md)), and 9-site operations/longevity `settlement-003` ([docs/settlement-003.md](docs/settlement-003.md)) scenarios and `training-center` contributions |
+| `tools/` | Content validation, `settlement-001` / `settlement-002` / `settlement-003` / `settlement-004` curriculum and operations emitters, and credential/bundle checks |
+| `examples/` | Synthetic cross-repo `settlement-001` ([docs/settlement-001.md](docs/settlement-001.md)), 7-site `settlement-002` ([docs/settlement-002.md](docs/settlement-002.md)), 9-site operations/longevity `settlement-003` ([docs/settlement-003.md](docs/settlement-003.md)), and 20-repo `settlement-004` ([docs/settlement-004.md](docs/settlement-004.md)) scenarios and `training-center` contributions |
 | `docs/` | Audit, design, quality, deployment and validation evidence |
 
 No third-party instructional assets have been imported. Public repository authoring solutions remain discoverable; a production operator must store restricted exam keys privately. Learner DTOs and default frontend bundles exclude assessment answer specifications and unreleased solution feedback. Educational worked examples remain public readings.
