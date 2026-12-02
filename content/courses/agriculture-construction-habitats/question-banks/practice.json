@@ -3750,6 +3750,313 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "agriculture-construction-habitats-19:radiator-area-ratio",
+      "type": "numeric",
+      "prompt": "In `settlement-004-deep-space-ledgers.csv`, `deep_space_radiator_sink` reports `required_radiator_area_m2 = 45.953428` at `T_sink=50.0K` and `86.478916` at `T_sink=240.0K`. By what percentage does required radiator area increase when `T_sink` rises from `50.0 K` to `240.0 K` (`(86.478916 − 45.953428) / 45.953428 × 100`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-19-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract the 50.0 K required radiator area (45.953428 m^2) from the 240.0 K area (86.478916 m^2), divide by 45.953428, and multiply by 100.",
+        "solution": "(86.478916 - 45.953428) / 45.953428 × 100 = 88.188172% (about 88.19%, reflecting nonlinear T^4 rejection-flux compression at warm planetary sinks while physical_flight_ready stays false).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-004 deep-space transit ledger and counterfactual CAP-INC fleet-relief practice with authored variants developed with substantial AI assistance on 2026-12-02; all transit ledger figures, site hours, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-004-deep-space-ledgers.csv, labs/settlement-004-site-summary.csv and labs/settlement-004-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-004 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 88.188172,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-004-deep-space-ledgers.csv`, `deep_space_radiator_sink` reports `required_radiator_area_m2 = 45.953428` at `T_sink=50.0K` and `59.335634` at `T_sink=200.0K`. By what percentage does required radiator area increase when `T_sink` rises from `50.0 K` to `200.0 K` (`(59.335634 − 45.953428) / 45.953428 × 100`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 29.121231,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute (59.335634 - 45.953428) / 45.953428 × 100.",
+              "solution": "(59.335634 - 45.953428) / 45.953428 × 100 = 29.121231% (about 29.12%, already exceeding the 50.0 m^2 nominal panel).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-19"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-19:propellant-mass-tsiolkovsky",
+      "type": "numeric",
+      "prompt": "In `settlement-004-deep-space-ledgers.csv`, `tanked_propellant_and_consumable_resupply_mass` declares `total_dry_mass_m_dry_kg = 139860.0` kg and derives `wet_mass_kg = 586761.155423` kg for `storable_chemical_320s@4.5km/s`. What is the required propellant mass (`m_wet − m_dry`, in kg)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-19-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract the declared dry mass (139860.0 kg) from the derived wet mass (586761.155423 kg).",
+        "solution": "586761.155423 - 139860.0 = 446901.155423 kg of propellant (76.16% of wet mass under the exponential Tsiolkovsky penalty).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-004 deep-space transit ledger and counterfactual CAP-INC fleet-relief practice with authored variants developed with substantial AI assistance on 2026-12-02; all transit ledger figures, site hours, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-004-deep-space-ledgers.csv, labs/settlement-004-site-summary.csv and labs/settlement-004-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-004 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 446901.155423,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-004-deep-space-ledgers.csv`, `tanked_propellant_and_consumable_resupply_mass` declares `total_dry_mass_m_dry_kg = 139860.0` kg and derives `wet_mass_kg = 232874.580789` kg for `nuclear_thermal_ref_900s@4.5km/s`. What is the required propellant mass (`m_wet − m_dry`, in kg)? Enter the number only.",
+            "solution_spec": {
+              "answer": 93014.580789,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract the declared dry mass (139860.0 kg) from the derived wet mass (232874.580789 kg).",
+              "solution": "232874.580789 - 139860.0 = 93014.580789 kg of propellant (excluding unmodeled reactor dry mass and neutron shielding).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-19"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-19:shielding-mass-areal-density",
+      "type": "numeric",
+      "prompt": "Using `1 g/cm^2 = 10 kg/m^2`, `settlement-004-deep-space-ledgers.csv` lists `shielding_mass_kg = 281486.701762` for `habitable_cylinder@40.0g/cm2` and `70371.67544` for `spe_storm_shelter@40.0g/cm2`. How many kilograms of thin-shell shielding mass are saved by shielding only the compact storm shelter instead of the full habitable cylinder at `40.0 g/cm^2`? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-19-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract spe_storm_shelter@40.0g/cm2 mass (70371.67544 kg) from habitable_cylinder@40.0g/cm2 mass (281486.701762 kg).",
+        "solution": "281486.701762 - 70371.67544 = 211115.026322 kg saved (exactly three-quarters of full-cylinder mass because the storm shelter has one-quarter the surface area).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-004 deep-space transit ledger and counterfactual CAP-INC fleet-relief practice with authored variants developed with substantial AI assistance on 2026-12-02; all transit ledger figures, site hours, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-004-deep-space-ledgers.csv, labs/settlement-004-site-summary.csv and labs/settlement-004-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-004 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 211115.026322,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Using `1 g/cm^2 = 10 kg/m^2`, `settlement-004-deep-space-ledgers.csv` lists `shielding_mass_kg = 140743.350881` for `habitable_cylinder@20.0g/cm2` and `35185.83772` for `spe_storm_shelter@20.0g/cm2`. How many kilograms of thin-shell shielding mass are saved by shielding only the compact storm shelter instead of the full habitable cylinder at `20.0 g/cm^2`? Enter the number only.",
+            "solution_spec": {
+              "answer": 105557.513161,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract 35185.83772 kg from 140743.350881 kg.",
+              "solution": "140743.350881 - 35185.83772 = 105557.513161 kg saved at 20.0 g/cm^2 (thin-shell bookkeeping only, not radiation transport).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-19"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-19:fleet-relief-automation-gain",
+      "type": "numeric",
+      "prompt": "In `settlement-004-counterfactual-cap-inc.csv`, `PORTFOLIO_TOTAL` `automation_fraction` rises from `0.440568` (`baseline_r0`) to `0.697274` (`post_cap_inc_same_fleet`) and `0.808126` (`post_cap_inc_with_fleet_relief`). How many additional percentage points of portfolio automation are unlocked specifically by adding `+1` Pocket Pal fleet relief on top of `post_cap_inc_same_fleet` (`(0.808126 − 0.697274) × 100`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-19-objective-2"
+      ],
+      "feedback": {
+        "hint": "Subtract 0.697274 from 0.808126 and multiply by 100 to obtain percentage points.",
+        "solution": "(0.808126 - 0.697274) × 100 = 11.0852 percentage points (about 11.09 points, freeing 100.99499 additional crew h/wk across 5 previously saturated sites).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-004 deep-space transit ledger and counterfactual CAP-INC fleet-relief practice with authored variants developed with substantial AI assistance on 2026-12-02; all transit ledger figures, site hours, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-004-deep-space-ledgers.csv, labs/settlement-004-site-summary.csv and labs/settlement-004-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-004 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 11.0852,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-004-counterfactual-cap-inc.csv`, `PORTFOLIO_TOTAL` `crew_hours` drops to `174.8125` h/wk under `post_cap_inc_with_fleet_relief`, while the irreducible `S3_crew_judgement_only` floor across all 8 active sites is `164.5` h/wk. How many `<= S2` crew hours per week remain unautomated under `post_cap_inc_with_fleet_relief` (`174.8125 − 164.5`, all on saturated `orbital-station`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 10.3125,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract the irreducible S3 floor (164.5 h/wk) from total post-relief crew hours (174.8125 h/wk).",
+              "solution": "174.8125 - 164.5 = 10.3125 h/wk of <= S2 crew overflow remaining on saturated orbital-station (32.8125 total crew minus 22.5 S3).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-19"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-19:saturation-and-s3-floor",
+      "type": "single_choice",
+      "prompt": "Why does counterfactual portfolio automation in `settlement-004-counterfactual-cap-inc.csv` rise from `44.06%` to `69.73%` under `post_cap_inc_same_fleet`, reach `80.81%` under `post_cap_inc_with_fleet_relief`, and still leave `174.8125` crew h/wk unautomated?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-19-objective-2"
+      ],
+      "feedback": {
+        "hint": "Check how many sites hit humanoid_saturated = true in each scenario and compare 174.8125 h/wk against the 164.5 h/wk S3 floor.",
+        "solution": "Unlocking CAP-INC skills without adding robots immediately saturates 6 of 9 sites (stalling at 69.73%); adding +1 Pocket Pal unit clears 5 saturated sites to reach 80.81% while leaving orbital-station saturated (42/42 h/wk, 10.3125 h/wk <= S2 overflow) on top of the strictly non-automatable 164.5 h/wk S3_crew_judgement_only floor.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-004 deep-space transit ledger and counterfactual CAP-INC fleet-relief practice with authored variants developed with substantial AI assistance on 2026-12-02; all transit ledger figures, site hours, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-004-deep-space-ledgers.csv, labs/settlement-004-site-summary.csv and labs/settlement-004-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-004 hub artifacts)."
+        ]
+      },
+      "options": [
+        "Unlocking `CAP-INC` skills without expanding the humanoid fleet immediately saturates 6 of 9 sites at `69.73%`; adding `+1` Pocket Pal unit relieves 5 sites to reach `80.81%`, leaving `164.5` h/wk of strictly non-automatable `S3_crew_judgement_only` work plus `10.3125` h/wk of `<= S2` overflow on still-saturated `orbital-station` (`42/42` h/wk).",
+        "Because `S3_crew_judgement_only` tasks become automatable once `+1` Pocket Pal unit is added, remaining crew hours drop to `0` across all 9 sites.",
+        "No site hits `humanoid_saturated = true` in `post_cap_inc_same_fleet`; fleet relief only changes `satellite-platform` and `deep-space-ship`.",
+        "The `174.8125` h/wk remaining with crew under `post_cap_inc_with_fleet_relief` occurs solely because `unallocated_hours` rises above zero on lunar and Martian sites."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-19:transit-and-counterfactual-boundaries",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately reflect the physical and non-readiness boundaries of the `settlement-004` deep-space transit ledgers and counterfactual `CAP-INC` replays? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-19-objective-1",
+        "agriculture-construction-habitats-19-objective-2",
+        "agriculture-construction-habitats-19-objective-3"
+      ],
+      "feedback": {
+        "hint": "Check the boundary_flags on every row of settlement-004-deep-space-ledgers.csv and the R0 / non-authorization columns in settlement-004-counterfactual-cap-inc.csv.",
+        "solution": "Completing 5/5 ledgers enables comparative_transit_ledger bookkeeping while keeping physical_flight_ready=false and habitability_assessed=false; local ISRU rates stay 0 with endurance shifting from 64.35 d (water-limited open-loop) to 238.10 d (O2-limited partial closure); thin-shell shielding mass is NOT a Monte Carlo/HZETRN/OLTARIS radiation transport simulation; and counterfactual CAP-INC replays stay R0 simulation-only with physical_operation_authorized=false, sterile_fluid_path=false, BG-001..015 UNRESOLVED and sustainability=not_assessed.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-004 deep-space transit ledger and counterfactual CAP-INC fleet-relief practice with authored variants developed with substantial AI assistance on 2026-12-02; all transit ledger figures, site hours, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-004-deep-space-ledgers.csv, labs/settlement-004-site-summary.csv and labs/settlement-004-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-004 hub artifacts)."
+        ]
+      },
+      "options": [
+        "Completing `5/5` synthetic transit ledgers (`comparative_ledger_ready=true`) moves `deep-space-ship` into `comparative_transit_ledger` weekly bookkeeping (`36` units, `68.02` h/wk) while keeping `physical_flight_ready=false` and `habitability_assessed=false`.",
+        "During transit, `local_water_l_per_hour`, `local_o2_kg_per_hour` and `local_regolith_kg_per_hour` are identically `0`, shifting endurance from `64.349478` days (open-loop, water-limited) to `238.095238` days (nominal partial closure, oxygen-limited).",
+        "Thin-shell areal-density shielding bookkeeping (`1 g/cm^2 = 10 kg/m^2`) is NOT a Monte Carlo (Geant4/FLUKA/MCNP), HZETRN or OLTARIS radiation transport simulation and excludes secondary neutron yields and organ RBE.",
+        "Achieving `5/5` complete transit ledgers and `80.81%` counterfactual automation certifies `deep-space-ship` for crewed flight, resolves `BG-001..015`, and authorizes sterile robotic fluid-path operations.",
+        "Every row of `settlement-004-counterfactual-cap-inc.csv` stays `counterfactual_simulation_only=true`, `readiness=R0`, `physical_operation_authorized=false`, `sterile_fluid_path=false`, `BG-001..015 UNRESOLVED` and `sustainability=not_assessed`."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
     }
   ]
 }

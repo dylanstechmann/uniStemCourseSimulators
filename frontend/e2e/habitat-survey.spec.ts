@@ -125,6 +125,17 @@ const lessons = [
       "labs/settlement-003-task-assignments.csv",
     ],
   },
+  {
+    id: `${courseId}-19`,
+    title:
+      "Deep-space closed-loop transit ledgers & humanoid fleet-relief tradeoffs",
+    evidence: "physical_flight_ready",
+    resources: [
+      "labs/settlement-004-deep-space-ledgers.csv",
+      "labs/settlement-004-site-summary.csv",
+      "labs/settlement-004-counterfactual-cap-inc.csv",
+    ],
+  },
 ];
 
 function monitorApiWrites(page: Page) {
@@ -166,7 +177,7 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
     }),
   ).toBeVisible();
   await expect(
-    page.getByText("18 available lessons", { exact: true }),
+    page.getByText("19 available lessons", { exact: true }),
   ).toBeVisible();
 
   await page.goto("/");
@@ -273,6 +284,17 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
       } else if (resource === "labs/settlement-003-task-assignments.csv") {
         expect(csvText).toContain("S3_crew_judgement_only");
         expect(csvText).toContain("earth-subsurface");
+      } else if (resource === "labs/settlement-004-deep-space-ledgers.csv") {
+        expect(csvText).toContain("deep_space_radiator_sink");
+        expect(csvText).toContain("physical_flight_ready=false");
+      } else if (resource === "labs/settlement-004-site-summary.csv") {
+        expect(csvText).toContain("deep-space-ship");
+        expect(csvText).toContain("comparative_transit_ledger");
+      } else if (
+        resource === "labs/settlement-004-counterfactual-cap-inc.csv"
+      ) {
+        expect(csvText).toContain("post_cap_inc_with_fleet_relief");
+        expect(csvText).toContain("PORTFOLIO_TOTAL");
       } else {
         expect(csvText).toContain("synthetic-original");
       }

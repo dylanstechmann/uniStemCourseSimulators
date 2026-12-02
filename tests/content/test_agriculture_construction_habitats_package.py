@@ -108,22 +108,26 @@ NUMERIC_KEYS = {
     "18:earth-subsurface-humanoid-excess": (27.25 - 24.581718, 24.581718 - 27.25),
     "18:humanoid-gap-overlap-hours": (375.1875 - 330.1875, 375.1875),
     "18:top-humanoid-gap-hours": (152.1875, 81),
+    "19:radiator-area-ratio": ((86.478916 - 45.953428) / 45.953428 * 100, 45.953428),
+    "19:propellant-mass-tsiolkovsky": (586761.155423 - 139860.0, 586761.155423),
+    "19:shielding-mass-areal-density": (281486.701762 - 70371.67544, 281486.701762),
+    "19:fleet-relief-automation-gain": ((0.808126 - 0.697274) * 100, 80.8126),
 }
 
 
 def test_structure_assessment_and_generated_schemas():
-    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.11.0", "partial", "unreviewed")
+    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.12.0", "partial", "unreviewed")
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
-    assert len(MANIFEST["modules"]) == 12 and len(LESSONS) == 18
-    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 4, 4, 1, 1, 1, 1, 1]
-    assert len(BANK) == 108 and len(CARDS) == 54 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 126
+    assert len(MANIFEST["modules"]) == 13 and len(LESSONS) == 19
+    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 4, 4, 1, 1, 1, 1, 1, 1]
+    assert len(BANK) == 114 and len(CARDS) == 57 and len(CASES) == 6
+    assert sum(q["points"] for q in BANK.values()) == 133
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
     scheduled = [lid for week in MANIFEST["duration"]["weeks"] for lid in week["lesson_ids"]]
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
-    expected_lesson_ids = [f"{CID}-{number}" for number in range(1, 8)] + [f"{CID}-9", f"{CID}-project-guide", f"{CID}-10", f"{CID}-11", f"{CID}-12", f"{CID}-13", f"{CID}-14", f"{CID}-15", f"{CID}-16", f"{CID}-17", f"{CID}-18"]
+    expected_lesson_ids = [f"{CID}-{number}" for number in range(1, 8)] + [f"{CID}-9", f"{CID}-project-guide", f"{CID}-10", f"{CID}-11", f"{CID}-12", f"{CID}-13", f"{CID}-14", f"{CID}-15", f"{CID}-16", f"{CID}-17", f"{CID}-18", f"{CID}-19"]
     assert [lesson["id"] for lesson in LESSONS] == expected_lesson_ids
     for lesson in LESSONS:
         assert len(lesson["objectives"]) == 3 and len(lesson["question_ids"]) == 6 and len(lesson["card_ids"]) == 3
@@ -173,7 +177,7 @@ def test_every_objective_has_cards_and_original_practice_provenance():
 def test_all_numeric_keys_are_independently_recomputed_and_executable():
     numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
     assert numeric == {item_id(key) for key in NUMERIC_KEYS}
-    assert len(numeric) == 60
+    assert len(numeric) == 64
     for key, (expected, wrong) in NUMERIC_KEYS.items():
         item = BANK[item_id(key)]
         resolved = resolve_variant(item, "base") if item.get("randomization") is not None else item
@@ -234,12 +238,12 @@ def test_source_registry_links_identifiers_and_prerequisite_mappings():
         )
         assert source["mapped_courses"] == expected_courses and source["imported_assets"] == []
         expected_modules = (
-            [f"{CID}-module-7", "materials-engineering-fabrication-module-7", f"{CID}-module-12"]
+            [f"{CID}-module-7", "materials-engineering-fabrication-module-7", f"{CID}-module-12", f"{CID}-module-13"]
             if sid == "owner-follow-me-drone-agent"
             else (
-                [f"{CID}-module-7", f"{CID}-module-9", f"{CID}-module-12"]
+                [f"{CID}-module-7", f"{CID}-module-9", f"{CID}-module-12", f"{CID}-module-13"]
                 if sid == "owner-humanoid-robotics"
-                else [f"{CID}-module-7", f"{CID}-module-12"]
+                else [f"{CID}-module-7", f"{CID}-module-12", f"{CID}-module-13"]
             )
         )
         assert source["mapped_modules"] == expected_modules
@@ -247,7 +251,7 @@ def test_source_registry_links_identifiers_and_prerequisite_mappings():
     assert f"{CID}-module-7" in REGISTRY["owner-rural-florida-agriculture"]["mapped_modules"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["genetics", "biochemistry", "physics-mechanics"]
     mapping = json.loads((COURSE / "source-map.json").read_text())
-    assert len(mapping["modules"]) == 12 and all(m["original_content"] for m in mapping["modules"])
+    assert len(mapping["modules"]) == 13 and all(m["original_content"] for m in mapping["modules"])
     assert all("no source prose, figure, table, code, protocol or dataset imported" in m["modifications"][0] for m in mapping["modules"])
 
 
@@ -295,7 +299,7 @@ def test_synthetic_project_csv_recomputes_all_rehearsal_rows():
 
 
 def test_original_substantive_readings_have_explicit_honest_boundaries():
-    assert len(READINGS) == 18
+    assert len(READINGS) == 19
     for lid, text in READINGS.items():
         assert len(text.split()) >= 400, lid
         assert "synthetic" in text.lower(), lid
@@ -307,7 +311,7 @@ def test_original_substantive_readings_have_explicit_honest_boundaries():
     assert "do not pool" in READINGS[f"{CID}-7"].lower()
     assert "zero-point" in READINGS[f"{CID}-project-guide"]
     limitations = " ".join(MANIFEST["limitations"])
-    assert "Of the 60 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
+    assert "Of the 64 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
     assert "not independent replicates" in limitations
 
 

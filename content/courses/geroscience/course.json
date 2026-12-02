@@ -7,7 +7,7 @@
   "domain": "Life sciences",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "license": "MIT OR CC-BY-4.0",
   "content_origin": {
     "kind": "legacy-prototype",
@@ -21,7 +21,8 @@
       "Expanded the original week-8 prototype reading with stem-cell function and niche concepts, a synthetic cell-age-by-environment comparison, assay selection guidance, and limits on rejuvenation claims; reused a registered link-only primary mouse study.",
       "Expanded the original week-11 prototype reading with an endpoint-to-claim evidence ladder, synthetic survival/target-engagement/function/toxicity interpretation, causal mechanism tests, and translational limits; reused a registered link-only primary mouse study.",
       "Linked the owner regen-workbench and artificial-womb-models repositories as link-only hobby/learning references. No code, protocol, sequence, dataset, parameter or clinical claim was imported; the package remains partial, unreviewed and formative-only.",
-      "2026-12-01 (0.8.0): added an original hallmarks portfolio-mapping lesson (`geroscience-22`, week 12) with the vendored synthetic `settlement-003` coverage table (`labs/settlement-003-longevity-coverage.csv`, 6740 bytes, SHA-256 9fe88d28799b6beafa4523c1cc2beb9bda4c499903cb1129718a43ec384fce0e) and lab guide (`labs/02-settlement-003-longevity-coverage.md`), three objectives, six formative items (including three numeric items with authored alternate-1 variants) and four retrieval cards. Cites López-Otín et al. (2023), Cell 186(2):243-278, doi:10.1016/j.cell.2022.11.001 strictly link-only, reports 11/12 overall coverage, 7/12 research coverage, 5 research-uncovered hallmarks and the uncovered dysbiosis gap (0 links) honestly, introduces dysbiosis conceptually without modifying frozen Phase-2 `examples/settlement-003/operations-contribution.json`, and keeps the package partial, unreviewed and formative-only."
+      "2026-12-01 (0.8.0): added an original hallmarks portfolio-mapping lesson (`geroscience-22`, week 12) with the vendored synthetic `settlement-003` coverage table (`labs/settlement-003-longevity-coverage.csv`, 6740 bytes, SHA-256 9fe88d28799b6beafa4523c1cc2beb9bda4c499903cb1129718a43ec384fce0e) and lab guide (`labs/02-settlement-003-longevity-coverage.md`), three objectives, six formative items (including three numeric items with authored alternate-1 variants) and four retrieval cards. Cites López-Otín et al. (2023), Cell 186(2):243-278, doi:10.1016/j.cell.2022.11.001 strictly link-only, reports 11/12 overall coverage, 7/12 research coverage, 5 research-uncovered hallmarks and the uncovered dysbiosis gap (0 links) honestly, introduces dysbiosis conceptually without modifying frozen Phase-2 `examples/settlement-003/operations-contribution.json`, and keeps the package partial, unreviewed and formative-only.",
+      "2026-12-02 (0.9.0): added an original 12-hallmark evidence-depth grading lesson (`geroscience-23`, week 13) with the vendored synthetic `settlement-004` coverage and evidence-depth table (`labs/settlement-004-longevity-coverage.csv`, 13876 bytes, SHA-256 50fe6c5a7379c5803c39717cc62bdc82ba320baa7fa91c711a2320b43b892a86) and lab guide (`labs/03-settlement-004-longevity-coverage.md`), three objectives, six formative items (including three numeric items with authored alternate-1 variants) and three retrieval cards. Cites López-Otín et al. (2023), Cell 186(2):243-278, doi:10.1016/j.cell.2022.11.001 and Saul et al. (2022), Nature Communications 13:4827, doi:10.1038/s41467-022-32552-1 strictly link-only; teaches why 12/12 research coverage still leaves 7/12 thin_evidence_flag=true hallmarks and 0/12 E4_human_or_lifespan claims across E0 title-screen downgrades, E1 SenMayo GSE268487 caveats, in_silico descriptor triage, single-edge E3 dysbiosis and mini-organ evidence maps alongside R0 counterfactual bio-lab automation (40.85% to 72.80%); leaves frozen Phase-2 examples/settlement-004/operations-contribution.json untouched; and keeps the package partial, unreviewed and formative-only."
     ]
   },
   "prerequisites": {
@@ -652,6 +653,33 @@
         "geroscience-outcome-1",
         "geroscience-outcome-3"
       ]
+    },
+    {
+      "id": "geroscience-23-objective-1",
+      "description": "Audit all 12 López-Otín et al. (2023) hallmarks in settlement-004-longevity-coverage.csv by structured evidence_depth (E0-E4, in_silico_or_synthetic_only and curriculum_only), explaining why 12/12 research coverage still yields 7/12 thin_evidence_flag=true hallmarks and 0/12 E4_human_or_lifespan claims.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "geroscience-outcome-1",
+        "geroscience-outcome-3"
+      ]
+    },
+    {
+      "id": "geroscience-23-objective-2",
+      "description": "Evaluate domain-specific evidence boundaries across compound curation (0/2 title-screened E0 rows in telomere_attrition and loss_of_proteostasis; single-edge dysbiosis), SenMayo transcriptomic scoring (Saul et al., 2022; GSE268487 quiescent-fibroblast ranking failure), senolytic descriptor-proximity triage (in_silico_or_synthetic_only) and mini-organ evidence maps.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "geroscience-outcome-2",
+        "geroscience-outcome-3"
+      ]
+    },
+    {
+      "id": "geroscience-23-objective-3",
+      "description": "Reconcile non-disjoint per-hallmark weekly hours (1245.115 summed vs 453.4275 unique h/wk) and counterfactual bio-lab automation (40.85% to 72.80%, R0 simulation-only), keeping operational bookkeeping strictly separate from biological or clinical efficacy.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "geroscience-outcome-3",
+        "geroscience-outcome-4"
+      ]
     }
   ],
   "duration": {
@@ -796,12 +824,14 @@
       },
       {
         "week": 13,
-        "title": "Virtual lab: lifespan cohort with censoring and survivor bias",
+        "title": "Virtual lab: lifespan cohort with censoring, survivor bias and 12-hallmark evidence-depth auditing",
         "lesson_ids": [
-          "geroscience-lab-01"
+          "geroscience-lab-01",
+          "geroscience-23"
         ],
         "assessment_ids": [
-          "geroscience-week13-lifespan-lab"
+          "geroscience-week13-lifespan-lab",
+          "geroscience-23-practice"
         ]
       },
       {
@@ -1671,6 +1701,43 @@
           ]
         }
       ]
+    },
+    {
+      "id": "geroscience-module-23",
+      "title": "Evidence depth across all 12 hallmarks: grading E0–E4 compound, senolytic, SenMayo, and mini-organ portfolios",
+      "source_ids": [
+        "lopez-otin-2023-hallmarks",
+        "lopez-otin-2013-hallmarks",
+        "saul-2022-senmayo",
+        "owner-regen-workbench",
+        "owner-artificial-womb-models"
+      ],
+      "lessons": [
+        {
+          "id": "geroscience-23",
+          "title": "Evidence depth across all 12 hallmarks: grading E0–E4 compound, senolytic, SenMayo, and mini-organ portfolios",
+          "reading": "modules/15-evidence-depth-across-all-12-hallmarks.md",
+          "objectives": [
+            "geroscience-23-objective-1",
+            "geroscience-23-objective-2",
+            "geroscience-23-objective-3"
+          ],
+          "worked_example": "In synthetic settlement-004-longevity-coverage.csv across all 12 López-Otín et al. (2023) hallmarks, 12/12 are covered and research_covered=true, yet 7/12 remain thin_evidence_flag=true (3 below E2: telomere_attrition E0, loss_of_proteostasis E0, epigenetic_alterations E1; plus 4 E3 hallmarks with <= 2 non-ed links including single-edge dysbiosis) and 0/12 claim E4_human_or_lifespan. SenMayo (Saul et al., 2022, E1_in_vitro_or_correlative) failed GSE268487 quiescent-vs-senescent fibroblast ranking (AUROC 0.000, mean diff -0.4125), while descriptor triage remains in_silico_or_synthetic_only. Naive 12-row lab hours (1245.115 h/wk) exceed 453.4275 unique h/wk by 791.6875 h/wk; R0 counterfactual bio-lab automation shifts +144.875 h/wk (40.85% -> 72.80%), leaving 123.3125 - 118.5 = 4.8125 h/wk of <= S2 overflow above the 118.5 h/wk longevity S3 floor.",
+          "question_ids": [
+            "geroscience-23:thin-evidence-hallmark-count",
+            "geroscience-23:non-disjoint-hours-overlap",
+            "geroscience-23:counterfactual-longevity-automation-gain",
+            "geroscience-23:senmayo-and-descriptor-triage-limits",
+            "geroscience-23:thin-e0-and-single-edge-e3",
+            "geroscience-23:evidence-depth-portfolio-boundaries"
+          ],
+          "card_ids": [
+            "geroscience-23-card-1",
+            "geroscience-23-card-2",
+            "geroscience-23-card-3"
+          ]
+        }
+      ]
     }
   ],
   "assessments": [
@@ -2221,6 +2288,31 @@
         "geroscience-22:portfolio-evidence-boundaries"
       ],
       "points": 7
+    },
+    {
+      "id": "geroscience-23-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: Evidence depth across all 12 hallmarks: grading E0–E4 compound, senolytic, SenMayo, and mini-organ portfolios",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "geroscience-23-objective-1",
+        "geroscience-23-objective-2",
+        "geroscience-23-objective-3",
+        "geroscience-outcome-1",
+        "geroscience-outcome-2",
+        "geroscience-outcome-3",
+        "geroscience-outcome-4"
+      ],
+      "question_ids": [
+        "geroscience-23:thin-evidence-hallmark-count",
+        "geroscience-23:non-disjoint-hours-overlap",
+        "geroscience-23:counterfactual-longevity-automation-gain",
+        "geroscience-23:senmayo-and-descriptor-triage-limits",
+        "geroscience-23:thin-e0-and-single-edge-e3",
+        "geroscience-23:evidence-depth-portfolio-boundaries"
+      ],
+      "points": 7
     }
   ],
   "grading_policy": {
@@ -2340,6 +2432,11 @@
       "version": "0.8.0",
       "date": "2026-12-01",
       "summary": "Added an original week-12 hallmarks portfolio-mapping lesson (`geroscience-22`) with the vendored synthetic `settlement-003` coverage ledger (`labs/settlement-003-longevity-coverage.csv`, 6740 bytes, SHA-256 9fe88d28799b6beafa4523c1cc2beb9bda4c499903cb1129718a43ec384fce0e) and lab guide (`labs/02-settlement-003-longevity-coverage.md`), three objectives, six formative items (including three numeric items with authored alternate-1 variants) and four retrieval cards without adding a week. Cites López-Otín et al. (2023), Cell 186(2):243-278, doi:10.1016/j.cell.2022.11.001 strictly link-only, reports 11/12 overall coverage, 7/12 research coverage, 5 research-uncovered hallmarks and the uncovered dysbiosis gap (0 links) honestly, introduces dysbiosis conceptually while leaving frozen Phase-2 `examples/settlement-003/operations-contribution.json` untouched, and keeps the package partial, unreviewed and formative-only."
+    },
+    {
+      "version": "0.9.0",
+      "date": "2026-12-02",
+      "summary": "Added Week 13 Lesson 23 (`geroscience-23`, Evidence depth across all 12 hallmarks: grading E0–E4 compound, senolytic, SenMayo, and mini-organ portfolios) with vendored synthetic `labs/settlement-004-longevity-coverage.csv` (13876 bytes, SHA-256 50fe6c5a7379c5803c39717cc62bdc82ba320baa7fa91c711a2320b43b892a86) and lab worksheet (`labs/03-settlement-004-longevity-coverage.md`), three objectives, six formative items (three numeric with authored alternate-1 variants, two single-choice, one multiple-select) and three retrieval cards. Adds strict link-only registration of Saul et al. (2022), Nature Communications 13:4827, doi:10.1038/s41467-022-32552-1 alongside López-Otín et al. (2023), explains why 12/12 research coverage still leaves 7/12 thin_evidence_flag=true hallmarks and 0/12 E4_human_or_lifespan claims across E0 title-screen downgrades, E1 SenMayo GSE268487 caveats, in_silico descriptor triage, single-edge E3 dysbiosis and mini-organ evidence maps plus R0 counterfactual bio-lab automation (40.85% to 72.80%), leaves frozen Phase-2 examples/settlement-004/operations-contribution.json untouched, and keeps the package partial, unreviewed and formative-only."
     }
   ],
   "limitations": [
@@ -2353,8 +2450,9 @@
     "The optional surrogate-evidence dossier project is ungraded. Its milestone drafts are private self-checks; no software check evaluates the learner’s written derivation, diagram or interpretation. The proposed schedule and time estimate have not been measured.",
     "Telomere source descriptions were checked against indexed primary abstracts;full-text retrieval was blocked,so no comprehensive method/adverse-outcome appraisal is claimed. The rhesus chronology distinguishes2009,2012,2014 and joint2017 reports;zebrafish regeneration discovery and later genetic lineage evidence are separated. Broader historical references are not audited sentence by sentence.",
     "Minimum-end and labeling-mixture exercises are stipulated models,not biological thresholds or empirical regeneration counts. Seminar dossiers assess selected responses rather than complete written appraisals,proofs,code,experiments or human efficacy. Graduate2.787J is selective regeneration scope support,not a complete aging-course comparator.",
-    "Of the 75 numerical answers, 1 require units, 29 check significant figures and 0 check dimensions. New continuous normalized fields request three significant figures;exact division,doubling and model-implied cell counts have no precision penalty. Lesson 22 adds three base numerical answers with three authored alternate-1 variants from synthetic settlement-003-longevity-coverage.csv.",
-    "Lesson 22 (`geroscience-22`) audits synthetic portfolio-coverage bookkeeping across the 12 López-Otín et al. (2023) hallmarks (`labs/settlement-003-longevity-coverage.csv`, vendored byte-exact from the synthetic settlement-003 hub allocation). Every entry is literature_evidence_only, in_silico_model or synthetic_fixture; per-hallmark weekly hours are non-disjoint across multi-hallmark tasks (708.795 summed vs 339.1075 unique h/wk); dysbiosis was uncovered (0 links) in the frozen Phase-2 portfolio and geroscience 0.7.1 baseline; frozen `examples/settlement-003/operations-contribution.json` remains untouched; and no clinical, wet-lab protocol or therapeutic readiness claim is made."
+    "Of the 78 numerical answers, 1 require units, 29 check significant figures and 0 check dimensions. New continuous normalized fields request three significant figures;exact division,doubling and model-implied cell counts have no precision penalty. Lesson 22 adds three base numerical answers with three authored alternate-1 variants from synthetic settlement-003-longevity-coverage.csv, and Lesson 23 adds three base numerical answers with three authored alternate-1 variants from synthetic settlement-004-longevity-coverage.csv and the R0 counterfactual bio-lab replay.",
+    "Lesson 22 (`geroscience-22`) audits synthetic portfolio-coverage bookkeeping across the 12 López-Otín et al. (2023) hallmarks (`labs/settlement-003-longevity-coverage.csv`, vendored byte-exact from the synthetic settlement-003 hub allocation). Every entry is literature_evidence_only, in_silico_model or synthetic_fixture; per-hallmark weekly hours are non-disjoint across multi-hallmark tasks (708.795 summed vs 339.1075 unique h/wk); dysbiosis was uncovered (0 links) in the frozen Phase-2 portfolio and geroscience 0.7.1 baseline; frozen `examples/settlement-003/operations-contribution.json` remains untouched; and no clinical, wet-lab protocol or therapeutic readiness claim is made.",
+    "Lesson 23 (`geroscience-23`) audits synthetic evidence-depth grading across all 12 López-Otín et al. (2023) hallmarks (`labs/settlement-004-longevity-coverage.csv`, vendored byte-exact from the synthetic settlement-004 hub allocation, citing Saul et al., 2022, Nature Communications 13:4827, doi:10.1038/s41467-022-32552-1 strictly link-only). Despite 12/12 research_covered=true, 7/12 hallmarks carry thin_evidence_flag=true and 0/12 claim E4_human_or_lifespan; telomere_attrition and loss_of_proteostasis sit at E0_hypothesis_or_slogan (0/2 title-screened), SenMayo failed GSE268487 quiescent-fibroblast ranking (AUROC 0.000), descriptor triage stays in_silico_or_synthetic_only, per-hallmark weekly hours are non-disjoint (1245.115 summed vs 453.4275 unique h/wk), counterfactual bio-lab automation (40.85% to 72.80%) remains R0 simulation-only (physical_operation_authorized=false, sterile_fluid_path=false, BG-001..015 UNRESOLVED), frozen `examples/settlement-004/operations-contribution.json` remains untouched, and no clinical, wet-lab protocol or therapeutic readiness claim is made."
   ],
   "intentionally_omitted": [
     "Graded assessments and a laboratory sequence are not authored yet (one synthetic-data virtual lab exists); the original lessons extend a partial package.",
@@ -2365,6 +2463,7 @@
     "assignments/surrogate-endpoint-evidence.csv",
     "assignments/surrogate-evidence-rehearsal.csv",
     "labs/lifespan-cohort.csv",
-    "labs/settlement-003-longevity-coverage.csv"
+    "labs/settlement-003-longevity-coverage.csv",
+    "labs/settlement-004-longevity-coverage.csv"
   ]
 }

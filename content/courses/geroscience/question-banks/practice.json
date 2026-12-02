@@ -4956,6 +4956,289 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "geroscience-23:thin-evidence-hallmark-count",
+      "type": "numeric",
+      "prompt": "In `settlement-004-longevity-coverage.csv`, all 12 López-Otín et al. (2023) hallmarks have `covered = true` and `research_covered = true`. How many of the 12 hallmarks are still flagged `thin_evidence_flag = true` (`highest_research_evidence_depth < E2_target_engagement` or `non_educational_link_count <= 2`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "geroscience-23-objective-1"
+      ],
+      "feedback": {
+        "hint": "Count rows in settlement-004-longevity-coverage.csv where thin_evidence_flag is true.",
+        "solution": "7 of 12 hallmarks are flagged thin_evidence_flag = true (telomere_attrition, epigenetic_alterations, loss_of_proteostasis, disabled_macroautophagy, deregulated_nutrient_sensing, chronic_inflammation, and dysbiosis), proving 12/12 coverage is not strong evidence.",
+        "lesson_ids": [
+          "geroscience-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-004 12-hallmark evidence-depth practice with authored variants developed with substantial AI assistance on 2026-12-02; all portfolio counts, evidence-depth summaries, weekly hours and counterfactual figures are synthetic; no external problem, code or dataset imported (labs/settlement-004-longevity-coverage.csv is vendored locally from the owner's synthetic settlement-004 hub allocation)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 7,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-004-longevity-coverage.csv`, how many of the 12 hallmarks have `highest_research_evidence_depth` strictly below `E2_target_engagement` (that is, `E0_hypothesis_or_slogan` or `E1_in_vitro_or_correlative`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 3,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Count hallmarks whose highest_research_evidence_depth is E0_hypothesis_or_slogan or E1_in_vitro_or_correlative.",
+              "solution": "3 hallmarks fall strictly below E2_target_engagement: telomere_attrition (E0), loss_of_proteostasis (E0), and epigenetic_alterations (E1).",
+              "lesson_ids": [
+                "geroscience-23"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "geroscience-23:non-disjoint-hours-overlap",
+      "type": "numeric",
+      "prompt": "Summing `lab_hours_per_week` down all 12 rows of `settlement-004-longevity-coverage.csv` gives `1245.115` h/wk, whereas the deduplicated portfolio longevity workload is `453.4275` unique h/wk. How many hours per week of multi-hallmark tag overlap separate the naive row sum from the unique longevity workload (`1245.115 − 453.4275`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "geroscience-23-objective-3"
+      ],
+      "feedback": {
+        "hint": "Subtract the unique longevity workload (453.4275 h/wk) from the naive 12-row column sum (1245.115 h/wk).",
+        "solution": "1245.115 - 453.4275 = 791.6875 h/wk of overlap because multi-hallmark tasks (such as uniStemCourseSimulators across 12 hallmarks and geroscience-compound-atlas across 11) appear on every hallmark row they tag.",
+        "lesson_ids": [
+          "geroscience-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-004 12-hallmark evidence-depth practice with authored variants developed with substantial AI assistance on 2026-12-02; all portfolio counts, evidence-depth summaries, weekly hours and counterfactual figures are synthetic; no external problem, code or dataset imported (labs/settlement-004-longevity-coverage.csv is vendored locally from the owner's synthetic settlement-004 hub allocation)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 791.6875,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-004-longevity-coverage.csv`, `stem_cell_exhaustion` records `lab_hours_per_week = 244.6875` and `crew_hours_per_week = 186.6875`. What percentage of tagged weekly hours for `stem_cell_exhaustion` are crew-assigned (`186.6875 / 244.6875 × 100`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 76.296296,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide crew_hours_per_week (186.6875) by lab_hours_per_week (244.6875) and multiply by 100.",
+              "solution": "186.6875 / 244.6875 × 100 = 76.296296% (about 76.30% crew-assigned).",
+              "lesson_ids": [
+                "geroscience-23"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "geroscience-23:counterfactual-longevity-automation-gain",
+      "type": "numeric",
+      "prompt": "In the synthetic `R0` counterfactual bio-lab replay (`settlement-004`), unique longevity-linked automated hours rise from `185.24` h/wk (`40.85%` of `453.4275` h/wk) in `baseline_r0` to `330.115` h/wk (`72.80%`) under `post_cap_inc_with_fleet_relief`. How many additional unique longevity-linked hours per week are shifted to automated performers (`330.115 − 185.24`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "geroscience-23-objective-3"
+      ],
+      "feedback": {
+        "hint": "Subtract baseline automated longevity hours (185.24 h/wk) from post-fleet-relief automated longevity hours (330.115 h/wk).",
+        "solution": "330.115 - 185.24 = 144.875 additional unique longevity-linked h/wk shifted to automated performers in this strictly R0 simulation-only sensitivity replay.",
+        "lesson_ids": [
+          "geroscience-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-004 12-hallmark evidence-depth practice with authored variants developed with substantial AI assistance on 2026-12-02; all portfolio counts, evidence-depth summaries, weekly hours and counterfactual figures are synthetic; no external problem, code or dataset imported (labs/settlement-004-longevity-coverage.csv is vendored locally from the owner's synthetic settlement-004 hub allocation)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 144.875,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Under `post_cap_inc_with_fleet_relief` in the synthetic `R0` counterfactual bio-lab replay, unique longevity-linked crew hours drop to `123.3125` h/wk while the irreducible longevity `S3_crew_judgement_only` floor is `118.5` h/wk. How many `<= S2` longevity-linked crew hours per week remain unautomated (`123.3125 − 118.5`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 4.8125,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract the irreducible longevity S3 floor (118.5 h/wk) from remaining longevity crew hours (123.3125 h/wk).",
+              "solution": "123.3125 - 118.5 = 4.8125 h/wk of <= S2 longevity crew work remaining unautomated on saturated orbital-station.",
+              "lesson_ids": [
+                "geroscience-23"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "geroscience-23:senmayo-and-descriptor-triage-limits",
+      "type": "single_choice",
+      "prompt": "Why does `settlement-004-longevity-coverage.csv` grade `senescence-module-score` (SenMayo, Saul et al., 2022) at `E1_in_vitro_or_correlative` and `senolytic-likeness-screen` at `in_silico_or_synthetic_only` rather than treating either as validated senolytic efficacy?",
+      "points": 1,
+      "objective_ids": [
+        "geroscience-23-objective-2"
+      ],
+      "feedback": {
+        "hint": "Recall the GSE268487 quiescent-vs-senescent fibroblast AUROC 0.000 caveat for SenMayo and the chemistry-only scope of RDKit descriptor proximity.",
+        "solution": "SenMayo control-bin scoring is correlative only—all three quiescent LF1 fibroblast libraries outscored all three senescent libraries in GSE268487 (directional AUROC 0.000, mean diff -0.4125, with 54/55 shared genes preventing independent SASP confirmation)—and RDKit descriptor-space proximity is strictly chemistry triage where many neighbors are biologically inert.",
+        "lesson_ids": [
+          "geroscience-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-004 12-hallmark evidence-depth practice with authored variants developed with substantial AI assistance on 2026-12-02; all portfolio counts, evidence-depth summaries, weekly hours and counterfactual figures are synthetic; no external problem, code or dataset imported (labs/settlement-004-longevity-coverage.csv is vendored locally from the owner's synthetic settlement-004 hub allocation)."
+        ]
+      },
+      "options": [
+        "SenMayo control-bin scoring is correlative (`E1_in_vitro_or_correlative`)—all three quiescent LF1 fibroblast libraries outscored all three senescent libraries in `GSE268487` (`AUROC 0.000`, mean difference `−0.4125`, with 54/55 shared genes ruling out independent SASP confirmation)—while RDKit descriptor-proximity ranking (`in_silico_or_synthetic_only`) is chemistry triage only whose neighbors may be biologically inert.",
+        "Because SenMayo achieved `AUROC 1.000` on `GSE160356`, it qualifies as `E4_human_or_lifespan` clinical proof for senolytic dosing across all tissues.",
+        "A high similarity score under `1 / (1 + nearest Euclidean distance)` across 9 RDKit physicochemical descriptors proves selective senescent-cell clearance and human ADMET safety.",
+        "Agreement between SenMayo and the custom 55-gene SASP panel (`r = 0.990` in `GSE268487`) serves as independent orthogonal confirmation even though 54 of 55 genes overlap."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "geroscience-23:thin-e0-and-single-edge-e3",
+      "type": "single_choice",
+      "prompt": "Comparing `telomere_attrition`, `loss_of_proteostasis`, `epigenetic_alterations`, `dysbiosis` and `cellular_senescence` in `settlement-004-longevity-coverage.csv`, which statement accurately explains why `12/12` `research_covered = true` hides sharp evidence-depth asymmetry?",
+      "points": 1,
+      "objective_ids": [
+        "geroscience-23-objective-1",
+        "geroscience-23-objective-2"
+      ],
+      "feedback": {
+        "hint": "Compare highest_research_evidence_depth, non_educational_link_count, and thin_evidence_flag across those five hallmarks.",
+        "solution": "telomere_attrition and loss_of_proteostasis sit at E0_hypothesis_or_slogan (0/2 curated citations passed title screen as on_topic), epigenetic_alterations caps at E1_in_vitro_or_correlative, and dysbiosis stays thin_evidence_flag=true as a single-edge diet-dependent mouse E3 row (non_educational_link_count=1 <= 2), contrasting with multi-link cellular_senescence (6 non-ed links, thin=false).",
+        "lesson_ids": [
+          "geroscience-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-004 12-hallmark evidence-depth practice with authored variants developed with substantial AI assistance on 2026-12-02; all portfolio counts, evidence-depth summaries, weekly hours and counterfactual figures are synthetic; no external problem, code or dataset imported (labs/settlement-004-longevity-coverage.csv is vendored locally from the owner's synthetic settlement-004 hub allocation)."
+        ]
+      },
+      "options": [
+        "`telomere_attrition` and `loss_of_proteostasis` are downgraded to `E0_hypothesis_or_slogan` (`0/2` title-screened citations), `epigenetic_alterations` caps at `E1_in_vitro_or_correlative`, and single-edge `dysbiosis` (`1` diet-specific mouse row) stays `thin_evidence_flag = true` (`<= 2` non-ed links), contrasting sharply with multi-link `cellular_senescence` (`6` non-ed links, `thin = false`).",
+        "Because `dysbiosis` carries `highest_research_evidence_depth = E3_in_vivo_model`, it clears `thin_evidence_flag` and matches the breadth of `cellular_senescence` and `mitochondrial_dysfunction`.",
+        "Including `uniStemCourseSimulators:geroscience-hallmarks-curriculum` (`curriculum_only`) lifts `telomere_attrition` and `loss_of_proteostasis` from `E0` to `E2_target_engagement`.",
+        "All 12 hallmarks reach at least `E2_target_engagement` once the five new `medical-research` repositories are added in `settlement-004`."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "geroscience-23:evidence-depth-portfolio-boundaries",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately reflect the `settlement-004` 12-hallmark evidence-depth matrix (`labs/settlement-004-longevity-coverage.csv`) and its governance boundaries? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "geroscience-23-objective-1",
+        "geroscience-23-objective-2",
+        "geroscience-23-objective-3"
+      ],
+      "feedback": {
+        "hint": "Verify 0/12 E4, 7/12 thin_evidence_flag, SenMayo/descriptor/anagen boundaries, R0 simulation-only bio-lab automation, and untouched frozen Phase-2 operations-contribution.json.",
+        "solution": "0/12 hallmarks claim E4_human_or_lifespan and 7/12 remain thin_evidence_flag=true while curriculum_only never inflates research depth; SenMayo (Saul et al., 2022, E1) failed GSE268487 fibroblast ranking and descriptor triage stays in_silico_or_synthetic_only; anagen mini-organ links remain literature/registry evidence maps; and R0 counterfactual bio-lab automation (40.85% -> 72.80%) authorizes no sterile wet-lab work while leaving frozen Phase-2 examples/settlement-004/operations-contribution.json untouched.",
+        "lesson_ids": [
+          "geroscience-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-004 12-hallmark evidence-depth practice with authored variants developed with substantial AI assistance on 2026-12-02; all portfolio counts, evidence-depth summaries, weekly hours and counterfactual figures are synthetic; no external problem, code or dataset imported (labs/settlement-004-longevity-coverage.csv is vendored locally from the owner's synthetic settlement-004 hub allocation)."
+        ]
+      },
+      "options": [
+        "`0/12` hallmarks claim `E4_human_or_lifespan`, `7/12` remain `thin_evidence_flag = true` despite `12/12` `research_covered = true`, and `curriculum_only` links never inflate `highest_research_evidence_depth`.",
+        "SenMayo control-bin scoring (Saul et al., 2022, `doi:10.1038/s41467-022-32552-1`, `E1_in_vitro_or_correlative`) failed source-label ranking on `GSE268487` (`AUROC 0.000`), and `senolytic-likeness-screen` (`in_silico_or_synthetic_only`) is chemistry triage rather than efficacy evidence.",
+        "`anagen` mini-organ regeneration (`E3_in_vivo_model`) and follicular niche signaling (`E2_target_engagement`) are strictly literature and clinical-registry evidence maps, not medical/dental protocols or treatment stacks.",
+        "Reaching `12/12` `research_covered = true` and `72.80%` counterfactual bio-lab automation establishes `E4_human_or_lifespan` clinical longevity proof and authorizes sterile robotic wet-lab runs.",
+        "Counterfactual bio-lab automation (`40.85% → 72.80%`) stays `R0` simulation-only (`physical_operation_authorized=false`, `sterile_fluid_path=false`, `BG-001..015 UNRESOLVED`), and frozen Phase-2 `examples/settlement-004/operations-contribution.json` remains byte-untouched."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
     }
   ]
 }
