@@ -5239,6 +5239,289 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "geroscience-24:thin-and-remediated-hallmark-counts",
+      "type": "numeric",
+      "prompt": "In `settlement-005-longevity-coverage.csv`, primary-source PubMed dossiers and negative-control/denominator audits close `0/12` `E0`-only hallmarks and `0/12` single-repository hallmarks across the 14 active repositories. Under the unchanged `thin_evidence_flag` rule (`highest_research_evidence_depth < E2_target_engagement` or `non_educational_link_count <= 2`), how many of the 12 hallmarks still carry `thin_evidence_flag = true`? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "geroscience-24-objective-1"
+      ],
+      "feedback": {
+        "hint": "Count rows in settlement-005-longevity-coverage.csv where thin_evidence_flag is true.",
+        "solution": "5 of 12 hallmarks remain flagged thin_evidence_flag = true (telomere_attrition, epigenetic_alterations, loss_of_proteostasis, disabled_macroautophagy, and dysbiosis)—down from 7/12 in settlement-004 because deregulated_nutrient_sensing and chronic_inflammation cleared >= 3 non-educational links at E3_in_vivo_model.",
+        "lesson_ids": [
+          "geroscience-24"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-005 primary-source remediation, negative-control specificity and assay-denominator practice with authored variants developed with substantial AI assistance on 2026-12-02; all portfolio counts, evidence-depth summaries, weekly hours and counterfactual figures are synthetic; no external problem, code or dataset imported (labs/settlement-005-longevity-coverage.csv is vendored locally from the owner's synthetic settlement-005 hub allocation)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 5,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-005-longevity-coverage.csv`, how many of the 12 hallmarks have `highest_research_evidence_depth` strictly below `E2_target_engagement` (`E1_in_vitro_or_correlative` or lower)? Enter the number only.",
+            "solution_spec": {
+              "answer": 1,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Check highest_research_evidence_depth across all 12 rows after E0-only gaps are closed.",
+              "solution": "Exactly 1 hallmark (epigenetic_alterations) remains below E2_target_engagement—hard-capped at E1_in_vitro_or_correlative across all 3 non-educational links because epigenetic clocks do not establish functional rejuvenation.",
+              "lesson_ids": [
+                "geroscience-24"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "geroscience-24:senmayo-inflammatory-overlap-percent",
+      "type": "numeric",
+      "prompt": "In the offline inflammatory specificity negative-control audit (`regen-workbench:longevity-senescence-inflammatory-negative-control`), `7` of the `9` tracked gingival inflammation genes (`CCL2`, `CXCL8`, `ICAM1`, `IL1A`, `IL1B`, `IL6`, `TNF`) belong to SenMayo (`125` genes; Saul et al., 2022), compared with `0/9` in `FRIDMAN_SENESCENCE_UP`/`DN`. What percentage of the 9-gene gingival inflammation panel overlaps SenMayo (`7 / 9 × 100`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "geroscience-24-objective-2"
+      ],
+      "feedback": {
+        "hint": "Divide 7 by 9 and multiply by 100.",
+        "solution": "7 / 9 × 100 = 77.777778% (77.78%), versus 0/9 (0.00%) in Fridman senescence gene sets—while 0/7 canonical cell-cycle arrest markers (CDKN1A/CDKN2A absent) sit in SenMayo vs 7/7 in Fridman UP.",
+        "lesson_ids": [
+          "geroscience-24"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-005 primary-source remediation, negative-control specificity and assay-denominator practice with authored variants developed with substantial AI assistance on 2026-12-02; all portfolio counts, evidence-depth summaries, weekly hours and counterfactual figures are synthetic; no external problem, code or dataset imported (labs/settlement-005-longevity-coverage.csv is vendored locally from the owner's synthetic settlement-005 hub allocation)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 77.777778,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In the `GSE164241` healthy-donor gingival inflammation fragility audit across `6` tested regression suites (`6 × 13 = 78` leave-one-donor-out fits), `13` of `78` fits flip sign when a single healthy donor is omitted. What percentage of the 78 omission fits flip sign (`13 / 78 × 100`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 16.666667,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide 13 sign-flipping omission fits by 78 total omission fits and multiply by 100.",
+              "solution": "13 / 78 × 100 = 16.666667% (16.67%), with at least one donor-omission sign flip in all 6/6 tested GSE164241 suites alongside uniformly negative GSE173078 healthy bulk slopes.",
+              "lesson_ids": [
+                "geroscience-24"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "geroscience-24:non-disjoint-overlap-and-longevity-hours",
+      "type": "numeric",
+      "prompt": "Summing `lab_hours_per_week` down all 12 rows of `settlement-005-longevity-coverage.csv` gives `1175` h/wk, whereas the deduplicated 14-repo unique longevity-linked workload is `256` h/wk (`124` automated + `132` crew). How many hours per week of multi-hallmark tag overlap separate the naive row sum from the unique longevity workload (`1175 − 256`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "geroscience-24-objective-3"
+      ],
+      "feedback": {
+        "hint": "Subtract the deduplicated unique longevity workload (256 h/wk) from the naive 12-row column sum (1175 h/wk).",
+        "solution": "1175 - 256 = 919 h/wk of overlap because multi-hallmark tasks (such as uniStemCourseSimulators across 12 hallmarks and geroscience-compound-atlas and regen-workbench across 11) appear on every hallmark row they tag.",
+        "lesson_ids": [
+          "geroscience-24"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-005 primary-source remediation, negative-control specificity and assay-denominator practice with authored variants developed with substantial AI assistance on 2026-12-02; all portfolio counts, evidence-depth summaries, weekly hours and counterfactual figures are synthetic; no external problem, code or dataset imported (labs/settlement-005-longevity-coverage.csv is vendored locally from the owner's synthetic settlement-005 hub allocation)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 919,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In the coupled `settlement-005` `R0` simulation-only counterfactual replay, automated unique longevity-linked hours rise from `124` h/wk (`baseline_r0`, `48.44%`) to `148` h/wk (`post_cap_inc_targeted_fleet_relief`, `57.81%`, leaving `108` h/wk strictly `S3_crew_judgement_only`). How many additional unique longevity hours per week shift to automation (`148 − 124`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 24,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract baseline automated unique longevity hours (124 h/wk) from targeted-relief automated hours (148 h/wk).",
+              "solution": "148 - 124 = 24 h/wk shifted to automation (48.44% -> 57.81%, identical to full 8-site relief) while staying strictly R0 simulation-only and leaving evidence-depth grades unchanged.",
+              "lesson_ids": [
+                "geroscience-24"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "geroscience-24:negative-control-and-assay-denominators",
+      "type": "single_choice",
+      "prompt": "Which methodological conclusion is directly supported by the `settlement-005` negative-control specificity and assay-denominator audits across senescence, telomere length, macroautophagy and dysbiosis?",
+      "points": 1,
+      "objective_ids": [
+        "geroscience-24-objective-2"
+      ],
+      "feedback": {
+        "hint": "Check SenMayo (7/9 inflammatory overlap, 0/7 arrest markers) vs Fridman (0/9, 7/7), Gutierrez-Rodrigues 2014 qPCR vs TRF/Flow-FISH, Klionsky 2021 LC3-II/bafilomycin A1 flux clamps, and 16S simplex + cage/tank replication units.",
+        "solution": "Because SenMayo overlaps 7/9 gingival inflammation genes (0/9 in Fridman, 0/7 arrest markers), bulk qPCR T/S shows low TRF agreement (R^2 0.20-0.35, CV 16%, 40% sub-10th-percentile sensitivity), static LC3-II rises under both induction and blocked lysosomal turnover (requiring paired +/- bafilomycin A1 flux clamps), and 16S lies on a compositional simplex confounded by cohousing coprophagy, single uncalibrated marker shifts cannot establish hallmark causality.",
+        "lesson_ids": [
+          "geroscience-24"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-005 primary-source remediation, negative-control specificity and assay-denominator practice with authored variants developed with substantial AI assistance on 2026-12-02; all portfolio counts, evidence-depth summaries, weekly hours and counterfactual figures are synthetic; no external problem, code or dataset imported (labs/settlement-005-longevity-coverage.csv is vendored locally from the owner's synthetic settlement-005 hub allocation)."
+        ]
+      },
+      "options": [
+        "Single uncalibrated readouts cannot establish hallmark rescue: SenMayo shares `7/9` (`77.78%`) inflammatory genes (`0/9` in Fridman, `0/7` canonical arrest markers), bulk qPCR `T/S` has low TRF agreement (`R^2 = 0.20–0.35`, `16%` CV, `40%` short-tail sensitivity), static `LC3-II` requires paired `+/-` bafilomycin A1 lysosomal-flux clamps (`Klionsky et al., 2021`), and `16S` requires `qMP` load normalization with cage/tank-level replication.",
+        "An elevated SenMayo score in inflamed gingival tissue proves cellular senescence independently of cell-cycle arrest markers because SenMayo includes all seven canonical `CDKN1A`/`CDKN2A`/`TP53` arrest genes.",
+        "Increased static `LC3-II` protein abundance alone proves accelerated autophagic degradation without needing bafilomycin A1 clamping or orthogonal tandem-LC3 assays.",
+        "Bulk peripheral-blood qPCR `T/S` ratios match Southern-blot TRF and shortest-tail `STELA`/`TeSLA` accuracy with zero sensitivity to leukocyte composition shifts."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "geroscience-24:pruning-fragility-and-epigenetic-cap",
+      "type": "single_choice",
+      "prompt": "How did portfolio pruning (`20 → 14` repositories) interact with primary-source citation remediation in `settlement-005-longevity-coverage.csv`, and why does `epigenetic_alterations` remain `thin_evidence_flag = true` despite having `3` non-educational links across `3` repositories?",
+      "points": 1,
+      "objective_ids": [
+        "geroscience-24-objective-1",
+        "geroscience-24-objective-2"
+      ],
+      "feedback": {
+        "hint": "Check what retiring senescence-module-score and senolytic-likeness-screen exposed, how 0/12 E0-only and 0/12 single-repo were closed, and why highest_research_evidence_depth for epigenetic_alterations stays E1_in_vitro_or_correlative.",
+        "solution": "Pruning 6 repositories exposed potential single-repo fragility and specificity-guard loss in cellular_senescence and chronic_inflammation; live PubMed dossiers plus regen-workbench negative-control and denominator audits closed 0/12 E0-only and 0/12 single-repo hallmarks (all empirical links owner_review_status='pending'), while epigenetic_alterations remains hard-capped at E1_in_vitro_or_correlative (so thin_evidence_flag=true) because methylation clocks do not establish functional rejuvenation.",
+        "lesson_ids": [
+          "geroscience-24"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-005 primary-source remediation, negative-control specificity and assay-denominator practice with authored variants developed with substantial AI assistance on 2026-12-02; all portfolio counts, evidence-depth summaries, weekly hours and counterfactual figures are synthetic; no external problem, code or dataset imported (labs/settlement-005-longevity-coverage.csv is vendored locally from the owner's synthetic settlement-005 hub allocation)."
+        ]
+      },
+      "options": [
+        "Retiring `senescence-module-score` and `senolytic-likeness-screen` risked single-repo fragility and specificity-guard loss in `cellular_senescence` and `chronic_inflammation`; live PubMed dossiers (`owner_review_status: \"pending\"`) plus offline negative-control and denominator audits closed `0/12` `E0`-only and `0/12` single-repo hallmarks, while `epigenetic_alterations` stays `thin_evidence_flag = true` because all `3` links are hard-capped at `E1_in_vitro_or_correlative` (*clocks ≠ rejuvenation*).",
+        "Because `epigenetic_alterations` reached `3` non-educational links across `3` repositories, it automatically cleared `thin_evidence_flag` and promoted to `E4_human_or_lifespan`.",
+        "Retiring 6 repositories dropped `cellular_senescence` and `chronic_inflammation` to `0` non-educational repositories, leaving `10/12` research coverage in `settlement-005`.",
+        "Live NCBI PubMed XML receipts immediately convert every empirical dossier entry to `owner_review_status = \"reviewed_with_claim_limits\"` and rewrite `curated_evidence.csv` grades to `E4`."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "geroscience-24:governance-receipts-and-claim-boundaries",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately reflect the provenance, `owner_review_status`, and non-overclaiming boundaries of `settlement-005-longevity-coverage.csv`? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "geroscience-24-objective-1",
+        "geroscience-24-objective-2",
+        "geroscience-24-objective-3"
+      ],
+      "feedback": {
+        "hint": "Verify 0/12 E4, 0 owner_reviewed_link_count (33 unique pending vs 34 row-summed), needs_reading verdicts (Gomes 2013 NMN / Epitalon row 57), constitutive-mTERT oncogenesis controls, and untouched frozen Phase-2 operations-contribution.json.",
+        "solution": "0/12 hallmarks claim E4_human_or_lifespan and 0 links are owner-reviewed (33 unique pending vs 34 row-summed because the SenMayo/Fridman negative-control link tags both cellular_senescence and chronic_inflammation); live PubMed receipts verify record provenance without replacing human full-text review or modifying curated_evidence.csv (including Gomes 2013 NMN no muscle-strength gain and Epitalon row 57 PMID:14501183 mismatch); AAV9-mTERT sits beside constitutive-mTERT oncogenesis controls; and frozen Phase-2 examples/settlement-005/operations-contribution.json remains byte-untouched.",
+        "lesson_ids": [
+          "geroscience-24"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-005 primary-source remediation, negative-control specificity and assay-denominator practice with authored variants developed with substantial AI assistance on 2026-12-02; all portfolio counts, evidence-depth summaries, weekly hours and counterfactual figures are synthetic; no external problem, code or dataset imported (labs/settlement-005-longevity-coverage.csv is vendored locally from the owner's synthetic settlement-005 hub allocation)."
+        ]
+      },
+      "options": [
+        "`0/12` hallmarks claim `E4_human_or_lifespan`, and `owner_reviewed_link_count == 0` across all 12 rows (`33` unique `pending` links across `38` unique links; `34` when summed across rows because the SenMayo/Fridman negative-control link tags both `cellular_senescence` and `chronic_inflammation`).",
+        "Machine-fetched NCBI PubMed HTTP-200 XML SHA-256 receipts (`42` PMIDs + `PMC4076149`) verify citation-record provenance—not scientific validity or owner approval—and leave unmodified `curated_evidence.csv` withheld at `E0` (documenting Gomes 2013 NMN's zero muscle-strength gain and Epitalon row 57's `PMID:14501183` mismatch).",
+        "Murine viral `AAV9-mTERT` gene therapy (`Bernardes de Jesus 2012`, `E3_in_vivo_model`—not Epitalon and not an oral compound) is explicitly paired with constitutive-mTERT oncogenesis negative controls (`Artandi 2002`, `Gonzalez-Suarez 2001`).",
+        "Closing `0/12` `E0`-only and `0/12` single-repo hallmarks with `42` live PubMed receipts proves human clinical efficacy (`E4`), completes human scientific review, and authorizes clinical anti-aging protocols.",
+        "Counterfactual `R0` longevity automation (`48.44% → 57.81%`, `+24` h/wk, `108` h/wk `S3` floor) changes zero `evidence_depth` grades, and frozen Phase-2 `examples/settlement-005/operations-contribution.json` remains byte-untouched."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
     }
   ]
 }

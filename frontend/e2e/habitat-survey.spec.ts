@@ -136,6 +136,17 @@ const lessons = [
       "labs/settlement-004-counterfactual-cap-inc.csv",
     ],
   },
+  {
+    id: `${courseId}-20`,
+    title:
+      "Portfolio consolidation (20 → 14 repos), targeted 3-site fleet relief, unified workshop spares & compound microgrid stress",
+    evidence: "within_active_14_repo_adjusted_surplus",
+    resources: [
+      "labs/settlement-005-site-summary.csv",
+      "labs/settlement-005-counterfactual-cap-inc.csv",
+      "labs/settlement-005-energy-thermal-overlay.csv",
+    ],
+  },
 ];
 
 function monitorApiWrites(page: Page) {
@@ -177,7 +188,7 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
     }),
   ).toBeVisible();
   await expect(
-    page.getByText("19 available lessons", { exact: true }),
+    page.getByText("20 available lessons", { exact: true }),
   ).toBeVisible();
 
   await page.goto("/");
@@ -294,6 +305,19 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
         resource === "labs/settlement-004-counterfactual-cap-inc.csv"
       ) {
         expect(csvText).toContain("post_cap_inc_with_fleet_relief");
+        expect(csvText).toContain("PORTFOLIO_TOTAL");
+      } else if (resource === "labs/settlement-005-site-summary.csv") {
+        expect(csvText).toContain("within_active_14_repo_adjusted_surplus");
+        expect(csvText).toContain("deep-space-ship");
+      } else if (
+        resource === "labs/settlement-005-counterfactual-cap-inc.csv"
+      ) {
+        expect(csvText).toContain("post_cap_inc_targeted_fleet_relief");
+        expect(csvText).toContain("PORTFOLIO_TOTAL");
+      } else if (
+        resource === "labs/settlement-005-energy-thermal-overlay.csv"
+      ) {
+        expect(csvText).toContain("florida_compound_midday_base_kwh_d");
         expect(csvText).toContain("PORTFOLIO_TOTAL");
       } else {
         expect(csvText).toContain("synthetic-original");

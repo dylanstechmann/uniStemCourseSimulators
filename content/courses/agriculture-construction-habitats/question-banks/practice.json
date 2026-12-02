@@ -4057,6 +4057,314 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "agriculture-construction-habitats-20:targeted-relief-charging-savings",
+      "type": "numeric",
+      "prompt": "In `settlement-005-counterfactual-cap-inc.csv` and `settlement-005-energy-thermal-overlay.csv`, full 8-site relief adds `588` kWh/wk of Pocket Pal charging capacity (`600.76002 → 1188.76002` kWh/wk), whereas targeted 3-site relief (`moon-subsurface`, `mars-subsurface`, `orbital-station`) adds only `210` kWh/wk (`600.76002 → 810.76002` kWh/wk) while achieving the exact same `219.5` h/wk crew relief (`0` overflow, `151` h/wk `S3` floor). What percentage of added capacity charging does targeted relief save (`(588 − 210) / 588 × 100`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-20-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract targeted added capacity charging (210 kWh/wk) from full 8-site added capacity charging (588 kWh/wk) to get 378 kWh/wk saved, divide by 588, and multiply by 100.",
+        "solution": "(588 - 210) / 588 × 100 = 378 / 588 × 100 = 64.285714% (about 64.29%, saving 189 h/wk / 378 kWh/wk of unused humanoid capacity while clearing all 3 saturated sites to the exact 151 h/wk S3 floor).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-20"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-005 portfolio consolidation, targeted 3-site fleet relief and energy-thermal overlay practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, counterfactual scenarios, overlay figures and answers are synthetic; no external problem, code or dataset imported (labs/settlement-005-site-summary.csv, labs/settlement-005-counterfactual-cap-inc.csv and labs/settlement-005-energy-thermal-overlay.csv are vendored locally from the owner's synthetic settlement-005 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 64.285714,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-005-counterfactual-cap-inc.csv` and `settlement-005-energy-thermal-overlay.csv`, `PORTFOLIO_TOTAL` allocated Pocket Pal charging is `597` kWh/wk under `post_cap_inc_targeted_fleet_relief` and `693` kWh/wk under `post_cap_inc_full_fleet_relief` (both freeing `219.5` crew h/wk). How many kWh/wk of allocated Pocket Pal charging does targeted relief save (`693 − 597`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 96,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract targeted allocated charging (597 kWh/wk) from full-relief allocated charging (693 kWh/wk).",
+              "solution": "693 - 597 = 96 kWh/wk (13.714286 kWh/d) of allocated charging saved with 0 lost crew relief.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-20"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-20:florida-compound-midday-share",
+      "type": "numeric",
+      "prompt": "In `settlement-005-energy-thermal-overlay.csv`, `earth-surface-rural-florida` records wet-season curtailed midday solar of `78` kWh/d and a 5-repo compound campus midday base load of `31.351548` kWh/d (`0` added Pocket Pal units under targeted relief). What percentage of wet-season curtailed solar does this base compound load consume (`31.351548 / 78 × 100`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-20-objective-2"
+      ],
+      "feedback": {
+        "hint": "Divide the Florida base compound midday load (31.351548 kWh/d) by wet-season curtailed solar (78 kWh/d) and multiply by 100.",
+        "solution": "31.351548 / 78 × 100 = 40.194292% (about 40.19%, leaving 46.648452 kWh/d of wet-season curtailed headroom).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-20"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-005 portfolio consolidation, targeted 3-site fleet relief and energy-thermal overlay practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, counterfactual scenarios, overlay figures and answers are synthetic; no external problem, code or dataset imported (labs/settlement-005-site-summary.csv, labs/settlement-005-counterfactual-cap-inc.csv and labs/settlement-005-energy-thermal-overlay.csv are vendored locally from the owner's synthetic settlement-005 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 40.194292,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-005-energy-thermal-overlay.csv`, adding `+1` Pocket Pal unit in Florida raises the 5-repo compound campus midday load to `43.351548` kWh/d against wet-season curtailed solar of `78` kWh/d. What percentage of wet-season curtailed solar does that `+1` Pocket Pal compound load consume (`43.351548 / 78 × 100`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 55.578908,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide 43.351548 kWh/d by 78 kWh/d and multiply by 100.",
+              "solution": "43.351548 / 78 × 100 = 55.578908% (about 55.58%, trimming wet-season headroom from 46.648452 to 34.648452 kWh/d even though Florida never saturates in same-fleet).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-20"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-20:deep-space-thermal-delta",
+      "type": "numeric",
+      "prompt": "In `settlement-005-energy-thermal-overlay.csv`, propagating retired bio-lab electrical demand read-only onto `deep-space-ship` lowers Ledger 1 primary thermal load from `15.651524` kW (`v2`) to `15.360326` kW (`14-repo`). By how many kilowatts (`15.651524 − 15.360326`) does the primary thermal load decrease? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-20-objective-2"
+      ],
+      "feedback": {
+        "hint": "Subtract the 14-repo primary thermal load (15.360326 kW) from the frozen v2 primary thermal load (15.651524 kW).",
+        "solution": "15.651524 - 15.360326 = 0.291198 kW (matching 6.98875 kWh/d / 24 h/d removed from orbital-station bio-lab electrical demand, while augmented +L4 50 K margin stays negative at -1.337461 kW and physical_flight_ready remains false).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-20"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-005 portfolio consolidation, targeted 3-site fleet relief and energy-thermal overlay practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, counterfactual scenarios, overlay figures and answers are synthetic; no external problem, code or dataset imported (labs/settlement-005-site-summary.csv, labs/settlement-005-counterfactual-cap-inc.csv and labs/settlement-005-energy-thermal-overlay.csv are vendored locally from the owner's synthetic settlement-005 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.291198,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-005-energy-thermal-overlay.csv`, `deep-space-ship` Ledger 2 daily water throughput moves from `186.4817` L/d (`v2`) to `185.9625` L/d (`14-repo`). By how many liters per day (`186.4817 − 185.9625`) does daily water throughput decrease? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.5192,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract 185.9625 L/d from 186.4817 L/d.",
+              "solution": "186.4817 - 185.9625 = 0.5192 L/d; tanked water endurance rises slightly from 257.397911 to 258.116556 days, while overall transit endurance remains O2-limited at 238.095238 days.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-20"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-20:fabrication-bay-displacement",
+      "type": "numeric",
+      "prompt": "In `settlement-005-counterfactual-cap-inc.csv`, `PORTFOLIO_TOTAL` `fabrication_bay_allocated_hours` is `77.652354` h/wk under `post_cap_inc_targeted_fleet_relief` and drops to `29.652354` h/wk under `post_cap_inc_full_fleet_relief` without freeing a single extra crew hour (`219.5` vs `219.5` h/wk). How many weekly fabrication-bay hours are unnecessarily displaced onto humanoids by full 8-site relief (`77.652354 − 29.652354`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-20-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract full-relief fabrication_bay_allocated_hours (29.652354 h/wk) from targeted-relief fabrication_bay_allocated_hours (77.652354 h/wk).",
+        "solution": "77.652354 - 29.652354 = 48 h/wk displaced from fabrication_bay to humanoid across the 5 unsaturated sites, adding 96 kWh/wk of allocated charging for +0 extra crew relief.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-20"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-005 portfolio consolidation, targeted 3-site fleet relief and energy-thermal overlay practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, counterfactual scenarios, overlay figures and answers are synthetic; no external problem, code or dataset imported (labs/settlement-005-site-summary.csv, labs/settlement-005-counterfactual-cap-inc.csv and labs/settlement-005-energy-thermal-overlay.csv are vendored locally from the owner's synthetic settlement-005 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 48,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-005-counterfactual-cap-inc.csv`, `PORTFOLIO_TOTAL` `crew_hours` under `post_cap_inc_same_fleet` is `174.819993` h/wk while the irreducible `S3_crew_judgement_only` floor is `151` h/wk. How many `<= S2` crew overflow hours per week remain across the 3 saturated sites (`moon-subsurface`, `mars-subsurface`, `orbital-station`) before targeted relief (`174.819993 − 151`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 23.819993,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract the 151 h/wk irreducible S3 floor from 174.819993 h/wk total crew hours (or sum 5.794997 + 2.524996 + 15.5).",
+              "solution": "174.819993 - 151 = 23.819993 h/wk (5.794997 on moon-subsurface + 2.524996 on mars-subsurface + 15.5 on orbital-station), which targeted 3-site relief clears completely to 0.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-20"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-20:dual-crosscheck-and-targeted-relief",
+      "type": "single_choice",
+      "prompt": "How do the dual `settlement-002` baseline crosscheck in `settlement-005-site-summary.csv` and the four-scenario replay in `settlement-005-counterfactual-cap-inc.csv` behave after consolidating the active portfolio from 20 to 14 repositories?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-20-objective-1",
+        "agriculture-construction-habitats-20-objective-2"
+      ],
+      "feedback": {
+        "hint": "Compare frozen vs adjusted 14-repo settlement-002 columns and compare post_cap_inc_targeted_fleet_relief (+105 h/wk) against post_cap_inc_full_fleet_relief (+294 h/wk).",
+        "solution": "Without modifying frozen settlement-002, adding back retired organoid-phenotyping robot demand clears all 7/7 modeled baseline sites under settlement_002_adjusted_14_repo_status; meanwhile targeted 3-site relief (+105 h/wk / +210 kWh/wk on moon-subsurface, mars-subsurface and orbital-station) clears 0 <= S2 overflow to hit the exact 151 h/wk S3 floor while saving 64.29% (378 kWh/wk) of added capacity charging and avoiding 48 h/wk of fabrication-bay displacement.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-20"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-005 portfolio consolidation, targeted 3-site fleet relief and energy-thermal overlay practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, counterfactual scenarios, overlay figures and answers are synthetic; no external problem, code or dataset imported (labs/settlement-005-site-summary.csv, labs/settlement-005-counterfactual-cap-inc.csv and labs/settlement-005-energy-thermal-overlay.csv are vendored locally from the owner's synthetic settlement-005 hub artifacts)."
+        ]
+      },
+      "options": [
+        "Without mutating frozen `settlement-002`, adding back retired `organoid-phenotyping` robot demand clears `7/7` modeled baseline sites under `within_active_14_repo_adjusted_surplus`; targeted 3-site relief (`+105` h/wk / `+210` kWh/wk on `moon-subsurface`, `mars-subsurface`, `orbital-station`) clears `0` overflow to hit the `151` h/wk `S3` floor while saving `64.29%` of added capacity charging (`378` kWh/wk) and avoiding `48` h/wk of `fabrication_bay → humanoid` displacement.",
+        "Consolidating to 14 repositories rewrites `examples/settlement-002/*` in place and requires full 8-site relief (`+294` h/wk) to clear saturation on `earth-surface-rural-florida` and `deep-space-ship`.",
+        "Targeted 3-site relief leaves `orbital-station` saturated with `10.3125` h/wk of `<= S2` overflow, whereas full 8-site relief eliminates the `151` h/wk `S3_crew_judgement_only` floor.",
+        "Dual `settlement-002` crosscheck applies to all 9 sites including `earth-surface-rural-florida` and `deep-space-ship`, leaving 4 of 9 sites above adjusted surplus."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-20:consolidation-and-overlay-boundaries",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately state the accounting and non-readiness boundaries of the `settlement-005` consolidation, targeted fleet-relief and energy-thermal overlay tables? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-20-objective-1",
+        "agriculture-construction-habitats-20-objective-2",
+        "agriculture-construction-habitats-20-objective-3"
+      ],
+      "feedback": {
+        "hint": "Check PORTFOLIO_TOTAL blank columns in settlement-005-energy-thermal-overlay.csv, the R0 boundary flags in settlement-005-counterfactual-cap-inc.csv, and deep-space-ship Ledger 1/2/4 non-readiness statements.",
+        "solution": "PORTFOLIO_TOTAL sums Pocket Pal charging only and never sums incompatible site electrical/solar/thermal ledgers; deep-space-ship 14-repo Ledger 1/2/4 deltas keep frozen deep-space-ship-ledgers-v2.json unmodified with physical_flight_ready=false, habitability_assessed=false and O2-limited 238.095238 d endurance; targeted relief adds 0 Pocket Pal units in Florida and deep-space-ship (0 W extra transit heat); and all hardware/counterfactuals remain R0 simulation-only with BG-001..015 UNRESOLVED, G0-G7 not_met and sustainability=not_assessed.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-20"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-005 portfolio consolidation, targeted 3-site fleet relief and energy-thermal overlay practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, counterfactual scenarios, overlay figures and answers are synthetic; no external problem, code or dataset imported (labs/settlement-005-site-summary.csv, labs/settlement-005-counterfactual-cap-inc.csv and labs/settlement-005-energy-thermal-overlay.csv are vendored locally from the owner's synthetic settlement-005 hub artifacts)."
+        ]
+      },
+      "options": [
+        "In `settlement-005-energy-thermal-overlay.csv`, `PORTFOLIO_TOTAL` sums Pocket Pal charging columns only and deliberately leaves site-specific electrical, solar, workshop and thermal-radiator columns blank because incompatible site envelopes must never be summed.",
+        "The 14-repo `deep-space-ship` Ledger 1/2/4 sensitivity delta leaves frozen `deep-space-ship-ledgers-v2.json` unmodified, keeps augmented `+L4` `50 K` radiator margin negative (`−1.337461` kW) and overall endurance O2-limited (`238.095238` d), and retains `physical_flight_ready=false` and `habitability_assessed=false`.",
+        "Because `earth-surface-rural-florida` (`17.5/28` h/wk) and `deep-space-ship` (`18/21` h/wk) do not saturate in `post_cap_inc_same_fleet`, targeted 3-site relief adds `0` Pocket Pal units at both sites—keeping Florida midday compound demand at `31.351548` kWh/d (`40.19%` of wet curtailed) and adding `0 W` extra transit heat.",
+        "Clearing `7/7` dual `settlement-002` adjusted surpluses and hitting `0` `<= S2` overflow resolves `BG-001..015`, meets lifecycle gates `G0`–`G7`, and authorizes physical Pocket Pal and workshop deployment.",
+        "Every counterfactual row stays `counterfactual_simulation_only=true`, `readiness=R0`, `physical_operation_authorized=false`, `sterile_fluid_path=false`, `BG-001..015 UNRESOLVED`, `sustainability=not_assessed`, and rows share scenario templates rather than forming independent replicates."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
     }
   ]
 }
