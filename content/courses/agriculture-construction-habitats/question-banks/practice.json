@@ -4670,6 +4670,312 @@
           "Original settlement-006 radiator/O₂ closure, 6-habitat electrical bus, stationary-first Allocator v4 and Florida storm-resilience practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, closure trade metrics, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-006-site-summary.csv, labs/settlement-006-closure-trade-summary.csv, labs/settlement-006-energy-thermal-overlay.csv and labs/settlement-006-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-006 hub artifacts)."
         ]
       }
+    },
+    {
+      "id": "agriculture-construction-habitats-22:ppa-o2-closure-law",
+      "type": "numeric",
+      "prompt": "Under the exact Sabatier-pyrolysis O₂ closure law `r_O2 = 1 / (2 - alpha)` where a Plasma Pyrolysis Assembly (PPA, `2 CH4 -> C2H2 + 3 H2`) recovers `alpha = 0.75 * f_PPA` of Sabatier methane hydrogen with `0 kg` solid carbon, compute the maximum O₂ recovery percentage `r_O2` (%) at full PPA (`f_PPA = 100%`, `alpha = 0.75`): `1 / (2 - 0.75) * 100`. Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-22-objective-1"
+      ],
+      "feedback": {
+        "hint": "Substitute alpha = 0.75 into 1 / (2 - alpha) and multiply by 100.",
+        "solution": "1 / (2 - 0.75) * 100 = 1 / 1.25 * 100 = 80.0%: full PPA caps O2 closure strictly at 80.0% (0 kg solid C, 6.561641 kg/d C2H2 vented), above which PPA is stoichiometrically infeasible.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-22"
+        ],
+        "misconception_ids": []
+      },
+      "solution_spec": {
+        "answer": 80.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `labs/settlement-007-closure-trade-summary.csv`, partial PPA (`f_PPA = 19.195581%`, `alpha = 14.396686%`) closes the water-matched `53.878348%` O₂ breakeven with `0 kg` solid carbon and `217.110784 kg` incremental dry mass at `50 K` over `258.116556 d`, compared with `+252.268603 kg` for the `50%` O₂ tank-only alternative. Compute the net dry-mass saving in kg (`252.268603 - 217.110784`). Enter the number only.",
+            "solution_spec": {
+              "answer": 35.157819,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "dimensions": null,
+              "significant_figures": null
+            },
+            "feedback": {
+              "hint": "Subtract partial PPA dry mass (217.110784 kg) from tank-only dry mass (252.268603 kg).",
+              "solution": "252.268603 - 217.110784 = 35.157819 kg dry mass saved at 50 K over 258.116556 d (breakeven 222.143728 d), whereas Mode A pyrolysis (276.331137 kg) and Mode B Bosch (859.640976 kg) are heavier.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-22"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-007 post-Sabatier >50% O₂ closure (PPA/Bosch), hourly Moon/Mars transient bus storage and Florida 3-day storm / 30-day nutrient inventory practice with authored variants developed with substantial AI assistance on 2026-12-03; all closure trade metrics, transient dispatch masses, storm trajectories and answers are synthetic; no external problem, code or dataset imported (labs/settlement-007-site-summary.csv, labs/settlement-007-closure-trade-summary.csv and labs/settlement-007-energy-thermal-overlay.csv are vendored byte-exact from the owner's synthetic settlement-007 hub Phase 3 allocation)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-22:solid-carbon-and-non-co2-makeup",
+      "type": "numeric",
+      "prompt": "In `labs/settlement-007-closure-trade-summary.csv` at the `83.095825%` pure chemical CO₂ ceiling (`regime_c2_co2_stoich_ceiling_83p10pct`, where PPA is stoichiometrically infeasible), Mode A Sabatier + `CH4` pyrolysis deposits `901.572941 kg/180 d` solid carbon while Mode B standalone Bosch deposits `1131.818699 kg/180 d`. Compute the additional 180-day solid carbon deposit of Mode B over Mode A in kg (`1131.818699 - 901.572941`). Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-22-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract Mode A solid carbon (901.572941 kg) from Mode B Bosch solid carbon (1131.818699 kg).",
+        "solution": "1131.818699 - 901.572941 = 230.245758 kg/180 d additional solid carbon under Mode B standalone Bosch at the 83.095825% CO2 ceiling.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-22"
+        ],
+        "misconception_ids": []
+      },
+      "solution_spec": {
+        "answer": 230.245758,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `labs/settlement-007-closure-trade-summary.csv`, reaching `85.0%` O₂ recovery (`17.136 kg/d`) exceeds the `83.095825%` pure chemical CO₂ stoichiometric ceiling (`16.752118 kg/d`). Compute the minimum required non-CO₂ O₂ makeup rate in kg/d (`17.136 - 16.752118`). Enter the number only.",
+            "solution_spec": {
+              "answer": 0.383882,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "dimensions": null,
+              "significant_figures": null
+            },
+            "feedback": {
+              "hint": "Subtract the maximum CO2-derived O2 (16.752118 kg/d) from the 85% target (17.136 kg/d).",
+              "solution": "17.136 - 16.752118 = 0.383882 kg/d minimum non-CO2 O2 makeup (0.432250 kg/d H2O eq), while coupled transit endurance remains capped at 258.116556 d unless water recovery exceeds 75%.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-22"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-007 post-Sabatier >50% O₂ closure (PPA/Bosch), hourly Moon/Mars transient bus storage and Florida 3-day storm / 30-day nutrient inventory practice with authored variants developed with substantial AI assistance on 2026-12-03; all closure trade metrics, transient dispatch masses, storm trajectories and answers are synthetic; no external problem, code or dataset imported (labs/settlement-007-site-summary.csv, labs/settlement-007-closure-trade-summary.csv and labs/settlement-007-energy-thermal-overlay.csv are vendored byte-exact from the owner's synthetic settlement-007 hub Phase 3 allocation)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-22:transient-bus-li-ion-reduction",
+      "type": "numeric",
+      "prompt": "In `labs/settlement-007-closure-trade-summary.csv` (`transient_bus_storage_study`, `708 h` lunar synodic cycle), steady `43 kWe` fission + a `48 h` scram failover battery requires `14225.861431 kg` Li-ion compared with the `settlement-006` static pure-PV benchmark of `104915.722958 kg`. Compute the Li-ion mass reduction percentage (`(1 - 14225.861431 / 104915.722958) * 100`). Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-22-objective-2"
+      ],
+      "feedback": {
+        "hint": "Compute (1 - 14225.861431 / 104915.722958) * 100.",
+        "solution": "(1 - 14225.861431 / 104915.722958) * 100 = 86.440677% (~86.44%) Li-ion mass reduction on moon-subsurface (while Mars 43 kWe + 48 h scram at 14223.269069 kg cuts 74.999999% = 75.00% below static 56.89 t).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-22"
+        ],
+        "misconception_ids": []
+      },
+      "solution_spec": {
+        "answer": 86.440677,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `labs/settlement-007-closure-trade-summary.csv` (`transient_bus_storage_study`, `720 h` Martian dust-storm cycle), hybrid `30 kWe` base fission + daytime PV requires `19228.7194 kg` Li-ion compared with the `settlement-006` static pure-PV benchmark of `56893.07352 kg`. Compute the Li-ion mass reduction percentage (`(1 - 19228.7194 / 56893.07352) * 100`). Enter the number only.",
+            "solution_spec": {
+              "answer": 66.202003,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "dimensions": null,
+              "significant_figures": null
+            },
+            "feedback": {
+              "hint": "Compute (1 - 19228.7194 / 56893.07352) * 100.",
+              "solution": "(1 - 19228.7194 / 56893.07352) * 100 = 66.202003% (~66.20%) Li-ion mass reduction on mars-subsurface (hybrid 20-30 kWe base fission spans 39.53%-66.20% on Mars and 41.43%-67.26% on Moon).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-22"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-007 post-Sabatier >50% O₂ closure (PPA/Bosch), hourly Moon/Mars transient bus storage and Florida 3-day storm / 30-day nutrient inventory practice with authored variants developed with substantial AI assistance on 2026-12-03; all closure trade metrics, transient dispatch masses, storm trajectories and answers are synthetic; no external problem, code or dataset imported (labs/settlement-007-site-summary.csv, labs/settlement-007-closure-trade-summary.csv and labs/settlement-007-energy-thermal-overlay.csv are vendored byte-exact from the owner's synthetic settlement-007 hub Phase 3 allocation)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-22:florida-multiday-storm-and-prefill",
+      "type": "numeric",
+      "prompt": "In the `rural-florida-agriculture` 3-day consecutive storm study under severe Day-2 `0.25x` squall cloud attenuation (`12:00-19:00`), both standalone `135 kWh` and `140 kWh` battery packs shed `52.386762 kWh` of critical load, whereas pairing a hybrid `25 kW` generator at the declared `0.3 L/kWh` fuel rate holds `0 kWh` critical shed. Compute the illustrative Day-2 generator fuel consumed in liters (`52.386762 * 0.3`). Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-22-objective-2"
+      ],
+      "feedback": {
+        "hint": "Multiply the 52.386762 kWh Day-2 squall energy gap by 0.3 L/kWh.",
+        "solution": "52.386762 * 0.3 = 15.716029 L (~15.72 L) Day-2 generator fuel holds 0 kWh critical shed under 0.25x squall attenuation (electrical_design_claim_allowed=false).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-22"
+        ],
+        "misconception_ids": []
+      },
+      "solution_spec": {
+        "answer": 15.716029,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In the same `rural-florida-agriculture` 3-day storm sequence (where Day 1 carries a `3 h` evening makeup-water outage `1140..1320` causing `54 L` cumulative drawdown against a `40 L` reserve floor in the `1200 L` tank), compute the minimum Day-1 water pre-fill volume in liters required to keep tank stock at or above the `40 L` reserve floor across all 3 days on `140 kWh` or hybrid `25 kW` (`54 + 40`). Enter the number only.",
+            "solution_spec": {
+              "answer": 94,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "dimensions": null,
+              "significant_figures": null
+            },
+            "feedback": {
+              "hint": "Add the 54 L cumulative drawdown and the 40 L reserve floor.",
+              "solution": "54 + 40 = 94 L (7.8333% of the 1200 L tank) protects the 40 L reserve across all 72 h, while >= 54 L (4.5%) eliminates 3-day water shortfall.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-22"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-007 post-Sabatier >50% O₂ closure (PPA/Bosch), hourly Moon/Mars transient bus storage and Florida 3-day storm / 30-day nutrient inventory practice with authored variants developed with substantial AI assistance on 2026-12-03; all closure trade metrics, transient dispatch masses, storm trajectories and answers are synthetic; no external problem, code or dataset imported (labs/settlement-007-site-summary.csv, labs/settlement-007-closure-trade-summary.csv and labs/settlement-007-energy-thermal-overlay.csv are vendored byte-exact from the owner's synthetic settlement-007 hub Phase 3 allocation)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-22:ppa-ceiling-and-transient-storage-physics",
+      "type": "single_choice",
+      "prompt": "Which interpretation accurately reflects both the `settlement-007` deep-space O₂ closure trade and the hourly Moon/Mars transient storage + Florida 3-day storm results?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-22-objective-1",
+        "agriculture-construction-habitats-22-objective-2"
+      ],
+      "options": [
+        "Partial `19.195581%` PPA hits water-matched `53.878348%` O₂ with `0 kg` solid C and beats tank-only (`217.11` vs `252.27 kg`), full PPA caps strictly at `80.0%` (`alpha = 75%`; infeasible at `83.10%` and `85%`), twilight/ramp transitions raise pure-PV Moon/Mars Li-ion `+10.22%`/`+13.83%` above static estimates while hybrid `20–30 kWe` or steady `43 kWe` fission + `48 h` scram (`14.23 t`) slashes battery mass, and Florida Day-2's `7 h` outage lifts `C_min` to `135.421655 kWh` (`135 kWh` fails by `0.379489 kWh` while `140 kWh` passes `6/6`).",
+        "Full PPA reaches `85.0%` O₂ closure with `0 kg` solid carbon and `0 kg/d` non-CO₂ makeup while pushing coupled transit endurance past `400 d` at `75%` water recovery.",
+        "Running real hourly `shared_bus.dispatch()` reduces pure-PV Li-ion mass on Moon and Mars below the `settlement-006` static estimates, making fission unnecessary.",
+        "Because a standalone `135 kWh` Florida pack cleared `settlement-006`'s single-day `134.54 kWh` floor, it also clears all 6 nominal cases in the 3-day consecutive storm sequence with `0 kWh` shed and `0 L` water pre-fill."
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check PPA's 80.0% ceiling, the +10.22%/+13.83% hourly ramp penalty on pure PV, and Day-2's 135.421655 kWh C_min.",
+        "solution": "Option 1 accurately states all four verified settlement-007 physics findings across PPA stoichiometry, Moon/Mars transient dispatch, and Florida 3-day consecutive storm carry.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-007 post-Sabatier >50% O₂ closure (PPA/Bosch), hourly Moon/Mars transient bus storage and Florida 3-day storm / 30-day nutrient inventory practice with authored variants developed with substantial AI assistance on 2026-12-03; all closure trade metrics, transient dispatch masses, storm trajectories and answers are synthetic; no external problem, code or dataset imported (labs/settlement-007-site-summary.csv, labs/settlement-007-closure-trade-summary.csv and labs/settlement-007-energy-thermal-overlay.csv are vendored byte-exact from the owner's synthetic settlement-007 hub Phase 3 allocation)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-22:closure-transient-and-non-readiness-boundaries",
+      "type": "multiple_select",
+      "prompt": "Select EVERY statement that correctly respects the `settlement-007` physical-closure, transient-storage, non-aggregation, Florida procurement and non-readiness boundaries.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-22-objective-3"
+      ],
+      "options": [
+        "Every one of the `62` rows in `settlement-007-closure-trade-summary.csv` stamps `physical_flight_ready=false`, `habitability_assessed=false`, `sustainability=not_assessed` and `gates_status=BG-001..015 UNRESOLVED`, and pushing O₂ closure past `53.878348%` cannot extend coupled transit endurance past `258.116556 d` unless water recovery exceeds `75%`.",
+        "In `rural-florida-agriculture`'s 3-day storm and 30-day closed-loop `(ROP, S)` study (`54` trajectories: `0` stockouts for Salt A; `3` stockouts for Salt B at `d = 1 kg/d, L = 14 d`), every output remains strictly illustrative procurement/simulation bookkeeping with `agronomic_ready=false`, `nutrient_dosing_recommendation_allowed=false`, `inventory_logistics_only=true` and `electrical_design_claim_allowed=false`.",
+        "On `PORTFOLIO_TOTAL` in `settlement-007-energy-thermal-overlay.csv`, only Pocket Pal charging columns are summed across the portfolio (`600.76/810.76/1188.76 kWh/wk`, `378` targeted cap savings, `65/6/102` vs legacy `standard`), while incompatible site electrical, transient-storage, solar and deep-space pyrolysis/Bosch columns stay blank.",
+        "Closing Moon (`708 h`) and Mars (`720 h`) transient storage with `43 kWe` fission comparisons and clearing `6/6` Florida 3-day cases with a `140 kWh` pack resolves `BG-001..015`, authorizes reactor/microgrid installation, and sets `physical_flight_ready=true` and `agronomic_ready=true`.",
+        "Stationary-first `Allocator v5` (`283` units, `722.902354 h/wk`, `80.652354 h/wk` `fabrication_bay` invariant) remains `R0` / simulation-only (`physical_operation_authorized=false`, `sterile_fluid_path=false`), rows are not independent physical replicates, and frozen Phase-2 `examples/settlement-007/operations-contribution.json` remains byte-untouched."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Every closure trade, transient storage simulation, storm carry sequence, and 30-day inventory simulation keeps all non-readiness and non-aggregation invariants active.",
+        "solution": "Options 1, 2, 3 and 5 state the verified settlement-007 boundaries; option 4 falsely claims synthetic sizing resolves BG-001..015 or establishes flight, nuclear, electrical or agronomic readiness.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-007 post-Sabatier >50% O₂ closure (PPA/Bosch), hourly Moon/Mars transient bus storage and Florida 3-day storm / 30-day nutrient inventory practice with authored variants developed with substantial AI assistance on 2026-12-03; all closure trade metrics, transient dispatch masses, storm trajectories and answers are synthetic; no external problem, code or dataset imported (labs/settlement-007-site-summary.csv, labs/settlement-007-closure-trade-summary.csv and labs/settlement-007-energy-thermal-overlay.csv are vendored byte-exact from the owner's synthetic settlement-007 hub Phase 3 allocation)."
+        ]
+      }
     }
   ]
 }

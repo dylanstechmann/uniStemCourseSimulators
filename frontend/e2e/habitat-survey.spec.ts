@@ -159,6 +159,17 @@ const lessons = [
       "labs/settlement-006-counterfactual-cap-inc.csv",
     ],
   },
+  {
+    id: `${courseId}-22`,
+    title:
+      "Post-Sabatier >50% O₂ closure (PPA/Bosch r_O2 = 1/(2 − α)) & transient multi-day Lunar/Mars/Florida outage storage",
+    evidence: "19.195581%",
+    resources: [
+      "labs/settlement-007-site-summary.csv",
+      "labs/settlement-007-closure-trade-summary.csv",
+      "labs/settlement-007-energy-thermal-overlay.csv",
+    ],
+  },
 ];
 
 function monitorApiWrites(page: Page) {
@@ -200,7 +211,7 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
     }),
   ).toBeVisible();
   await expect(
-    page.getByText("21 available lessons", { exact: true }),
+    page.getByText("22 available lessons", { exact: true }),
   ).toBeVisible();
 
   await page.goto("/");
@@ -348,6 +359,17 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
         expect(csvText).toContain(
           "charging_saved_vs_legacy_standard_kwh_per_week",
         );
+        expect(csvText).toContain("PORTFOLIO_TOTAL");
+      } else if (resource === "labs/settlement-007-site-summary.csv") {
+        expect(csvText).toContain("prefer_non_humanoid_stationary_first");
+        expect(csvText).toContain("deep-space-ship");
+      } else if (resource === "labs/settlement-007-closure-trade-summary.csv") {
+        expect(csvText).toContain("deep_space_o2_pyrolysis_bosch_trade");
+        expect(csvText).toContain("transient_bus_storage_study");
+      } else if (
+        resource === "labs/settlement-007-energy-thermal-overlay.csv"
+      ) {
+        expect(csvText).toContain("transient_pure_pv_li_ion_mass_kg");
         expect(csvText).toContain("PORTFOLIO_TOTAL");
       } else {
         expect(csvText).toContain("synthetic-original");

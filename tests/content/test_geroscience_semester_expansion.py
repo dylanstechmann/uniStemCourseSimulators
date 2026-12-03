@@ -163,14 +163,14 @@ def test_lineage_mixture_domains_background_and_nonidentifiable_equal_detection(
 
 
 def test_geroscience_delivery_source_chronology_and_access_boundaries():
-    assert len(NEW) == 10 and MANIFEST["version"] == "0.11.0"
+    assert len(NEW) == 10 and MANIFEST["version"] == "0.12.0"
     assert (
         MANIFEST["maturity"] == "partial"
         and MANIFEST["review"]["status"] == "unreviewed"
     )
     repository = ContentRepository(ROOT / "content")
     ids = [x for w in MANIFEST["duration"]["weeks"] for x in w["lesson_ids"]]
-    assert len(ids) == len(set(ids)) == 27
+    assert len(ids) == len(set(ids)) == 28
     for n in range(18, 22):
         lesson = repository.lesson("geroscience", f"geroscience-{n}")
         assert len(lesson.markdown.split()) >= 700

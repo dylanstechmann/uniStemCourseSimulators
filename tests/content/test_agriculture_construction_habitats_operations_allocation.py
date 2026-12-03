@@ -98,7 +98,7 @@ def load_csv(rel_path: str) -> list[dict[str, str]]:
 
 
 def test_manifest_version_history_lesson_18_and_assessment() -> None:
-    assert MANIFEST["version"] == "0.14.0"
+    assert MANIFEST["version"] == "0.15.0"
     assert [entry["version"] for entry in MANIFEST["history"]] == [
         "0.1.0",
         "0.2.0",
@@ -116,16 +116,17 @@ def test_manifest_version_history_lesson_18_and_assessment() -> None:
         "0.12.0",
         "0.13.0",
         "0.14.0",
+        "0.15.0",
     ]
-    assert "operations allocation" in MANIFEST["history"][-4]["summary"].lower()
-    assert "sustainability" in MANIFEST["history"][-4]["summary"].lower()
+    assert "operations allocation" in MANIFEST["history"][-5]["summary"].lower()
+    assert "sustainability" in MANIFEST["history"][-5]["summary"].lower()
     for rel_path in (
         SITE_SUMMARY_RESOURCE,
         HUMANOID_GAPS_RESOURCE,
         TASK_ASSIGNMENTS_RESOURCE,
     ):
         assert rel_path in MANIFEST["learner_resources"]
-    assert len(MANIFEST["learner_resources"]) == 24
+    assert len(MANIFEST["learner_resources"]) == 27
     assert all((COURSE / path).is_file() for path in MANIFEST["learner_resources"])
 
     lesson = next(
@@ -168,8 +169,8 @@ def test_manifest_version_history_lesson_18_and_assessment() -> None:
     assert week["assessment_ids"] == [f"{CID}-18-practice"]
 
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.14.0." in syllabus
-    assert "126 items worth 147 practice points and 63 cards" in syllabus
+    assert "Version: 0.15.0." in syllabus
+    assert "132 items worth 154 practice points and 66 cards" in syllabus
     assert "operations allocation and humanoid skill-gap" in syllabus.lower()
 
 
@@ -382,7 +383,7 @@ def test_reading_lab_resources_source_map_and_registry() -> None:
     assert "#/course/geroscience/lesson/geroscience-22" in rendered
 
     mapping = json.loads((COURSE / "source-map.json").read_text(encoding="utf-8"))
-    assert len(mapping["modules"]) == 15
+    assert len(mapping["modules"]) == 16
     entry = next(item for item in mapping["modules"] if item["module_id"] == f"{CID}-module-12")
     assert entry["original_content"] is True
     assert entry["relationship"] == "original-instruction-with-link-only-references-and-comparators"

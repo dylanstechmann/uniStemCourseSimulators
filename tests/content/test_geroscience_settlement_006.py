@@ -121,15 +121,15 @@ def load_coverage_rows() -> list[dict[str, str]]:
 
 
 def test_manifest_version_schedule_lesson_25_and_archived_snapshots() -> None:
-    assert MANIFEST["version"] == "0.11.0"
+    assert MANIFEST["version"] == "0.12.0"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
-    assert MANIFEST["history"][-1]["version"] == "0.11.0"
-    assert "adjudication" in MANIFEST["history"][-1]["summary"].lower()
+    assert MANIFEST["history"][-2]["version"] == "0.11.0"
+    assert "adjudication" in MANIFEST["history"][-2]["summary"].lower()
     assert COVERAGE_RESOURCE in MANIFEST["learner_resources"]
-    assert len(MANIFEST["learner_resources"]) == 7
+    assert len(MANIFEST["learner_resources"]) == 9
     assert all((COURSE / path).is_file() for path in MANIFEST["learner_resources"])
 
     weeks = MANIFEST["duration"]["weeks"]
@@ -173,8 +173,8 @@ def test_manifest_version_schedule_lesson_25_and_archived_snapshots() -> None:
     }
 
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.11.0." in syllabus
-    assert "27 lessons, 129 public practice items, 96 retrieval cards" in syllabus
+    assert "Version: 0.12.0." in syllabus
+    assert "28 lessons, 135 public practice items, 99 retrieval cards" in syllabus
     assert "settlement-006-longevity-coverage.csv" in syllabus
 
     # Archived 0.7.0, 0.8.0, 0.9.0 and 0.10.0 snapshots MUST all be preserved.
