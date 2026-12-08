@@ -22,7 +22,7 @@ With planetary ground conduction identically zero (`0` W), steady-state heat rej
 
 $$A_{\text{req}} = \frac{Q_{\text{load}}}{\varepsilon \sigma (T_r^4 - T_{\text{sink}}^4)}$$
 
-Using CODATA exact $\sigma = 5.670374419 \times 10^{-8}\ \text{W}/(\text{m}^2\cdot\text{K}^4)$, declared emissivity $\varepsilon = 0.85$, radiator temperature $T_r = 290.0\ \text{K}$ ($16.85^\circ\text{C}$), and baseline load $Q_{\text{load}} = 15.651524\ \text{kW}$ ($13.251524\ \text{kW}$ orbital-station electrical demand plus $2.4\ \text{kW}$ metabolic heat for 24 residents):
+Using CODATA exact $\sigma = 5.670\,374\,419 \times 10^{-8}\ \text{W}/(\text{m}^2\cdot\text{K}^4)$, declared emissivity $\varepsilon = 0.85$, radiator temperature $T_r = 290.0\ \text{K}$ ($16.85^\circ\text{C}$), and baseline load $Q_{\text{load}} = 15.651524\ \text{kW}$ ($13.251524\ \text{kW}$ orbital-station electrical demand plus $2.4\ \text{kW}$ metabolic heat for 24 residents):
 
 | Sink case (`T_sink`) | Required radiator area (`m^2`) | Area vs `50.0 K` baseline | Fits `50.0 m^2` nominal panel? |
 | --- | ---: | ---: | --- |

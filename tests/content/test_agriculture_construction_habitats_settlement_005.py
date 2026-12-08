@@ -294,7 +294,6 @@ def test_vendored_csv_pins_and_independent_settlement_005_replay() -> None:
     assert sat_same == ["moon-subsurface", "mars-subsurface", "orbital-station"]
     assert sat_targeted == []
 
-    pt_base = by_scen["baseline_r0"]["PORTFOLIO_TOTAL"]
     pt_same = by_scen["post_cap_inc_same_fleet"]["PORTFOLIO_TOTAL"]
     pt_targ = by_scen["post_cap_inc_targeted_fleet_relief"]["PORTFOLIO_TOTAL"]
     pt_full = by_scen["post_cap_inc_full_fleet_relief"]["PORTFOLIO_TOTAL"]
