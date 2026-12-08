@@ -285,7 +285,7 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
       const csv = article.locator(
         `a[href="/api/v1/courses/${courseId}/resources/${resource}"]`,
       );
-      await expect(csv).toBeVisible();
+      await expect(csv.first()).toBeVisible();
       const response = await page.request.get(
         `/api/v1/courses/${courseId}/resources/${resource}`,
       );
