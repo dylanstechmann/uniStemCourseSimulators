@@ -29,6 +29,13 @@ const lessons = [
     evidence: "2025 correction",
   },
   {
+    id: `${courseId}-23`,
+    title:
+      "Crop lineage-by-environment evidence: from molecular and phenotypic observations to bounded yield and resource-use claims",
+    evidence: "claim ladder",
+    resources: ["labs/crop-lineage-environment.csv"],
+  },
+  {
     id: `${courseId}-5`,
     title:
       "Conceptual load paths, work breakdown and construction dependencies",
@@ -211,7 +218,7 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
     }),
   ).toBeVisible();
   await expect(
-    page.getByText("22 available lessons", { exact: true }),
+    page.getByText("23 available lessons", { exact: true }),
   ).toBeVisible();
 
   await page.goto("/");
@@ -371,6 +378,9 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
       ) {
         expect(csvText).toContain("transient_pure_pv_li_ion_mass_kg");
         expect(csvText).toContain("PORTFOLIO_TOTAL");
+      } else if (resource === "labs/crop-lineage-environment.csv") {
+        expect(csvText).toContain("carrier_A");
+        expect(csvText).toContain("E1_cool_22c_400ppm");
       } else {
         expect(csvText).toContain("synthetic-original");
       }

@@ -7116,3 +7116,60 @@ Full root, backend and frontend validation was completed after the Statics 0.9.0
 | `git diff --check` | PASS. |
 
 These are agent-run consistency checks, not independent scientific, engineering, coverage or owner review. Docker/Compose/PostgreSQL and the application server remain unavailable, so no Playwright E2E run was attempted and no browser coverage is claimed. No unexpected file changes appeared beyond the two formatting edits and the one-line lint fix; the pre-existing Study Tools work and `.local/` were preserved byte-identically, and no stage, commit, push or tag occurred.
+
+## Agriculture/habitat 0.16.0 crop lineage-by-environment evidence (2026-12-08)
+
+The Agriculture, Construction and Closed-Loop Habitats package moves from 0.15.0 to 0.16.0. It adds lesson 23, `modules/18-crop-lineage-by-environment-evidence.md`, immediately after lesson 4 in block 4, plus `labs/crop-lineage-environment.csv` (eight synthetic rows, 966 bytes, SHA-256 `ece2b801b145fc1cf262d97b85af3cd307bda3ccac1da1a2f2406e3183aa875a`) and lab worksheet `labs/crop-lineage-environment-lab.md`. Four objectives, six formative items (four numeric with authored `alternate-1` variants, one single choice, one multiple select, seven points), three retrieval cards, a seven-point practice assessment, a learner-resource entry and a source-map note were added. The lesson separates marker and phenotype observations from yield and resource-use claims on a claim ladder, computes descriptive cool/warm means (39.0/41.75 g/plant), lineage contrasts (L1 −4, L2 +11, L3 −5, L4 +9), the C>A>B>D to B>D>C>A rank crossover, both marker contrasts (+8.0 cool, −6.5 warm) and water/nitrogen intensity per measured yield (143.5897/165.2695 L/kg; 30.1282/31.7964 g N/kg), and records that one observation per cell supports no standard error, interval, p-value or mixed model. GDD/suitability mapping, yield-gap decomposition, true GxE, field validation and nutrient dosing remain deferred. Four MIT OCW 1.74 pages are link-only. The pre-existing diffusion Study Tools changes in `frontend/src/studyTools.ts`, `frontend/src/studyTools.test.ts` and `docs/ASSESSMENT_AND_STUDY_TOOLS.md`, the diffusion hunk in this report and `.local/` were preserved; `frontend/src`, lockfiles, `implementation_plan.md` and `HANDOFF_STATICS_0.8.0.md` were not edited.
+
+| Actual command/check | Result |
+| --- | --- |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B tools/validate_content.py` | PASS: **33 courses, 753 lessons, 4,469 questions, 2,538 cards, 201 cases; zero errors and zero explicit limitation/depth warnings**. |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m pytest -q -p no:cacheprovider` on the new lineage suite, package suite and all eleven prior agriculture suites | PASS: **87 passed in ~94 s**. The new `test_agriculture_construction_habitats_lineage_environment.py` independently recomputes every mean, contrast, rank and intensity and pins all 24 prior CSVs plus the new file. |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m pytest -q -p no:cacheprovider` on lesson-links, learner-number-format, package-line-ending, course-plan and cell-biology gap checks | PASS: **44 passed** (link checks took 274 s). |
+| `.venv/bin/python -B -m pytest -q -p no:cacheprovider tests/content/test_agriculture_construction_habitats_review_snapshot.py` | PASS: **1 passed**; the test reads the current snapshot and its 0.16.0 archive copy and asserts their bytes are identical. |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B tools/objective_coverage.py > docs/COURSE_GAP_REPORT.md`; `... tools/assessment_candidates.py --write docs/ASSESSMENT_CANDIDATE_REPORT.md`; both `--check` commands | Regenerated; agriculture row **23 lessons, 70 objectives, 138 items, 69 cards**; both checks PASS. |
+| `.venv/bin/ruff check` on the thirteen touched focused test modules; `git diff --check` | Both PASS. |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B tools/course_package_digest.py --course-id agriculture-construction-habitats` | Version **0.16.0**; **67 files, 1,079,056 bytes**; archive SHA-256 `513dbd96102b3f65a51b8242b93d8d022909f0db45a4c1cf82e1ada4c6669cbb`; manifest SHA-256 `207171e380c6f36d39e8209ec1077307c6ffe82debf606da217d3753ec309bc0`. |
+
+The Agriculture package itself moves from 22 lessons, 66 objectives, 132 items, 76 numeric answers, 154 points, 66 cards and 27 resources to 23 lessons, 70 objectives, 138 items, 80 numeric answers, 161 points, 69 cards and 28 resources. The repository inventory moves to 753 lessons, 4,469 questions and 2,538 cards. The E2E habitat spec was updated statically to 23 lessons, with lesson 23 inserted after lesson 4 and a CSV branch asserting `carrier_A` and `E1_cool_22c_400ppm`; Docker and the application server remain unavailable, so no Playwright run is claimed. These are agent-run structural and arithmetic checks, not field, agronomic or statistical review, and no stage, commit, push or tag occurred; the local full-validation wave is appended below.
+
+## Agriculture/habitat 0.16.0 local full-validation wave (2026-12-08)
+
+The 0.16.0 delivery was revalidated locally end to end after the review fixes. The full root suite ran in six bounded shards, logged at `/tmp/crop-full-shard-1.log` through `/tmp/crop-full-shard-6.log`, totaling **5,088 passed, 1 skipped and 0 failed** (shard 6 first hit a direct-`pytest` collection exit 2 because `tools` was not importable, then passed on a `python -m pytest` rerun). Legacy, security, both ruff checks, backend, frontend install/lint/test/build and the built-bundle scan followed as separate capped runs; every stage passed and every log and status file is under `/tmp` as `crop-gate-*`.
+
+| Actual command/check | Result |
+| --- | --- |
+| `npm run test:legacy` | PASS: **7 passed** in 82 ms (`/tmp/crop-gate-legacy.log`). |
+| `.venv/bin/python -B tools/check_security.py` | PASS: 2,405 source files, **0 findings** (`/tmp/crop-gate-security.log`). |
+| `.venv/bin/ruff check backend tools tests` | PASS (`/tmp/crop-gate-ruff-root.log`). |
+| `../.venv/bin/python -B -m pytest -q` (backend) | PASS: **9,489 passed, 7 skipped**, one Starlette/httpx deprecation warning, 181 s (`/tmp/crop-gate-pytest.log`). |
+| `../.venv/bin/ruff check .` (backend) | PASS (`/tmp/crop-gate-ruff-backend.log`). |
+| `npm ci` (frontend) | PASS, 150 s; esbuild postinstall approval warning only (`/tmp/crop-gate-npm-ci.log`). |
+| `npm run lint` (frontend) | PASS: ESLint and Prettier clean, 18 s (`/tmp/crop-gate-lint.log`). |
+| `npm test` (frontend) | PASS: **22 files / 151 tests**, 49 s (`/tmp/crop-gate-frontend-test.log`). |
+| `npm run build` (frontend) | PASS: `tsc -b && vite build`, 37 s, existing large-chunk advisory (`/tmp/crop-gate-build.log`). |
+| `.venv/bin/python -B tools/check_security.py --bundle frontend/dist` | PASS: dist inspected, **0 marker findings** (`/tmp/crop-gate-security-bundle.log`). |
+| `git diff --check` | PASS. |
+
+These are agent-run consistency checks, not independent scientific, engineering, coverage or owner review. Docker/Compose/PostgreSQL and the application server remain unavailable, so Playwright E2E remains pending remote CI and no browser coverage is claimed. The working tree matched the pre-wave status exactly and no stage, commit, push or tag occurred.
+
+## Validation-only gate evidence (2026-12-08)
+
+This is an evidence index for the local checks summarized in the preceding section; no tracked file was edited during the wave beyond this report.
+
+| Gate | Outcome | Log |
+| --- | --- | --- |
+| Root suite, six bounded shards | **5,088 passed, 1 skipped, 0 failed**; every shard exit 0 | `/tmp/crop-full-shard-1.log` through `/tmp/crop-full-shard-6.log` |
+| Legacy root tests | **7 passed** | `/tmp/crop-gate-legacy.log` |
+| Source security scan | **0 findings** in 2,405 files | `/tmp/crop-gate-security.log` |
+| Root ruff | Clean | `/tmp/crop-gate-ruff-root.log` |
+| Backend pytest | **9,489 passed, 7 skipped**; one deprecation warning | `/tmp/crop-gate-pytest.log` |
+| Backend ruff | Clean | `/tmp/crop-gate-ruff-backend.log` |
+| Frontend install | `npm ci` passed | `/tmp/crop-gate-npm-ci.log` |
+| Frontend lint | ESLint and Prettier clean | `/tmp/crop-gate-lint.log` |
+| Frontend tests | **22 files, 151 tests passed** | `/tmp/crop-gate-frontend-test.log` |
+| Frontend build | Passed; existing large-chunk advisory | `/tmp/crop-gate-build.log` |
+| Bundle security scan | **0 marker findings** in `frontend/dist` | `/tmp/crop-gate-security-bundle.log` |
+| `git diff --check` | Clean | — |
+
+All status files are `/tmp/crop-gate-*.status` and every recorded status is `0`. Docker/Compose/PostgreSQL and the application server were unavailable, so Playwright E2E remains pending remote CI and no browser coverage is claimed. These remain agent-run checks, not independent scientific, engineering, coverage or owner review, and no stage, commit, push or tag occurred.

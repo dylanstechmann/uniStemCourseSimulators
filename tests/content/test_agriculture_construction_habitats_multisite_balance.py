@@ -136,7 +136,7 @@ def fmt_modules(val: int | None) -> str:
 
 
 def test_manifest_version_history_lesson_and_assessment() -> None:
-    assert MANIFEST["version"] == "0.15.0"
+    assert MANIFEST["version"] == "0.16.0"
     assert [entry["version"] for entry in MANIFEST["history"]] == [
         "0.1.0",
         "0.2.0",
@@ -155,12 +155,13 @@ def test_manifest_version_history_lesson_and_assessment() -> None:
         "0.13.0",
         "0.14.0",
         "0.15.0",
+        "0.16.0",
     ]
-    assert "multi-site settlement bottlenecks" in MANIFEST["history"][-6]["summary"].lower()
-    assert "sustainability" in MANIFEST["history"][-6]["summary"].lower()
+    assert "multi-site settlement bottlenecks" in MANIFEST["history"][-7]["summary"].lower()
+    assert "sustainability" in MANIFEST["history"][-7]["summary"].lower()
     assert SUMMARY_RESOURCE in MANIFEST["learner_resources"]
     assert BALANCE_RESOURCE in MANIFEST["learner_resources"]
-    assert len(MANIFEST["learner_resources"]) == 27
+    assert len(MANIFEST["learner_resources"]) == 28
     assert all((COURSE / path).is_file() for path in MANIFEST["learner_resources"])
 
     lesson = next(
@@ -203,8 +204,8 @@ def test_manifest_version_history_lesson_and_assessment() -> None:
     assert week["assessment_ids"] == [f"{CID}-17-practice"]
 
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.15.0." in syllabus
-    assert "132 items worth 154 practice points and 66 cards" in syllabus
+    assert "Version: 0.16.0." in syllabus
+    assert "138 items worth 161 practice points and 69 cards" in syllabus
     assert "multi-site settlement bottlenecks" in syllabus.lower()
 
 
@@ -394,7 +395,7 @@ def test_resources_are_served_byte_for_byte_and_links_resolve() -> None:
     assert f"#/course/{CID}/lesson/{CID}-15" in lesson
 
     crosswalk = (COURSE / "scope-crosswalk.md").read_text(encoding="utf-8")
-    assert "version 0.15.0" in crosswalk
+    assert "version 0.16.0" in crosswalk
     assert "Multi-site settlement bottlenecks" in crosswalk
     assert "deep-space-ship" in crosswalk
 

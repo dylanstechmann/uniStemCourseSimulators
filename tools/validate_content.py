@@ -1564,6 +1564,30 @@ def validate_course(
                     source_map_path,
                     report,
                 )
+                if "lesson_ids" in entry:
+                    entry_lesson_ids = entry["lesson_ids"]
+                    if (
+                        not isinstance(entry_lesson_ids, list)
+                        or not entry_lesson_ids
+                        or any(
+                            not isinstance(value, str) or not value
+                            for value in entry_lesson_ids
+                        )
+                        or entry.get("lesson_id") not in entry_lesson_ids
+                    ):
+                        report.error(
+                            "source-map",
+                            source_map_path,
+                            "Optional lesson_ids must be a nonempty string array containing lesson_id.",
+                        )
+                    else:
+                        check_refs(
+                            entry_lesson_ids,
+                            lesson_ids,
+                            "lesson",
+                            source_map_path,
+                            report,
+                        )
                 if (
                     not entry.get("license")
                     or not entry.get("relationship")

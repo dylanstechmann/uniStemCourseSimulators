@@ -4976,6 +4976,311 @@
           "Original settlement-007 post-Sabatier >50% O₂ closure (PPA/Bosch), hourly Moon/Mars transient bus storage and Florida 3-day storm / 30-day nutrient inventory practice with authored variants developed with substantial AI assistance on 2026-12-03; all closure trade metrics, transient dispatch masses, storm trajectories and answers are synthetic; no external problem, code or dataset imported (labs/settlement-007-site-summary.csv, labs/settlement-007-closure-trade-summary.csv and labs/settlement-007-energy-thermal-overlay.csv are vendored byte-exact from the owner's synthetic settlement-007 hub Phase 3 allocation)."
         ]
       }
+    },
+    {
+      "id": "agriculture-construction-habitats-23:warm-environment-mean-yield",
+      "type": "numeric",
+      "prompt": "In `labs/crop-lineage-environment.csv`, compute the warm-environment (`E2_warm_28c_700ppm`) mean yield across L1 to L4 in g/plant: `(38 + 47 + 39 + 43) / 4`. Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-23-objective-2"
+      ],
+      "feedback": {
+        "hint": "Sum the four warm yields and divide by four.",
+        "solution": "(38 + 47 + 39 + 43) / 4 = 167 / 4 = 41.75 g/plant. The mean is descriptive and one observation per cell supplies no standard error.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-23"
+        ],
+        "misconception_ids": []
+      },
+      "solution_spec": {
+        "answer": 41.75,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In the same table, compute the mean of the four lineage warm-minus-cool yield contrasts in g/plant: `((-4) + 11 + (-5) + 9) / 4`. Enter the number only.",
+            "solution_spec": {
+              "answer": 2.75,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "dimensions": null,
+              "significant_figures": null
+            },
+            "feedback": {
+              "hint": "Use the four lineage differences (warm yield minus cool yield), then divide by four.",
+              "solution": "((-4) + 11 + (-5) + 9) / 4 = 11 / 4 = 2.75 g/plant, which matches the difference of the two environment means.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-23"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original crop lineage-by-environment evidence practice with authored variants developed with substantial AI assistance on 2026-12-08 (0.16.0); every lineage, environment, observation and answer is synthetic; no external problem, code or dataset imported (labs/crop-lineage-environment.csv is an original synthetic file)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-23:warm-water-intensity-change",
+      "type": "numeric",
+      "prompt": "Cool mean water use is 5.6 L/plant at mean yield 39.0 g/plant; warm values are 6.9 L/plant at 41.75 g/plant. Compute the warm-versus-cool water-intensity change in percent: `((6.9 / 41.75) - (5.6 / 39.0)) / (5.6 / 39.0) * 100`. Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-23-objective-3"
+      ],
+      "feedback": {
+        "hint": "Convert both groups to L/kg, take the difference, then divide by the cool intensity.",
+        "solution": "((6.9 / 41.75) - (5.6 / 39.0)) / (5.6 / 39.0) * 100 = +15.0984% (165.2695 versus 143.5897 L/kg), a descriptive group ratio.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-23"
+        ],
+        "misconception_ids": []
+      },
+      "solution_spec": {
+        "answer": 15.0984,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Cool mean nitrogen is 1.175 g/plant at mean yield 39.0 g/plant; warm values are 1.3275 g/plant at 41.75 g/plant. Compute the warm-versus-cool nitrogen-intensity change in percent: `((1.3275 / 41.75) - (1.175 / 39.0)) / (1.175 / 39.0) * 100`. Enter the number only.",
+            "solution_spec": {
+              "answer": 5.537,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "dimensions": null,
+              "significant_figures": null
+            },
+            "feedback": {
+              "hint": "Convert both groups to g N/kg, take the difference, then divide by the cool intensity.",
+              "solution": "((1.3275 / 41.75) - (1.175 / 39.0)) / (1.175 / 39.0) * 100 = +5.5370% (31.7964 versus 30.1282 g N/kg).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-23"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original crop lineage-by-environment evidence practice with authored variants developed with substantial AI assistance on 2026-12-08 (0.16.0); every lineage, environment, observation and answer is synthetic; no external problem, code or dataset imported (labs/crop-lineage-environment.csv is an original synthetic file)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-23:marker-warm-yield-contrast",
+      "type": "numeric",
+      "prompt": "In the warm environment, compute the `carrier_A` minus `carrier_B` marker contrast in mean yield in g/plant: `mean(38, 39) - mean(47, 43)`. Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-23-objective-1"
+      ],
+      "feedback": {
+        "hint": "Average the two carrier_A yields, average the two carrier_B yields, then subtract.",
+        "solution": "mean(38, 39) - mean(47, 43) = 38.5 - 45.0 = -6.5 g/plant; in cool the same contrast is +8.0, so its sign reverses.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-23"
+        ],
+        "misconception_ids": []
+      },
+      "solution_spec": {
+        "answer": -6.5,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In the cool environment, compute the `carrier_A` minus `carrier_B` marker contrast in mean yield in g/plant: `mean(42, 44) - mean(36, 34)`. Enter the number only.",
+            "solution_spec": {
+              "answer": 8.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "dimensions": null,
+              "significant_figures": null
+            },
+            "feedback": {
+              "hint": "Average the two carrier_A yields, average the two carrier_B yields, then subtract.",
+              "solution": "mean(42, 44) - mean(36, 34) = 43.0 - 35.0 = +8.0 g/plant; in warm the same contrast is -6.5, so its sign reverses.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-23"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original crop lineage-by-environment evidence practice with authored variants developed with substantial AI assistance on 2026-12-08 (0.16.0); every lineage, environment, observation and answer is synthetic; no external problem, code or dataset imported (labs/crop-lineage-environment.csv is an original synthetic file)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-23:l2-nitrogen-intensity-reduction",
+      "type": "numeric",
+      "prompt": "For L2, cool is 1.15 g N at 36.0 g yield and warm is 1.30 g N at 47.0 g yield. Compute the L2 nitrogen-intensity reduction from cool to warm in g N/kg yield: `1.15 / 36.0 * 1000 - 1.30 / 47.0 * 1000`. Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-23-objective-3"
+      ],
+      "feedback": {
+        "hint": "Convert each row to g N/kg, then subtract the warm intensity from the cool intensity.",
+        "solution": "1.15 / 36.0 * 1000 - 1.30 / 47.0 * 1000 = 31.9444 - 27.6596 = 4.2849 g N/kg reduction for L2, while the group mean rises.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-23"
+        ],
+        "misconception_ids": []
+      },
+      "solution_spec": {
+        "answer": 4.2849,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For the same L2 rows, compute the water-intensity reduction from cool to warm in L/kg yield: `5.8 / 36.0 * 1000 - 6.8 / 47.0 * 1000`. Enter the number only.",
+            "solution_spec": {
+              "answer": 16.4303,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "dimensions": null,
+              "significant_figures": null
+            },
+            "feedback": {
+              "hint": "Convert each row to L/kg, then subtract the warm intensity from the cool intensity.",
+              "solution": "5.8 / 36.0 * 1000 - 6.8 / 47.0 * 1000 = 161.1111 - 144.6809 = 16.4303 L/kg reduction for L2.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-23"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original crop lineage-by-environment evidence practice with authored variants developed with substantial AI assistance on 2026-12-08 (0.16.0); every lineage, environment, observation and answer is synthetic; no external problem, code or dataset imported (labs/crop-lineage-environment.csv is an original synthetic file)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-23:lineage-rank-crossover",
+      "type": "single_choice",
+      "prompt": "Which statement correctly describes the rank behavior in `labs/crop-lineage-environment.csv`?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-23-objective-2"
+      ],
+      "options": [
+        "Lineage C ranks first in cool and fourth in warm while lineage B ranks third in cool and first in warm, so one mean hides the crossover.",
+        "The `carrier_A` lineages are superior in both environments, so a pooled ranking is safe.",
+        "The pooled overall mean orders the lineages correctly at both environments.",
+        "A falls from second in cool to fourth in warm only because its water use is lower."
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Rank both environments separately and locate C, B and A.",
+        "solution": "Cool is C>A>B>D and warm is B>D>C>A; C and B swap ends and A falls from second to fourth, so the pooled mean conceals the crossover.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original crop lineage-by-environment evidence practice with authored variants developed with substantial AI assistance on 2026-12-08 (0.16.0); every lineage, environment, observation and answer is synthetic; no external problem, code or dataset imported (labs/crop-lineage-environment.csv is an original synthetic file)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-23:lineage-environment-boundaries",
+      "type": "multiple_select",
+      "prompt": "Select EVERY statement that correctly respects the evidence boundaries of `labs/crop-lineage-environment.csv`.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-23-objective-4",
+        "agriculture-construction-habitats-23-objective-1"
+      ],
+      "options": [
+        "With one observation per lineage-environment cell, the lesson reports descriptive means and ratios without standard errors, intervals, p-values or a mixed model.",
+        "The marker class is a lineage-level label and was not remeasured as an independent replicate in either environment.",
+        "Water and nitrogen intensities divide by measured yield and carry L/kg and g/kg units, with group ratios reported descriptively.",
+        "The higher warm mean proves that field warming will raise yield.",
+        "The eight rows are eight independent field trials."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the design (one observation per cell), the marker label and the intensity denominator.",
+        "solution": "Options 1, 2 and 3 are correct: the design is descriptive, the marker is a shallow lineage label, and intensities use measured yield with explicit units. The warm mean is not a field forecast, and the eight rows are not eight independent trials.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original crop lineage-by-environment evidence practice with authored variants developed with substantial AI assistance on 2026-12-08 (0.16.0); every lineage, environment, observation and answer is synthetic; no external problem, code or dataset imported (labs/crop-lineage-environment.csv is an original synthetic file)."
+        ]
+      }
     }
   ]
 }

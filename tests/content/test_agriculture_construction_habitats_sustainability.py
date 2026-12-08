@@ -111,11 +111,11 @@ def replay(rows):
 
 
 def test_manifest_version_history_lessons_and_assessments():
-    assert MANIFEST["version"] == "0.15.0"
-    assert MANIFEST["history"][-1]["version"] == "0.15.0"
-    assert "twenty-two-route" in MANIFEST["description"]
-    assert "twenty-two-route" in MANIFEST["limitations"][0]
-    assert "sustainability" in MANIFEST["history"][-1]["summary"].lower()
+    assert MANIFEST["version"] == "0.16.0"
+    assert MANIFEST["history"][-1]["version"] == "0.16.0"
+    assert "twenty-three-route" in MANIFEST["description"]
+    assert "twenty-three-route" in MANIFEST["limitations"][0]
+    assert "sustainability" in MANIFEST["history"][-2]["summary"].lower()
     assert RESOURCE in MANIFEST["learner_resources"]
     assert all((COURSE / path).is_file() for path in MANIFEST["learner_resources"])
 
@@ -142,10 +142,10 @@ def test_manifest_version_history_lessons_and_assessments():
     assert set(week["assessment_ids"]) == {f"{CID}-10-practice", f"{CID}-11-practice", f"{CID}-12-practice", f"{CID}-13-practice"}
 
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.15.0." in syllabus
-    assert "twenty-two lesson routes in sixteen thematic blocks" in syllabus
-    assert "group the twenty-two routes" in syllabus
-    assert "132 items worth 154 practice points and 66 cards" in syllabus
+    assert "Version: 0.16.0." in syllabus
+    assert "twenty-three lesson routes in sixteen thematic blocks" in syllabus
+    assert "group the twenty-three routes" in syllabus
+    assert "138 items worth 161 practice points and 69 cards" in syllabus
     assert "sustainability" in syllabus.lower()
 
 
@@ -256,17 +256,17 @@ def test_resource_is_served_byte_for_byte_and_source_map_is_link_only():
     assert aerial["mapped_courses"] == [CID] and aerial["mapped_modules"] == [f"{CID}-module-7", f"{CID}-module-12", f"{CID}-module-13", f"{CID}-module-14", f"{CID}-module-15", f"{CID}-module-16"]
     assert any("no source prose" in text for text in entry["modifications"])
     crosswalk = (COURSE / "scope-crosswalk.md").read_text(encoding="utf-8")
-    assert "version 0.15.0" in crosswalk
+    assert "version 0.16.0" in crosswalk
     assert "Coupled sustainability and resource reserves" in crosswalk
     assert "Passing ledgers are not sustainability evidence" in crosswalk
-    assert "twenty-two-route" in crosswalk
+    assert "twenty-three-route" in crosswalk
     assert "aerial-workload-study" in crosswalk
     cross_lab = (COURSE / "labs/cross-ledger-reconciliation.md").read_text(encoding="utf-8")
     assert "gap-cluster-01" in cross_lab and "gap-spread-01" in cross_lab
     assert "eligible_inert_custody_receipt" in cross_lab and "acknowledged_in_simulation" in cross_lab
-    assert len([lesson for module in MANIFEST["modules"] for lesson in module["lessons"]]) == 22
-    assert len(BANK) == 132 and sum(q["points"] for q in BANK.values()) == 154 and len(CARDS) == 66
-    assert sum(1 for q in BANK.values() if q["type"] == "numeric") == 76
+    assert len([lesson for module in MANIFEST["modules"] for lesson in module["lessons"]]) == 23
+    assert len(BANK) == 138 and sum(q["points"] for q in BANK.values()) == 161 and len(CARDS) == 69
+    assert sum(1 for q in BANK.values() if q["type"] == "numeric") == 80
 
 
 def test_objectives_cards_and_grader_keys_are_consistent():

@@ -1,6 +1,6 @@
 """Agriculture/habitat survey: independent keys, source links, synthetic ledgers and honest boundaries.
 
-All 40 numeric answers are recomputed here from displayed inputs, independently of the
+All 80 numeric answers are recomputed here from displayed inputs, independently of the
 question-bank formulas. CSV residuals are also recomputed row by row. These are
 agent-run structural/arithmetic checks, not scientific, engineering or owner review.
 """
@@ -124,25 +124,29 @@ NUMERIC_KEYS = {
     "22:solid-carbon-and-non-co2-makeup": (1131.818699 - 901.572941, 901.572941),
     "22:transient-bus-li-ion-reduction": ((1 - 14225.861431 / 104915.722958) * 100, 14.225861),
     "22:florida-multiday-storm-and-prefill": (52.386762 * 0.3, 52.386762),
+    "23:warm-environment-mean-yield": (41.75, 39.0),
+    "23:warm-water-intensity-change": (15.0984, 143.5897),
+    "23:marker-warm-yield-contrast": (-6.5, 6.5),
+    "23:l2-nitrogen-intensity-reduction": (4.2849, 31.7964),
 }
 
 
 def test_structure_assessment_and_generated_schemas():
-    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.15.0", "partial", "unreviewed")
+    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.16.0", "partial", "unreviewed")
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
-    assert len(MANIFEST["modules"]) == 16 and len(LESSONS) == 22
-    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1]
-    assert len(BANK) == 132 and len(CARDS) == 66 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 154
+    assert len(MANIFEST["modules"]) == 16 and len(LESSONS) == 23
+    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 2, 1, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    assert len(BANK) == 138 and len(CARDS) == 69 and len(CASES) == 6
+    assert sum(q["points"] for q in BANK.values()) == 161
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
     scheduled = [lid for week in MANIFEST["duration"]["weeks"] for lid in week["lesson_ids"]]
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
-    expected_lesson_ids = [f"{CID}-{number}" for number in range(1, 8)] + [f"{CID}-9", f"{CID}-project-guide", f"{CID}-10", f"{CID}-11", f"{CID}-12", f"{CID}-13", f"{CID}-14", f"{CID}-15", f"{CID}-16", f"{CID}-17", f"{CID}-18", f"{CID}-19", f"{CID}-20", f"{CID}-21", f"{CID}-22"]
+    expected_lesson_ids = [f"{CID}-{number}" for number in (1, 2, 3, 4, 23, 5, 6, 7)] + [f"{CID}-9", f"{CID}-project-guide", f"{CID}-10", f"{CID}-11", f"{CID}-12", f"{CID}-13", f"{CID}-14", f"{CID}-15", f"{CID}-16", f"{CID}-17", f"{CID}-18", f"{CID}-19", f"{CID}-20", f"{CID}-21", f"{CID}-22"]
     assert [lesson["id"] for lesson in LESSONS] == expected_lesson_ids
     for lesson in LESSONS:
-        assert len(lesson["objectives"]) == 3 and len(lesson["question_ids"]) == 6 and len(lesson["card_ids"]) == 3
+        assert len(lesson["objectives"]) == (4 if lesson["id"] == f"{CID}-23" else 3) and len(lesson["question_ids"]) == 6 and len(lesson["card_ids"]) == 3
     for lesson in LESSONS:
         assessment_id = (
             f"{CID}-project-rehearsal-practice"
@@ -189,7 +193,7 @@ def test_every_objective_has_cards_and_original_practice_provenance():
 def test_all_numeric_keys_are_independently_recomputed_and_executable():
     numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
     assert numeric == {item_id(key) for key in NUMERIC_KEYS}
-    assert len(numeric) == 76
+    assert len(numeric) == 80
     for key, (expected, wrong) in NUMERIC_KEYS.items():
         item = BANK[item_id(key)]
         resolved = resolve_variant(item, "base") if item.get("randomization") is not None else item
@@ -311,7 +315,7 @@ def test_synthetic_project_csv_recomputes_all_rehearsal_rows():
 
 
 def test_original_substantive_readings_have_explicit_honest_boundaries():
-    assert len(READINGS) == 22
+    assert len(READINGS) == 23
     for lid, text in READINGS.items():
         assert len(text.split()) >= 400, lid
         assert "synthetic" in text.lower(), lid
@@ -323,7 +327,7 @@ def test_original_substantive_readings_have_explicit_honest_boundaries():
     assert "do not pool" in READINGS[f"{CID}-7"].lower()
     assert "zero-point" in READINGS[f"{CID}-project-guide"]
     limitations = " ".join(MANIFEST["limitations"])
-    assert "Of the 76 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
+    assert "Of the 80 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
     assert "not independent replicates" in limitations
 
 
