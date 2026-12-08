@@ -7078,3 +7078,41 @@ The Agriculture, Construction and Closed-Loop Habitats package moves from 0.7.0 
 The Agriculture package itself moves from 14 lessons, 42 objectives, 84 practice items, 42 cards and 98 practice points to 15 lessons, 45 objectives, 90 practice items, 45 cards and 105 points, with 48 numeric answers (all 48 independently recomputed across the focused suites). Docker/Compose/PostgreSQL and the application server were unavailable in this environment, so no Playwright E2E run was attempted and no browser coverage is claimed; the E2E lesson list was updated statically to fifteen routes. The ledger and lesson are synthetic dependency bookkeeping, not construction scheduling, structural review, member sizing, inspection evidence, safety analysis or fabrication authorization. The pre-existing working-tree changes in `docs/ASSESSMENT_AND_STUDY_TOOLS.md`, `frontend/src/studyTools.ts`, `frontend/src/studyTools.test.ts` and `.local/` were preserved; no commit, push or stage occurred.
 
 The isolated review snapshot passed 150 frontend tests, lint and the production build. The historical 151-test runs above included the diffusion exercise tracked in [draft #4](https://github.com/dylanstechmann/uniStemCourseSimulators/pull/4).
+
+## Statics & Mechanics of Materials 0.9.0 friction batch (2026-12-08)
+
+Added original lesson `statics-materials-23`, `modules/19-friction-impending-slip-and-capstan.md`, four objectives, eight practice items (10 points), four retrieval cards and a week-1 practice assessment between planar trusses and frames/machines. The official MIT 2.001 Fall 2006 syllabus, readings, Lecture 4 resource page and actual Lecture 4 PDF were reread and remain link-only comparators. Exact-rational and transcendental checks independently recompute every new numeric key and use real grader calls for correct and incorrect responses. The 0.8.0 review snapshot is preserved verbatim; the current snapshot is repinned.
+
+| Actual command/check | Result |
+| --- | --- |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B tools/objective_coverage.py > docs/COURSE_GAP_REPORT.md` and `... tools/assessment_candidates.py --write docs/ASSESSMENT_CANDIDATE_REPORT.md` | Regenerated with repository tools. Statics row: **25 lessons, 73 objectives, 159 practice items, 91 cards**. Both subsequent `--check` commands passed. |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B tools/validate_content.py` | PASS: **33 courses, 752 lessons, 4,463 questions, 2,535 cards, 201 cases; zero errors and zero explicit limitation/depth warnings**. An initial run identified three short response-field prompts; those prompts were lengthened and this final run passed. |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m pytest -q tests/content/test_statics_materials_friction.py tests/content/test_statics_materials_frames.py tests/content/test_statics_materials_trusses.py tests/content/test_statics_semester_expansion.py tests/content/test_statics_materials_project_route.py tests/content/test_new_geroscience_and_statistics_lessons.py tests/content/test_statics_materials_review_snapshot.py tests/content/test_ai_assisted_checks.py tests/content/test_lesson_links_resolve.py tests/content/test_assessment_candidates.py tests/content/test_course_plan_completion.py tests/content/test_cell_biology_integrity.py::test_gap_report_is_current` | PASS: **1,643 tests in 430.36 s**. |
+| `.venv/bin/ruff check` on the eight focused statics test modules named in the batch | PASS: all checks clean. |
+| `git diff --check` | PASS. |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B tools/course_package_digest.py --course-id statics-materials` | Version **0.9.0**; **35 files, 605,042 bytes**; archive SHA-256 `84f46a4e37d58fe7a5dc553aab56fb8e6c57cdb850d67fed19e9bb2776cb1375`; manifest SHA-256 `d5abf53b167d6ad750cba85b5d251fd036aa23eb661a51998854e0d9d31f4e40`. |
+
+The host has no `python` alias, so the existing `.venv/bin/python` interpreter was used without installing dependencies. The full root/backend/frontend suites and browser checks were not run in this implementation batch; a later validation wave owns them. The new material is synthetic, non-design and non-operational. The pre-existing diffusion Study Tools work and `.local/` were preserved; no stage, commit, push or tag occurred.
+
+
+## Full-suite validation wave (2026-12-08)
+
+Full root, backend and frontend validation was completed after the Statics 0.9.0 batch. One pre-existing learner-format failure, `tests/content/test_learner_visible_number_formatting.py::test_readings_have_no_raw_exponents_or_float_artifacts_outside_code`, was fixed by LaTeX-grouping the exact CODATA Stefan-Boltzmann constant as `5.670\,374\,419` in `content/courses/agriculture-construction-habitats/modules/14-deep-space-transit-ledgers-and-fleet-relief.md` and `content/courses/agriculture-construction-habitats/labs/settlement-004-deep-space-and-cap-inc.md`; every digit and equation is unchanged. `ruff` also flagged one pre-existing unused `pt_base` assignment in `tests/content/test_agriculture_construction_habitats_settlement_005.py`, removed without behaviour change and revalidated (4 passed). The remainder-shard total moves from 3,192 passing with one failure to 3,193 passing; the complete shard 2 segment (lines 43-84 of `/tmp/statics-full-remainder-files.txt`) was rerun, not just the repaired test.
+
+| Actual command/check | Result |
+| --- | --- |
+| `.venv/bin/python -B -m pytest -q tests/content/test_learner_visible_number_formatting.py` | PASS: **4 passed in 7.17 s**. |
+| `.venv/bin/python -B -m pytest -q` on remainder shard 2 (42 files) | PASS: **987 passed in 349.49 s** (timeout 3,600 s; `/tmp/statics-full-shard-2-rerun.log`). |
+| `npm run test:legacy` | PASS: **7 passed** (81.46 ms). |
+| `.venv/bin/python -B tools/check_security.py` | PASS: 2,398 source files, 0 findings. |
+| `.venv/bin/ruff check backend tools tests` | PASS after removing the unused `pt_base` assignment; the initial run reported only that F841. |
+| `../.venv/bin/python -B -m pytest -q` (backend) | PASS: **9,485 passed, 7 skipped** in 232.51 s. |
+| `../.venv/bin/ruff check .` (backend) | PASS. |
+| `npm ci` (frontend) | PASS. |
+| `npm run lint` (frontend) | PASS: ESLint and Prettier clean. |
+| `npm test` (frontend) | PASS: **22 files / 151 tests**. |
+| `npm run build` (frontend) | PASS: `tsc -b && vite build` (existing large-chunk advisory). |
+| `.venv/bin/python -B tools/check_security.py --bundle frontend/dist` | PASS: 2,398 source files, 0 findings. |
+| `git diff --check` | PASS. |
+
+These are agent-run consistency checks, not independent scientific, engineering, coverage or owner review. Docker/Compose/PostgreSQL and the application server remain unavailable, so no Playwright E2E run was attempted and no browser coverage is claimed. No unexpected file changes appeared beyond the two formatting edits and the one-line lint fix; the pre-existing Study Tools work and `.local/` were preserved byte-identically, and no stage, commit, push or tag occurred.

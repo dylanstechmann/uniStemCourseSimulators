@@ -2240,6 +2240,11 @@ STATICS_MATERIALS_NUMERIC = {
     # 0.8.0 frames and machines: toggle mechanical advantage; 30 N input gives 80 N clamp.
     "statics-materials-22:toggle-advantage": 8 / 3,
     "statics-materials-22:toggle-output": 8 * 30 / 3,
+    # 0.9.0 friction: impending horizontal bound, friction angle and ideal capstan in radians.
+    "statics-materials-23:horizontal-threshold": 120 * 0.30,
+    "statics-materials-23:friction-angle": math.degrees(math.atan(0.50)),
+    "statics-materials-23:capstan-ratio": math.exp(0.20 * 2 * math.pi),
+    "statics-materials-23:capstan-holding-force": 150 * math.exp(-0.20 * 2 * math.pi),
 }
 
 

@@ -36,11 +36,11 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | programming | partial | 28 | 78 | 145 | 93 | 0 | 0 | 0 | 5 | 0 | 0 |
 | robotics | partial | 25 | 72 | 148 | 87 | 0 | 0 | 0 | 5 | 0 | 0 |
 | signals-control | partial | 26 | 76 | 151 | 89 | 0 | 0 | 0 | 6 | 0 | 0 |
-| statics-materials | partial | 24 | 69 | 151 | 87 | 0 | 0 | 0 | 4 | 0 | 0 |
+| statics-materials | partial | 25 | 73 | 159 | 91 | 0 | 0 | 0 | 4 | 0 | 0 |
 | statistics | partial | 31 | 92 | 183 | 108 | 0 | 0 | 0 | 12 | 0 | 0 |
 | transport | partial | 25 | 68 | 150 | 85 | 0 | 0 | 0 | 7 | 0 | 0 |
 
-Totals: 33 packages, 751 lessons, 2055 objectives, 4455 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 190 course outcomes that no lesson objective links to, 0 that no assessment lists.
+Totals: 33 packages, 752 lessons, 2059 objectives, 4463 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 190 course outcomes that no lesson objective links to, 0 that no assessment lists.
 
 Each assessment with items lists the course outcomes its own items assess (item, then its tagged lesson objective,
 then that objective's outcome links), and `tools/validate_content.py` rejects an outcome that none of the

@@ -1,4 +1,4 @@
-"""Statics & Materials 0.8.0 frames and machines: keys re-derived from exact member equilibrium.
+"""Statics & Materials 0.9.0 frames and machines: keys re-derived from exact member equilibrium.
 
 The checks below recompute the worked frame's link force and pin reactions and the toggle clamp's
 mechanical advantage, then confirm the reading states those numbers and that each authored answer
@@ -97,14 +97,13 @@ def test_choice_items_accept_only_their_key():
 def test_schedule_scope_and_status():
     weeks = {lid: w["week"] for w in MANIFEST["duration"]["weeks"] for lid in w["lesson_ids"]}
     assert weeks[FRAME] == 1
-    assert MANIFEST["version"] == "0.8.0" and MANIFEST["maturity"] == "partial"
+    assert MANIFEST["version"] == "0.9.0" and MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed" and MANIFEST["grading_policy"]["mode"] == "formative-only"
     lesson = LESSONS[FRAME]
     assert len(lesson["question_ids"]) == 8
     assert {o for q in lesson["question_ids"] for o in BANK[q]["objective_ids"]} == set(lesson["objectives"])
     assert len([c for c in CARDS if c["lesson_id"] == FRAME]) == 4
     assert "link-only scope comparator" in READING and "not taught here" in READING
-    assert any("Friction (2.001 lecture 4)" in item for item in MANIFEST["intentionally_omitted"])
 
 
 @pytest.mark.parametrize("fid,expected", [("link_force", Fr(-5)), ("pin_ax", Fr(-3)), ("pin_ay", Fr(4))])

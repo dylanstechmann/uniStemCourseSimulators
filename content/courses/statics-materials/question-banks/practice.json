@@ -6441,6 +6441,328 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "statics-materials-23:sub-limit-friction",
+      "type": "single_choice",
+      "prompt": "An 80 N block rests on a horizontal surface with μ_s = 0.25 and is pulled horizontally with 12 N while remaining at rest. What friction force acts on the block?",
+      "points": 1,
+      "objective_ids": [
+        "statics-materials-23-objective-1"
+      ],
+      "feedback": {
+        "hint": "First find N and the maximum static value, then ask what horizontal equilibrium actually requires.",
+        "solution": "N = 80 N and μ_sN = 20 N is only the upper bound. The 12 N pull must be balanced by 12 N of friction opposite the pull; using 20 N would create a nonzero resultant.",
+        "lesson_ids": [
+          "statics-materials-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic friction practice developed with substantial AI assistance; no external problem, contact example or measurements imported."
+        ]
+      },
+      "options": [
+        "12 N opposite the pull.",
+        "20 N opposite the pull, because static friction always equals μ_sN.",
+        "12 N in the direction of the pull.",
+        "80 N opposite the pull."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "statics-materials-23:horizontal-threshold",
+      "type": "numeric",
+      "prompt": "A 120 N block rests on a horizontal surface with μ_s = 0.30. What is the maximum horizontal pull that can be balanced by static friction, in newtons? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "statics-materials-23-objective-1"
+      ],
+      "feedback": {
+        "hint": "On a horizontal surface with no other vertical force, N equals the weight.",
+        "solution": "N = 120 N, so impending slip occurs at F = μ_sN = 0.30(120) = 36.0 N. This is the threshold, not the friction required at every smaller pull.",
+        "lesson_ids": [
+          "statics-materials-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic friction practice developed with substantial AI assistance; no external problem, contact example or measurements imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 36.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": 3
+      }
+    },
+    {
+      "id": "statics-materials-23:incline-contact",
+      "type": "data_interpretation",
+      "prompt": "A 240 N block is on a 3-4-5 incline (sin α = 3/5, cos α = 4/5) with μ_s = 1/4. An ideal uphill cable supplies W₀ = 108 N. Take signed friction as positive uphill. Report the normal force N and signed friction F in newtons as bare numbers to three significant figures.",
+      "points": 2,
+      "objective_ids": [
+        "statics-materials-23-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "normal",
+          "type": "numeric",
+          "prompt": "Normal force N, in newtons.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "friction",
+          "type": "numeric",
+          "prompt": "Signed friction F, N, positive uphill.",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "normal",
+            "type": "numeric",
+            "answer": 192.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          },
+          {
+            "id": "friction",
+            "type": "numeric",
+            "answer": 36.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Resolve weight normal and parallel to the plane, then use W₀ + F − W sin α = 0.",
+        "solution": "N = 240(4/5) = 192 N and the downhill component is 240(3/5) = 144 N. Thus F = 144 − 108 = 36.0 N, positive uphill. The bound is 48 N, so this is a sub-limit static state.",
+        "lesson_ids": [
+          "statics-materials-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic friction practice developed with substantial AI assistance; no external problem, contact example or measurements imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-materials-23:counterweight-range",
+      "type": "data_interpretation",
+      "prompt": "For the same 240 N block on a 3-4-5 incline with μ_s = 1/4, find the complete interval of counterweights W₀ for which static equilibrium is possible. Report the minimum and maximum W₀ in newtons as bare numbers to three significant figures.",
+      "points": 2,
+      "objective_ids": [
+        "statics-materials-23-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "minimum",
+          "type": "numeric",
+          "prompt": "Minimum counterweight W₀, in newtons.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "maximum",
+          "type": "numeric",
+          "prompt": "Maximum counterweight W₀, in newtons.",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "minimum",
+            "type": "numeric",
+            "answer": 96.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          },
+          {
+            "id": "maximum",
+            "type": "numeric",
+            "answer": 192.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use F = 144 − W₀ and impose |F| ≤ 48, checking both impending directions.",
+        "solution": "N = 192 N and the friction bound is 48 N. Therefore −48 ≤ 144 − W₀ ≤ 48, giving 96.0 N ≤ W₀ ≤ 192 N. At 96.0 N motion is impending downhill; at 192 N it is impending uphill.",
+        "lesson_ids": [
+          "statics-materials-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic friction practice developed with substantial AI assistance; no external problem, contact example or measurements imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-materials-23:friction-angle",
+      "type": "numeric",
+      "prompt": "A block on an incline has μ_s = 0.50. What is its critical angle α_crit = atan(μ_s), in degrees? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "statics-materials-23-objective-2"
+      ],
+      "feedback": {
+        "hint": "At impending slip, W sin α = μ_sW cos α; divide by W cos α.",
+        "solution": "tan(α_crit) = μ_s, so α_crit = atan(0.50) = 26.565…°, or 26.6° to three significant figures. This is also the friction angle φ_s.",
+        "lesson_ids": [
+          "statics-materials-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic friction practice developed with substantial AI assistance; no external problem, contact example or measurements imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 26.56505117707799,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": 3
+      }
+    },
+    {
+      "id": "statics-materials-23:impending-directions",
+      "type": "single_choice",
+      "prompt": "For the 240 N block on the 3-4-5 incline with μ_s = 1/4, which statement correctly maps the counterweight endpoints to impending motion and friction direction?",
+      "points": 1,
+      "objective_ids": [
+        "statics-materials-23-objective-3"
+      ],
+      "feedback": {
+        "hint": "At each endpoint, ask which way the block would slide if friction disappeared.",
+        "solution": "At W₀ = 96.0 N, the block is on the verge of moving downhill and friction acts uphill. At W₀ = 192 N, it is on the verge of moving uphill and friction acts downhill.",
+        "lesson_ids": [
+          "statics-materials-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic friction practice developed with substantial AI assistance; no external problem, contact example or measurements imported."
+        ]
+      },
+      "options": [
+        "At 96.0 N: impending downhill motion, friction uphill; at 192 N: impending uphill motion, friction downhill.",
+        "At 96.0 N: impending uphill motion, friction downhill; at 192 N: impending downhill motion, friction uphill.",
+        "At both endpoints: impending downhill motion and friction uphill.",
+        "At both endpoints: no impending motion and zero friction."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "statics-materials-23:capstan-ratio",
+      "type": "numeric",
+      "prompt": "For an ideal capstan with μ_s = 0.20 and one full turn of wrap (2π rad), what is the larger-to-smaller tension ratio? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "statics-materials-23-objective-4"
+      ],
+      "feedback": {
+        "hint": "Use radians in T_large/T_small = exp(μ_sβ).",
+        "solution": "β = 2π rad, so T_large/T_small = exp(0.20 × 2π) = exp(0.4π) = 3.5136…, or 3.51 to three significant figures.",
+        "lesson_ids": [
+          "statics-materials-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic friction practice developed with substantial AI assistance; no external problem, contact example or measurements imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 3.5135856242857333,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": 3
+      }
+    },
+    {
+      "id": "statics-materials-23:capstan-holding-force",
+      "type": "numeric",
+      "prompt": "Using the same ideal capstan (μ_s = 0.20, one full turn), the larger tension is 150 N. What smaller holding tension, in newtons, satisfies the ideal impending-slip relation? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "statics-materials-23-objective-4"
+      ],
+      "feedback": {
+        "hint": "The larger tension is T_large = T_small exp(μ_sβ), so divide by the exponential.",
+        "solution": "T_small = 150exp(−0.4π) = 42.6914… N, or 42.7 N to three significant figures. This is an ideal mathematical result, not an operating recommendation.",
+        "lesson_ids": [
+          "statics-materials-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic friction practice developed with substantial AI assistance; no external problem, contact example or measurements imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 42.69143150040439,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": 3
+      }
     }
   ]
 }

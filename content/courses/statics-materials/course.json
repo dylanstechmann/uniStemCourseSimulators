@@ -7,7 +7,7 @@
   "domain": "Mechanical engineering",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "license": "MIT OR CC-BY-4.0",
   "content_origin": {
     "kind": "legacy-prototype",
@@ -647,25 +647,59 @@
       "course_outcome_ids": [
         "statics-materials-outcome-1"
       ]
+    },
+    {
+      "id": "statics-materials-23-objective-1",
+      "description": "Construct a contact free-body diagram with friction direction, and distinguish the sub-limit static inequality from equality at impending motion.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statics-materials-outcome-1"
+      ]
+    },
+    {
+      "id": "statics-materials-23-objective-2",
+      "description": "Solve horizontal and inclined-plane equilibrium and relate the critical angle to the static coefficient and friction angle.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statics-materials-outcome-1"
+      ]
+    },
+    {
+      "id": "statics-materials-23-objective-3",
+      "description": "Analyze both impending directions and verify required friction against the static bound to find an equilibrium interval.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statics-materials-outcome-1"
+      ]
+    },
+    {
+      "id": "statics-materials-23-objective-4",
+      "description": "Apply and evaluate the ideal capstan relation using radians, larger and smaller tension sides, and explicit model limitations.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "statics-materials-outcome-1"
+      ]
     }
   ],
   "duration": {
     "instructional_weeks": 14,
-    "equivalent_structure": "Proposed 14-week undergraduate scope only. The opening week groups free-body diagrams with a short body-equilibrium application and planar trusses (method of joints and sections) and frames and machines; week 2 develops beam load, shear, and moment diagrams before stress; week 3 adds truss deformation and one-degree indeterminate trusses to axial loading. The four compact prototype readings in weeks 1, 3, 4 and 8 now have expanded instruction beside original lessons on body equilibrium, beam loading, bone bending, beam deflection, combined stress, multiaxial strain and pressure vessels, stress concentrations, buckling, fatigue and brittle strength. Week 12 is a synthetic-data fatigue-life lab, and week 14 pairs failure analysis with the course case. Weeks 8–9 add an optional beam strength-and-stiffness project with rehearsal practice and milestone self-checks. All activities are open, ungraded practice. No graded homework sets, exams or graded project is present, and workload is unmeasured; this is not evidence of semester equivalence.",
+    "equivalent_structure": "Proposed 14-week undergraduate scope only. The opening week groups free-body diagrams with a short body-equilibrium application, planar trusses (method of joints and sections), impending-slip and capstan friction, and frames and machines; week 2 develops beam load, shear, and moment diagrams before stress; week 3 adds truss deformation and one-degree indeterminate trusses to axial loading. The four compact prototype readings in weeks 1, 3, 4 and 8 now have expanded instruction beside original lessons on body equilibrium, beam loading, bone bending, beam deflection, combined stress, multiaxial strain and pressure vessels, stress concentrations, buckling, fatigue and brittle strength. Week 12 is a synthetic-data fatigue-life lab, and week 14 pairs failure analysis with the course case. Weeks 8–9 add an optional beam strength-and-stiffness project with rehearsal practice and milestone self-checks. All activities are open, ungraded practice. No graded homework sets, exams or graded project is present, and workload is unmeasured; this is not evidence of semester equivalence.",
     "weeks": [
       {
         "week": 1,
-        "title": "Equilibrium: free-body diagrams, force/moment balance, planar trusses, and frames and machines",
+        "title": "Equilibrium: free-body diagrams, force/moment balance, planar trusses, friction, and frames and machines",
         "lesson_ids": [
           "statics-materials-1",
           "statics-materials-6",
           "statics-materials-20",
+          "statics-materials-23",
           "statics-materials-22"
         ],
         "assessment_ids": [
           "statics-materials-1-practice",
           "statics-materials-6-practice",
           "statics-materials-20-practice",
+          "statics-materials-23-practice",
           "statics-materials-22-practice"
         ]
       },
@@ -1664,6 +1698,45 @@
           ]
         }
       ]
+    },
+    {
+      "id": "statics-materials-module-23",
+      "title": "Friction: impending slip, inclined planes and the capstan effect",
+      "source_ids": [
+        "mit-2001-syllabus",
+        "mit-2001-readings",
+        "mit-2001-friction"
+      ],
+      "lessons": [
+        {
+          "id": "statics-materials-23",
+          "title": "Friction: impending slip, inclined planes and the capstan effect",
+          "reading": "modules/19-friction-impending-slip-and-capstan.md",
+          "objectives": [
+            "statics-materials-23-objective-1",
+            "statics-materials-23-objective-2",
+            "statics-materials-23-objective-3",
+            "statics-materials-23-objective-4"
+          ],
+          "worked_example": "An 80 N block with μ_s = 0.25 has N = 80 N and a 20 N static bound, but a 12 N pull requires only 12 N of friction. A 240 N block on a 3-4-5 incline with μ_s = 1/4 has N = 192 N, a 48 N bound and a 96.0–192 N counterweight interval; W₀ = 108 N requires 36.0 N uphill. With μ_s = 0.25 and π rad wrap, a 200 N load requires 91.2 N on the low-tension side.",
+          "question_ids": [
+            "statics-materials-23:sub-limit-friction",
+            "statics-materials-23:horizontal-threshold",
+            "statics-materials-23:incline-contact",
+            "statics-materials-23:counterweight-range",
+            "statics-materials-23:friction-angle",
+            "statics-materials-23:impending-directions",
+            "statics-materials-23:capstan-ratio",
+            "statics-materials-23:capstan-holding-force"
+          ],
+          "card_ids": [
+            "statics-materials-23-card-1",
+            "statics-materials-23-card-2",
+            "statics-materials-23-card-3",
+            "statics-materials-23-card-4"
+          ]
+        }
+      ]
     }
   ],
   "assessments": [
@@ -2263,6 +2336,32 @@
         "statics-materials-22:model-limits"
       ],
       "points": 12
+    },
+    {
+      "id": "statics-materials-23-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Friction: impending slip, inclined planes and the capstan effect (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "statics-materials-23-objective-1",
+        "statics-materials-23-objective-2",
+        "statics-materials-23-objective-3",
+        "statics-materials-23-objective-4",
+        "statics-materials-outcome-1"
+      ],
+      "question_ids": [
+        "statics-materials-23:sub-limit-friction",
+        "statics-materials-23:horizontal-threshold",
+        "statics-materials-23:incline-contact",
+        "statics-materials-23:counterweight-range",
+        "statics-materials-23:friction-angle",
+        "statics-materials-23:impending-directions",
+        "statics-materials-23:capstan-ratio",
+        "statics-materials-23:capstan-holding-force"
+      ],
+      "points": 10
     }
   ],
   "grading_policy": {
@@ -2382,6 +2481,11 @@
       "version": "0.8.0",
       "date": "2026-11-06",
       "summary": "Added an original reading on frames and machines: multi-force members, dismembering frames at pins and the mechanical advantage of a toggle clamp. The worked frame solves an 8 kN beam-frame with a two-force link, and the worked toggle has mechanical advantage 8/3 with a 30 N input producing an 80 N clamp. Eight practice items and four retrieval cards are added in week 1. All structures and loads are synthetic; the course remains partial, unreviewed and formative-only."
+    },
+    {
+      "version": "0.9.0",
+      "date": "2026-12-08",
+      "summary": "Added an original MIT 2.001 Lecture 4 friction reading in week 1: contact free bodies, static versus kinetic friction, impending-slip bounds, horizontal and inclined-plane equilibrium, friction angle, normal-resultant shifting, two-sided counterweight equilibrium and the ideal capstan relation. Eight practice items (10 points) and four retrieval cards use synthetic values; wedges, ladders, sliding dynamics, rolling resistance, real design and operational guidance remain excluded. The package remains partial, unreviewed and formative-only."
     }
   ],
   "limitations": [
@@ -2391,14 +2495,14 @@
     "Bloom labels and structured prerequisite edges are initial authoring classifications awaiting subject-matter review.",
     "Question answers and solution feedback are intentionally public practice authoring specifications, not restricted exam keys.",
     "Total workload and weekly duration are unknown; former nominal credit values and hardcoded reading times do not establish workload.",
-    "All loads, materials, specimens and numbers are synthetic teaching examples; this package gives no design basis, test protocol or safety advice and says nothing about any real device, implant or person. The models are simplified textbook descriptions, not analysis methods for real components. Planar pin-jointed trusses and frames/machines are now taught under ideal assumptions; space trusses, joint stiffness and real assembly design validation are not.",
+    "All loads, materials, specimens and numbers are synthetic teaching examples; this package gives no design basis, test protocol or safety advice and says nothing about any real device, implant or person. The models are simplified textbook descriptions, not analysis methods for real components. Planar pin-jointed trusses and frames/machines are now taught under ideal assumptions; space trusses, joint stiffness and real assembly design validation are not. Static contact, inclined-plane/counterweight and ideal capstan equilibrium are taught only under declared mathematical assumptions. Sliding dynamics, rolling resistance, lubricant/material-coefficient selection, wedges, ladders and real rigging or operational decisions remain outside the friction lesson.",
     "The beam strength-and-stiffness project is optional and ungraded. Its five milestones are Case studio self-checks whose private drafts are never submitted or scored; the rehearsal practice uses a separate synthetic beam and candidates, and no software check evaluates a learner's project calculations or written interpretation. Milestone weeks are planning suggestions, not measured workload or deadlines.",
     "New selected indeterminate-beam/contact and constitutive-history models develop compatibility beyond the earlier parallel-elastic-bar example. Two open paper assignments require free bodies, energy/displacement and residual-state checks. Matrix stiffness analysis, nonlinear beam behavior and real material/connection validation remain beyond these examples. Written derivations, diagrams and implementations are not automatically evaluated; workload and qualified review remain open.",
-    "Of the 156 numerical answers, 46 require units, 64 check significant figures and 0 check dimensions. New continuous checkpoint quantities request three significant figures in the stated units."
+    "Of the 164 numerical answers, 46 require units, 72 check significant figures and 0 check dimensions. New continuous checkpoint quantities request three significant figures in the stated units."
   ],
   "intentionally_omitted": [
     "Graded assessments, an activated integrative project and a laboratory sequence are not authored yet (one synthetic-data virtual lab exists); the original lessons extend a partial package.",
-    "Friction (2.001 lecture 4), space trusses and matrix stiffness analysis are not taught; truss and frame/machine readings use ideal pin-jointed, two-force-member and small-displacement models."
+    "Space trusses and matrix stiffness analysis are not taught; truss and frame/machine readings use ideal pin-jointed, two-force-member and small-displacement models."
   ],
   "learner_resources": [
     "labs/fatigue-lives-by-stress-amplitude.csv",
