@@ -7173,3 +7173,21 @@ This is an evidence index for the local checks summarized in the preceding secti
 | `git diff --check` | Clean | — |
 
 All status files are `/tmp/crop-gate-*.status` and every recorded status is `0`. Docker/Compose/PostgreSQL and the application server were unavailable, so Playwright E2E remains pending remote CI and no browser coverage is claimed. These remain agent-run checks, not independent scientific, engineering, coverage or owner review, and no stage, commit, push or tag occurred.
+
+## Physiology 0.8.0 patch-clamp and multi-state gating lesson (2026-12-09)
+
+The Physiology package moves from 0.7.0 to 0.8.0 and adds one expert-following week-3 lesson after physiology-16, `modules/26-patch-clamp-evidence-and-multistate-gating.md`, with module `physiology-module-26`, 12 practice items (15 points), five cards and a fifteen-point practice assessment. Four objectives map to outcomes 3 and 4 and cover configurations, seal and signed series-resistance artifacts, two-state and three-state gating with Hodgkin–Huxley comparison, and discriminating evidence. Week 3 is retitled and reordered `[physiology-2, physiology-16, physiology-26]` with the matching assessment order; no week, lab, project, image or asset is added. Source-map module 26 uses `original-instruction-with-link-only-scope-comparators-and-scientific-references`; eight new registry records (three 6.021J pages and five DOI papers) are link-only with permissions false except linking, accessed 2026-12-08 and no imported assets. The package is now 28 scheduled lessons, 175 practice items and 103 cards, with a limitation inventory of 177 numeric answers, 45 requiring units, 96 checking significant figures and 0 checking dimensions.
+
+| Actual command/check | Result |
+| --- | --- |
+| Root suite, 276 files split into four bounded shards | **5,115 passed, 1 skipped, 0 failed**. Shard 4 first failed on the stale hardcoded physiology lesson count of 27 at `tests/content/test_new_geroscience_and_statistics_lessons.py:263`; corrected to 28 (manifest now schedules physiology-26), and both the failing shard segment and the whole file were rerun green. |
+| Backend suite | **9,313 passed, 7 skipped**. |
+| Frontend lint and production build; frontend unit tests | Lint and build PASS; **151 passed across 22 files**. |
+| Source/bundle boundary scan | **2,408 sources, 0 findings**. |
+| Focused patch-clamp and multi-state gating suite (`tests/content/test_physiology_patch_clamp_and_multistate_gating.py`) | **22 passed**. |
+| `PYTHONDONTWRITEBYTECODE=1 ~/.cache/venvs/courselab/bin/python -B tools/validate_content.py` | PASS: 33 courses, 754 lessons, 4,481 questions, 2,543 cards, 201 cases; **0 errors, 0 warnings**. |
+| Ruff on the changed test files; Prettier check on the changed TS; `git diff --check` | All clean. |
+| `tools/course_package_digest.py --course-id physiology` | 0.8.0; **40 files; 678,912 bytes**; archive SHA-256 `9c7359c14db312588a1494a62be8caec1dc0c33a2ffb70795bdbf7db694c89ce`; manifest SHA-256 `c5a7f501c8ccef04e63841342afefc13eb7a5ff687acddb150a222da8623002d`; unchanged, since the corrected test file is outside the package. |
+| Reading length | **1,899 words**, inside the 1,500–1,900 test bound. |
+
+The 0.7.0 snapshot is archived as `docs/PHYSIOLOGY_REVIEW_SNAPSHOT-0.7.0.md`; the current snapshot, review handoff, syllabus, crosswalk, gap report and candidate report are repinned. Playwright E2E remains pending remote CI; the second review pass is closed and the spec's lesson-26 unit-bearing values are statically pinned by the focused suite, but no browser coverage is claimed locally. The pre-existing diffusion working-tree changes in `docs/ASSESSMENT_AND_STUDY_TOOLS.md`, `docs/VALIDATION_REPORT.md`'s earlier section, `frontend/src/studyTools.ts` and `frontend/src/studyTools.test.ts`, and untracked `.local/`, were preserved; no stage, commit or push occurred. These are agent-run consistency checks, not independent physiology review.

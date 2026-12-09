@@ -6980,6 +6980,480 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "physiology-26:config-cytoplasmic-face",
+      "type": "single_choice",
+      "prompt": "Which patch configuration exposes the cytoplasmic face of the membrane to the bath so that cytosolic-side solutions can be applied?",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-1"
+      ],
+      "feedback": {
+        "hint": "Name the configuration in which the patch turns inside out.",
+        "solution": "An inside-out patch excises membrane and turns it so the cytoplasmic face meets the bath; the pipette still contacts the extracellular face.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "inside-out-face-reversal"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "options": [
+        "Cell-attached",
+        "Whole-cell",
+        "Inside-out",
+        "Outside-out"
+      ],
+      "solution_spec": {
+        "answer": 2
+      }
+    },
+    {
+      "id": "physiology-26:config-preserve-cytosol",
+      "type": "single_choice",
+      "prompt": "Which configuration gives electrical access while largely retaining the cell's diffusible cytosol?",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-1"
+      ],
+      "feedback": {
+        "hint": "A pore-former permeabilizes the patch without rupturing it.",
+        "solution": "A perforated patch uses amphotericin or gramicidin pores for access, so large cytosolic molecules are not dialyzed away; access resistance is higher than in whole-cell recording.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "perforated-versus-whole-cell-dialysis"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "options": [
+        "Whole-cell",
+        "Perforated-patch",
+        "Inside-out",
+        "Outside-out"
+      ],
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "physiology-26:seal-leak",
+      "type": "numeric",
+      "prompt": "A patch has a 2.0 GΩ seal with 60 mV across it. What leak current flows? Enter the value and unit to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-2"
+      ],
+      "feedback": {
+        "hint": "Leak current follows Ohm law through the seal resistance.",
+        "solution": "I = V/R_seal = 60 mV / 2.0 GΩ = 60 × 10⁻³ V / 2.0 × 10⁹ Ω = 30.0 pA.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "seal-leak-gigaohm-division"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 30.0,
+        "unit": "pA",
+        "tolerance": 0.051,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "physiology-26:clamp-fidelity",
+      "type": "data_interpretation",
+      "prompt": "A whole-cell clamp steps from rest to −100 mV with R_s = 12 MΩ and C_m = 40 pF. The peak inward current is I_m = −800 pA. Compute the clamp time constant, the signed I_m R_s voltage drop and the actual membrane potential at the peak. Report exactly three significant figures for each field.",
+      "points": 3,
+      "objective_ids": [
+        "physiology-26-objective-2"
+      ],
+      "feedback": {
+        "hint": "Use τ = R_s C_m; the drop is negative because I_m is inward, and V_m = V_cmd − I_m R_s.",
+        "solution": "τ = 12 MΩ × 40 pF = 0.480 ms. I_m R_s = −800 pA × 12 MΩ = −9.60 mV, so V_m = −100 − (−9.60) = −90.4 mV.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "clamp-error-sign-and-settling"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "tau_ms",
+          "type": "numeric",
+          "prompt": "Clamp time constant. Report exactly 3 significant figures.",
+          "unit": "ms",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "ir_drop_mv",
+          "type": "numeric",
+          "prompt": "Signed I_m R_s voltage drop. Report exactly 3 significant figures.",
+          "unit": "mV",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "vm_mv",
+          "type": "numeric",
+          "prompt": "Actual membrane potential at the peak. Report exactly 3 significant figures.",
+          "unit": "mV",
+          "points": 1,
+          "significant_figures": 3
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tau_ms",
+            "type": "numeric",
+            "answer": 0.48,
+            "unit": "ms",
+            "tolerance": 0.00051,
+            "relative_tolerance": 0,
+            "unit_required": true,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "ir_drop_mv",
+            "type": "numeric",
+            "answer": -9.6,
+            "unit": "mV",
+            "tolerance": 0.0051,
+            "relative_tolerance": 0,
+            "unit_required": true,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "vm_mv",
+            "type": "numeric",
+            "answer": -90.4,
+            "unit": "mV",
+            "tolerance": 0.051,
+            "relative_tolerance": 0,
+            "unit_required": true,
+            "significant_figures": 3,
+            "dimensions": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "physiology-26:series-error-direction",
+      "type": "single_choice",
+      "prompt": "Under the outward-positive convention, how does uncompensated series resistance change the actual membrane potential relative to a negative voltage command?",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-2"
+      ],
+      "feedback": {
+        "hint": "The membrane sits on the far side of R_s from the amplifier.",
+        "solution": "Current through R_s adds I R_s to the command. An inward current therefore makes the actual potential less negative than the command; the error is not a constant offset and grows with current.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "series-error-sign"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "options": [
+        "There is no difference once the command is set",
+        "It differs by I·R_s, so an inward current makes it less negative than the command",
+        "It differs by I·R_s, so an inward current makes it more negative than the command",
+        "It differs by R_s/C_m, independent of current"
+      ],
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "physiology-26:unitary-current",
+      "type": "numeric",
+      "prompt": "A channel has a 20 pS conductance and the membrane is 70 mV from its reversal potential. What is the unitary current magnitude? Enter the value and unit to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-3"
+      ],
+      "feedback": {
+        "hint": "Multiply conductance by the driving force.",
+        "solution": "|i| = γ |V_m − E_rev| = 20 pS × 70 mV = 1.40 pA. The sign follows the driving-force direction.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "unitary-current-driving-force"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1.4,
+        "unit": "pA",
+        "tolerance": 0.0051,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "physiology-26:macroscopic-current",
+      "type": "numeric",
+      "prompt": "A patch contains 2,000 channels of 20 pS; 5.0% are open at 70 mV from reversal. Under the outward-positive convention, what is the macroscopic current for an inward driving force? Enter scientific notation with the unit, using three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-3"
+      ],
+      "feedback": {
+        "hint": "Multiply channel number, open fraction, conductance and driving force, and keep the inward sign.",
+        "solution": "I = 2,000 × 0.050 × 20 pS × (−70 mV) = −1.40 × 10² pA, to three significant figures.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "macroscopic-current-population"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": -140.0,
+        "unit": "pA",
+        "tolerance": 0.51,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "physiology-26:two-state-open",
+      "type": "numeric",
+      "prompt": "A two-state gate opens at α = 0.40 ms⁻¹ and closes at β = 0.60 ms⁻¹. What is its steady open fraction? Enter the value and unit to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-3"
+      ],
+      "feedback": {
+        "hint": "At steady state, opening and closing fluxes balance.",
+        "solution": "P_open = α/(α + β) = 0.40/1.00 = 0.400.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "two-state-rate-ratio"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.4,
+        "unit": "fraction",
+        "tolerance": 0.00051,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "physiology-26:two-state-tau",
+      "type": "numeric",
+      "prompt": "For the same two-state gate (α = 0.40 ms⁻¹, β = 0.60 ms⁻¹), what is the relaxation time constant? Enter the value and unit to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-3"
+      ],
+      "feedback": {
+        "hint": "The relaxation rate is the sum of the two rates.",
+        "solution": "τ = 1/(α + β) = 1/1.00 ms⁻¹ = 1.00 ms.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "two-state-tau-reciprocal"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1.0,
+        "unit": "ms",
+        "tolerance": 0.00051,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "physiology-26:three-state-open",
+      "type": "numeric",
+      "prompt": "For the chain C1 ⇌ C2 ⇌ O with forward rates 2.0 and 3.0 s⁻¹ and reverse rates 1.0 and 1.0 s⁻¹, what is the steady P_open? Enter the value and unit to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-3"
+      ],
+      "feedback": {
+        "hint": "At steady state each pair of fluxes balances; express every occupancy relative to C1.",
+        "solution": "C2 = 2 C1 and O = 3 C2 = 6 C1, so the parts are 1:2:6 and P_open = 6/9 = 0.667.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "three-state-normalization"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.667,
+        "unit": "fraction",
+        "tolerance": 0.00051,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "physiology-26:gating-charge",
+      "type": "single_choice",
+      "prompt": "With ionic current blocked and the linear capacitive transient subtracted, what does the integral of the remaining current transient measure?",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-4"
+      ],
+      "feedback": {
+        "hint": "The remaining transient comes from voltage-sensor movement, not ion flow.",
+        "solution": "The integral Q = ∫I_g dt is the gating charge moved by the voltage sensors. Blocking ions removes pore current and subtraction removes linear capacitance, so the remainder reports sensor movement.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "gating-charge-versus-open-channels"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "options": [
+        "The number of open channels",
+        "The gating charge moved by the voltage sensors",
+        "The single-channel conductance",
+        "The membrane time constant"
+      ],
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "physiology-26:model-evidence",
+      "type": "multiple_select",
+      "prompt": "Which evidence can distinguish among proposed channel gating topologies? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "physiology-26-objective-4"
+      ],
+      "feedback": {
+        "hint": "Ask which measurements contain information about connectivity or state, not just steady openness.",
+        "solution": "Multi-component single-channel dwell times, gating-current time course and charge, and state-dependent block all constrain transitions or state identity. One macroscopic activation curve and a reversal potential alone can be matched by many schemes.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "steady-curve-identifies-topology"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "options": [
+        "Single-channel records with multi-component dwell times",
+        "Gating-current time course and total charge",
+        "A single macroscopic activation curve",
+        "State-dependent block",
+        "The reversal potential alone"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
     }
   ]
 }

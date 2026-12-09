@@ -32,7 +32,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | organic-chemistry | partial | 23 | 68 | 155 | 84 | 0 | 0 | 0 | 4 | 0 | 0 |
 | physics-em | partial | 27 | 72 | 165 | 91 | 0 | 0 | 0 | 6 | 0 | 0 |
 | physics-mechanics | partial | 24 | 63 | 143 | 79 | 0 | 0 | 0 | 4 | 0 | 0 |
-| physiology | partial | 27 | 81 | 163 | 98 | 0 | 0 | 0 | 4 | 0 | 0 |
+| physiology | partial | 28 | 85 | 175 | 103 | 0 | 0 | 0 | 4 | 0 | 0 |
 | programming | partial | 28 | 78 | 145 | 93 | 0 | 0 | 0 | 5 | 0 | 0 |
 | robotics | partial | 25 | 72 | 148 | 87 | 0 | 0 | 0 | 5 | 0 | 0 |
 | signals-control | partial | 26 | 76 | 151 | 89 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -40,7 +40,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | statistics | partial | 31 | 92 | 183 | 108 | 0 | 0 | 0 | 12 | 0 | 0 |
 | transport | partial | 25 | 68 | 150 | 85 | 0 | 0 | 0 | 7 | 0 | 0 |
 
-Totals: 33 packages, 753 lessons, 2063 objectives, 4469 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 190 course outcomes that no lesson objective links to, 0 that no assessment lists.
+Totals: 33 packages, 754 lessons, 2067 objectives, 4481 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 190 course outcomes that no lesson objective links to, 0 that no assessment lists.
 
 Each assessment with items lists the course outcomes its own items assess (item, then its tagged lesson objective,
 then that objective's outcome links), and `tools/validate_content.py` rejects an outcome that none of the

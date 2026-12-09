@@ -140,8 +140,8 @@ def test_hodgkin_huxley_reading_is_delivered_in_week_3_and_bounded():
     module = next(module for module in manifest["modules"] if module["id"] == "physiology-module-16")
     assert [lesson["id"] for lesson in module["lessons"]] == [LESSON]
     week3 = next(week for week in manifest["duration"]["weeks"] if week["week"] == 3)
-    assert week3["lesson_ids"] == ["physiology-2", LESSON]
-    assert week3["assessment_ids"] == ["physiology-2-practice", f"{LESSON}-practice"]
+    assert week3["lesson_ids"] == ["physiology-2", LESSON, "physiology-26"]
+    assert week3["assessment_ids"] == ["physiology-2-practice", f"{LESSON}-practice", "physiology-26-practice"]
     text = READING.read_text(encoding="utf-8")
     assert len(text.split()) >= 800
     for phrase in (

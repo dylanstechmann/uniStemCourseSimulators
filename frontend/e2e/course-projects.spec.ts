@@ -239,6 +239,9 @@ test("programming semester foundations and all five implementation packets deliv
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 16,
@@ -328,6 +331,7 @@ test("programming semester foundations and all five implementation packets deliv
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -384,6 +388,9 @@ test("transport semester foundations and connected assignments deliver and grade
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 17,
@@ -446,6 +453,7 @@ test("transport semester foundations and connected assignments deliver and grade
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -485,6 +493,9 @@ test("organic semester foundations and paper assignments deliver and grade exact
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 17,
@@ -539,6 +550,7 @@ test("organic semester foundations and paper assignments deliver and grade exact
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -578,6 +590,9 @@ test("statics semester foundations and paper assignments deliver compatibility a
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 16,
@@ -641,6 +656,7 @@ test("statics semester foundations and paper assignments deliver compatibility a
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -680,6 +696,9 @@ test("genetics semester foundations and evidence assignments deliver and grade",
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     { number: 19, numeric: { groups: "2" }, choices: { order: "0" } },
     {
@@ -747,6 +766,7 @@ test("genetics semester foundations and evidence assignments deliver and grade",
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -806,6 +826,9 @@ test("calculus one semester packets deliver mixed reasoning and integral practic
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 16,
@@ -868,6 +891,7 @@ test("calculus one semester packets deliver mixed reasoning and integral practic
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -907,6 +931,9 @@ test("mechanics semester packets deliver constrained and contact motion grading"
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 16,
@@ -977,6 +1004,7 @@ test("mechanics semester packets deliver constrained and contact motion grading"
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -1033,6 +1061,9 @@ test("linear algebra semester proof packets deliver and grade", async ({
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 15,
@@ -1097,6 +1128,7 @@ test("linear algebra semester proof packets deliver and grade", async ({
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -1136,6 +1168,9 @@ test("chemistry two semester evidence packets deliver and grade", async ({
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 16,
@@ -1215,6 +1250,7 @@ test("chemistry two semester evidence packets deliver and grade", async ({
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -1271,6 +1307,9 @@ test("physiology semester model packets deliver and grade", async ({
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 17,
@@ -1324,6 +1363,18 @@ test("physiology semester model packets deliver and grade", async ({
       },
       choices: {},
     },
+    {
+      number: 26,
+      numeric: {
+        tau_ms: "0.480 ms",
+        ir_drop_mv: "-9.60 mV",
+        vm_mv: "-90.4 mV",
+      },
+      choices: {},
+      questions: 12,
+      question: "physiology-26:clamp-fidelity",
+      points: 3,
+    },
   ];
   await page.goto("/#/account");
   await page
@@ -1342,10 +1393,10 @@ test("physiology semester model packets deliver and grade", async ({
       await page.goto(`/#/course/physiology/lesson/physiology-${check.number}`);
       await expect(page.locator(".lesson-reader")).toBeVisible();
       await expect(page.locator("[data-question-id]")).toHaveCount(
-        check.number < 20 ? 4 : 2,
+        check.questions ?? (check.number < 20 ? 4 : 2),
       );
       const question = page.locator(
-        `[data-question-id="physiology-${check.number}:depth-1"]`,
+        `[data-question-id="${check.question ?? `physiology-${check.number}:depth-1`}"]`,
       );
       for (const [field, value] of Object.entries(check.numeric))
         await question.locator(`input[name="${field}"]`).fill(value);
@@ -1355,6 +1406,7 @@ test("physiology semester model packets deliver and grade", async ({
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -1370,7 +1422,7 @@ test("physiology semester model packets deliver and grade", async ({
     const exported = await (
       await page.request.get("/api/v1/learner/export")
     ).json();
-    expect(exported.attempts).toHaveLength(7);
+    expect(exported.attempts).toHaveLength(8);
     expect(exported.graded_submissions).toEqual([]);
   } finally {
     const status = await page.evaluate(async () => {
@@ -1394,6 +1446,9 @@ test("differential equations semester method packets deliver and grade", async (
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 16,
@@ -1482,6 +1537,7 @@ test("differential equations semester method packets deliver and grade", async (
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -1521,6 +1577,9 @@ test("bioreactors semester evidence packets deliver and grade", async ({
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 16,
@@ -1610,6 +1669,7 @@ test("bioreactors semester evidence packets deliver and grade", async ({
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -1676,6 +1736,9 @@ test("electromagnetism semester boundary packets deliver and grade", async ({
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     { number: 17, numeric: { fraction: "0.0625", field: "31.3" }, choices: {} },
     {
@@ -1749,6 +1812,7 @@ test("electromagnetism semester boundary packets deliver and grade", async ({
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -1788,6 +1852,9 @@ test("calculus two semester reasoning packets deliver and grade", async ({
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     { number: 16, numeric: { length: "2.83", lateral: "53.3" }, choices: {} },
     {
@@ -1850,6 +1917,7 @@ test("calculus two semester reasoning packets deliver and grade", async ({
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -1889,6 +1957,9 @@ test("circuits semester reasoning packets deliver and grade", async ({
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     { number: 16, numeric: { diode: "0.535", source: "1.54" }, choices: {} },
     { number: 17, numeric: { current: "1.13", drain: "8.63" }, choices: {} },
@@ -1954,6 +2025,7 @@ test("circuits semester reasoning packets deliver and grade", async ({
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -1993,6 +2065,9 @@ test("statistics semester reasoning packets deliver and grade", async ({
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 18,
@@ -2072,6 +2147,7 @@ test("statistics semester reasoning packets deliver and grade", async ({
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -2111,6 +2187,9 @@ test("robotics semester reasoning packets deliver and grade", async ({
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 15,
@@ -2180,6 +2259,7 @@ test("robotics semester reasoning packets deliver and grade", async ({
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -2219,6 +2299,9 @@ test("cellular biomechanics semester reasoning packets deliver and grade", async
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 16,
@@ -2291,6 +2374,7 @@ test("cellular biomechanics semester reasoning packets deliver and grade", async
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -2330,6 +2414,9 @@ test("signals control semester reasoning packets deliver and grade", async ({
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 17,
@@ -2414,6 +2501,7 @@ test("signals control semester reasoning packets deliver and grade", async ({
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -2453,6 +2541,9 @@ test("calculus three semester reasoning packets deliver and grade", async ({
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 15,
@@ -2530,6 +2621,7 @@ test("calculus three semester reasoning packets deliver and grade", async ({
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -2569,6 +2661,9 @@ test("chemistry one semester reasoning packets deliver and grade", async ({
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 15,
@@ -2634,6 +2729,7 @@ test("chemistry one semester reasoning packets deliver and grade", async ({
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -2673,6 +2769,9 @@ test("biomaterials semester reasoning packets deliver and grade", async ({
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 16,
@@ -2741,6 +2840,7 @@ test("biomaterials semester reasoning packets deliver and grade", async ({
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -2780,6 +2880,9 @@ test("geroscience semester reasoning packets deliver and grade", async ({
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     {
       number: 18,
@@ -2838,6 +2941,7 @@ test("geroscience semester reasoning packets deliver and grade", async ({
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
@@ -2877,6 +2981,9 @@ test("biochemistry semester reasoning packets deliver and grade", async ({
     number: number;
     numeric: Record<string, string>;
     choices: Record<string, string>;
+    questions?: number;
+    question?: string;
+    points?: number;
   }[] = [
     { number: 28, numeric: { initial: "3.00", doubled: "3.27" }, choices: {} },
     {
@@ -2928,6 +3035,7 @@ test("biochemistry semester reasoning packets deliver and grade", async ({
         .getByRole("button", { name: "Submit practice response" })
         .click();
       const points =
+        check.points ??
         Object.keys(check.numeric).length + Object.keys(check.choices).length;
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),

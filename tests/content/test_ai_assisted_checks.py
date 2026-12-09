@@ -261,6 +261,13 @@ PHYSIOLOGY_NUMERIC = {
     "physiology-16:gk-fold-rise": (0.587 / 0.318) ** 4,
     "physiology-16:ina-instant": 120 * 0.9**3 * 0.3 * (0 - 50),
     "physiology-16:h-recovery-time": 8.52 * math.log((0.596 - 0.10) / (0.596 - 0.40)),
+    # physiology 0.8.0: patch-clamp artifacts and gating, recomputed from the numbers in each prompt
+    "physiology-26:seal-leak": 60e-3 / 2.0e9 * 1e12,
+    "physiology-26:unitary-current": 20e-12 * 70e-3 * 1e12,
+    "physiology-26:macroscopic-current": 2000 * 0.050 * 20e-12 * -70e-3 * 1e12,
+    "physiology-26:two-state-open": 0.40 / (0.40 + 0.60),
+    "physiology-26:two-state-tau": 1 / (0.40 + 0.60),
+    "physiology-26:three-state-open": 6 / 9,
     # physiology 0.7.0: acid-base balance and the cardiac cycle, recomputed from the numbers in each prompt
     "physiology-24:chronic-respiratory-ph": _bicarbonate_ph(30, 60),
     "physiology-24:ventilation-fall-ph": _bicarbonate_ph(24, 40 / 0.6),
