@@ -7171,6 +7171,462 @@
         "kind": "original",
         "modifications": []
       }
+    },
+    {
+      "id": "physics-em-26:resonant-angular-frequency",
+      "type": "numeric",
+      "prompt": "A synthetic series RLC loop has L = 0.040 H, C = 2.5 × 10⁻⁷ F and R = 50 Ω. What is its resonant angular frequency ω₀ in rad/s? Enter the value and unit to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physics-em-26-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 10000.0,
+        "unit": "rad/s",
+        "tolerance": 5,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use ω₀ = 1/√(LC) and keep farads and henries consistent.",
+        "solution": "LC = 0.040 × 2.5 × 10⁻⁷ = 1.00 × 10⁻⁸ s², so ω₀ = 1/√(1.00 × 10⁻⁸) = 1.00 × 10⁴ rad/s. This is an angular frequency, not f₀.",
+        "lesson_ids": [
+          "physics-em-26"
+        ],
+        "misconception_ids": [
+          "omega0-reported-as-f0"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original wording and synthetic circuit; comparators used link-only."
+        ]
+      }
+    },
+    {
+      "id": "physics-em-26:resonant-frequency-hertz",
+      "type": "numeric",
+      "prompt": "The same synthetic series loop has L = 0.040 H, C = 2.5 × 10⁻⁷ F and R = 50 Ω. What is its resonant frequency f₀ in hertz? Enter the value and unit to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physics-em-26-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1590.0,
+        "unit": "Hz",
+        "tolerance": 1,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert the resonant angular frequency with f₀ = ω₀/(2π).",
+        "solution": "ω₀ = 1.00 × 10⁴ rad/s, so f₀ = 1.00 × 10⁴/(2π) = 1.59 × 10³ Hz. Dividing by 2π is required; the angular value is not already in hertz.",
+        "lesson_ids": [
+          "physics-em-26"
+        ],
+        "misconception_ids": [
+          "f0-reported-as-omega0"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original wording and synthetic circuit; comparators used link-only."
+        ]
+      }
+    },
+    {
+      "id": "physics-em-26:quality-factor",
+      "type": "numeric",
+      "prompt": "For the synthetic series loop with L = 0.040 H, C = 2.5 × 10⁻⁷ F and R = 50 Ω, what is the quality factor Q? Enter the value with the unit word `dimensionless` to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physics-em-26-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 8.0,
+        "unit": "dimensionless",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use Q = (1/R)√(L/C) or Q = ω₀L/R.",
+        "solution": "√(L/C) = √(0.040/(2.5 × 10⁻⁷)) = 400 Ω, so Q = 400/50 = 8.00. The reciprocal 0.125 is R/√(L/C), not Q.",
+        "lesson_ids": [
+          "physics-em-26"
+        ],
+        "misconception_ids": [
+          "quality-factor-reciprocal"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original wording and synthetic circuit; comparators used link-only."
+        ]
+      }
+    },
+    {
+      "id": "physics-em-26:bandwidth",
+      "type": "numeric",
+      "prompt": "For the same synthetic series loop with L = 0.040 H, C = 2.5 × 10⁻⁷ F and R = 50 Ω, what is the half-power bandwidth Δω in rad/s? Enter the value and unit to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physics-em-26-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1250.0,
+        "unit": "rad/s",
+        "tolerance": 1,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "The half-power width of this ideal series loop is Δω = R/L.",
+        "solution": "Δω = R/L = 50/0.040 = 1.25 × 10³ rad/s. It is a width in rad/s, not twice the width.",
+        "lesson_ids": [
+          "physics-em-26"
+        ],
+        "misconception_ids": [
+          "bandwidth-doubled"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original wording and synthetic circuit; comparators used link-only."
+        ]
+      }
+    },
+    {
+      "id": "physics-em-26:half-power-pair",
+      "type": "data_interpretation",
+      "prompt": "A synthetic series loop has L = 0.040 H, C = 2.5 × 10⁻⁷ F and R = 50 Ω. Find both angular frequencies at which the average resistor power is half its resonant value. Report the lower root first and both in rad/s to three significant figures, with units.",
+      "response_fields": [
+        {
+          "id": "omega_low",
+          "type": "numeric",
+          "prompt": "Lower half-power angular frequency, in rad/s.",
+          "unit": "rad/s",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "omega_high",
+          "type": "numeric",
+          "prompt": "Higher half-power angular frequency, in rad/s.",
+          "unit": "rad/s",
+          "points": 1,
+          "significant_figures": 3
+        }
+      ],
+      "points": 2,
+      "objective_ids": [
+        "physics-em-26-objective-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "omega_low",
+            "type": "numeric",
+            "answer": 9390.0,
+            "unit": "rad/s",
+            "tolerance": 1,
+            "unit_required": true,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "omega_high",
+            "type": "numeric",
+            "answer": 10600.0,
+            "unit": "rad/s",
+            "tolerance": 1,
+            "unit_required": true,
+            "significant_figures": 3,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Set |Z| = √2 R, square the reactance condition and solve the resulting quadratic for positive ω.",
+        "solution": "Half power means (ωL − 1/(ωC))² = R². With R/(2L) = 625 s⁻¹ and ω₀ = 1.00 × 10⁴ rad/s, the exact roots are −625 + √(625² + 1.00 × 10⁸) and +625 + √(625² + 1.00 × 10⁸), displayed as 9.39 × 10³ and 1.06 × 10⁴ rad/s at three significant figures. The identities product = 1.00 × 10⁸ (rad/s)² = ω₀² and difference = 1.25 × 10³ rad/s = R/L use the unrounded roots, so recomputing them from the rounded display values is only approximate. The roots are geometric about ω₀, not an arithmetic midpoint.",
+        "lesson_ids": [
+          "physics-em-26"
+        ],
+        "misconception_ids": [
+          "half-power-arithmetic-midpoint"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original wording and synthetic circuit; comparators used link-only."
+        ]
+      }
+    },
+    {
+      "id": "physics-em-26:off-resonance-impedance",
+      "type": "numeric",
+      "prompt": "The same loop (L = 0.040 H, C = 2.5 × 10⁻⁷ F, R = 50 Ω) is driven at ω = 8000 rad/s. What is the impedance magnitude |Z| in ohms? Enter the value and unit to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physics-em-26-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 187,
+        "unit": "Ω",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find the signed reactance X = ωL − 1/(ωC), then combine R and X in quadrature.",
+        "solution": "X_L = 8000 × 0.040 = 320 Ω and X_C = 1/(8000 × 2.5 × 10⁻⁷) = 500 Ω, so X = −180 Ω. Then |Z| = √(50² + 180²) = 187 Ω. Adding 50 + 180 = 230 Ω ignores the quadrature.",
+        "lesson_ids": [
+          "physics-em-26"
+        ],
+        "misconception_ids": [
+          "impedance-magnitude-sum"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original wording and synthetic circuit; comparators used link-only."
+        ]
+      }
+    },
+    {
+      "id": "physics-em-26:off-resonance-peak-current",
+      "type": "numeric",
+      "prompt": "For the same driven loop at ω = 8000 rad/s with V_peak = 20 V, what is the peak current in amperes? Enter the value and unit to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physics-em-26-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.107,
+        "unit": "A",
+        "tolerance": 0.0005,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide the peak source voltage by the impedance magnitude.",
+        "solution": "|Z| = 187 Ω, so I_peak = 20/187 = 0.107 A. The RMS current, 0.0757 A, is smaller by √2.",
+        "lesson_ids": [
+          "physics-em-26"
+        ],
+        "misconception_ids": [
+          "peak-current-as-rms"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original wording and synthetic circuit; comparators used link-only."
+        ]
+      }
+    },
+    {
+      "id": "physics-em-26:off-resonance-phase",
+      "type": "numeric",
+      "prompt": "For the same loop at ω = 8000 rad/s, what is the current phase φ in radians relative to the source, with the convention v_s = V_peak cos ωt and i = I_peak cos(ωt − φ)? Enter the principal value with −π < φ ≤ π as a signed number and unit to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physics-em-26-objective-1"
+      ],
+      "solution_spec": {
+        "answer": -1.3,
+        "unit": "rad",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use φ = arctan(X/R) with the signed reactance; a negative value means the current leads.",
+        "solution": "X = −180 Ω and R = 50 Ω, so φ = arctan(−180/50) = −1.30 rad. The negative sign follows the stated convention and means the current leads; +1.30 would describe a lag.",
+        "lesson_ids": [
+          "physics-em-26"
+        ],
+        "misconception_ids": [
+          "phase-sign-reversed"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original wording and synthetic circuit; comparators used link-only."
+        ]
+      }
+    },
+    {
+      "id": "physics-em-26:average-resonance-power",
+      "type": "numeric",
+      "prompt": "At resonance the same loop has V_peak = 20 V and R = 50 Ω. What is the average resistor power in watts over a full cycle? Enter the value and unit to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physics-em-26-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 4.0,
+        "unit": "W",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert the peak source voltage to RMS before using P = V_rms²/R.",
+        "solution": "V_rms = 20/√2 = 14.142 V, so P_avg = V_rms²/R = 200/50 = 4.00 W. Using the peak voltage directly gives 8.00 W, twice the average.",
+        "lesson_ids": [
+          "physics-em-26"
+        ],
+        "misconception_ids": [
+          "peak-power-as-average"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original wording and synthetic circuit; comparators used link-only."
+        ]
+      }
+    },
+    {
+      "id": "physics-em-26:resonance-rms-current",
+      "type": "numeric",
+      "prompt": "At resonance the same loop has V_peak = 20 V and R = 50 Ω. What is the RMS current in amperes? Enter the value and unit to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physics-em-26-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.283,
+        "unit": "A",
+        "tolerance": 0.0005,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find the peak current at resonance, then divide by √2.",
+        "solution": "I_peak = 20/50 = 0.400 A, so I_rms = 0.400/√2 = 0.283 A. The peak current is not the RMS current.",
+        "lesson_ids": [
+          "physics-em-26"
+        ],
+        "misconception_ids": [
+          "rms-current-as-peak"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original wording and synthetic circuit; comparators used link-only."
+        ]
+      }
+    },
+    {
+      "id": "physics-em-26:resonance-condition",
+      "type": "single_choice",
+      "prompt": "In the ideal series RLC circuit of the synthetic loop (R = 50 Ω) driven at its resonant angular frequency, which statement is correct?",
+      "options": [
+        "Z = R, and the current is maximum and in phase with the source",
+        "Z = 0, and the current is infinite",
+        "The current is minimum and lags the source by 90°",
+        "The capacitor voltage is zero"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "physics-em-26-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "At resonance the reactances cancel, leaving only the resistance in the impedance.",
+        "solution": "The reactances are equal and opposite, so Z = R. The current is maximum and in phase with the source; the reactive voltages are individually large and cancel around the loop.",
+        "lesson_ids": [
+          "physics-em-26"
+        ],
+        "misconception_ids": [
+          "zero-resonant-impedance"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original wording and synthetic circuit; comparators used link-only."
+        ]
+      }
+    },
+    {
+      "id": "physics-em-26:driven-limits-claims",
+      "type": "multiple_select",
+      "prompt": "A synthetic series RLC loop is driven by a sinusoidal source and observed after the natural response has decayed. Which statements are correct? Select all that apply.",
+      "options": [
+        "The long-time current oscillates at the drive frequency.",
+        "The natural response decays at the damped frequency and is absent at long times.",
+        "At low drive frequency the capacitor dominates and the current leads the source.",
+        "At high drive frequency the inductor dominates and the current lags the source.",
+        "At resonance each reactive peak voltage is Q times the source peak voltage.",
+        "The average resistor power is largest at the two half-power points.",
+        "The resonant current is independent of R.",
+        "At resonance, the reactive voltages cancel in the loop even though each is individually large."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "physics-em-26-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Separate the long-time driven response from the decaying natural one, and check the power peak and current maximum.",
+        "solution": "The steady state is at the drive frequency; the natural part decays at ω_d and is absent later. Low frequency is capacitor-dominated with leading current, high frequency inductor-dominated with lagging current. At resonance V_L = V_C = QV_peak, opposite and cancelling in the loop. The average power peaks at resonance, and I_max = V_peak/R, so it does depend on R.",
+        "lesson_ids": [
+          "physics-em-26"
+        ],
+        "misconception_ids": [
+          "half-power-maximum-power"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original wording and synthetic circuit; comparators used link-only."
+        ]
+      }
     }
   ]
 }

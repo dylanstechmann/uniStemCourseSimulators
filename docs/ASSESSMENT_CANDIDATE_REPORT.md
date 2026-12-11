@@ -32,7 +32,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | materials-engineering-fabrication | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | materials-science | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | organic-chemistry | 0.7.0 | partial | unreviewed | formative-only | 0 |
-| physics-em | 0.7.0 | partial | unreviewed | formative-only | 0 |
+| physics-em | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | physics-mechanics | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | physiology | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | programming | 0.7.0 | partial | unreviewed | formative-only | 0 |

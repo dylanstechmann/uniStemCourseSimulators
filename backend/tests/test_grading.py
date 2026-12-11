@@ -225,6 +225,7 @@ def test_maximum_significant_figure_requirement_is_enforceable():
     ("m/s²", 9.81, "981", "cm/s^2"),
     ("%", 80, "0.8", "fraction"),
     ("kHz", 400, "400000", "Hz"),
+    ("rad/s", 1250, "1.25", "rad/ms"),
 ])
 def test_supported_units_convert_before_absolute_tolerance(authored_unit, answer, response, unit):
     item = numeric()
@@ -232,6 +233,29 @@ def test_supported_units_convert_before_absolute_tolerance(authored_unit, answer
     result = grade(item, AttemptRequest(response=response, unit=unit))
     assert result.correct
     assert result.score == 1
+
+
+def test_angular_frequency_equivalent_rad_forms_match_but_hertz_does_not():
+    angular = numeric()
+    angular["solution_spec"].update(answer=1250, unit="rad/s", tolerance=0)
+    for response in ("1250 rad/s", "1.25e3 rad*s^-1", "1.25e3 rad·s⁻¹", "1.25 rad/ms"):
+        assert grade(angular, AttemptRequest(response=response)).correct, response
+    assert grade(angular, AttemptRequest(response="1250 Hz")).feedback.diagnosis == "unit_mistake"
+
+    hertz = numeric()
+    hertz["solution_spec"].update(answer=1590, unit="Hz", tolerance=0)
+    assert grade(hertz, AttemptRequest(response="1590 Hz")).correct
+    assert grade(hertz, AttemptRequest(response="1590 rad/s")).feedback.diagnosis == "unit_mistake"
+
+
+def test_angular_frequency_inline_and_field_units_must_agree():
+    item = numeric()
+    item["solution_spec"].update(answer=1250, unit="rad/s", tolerance=0)
+    assert grade(item, AttemptRequest(response="1250", unit="rad/s")).correct
+    assert grade(item, AttemptRequest(response="1.25e3 rad*s^-1", unit="rad/s")).correct
+    conflict = grade(item, AttemptRequest(response="1250 Hz", unit="rad/s"))
+    assert not conflict.correct
+    assert conflict.feedback.diagnosis == "unit_mistake"
 
 
 def test_tolerance_is_interpreted_in_authored_unit_after_conversion():
@@ -430,7 +454,7 @@ def test_symbolic_grader_accepts_equivalent_rational_forms_without_assessing_rea
     assert result.score == 2
     assert result.feedback.diagnosis == "correct_result_reasoning_not_assessed"
     assert not result.feedback.reasoning_assessed
-    assert result.grading_policy_version == "practice-v10"
+    assert result.grading_policy_version == "practice-v11"
 
 
 def test_symbolic_grader_uses_exact_decimal_rationals():
@@ -607,7 +631,7 @@ def test_structured_response_uses_explicit_analytic_criteria_with_partial_credit
 def test_graph_coordinates_receive_independent_partial_credit_and_do_not_grade_interpretation():
     result = grade(graph_response(), AttemptRequest(response=correct_graph_response()))
     assert result.correct and result.score == 3 and result.max_score == 3
-    assert result.grading_policy_version == "practice-v10"
+    assert result.grading_policy_version == "practice-v11"
     assert result.feedback.diagnosis == "graph_coordinates_complete"
     assert result.feedback.reasoning_assessed is False
     assert [item.score for item in result.feedback.components] == [0.5] * 6
@@ -718,7 +742,7 @@ def test_structured_response_rejects_unknown_fields_and_fails_closed_on_bad_rubr
 def test_data_interpretation_accepts_unit_conversions_and_exposes_field_credit(response):
     result = grade(data_interpretation(), AttemptRequest(response=response))
     assert result.correct and result.score == 2 and result.max_score == 2
-    assert result.grading_policy_version == "practice-v10"
+    assert result.grading_policy_version == "practice-v11"
     assert [field.score for field in result.feedback.components] == [1, 1]
     assert all(field.diagnosis == "correct_result_reasoning_not_assessed" for field in result.feedback.components)
     assert result.feedback.reasoning_assessed is False
@@ -834,7 +858,7 @@ def test_csv_upload_grades_numeric_table_cells_with_analytic_partial_credit():
     text = "condition,replicate_count,mean_signal\nvehicle,4,5.00\ninhibitor,4,2.75\n"
     result = grade(question, upload_request(text))
     assert result.correct and result.score == 4 and result.max_score == 4
-    assert result.grading_policy_version == "practice-v10"
+    assert result.grading_policy_version == "practice-v11"
     assert [item.score for item in result.feedback.components] == [1, 1, 1, 1]
     assert result.feedback.reasoning_assessed is False
     assert "not established" in result.feedback.next_step or "not assessed" in result.feedback.next_step

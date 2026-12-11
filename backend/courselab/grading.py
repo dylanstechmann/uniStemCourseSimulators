@@ -91,7 +91,7 @@ def _normalize_numeric_text(text: str) -> str:
     return normalized
 
 
-GRADING_POLICY_VERSION = "practice-v10"
+GRADING_POLICY_VERSION = "practice-v11"
 MAX_CSV_UPLOAD_COLUMNS = 20
 MAX_CSV_UPLOAD_ROWS = 50
 

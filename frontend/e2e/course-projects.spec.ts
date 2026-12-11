@@ -1789,6 +1789,14 @@ test("electromagnetism semester boundary packets deliver and grade", async ({
       },
       choices: {},
     },
+    {
+      number: 26,
+      numeric: { value: "1.00e4", unit: "rad/s" },
+      choices: {},
+      questions: 12,
+      question: "physics-em-26:resonant-angular-frequency",
+      points: 1,
+    },
   ];
   await page.goto("/#/account");
   await page
@@ -1807,10 +1815,10 @@ test("electromagnetism semester boundary packets deliver and grade", async ({
       await page.goto(`/#/course/physics-em/lesson/physics-em-${check.number}`);
       await expect(page.locator(".lesson-reader")).toBeVisible();
       await expect(page.locator("[data-question-id]")).toHaveCount(
-        check.number < 20 ? 4 : 2,
+        check.questions ?? (check.number < 20 ? 4 : 2),
       );
       const question = page.locator(
-        `[data-question-id="physics-em-${check.number}:depth-1"]`,
+        `[data-question-id="${check.question ?? `physics-em-${check.number}:depth-1`}"]`,
       );
       for (const [field, value] of Object.entries(check.numeric))
         await question.locator(`input[name="${field}"]`).fill(value);
@@ -1836,7 +1844,7 @@ test("electromagnetism semester boundary packets deliver and grade", async ({
     const exported = await (
       await page.request.get("/api/v1/learner/export")
     ).json();
-    expect(exported.attempts).toHaveLength(7);
+    expect(exported.attempts).toHaveLength(8);
     expect(exported.graded_submissions).toEqual([]);
   } finally {
     const status = await page.evaluate(async () => {
