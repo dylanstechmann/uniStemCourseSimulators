@@ -49,6 +49,30 @@ test("public scientific calculators work with keyboard input and accessible resu
     expect(accessibility.violations).toEqual([]);
   }
   await calculators
+    .getByRole("link", { name: "Diffusion timescale", exact: true })
+    .click();
+  await page
+    .getByRole("spinbutton", { name: "Diffusion distance (μm)" })
+    .fill("2");
+  await page
+    .getByRole("spinbutton", { name: "Diffusivity (m²/s)" })
+    .fill("1e-12");
+  await page.getByRole("button", { name: "Calculate", exact: true }).click();
+  const diffusionResults = page.getByRole("status");
+  for (const [label, value] of [
+    ["Characteristic diffusion time", "4 s"],
+    ["Time to RMS distance on a line", "2 s"],
+    ["Time to RMS distance in a plane", "1 s"],
+  ]) {
+    await expect(
+      diffusionResults
+        .locator("div")
+        .filter({ hasText: label })
+        .getByText(value, { exact: true }),
+    ).toBeVisible();
+  }
+
+  await calculators
     .getByRole("link", { name: "Dilution", exact: true })
     .click();
   await page

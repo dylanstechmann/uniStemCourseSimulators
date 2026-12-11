@@ -163,10 +163,10 @@ export const studyTools: StudyTool[] = [
     id: "diffusion",
     title: "Diffusion timescale",
     description:
-      "Estimate how diffusion time scales with distance and diffusivity.",
-    equation: "t ≈ L²/D",
+      "Compare a characteristic diffusion time with the ensemble time for a cloud to spread in free space along a line or across a plane.",
+    equation: "tscale = L²/D; ⟨r²⟩ = 2dDt",
     assumptions:
-      "This is a characteristic timescale. Geometry, boundary conditions, advection, and reactions determine a full transport solution.",
+      "Assumes free-space, isotropic diffusion with no advection, boundaries, or reactions. The characteristic time is L²/D; the RMS times set ⟨r²⟩ = 2dDt. They describe ensemble spreading, not first-passage or target-arrival times, which also depend on starting position and boundary conditions.",
     fields: [
       {
         id: "length",
@@ -754,15 +754,23 @@ export function calculateStudyTool(
       ];
       break;
     }
-    case "diffusion":
+    case "diffusion": {
+      const scale = (values.length * 1e-6) ** 2 / values.diffusivity;
       result = [
+        { label: "Characteristic diffusion time", value: scale, unit: "s" },
         {
-          label: "Characteristic diffusion time",
-          value: (values.length * 1e-6) ** 2 / values.diffusivity,
+          label: "Time to RMS distance on a line",
+          value: scale / 2,
+          unit: "s",
+        },
+        {
+          label: "Time to RMS distance in a plane",
+          value: scale / 4,
           unit: "s",
         },
       ];
       break;
+    }
     case "ohm": {
       const current = values.voltage / values.resistance;
       result = [
