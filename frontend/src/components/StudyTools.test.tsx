@@ -246,6 +246,34 @@ describe("study tools", () => {
         .nextElementSibling,
     ).toHaveTextContent("25 %");
   });
+
+  it("shows characteristic and ensemble RMS diffusion times with units", async () => {
+    const user = userEvent.setup();
+    render(<StudyTools toolId="diffusion" courses={[]} />);
+    const length = screen.getByRole("spinbutton", {
+      name: "Diffusion distance (μm)",
+    });
+    const diffusivity = screen.getByRole("spinbutton", {
+      name: "Diffusivity (m²/s)",
+    });
+    await user.clear(length);
+    await user.type(length, "2");
+    await user.clear(diffusivity);
+    await user.type(diffusivity, "1e-12");
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    for (const [label, value] of [
+      ["Characteristic diffusion time", "4 s"],
+      ["Time to RMS distance on a line", "2 s"],
+      ["Time to RMS distance in a plane", "1 s"],
+    ])
+      expect(screen.getByText(label).nextElementSibling).toHaveTextContent(
+        value,
+      );
+    expect(
+      screen.getByText(/not first-passage or target-arrival/),
+    ).toBeVisible();
+    expect(screen.getByText(/free-space, isotropic diffusion/)).toBeVisible();
+  });
 });
 
 describe("materials and chemical engineering tools", () => {
