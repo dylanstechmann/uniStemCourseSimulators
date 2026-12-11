@@ -19,7 +19,7 @@ An independent open-source learning platform under development. It does **not co
 | complete | 0 | All full-course gates satisfied |
 | externally reviewed | 0 | Qualified named reviewer examined a specified version |
 
-**No current package meets the complete-course standard.** The repository contains 33 partial packages with 729 lessons, 4,319 formative questions, 2,464 retrieval cards and 201 self-assessed case prompts (content validator inventory, 2026-11-28). Cell Culture Practice is an eight-lesson laboratory partial; Agriculture, Construction and Closed-Loop Habitats is an eight-route interdisciplinary survey; Materials Science is an eight-route foundational survey; Chemical Engineering Foundations is an eight-route university-level survey; Materials Engineering for Fabrication is an eight-route advanced design-review survey; Chemical Process Design & Scale-Up is an eight-route advanced university/industry survey. These counts measure authored material; they do not establish semester depth, measured workload, scientific review or university equivalence.
+**No current package meets the complete-course standard.** The repository contains 33 partial packages with 754 lessons, 4,481 formative questions, 2,543 retrieval cards and 201 self-assessed case prompts (content validator inventory, 2026-12-09). Cell Culture Practice is an eight-lesson laboratory partial; Agriculture, Construction and Closed-Loop Habitats is a twenty-three-route interdisciplinary survey; Materials Science is an eight-route foundational survey; Chemical Engineering Foundations is an eight-route university-level survey; Materials Engineering for Fabrication is an eight-route advanced design-review survey; Chemical Process Design & Scale-Up is an eight-route advanced university/industry survey. These counts measure authored material; they do not establish semester depth, measured workload, scientific review or university equivalence.
 
 The packages span life sciences, chemistry, mathematics, physics, statistics, computing and engineering. Original readings, worked examples, synthetic datasets and practice are available in each subject, with uneven coverage and depth. See the [package inventory](#package-inventory), [measured content gaps](docs/COURSE_GAP_REPORT.md), and [MIT OpenCourseWare scope audit](docs/COURSE_SCOPE_AUDIT.md) for the current boundaries and priorities. Detailed development history belongs in the [progress review](docs/PROGRESS_REVIEW.md).
 
@@ -33,7 +33,7 @@ See [the audit](docs/CURRENT_STATE_AUDIT.md), [quality standard](docs/CONTENT_QU
 
 | Course | Domain | Status |
 | --- | --- | --- |
-| [Agriculture, Construction and Closed-Loop Habitats (partial survey)](content/courses/agriculture-construction-habitats/course.json) | Agricultural, construction and habitat systems | partial (eight-route survey) |
+| [Agriculture, Construction and Closed-Loop Habitats (partial survey)](content/courses/agriculture-construction-habitats/course.json) | Agricultural, construction and habitat systems | partial (twenty-three-route survey) |
 | [Biochemistry I: Proteins, Enzymes & Metabolism](content/courses/biochemistry/course.json) | Biochemistry | partial |
 | [Biomaterials & Tissue Engineering](content/courses/biomaterials/course.json) | Bioengineering | partial |
 | [Bioreactors & Tissue Culture Engineering](content/courses/bioreactors/course.json) | Bioengineering | partial |
@@ -115,7 +115,8 @@ Open http://localhost:4173. Valid previous storage is copied to a uniStemCourseS
 | `backend/` | FastAPI, SQLAlchemy, Alembic and Pytest |
 | `content/` | Original Markdown, schemas, manifests, public authoring specifications and provenance |
 | `legacy/` | Preserved static teaching/study reader |
-| `tools/` | Content validation and credential/bundle checks |
+| `tools/` | Content validation, `settlement-001` / `settlement-002` / `settlement-003` / `settlement-004` curriculum and operations emitters, and credential/bundle checks |
+| `examples/` | Synthetic cross-repo `settlement-001` ([docs/settlement-001.md](docs/settlement-001.md)), 7-site `settlement-002` ([docs/settlement-002.md](docs/settlement-002.md)), 9-site operations/longevity `settlement-003` ([docs/settlement-003.md](docs/settlement-003.md)), and 20-repo `settlement-004` ([docs/settlement-004.md](docs/settlement-004.md)) scenarios and `training-center` contributions |
 | `docs/` | Audit, design, quality, deployment and validation evidence |
 
 No third-party instructional assets have been imported. Public repository authoring solutions remain discoverable; a production operator must store restricted exam keys privately. Learner DTOs and default frontend bundles exclude assessment answer specifications and unreleased solution feedback. Educational worked examples remain public readings.

@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -490,6 +491,56 @@ def test_course_rejects_invalid_week_schedules(content_root, weeks, error):
 
     with pytest.raises(ContentInvalid, match=error):
         ContentRepository(content_root).course("test-course")
+
+
+def test_questions_cache_parses_once_per_file_version(content_root, monkeypatch):
+    repository = ContentRepository(content_root)
+    original = repository._read
+    reads = []
+
+    def counting_read(course_id, relative):
+        if relative.endswith("practice.json"):
+            reads.append(relative)
+        return original(course_id, relative)
+
+    monkeypatch.setattr(repository, "_read", counting_read)
+    first = repository.questions("test-course")
+    second = repository.questions("test-course")
+    assert first == second
+    assert first is not second
+    assert len(reads) == 1
+
+
+def test_questions_cache_invalidates_when_bank_changes(app, content_root, monkeypatch):
+    assert app is not None
+    repository = ContentRepository(content_root)
+    original = repository._read
+    reads = []
+
+    def counting_read(course_id, relative):
+        if relative.endswith("practice.json"):
+            reads.append(relative)
+        return original(course_id, relative)
+
+    monkeypatch.setattr(repository, "_read", counting_read)
+    bank_path = content_root / "courses/test-course/question-banks/practice.json"
+    first = repository.questions("test-course")
+    assert len(reads) == 1
+
+    bank = json.loads(bank_path.read_text(encoding="utf-8"))
+    bank["questions"][0]["prompt"] = "Select the changed negative control."
+    bank_path.write_text(json.dumps(bank, indent=2) + "\n", encoding="utf-8")
+    stat = bank_path.stat()
+    os.utime(bank_path, ns=(stat.st_atime_ns, stat.st_mtime_ns + 1_000_000))
+
+    second = repository.questions("test-course")
+    assert second[0]["prompt"] == "Select the changed negative control."
+    assert second != first
+    assert len(reads) == 2
+
+    third = repository.questions("test-course")
+    assert third == second
+    assert len(reads) == 2
 
 
 def test_questions_use_manifest_bank_and_reject_unsafe_references(content_root):

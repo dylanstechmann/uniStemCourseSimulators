@@ -1,4 +1,4 @@
-"""Physiology 0.7.0 lessons 24 (acid-base balance) and 25 (cardiac cycle and ECG): stated numbers, schedule, comparators, grading.
+"""Physiology 0.8.0 lessons 24 (acid-base balance) and 25 (cardiac cycle and ECG): stated numbers, schedule, comparators, grading.
 
 pH and compensation come from the Henderson-Hasselbalch relation, the daily ledger from a day-by-day loop, ventricular filling by
 integrating its rate equation, the heart-rate optimum by scanning, and the lead amplitudes by projecting explicit vectors, not from
@@ -196,7 +196,7 @@ def test_lessons_are_scheduled_where_the_comparators_place_the_topics():
             assert f"]({target})" in text and (COURSE / "modules" / target).resolve().exists(), target
         assert "gives no medical advice" in text and "synthetic" in text
     assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"], MANIFEST["grading_policy"]["mode"]) == (
-        "0.7.0", "partial", "unreviewed", "formative-only")
+        "0.8.0", "partial", "unreviewed", "formative-only")
     objectives = {o["id"]: o for o in MANIFEST["lesson_objectives"]}
     outcomes = {o["id"] for o in MANIFEST["outcomes"]}
     lessons = {x["id"]: x for m in MANIFEST["modules"] for x in m["lessons"]}

@@ -100,7 +100,23 @@ function GradedQuestion({
               }
               maxLength={1000}
               autoComplete="off"
+              inputMode={question.type === "numeric" ? "text" : undefined}
+              spellCheck={false}
+              aria-describedby={
+                question.type === "numeric" && question.significant_figures
+                  ? `graded-${question.id}-precision-help`
+                  : undefined
+              }
             />
+            {question.type === "numeric" && question.significant_figures ? (
+              <small id={`graded-${question.id}-precision-help`}>
+                Report exactly {question.significant_figures} significant
+                figures.{" "}
+                {question.unit
+                  ? "Include the unit requested for this quantity."
+                  : "Enter the value only."}
+              </small>
+            ) : null}
           </div>
           {question.type === "numeric" && question.unit && (
             <div>
@@ -146,8 +162,21 @@ function GradedQuestion({
                       })
                     }
                     maxLength={1000}
-                    placeholder={`Value with unit${field.unit ? ` · ${field.unit}` : ""}`}
+                    inputMode="text"
+                    spellCheck={false}
+                    aria-describedby={`graded-${question.id}-${field.id}-help`}
+                    placeholder={
+                      field.unit ? `Value with unit · ${field.unit}` : "Value"
+                    }
                   />
+                  <small id={`graded-${question.id}-${field.id}-help`}>
+                    {field.significant_figures
+                      ? `Report exactly ${field.significant_figures} significant figures. `
+                      : null}
+                    {field.unit
+                      ? `Include a unit compatible with ${field.unit}.`
+                      : "This field has no separate unit; enter the value only."}
+                  </small>
                 </div>
               ) : (
                 <div>

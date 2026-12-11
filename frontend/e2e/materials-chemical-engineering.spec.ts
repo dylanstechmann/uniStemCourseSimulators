@@ -5,21 +5,29 @@ import { readFileSync } from "node:fs";
 const fixtures = [
   {
     id: "materials-science",
+    lessonCount: 8,
+    learnerResourceCount: 2,
     search: "Materials Science",
     pathway: "Science and Mathematics Foundation",
   },
   {
     id: "chemical-engineering-foundations",
+    lessonCount: 8,
+    learnerResourceCount: 2,
     search: "Chemical Engineering Foundations",
     pathway: "Chemical Process Engineering",
   },
   {
     id: "materials-engineering-fabrication",
+    lessonCount: 9,
+    learnerResourceCount: 3,
     search: "Materials Engineering for Fabrication",
     pathway: "Mechanical Engineering and Robotics",
   },
   {
     id: "chemical-process-design-scale-up",
+    lessonCount: 8,
+    learnerResourceCount: 2,
     search: "Chemical Process Design & Scale-Up",
     pathway: "Chemical Process Engineering",
   },
@@ -86,8 +94,8 @@ test("four engineering packages expose every route, item, card, case and synthet
   test.setTimeout(300_000);
   const writes = monitorApiWrites(page);
   for (const [courseIndex, course] of courses.entries()) {
-    expect(course.lessons).toHaveLength(8);
-    expect(course.learner_resources).toHaveLength(2);
+    expect(course.lessons).toHaveLength(course.lessonCount);
+    expect(course.learner_resources).toHaveLength(course.learnerResourceCount);
     expect(course.cases).toHaveLength(6);
 
     await page.goto("/");
@@ -107,7 +115,9 @@ test("four engineering packages expose every route, item, card, case and synthet
       }),
     ).toBeVisible();
     await expect(
-      page.getByText("8 available lessons", { exact: true }),
+      page.getByText(`${course.lessonCount} available lessons`, {
+        exact: true,
+      }),
     ).toBeVisible();
 
     await page.goto("/");

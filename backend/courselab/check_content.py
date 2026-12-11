@@ -8,12 +8,30 @@ import argparse
 import base64
 import csv
 import io
+import math
 from pathlib import Path
 
 from .content import ContentRepository
-from .grading import grade
+from .grading import count_significant_figures, grade
 from .schemas import AttemptRequest
 from .variants import resolve_variant, variant_ids
+
+
+def format_numeric_answer(value: float, significant_figures: int | None) -> str:
+    """Format a keyed answer with exactly the authored precision."""
+    if significant_figures is None:
+        return str(value)
+    number = float(value)
+    if number == 0:
+        return f"{number:.{significant_figures}f}"
+    exponent = math.floor(math.log10(abs(number)))
+    if exponent < -2 or exponent >= significant_figures - 1:
+        return f"{number:.{significant_figures - 1}e}"
+    decimals = max(0, significant_figures - 1 - exponent)
+    formatted = f"{number:.{decimals}f}"
+    if count_significant_figures(formatted) != significant_figures:
+        return f"{number:.{significant_figures - 1}e}"
+    return formatted
 
 
 def learner_keys(value):
@@ -54,18 +72,32 @@ def check(root: Path) -> tuple[int, int]:
                 elif resolved["type"] == "data_interpretation":
                     expected = {}
                     for field_spec in spec["field_specs"]:
-                        value = str(field_spec["answer"])
+                        value = format_numeric_answer(
+                            field_spec["answer"], field_spec.get("significant_figures")
+                        )
                         if field_spec["type"] == "numeric" and field_spec.get("unit_required"):
                             value += f" {field_spec['unit']}"
                         expected[field_spec["id"]] = value
                 elif resolved["type"] == "structured":
-                    expected = {
-                        field_spec["id"]: str(field_spec["answer"])
-                        for field_spec in spec["field_specs"]
-                    }
+                    expected = {}
+                    for field_spec in spec["field_specs"]:
+                        value = (
+                            format_numeric_answer(
+                                field_spec["answer"], field_spec.get("significant_figures")
+                            )
+                            if field_spec["type"] == "numeric"
+                            else str(field_spec["answer"])
+                        )
+                        expected[field_spec["id"]] = value
                 elif resolved["type"] == "graph":
                     expected = {
-                        f"{point['id']}_{coordinate}": str(point[coordinate])
+                        f"{point['id']}_{coordinate}": (
+                            format_numeric_answer(
+                                point[coordinate], point.get("significant_figures")
+                            )
+                            if point.get("significant_figures") is not None
+                            else str(point[coordinate])
+                        )
                         for point in spec["points"]
                         for coordinate in ("x", "y")
                     }
@@ -75,7 +107,9 @@ def check(root: Path) -> tuple[int, int]:
                     rows = {}
                     for check in validation["checks"]:
                         row = rows.setdefault(check["row_id"], {key_column: check["row_id"]})
-                        value = str(check["answer"])
+                        value = format_numeric_answer(
+                            check["answer"], check.get("significant_figures")
+                        )
                         if check.get("unit_required") and check.get("unit"):
                             value += f" {check['unit']}"
                         row[check["column"]] = value
@@ -86,6 +120,12 @@ def check(root: Path) -> tuple[int, int]:
                     expected = {
                         "content_base64": base64.b64encode(output.getvalue().encode("utf-8")).decode("ascii")
                     }
+                elif resolved["type"] == "numeric":
+                    expected = format_numeric_answer(
+                        spec["answer"], spec.get("significant_figures")
+                    )
+                    if spec.get("unit_required") and spec.get("unit"):
+                        expected += f" {spec['unit']}"
                 else:
                     expected = spec["answer"]
                 result = grade(resolved, AttemptRequest(response=expected, unit=spec.get("unit")))

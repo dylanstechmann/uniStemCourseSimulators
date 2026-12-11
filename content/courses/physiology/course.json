@@ -7,7 +7,7 @@
   "domain": "Life sciences",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "license": "MIT OR CC-BY-4.0",
   "content_origin": {
     "kind": "legacy-prototype",
@@ -16,7 +16,8 @@
     "migration_version": "1.0",
     "modifications": [
       "Linked the first four lesson objectives to outcomes, clarified the homeostasis objective, corrected the membrane-voltage item association, and added direct practice for feedback-loop components, membrane voltage as a state variable, and ventilation limitation.",
-      "0.7.0 adds two original readings with 24 practice items and nine retrieval cards after a second-university comparison: acid-base balance and the cardiac cycle with conduction and the ECG."
+      "0.7.0 adds two original readings with 24 practice items and nine retrieval cards after a second-university comparison: acid-base balance and the cardiac cycle with conduction and the ECG.",
+      "0.8.0 adds an original expert-following patch-clamp and multi-state gating reading in week 3 with 12 practice items and five retrieval cards, plus link-only method and scientific references."
     ]
   },
   "prerequisites": {
@@ -767,6 +768,40 @@
       "course_outcome_ids": [
         "physiology-outcome-3"
       ]
+    },
+    {
+      "id": "physiology-26-objective-1",
+      "description": "Distinguish cell-attached, whole-cell, inside-out, outside-out and perforated-patch configurations by which membrane face is exposed, whether cytosol is retained, and what measurement each supports.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "physiology-outcome-3"
+      ]
+    },
+    {
+      "id": "physiology-26-objective-2",
+      "description": "Compute seal leak, signed series-resistance drop and clamp time constant, and explain artifact checks and the limits of compensation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "physiology-outcome-3",
+        "physiology-outcome-4"
+      ]
+    },
+    {
+      "id": "physiology-26-objective-3",
+      "description": "Compute steady occupancy, relaxation time and unitary or macroscopic current for two-state and small multi-state gating models, and relate them to the independent gates of the Hodgkin–Huxley model.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "physiology-outcome-3"
+      ]
+    },
+    {
+      "id": "physiology-26-objective-4",
+      "description": "Explain gating currents and why macroscopic currents underdetermine channel topology, then select single-channel, gating-current or state-dependent evidence for a proposed mechanism.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "physiology-outcome-3",
+        "physiology-outcome-4"
+      ]
     }
   ],
   "duration": {
@@ -795,14 +830,16 @@
       },
       {
         "week": 3,
-        "title": "Excitable cells: driving force, gating and the Hodgkin–Huxley action potential",
+        "title": "Excitable cells: driving force, gating, channel measurement and the Hodgkin–Huxley action potential",
         "lesson_ids": [
           "physiology-2",
-          "physiology-16"
+          "physiology-16",
+          "physiology-26"
         ],
         "assessment_ids": [
           "physiology-2-practice",
-          "physiology-16-practice"
+          "physiology-16-practice",
+          "physiology-26-practice"
         ]
       },
       {
@@ -1899,6 +1936,56 @@
           ]
         }
       ]
+    },
+    {
+      "id": "physiology-module-26",
+      "title": "Patch clamp and channel-state models: configurations, series-resistance evidence, gating currents and multi-state gating",
+      "source_ids": [
+        "mit-6-021j-cells-tissues-2004-calendar",
+        "mit-6-021j-cells-tissues-2004-readings",
+        "mit-6-021j-cells-tissues-2004-assignments",
+        "mit-6-021j-cells-tissues-2004-tools",
+        "neher-sakmann-1976-single-channel-currents",
+        "hamill-et-al-1981-patch-clamp-techniques",
+        "armstrong-bezanilla-1974-gating-charge",
+        "colquhoun-hawkes-1982-burst-kinetics",
+        "bezanilla-2000-voltage-sensor"
+      ],
+      "lessons": [
+        {
+          "id": "physiology-26",
+          "title": "Patch clamp and channel-state models: configurations, series-resistance evidence, gating currents and multi-state gating",
+          "reading": "modules/26-patch-clamp-evidence-and-multistate-gating.md",
+          "objectives": [
+            "physiology-26-objective-1",
+            "physiology-26-objective-2",
+            "physiology-26-objective-3",
+            "physiology-26-objective-4"
+          ],
+          "worked_example": "A clamp to −100 mV with R_s 12 MΩ and C_m 40 pF has τ 0.480 ms; I_m = −800 pA gives the signed drop I_m R_s = −9.60 mV and actual V_m = −90.4 mV, a +9.60 mV deviation, with a −1.92 mV drop and −98.1 mV at I_m = −160 pA. Steady C1⇌C2⇌O with rates 2.0/1.0 and 3.0/1.0 s⁻¹ gives occupancies 1:2:6 and P_open 0.667.",
+          "question_ids": [
+            "physiology-26:config-cytoplasmic-face",
+            "physiology-26:config-preserve-cytosol",
+            "physiology-26:seal-leak",
+            "physiology-26:clamp-fidelity",
+            "physiology-26:series-error-direction",
+            "physiology-26:unitary-current",
+            "physiology-26:macroscopic-current",
+            "physiology-26:two-state-open",
+            "physiology-26:two-state-tau",
+            "physiology-26:three-state-open",
+            "physiology-26:gating-charge",
+            "physiology-26:model-evidence"
+          ],
+          "card_ids": [
+            "physiology-26-card-1",
+            "physiology-26-card-2",
+            "physiology-26-card-3",
+            "physiology-26-card-4",
+            "physiology-26-card-5"
+          ]
+        }
+      ]
     }
   ],
   "assessments": [
@@ -2568,6 +2655,37 @@
         "physiology-25:dipole-statements"
       ],
       "points": 14
+    },
+    {
+      "id": "physiology-26-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Patch clamp and channel-state models (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "physiology-26-objective-1",
+        "physiology-26-objective-2",
+        "physiology-26-objective-3",
+        "physiology-26-objective-4",
+        "physiology-outcome-3",
+        "physiology-outcome-4"
+      ],
+      "question_ids": [
+        "physiology-26:config-cytoplasmic-face",
+        "physiology-26:config-preserve-cytosol",
+        "physiology-26:seal-leak",
+        "physiology-26:clamp-fidelity",
+        "physiology-26:series-error-direction",
+        "physiology-26:unitary-current",
+        "physiology-26:macroscopic-current",
+        "physiology-26:two-state-open",
+        "physiology-26:two-state-tau",
+        "physiology-26:three-state-open",
+        "physiology-26:gating-charge",
+        "physiology-26:model-evidence"
+      ],
+      "points": 15
     }
   ],
   "grading_policy": {
@@ -2687,6 +2805,11 @@
       "version": "0.7.0",
       "date": "2026-10-30",
       "summary": "Compared the package with the University of Arizona PSIO/BME 511 and University of Colorado Boulder MCEN 4117/5117 syllabi as well as the MIT HST.542J calendar by topic titles, and added two original readings for gaps they share: acid-base balance (bicarbonate buffer, ventilation, kidney ledger, anion gap, CO2 Fick) in week 7, and the cardiac cycle, filling time, conduction and the ECG as a dipole projection in week 5, with 24 practice items and nine retrieval cards. Filling, timing, conduction and ledger values are stipulated teaching models. The package remains partial, unreviewed and formative-only."
+    },
+    {
+      "version": "0.8.0",
+      "date": "2026-12-08",
+      "summary": "Added an original expert-following week-3 reading on patch-clamp configurations, seal and series-resistance artifacts, unitary versus macroscopic current, two-state and small Markov gating, gating currents and evidence for channel topology, with 12 practice items, five cards and a practice assessment. Inputs are invented teaching values; the package remains partial, unreviewed and formative-only."
     }
   ],
   "limitations": [
@@ -2698,13 +2821,18 @@
     "The optional renal-clearance ledger project is ungraded. Its milestone drafts are private self-checks; no software check evaluates the learner’s written derivation, diagram or interpretation. The proposed schedule and time estimate have not been measured.",
     "The first two prototype units remain concise primers; later transport/renal prototypes have longer explanations. Three new foundations and four connected open assignments deepen nephron transport, delayed feedback, nonlinear content mixing and membrane verification. One synthetic-data virtual lab does not replace an experimental laboratory sequence. No active graded homework, midterm, cumulative final or project exists; workload and qualified review remain open.",
     "Nephron fractions, scaled controller parameters and the oxygen-binding curve are invented teaching inputs, not human measurements or validated physiological estimates. Target clipping differs from clipping numerical states. Equivalent bypass fractions and regulated values do not uniquely identify real mechanisms. Browser checkpoints do not score solver code, proofs, reports or proposed investigations.",
-    "Of the 168 numerical answers, 36 require units, 87 check significant figures and 0 check dimensions. New continuous checkpoint quantities request three significant figures. Written reports and interpretations beyond selected fields are not automatically evaluated.",
-    "The acid-base and cardiac readings use round textbook constants (pK' 6.1, solubility 0.03 mmol/L per mmHg), a stipulated systole-timing relation, one lumped filling time constant, invented conduction velocities and an invented daily acid ledger with a single extracellular volume. They show mechanisms, not measurements, omit non-bicarbonate buffers, atrial contraction and three-dimensional ECG geometry, and give no basis for reading any recording or sample from a person."
+    "Of the 177 numerical answers, 45 require units, 96 check significant figures and 0 check dimensions. New continuous checkpoint quantities request three significant figures.",
+    "The acid-base and cardiac readings use round textbook constants (pK' 6.1, solubility 0.03 mmol/L per mmHg), a stipulated systole-timing relation, one lumped filling time constant, invented conduction velocities and an invented daily acid ledger with a single extracellular volume. They show mechanisms, not measurements, omit non-bicarbonate buffers, atrial contraction and three-dimensional ECG geometry, and give no basis for reading any recording or sample from a person.",
+    "The patch-clamp reading uses invented teaching values, a lumped series resistance rather than a distributed cable, and fixed-voltage rate constants; gating currents require ionic block and capacitance subtraction, and occupancy alone does not identify a mechanism. No trace data, pipette recipe, hardware circuit, noise analysis, junction calculation, dwell-time fit or Bayesian model selection is included.",
+    "The patch-clamp data-interpretation fields are deterministic checks; learners' written topology-selection reasoning, trace-reading notes and follow-up study design are not software-assessed."
   ],
   "intentionally_omitted": [
     "Graded assessments and a laboratory sequence are not authored yet (one synthetic-data virtual lab exists); the original lessons extend a partial package.",
     "The synthetic renal-clearance ledger is an inactive, ungraded paper-exercise draft and is not activated or mapped to course completion.",
-    "Baroreflex and organ-blood-flow regulation, endocrine axes (glucose homeostasis, thyroid, calcium, adrenal), neurophysiology beyond the membrane, gastrointestinal and reproductive physiology, smooth muscle and the neuromuscular junction, arrhythmias and clinical ECG interpretation, and the depth of CO2 transport named by one or both second comparators are deferred. See the scope crosswalk."
+    "Baroreflex and organ-blood-flow regulation, endocrine axes (glucose homeostasis, thyroid, calcium, adrenal), neurophysiology beyond the membrane, gastrointestinal and reproductive physiology, smooth muscle and the neuromuscular junction, arrhythmias and clinical ECG interpretation, and the depth of CO2 transport named by one or both second comparators are deferred. See the scope crosswalk.",
+    "Trace-level patch-clamp CSV data, a pipette-pulling recipe, a hardware clamp circuit, noise analysis, junction-potential calculation and dwell-time fitting are deferred.",
+    "Formal Bayesian or likelihood selection among channel topologies and channel-subtype surveys are deferred.",
+    "No patch-clamp project, homework set, graded release or frontend UI is added by 0.8.0."
   ],
   "learner_resources": [
     "assignments/renal-clearance-ledger.csv",

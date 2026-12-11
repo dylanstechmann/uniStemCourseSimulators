@@ -121,7 +121,7 @@ def test_structure_assessment_links_and_generated_schemas():
     project = next(a for a in MANIFEST["assessments"] if a["type"] == "project")
     assert (project["points"], project["mode"], project["question_ids"]) == (0, "self-assessment", [])
     question_schema = json.loads((ROOT / "content/schemas/question.schema.json").read_text())
-    registry = Registry().with_resource("urn:uni-stem-course-simulators:schema:question:1.0", Resource.from_contents(question_schema))
+    registry = Registry().with_resource("urn:uni-stem-course-simulators:schema:question:1.1", Resource.from_contents(question_schema))
     for schema, value in [
         ("course.schema.json", MANIFEST),
         ("question-bank.schema.json", {"schema_version": "1.0", "course_id": CID, "license": "CC-BY-4.0", "questions": list(BANK.values())}),

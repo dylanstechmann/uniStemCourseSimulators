@@ -1,0 +1,49 @@
+# Virtual lab 4: auditing primary-source citation remediation, negative-control specificity & assay denominators across 12 hallmarks
+
+**Activity type:** synthetic-data portfolio remediation, negative-control and assay-denominator audit with public, ungraded formative checks
+**Course package:** Geroscience & Regenerative Biology (partial version 0.10.0; unreviewed and formative-only).
+**Data status:** [settlement-005-longevity-coverage.csv](settlement-005-longevity-coverage.csv) (`12990` bytes, SHA-256 `1f3e23633b55df264e8c5c1dd777913d514c9b32d3394ad0c54a3a315c875bd6`) is a vendored, AI-assisted synthetic portfolio matrix from `settlement-005` (`examples/settlement-005/scenario.json`, SHA-256 `0be359efe13d7fd471f9e825d8a384507638dda0080895e984ff94ad61611217`; hub Phase 3 allocation commit `77cce813e8e77cc1556fadc1c169bbdbab8464cf`; 14 active repositories, 6 read-only retired repositories, 38 unique longevity links). Every empirical link remains `literature_evidence_only` or `in_silico_model` with **`0/12` `E4_human_or_lifespan`** claims and **`owner_review_status: "pending"`** (`0` `reviewed_with_claim_limits`); counterfactual longevity automation (`48.44% → 57.81%`) stays **`R0` / simulation-only** (`physical_operation_authorized=false`, `sterile_fluid_path=false`, `BG-001..015 UNRESOLVED`). Nothing here is a wet-lab protocol, clinical trial or evidence about human aging.
+**Primary references (link-only):** López-Otín et al. (2023, *Cell* 186(2):243–278, `doi:10.1016/j.cell.2022.11.001`; [PubMed 36599349](https://pubmed.ncbi.nlm.nih.gov/36599349/)); Saul et al. (2022, *Nature Communications* 13:4827, `doi:10.1038/s41467-022-32552-1`; [DOI link](https://doi.org/10.1038/s41467-022-32552-1)); Fridman & Tainsky (2008, *Oncogene* 27:5975–5987, `doi:10.1038/onc.2008.213`; [DOI link](https://doi.org/10.1038/onc.2008.213)); Gutierrez-Rodrigues et al. (2014, *PLoS One* 9(11):e113747, `doi:10.1371/journal.pone.0113747`; [PubMed 25409313](https://pubmed.ncbi.nlm.nih.gov/25409313/)); Klionsky et al. (2021, *Autophagy* 17(1):1–382, `doi:10.1080/15548627.2020.1797280`; [PubMed 33634751](https://pubmed.ncbi.nlm.nih.gov/33634751/)).
+
+## What this lab checks
+
+The [primary-source citation remediation, negative-control specificity and assay-denominator lesson](../modules/16-primary-source-remediation-and-assay-denominators.md) audits how consolidating from `20 → 14` active repositories exposed single-repo fragility in `cellular_senescence` and `chronic_inflammation`, how `0/12` `E0`-only and `0/12` single-repo hallmarks were closed via live PubMed receipts (`owner_review_status: "pending"`) plus SenMayo/Fridman negative-control and TRF/qPCR/Flow-FISH & LC3-II/bafilomycin-A1 denominator audits, and why `5/12` hallmarks stay thin, `epigenetic_alterations` stays capped at `E1` (*clocks ≠ rejuvenation*), and `E4` stays `0/12`.
+
+## Replay steps
+
+1. Work from a preserved copy of `settlement-005-longevity-coverage.csv` and verify its exact byte length (`12990` bytes) and SHA-256 digest (`1f3e23633b55df264e8c5c1dd777913d514c9b32d3394ad0c54a3a315c875bd6`). Confirm prior CSVs (`labs/settlement-003-longevity-coverage.csv`, `labs/settlement-004-longevity-coverage.csv`), archived `docs/GEROSCIENCE_REVIEW_SNAPSHOT-0.8.0.md` and `0.9.0.md`, and frozen Phase-2 `examples/settlement-005/operations-contribution.json` (`12562` bytes, SHA-256 `f5844d019219c004a1c415730a5aae2612784c18655136823074d26c43857fde`) remain byte-untouched.
+2. Confirm all **12** López-Otín et al. (2023) hallmarks have `covered = true` and `research_covered = true`, and check exact link-count and `owner_review_status` closure on every row:
+   - `link_count == non_educational_link_count + depth_count_curriculum_only` (`depth_count_curriculum_only == 1` everywhere).
+   - `non_educational_link_count == depth_count_E4_human_or_lifespan + depth_count_E3_in_vivo_model + depth_count_E2_target_engagement + depth_count_E1_in_vitro_or_correlative + depth_count_E0_hypothesis_or_slogan + depth_count_in_silico_or_synthetic_only`.
+   - `link_count == owner_review_pending_link_count + owner_reviewed_link_count + owner_review_not_applicable_link_count`.
+   - Remediation invariants across all 12 rows: **`depth_count_E4_human_or_lifespan == 0`** (`0/12` `E4`), **`depth_count_E0_hypothesis_or_slogan == 0`** (`0/12` `E0`-only), **`owner_reviewed_link_count == 0`** (`0` owner-reviewed links), and **`non_educational_repo_count >= 2`** (`0/12` single-repo).
+   - Collect the deduplicated set of `link_ids` across all 12 rows (`38` unique links) and verify why summing `owner_review_pending_link_count` yields `34` while unique `pending` links equal `33` (`regen-workbench:longevity-senescence-inflammatory-negative-control` tags both `cellular_senescence` and `chronic_inflammation`).
+3. Recompute `thin_evidence_flag` independently (`highest_research_evidence_depth` in `{E0_hypothesis_or_slogan, E1_in_vitro_or_correlative, in_silico_or_synthetic_only}` OR `non_educational_link_count <= 2`):
+   - **Thin (`5/12`, down from `7/12` in `settlement-004`):** `epigenetic_alterations` (hard-capped at `E1_in_vitro_or_correlative` despite `3` non-ed links across `3` non-ed repos: *clocks ≠ rejuvenation*), plus `telomere_attrition`, `loss_of_proteostasis`, `disabled_macroautophagy` and `dysbiosis` (all `E3_in_vivo_model` with `2` non-ed links across `2` non-ed repos).
+   - **Non-thin (`7/12`):** `genomic_instability`, `deregulated_nutrient_sensing`, `mitochondrial_dysfunction`, `cellular_senescence`, `stem_cell_exhaustion`, `altered_intercellular_communication` and `chronic_inflammation` (all `E3_in_vivo_model`, `3`–`5` non-ed links across `2`–`4` non-ed repos).
+4. Audit the negative-control specificity and assay-denominator checks:
+   - **SenMayo vs Fridman inflammatory specificity:** `7 / 9 = 77.78%` of the 9-gene gingival inflammation panel overlaps SenMayo (`0 / 9 = 0.00%` in Fridman UP/DN), `0 / 7` canonical arrest markers (`CDKN1A`/`CDKN2A` absent) sit in SenMayo vs `7 / 7` in Fridman UP, and `13 / 78 = 16.67%` of `GSE164241` donor-omission fits flip sign across `6 / 6` suites.
+   - **Telomere denominators:** Flow-FISH (`R^2 = 0.51–0.60`, CV `9.6%`) vs bulk qPCR `T/S` (`R^2 = 0.20–0.35`, CV `16%`, `40%` sensitivity for sub-10th-percentile short tails; Gutierrez-Rodrigues et al., 2014 `PMID:25409313`), shortest-tail methods (`STELA`/`TeSLA`), AAV9-mTERT vs constitutive-mTERT oncogenesis negative controls, and Epitalon row 57 `PMID:14501183` mismatch.
+   - **Macroautophagy, proteostasis & dysbiosis denominators:** static `LC3-II` ambiguity requiring paired `+/-` bafilomycin A1 lysosomal-flux clamps (Klionsky et al., 2021 `PMID:33634751`) + Majumder 2011 late-stage failure boundary; bidirectional UPR/chaperone markers vs 26S proteasome turnover/SILAC; and `16S` compositional simplex vs `qMP` load + cage/tank ecological replication unit.
+5. Reconcile weekly hours: verify `lab_hours_per_week == automated_hours_per_week + crew_hours_per_week + unallocated_hours_per_week` (`unallocated == 0`) on all 12 rows, sum `lab_hours_per_week` (`1175` h/wk = `560` auto + `615` crew), subtract `256` unique h/wk to confirm **`919` h/wk** of overlap, and verify `R0` counterfactual longevity automation (`124 / 256 = 48.44%` baseline → `141.5 / 256 = 55.27%` same-fleet → `148 / 256 = 57.81%`, `+24` h/wk under targeted relief, leaving `108` h/wk strictly `S3_crew_judgement_only`).
+
+## Self-check summary
+
+| Audit tier (`settlement-005`, 14 active repos) | Hallmarks | Count | Key boundary |
+| --- | --- | ---: | --- |
+| `E4_human_or_lifespan` claimed | none | 0 | Zero human longevity or verified lifespan claims |
+| `E0`-only or single-repo (`non_ed_repos == 1`) | none | 0 | Closed via live PubMed dossiers + negative-control/denominator audits (`owner_review_status: "pending"`) |
+| `E3_in_vivo_model`, non-thin (`>= 3` non-ed links) | `genomic_instability`, `deregulated_nutrient_sensing`, `mitochondrial_dysfunction`, `cellular_senescence`, `stem_cell_exhaustion`, `altered_intercellular_communication`, `chronic_inflammation` | 7 | `chronic_inflammation` & `cellular_senescence` carry the `7/9` SenMayo vs `0/9` Fridman specificity guard |
+| `E3_in_vivo_model`, thin (`2` non-ed links) | `telomere_attrition`, `loss_of_proteostasis`, `disabled_macroautophagy`, `dysbiosis` | 4 | Paired with TRF/qPCR/Flow-FISH, 26S/SILAC, LC3-II/bafilomycin-A1, and `16S`/`qMP` denominator audits |
+| Sub-`E2`, thin (hard-capped at `E1`) | `epigenetic_alterations` | 1 | `3` non-ed links across `3` repos, all `E1`: epigenetic clocks ≠ functional rejuvenation |
+
+## Common mistakes
+
+- Treating `42` live NCBI PubMed HTTP-200 SHA-256 receipts as completed human scientific review (`owner_reviewed_link_count == 0` across all 12 rows).
+- Assuming `3` non-educational links lift `epigenetic_alterations` out of `thin_evidence_flag = true` (`highest_research_evidence_depth` remains hard-capped at `E1_in_vitro_or_correlative`).
+- Treating a SenMayo gene-set rise as specific senescence proof despite `7/9` (`77.78%`) inflammatory overlap and `0/7` canonical arrest markers, or treating static `LC3-II` buildup without bafilomycin A1 clamping as active autophagic flux.
+- Summing `lab_hours_per_week` (`1175` h/wk) or `owner_review_pending_link_count` (`34`) across rows without deduplicating multi-hallmark links/tasks (`256` unique h/wk; `33` unique pending links).
+
+## Limits and provenance
+
+This worksheet verifies synthetic remediation, negative-control and assay-denominator bookkeeping across 12 hallmark rows and 14 active hobby/learning repositories. Rows share underlying multi-hallmark links and tasks and are **not independent replicates**. Frozen Phase-2 `examples/settlement-005/operations-contribution.json` remains byte-untouched; the course remains partial, unreviewed and formative-only, with no clinical, wet-lab protocol or therapeutic claims. Original lab text: CC BY 4.0.

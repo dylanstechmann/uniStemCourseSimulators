@@ -24,6 +24,73 @@ function fileAsBase64(file: File): Promise<string> {
   });
 }
 
+const SUPERSCRIPT_DIGITS: Record<string, string> = {
+  "⁰": "0",
+  "¹": "1",
+  "²": "2",
+  "³": "3",
+  "⁴": "4",
+  "⁵": "5",
+  "⁶": "6",
+  "⁷": "7",
+  "⁸": "8",
+  "⁹": "9",
+  "⁻": "-",
+  "⁺": "+",
+};
+
+function plainExponent(exponent: string): string {
+  return Array.from(
+    exponent,
+    (character) => SUPERSCRIPT_DIGITS[character] ?? character,
+  ).join("");
+}
+
+function combineStackedPowers(text: string): string {
+  let combined = text;
+  for (let pass = 0; pass < 8; pass += 1) {
+    const next = combined.replace(
+      /e([+-]?\d+)e([+-]?\d+)/g,
+      (_match, first: string, second: string) =>
+        `e${Number(first) + Number(second)}`,
+    );
+    if (next === combined) break;
+    combined = next;
+  }
+  return combined;
+}
+
+function normalizeNumericInput(text: string): string {
+  const normalized = text
+    .replace(/[\u00a0\u202f]/g, " ")
+    .replace(/[\u2212\u2013\u2014]/g, "-")
+    .replace(
+      /(?<=[\d.])\s*[×xX*·⋅]\s*10(?!\d)(?:\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)))?/g,
+      (_match, caret: string | undefined, superscript: string | undefined) =>
+        `e${plainExponent(caret ?? superscript ?? "1")}`,
+    )
+    .replace(
+      /(?<=[\d.])\s+10(?!\d)\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+))/g,
+      (_match, caret: string | undefined, superscript: string | undefined) =>
+        `e${plainExponent(caret ?? superscript ?? "")}`,
+    )
+    .replace(
+      /^([+-]?)10(?!\d)\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+))/,
+      (
+        _match,
+        sign: string,
+        caret: string | undefined,
+        superscript: string | undefined,
+      ) => `${sign}1e${plainExponent(caret ?? superscript ?? "")}`,
+    )
+    .replace(
+      /(?<=[\d.])\s*[×xX*·⋅]\s*10(?!\d)(?:\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)))?/g,
+      (_match, caret: string | undefined, superscript: string | undefined) =>
+        `e${plainExponent(caret ?? superscript ?? "1")}`,
+    );
+  return combineStackedPowers(normalized);
+}
+
 function GraphResponse({
   question,
   values,
@@ -327,7 +394,7 @@ export function Assessment({
     }
     if (
       question.type === "numeric" &&
-      (!value.trim() || !Number.isFinite(Number(value)))
+      (!value.trim() || !Number.isFinite(Number(normalizeNumericInput(value))))
     ) {
       setError("Enter a finite numerical value.");
       return;
@@ -512,12 +579,20 @@ export function Assessment({
                         }
                         maxLength={1000}
                         autoComplete="off"
+                        spellCheck={false}
                         aria-describedby={`${question.id}-${field.id}-help`}
                       />
                       <small id={`${question.id}-${field.id}-help`}>
-                        Include a unit compatible with{" "}
-                        {field.unit || "the requested quantity"}.
-                      </small>
+                        {field.significant_figures
+                          ? `Report exactly ${field.significant_figures} significant figures. `
+                          : null}
+                        {field.unit
+                          ? `Include a unit compatible with ${field.unit}.`
+                          : "This field has no separate unit; enter the value only."}
+                      </small>{" "}
+                      <span className="muted" aria-live="polite">
+                        ({(fieldResponses[field.id] ?? "").length}/1000)
+                      </span>
                     </div>
                   ) : (
                     <div>
@@ -569,17 +644,22 @@ export function Assessment({
                 <input
                   id={`${question.id}-value`}
                   name="value"
-                  inputMode="decimal"
+                  inputMode="text"
+                  spellCheck={false}
                   value={value}
                   onChange={(event) => setValue(event.target.value)}
                   required
+                  maxLength={1000}
                   autoComplete="off"
                   aria-describedby={
                     question.significant_figures
                       ? `${question.id}-precision-help`
                       : undefined
                   }
-                />
+                />{" "}
+                <span className="muted" aria-live="polite">
+                  ({value.length}/1000)
+                </span>
                 {question.significant_figures ? (
                   <small id={`${question.id}-precision-help`}>
                     Report exactly {question.significant_figures} significant

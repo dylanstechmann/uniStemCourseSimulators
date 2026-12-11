@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:uni-stem-course-simulators:schema:question:1.0",
+  "$id": "urn:uni-stem-course-simulators:schema:question:1.1",
   "title": "uniStemCourseSimulators assessment item",
   "description": "Deterministic grading specification. Public practice authoring keys are explicitly public; restricted assessments must be provisioned server-side separately.",
   "type": "object", "additionalProperties": false,
@@ -10,7 +10,7 @@
     "type": {"enum": ["single_choice", "multiple_select", "numeric", "symbolic", "structured", "graph", "table", "data_interpretation", "python", "file_upload", "design"]},
     "prompt": {"type": "string", "minLength": 15},
     "options": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
-    "response_fields": {"type": "array", "minItems": 2, "maxItems": 20, "items": {"type": "object", "additionalProperties": false, "required": ["id", "type", "prompt", "points"], "properties": {"id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,63}$"}, "type": {"enum": ["numeric", "single_choice"]}, "prompt": {"type": "string", "minLength": 10}, "options": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}, "unit": {"type": "string"}, "points": {"type": "number", "exclusiveMinimum": 0}}}},
+    "response_fields": {"type": "array", "minItems": 2, "maxItems": 20, "items": {"type": "object", "additionalProperties": false, "required": ["id", "type", "prompt", "points"], "properties": {"id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,63}$"}, "type": {"enum": ["numeric", "single_choice"]}, "prompt": {"type": "string", "minLength": 10}, "options": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}, "unit": {"type": "string"}, "points": {"type": "number", "exclusiveMinimum": 0}, "significant_figures": {"type": ["integer", "null"], "minimum": 1, "maximum": 12}}}},
     "graph_spec": {
       "type": "object",
       "additionalProperties": false,

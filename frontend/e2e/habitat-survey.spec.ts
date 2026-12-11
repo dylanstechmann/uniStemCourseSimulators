@@ -29,6 +29,13 @@ const lessons = [
     evidence: "2025 correction",
   },
   {
+    id: `${courseId}-23`,
+    title:
+      "Crop lineage-by-environment evidence: from molecular and phenotypic observations to bounded yield and resource-use claims",
+    evidence: "claim ladder",
+    resources: ["labs/crop-lineage-environment.csv"],
+  },
+  {
     id: `${courseId}-5`,
     title:
       "Conceptual load paths, work breakdown and construction dependencies",
@@ -98,6 +105,78 @@ const lessons = [
     evidence: "UNRESOLVED",
     resources: ["labs/construction-gate-sequence.csv"],
   },
+  {
+    id: `${courseId}-16`,
+    title: "Settlement resource balance and cross-zone dependencies",
+    evidence: "food_kcal_per_day",
+    resources: ["labs/settlement-001-balance.csv"],
+  },
+  {
+    id: `${courseId}-17`,
+    title:
+      "Multi-site settlement bottlenecks: Earth, Moon, Mars, underwater, and orbital tradeoffs",
+    evidence: "-0.030005",
+    resources: [
+      "labs/settlement-002-site-summary.csv",
+      "labs/settlement-002-multisite-balance.csv",
+    ],
+  },
+  {
+    id: `${courseId}-18`,
+    title:
+      "Who does the work? Allocating tasks across crew, humanoids, drones and construction equipment",
+    evidence: "exceeds_settlement_002_surplus",
+    resources: [
+      "labs/settlement-003-site-summary.csv",
+      "labs/settlement-003-humanoid-gaps.csv",
+      "labs/settlement-003-task-assignments.csv",
+    ],
+  },
+  {
+    id: `${courseId}-19`,
+    title:
+      "Deep-space closed-loop transit ledgers & humanoid fleet-relief tradeoffs",
+    evidence: "physical_flight_ready",
+    resources: [
+      "labs/settlement-004-deep-space-ledgers.csv",
+      "labs/settlement-004-site-summary.csv",
+      "labs/settlement-004-counterfactual-cap-inc.csv",
+    ],
+  },
+  {
+    id: `${courseId}-20`,
+    title:
+      "Portfolio consolidation (20 → 14 repos), targeted 3-site fleet relief, unified workshop spares & compound microgrid stress",
+    evidence: "within_active_14_repo_adjusted_surplus",
+    resources: [
+      "labs/settlement-005-site-summary.csv",
+      "labs/settlement-005-counterfactual-cap-inc.csv",
+      "labs/settlement-005-energy-thermal-overlay.csv",
+    ],
+  },
+  {
+    id: `${courseId}-21`,
+    title:
+      "Radiator area, O₂ closure, 6-habitat electrical bus closure & Florida storm-resilience sizing",
+    evidence: "prefer_non_humanoid_stationary_first",
+    resources: [
+      "labs/settlement-006-site-summary.csv",
+      "labs/settlement-006-closure-trade-summary.csv",
+      "labs/settlement-006-energy-thermal-overlay.csv",
+      "labs/settlement-006-counterfactual-cap-inc.csv",
+    ],
+  },
+  {
+    id: `${courseId}-22`,
+    title:
+      "Post-Sabatier >50% O₂ closure (PPA/Bosch r_O2 = 1/(2 − α)) & transient multi-day Lunar/Mars/Florida outage storage",
+    evidence: "19.195581%",
+    resources: [
+      "labs/settlement-007-site-summary.csv",
+      "labs/settlement-007-closure-trade-summary.csv",
+      "labs/settlement-007-energy-thermal-overlay.csv",
+    ],
+  },
 ];
 
 function monitorApiWrites(page: Page) {
@@ -139,7 +218,7 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
     }),
   ).toBeVisible();
   await expect(
-    page.getByText("15 available lessons", { exact: true }),
+    page.getByText("23 available lessons", { exact: true }),
   ).toBeVisible();
 
   await page.goto("/");
@@ -213,7 +292,7 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
       const csv = article.locator(
         `a[href="/api/v1/courses/${courseId}/resources/${resource}"]`,
       );
-      await expect(csv).toBeVisible();
+      await expect(csv.first()).toBeVisible();
       const response = await page.request.get(
         `/api/v1/courses/${courseId}/resources/${resource}`,
       );
@@ -227,7 +306,84 @@ test("catalog, pathway, all lesson routes, synthetic CSVs and cases are public",
           ),
         ),
       );
-      expect(await response.text()).toContain("synthetic-original");
+      const csvText = await response.text();
+      if (resource === "labs/settlement-001-balance.csv") {
+        expect(csvText).toContain("food_kcal_per_day");
+        expect(csvText).toContain("no_assessed_values");
+      } else if (resource === "labs/settlement-002-site-summary.csv") {
+        expect(csvText).toContain("earth-subsurface");
+        expect(csvText).toContain("satellite-platform");
+      } else if (resource === "labs/settlement-002-multisite-balance.csv") {
+        expect(csvText).toContain("mars-subsurface");
+        expect(csvText).toContain("oxygen_kg_per_day");
+      } else if (resource === "labs/settlement-003-site-summary.csv") {
+        expect(csvText).toContain("earth-surface-rural-florida");
+        expect(csvText).toContain("exceeds_settlement_002_surplus");
+      } else if (resource === "labs/settlement-003-humanoid-gaps.csv") {
+        expect(csvText).toContain("instrument_operation");
+        expect(csvText).toContain("liquid_handling");
+      } else if (resource === "labs/settlement-003-task-assignments.csv") {
+        expect(csvText).toContain("S3_crew_judgement_only");
+        expect(csvText).toContain("earth-subsurface");
+      } else if (resource === "labs/settlement-004-deep-space-ledgers.csv") {
+        expect(csvText).toContain("deep_space_radiator_sink");
+        expect(csvText).toContain("physical_flight_ready=false");
+      } else if (resource === "labs/settlement-004-site-summary.csv") {
+        expect(csvText).toContain("deep-space-ship");
+        expect(csvText).toContain("comparative_transit_ledger");
+      } else if (
+        resource === "labs/settlement-004-counterfactual-cap-inc.csv"
+      ) {
+        expect(csvText).toContain("post_cap_inc_with_fleet_relief");
+        expect(csvText).toContain("PORTFOLIO_TOTAL");
+      } else if (resource === "labs/settlement-005-site-summary.csv") {
+        expect(csvText).toContain("within_active_14_repo_adjusted_surplus");
+        expect(csvText).toContain("deep-space-ship");
+      } else if (
+        resource === "labs/settlement-005-counterfactual-cap-inc.csv"
+      ) {
+        expect(csvText).toContain("post_cap_inc_targeted_fleet_relief");
+        expect(csvText).toContain("PORTFOLIO_TOTAL");
+      } else if (
+        resource === "labs/settlement-005-energy-thermal-overlay.csv"
+      ) {
+        expect(csvText).toContain("florida_compound_midday_base_kwh_d");
+        expect(csvText).toContain("PORTFOLIO_TOTAL");
+      } else if (resource === "labs/settlement-006-site-summary.csv") {
+        expect(csvText).toContain("prefer_non_humanoid_stationary_first");
+        expect(csvText).toContain("deep-space-ship");
+      } else if (resource === "labs/settlement-006-closure-trade-summary.csv") {
+        expect(csvText).toContain("water_matched_breakeven");
+        expect(csvText).toContain("passive_radiator_290k");
+      } else if (
+        resource === "labs/settlement-006-energy-thermal-overlay.csv"
+      ) {
+        expect(csvText).toContain("bus_cea_dehum_share_of_demand_pct");
+        expect(csvText).toContain("PORTFOLIO_TOTAL");
+      } else if (
+        resource === "labs/settlement-006-counterfactual-cap-inc.csv"
+      ) {
+        expect(csvText).toContain(
+          "charging_saved_vs_legacy_standard_kwh_per_week",
+        );
+        expect(csvText).toContain("PORTFOLIO_TOTAL");
+      } else if (resource === "labs/settlement-007-site-summary.csv") {
+        expect(csvText).toContain("prefer_non_humanoid_stationary_first");
+        expect(csvText).toContain("deep-space-ship");
+      } else if (resource === "labs/settlement-007-closure-trade-summary.csv") {
+        expect(csvText).toContain("deep_space_o2_pyrolysis_bosch_trade");
+        expect(csvText).toContain("transient_bus_storage_study");
+      } else if (
+        resource === "labs/settlement-007-energy-thermal-overlay.csv"
+      ) {
+        expect(csvText).toContain("transient_pure_pv_li_ion_mass_kg");
+        expect(csvText).toContain("PORTFOLIO_TOTAL");
+      } else if (resource === "labs/crop-lineage-environment.csv") {
+        expect(csvText).toContain("carrier_A");
+        expect(csvText).toContain("E1_cool_22c_400ppm");
+      } else {
+        expect(csvText).toContain("synthetic-original");
+      }
     }
   }
 

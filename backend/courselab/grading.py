@@ -25,6 +25,72 @@ NUMBER = re.compile(
     r"^([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s*"
     r"((?:(?:[A-Za-zμµΩω°%]|1/[A-Za-z])[A-Za-z0-9μµΩω°%·/⁻¹²³^*(). _-]*)?)$"
 )
+DASHES = "\u2212\u2013\u2014"
+SUPERSCRIPT_EXPONENT = "[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+"
+MULTIPLICATION_POWER = re.compile(
+    r"(?<=[\d.])\s*[×xX*·⋅]\s*10(?!\d)"
+    rf"(?:\s*(?:(?:\^|\*\*)\s*(?P<caret_exponent>[+-]?\d+|{SUPERSCRIPT_EXPONENT})"
+    rf"|(?P<superscript>{SUPERSCRIPT_EXPONENT})))?"
+)
+SPACED_POWER = re.compile(
+    r"(?<=[\d.])\s+10(?!\d)\s*"
+    rf"(?:(?:\^|\*\*)\s*(?P<caret_exponent>[+-]?\d+|{SUPERSCRIPT_EXPONENT})"
+    rf"|(?P<superscript>{SUPERSCRIPT_EXPONENT}))"
+)
+STACKED_POWER = re.compile(r"e(?P<first>[+-]?\d+)e(?P<second>[+-]?\d+)")
+BARE_POWER = re.compile(
+    r"^(?P<sign>[+-]?)10(?!\d)\s*"
+    rf"(?:(?:\^|\*\*)\s*(?P<caret_exponent>[+-]?\d+|{SUPERSCRIPT_EXPONENT})"
+    rf"|(?P<superscript>{SUPERSCRIPT_EXPONENT}))"
+)
+SUPERSCRIPT_DIGITS = {
+    "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
+    "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9",
+    "⁻": "-", "⁺": "+",
+}
+
+
+def _normalize_numeric_text(text: str) -> str:
+    """Map bounded typographic and power notation onto plain mantissa/exponent."""
+    normalized = text.replace("\u00a0", " ").replace("\u202f", " ")
+    normalized = re.sub(f"[{DASHES}]", "-", normalized)
+
+    def plain_exponent(exponent: str) -> str:
+        if exponent[0] in SUPERSCRIPT_DIGITS:
+            return "".join(SUPERSCRIPT_DIGITS[character] for character in exponent)
+        return exponent
+
+    normalized = MULTIPLICATION_POWER.sub(
+        lambda match: "e"
+        + plain_exponent(match["caret_exponent"] or match["superscript"] or "1"),
+        normalized,
+    )
+    normalized = SPACED_POWER.sub(
+        lambda match: "e"
+        + plain_exponent(match["caret_exponent"] or match["superscript"]),
+        normalized,
+    )
+
+    def replace_bare_power(match: re.Match[str]) -> str:
+        exponent = match["caret_exponent"] or match["superscript"]
+        return f"{match['sign']}1e{plain_exponent(exponent)}"
+
+    normalized = BARE_POWER.sub(replace_bare_power, normalized)
+    normalized = MULTIPLICATION_POWER.sub(
+        lambda match: "e"
+        + plain_exponent(match["caret_exponent"] or match["superscript"] or "1"),
+        normalized,
+    )
+    for _ in range(8):
+        combined = STACKED_POWER.sub(
+            lambda match: f"e{int(match['first']) + int(match['second'])}", normalized
+        )
+        if combined == normalized:
+            break
+        normalized = combined
+    return normalized
+
+
 GRADING_POLICY_VERSION = "practice-v10"
 MAX_CSV_UPLOAD_COLUMNS = 20
 MAX_CSV_UPLOAD_ROWS = 50
@@ -723,7 +789,8 @@ def grade(question: dict, request: AttemptRequest) -> GradeResult:
             type(significant_figures) is not int or not 1 <= significant_figures <= 12
         ):
             raise GradingUnavailable("significant_figures must be an integer from 1 through 12")
-        match = NUMBER.fullmatch(str(request.response).strip())
+        normalized = _normalize_numeric_text(str(request.response).strip())
+        match = NUMBER.fullmatch(normalized)
         if not match:
             diagnosis = "malformed_response"
         else:

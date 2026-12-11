@@ -13,6 +13,29 @@ export const markdownComponents: Components = {
       {children}
     </pre>
   ),
+  table: ({ children, ...props }) => (
+    <div
+      className="table-scroll"
+      role="region"
+      aria-label="Data table"
+      tabIndex={0}
+    >
+      <table {...props}>{children}</table>
+    </div>
+  ),
+  th: ({ children, ...props }) => (
+    <th scope="col" {...props}>
+      {children}
+    </th>
+  ),
+  td: ({ node, children, ...props }) =>
+    node?.position?.start.column === 3 || node?.position?.start.column === 1 ? (
+      <th scope="row" {...props}>
+        {children}
+      </th>
+    ) : (
+      <td {...props}>{children}</td>
+    ),
 };
 
 /**

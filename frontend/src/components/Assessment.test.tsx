@@ -503,6 +503,100 @@ describe("formative assessment submission", () => {
       screen.getByText(/Report exactly 3 significant figures/),
     ).toBeInTheDocument();
   });
+  it("shows field precision, unit help, and a live character count", async () => {
+    const question: Question = {
+      ...dataInterpretationQuestion,
+      response_fields: dataInterpretationQuestion.response_fields?.map(
+        (field) =>
+          field.id === "difference"
+            ? { ...field, significant_figures: 3 }
+            : field,
+      ),
+    };
+    render(<Assessment question={question} enabled onSubmit={vi.fn()} />);
+    expect(
+      screen.getByText(/Report exactly 3 significant figures/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Include a unit compatible with μM/),
+    ).toBeInTheDocument();
+    expect(screen.getByText("(0/1000)")).toBeInTheDocument();
+    await userEvent.type(
+      screen.getByLabelText(/Calculate treatment minus control/),
+      "4.0 μM",
+    );
+    expect(screen.getByText("(6/1000)")).toBeInTheDocument();
+  });
+  it("accepts typographic minus and power notation and submits it unchanged", async () => {
+    const submit = vi.fn().mockResolvedValue(attempt);
+    render(
+      <Assessment
+        question={{ ...numericQuestion, significant_figures: 3 }}
+        enabled
+        onSubmit={submit}
+      />,
+    );
+    await userEvent.type(
+      screen.getByLabelText("Numerical value"),
+      "−1.40 × 10²",
+    );
+    await userEvent.type(screen.getByLabelText("Unit"), "µmol/min");
+    expect(screen.getByText("(11/1000)")).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+    expect(submit).toHaveBeenCalledWith("−1.40 × 10²", "µmol/min");
+  });
+  it("accepts a spaced mantissa power and submits it unchanged", async () => {
+    const submit = vi.fn().mockResolvedValue(attempt);
+    render(
+      <Assessment
+        question={{ ...numericQuestion, significant_figures: 3 }}
+        enabled
+        onSubmit={submit}
+      />,
+    );
+    await userEvent.type(screen.getByLabelText("Numerical value"), "−1.40 10²");
+    await userEvent.type(screen.getByLabelText("Unit"), "µmol/min");
+    await userEvent.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+    expect(submit).toHaveBeenCalledWith("−1.40 10²", "µmol/min");
+  });
+  it("accepts stacked powers and submits the original text", async () => {
+    const submit = vi.fn().mockResolvedValue(attempt);
+    render(
+      <Assessment
+        question={{ ...numericQuestion, significant_figures: 3 }}
+        enabled
+        onSubmit={submit}
+      />,
+    );
+    await userEvent.type(
+      screen.getByLabelText("Numerical value"),
+      "2 × 10^3 × 10",
+    );
+    await userEvent.type(screen.getByLabelText("Unit"), "µmol/min");
+    await userEvent.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+    expect(submit).toHaveBeenCalledWith("2 × 10^3 × 10", "µmol/min");
+  });
+  it("tells learners when a numeric field has no separate unit", () => {
+    const question: Question = {
+      ...dataInterpretationQuestion,
+      response_fields: dataInterpretationQuestion.response_fields?.map(
+        (field) => (field.id === "difference" ? { ...field, unit: "" } : field),
+      ),
+    };
+    render(<Assessment question={question} enabled onSubmit={vi.fn()} />);
+    expect(
+      screen.getByText(/no separate unit; enter the value only/),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText(/Include a unit compatible with/),
+    ).not.toBeInTheDocument();
+  });
   it("explains when an in-tolerance result uses the wrong precision", async () => {
     const submit = vi.fn().mockResolvedValue({
       ...attempt,

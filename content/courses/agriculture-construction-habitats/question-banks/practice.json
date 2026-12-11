@@ -3038,6 +3038,2249 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "agriculture-construction-habitats-16:electricity-net-deficit",
+      "type": "numeric",
+      "prompt": "In `settlement-001-balance.csv`, `electricity_kwh_per_day` records `supply_total = 144` and `demand_total = 982.747419`. Under the declared balance model (`net = supply_total - demand_total`), what is the net daily electricity balance in kWh per day? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-16-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract demand_total from supply_total and preserve the minus sign for a deficit.",
+        "solution": "144 - 982.747419 = -838.747419 kWh/day (a synthetic deficit).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-001 resource balance practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, service links and answers are synthetic; no external problem, code or dataset imported (labs/settlement-001-balance.csv is vendored locally from the owner's synthetic settlement-001 portfolio balance)."
+        ]
+      },
+      "solution_spec": {
+        "answer": -838.747419,
+        "unit": "",
+        "tolerance": 1e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-16:deficit-resource-count",
+      "type": "numeric",
+      "prompt": "Across the nine canonical resources in `settlement-001-balance.csv`, how many resources carry status `deficit`? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-16-objective-1"
+      ],
+      "feedback": {
+        "hint": "Count the rows with negative net and status `deficit`; exclude the two surpluses and the fully unassessed food row.",
+        "solution": "Six resources carry status `deficit`: electricity_kwh_per_day, water_l_per_day, floor_area_m2, crew_hours_per_day, drone_flight_minutes_per_day and consumables_kg_per_day.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-001 resource balance practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, service links and answers are synthetic; no external problem, code or dataset imported (labs/settlement-001-balance.csv is vendored locally from the owner's synthetic settlement-001 portfolio balance)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 6,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-16:water-net-balance",
+      "type": "numeric",
+      "prompt": "In `settlement-001-balance.csv`, `water_l_per_day` records `supply_total = 48` and `demand_total = 216.8884`. What is `net = supply_total - demand_total` in litres per day? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-16-objective-1"
+      ],
+      "feedback": {
+        "hint": "Compute supply_total minus demand_total directly from the assessed totals.",
+        "solution": "48 - 216.8884 = -168.8884 L/day.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-001 resource balance practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, service links and answers are synthetic; no external problem, code or dataset imported (labs/settlement-001-balance.csv is vendored locally from the owner's synthetic settlement-001 portfolio balance)."
+        ]
+      },
+      "solution_spec": {
+        "answer": -168.8884,
+        "unit": "",
+        "tolerance": 1e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-16:operational-not-assessed-electricity",
+      "type": "numeric",
+      "prompt": "In `settlement-001-balance.csv`, `electricity_kwh_per_day` records `not_assessed_count = 4` across the fourteen repositories. Three of those entries come by design from the `evidence_or_dimensionless_only` repositories (`artificial-womb-models`, `base-editing-evidence`, `iris-color-without-contacts`). How many `not_assessed` entries on `electricity_kwh_per_day` come from operational repositories? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-16-objective-2"
+      ],
+      "feedback": {
+        "hint": "Subtract the three evidence-only or dimensionless-model repositories from not_assessed_count.",
+        "solution": "4 - 3 = 1 operational repository (`aerial-workload-study`) reports electricity_kwh_per_day as not_assessed.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-001 resource balance practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, service links and answers are synthetic; no external problem, code or dataset imported (labs/settlement-001-balance.csv is vendored locally from the owner's synthetic settlement-001 portfolio balance)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-16:food-unassessed-boundary",
+      "type": "single_choice",
+      "prompt": "In `settlement-001-balance.csv`, `food_kcal_per_day` shows `supply_total = 0`, `demand_total = 0`, `net = 0`, `derived_count = 0`, `declared_assumption_count = 0`, `not_assessed_count = 14` and status `no_assessed_values`. What does that row establish?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-16-objective-2"
+      ],
+      "feedback": {
+        "hint": "Check `not_assessed_count` and `status` before interpreting zero totals.",
+        "solution": "No repository emitted an assessed numeric kcal/day value (all 14 entries are not_assessed); zero totals reflect absent numeric assessment and non-imputation, never zero food need or a balanced food supply.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-001 resource balance practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, service links and answers are synthetic; no external problem, code or dataset imported (labs/settlement-001-balance.csv is vendored locally from the owner's synthetic settlement-001 portfolio balance)."
+        ]
+      },
+      "options": [
+        "No repository emitted an assessed numeric kcal/day value (14 of 14 are not_assessed); zero totals mean unassessed rather than zero food need or a balanced supply.",
+        "Daily caloric food supply exactly matches daily caloric demand for all 24 residents.",
+        "The 24 reference residents require zero kilocalories per day under earth-subsurface conditions.",
+        "All 14 repositories verified that the controlled-environment farm provides sufficient food calories."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-16:participation-classes-and-boundaries",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately interpret the synthetic `settlement-001` resource balance and participation classes? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-16-objective-2",
+        "agriculture-construction-habitats-16-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate assessed arithmetic, non-imputed not_assessed entries, operational vs evidence-only scope and open human gates.",
+        "solution": "The three evidence-only or dimensionless-model repositories emit all nine physical resources as not_assessed by design; not_assessed entries are counted explicitly and never imputed; the eleven operational repositories report assessed numeric entries only where grounded fixtures or declared assumptions exist; and positive net values or wired services never resolve BG-001..015 or establish sustainability.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-001 resource balance practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, service links and answers are synthetic; no external problem, code or dataset imported (labs/settlement-001-balance.csv is vendored locally from the owner's synthetic settlement-001 portfolio balance)."
+        ]
+      },
+      "options": [
+        "The three evidence-only or dimensionless-model repositories (`artificial-womb-models`, `base-editing-evidence`, `iris-color-without-contacts`) emit all nine physical resources as `not_assessed` by design rather than as operational data gaps.",
+        "Every `not_assessed` entry is counted explicitly in `not_assessed_count` and is never imputed or coerced to zero in `supply_total` or `demand_total`.",
+        "Positive net figures on `robot_hours_per_day` (+3.511674) and `oxygen_kg_per_day` (+0.61999) are synthetic ledger arithmetic only; `BG-001..015` remain `UNRESOLVED` and `sustainability` remains `not_assessed`.",
+        "Because every declared service has a provider and `food_kcal_per_day` shows `net = 0`, the settlement is verified as sustainable and ready for construction.",
+        "The eleven operational repositories report assessed numeric entries only where grounded fixtures or explicit declared assumptions exist, leaving unmodeled resources honestly `not_assessed`."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-17:mars-oxygen-net",
+      "type": "numeric",
+      "prompt": "In `settlement-002-multisite-balance.csv`, `mars-subsurface` records `oxygen_kg_per_day` with `supply_total = 1.65` and `demand_total = 1.680005`. Under the declared balance model (`net = supply_total - demand_total`), what is the net daily oxygen balance on `mars-subsurface` in kg per day? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-17-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract demand_total from supply_total and preserve the minus sign for the Mars oxygen deficit.",
+        "solution": "1.65 - 1.680005 = -0.030005 kg/day (a synthetic deficit, whereas earth-subsurface is +0.61999 and moon-subsurface is +0.199995).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-002 multi-site bottlenecks practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, scaling ratios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-002-site-summary.csv and labs/settlement-002-multisite-balance.csv are vendored locally from the owner's synthetic settlement-002 hub balance)."
+        ]
+      },
+      "solution_spec": {
+        "answer": -0.030005,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-17:earth-crew-hours-net",
+      "type": "numeric",
+      "prompt": "In `settlement-002-multisite-balance.csv`, `earth-subsurface` models `crew_hours_per_day` with `supply_total = 144` (24 residents at 6 shift hours/day) and `demand_total = 50.599524`. What is `net = supply_total - demand_total` in crew-hours per day? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-17-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract demand_total (50.599524) from the declared resident shift supply (144).",
+        "solution": "144 - 50.599524 = 93.400476 crew-hours/day (surplus_or_balanced on all six crewed sites).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-002 multi-site bottlenecks practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, scaling ratios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-002-site-summary.csv and labs/settlement-002-multisite-balance.csv are vendored locally from the owner's synthetic settlement-002 hub balance)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 93.400476,
+        "unit": "",
+        "tolerance": 1e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-17:mars-electricity-modules",
+      "type": "numeric",
+      "prompt": "In `settlement-002-multisite-balance.csv`, `mars-subsurface` records `electricity_kwh_per_day` with `supply_total = 120` and `demand_total = 955.206642`. Under the diagnostic scaling ratio `ceil(demand_total / supply_total)`, how many single-module electrical supply units are indicated for `mars-subsurface`? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-17-objective-3"
+      ],
+      "feedback": {
+        "hint": "Divide demand_total by supply_total (955.206642 / 120 = 7.960055...) and round up with ceil rather than truncating.",
+        "solution": "ceil(955.206642 / 120) = ceil(7.960055...) = 8 single-module units (diagnostic bookkeeping only, not hardware sizing).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-002 multi-site bottlenecks practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, scaling ratios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-002-site-summary.csv and labs/settlement-002-multisite-balance.csv are vendored locally from the owner's synthetic settlement-002 hub balance)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 8,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-17:satellite-not-applicable-repos",
+      "type": "numeric",
+      "prompt": "In `settlement-002-site-summary.csv`, uncrewed `satellite-platform` records `applicable_repos = 0` and `limited_repos = 3` across the 14 participating repositories. How many repositories are marked `not_applicable` (`not_applicable_repos`) at `satellite-platform`? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-17-objective-2"
+      ],
+      "feedback": {
+        "hint": "Read `not_applicable_repos` directly from the `satellite-platform` row (14 - 0 - 3).",
+        "solution": "11 repositories are marked not_applicable on uncrewed satellite-platform (including farm, training, drones, construction, bio-lab and the three evidence-only/dimensionless repos).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-002 multi-site bottlenecks practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, scaling ratios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-002-site-summary.csv and labs/settlement-002-multisite-balance.csv are vendored locally from the owner's synthetic settlement-002 hub balance)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 11,
+        "unit": "",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-17:oxygen-flip-and-applicability",
+      "type": "single_choice",
+      "prompt": "Comparing `earth-subsurface`, `moon-subsurface`, `mars-subsurface`, `earth-underwater` and `satellite-platform` in `settlement-002-multisite-balance.csv` and `settlement-002-site-summary.csv`, which statement accurately describes the oxygen sign flip and site-physics applicability boundaries?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-17-objective-1",
+        "agriculture-construction-habitats-17-objective-2"
+      ],
+      "feedback": {
+        "hint": "Check oxygen net sign across Earth, Moon and Mars, oxygen status on satellite-platform, and which repositories are not_applicable in vacuum, underwater or uncrewed conditions.",
+        "solution": "oxygen_kg_per_day is positive on earth-subsurface (+0.61999) and moon-subsurface (+0.199995), flips to deficit on mars-subsurface (-0.030005), and is no_assessed_values (14 not_assessed) on satellite-platform; open-air drones are not_applicable on moon-subsurface, earth-underwater and satellite-platform, and resident farm/training zones are not_applicable on uncrewed satellite-platform.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-002 multi-site bottlenecks practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, scaling ratios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-002-site-summary.csv and labs/settlement-002-multisite-balance.csv are vendored locally from the owner's synthetic settlement-002 hub balance)."
+        ]
+      },
+      "options": [
+        "`oxygen_kg_per_day` is positive on `earth-subsurface` (+0.61999) and `moon-subsurface` (+0.199995), flips to deficit on `mars-subsurface` (-0.030005) and is `no_assessed_values` (14 `not_assessed`) on `satellite-platform`, while open-air drones are `not_applicable` on vacuum/subsea/satellite sites and farm/training zones are `not_applicable` on uncrewed `satellite-platform`.",
+        "`oxygen_kg_per_day` stays in surplus across all seven sites because `satellite-platform` records `net = 0` and Mars has lower gravity than Earth.",
+        "Open-air multirotor drones are `applicable` on `moon-subsurface` and `earth-underwater` with zero flight minutes only because sorties were omitted from the schedule.",
+        "Marking 11 repositories `not_applicable` on `satellite-platform` indicates missing operational CSV submissions rather than an uncrewed platform boundary."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-17:multisite-scaling-and-boundaries",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately interpret the synthetic `settlement-002` multi-site balance, diagnostic module scaling and deferred scope? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-17-objective-2",
+        "agriculture-construction-habitats-17-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate resident crew-shift bookkeeping, diagnostic ceil(demand / supply) ratios, environment-driven applicability and open deferred/human gates.",
+        "solution": "Declared 144 crew-hours/day shift supply flips crew_hours_per_day to surplus on all six crewed sites (0 on uncrewed satellite-platform); diagnostic ceil(demand / supply) ratios are arithmetic indicators (and n/a when supply is 0); environment physics governs not_applicable entries; and deep-space-ship stays deferred, BG-001..015 stay UNRESOLVED and sustainability stays not_assessed.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-002 multi-site bottlenecks practice developed with substantial AI assistance on 2026-12-01; all settlement quantities, scaling ratios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-002-site-summary.csv and labs/settlement-002-multisite-balance.csv are vendored locally from the owner's synthetic settlement-002 hub balance)."
+        ]
+      },
+      "options": [
+        "Modeling the declared 24-resident shift supply (`144` crew-hours/day) flips `crew_hours_per_day` to `surplus_or_balanced` on all six crewed sites, while uncrewed `satellite-platform` remains `0` supply and `0` demand.",
+        "Diagnostic scaling ceilings `ceil(demand_total / supply_total)` (such as `93` floor modules on `earth-subsurface` or `8` electricity modules on `moon-subsurface` and `mars-subsurface`) are descriptive bookkeeping ratios and read `n/a` where single-module supply is `0` while demand is positive.",
+        "Integrated `deep-space-ship` remains explicitly `deferred` pending its five physical ledgers, `BG-001..015` remain `UNRESOLVED`, and `sustainability` remains `not_assessed` across all seven sites.",
+        "Multiplying the 9 m² bunker fixture by `93` floor modules and adding illustrative caloric supply bands certifies a physical 24-resident habitat design and closes `BG-001..015`.",
+        "Environment physics governs `not_applicable` classifications—open-air rotorcraft cannot operate in vacuum (`moon-subsurface`, `satellite-platform`) or underwater (`earth-underwater`), and resident training and farm zones do not apply to uncrewed `satellite-platform`."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-18:florida-automation-percent",
+      "type": "numeric",
+      "prompt": "In `settlement-003-site-summary.csv`, `earth-surface-rural-florida` records `total_demand_hours = 84.75` and `automated_hours = 56.75` (`6` humanoid + `5` drone + `23` construction equipment + `11.25` fabrication bay + `11.5` software agent). What percentage of weekly demand is automated (`automated_hours / total_demand_hours × 100`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-18-objective-1"
+      ],
+      "feedback": {
+        "hint": "Divide automated_hours (56.75) by total_demand_hours (84.75) and multiply by 100 to convert the fraction to a percentage.",
+        "solution": "56.75 / 84.75 × 100 = 66.961652% (about 66.96%, driven by 23 h/wk of terrestrial construction equipment alongside drone, fabrication-bay, humanoid and software-agent hours).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-003 operations allocation practice and authored variant developed with substantial AI assistance on 2026-12-01; all task hours, performer allocations, skill gaps and answers are synthetic; no external problem, code or dataset imported (labs/settlement-003-site-summary.csv, labs/settlement-003-humanoid-gaps.csv and labs/settlement-003-task-assignments.csv are vendored locally from the owner's synthetic settlement-003 hub allocation)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 66.961652,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-003-site-summary.csv`, `moon-subsurface` records `total_demand_hours = 106.369427` and `automated_hours = 33.306927`. What percentage of weekly demand is automated (`automated_hours / total_demand_hours × 100`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 31.3125,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide automated_hours (33.306927) by total_demand_hours (106.369427) and multiply by 100.",
+              "solution": "33.306927 / 106.369427 × 100 = 31.3125% (about 31.31%, the lowest automation share among crewed sites because construction_equipment and drone hours are both 0).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-18:earth-subsurface-humanoid-excess",
+      "type": "numeric",
+      "prompt": "On `earth-subsurface`, `settlement-003-site-summary.csv` allocates `27.25` weekly `humanoid_hours`, while the `settlement-002` baseline robot surplus is `3.511674 × 7 = 24.581718` h/wk (`exceeds_settlement_002_surplus`). By how many hours per week does allocated humanoid time exceed the `settlement-002` baseline robot surplus? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-18-objective-3"
+      ],
+      "feedback": {
+        "hint": "Subtract the weekly settlement-002 robot surplus (24.581718 h/wk) from the allocated humanoid hours (27.25 h/wk).",
+        "solution": "27.25 - 24.581718 = 2.668282 h/wk above the settlement-002 baseline robot surplus, triggering exceeds_settlement_002_surplus.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-003 operations allocation practice and authored variant developed with substantial AI assistance on 2026-12-01; all task hours, performer allocations, skill gaps and answers are synthetic; no external problem, code or dataset imported (labs/settlement-003-site-summary.csv, labs/settlement-003-humanoid-gaps.csv and labs/settlement-003-task-assignments.csv are vendored locally from the owner's synthetic settlement-003 hub allocation)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 2.668282,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "On `orbital-station`, `settlement-003-site-summary.csv` allocates `15.5` weekly `humanoid_hours`, while the `settlement-002` baseline robot surplus is `1.888496 × 7 = 13.219472` h/wk (`exceeds_settlement_002_surplus`). By how many hours per week does allocated humanoid time exceed the `settlement-002` baseline robot surplus? Enter the number only.",
+            "solution_spec": {
+              "answer": 2.280528,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract the weekly settlement-002 orbital robot surplus (13.219472 h/wk) from the allocated humanoid hours (15.5 h/wk).",
+              "solution": "15.5 - 13.219472 = 2.280528 h/wk above the settlement-002 baseline robot surplus on orbital-station.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-18:humanoid-gap-overlap-hours",
+      "type": "numeric",
+      "prompt": "In `settlement-003-humanoid-gaps.csv`, summing `crew_and_unallocated_hours_per_week` across all six ranked skills (`152.1875 + 81 + 58 + 35 + 28 + 21`) gives `375.1875` h/wk, whereas `settlement-003-task-assignments.csv` shows `330.1875` unique `<= S2_human_in_loop` crew hours across 71 task-site units. How many weekly hours are double-counted by multi-skill overlap? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-18-objective-2"
+      ],
+      "feedback": {
+        "hint": "Subtract the unique <= S2_human_in_loop crew workload (330.1875 h/wk) from the naive six-skill sum (375.1875 h/wk).",
+        "solution": "375.1875 - 330.1875 = 45 h/wk of overlap from two dual-skill tasks across 6 sites: perfusion-oxygen-boundary-setup (24 h/wk) and culture-media-exchange (21 h/wk).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-003 operations allocation practice and authored variant developed with substantial AI assistance on 2026-12-01; all task hours, performer allocations, skill gaps and answers are synthetic; no external problem, code or dataset imported (labs/settlement-003-site-summary.csv, labs/settlement-003-humanoid-gaps.csv and labs/settlement-003-task-assignments.csv are vendored locally from the owner's synthetic settlement-003 hub allocation)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 45,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Across all 9 sites in `settlement-003-site-summary.csv`, total weekly crew workload is `447.6875` h/wk, of which `330.1875` h/wk belong to `<= S2_human_in_loop` tasks. How many weekly crew hours belong to strictly non-automatable `S3_crew_judgement_only` tasks? Enter the number only.",
+            "solution_spec": {
+              "answer": 117.5,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract the unique <= S2_human_in_loop crew hours (330.1875 h/wk) from total crew hours (447.6875 h/wk).",
+              "solution": "447.6875 - 330.1875 = 117.5 h/wk across 49 S3_crew_judgement_only task units (0 automated hours).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-18:top-humanoid-gap-hours",
+      "type": "numeric",
+      "prompt": "In `settlement-003-humanoid-gaps.csv`, what is `crew_and_unallocated_hours_per_week` for the rank-1 humanoid skill gap (`instrument_operation`, spanning 7 sites and 8 tasks)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-18-objective-2"
+      ],
+      "feedback": {
+        "hint": "Read the rank-1 row (instrument_operation) directly from labs/settlement-003-humanoid-gaps.csv.",
+        "solution": "Rank 1 is instrument_operation with 152.1875 h/wk across 7 sites and 8 tasks (5 of which are longevity-linked).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-003 operations allocation practice and authored variant developed with substantial AI assistance on 2026-12-01; all task hours, performer allocations, skill gaps and answers are synthetic; no external problem, code or dataset imported (labs/settlement-003-site-summary.csv, labs/settlement-003-humanoid-gaps.csv and labs/settlement-003-task-assignments.csv are vendored locally from the owner's synthetic settlement-003 hub allocation)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 152.1875,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-003-humanoid-gaps.csv`, what is `crew_and_unallocated_hours_per_week` for the rank-2 humanoid skill gap (`liquid_handling`, spanning 6 sites and 3 tasks)? Enter the number only.",
+            "solution_spec": {
+              "answer": 81,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Read the rank-2 row (liquid_handling) directly from labs/settlement-003-humanoid-gaps.csv.",
+              "solution": "Rank 2 is liquid_handling with 81 h/wk across 6 sites and 3 tasks (2 of which are longevity-linked).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-18:safety-gating-and-overlap",
+      "type": "single_choice",
+      "prompt": "A student sums the six rows of `settlement-003-humanoid-gaps.csv` (`375.1875` h/wk) and concludes that adding `instrument_operation` and `liquid_handling` to humanoids will also automate all `49` `S3_crew_judgement_only` task units. Which statement correctly identifies both errors?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-18-objective-1",
+        "agriculture-construction-habitats-18-objective-2"
+      ],
+      "feedback": {
+        "hint": "Check both the safety-class gate on S3 tasks and the multi-skill overlap between instrument_operation, liquid_handling and sterile_technique.",
+        "solution": "S3_crew_judgement_only tasks (117.5 h/wk) are strictly non-automatable regardless of humanoid skills, and per-skill gap hours overlap on multi-skill tasks (375.1875 vs 330.1875 unique <= S2 h/wk, a 45 h/wk overlap), so automating a multi-skill task requires every missing prerequisite skill.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-003 operations allocation practice developed with substantial AI assistance on 2026-12-01; all task hours, performer allocations, skill gaps and answers are synthetic; no external problem, code or dataset imported (labs/settlement-003-site-summary.csv, labs/settlement-003-humanoid-gaps.csv and labs/settlement-003-task-assignments.csv are vendored locally from the owner's synthetic settlement-003 hub allocation)."
+        ]
+      },
+      "options": [
+        "`S3_crew_judgement_only` tasks (`117.5` h/wk) are strictly excluded from automation by safety-class gating, and the six gap rows double-count `45` h/wk on dual-skill tasks (`375.1875` summed vs `330.1875` unique `<= S2` h/wk), meaning multi-skill tasks remain crew-bound until every missing skill is met.",
+        "`S3_crew_judgement_only` tasks are automatically transferred to humanoids whenever `unallocated_hours = 0`, and the `45` h/wk difference is unallocated overflow on `deep-space-ship`.",
+        "Summing the six skill rows understates automatable work because `S0_software_only` tasks (`106` h/wk) were left out of the humanoid gap table by mistake.",
+        "Acquiring `instrument_operation` alone removes all `152.1875` h/wk from crew immediately even on tasks that also require `liquid_handling`."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-18:crosscheck-and-r0-boundaries",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately interpret the `settlement-003` operations allocation, `settlement-002` baseline crosschecks and non-readiness boundaries? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-18-objective-1",
+        "agriculture-construction-habitats-18-objective-3"
+      ],
+      "feedback": {
+        "hint": "Check terrestrial vs subsurface automation fractions, which two sites trigger exceeds_settlement_002_surplus, and the standing R0 / BG-001..015 / sustainability boundaries.",
+        "solution": "earth-surface-rural-florida reaches 66.96% automation largely because of 23 h/wk of terrestrial construction equipment plus drones and fabrication-bay work; earth-subsurface and orbital-station both trigger exceeds_settlement_002_surplus on humanoid hours despite 0 unallocated hours; deep-space-ship remains exploratory_deferred with 0 units; and all hardware performers stay R0 simulation-only while BG-001..015 stay UNRESOLVED and sustainability stays not_assessed.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-003 operations allocation practice developed with substantial AI assistance on 2026-12-01; all task hours, performer allocations, skill gaps and answers are synthetic; no external problem, code or dataset imported (labs/settlement-003-site-summary.csv, labs/settlement-003-humanoid-gaps.csv and labs/settlement-003-task-assignments.csv are vendored locally from the owner's synthetic settlement-003 hub allocation)."
+        ]
+      },
+      "options": [
+        "`earth-surface-rural-florida` achieves `66.96%` automation (`56.75 / 84.75` h/wk) largely because `construction_equipment` (`23` h/wk) and `drone` (`5` h/wk) operate there alongside fabrication-bay and software-agent tasks, whereas crewed subsurface/orbital sites sit between `31.31%` and `39.56%`.",
+        "Even with `unallocated_hours = 0` across all 235 units, both `earth-subsurface` (`27.25 > 24.581718` h/wk) and `orbital-station` (`15.5 > 13.219472` h/wk) are flagged `exceeds_settlement_002_surplus` for weekly humanoid allocation.",
+        "Integrated `deep-space-ship` remains `exploratory_deferred` (`0` task units, `no_baseline`), all hardware performers remain `R0` / simulation-only, `BG-001..015` remain `UNRESOLVED`, and `sustainability` remains `not_assessed`.",
+        "Recording `unallocated_hours = 0` and `within_settlement_002_surplus` on `moon-subsurface` and `mars-subsurface` certifies physical humanoid deployment and resolves construction gates `BG-001..015`.",
+        "Across all 9 sites, `S0_software_only` accounts for `106` h/wk (`100%` `software_agent`) and `S3_crew_judgement_only` accounts for `117.5` h/wk (`0%` automated)."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-19:radiator-area-ratio",
+      "type": "numeric",
+      "prompt": "In `settlement-004-deep-space-ledgers.csv`, `deep_space_radiator_sink` reports `required_radiator_area_m2 = 45.953428` at `T_sink=50.0K` and `86.478916` at `T_sink=240.0K`. By what percentage does required radiator area increase when `T_sink` rises from `50.0 K` to `240.0 K` (`(86.478916 − 45.953428) / 45.953428 × 100`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-19-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract the 50.0 K required radiator area (45.953428 m^2) from the 240.0 K area (86.478916 m^2), divide by 45.953428, and multiply by 100.",
+        "solution": "(86.478916 - 45.953428) / 45.953428 × 100 = 88.188172% (about 88.19%, reflecting nonlinear T^4 rejection-flux compression at warm planetary sinks while physical_flight_ready stays false).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-004 deep-space transit ledger and counterfactual CAP-INC fleet-relief practice with authored variants developed with substantial AI assistance on 2026-12-02; all transit ledger figures, site hours, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-004-deep-space-ledgers.csv, labs/settlement-004-site-summary.csv and labs/settlement-004-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-004 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 88.188172,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-004-deep-space-ledgers.csv`, `deep_space_radiator_sink` reports `required_radiator_area_m2 = 45.953428` at `T_sink=50.0K` and `59.335634` at `T_sink=200.0K`. By what percentage does required radiator area increase when `T_sink` rises from `50.0 K` to `200.0 K` (`(59.335634 − 45.953428) / 45.953428 × 100`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 29.121231,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute (59.335634 - 45.953428) / 45.953428 × 100.",
+              "solution": "(59.335634 - 45.953428) / 45.953428 × 100 = 29.121231% (about 29.12%, already exceeding the 50.0 m^2 nominal panel).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-19"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-19:propellant-mass-tsiolkovsky",
+      "type": "numeric",
+      "prompt": "In `settlement-004-deep-space-ledgers.csv`, `tanked_propellant_and_consumable_resupply_mass` declares `total_dry_mass_m_dry_kg = 139860.0` kg and derives `wet_mass_kg = 586761.155423` kg for `storable_chemical_320s@4.5km/s`. What is the required propellant mass (`m_wet − m_dry`, in kg)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-19-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract the declared dry mass (139860.0 kg) from the derived wet mass (586761.155423 kg).",
+        "solution": "586761.155423 - 139860.0 = 446901.155423 kg of propellant (76.16% of wet mass under the exponential Tsiolkovsky penalty).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-004 deep-space transit ledger and counterfactual CAP-INC fleet-relief practice with authored variants developed with substantial AI assistance on 2026-12-02; all transit ledger figures, site hours, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-004-deep-space-ledgers.csv, labs/settlement-004-site-summary.csv and labs/settlement-004-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-004 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 446901.155423,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-004-deep-space-ledgers.csv`, `tanked_propellant_and_consumable_resupply_mass` declares `total_dry_mass_m_dry_kg = 139860.0` kg and derives `wet_mass_kg = 232874.580789` kg for `nuclear_thermal_ref_900s@4.5km/s`. What is the required propellant mass (`m_wet − m_dry`, in kg)? Enter the number only.",
+            "solution_spec": {
+              "answer": 93014.580789,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract the declared dry mass (139860.0 kg) from the derived wet mass (232874.580789 kg).",
+              "solution": "232874.580789 - 139860.0 = 93014.580789 kg of propellant (excluding unmodeled reactor dry mass and neutron shielding).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-19"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-19:shielding-mass-areal-density",
+      "type": "numeric",
+      "prompt": "Using `1 g/cm^2 = 10 kg/m^2`, `settlement-004-deep-space-ledgers.csv` lists `shielding_mass_kg = 281486.701762` for `habitable_cylinder@40.0g/cm2` and `70371.67544` for `spe_storm_shelter@40.0g/cm2`. How many kilograms of thin-shell shielding mass are saved by shielding only the compact storm shelter instead of the full habitable cylinder at `40.0 g/cm^2`? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-19-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract spe_storm_shelter@40.0g/cm2 mass (70371.67544 kg) from habitable_cylinder@40.0g/cm2 mass (281486.701762 kg).",
+        "solution": "281486.701762 - 70371.67544 = 211115.026322 kg saved (exactly three-quarters of full-cylinder mass because the storm shelter has one-quarter the surface area).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-004 deep-space transit ledger and counterfactual CAP-INC fleet-relief practice with authored variants developed with substantial AI assistance on 2026-12-02; all transit ledger figures, site hours, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-004-deep-space-ledgers.csv, labs/settlement-004-site-summary.csv and labs/settlement-004-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-004 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 211115.026322,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Using `1 g/cm^2 = 10 kg/m^2`, `settlement-004-deep-space-ledgers.csv` lists `shielding_mass_kg = 140743.350881` for `habitable_cylinder@20.0g/cm2` and `35185.83772` for `spe_storm_shelter@20.0g/cm2`. How many kilograms of thin-shell shielding mass are saved by shielding only the compact storm shelter instead of the full habitable cylinder at `20.0 g/cm^2`? Enter the number only.",
+            "solution_spec": {
+              "answer": 105557.513161,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract 35185.83772 kg from 140743.350881 kg.",
+              "solution": "140743.350881 - 35185.83772 = 105557.513161 kg saved at 20.0 g/cm^2 (thin-shell bookkeeping only, not radiation transport).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-19"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-19:fleet-relief-automation-gain",
+      "type": "numeric",
+      "prompt": "In `settlement-004-counterfactual-cap-inc.csv`, `PORTFOLIO_TOTAL` `automation_fraction` rises from `0.440568` (`baseline_r0`) to `0.697274` (`post_cap_inc_same_fleet`) and `0.808126` (`post_cap_inc_with_fleet_relief`). How many additional percentage points of portfolio automation are unlocked specifically by adding `+1` Pocket Pal fleet relief on top of `post_cap_inc_same_fleet` (`(0.808126 − 0.697274) × 100`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-19-objective-2"
+      ],
+      "feedback": {
+        "hint": "Subtract 0.697274 from 0.808126 and multiply by 100 to obtain percentage points.",
+        "solution": "(0.808126 - 0.697274) × 100 = 11.0852 percentage points (about 11.09 points, freeing 100.99499 additional crew h/wk across 5 previously saturated sites).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-004 deep-space transit ledger and counterfactual CAP-INC fleet-relief practice with authored variants developed with substantial AI assistance on 2026-12-02; all transit ledger figures, site hours, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-004-deep-space-ledgers.csv, labs/settlement-004-site-summary.csv and labs/settlement-004-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-004 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 11.0852,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-004-counterfactual-cap-inc.csv`, `PORTFOLIO_TOTAL` `crew_hours` drops to `174.8125` h/wk under `post_cap_inc_with_fleet_relief`, while the irreducible `S3_crew_judgement_only` floor across all 8 active sites is `164.5` h/wk. How many `<= S2` crew hours per week remain unautomated under `post_cap_inc_with_fleet_relief` (`174.8125 − 164.5`, all on saturated `orbital-station`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 10.3125,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract the irreducible S3 floor (164.5 h/wk) from total post-relief crew hours (174.8125 h/wk).",
+              "solution": "174.8125 - 164.5 = 10.3125 h/wk of <= S2 crew overflow remaining on saturated orbital-station (32.8125 total crew minus 22.5 S3).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-19"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-19:saturation-and-s3-floor",
+      "type": "single_choice",
+      "prompt": "Why does counterfactual portfolio automation in `settlement-004-counterfactual-cap-inc.csv` rise from `44.06%` to `69.73%` under `post_cap_inc_same_fleet`, reach `80.81%` under `post_cap_inc_with_fleet_relief`, and still leave `174.8125` crew h/wk unautomated?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-19-objective-2"
+      ],
+      "feedback": {
+        "hint": "Check how many sites hit humanoid_saturated = true in each scenario and compare 174.8125 h/wk against the 164.5 h/wk S3 floor.",
+        "solution": "Unlocking CAP-INC skills without adding robots immediately saturates 6 of 9 sites (stalling at 69.73%); adding +1 Pocket Pal unit clears 5 saturated sites to reach 80.81% while leaving orbital-station saturated (42/42 h/wk, 10.3125 h/wk <= S2 overflow) on top of the strictly non-automatable 164.5 h/wk S3_crew_judgement_only floor.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-004 deep-space transit ledger and counterfactual CAP-INC fleet-relief practice with authored variants developed with substantial AI assistance on 2026-12-02; all transit ledger figures, site hours, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-004-deep-space-ledgers.csv, labs/settlement-004-site-summary.csv and labs/settlement-004-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-004 hub artifacts)."
+        ]
+      },
+      "options": [
+        "Unlocking `CAP-INC` skills without expanding the humanoid fleet immediately saturates 6 of 9 sites at `69.73%`; adding `+1` Pocket Pal unit relieves 5 sites to reach `80.81%`, leaving `164.5` h/wk of strictly non-automatable `S3_crew_judgement_only` work plus `10.3125` h/wk of `<= S2` overflow on still-saturated `orbital-station` (`42/42` h/wk).",
+        "Because `S3_crew_judgement_only` tasks become automatable once `+1` Pocket Pal unit is added, remaining crew hours drop to `0` across all 9 sites.",
+        "No site hits `humanoid_saturated = true` in `post_cap_inc_same_fleet`; fleet relief only changes `satellite-platform` and `deep-space-ship`.",
+        "The `174.8125` h/wk remaining with crew under `post_cap_inc_with_fleet_relief` occurs solely because `unallocated_hours` rises above zero on lunar and Martian sites."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-19:transit-and-counterfactual-boundaries",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately reflect the physical and non-readiness boundaries of the `settlement-004` deep-space transit ledgers and counterfactual `CAP-INC` replays? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-19-objective-1",
+        "agriculture-construction-habitats-19-objective-2",
+        "agriculture-construction-habitats-19-objective-3"
+      ],
+      "feedback": {
+        "hint": "Check the boundary_flags on every row of settlement-004-deep-space-ledgers.csv and the R0 / non-authorization columns in settlement-004-counterfactual-cap-inc.csv.",
+        "solution": "Completing 5/5 ledgers enables comparative_transit_ledger bookkeeping while keeping physical_flight_ready=false and habitability_assessed=false; local ISRU rates stay 0 with endurance shifting from 64.35 d (water-limited open-loop) to 238.10 d (O2-limited partial closure); thin-shell shielding mass is NOT a Monte Carlo/HZETRN/OLTARIS radiation transport simulation; and counterfactual CAP-INC replays stay R0 simulation-only with physical_operation_authorized=false, sterile_fluid_path=false, BG-001..015 UNRESOLVED and sustainability=not_assessed.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-004 deep-space transit ledger and counterfactual CAP-INC fleet-relief practice with authored variants developed with substantial AI assistance on 2026-12-02; all transit ledger figures, site hours, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-004-deep-space-ledgers.csv, labs/settlement-004-site-summary.csv and labs/settlement-004-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-004 hub artifacts)."
+        ]
+      },
+      "options": [
+        "Completing `5/5` synthetic transit ledgers (`comparative_ledger_ready=true`) moves `deep-space-ship` into `comparative_transit_ledger` weekly bookkeeping (`36` units, `68.02` h/wk) while keeping `physical_flight_ready=false` and `habitability_assessed=false`.",
+        "During transit, `local_water_l_per_hour`, `local_o2_kg_per_hour` and `local_regolith_kg_per_hour` are identically `0`, shifting endurance from `64.349478` days (open-loop, water-limited) to `238.095238` days (nominal partial closure, oxygen-limited).",
+        "Thin-shell areal-density shielding bookkeeping (`1 g/cm^2 = 10 kg/m^2`) is NOT a Monte Carlo (Geant4/FLUKA/MCNP), HZETRN or OLTARIS radiation transport simulation and excludes secondary neutron yields and organ RBE.",
+        "Achieving `5/5` complete transit ledgers and `80.81%` counterfactual automation certifies `deep-space-ship` for crewed flight, resolves `BG-001..015`, and authorizes sterile robotic fluid-path operations.",
+        "Every row of `settlement-004-counterfactual-cap-inc.csv` stays `counterfactual_simulation_only=true`, `readiness=R0`, `physical_operation_authorized=false`, `sterile_fluid_path=false`, `BG-001..015 UNRESOLVED` and `sustainability=not_assessed`."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-20:targeted-relief-charging-savings",
+      "type": "numeric",
+      "prompt": "In `settlement-005-counterfactual-cap-inc.csv` and `settlement-005-energy-thermal-overlay.csv`, full 8-site relief adds `588` kWh/wk of Pocket Pal charging capacity (`600.76002 → 1188.76002` kWh/wk), whereas targeted 3-site relief (`moon-subsurface`, `mars-subsurface`, `orbital-station`) adds only `210` kWh/wk (`600.76002 → 810.76002` kWh/wk) while achieving the exact same `219.5` h/wk crew relief (`0` overflow, `151` h/wk `S3` floor). What percentage of added capacity charging does targeted relief save (`(588 − 210) / 588 × 100`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-20-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract targeted added capacity charging (210 kWh/wk) from full 8-site added capacity charging (588 kWh/wk) to get 378 kWh/wk saved, divide by 588, and multiply by 100.",
+        "solution": "(588 - 210) / 588 × 100 = 378 / 588 × 100 = 64.285714% (about 64.29%, saving 189 h/wk / 378 kWh/wk of unused humanoid capacity while clearing all 3 saturated sites to the exact 151 h/wk S3 floor).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-20"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-005 portfolio consolidation, targeted 3-site fleet relief and energy-thermal overlay practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, counterfactual scenarios, overlay figures and answers are synthetic; no external problem, code or dataset imported (labs/settlement-005-site-summary.csv, labs/settlement-005-counterfactual-cap-inc.csv and labs/settlement-005-energy-thermal-overlay.csv are vendored locally from the owner's synthetic settlement-005 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 64.285714,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-005-counterfactual-cap-inc.csv` and `settlement-005-energy-thermal-overlay.csv`, `PORTFOLIO_TOTAL` allocated Pocket Pal charging is `597` kWh/wk under `post_cap_inc_targeted_fleet_relief` and `693` kWh/wk under `post_cap_inc_full_fleet_relief` (both freeing `219.5` crew h/wk). How many kWh/wk of allocated Pocket Pal charging does targeted relief save (`693 − 597`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 96,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract targeted allocated charging (597 kWh/wk) from full-relief allocated charging (693 kWh/wk).",
+              "solution": "693 - 597 = 96 kWh/wk (13.714286 kWh/d) of allocated charging saved with 0 lost crew relief.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-20"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-20:florida-compound-midday-share",
+      "type": "numeric",
+      "prompt": "In `settlement-005-energy-thermal-overlay.csv`, `earth-surface-rural-florida` records wet-season curtailed midday solar of `78` kWh/d and a 5-repo compound campus midday base load of `31.351548` kWh/d (`0` added Pocket Pal units under targeted relief). What percentage of wet-season curtailed solar does this base compound load consume (`31.351548 / 78 × 100`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-20-objective-2"
+      ],
+      "feedback": {
+        "hint": "Divide the Florida base compound midday load (31.351548 kWh/d) by wet-season curtailed solar (78 kWh/d) and multiply by 100.",
+        "solution": "31.351548 / 78 × 100 = 40.194292% (about 40.19%, leaving 46.648452 kWh/d of wet-season curtailed headroom).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-20"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-005 portfolio consolidation, targeted 3-site fleet relief and energy-thermal overlay practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, counterfactual scenarios, overlay figures and answers are synthetic; no external problem, code or dataset imported (labs/settlement-005-site-summary.csv, labs/settlement-005-counterfactual-cap-inc.csv and labs/settlement-005-energy-thermal-overlay.csv are vendored locally from the owner's synthetic settlement-005 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 40.194292,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-005-energy-thermal-overlay.csv`, adding `+1` Pocket Pal unit in Florida raises the 5-repo compound campus midday load to `43.351548` kWh/d against wet-season curtailed solar of `78` kWh/d. What percentage of wet-season curtailed solar does that `+1` Pocket Pal compound load consume (`43.351548 / 78 × 100`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 55.578908,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide 43.351548 kWh/d by 78 kWh/d and multiply by 100.",
+              "solution": "43.351548 / 78 × 100 = 55.578908% (about 55.58%, trimming wet-season headroom from 46.648452 to 34.648452 kWh/d even though Florida never saturates in same-fleet).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-20"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-20:deep-space-thermal-delta",
+      "type": "numeric",
+      "prompt": "In `settlement-005-energy-thermal-overlay.csv`, propagating retired bio-lab electrical demand read-only onto `deep-space-ship` lowers Ledger 1 primary thermal load from `15.651524` kW (`v2`) to `15.360326` kW (`14-repo`). By how many kilowatts (`15.651524 − 15.360326`) does the primary thermal load decrease? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-20-objective-2"
+      ],
+      "feedback": {
+        "hint": "Subtract the 14-repo primary thermal load (15.360326 kW) from the frozen v2 primary thermal load (15.651524 kW).",
+        "solution": "15.651524 - 15.360326 = 0.291198 kW (matching 6.98875 kWh/d / 24 h/d removed from orbital-station bio-lab electrical demand, while augmented +L4 50 K margin stays negative at -1.337461 kW and physical_flight_ready remains false).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-20"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-005 portfolio consolidation, targeted 3-site fleet relief and energy-thermal overlay practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, counterfactual scenarios, overlay figures and answers are synthetic; no external problem, code or dataset imported (labs/settlement-005-site-summary.csv, labs/settlement-005-counterfactual-cap-inc.csv and labs/settlement-005-energy-thermal-overlay.csv are vendored locally from the owner's synthetic settlement-005 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.291198,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-005-energy-thermal-overlay.csv`, `deep-space-ship` Ledger 2 daily water throughput moves from `186.4817` L/d (`v2`) to `185.9625` L/d (`14-repo`). By how many liters per day (`186.4817 − 185.9625`) does daily water throughput decrease? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.5192,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract 185.9625 L/d from 186.4817 L/d.",
+              "solution": "186.4817 - 185.9625 = 0.5192 L/d; tanked water endurance rises slightly from 257.397911 to 258.116556 days, while overall transit endurance remains O2-limited at 238.095238 days.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-20"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-20:fabrication-bay-displacement",
+      "type": "numeric",
+      "prompt": "In `settlement-005-counterfactual-cap-inc.csv`, `PORTFOLIO_TOTAL` `fabrication_bay_allocated_hours` is `77.652354` h/wk under `post_cap_inc_targeted_fleet_relief` and drops to `29.652354` h/wk under `post_cap_inc_full_fleet_relief` without freeing a single extra crew hour (`219.5` vs `219.5` h/wk). How many weekly fabrication-bay hours are unnecessarily displaced onto humanoids by full 8-site relief (`77.652354 − 29.652354`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-20-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract full-relief fabrication_bay_allocated_hours (29.652354 h/wk) from targeted-relief fabrication_bay_allocated_hours (77.652354 h/wk).",
+        "solution": "77.652354 - 29.652354 = 48 h/wk displaced from fabrication_bay to humanoid across the 5 unsaturated sites, adding 96 kWh/wk of allocated charging for +0 extra crew relief.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-20"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-005 portfolio consolidation, targeted 3-site fleet relief and energy-thermal overlay practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, counterfactual scenarios, overlay figures and answers are synthetic; no external problem, code or dataset imported (labs/settlement-005-site-summary.csv, labs/settlement-005-counterfactual-cap-inc.csv and labs/settlement-005-energy-thermal-overlay.csv are vendored locally from the owner's synthetic settlement-005 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 48,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-005-counterfactual-cap-inc.csv`, `PORTFOLIO_TOTAL` `crew_hours` under `post_cap_inc_same_fleet` is `174.819993` h/wk while the irreducible `S3_crew_judgement_only` floor is `151` h/wk. How many `<= S2` crew overflow hours per week remain across the 3 saturated sites (`moon-subsurface`, `mars-subsurface`, `orbital-station`) before targeted relief (`174.819993 − 151`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 23.819993,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract the 151 h/wk irreducible S3 floor from 174.819993 h/wk total crew hours (or sum 5.794997 + 2.524996 + 15.5).",
+              "solution": "174.819993 - 151 = 23.819993 h/wk (5.794997 on moon-subsurface + 2.524996 on mars-subsurface + 15.5 on orbital-station), which targeted 3-site relief clears completely to 0.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-20"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-20:dual-crosscheck-and-targeted-relief",
+      "type": "single_choice",
+      "prompt": "How do the dual `settlement-002` baseline crosscheck in `settlement-005-site-summary.csv` and the four-scenario replay in `settlement-005-counterfactual-cap-inc.csv` behave after consolidating the active portfolio from 20 to 14 repositories?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-20-objective-1",
+        "agriculture-construction-habitats-20-objective-2"
+      ],
+      "feedback": {
+        "hint": "Compare frozen vs adjusted 14-repo settlement-002 columns and compare post_cap_inc_targeted_fleet_relief (+105 h/wk) against post_cap_inc_full_fleet_relief (+294 h/wk).",
+        "solution": "Without modifying frozen settlement-002, adding back retired organoid-phenotyping robot demand clears all 7/7 modeled baseline sites under settlement_002_adjusted_14_repo_status; meanwhile targeted 3-site relief (+105 h/wk / +210 kWh/wk on moon-subsurface, mars-subsurface and orbital-station) clears 0 <= S2 overflow to hit the exact 151 h/wk S3 floor while saving 64.29% (378 kWh/wk) of added capacity charging and avoiding 48 h/wk of fabrication-bay displacement.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-20"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-005 portfolio consolidation, targeted 3-site fleet relief and energy-thermal overlay practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, counterfactual scenarios, overlay figures and answers are synthetic; no external problem, code or dataset imported (labs/settlement-005-site-summary.csv, labs/settlement-005-counterfactual-cap-inc.csv and labs/settlement-005-energy-thermal-overlay.csv are vendored locally from the owner's synthetic settlement-005 hub artifacts)."
+        ]
+      },
+      "options": [
+        "Without mutating frozen `settlement-002`, adding back retired `organoid-phenotyping` robot demand clears `7/7` modeled baseline sites under `within_active_14_repo_adjusted_surplus`; targeted 3-site relief (`+105` h/wk / `+210` kWh/wk on `moon-subsurface`, `mars-subsurface`, `orbital-station`) clears `0` overflow to hit the `151` h/wk `S3` floor while saving `64.29%` of added capacity charging (`378` kWh/wk) and avoiding `48` h/wk of `fabrication_bay → humanoid` displacement.",
+        "Consolidating to 14 repositories rewrites `examples/settlement-002/*` in place and requires full 8-site relief (`+294` h/wk) to clear saturation on `earth-surface-rural-florida` and `deep-space-ship`.",
+        "Targeted 3-site relief leaves `orbital-station` saturated with `10.3125` h/wk of `<= S2` overflow, whereas full 8-site relief eliminates the `151` h/wk `S3_crew_judgement_only` floor.",
+        "Dual `settlement-002` crosscheck applies to all 9 sites including `earth-surface-rural-florida` and `deep-space-ship`, leaving 4 of 9 sites above adjusted surplus."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-20:consolidation-and-overlay-boundaries",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately state the accounting and non-readiness boundaries of the `settlement-005` consolidation, targeted fleet-relief and energy-thermal overlay tables? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-20-objective-1",
+        "agriculture-construction-habitats-20-objective-2",
+        "agriculture-construction-habitats-20-objective-3"
+      ],
+      "feedback": {
+        "hint": "Check PORTFOLIO_TOTAL blank columns in settlement-005-energy-thermal-overlay.csv, the R0 boundary flags in settlement-005-counterfactual-cap-inc.csv, and deep-space-ship Ledger 1/2/4 non-readiness statements.",
+        "solution": "PORTFOLIO_TOTAL sums Pocket Pal charging only and never sums incompatible site electrical/solar/thermal ledgers; deep-space-ship 14-repo Ledger 1/2/4 deltas keep frozen deep-space-ship-ledgers-v2.json unmodified with physical_flight_ready=false, habitability_assessed=false and O2-limited 238.095238 d endurance; targeted relief adds 0 Pocket Pal units in Florida and deep-space-ship (0 W extra transit heat); and all hardware/counterfactuals remain R0 simulation-only with BG-001..015 UNRESOLVED, G0-G7 not_met and sustainability=not_assessed.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-20"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-005 portfolio consolidation, targeted 3-site fleet relief and energy-thermal overlay practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, counterfactual scenarios, overlay figures and answers are synthetic; no external problem, code or dataset imported (labs/settlement-005-site-summary.csv, labs/settlement-005-counterfactual-cap-inc.csv and labs/settlement-005-energy-thermal-overlay.csv are vendored locally from the owner's synthetic settlement-005 hub artifacts)."
+        ]
+      },
+      "options": [
+        "In `settlement-005-energy-thermal-overlay.csv`, `PORTFOLIO_TOTAL` sums Pocket Pal charging columns only and deliberately leaves site-specific electrical, solar, workshop and thermal-radiator columns blank because incompatible site envelopes must never be summed.",
+        "The 14-repo `deep-space-ship` Ledger 1/2/4 sensitivity delta leaves frozen `deep-space-ship-ledgers-v2.json` unmodified, keeps augmented `+L4` `50 K` radiator margin negative (`−1.337461` kW) and overall endurance O2-limited (`238.095238` d), and retains `physical_flight_ready=false` and `habitability_assessed=false`.",
+        "Because `earth-surface-rural-florida` (`17.5/28` h/wk) and `deep-space-ship` (`18/21` h/wk) do not saturate in `post_cap_inc_same_fleet`, targeted 3-site relief adds `0` Pocket Pal units at both sites—keeping Florida midday compound demand at `31.351548` kWh/d (`40.19%` of wet curtailed) and adding `0 W` extra transit heat.",
+        "Clearing `7/7` dual `settlement-002` adjusted surpluses and hitting `0` `<= S2` overflow resolves `BG-001..015`, meets lifecycle gates `G0`–`G7`, and authorizes physical Pocket Pal and workshop deployment.",
+        "Every counterfactual row stays `counterfactual_simulation_only=true`, `readiness=R0`, `physical_operation_authorized=false`, `sterile_fluid_path=false`, `BG-001..015 UNRESOLVED`, `sustainability=not_assessed`, and rows share scenario templates rather than forming independent replicates."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-21:passive-radiator-mass-delta",
+      "type": "numeric",
+      "prompt": "In `settlement-006-closure-trade-summary.csv`, closing the augmented `+L4` `deep-space-ship` thermal load (`18.367228` kW) at the `200 K` sunlit near-planet sink with a passive `290 K` radiator requires `69.630994 m²` (`+19.630994 m²` above the `50 m²` baseline, `0 kW` compressor). At an areal mass of `10 kg/m²`, what is the added radiator dry mass in kg (`(69.630994 - 50) * 10`, matching `augmented_delta_dry_mass_10kg_m2_kg`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-21-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract the 50 m² baseline radiator area from 69.630994 m² and multiply by 10 kg/m².",
+        "solution": "(69.630994 - 50) * 10 = 196.309938 kg (0.140362% of m_dry, with 0 kW compressor load—beating every 300/315/330 K vapor-compression heat pump, which adds +364.39 to +640.54 kg net penalty at 200 K).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-006 radiator/O₂ closure, 6-habitat electrical bus, stationary-first Allocator v4 and Florida storm-resilience practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, closure trade metrics, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-006-site-summary.csv, labs/settlement-006-closure-trade-summary.csv, labs/settlement-006-energy-thermal-overlay.csv and labs/settlement-006-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-006 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 196.309938,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-006-closure-trade-summary.csv`, closing the augmented `+L4` `deep-space-ship` thermal load at the `240 K` warm planetary high-beta stress sink with a passive `290 K` radiator requires `101.483921 m²` (`+51.483921 m²` above `50 m²`). At `10 kg/m²`, what is the added radiator dry mass in kg (`(101.483921 - 50) * 10`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 514.839214,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract 50 m² from 101.483921 m² and multiply by 10 kg/m².",
+              "solution": "(101.483921 - 50) * 10 = 514.839214 kg (0.36811% of m_dry, 0 kW compressor; still beating every 300/315/330 K heat pump at 240 K).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-21"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-21:o2-breakeven-and-stoich-ceiling",
+      "type": "numeric",
+      "prompt": "In `settlement-006-closure-trade-summary.csv` and `settlement-006-energy-thermal-overlay.csv`, `deep-space-ship` carries `2400 kg` of tanked O₂ against `20.16 kg/d` crew demand, while `75%` water recovery provides `258.116556 days` of endurance (`9.298125 kg/d` target net O₂ drawdown). What O₂ recovery percentage `r_O2*` matches the water endurance ceiling (`(1 - (2400 / 258.116556) / 20.16) * 100`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-21-objective-1"
+      ],
+      "feedback": {
+        "hint": "Divide 2400 kg by 258.116556 d to get 9.298125 kg/d net drawdown, divide by 20.16 kg/d, subtract from 1, and multiply by 100.",
+        "solution": "(1 - 9.298125 / 20.16) * 100 = 53.878348% (co_limited_water_and_oxygen at 258.116556 d; pushing O₂ closure higher leaves coupled endurance frozen at 258.116556 d because water limits).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-006 radiator/O₂ closure, 6-habitat electrical bus, stationary-first Allocator v4 and Florida storm-resilience practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, closure trade metrics, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-006-site-summary.csv, labs/settlement-006-closure-trade-summary.csv, labs/settlement-006-energy-thermal-overlay.csv and labs/settlement-006-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-006 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 53.878348,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-006-energy-thermal-overlay.csv`, exhaled crew CO₂ (`23.04 kg/d`, `M_CO2 = 44.0095 g/mol`) carries oxygen atoms of molar mass `M_O2 = 31.9988 g/mol` against `20.16 kg/d` crew O₂ demand. What is the pure chemical CO₂-reduction stoichiometric O₂ ceiling percentage (`(23.04 * 31.9988 / 44.0095) / 20.16 * 100`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 83.095825,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute max recoverable O₂ = 23.04 * (31.9988 / 44.0095) = 16.752118 kg/d, then divide by 20.16 kg/d and multiply by 100.",
+              "solution": "16.752118 / 20.16 * 100 = 83.095825%; an 85% target physically requires at least 0.383882 kg/d of non-CO₂ oxygen.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-21"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-21:bus-closure-led-and-dehum-share",
+      "type": "numeric",
+      "prompt": "In `settlement-006-closure-trade-summary.csv` and `settlement-006-energy-thermal-overlay.csv`, `moon-subsurface` requires `37.677582 kWe` of coupled incremental continuous power (`+8%` thermal-rejection coupling), falling only to `34.372782 kWe` after upgrading CEA LEDs to `4.0 umol/J`. What percentage of the lunar electrical deficit does the LED-only upgrade close (`(37.677582 - 34.372782) / 37.677582 * 100`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-21-objective-2"
+      ],
+      "feedback": {
+        "hint": "Subtract post-LED incremental power (34.372782 kWe) from coupled incremental power (37.677582 kWe), divide by 37.677582, and multiply by 100.",
+        "solution": "(37.677582 - 34.372782) / 37.677582 * 100 = 8.771263% (< 9%) because CEA dehumidification (37.96% of demand) dwarfs LEDs, proving site-matched generation closure is mandatory.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-006 radiator/O₂ closure, 6-habitat electrical bus, stationary-first Allocator v4 and Florida storm-resilience practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, closure trade metrics, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-006-site-summary.csv, labs/settlement-006-closure-trade-summary.csv, labs/settlement-006-energy-thermal-overlay.csv and labs/settlement-006-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-006 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 8.771263,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `settlement-006-energy-thermal-overlay.csv`, `mars-subsurface` records a `+8%` thermally coupled electrical deficit of `904.075323 kWh/d`. What is the required incremental continuous bus power in kWe (`904.075323 / 24`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 37.669805,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the daily coupled electrical deficit (904.075323 kWh/d) by 24 h/d.",
+              "solution": "904.075323 / 24 = 37.669805 kWe (34.365005 kWe post-4.0 LED; 56,893.07 kg Li-ion for 192 h Mars dust storm).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-21"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-21:stationary-first-charging-and-florida-rop",
+      "type": "numeric",
+      "prompt": "In `settlement-006-counterfactual-cap-inc.csv` and `settlement-006-energy-thermal-overlay.csv`, under `post_cap_inc_full_fleet_relief`, primary stationary-first Allocator v4 (`prefer_non_humanoid_stationary_first`) holds `PORTFOLIO_TOTAL` allocated Pocket Pal charging at `591 kWh/wk` (`0` `fabrication_bay` displacement) versus `693 kWh/wk` under legacy `standard` (both freeing `219.5` crew h/wk). How many kWh/wk of allocated charging does stationary-first save (`693 - 591`)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-21-objective-2"
+      ],
+      "feedback": {
+        "hint": "Subtract stationary-first allocated Pocket Pal charging (591 kWh/wk) from legacy standard allocated charging (693 kWh/wk).",
+        "solution": "693 - 591 = 102 kWh/wk saved in post_cap_inc_full_fleet_relief (with 65/0/6/102 kWh/wk saved across baseline/same-fleet/targeted/full and 0 crew delta).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-006 radiator/O₂ closure, 6-habitat electrical bus, stationary-first Allocator v4 and Florida storm-resilience practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, closure trade metrics, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-006-site-summary.csv, labs/settlement-006-closure-trade-summary.csv, labs/settlement-006-energy-thermal-overlay.csv and labs/settlement-006-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-006 hub artifacts)."
+        ]
+      },
+      "solution_spec": {
+        "answer": 102,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In the rural Florida logistics replenishment schedule (`agronomic_ready=false`, `nutrient_dosing_recommendation_allowed=false`), `Nutrient salt B` (`9 kg` on hand) has a `12 kg` reserve floor and follows procurement reorder formula `ROP = reserve + d * L`. At synthetic drawdown `d = 0.50 kg/d` and procurement lead time `L = 14 d`, what is the reorder point `ROP` in kg (`12 + 0.50 * 14`)? Enter the number only.",
+            "solution_spec": {
+              "answer": 19,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply drawdown rate d = 0.50 kg/d by lead time L = 14 d and add the 12 kg reserve.",
+              "solution": "12 + 0.50 * 14 = 19 kg (strictly procurement bookkeeping; 10 kg above the 9 kg on-hand stock, which already sits 3 kg below the 12 kg reserve).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-21"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-21:architecture-and-displacement-interpretation",
+      "type": "single_choice",
+      "prompt": "Which statement accurately reconciles the 6-habitat electrical bus closure study and stationary-first Allocator v4 (`prefer_non_humanoid_stationary_first`) in `settlement-006`?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-21-objective-2"
+      ],
+      "options": [
+        "CEA dehumidification accounts for 36.87-37.97% of subsurface demand while 4.0 umol/J LEDs close < 9% (7.52-8.77%), making 36-38 kWe continuous surface fission dominate Moon 354 h (104.9 t Li-ion) and Mars 192 h (56.9 t Li-ion) dark periods; meanwhile stationary-first Allocator v4 holds fabrication_bay invariant at 80.652354 h/wk across all 4 scenarios (0 cannibalization, 65/0/6/102 kWh/wk saved, 0 crew delta).",
+        "Upgrading CEA LEDs from 2.4 to 4.0 umol/J closes > 60% of the electrical deficit on moon-subsurface and mars-subsurface, eliminating the need for multi-day dark-period batteries or continuous surface generation.",
+        "Switching the primary tie-breaker to prefer_non_humanoid_stationary_first eliminates the 151 h/wk S3_crew_judgement_only floor and clears orbital-station below its unmodified frozen settlement-002 robot surplus.",
+        "Under stationary-first Allocator v4, full 8-site fleet relief still displaces 48 h/wk of fabrication_bay work onto Pocket Pal humanoids and adds 96 kWh/wk of allocated charging over targeted 3-site relief."
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check bus_led_4p0_deficit_closed_pct (< 9%), bus_dark_period_li_ion_mass_kg (104.9 t Moon, 56.9 t Mars) and fabrication_bay_allocated_hours (80.652354 across all 4 scenarios).",
+        "solution": "Option 1 accurately reflects both studies: dehumidification dominates so LED upgrades close < 9% (making continuous fission dominate Moon 354 h and Mars 192 h PV+battery banks), and stationary-first Allocator v4 keeps fabrication_bay invariant at 80.652354 h/wk (0 cannibalization, saving 65/0/6/102 kWh/wk with 0 crew delta).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-006 radiator/O₂ closure, 6-habitat electrical bus, stationary-first Allocator v4 and Florida storm-resilience practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, closure trade metrics, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-006-site-summary.csv, labs/settlement-006-closure-trade-summary.csv, labs/settlement-006-energy-thermal-overlay.csv and labs/settlement-006-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-006 hub artifacts)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-21:closure-sizing-and-non-readiness-boundaries",
+      "type": "multiple_select",
+      "prompt": "Select EVERY statement that correctly respects the `settlement-006` physical-closure, non-aggregation, Florida storm-sizing and non-readiness boundaries.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-21-objective-3"
+      ],
+      "options": [
+        "Passive 290 K radiator expansion (53.93/69.63/101.48 m²) dominates 300/315/330 K vapor-compression heat pumps across all three sink temperatures, yet every closure row keeps `physical_flight_ready=false`, `habitability_assessed=false`, `sustainability=not_assessed` and `BG-001..015 UNRESOLVED`.",
+        "Rural Florida zero-shed storm battery sizing (`C_min` up to `134.537324 kWh`; `135-140 kWh` illustrative pack under `31.351548 kWh/d` targeted load) and `Nutrient salt B` logistics ROP (`9 kg < 12 kg` reserve) remain strictly synthetic procurement/illustrative bookkeeping with `agronomic_ready=false`, `nutrient_dosing_recommendation_allowed=false` and `electrical_design_claim_allowed=false`.",
+        "On `PORTFOLIO_TOTAL` in `settlement-006-energy-thermal-overlay.csv`, only Pocket Pal charging columns are summed across the portfolio; site-specific electrical, bus-closure, solar and deep-space thermal columns stay blank because incompatible site envelopes must never be summed.",
+        "Closing the 6-habitat electrical bus with 36-38 kWe fission comparisons and achieving 0 kWh shed with a 135-140 kWh Florida battery resolves `BG-001..015`, authorizes electrical/nuclear construction, and sets `agronomic_ready=true` and `physical_flight_ready=true`.",
+        "All four counterfactual `CAP-INC` scenarios remain `R0` / simulation-only (`physical_operation_authorized=false`, `sterile_fluid_path=false`), rows share declared scenario templates rather than forming independent physical replicates, and frozen Phase-2 `examples/settlement-006/operations-contribution.json` remains byte-untouched."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Every closure study, battery sizing envelope, logistics ROP and counterfactual replay stays strictly synthetic bookkeeping with all non-readiness flags intact.",
+        "solution": "Options 1, 2, 3 and 5 state the verified settlement-006 boundaries; option 4 falsely claims synthetic sizing resolves BG-001..015 or establishes flight, electrical, nuclear or agronomic readiness.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-006 radiator/O₂ closure, 6-habitat electrical bus, stationary-first Allocator v4 and Florida storm-resilience practice with authored variants developed with substantial AI assistance on 2026-12-02; all site hours, closure trade metrics, counterfactual scenarios and answers are synthetic; no external problem, code or dataset imported (labs/settlement-006-site-summary.csv, labs/settlement-006-closure-trade-summary.csv, labs/settlement-006-energy-thermal-overlay.csv and labs/settlement-006-counterfactual-cap-inc.csv are vendored locally from the owner's synthetic settlement-006 hub artifacts)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-22:ppa-o2-closure-law",
+      "type": "numeric",
+      "prompt": "Under the exact Sabatier-pyrolysis O₂ closure law `r_O2 = 1 / (2 - alpha)` where a Plasma Pyrolysis Assembly (PPA, `2 CH4 -> C2H2 + 3 H2`) recovers `alpha = 0.75 * f_PPA` of Sabatier methane hydrogen with `0 kg` solid carbon, compute the maximum O₂ recovery percentage `r_O2` (%) at full PPA (`f_PPA = 100%`, `alpha = 0.75`): `1 / (2 - 0.75) * 100`. Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-22-objective-1"
+      ],
+      "feedback": {
+        "hint": "Substitute alpha = 0.75 into 1 / (2 - alpha) and multiply by 100.",
+        "solution": "1 / (2 - 0.75) * 100 = 1 / 1.25 * 100 = 80.0%: full PPA caps O2 closure strictly at 80.0% (0 kg solid C, 6.561641 kg/d C2H2 vented), above which PPA is stoichiometrically infeasible.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-22"
+        ],
+        "misconception_ids": []
+      },
+      "solution_spec": {
+        "answer": 80.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `labs/settlement-007-closure-trade-summary.csv`, partial PPA (`f_PPA = 19.195581%`, `alpha = 14.396686%`) closes the water-matched `53.878348%` O₂ breakeven with `0 kg` solid carbon and `217.110784 kg` incremental dry mass at `50 K` over `258.116556 d`, compared with `+252.268603 kg` for the `50%` O₂ tank-only alternative. Compute the net dry-mass saving in kg (`252.268603 - 217.110784`). Enter the number only.",
+            "solution_spec": {
+              "answer": 35.157819,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "dimensions": null,
+              "significant_figures": null
+            },
+            "feedback": {
+              "hint": "Subtract partial PPA dry mass (217.110784 kg) from tank-only dry mass (252.268603 kg).",
+              "solution": "252.268603 - 217.110784 = 35.157819 kg dry mass saved at 50 K over 258.116556 d (breakeven 222.143728 d), whereas Mode A pyrolysis (276.331137 kg) and Mode B Bosch (859.640976 kg) are heavier.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-22"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-007 post-Sabatier >50% O₂ closure (PPA/Bosch), hourly Moon/Mars transient bus storage and Florida 3-day storm / 30-day nutrient inventory practice with authored variants developed with substantial AI assistance on 2026-12-03; all closure trade metrics, transient dispatch masses, storm trajectories and answers are synthetic; no external problem, code or dataset imported (labs/settlement-007-site-summary.csv, labs/settlement-007-closure-trade-summary.csv and labs/settlement-007-energy-thermal-overlay.csv are vendored byte-exact from the owner's synthetic settlement-007 hub Phase 3 allocation)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-22:solid-carbon-and-non-co2-makeup",
+      "type": "numeric",
+      "prompt": "In `labs/settlement-007-closure-trade-summary.csv` at the `83.095825%` pure chemical CO₂ ceiling (`regime_c2_co2_stoich_ceiling_83p10pct`, where PPA is stoichiometrically infeasible), Mode A Sabatier + `CH4` pyrolysis deposits `901.572941 kg/180 d` solid carbon while Mode B standalone Bosch deposits `1131.818699 kg/180 d`. Compute the additional 180-day solid carbon deposit of Mode B over Mode A in kg (`1131.818699 - 901.572941`). Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-22-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract Mode A solid carbon (901.572941 kg) from Mode B Bosch solid carbon (1131.818699 kg).",
+        "solution": "1131.818699 - 901.572941 = 230.245758 kg/180 d additional solid carbon under Mode B standalone Bosch at the 83.095825% CO2 ceiling.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-22"
+        ],
+        "misconception_ids": []
+      },
+      "solution_spec": {
+        "answer": 230.245758,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `labs/settlement-007-closure-trade-summary.csv`, reaching `85.0%` O₂ recovery (`17.136 kg/d`) exceeds the `83.095825%` pure chemical CO₂ stoichiometric ceiling (`16.752118 kg/d`). Compute the minimum required non-CO₂ O₂ makeup rate in kg/d (`17.136 - 16.752118`). Enter the number only.",
+            "solution_spec": {
+              "answer": 0.383882,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "dimensions": null,
+              "significant_figures": null
+            },
+            "feedback": {
+              "hint": "Subtract the maximum CO2-derived O2 (16.752118 kg/d) from the 85% target (17.136 kg/d).",
+              "solution": "17.136 - 16.752118 = 0.383882 kg/d minimum non-CO2 O2 makeup (0.432250 kg/d H2O eq), while coupled transit endurance remains capped at 258.116556 d unless water recovery exceeds 75%.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-22"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-007 post-Sabatier >50% O₂ closure (PPA/Bosch), hourly Moon/Mars transient bus storage and Florida 3-day storm / 30-day nutrient inventory practice with authored variants developed with substantial AI assistance on 2026-12-03; all closure trade metrics, transient dispatch masses, storm trajectories and answers are synthetic; no external problem, code or dataset imported (labs/settlement-007-site-summary.csv, labs/settlement-007-closure-trade-summary.csv and labs/settlement-007-energy-thermal-overlay.csv are vendored byte-exact from the owner's synthetic settlement-007 hub Phase 3 allocation)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-22:transient-bus-li-ion-reduction",
+      "type": "numeric",
+      "prompt": "In `labs/settlement-007-closure-trade-summary.csv` (`transient_bus_storage_study`, `708 h` lunar synodic cycle), steady `43 kWe` fission + a `48 h` scram failover battery requires `14225.861431 kg` Li-ion compared with the `settlement-006` static pure-PV benchmark of `104915.722958 kg`. Compute the Li-ion mass reduction percentage (`(1 - 14225.861431 / 104915.722958) * 100`). Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-22-objective-2"
+      ],
+      "feedback": {
+        "hint": "Compute (1 - 14225.861431 / 104915.722958) * 100.",
+        "solution": "(1 - 14225.861431 / 104915.722958) * 100 = 86.440677% (~86.44%) Li-ion mass reduction on moon-subsurface (while Mars 43 kWe + 48 h scram at 14223.269069 kg cuts 74.999999% = 75.00% below static 56.89 t).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-22"
+        ],
+        "misconception_ids": []
+      },
+      "solution_spec": {
+        "answer": 86.440677,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In `labs/settlement-007-closure-trade-summary.csv` (`transient_bus_storage_study`, `720 h` Martian dust-storm cycle), hybrid `30 kWe` base fission + daytime PV requires `19228.7194 kg` Li-ion compared with the `settlement-006` static pure-PV benchmark of `56893.07352 kg`. Compute the Li-ion mass reduction percentage (`(1 - 19228.7194 / 56893.07352) * 100`). Enter the number only.",
+            "solution_spec": {
+              "answer": 66.202003,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "dimensions": null,
+              "significant_figures": null
+            },
+            "feedback": {
+              "hint": "Compute (1 - 19228.7194 / 56893.07352) * 100.",
+              "solution": "(1 - 19228.7194 / 56893.07352) * 100 = 66.202003% (~66.20%) Li-ion mass reduction on mars-subsurface (hybrid 20-30 kWe base fission spans 39.53%-66.20% on Mars and 41.43%-67.26% on Moon).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-22"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-007 post-Sabatier >50% O₂ closure (PPA/Bosch), hourly Moon/Mars transient bus storage and Florida 3-day storm / 30-day nutrient inventory practice with authored variants developed with substantial AI assistance on 2026-12-03; all closure trade metrics, transient dispatch masses, storm trajectories and answers are synthetic; no external problem, code or dataset imported (labs/settlement-007-site-summary.csv, labs/settlement-007-closure-trade-summary.csv and labs/settlement-007-energy-thermal-overlay.csv are vendored byte-exact from the owner's synthetic settlement-007 hub Phase 3 allocation)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-22:florida-multiday-storm-and-prefill",
+      "type": "numeric",
+      "prompt": "In the `rural-florida-agriculture` 3-day consecutive storm study under severe Day-2 `0.25x` squall cloud attenuation (`12:00-19:00`), both standalone `135 kWh` and `140 kWh` battery packs shed `52.386762 kWh` of critical load, whereas pairing a hybrid `25 kW` generator at the declared `0.3 L/kWh` fuel rate holds `0 kWh` critical shed. Compute the illustrative Day-2 generator fuel consumed in liters (`52.386762 * 0.3`). Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-22-objective-2"
+      ],
+      "feedback": {
+        "hint": "Multiply the 52.386762 kWh Day-2 squall energy gap by 0.3 L/kWh.",
+        "solution": "52.386762 * 0.3 = 15.716029 L (~15.72 L) Day-2 generator fuel holds 0 kWh critical shed under 0.25x squall attenuation (electrical_design_claim_allowed=false).",
+        "lesson_ids": [
+          "agriculture-construction-habitats-22"
+        ],
+        "misconception_ids": []
+      },
+      "solution_spec": {
+        "answer": 15.716029,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In the same `rural-florida-agriculture` 3-day storm sequence (where Day 1 carries a `3 h` evening makeup-water outage `1140..1320` causing `54 L` cumulative drawdown against a `40 L` reserve floor in the `1200 L` tank), compute the minimum Day-1 water pre-fill volume in liters required to keep tank stock at or above the `40 L` reserve floor across all 3 days on `140 kWh` or hybrid `25 kW` (`54 + 40`). Enter the number only.",
+            "solution_spec": {
+              "answer": 94,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "dimensions": null,
+              "significant_figures": null
+            },
+            "feedback": {
+              "hint": "Add the 54 L cumulative drawdown and the 40 L reserve floor.",
+              "solution": "54 + 40 = 94 L (7.8333% of the 1200 L tank) protects the 40 L reserve across all 72 h, while >= 54 L (4.5%) eliminates 3-day water shortfall.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-22"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-007 post-Sabatier >50% O₂ closure (PPA/Bosch), hourly Moon/Mars transient bus storage and Florida 3-day storm / 30-day nutrient inventory practice with authored variants developed with substantial AI assistance on 2026-12-03; all closure trade metrics, transient dispatch masses, storm trajectories and answers are synthetic; no external problem, code or dataset imported (labs/settlement-007-site-summary.csv, labs/settlement-007-closure-trade-summary.csv and labs/settlement-007-energy-thermal-overlay.csv are vendored byte-exact from the owner's synthetic settlement-007 hub Phase 3 allocation)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-22:ppa-ceiling-and-transient-storage-physics",
+      "type": "single_choice",
+      "prompt": "Which interpretation accurately reflects both the `settlement-007` deep-space O₂ closure trade and the hourly Moon/Mars transient storage + Florida 3-day storm results?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-22-objective-1",
+        "agriculture-construction-habitats-22-objective-2"
+      ],
+      "options": [
+        "Partial `19.195581%` PPA hits water-matched `53.878348%` O₂ with `0 kg` solid C and beats tank-only (`217.11` vs `252.27 kg`), full PPA caps strictly at `80.0%` (`alpha = 75%`; infeasible at `83.10%` and `85%`), twilight/ramp transitions raise pure-PV Moon/Mars Li-ion `+10.22%`/`+13.83%` above static estimates while hybrid `20–30 kWe` or steady `43 kWe` fission + `48 h` scram (`14.23 t`) slashes battery mass, and Florida Day-2's `7 h` outage lifts `C_min` to `135.421655 kWh` (`135 kWh` fails by `0.379489 kWh` while `140 kWh` passes `6/6`).",
+        "Full PPA reaches `85.0%` O₂ closure with `0 kg` solid carbon and `0 kg/d` non-CO₂ makeup while pushing coupled transit endurance past `400 d` at `75%` water recovery.",
+        "Running real hourly `shared_bus.dispatch()` reduces pure-PV Li-ion mass on Moon and Mars below the `settlement-006` static estimates, making fission unnecessary.",
+        "Because a standalone `135 kWh` Florida pack cleared `settlement-006`'s single-day `134.54 kWh` floor, it also clears all 6 nominal cases in the 3-day consecutive storm sequence with `0 kWh` shed and `0 L` water pre-fill."
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check PPA's 80.0% ceiling, the +10.22%/+13.83% hourly ramp penalty on pure PV, and Day-2's 135.421655 kWh C_min.",
+        "solution": "Option 1 accurately states all four verified settlement-007 physics findings across PPA stoichiometry, Moon/Mars transient dispatch, and Florida 3-day consecutive storm carry.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-007 post-Sabatier >50% O₂ closure (PPA/Bosch), hourly Moon/Mars transient bus storage and Florida 3-day storm / 30-day nutrient inventory practice with authored variants developed with substantial AI assistance on 2026-12-03; all closure trade metrics, transient dispatch masses, storm trajectories and answers are synthetic; no external problem, code or dataset imported (labs/settlement-007-site-summary.csv, labs/settlement-007-closure-trade-summary.csv and labs/settlement-007-energy-thermal-overlay.csv are vendored byte-exact from the owner's synthetic settlement-007 hub Phase 3 allocation)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-22:closure-transient-and-non-readiness-boundaries",
+      "type": "multiple_select",
+      "prompt": "Select EVERY statement that correctly respects the `settlement-007` physical-closure, transient-storage, non-aggregation, Florida procurement and non-readiness boundaries.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-22-objective-3"
+      ],
+      "options": [
+        "Every one of the `62` rows in `settlement-007-closure-trade-summary.csv` stamps `physical_flight_ready=false`, `habitability_assessed=false`, `sustainability=not_assessed` and `gates_status=BG-001..015 UNRESOLVED`, and pushing O₂ closure past `53.878348%` cannot extend coupled transit endurance past `258.116556 d` unless water recovery exceeds `75%`.",
+        "In `rural-florida-agriculture`'s 3-day storm and 30-day closed-loop `(ROP, S)` study (`54` trajectories: `0` stockouts for Salt A; `3` stockouts for Salt B at `d = 1 kg/d, L = 14 d`), every output remains strictly illustrative procurement/simulation bookkeeping with `agronomic_ready=false`, `nutrient_dosing_recommendation_allowed=false`, `inventory_logistics_only=true` and `electrical_design_claim_allowed=false`.",
+        "On `PORTFOLIO_TOTAL` in `settlement-007-energy-thermal-overlay.csv`, only Pocket Pal charging columns are summed across the portfolio (`600.76/810.76/1188.76 kWh/wk`, `378` targeted cap savings, `65/6/102` vs legacy `standard`), while incompatible site electrical, transient-storage, solar and deep-space pyrolysis/Bosch columns stay blank.",
+        "Closing Moon (`708 h`) and Mars (`720 h`) transient storage with `43 kWe` fission comparisons and clearing `6/6` Florida 3-day cases with a `140 kWh` pack resolves `BG-001..015`, authorizes reactor/microgrid installation, and sets `physical_flight_ready=true` and `agronomic_ready=true`.",
+        "Stationary-first `Allocator v5` (`283` units, `722.902354 h/wk`, `80.652354 h/wk` `fabrication_bay` invariant) remains `R0` / simulation-only (`physical_operation_authorized=false`, `sterile_fluid_path=false`), rows are not independent physical replicates, and frozen Phase-2 `examples/settlement-007/operations-contribution.json` remains byte-untouched."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Every closure trade, transient storage simulation, storm carry sequence, and 30-day inventory simulation keeps all non-readiness and non-aggregation invariants active.",
+        "solution": "Options 1, 2, 3 and 5 state the verified settlement-007 boundaries; option 4 falsely claims synthetic sizing resolves BG-001..015 or establishes flight, nuclear, electrical or agronomic readiness.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original settlement-007 post-Sabatier >50% O₂ closure (PPA/Bosch), hourly Moon/Mars transient bus storage and Florida 3-day storm / 30-day nutrient inventory practice with authored variants developed with substantial AI assistance on 2026-12-03; all closure trade metrics, transient dispatch masses, storm trajectories and answers are synthetic; no external problem, code or dataset imported (labs/settlement-007-site-summary.csv, labs/settlement-007-closure-trade-summary.csv and labs/settlement-007-energy-thermal-overlay.csv are vendored byte-exact from the owner's synthetic settlement-007 hub Phase 3 allocation)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-23:warm-environment-mean-yield",
+      "type": "numeric",
+      "prompt": "In `labs/crop-lineage-environment.csv`, compute the warm-environment (`E2_warm_28c_700ppm`) mean yield across L1 to L4 in g/plant: `(38 + 47 + 39 + 43) / 4`. Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-23-objective-2"
+      ],
+      "feedback": {
+        "hint": "Sum the four warm yields and divide by four.",
+        "solution": "(38 + 47 + 39 + 43) / 4 = 167 / 4 = 41.75 g/plant. The mean is descriptive and one observation per cell supplies no standard error.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-23"
+        ],
+        "misconception_ids": []
+      },
+      "solution_spec": {
+        "answer": 41.75,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In the same table, compute the mean of the four lineage warm-minus-cool yield contrasts in g/plant: `((-4) + 11 + (-5) + 9) / 4`. Enter the number only.",
+            "solution_spec": {
+              "answer": 2.75,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "dimensions": null,
+              "significant_figures": null
+            },
+            "feedback": {
+              "hint": "Use the four lineage differences (warm yield minus cool yield), then divide by four.",
+              "solution": "((-4) + 11 + (-5) + 9) / 4 = 11 / 4 = 2.75 g/plant, which matches the difference of the two environment means.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-23"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original crop lineage-by-environment evidence practice with authored variants developed with substantial AI assistance on 2026-12-08 (0.16.0); every lineage, environment, observation and answer is synthetic; no external problem, code or dataset imported (labs/crop-lineage-environment.csv is an original synthetic file)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-23:warm-water-intensity-change",
+      "type": "numeric",
+      "prompt": "Cool mean water use is 5.6 L/plant at mean yield 39.0 g/plant; warm values are 6.9 L/plant at 41.75 g/plant. Compute the warm-versus-cool water-intensity change in percent: `((6.9 / 41.75) - (5.6 / 39.0)) / (5.6 / 39.0) * 100`. Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-23-objective-3"
+      ],
+      "feedback": {
+        "hint": "Convert both groups to L/kg, take the difference, then divide by the cool intensity.",
+        "solution": "((6.9 / 41.75) - (5.6 / 39.0)) / (5.6 / 39.0) * 100 = +15.0984% (165.2695 versus 143.5897 L/kg), a descriptive group ratio.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-23"
+        ],
+        "misconception_ids": []
+      },
+      "solution_spec": {
+        "answer": 15.0984,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Cool mean nitrogen is 1.175 g/plant at mean yield 39.0 g/plant; warm values are 1.3275 g/plant at 41.75 g/plant. Compute the warm-versus-cool nitrogen-intensity change in percent: `((1.3275 / 41.75) - (1.175 / 39.0)) / (1.175 / 39.0) * 100`. Enter the number only.",
+            "solution_spec": {
+              "answer": 5.537,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "dimensions": null,
+              "significant_figures": null
+            },
+            "feedback": {
+              "hint": "Convert both groups to g N/kg, take the difference, then divide by the cool intensity.",
+              "solution": "((1.3275 / 41.75) - (1.175 / 39.0)) / (1.175 / 39.0) * 100 = +5.5370% (31.7964 versus 30.1282 g N/kg).",
+              "lesson_ids": [
+                "agriculture-construction-habitats-23"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original crop lineage-by-environment evidence practice with authored variants developed with substantial AI assistance on 2026-12-08 (0.16.0); every lineage, environment, observation and answer is synthetic; no external problem, code or dataset imported (labs/crop-lineage-environment.csv is an original synthetic file)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-23:marker-warm-yield-contrast",
+      "type": "numeric",
+      "prompt": "In the warm environment, compute the `carrier_A` minus `carrier_B` marker contrast in mean yield in g/plant: `mean(38, 39) - mean(47, 43)`. Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-23-objective-1"
+      ],
+      "feedback": {
+        "hint": "Average the two carrier_A yields, average the two carrier_B yields, then subtract.",
+        "solution": "mean(38, 39) - mean(47, 43) = 38.5 - 45.0 = -6.5 g/plant; in cool the same contrast is +8.0, so its sign reverses.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-23"
+        ],
+        "misconception_ids": []
+      },
+      "solution_spec": {
+        "answer": -6.5,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In the cool environment, compute the `carrier_A` minus `carrier_B` marker contrast in mean yield in g/plant: `mean(42, 44) - mean(36, 34)`. Enter the number only.",
+            "solution_spec": {
+              "answer": 8.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "dimensions": null,
+              "significant_figures": null
+            },
+            "feedback": {
+              "hint": "Average the two carrier_A yields, average the two carrier_B yields, then subtract.",
+              "solution": "mean(42, 44) - mean(36, 34) = 43.0 - 35.0 = +8.0 g/plant; in warm the same contrast is -6.5, so its sign reverses.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-23"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original crop lineage-by-environment evidence practice with authored variants developed with substantial AI assistance on 2026-12-08 (0.16.0); every lineage, environment, observation and answer is synthetic; no external problem, code or dataset imported (labs/crop-lineage-environment.csv is an original synthetic file)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-23:l2-nitrogen-intensity-reduction",
+      "type": "numeric",
+      "prompt": "For L2, cool is 1.15 g N at 36.0 g yield and warm is 1.30 g N at 47.0 g yield. Compute the L2 nitrogen-intensity reduction from cool to warm in g N/kg yield: `1.15 / 36.0 * 1000 - 1.30 / 47.0 * 1000`. Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-23-objective-3"
+      ],
+      "feedback": {
+        "hint": "Convert each row to g N/kg, then subtract the warm intensity from the cool intensity.",
+        "solution": "1.15 / 36.0 * 1000 - 1.30 / 47.0 * 1000 = 31.9444 - 27.6596 = 4.2849 g N/kg reduction for L2, while the group mean rises.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-23"
+        ],
+        "misconception_ids": []
+      },
+      "solution_spec": {
+        "answer": 4.2849,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "dimensions": null,
+        "significant_figures": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For the same L2 rows, compute the water-intensity reduction from cool to warm in L/kg yield: `5.8 / 36.0 * 1000 - 6.8 / 47.0 * 1000`. Enter the number only.",
+            "solution_spec": {
+              "answer": 16.4303,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "dimensions": null,
+              "significant_figures": null
+            },
+            "feedback": {
+              "hint": "Convert each row to L/kg, then subtract the warm intensity from the cool intensity.",
+              "solution": "5.8 / 36.0 * 1000 - 6.8 / 47.0 * 1000 = 161.1111 - 144.6809 = 16.4303 L/kg reduction for L2.",
+              "lesson_ids": [
+                "agriculture-construction-habitats-23"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original crop lineage-by-environment evidence practice with authored variants developed with substantial AI assistance on 2026-12-08 (0.16.0); every lineage, environment, observation and answer is synthetic; no external problem, code or dataset imported (labs/crop-lineage-environment.csv is an original synthetic file)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-23:lineage-rank-crossover",
+      "type": "single_choice",
+      "prompt": "Which statement correctly describes the rank behavior in `labs/crop-lineage-environment.csv`?",
+      "points": 1,
+      "objective_ids": [
+        "agriculture-construction-habitats-23-objective-2"
+      ],
+      "options": [
+        "Lineage C ranks first in cool and fourth in warm while lineage B ranks third in cool and first in warm, so one mean hides the crossover.",
+        "The `carrier_A` lineages are superior in both environments, so a pooled ranking is safe.",
+        "The pooled overall mean orders the lineages correctly at both environments.",
+        "A falls from second in cool to fourth in warm only because its water use is lower."
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Rank both environments separately and locate C, B and A.",
+        "solution": "Cool is C>A>B>D and warm is B>D>C>A; C and B swap ends and A falls from second to fourth, so the pooled mean conceals the crossover.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original crop lineage-by-environment evidence practice with authored variants developed with substantial AI assistance on 2026-12-08 (0.16.0); every lineage, environment, observation and answer is synthetic; no external problem, code or dataset imported (labs/crop-lineage-environment.csv is an original synthetic file)."
+        ]
+      }
+    },
+    {
+      "id": "agriculture-construction-habitats-23:lineage-environment-boundaries",
+      "type": "multiple_select",
+      "prompt": "Select EVERY statement that correctly respects the evidence boundaries of `labs/crop-lineage-environment.csv`.",
+      "points": 2,
+      "objective_ids": [
+        "agriculture-construction-habitats-23-objective-4",
+        "agriculture-construction-habitats-23-objective-1"
+      ],
+      "options": [
+        "With one observation per lineage-environment cell, the lesson reports descriptive means and ratios without standard errors, intervals, p-values or a mixed model.",
+        "The marker class is a lineage-level label and was not remeasured as an independent replicate in either environment.",
+        "Water and nitrogen intensities divide by measured yield and carry L/kg and g/kg units, with group ratios reported descriptively.",
+        "The higher warm mean proves that field warming will raise yield.",
+        "The eight rows are eight independent field trials."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the design (one observation per cell), the marker label and the intensity denominator.",
+        "solution": "Options 1, 2 and 3 are correct: the design is descriptive, the marker is a shallow lineage label, and intensities use measured yield with explicit units. The warm mean is not a field forecast, and the eight rows are not eight independent trials.",
+        "lesson_ids": [
+          "agriculture-construction-habitats-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original crop lineage-by-environment evidence practice with authored variants developed with substantial AI assistance on 2026-12-08 (0.16.0); every lineage, environment, observation and answer is synthetic; no external problem, code or dataset imported (labs/crop-lineage-environment.csv is an original synthetic file)."
+        ]
+      }
     }
   ]
 }

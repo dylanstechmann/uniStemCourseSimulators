@@ -124,7 +124,7 @@ def test_structure_assessment_links_and_generated_schemas():
         ("source.schema.json", {"schema_version": "1.0", "sources": list(REGISTRY.values())}),
     ]:
         question_schema = json.loads((ROOT / "content/schemas/question.schema.json").read_text())
-        registry = Registry().with_resource("urn:uni-stem-course-simulators:schema:question:1.0", Resource.from_contents(question_schema))
+        registry = Registry().with_resource("urn:uni-stem-course-simulators:schema:question:1.1", Resource.from_contents(question_schema))
         validator = jsonschema.Draft202012Validator(json.loads((ROOT / "content/schemas" / schema).read_text()), registry=registry)
         validator.validate(value)
 

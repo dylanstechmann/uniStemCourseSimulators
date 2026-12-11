@@ -158,6 +158,7 @@ export interface Question {
     options: string[];
     unit?: string | null;
     points: number;
+    significant_figures?: number | null;
   }[];
   graph_spec?: {
     x_axis: { label: string; minimum: number; maximum: number };

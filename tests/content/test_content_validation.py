@@ -1283,6 +1283,84 @@ def test_graph_source_coordinates_must_fit_authored_axes(repository):
     assert "numerical-recalculation" in codes(validate_repository(repository))
 
 
+def test_data_interpretation_field_precision_must_match_the_answer_spec(repository):
+    bank_path = repository / "content/courses/physiology/question-banks/practice.json"
+    bank = read(bank_path)
+    question = next(
+        item for item in bank["questions"] if item["id"] == "physiology-26:clamp-fidelity"
+    )
+    numeric_field = next(field for field in question["response_fields"] if field["type"] == "numeric")
+    numeric_field["significant_figures"] = 2
+    write(bank_path, bank)
+    assert "answer-spec" in codes(validate_repository(repository))
+
+
+def test_data_interpretation_field_precision_may_be_omitted_or_match(repository):
+    bank_path = repository / "content/courses/physiology/question-banks/practice.json"
+    bank = read(bank_path)
+    question = next(
+        item for item in bank["questions"] if item["id"] == "physiology-26:clamp-fidelity"
+    )
+    numeric_field = next(field for field in question["response_fields"] if field["type"] == "numeric")
+    numeric_field.pop("significant_figures")
+    write(bank_path, bank)
+    assert "answer-spec" not in codes(validate_repository(repository))
+    numeric_field["significant_figures"] = 3
+    write(bank_path, bank)
+    assert "answer-spec" not in codes(validate_repository(repository))
+
+
+def test_data_interpretation_field_unit_must_match_the_answer_spec(repository):
+    bank_path = repository / "content/courses/physiology/question-banks/practice.json"
+    bank = read(bank_path)
+    question = next(
+        item for item in bank["questions"] if item["id"] == "physiology-26:clamp-fidelity"
+    )
+    numeric_field = next(field for field in question["response_fields"] if field["type"] == "numeric")
+    numeric_field["unit"] = "s"
+    write(bank_path, bank)
+    errors = validate_repository(repository).errors
+    assert any(
+        error["code"] == "answer-spec"
+        and "must declare the answer-spec unit" in error["message"]
+        for error in errors
+    )
+
+
+def test_data_interpretation_required_unit_must_be_nonempty(repository):
+    bank_path = repository / "content/courses/physiology/question-banks/practice.json"
+    bank = read(bank_path)
+    question = next(
+        item for item in bank["questions"] if item["id"] == "physiology-26:clamp-fidelity"
+    )
+    numeric_field = next(field for field in question["response_fields"] if field["type"] == "numeric")
+    spec = next(
+        field for field in question["solution_spec"]["field_specs"] if field["id"] == numeric_field["id"]
+    )
+    numeric_field["unit"] = ""
+    spec["unit"] = ""
+    spec["unit_required"] = True
+    write(bank_path, bank)
+    errors = validate_repository(repository).errors
+    assert any(
+        error["code"] == "answer-spec" and "requires a nonempty unit" in error["message"]
+        for error in errors
+    )
+
+
+@pytest.mark.parametrize("value", [3, None])
+def test_data_interpretation_choice_field_cannot_declare_precision(repository, value):
+    bank_path = repository / "content/courses/physiology/question-banks/practice.json"
+    bank = read(bank_path)
+    question = next(
+        item for item in bank["questions"] if item["id"] == "physiology-lab1:control-rate"
+    )
+    choice_field = next(field for field in question["response_fields"] if field["type"] == "single_choice")
+    choice_field["significant_figures"] = value
+    write(bank_path, bank)
+    assert "answer-spec" in codes(validate_repository(repository))
+
+
 def test_structured_rubric_ids_must_map_one_to_one_to_response_fields(repository, course):
     bank_path = course[0].parent / "question-banks/practice.json"
     bank = read(bank_path)

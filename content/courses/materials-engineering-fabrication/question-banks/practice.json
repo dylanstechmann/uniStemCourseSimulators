@@ -2244,6 +2244,286 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "materials-engineering-fabrication-9:catalog-slicer-gap",
+      "type": "numeric",
+      "prompt": "In the readiness-ladder ledger, row RL04 lists synthetic catalog mass 45.0 g and slicer-estimated mass 36.0 g. What is the catalog-vs-slicer mass gap (catalog minus slicer) in g? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-9-objective-2"
+      ],
+      "feedback": {
+        "hint": "Subtract the slicer-estimated mass from the catalog mass and keep the synthetic units consistent.",
+        "solution": "RL04 catalog-vs-slicer mass gap = 45.0 − 36.0 = 9.0 g under the declared synthetic ledger.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-9 numeric practice and authored variant developed with substantial AI assistance on 2026-12-01; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 9,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In the alternate row RL05, synthetic catalog mass is 68.0 g and slicer-estimated mass is 56.0 g. What is the catalog-vs-slicer mass gap (catalog minus slicer) in g? Enter the number only.",
+            "solution_spec": {
+              "answer": 12,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently and do not reuse the base answer.",
+              "solution": "RL05 catalog-vs-slicer mass gap = 68.0 − 56.0 = 12.0 g; R2 remains capped below physical measurement.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-9:solid-mass-bound",
+      "type": "numeric",
+      "prompt": "In the readiness-ladder ledger, row RL04 has solid mesh volume 40.0 cm³ and nominal polymer density 1.25 g/cm³. What is the solid-volume upper-bound mass in g? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-9-objective-2"
+      ],
+      "feedback": {
+        "hint": "Multiply solid volume by nominal polymer density to obtain the upper-bound solid mass in grams.",
+        "solution": "RL04 solid-volume upper-bound mass = 40.0 × 1.25 = 50.0 g, which bounds the 36.0 g slicer estimate.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-9 numeric practice and authored variant developed with substantial AI assistance on 2026-12-01; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 50,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In the alternate row RL05, solid mesh volume is 60.0 cm³ and nominal polymer density is 1.20 g/cm³. What is the solid-volume upper-bound mass in g? Enter the number only.",
+            "solution_spec": {
+              "answer": 72,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently and do not reuse the base answer.",
+              "solution": "RL05 solid-volume upper-bound mass = 60.0 × 1.20 = 72.0 g, bounding the 56.0 g slicer estimate.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-9:measured-slicer-error",
+      "type": "numeric",
+      "prompt": "In the readiness-ladder ledger, row RL06 records owner-measured mass 40.0 g (uncertainty ±0.2 g) and slicer-estimated mass 36.0 g. What is the percentage discrepancy relative to measured mass (|measured − slicer| / measured × 100)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-9-objective-2"
+      ],
+      "feedback": {
+        "hint": "Divide the absolute difference between measured and slicer mass by the measured mass, then multiply by 100.",
+        "solution": "RL06 percentage discrepancy relative to measured mass = |40.0 − 36.0| / 40.0 × 100 = 10.0%.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-9 numeric practice and authored variant developed with substantial AI assistance on 2026-12-01; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 10,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In the alternate row RL07, owner-measured mass is 64.0 g (uncertainty ±0.25 g) and slicer-estimated mass is 56.0 g. What is the percentage discrepancy relative to measured mass (|measured − slicer| / measured × 100)? Enter the number only.",
+            "solution_spec": {
+              "answer": 12.5,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently and do not reuse the base answer.",
+              "solution": "RL07 percentage discrepancy relative to measured mass = |64.0 − 56.0| / 64.0 × 100 = 12.5%.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-9:readiness-ceilings",
+      "type": "single_choice",
+      "prompt": "Which readiness ceiling pairing correctly reflects the shared R0–R5 rules for digital artifacts before owner physical measurement?",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-9-objective-1"
+      ],
+      "feedback": {
+        "hint": "Check which artifact classes remain non-printable at R0/R1 and remember that automated tools set only R0–R2.",
+        "solution": "Illustrative scene-unit meshes cap at R0, non-printable full-scale concept CAD caps at R0/R1, and automated slicer tools cap at R2.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-9 readiness practice developed with substantial AI assistance on 2026-12-01; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Arbitrary scene-unit illustrative meshes cap at R0, non-printable full-scale concept CAD caps at R0/R1, and automated slicer tools cap at R2",
+        "Automated slicer tools may assign R3 whenever the solid-volume bound check passes",
+        "Arbitrary scene-unit illustrative meshes may advance to R2 if their visual silhouette looks manifold",
+        "Any tool passing R0–R2 checks automatically advances the part to R5 released status"
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-9:hold-triggers",
+      "type": "single_choice",
+      "prompt": "In the readiness-ladder CSV, rows RL08 (missing uncertainty), RL09 (email PII in operator_role) and RL10 (automated tool claiming R5) all trigger what disposition?",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-9-objective-3"
+      ],
+      "feedback": {
+        "hint": "Every missing-uncertainty, PII or attempted-R5 rule violation fails closed in the readiness ledger.",
+        "solution": "All three rule violations trigger hold-rule-violation and an automatic evidence_gaps_remain disposition.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-9 readiness practice developed with substantial AI assistance on 2026-12-01; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "synthetic_review_complete for RL09 once mass error is below 10 percent",
+        "evidence_gaps_remain with an automatic hold on all three rows",
+        "Automatic downgrade of RL10 to R4 without raising a hold",
+        "Production release after deleting the email field from RL09"
+      ],
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-9:readiness-boundaries",
+      "type": "multiple_select",
+      "prompt": "Which conditions are required to keep an R0–R5 readiness review bounded and fail-closed? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "materials-engineering-fabrication-9-objective-1",
+        "materials-engineering-fabrication-9-objective-2",
+        "materials-engineering-fabrication-9-objective-3"
+      ],
+      "feedback": {
+        "hint": "Select every rule that enforces ceilings, uncertainty, role-only attribution and manual-only R5 release.",
+        "solution": "Bounded readiness requires role-only zero-PII attribution, explicit R3/R4 uncertainties, R0/R1/R2 digital ceilings and manual-only R5 release outside tools.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-9 readiness practice developed with substantial AI assistance on 2026-12-01; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Keep operator attribution role-only with zero email or phone PII",
+        "Allow automated slicers or measurement files to claim R5 when mass error is zero",
+        "Require explicit mass and dimensional uncertainty fields for R3 and R4 records",
+        "Enforce R0/R1 caps on non-printable concept CAD or scene-unit meshes and R2 ceiling on automated tools"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
     }
   ]
 }

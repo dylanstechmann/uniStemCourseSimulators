@@ -1,6 +1,6 @@
 """Agriculture/habitat survey: independent keys, source links, synthetic ledgers and honest boundaries.
 
-All 40 numeric answers are recomputed here from displayed inputs, independently of the
+All 80 numeric answers are recomputed here from displayed inputs, independently of the
 question-bank formulas. CSV residuals are also recomputed row by row. These are
 agent-run structural/arithmetic checks, not scientific, engineering or owner review.
 """
@@ -19,6 +19,7 @@ from referencing import Registry, Resource
 from courselab.content import ContentRepository
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from courselab.variants import resolve_variant
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/agriculture-construction-habitats"
@@ -95,25 +96,57 @@ NUMERIC_KEYS = {
     "15:dependency-levels": (9, 15),
     "15:bg011-earliest-finish": (4 + max(13, 14), 4 + 13),
     "15:eligible-fabrication-count": (0, 15),
+    "16:electricity-net-deficit": (144 - 982.747419, 982.747419 - 144),
+    "16:deficit-resource-count": (6, 7),
+    "16:water-net-balance": (48 - 216.8884, 216.8884 - 48),
+    "16:operational-not-assessed-electricity": (4 - 3, 4),
+    "17:mars-oxygen-net": (1.65 - 1.680005, 1.680005 - 1.65),
+    "17:earth-crew-hours-net": (144 - 50.599524, 50.599524 - 144),
+    "17:mars-electricity-modules": (8, 7),
+    "17:satellite-not-applicable-repos": (14 - 0 - 3, 3),
+    "18:florida-automation-percent": (56.75 / 84.75 * 100, 28 / 84.75 * 100),
+    "18:earth-subsurface-humanoid-excess": (27.25 - 24.581718, 24.581718 - 27.25),
+    "18:humanoid-gap-overlap-hours": (375.1875 - 330.1875, 375.1875),
+    "18:top-humanoid-gap-hours": (152.1875, 81),
+    "19:radiator-area-ratio": ((86.478916 - 45.953428) / 45.953428 * 100, 45.953428),
+    "19:propellant-mass-tsiolkovsky": (586761.155423 - 139860.0, 586761.155423),
+    "19:shielding-mass-areal-density": (281486.701762 - 70371.67544, 281486.701762),
+    "19:fleet-relief-automation-gain": ((0.808126 - 0.697274) * 100, 80.8126),
+    "20:targeted-relief-charging-savings": ((588 - 210) / 588 * 100, 210 / 588 * 100),
+    "20:florida-compound-midday-share": (31.351548 / 78 * 100, 43.351548 / 78 * 100),
+    "20:deep-space-thermal-delta": (15.651524 - 15.360326, 15.360326),
+    "20:fabrication-bay-displacement": (77.652354 - 29.652354, 77.652354),
+    "21:passive-radiator-mass-delta": ((69.630994 - 50) * 10, 69.630994),
+    "21:o2-breakeven-and-stoich-ceiling": ((1 - (2400 / 258.116556) / 20.16) * 100, 83.095825),
+    "21:bus-closure-led-and-dehum-share": ((37.677582 - 34.372782) / 37.677582 * 100, 37.959039),
+    "21:stationary-first-charging-and-florida-rop": (693 - 591, 591),
+    "22:ppa-o2-closure-law": (1 / (2 - 0.75) * 100, 75.0),
+    "22:solid-carbon-and-non-co2-makeup": (1131.818699 - 901.572941, 901.572941),
+    "22:transient-bus-li-ion-reduction": ((1 - 14225.861431 / 104915.722958) * 100, 14.225861),
+    "22:florida-multiday-storm-and-prefill": (52.386762 * 0.3, 52.386762),
+    "23:warm-environment-mean-yield": (41.75, 39.0),
+    "23:warm-water-intensity-change": (15.0984, 143.5897),
+    "23:marker-warm-yield-contrast": (-6.5, 6.5),
+    "23:l2-nitrogen-intensity-reduction": (4.2849, 31.7964),
 }
 
 
 def test_structure_assessment_and_generated_schemas():
-    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.8.0", "partial", "unreviewed")
+    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.16.0", "partial", "unreviewed")
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
-    assert len(MANIFEST["modules"]) == 9 and len(LESSONS) == 15
-    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 4, 4, 1, 1]
-    assert len(BANK) == 90 and len(CARDS) == 45 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 105
+    assert len(MANIFEST["modules"]) == 16 and len(LESSONS) == 23
+    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 2, 1, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    assert len(BANK) == 138 and len(CARDS) == 69 and len(CASES) == 6
+    assert sum(q["points"] for q in BANK.values()) == 161
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
     scheduled = [lid for week in MANIFEST["duration"]["weeks"] for lid in week["lesson_ids"]]
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
-    expected_lesson_ids = [f"{CID}-{number}" for number in range(1, 8)] + [f"{CID}-9", f"{CID}-project-guide", f"{CID}-10", f"{CID}-11", f"{CID}-12", f"{CID}-13", f"{CID}-14", f"{CID}-15"]
+    expected_lesson_ids = [f"{CID}-{number}" for number in (1, 2, 3, 4, 23, 5, 6, 7)] + [f"{CID}-9", f"{CID}-project-guide", f"{CID}-10", f"{CID}-11", f"{CID}-12", f"{CID}-13", f"{CID}-14", f"{CID}-15", f"{CID}-16", f"{CID}-17", f"{CID}-18", f"{CID}-19", f"{CID}-20", f"{CID}-21", f"{CID}-22"]
     assert [lesson["id"] for lesson in LESSONS] == expected_lesson_ids
     for lesson in LESSONS:
-        assert len(lesson["objectives"]) == 3 and len(lesson["question_ids"]) == 6 and len(lesson["card_ids"]) == 3
+        assert len(lesson["objectives"]) == (4 if lesson["id"] == f"{CID}-23" else 3) and len(lesson["question_ids"]) == 6 and len(lesson["card_ids"]) == 3
     for lesson in LESSONS:
         assessment_id = (
             f"{CID}-project-rehearsal-practice"
@@ -138,7 +171,7 @@ def test_structure_assessment_and_generated_schemas():
         schema_path = ROOT / "content/schemas" / schema
         question_schema = json.loads((ROOT / "content/schemas/question.schema.json").read_text())
         registry = Registry().with_resource(
-            "urn:uni-stem-course-simulators:schema:question:1.0",
+            "urn:uni-stem-course-simulators:schema:question:1.1",
             Resource.from_contents(question_schema),
         )
         validator = jsonschema.Draft202012Validator(json.loads(schema_path.read_text()), registry=registry)
@@ -160,15 +193,16 @@ def test_every_objective_has_cards_and_original_practice_provenance():
 def test_all_numeric_keys_are_independently_recomputed_and_executable():
     numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
     assert numeric == {item_id(key) for key in NUMERIC_KEYS}
-    assert len(numeric) == 48
+    assert len(numeric) == 80
     for key, (expected, wrong) in NUMERIC_KEYS.items():
         item = BANK[item_id(key)]
-        spec = item["solution_spec"]
+        resolved = resolve_variant(item, "base") if item.get("randomization") is not None else item
+        spec = resolved["solution_spec"]
         assert spec["answer"] == pytest.approx(expected, abs=spec["tolerance"] + 1e-9), key
         assert (spec["unit_required"], spec["significant_figures"], spec["dimensions"]) == (False, None, None)
-        assert item["prompt"].endswith("Enter the number only.")
-        assert grade(item, AttemptRequest(response=str(spec["answer"]))).correct, key
-        assert not grade(item, AttemptRequest(response=str(wrong))).correct, key
+        assert resolved["prompt"].endswith("Enter the number only.")
+        assert grade(resolved, AttemptRequest(response=str(spec["answer"]))).correct, key
+        assert not grade(resolved, AttemptRequest(response=str(wrong))).correct, key
 
 
 def test_choice_keys_and_partial_credit_are_executable():
@@ -213,18 +247,27 @@ def test_source_registry_links_identifiers_and_prerequisite_mappings():
         source = REGISTRY[sid]
         assert source["url"].startswith("https://") and source["reuse_mode"] == "link-only-reference"
         assert source["permissions"] == {"linking": True, "quotation": False, "adaptation": False, "redistribution": False}
-        assert source["mapped_courses"] == [CID] and source["imported_assets"] == []
+        expected_courses = (
+            [CID, "materials-engineering-fabrication"]
+            if sid == "owner-follow-me-drone-agent"
+            else [CID]
+        )
+        assert source["mapped_courses"] == expected_courses and source["imported_assets"] == []
         expected_modules = (
-            [f"{CID}-module-7", f"{CID}-module-9"]
-            if sid == "owner-humanoid-robotics"
-            else [f"{CID}-module-7"]
+            [f"{CID}-module-7", "materials-engineering-fabrication-module-7", f"{CID}-module-12", f"{CID}-module-13", f"{CID}-module-14", f"{CID}-module-15", f"{CID}-module-16"]
+            if sid == "owner-follow-me-drone-agent"
+            else (
+                [f"{CID}-module-7", f"{CID}-module-9", f"{CID}-module-12", f"{CID}-module-13", f"{CID}-module-14", f"{CID}-module-15", f"{CID}-module-16"]
+                if sid == "owner-humanoid-robotics"
+                else [f"{CID}-module-7", f"{CID}-module-12", f"{CID}-module-13", f"{CID}-module-14", f"{CID}-module-15", f"{CID}-module-16"]
+            )
         )
         assert source["mapped_modules"] == expected_modules
     assert REGISTRY["owner-aerial-workload-study"]["url"] == "https://github.com/dylanstechmann/aerial-workload-study"
     assert f"{CID}-module-7" in REGISTRY["owner-rural-florida-agriculture"]["mapped_modules"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["genetics", "biochemistry", "physics-mechanics"]
     mapping = json.loads((COURSE / "source-map.json").read_text())
-    assert len(mapping["modules"]) == 9 and all(m["original_content"] for m in mapping["modules"])
+    assert len(mapping["modules"]) == 16 and all(m["original_content"] for m in mapping["modules"])
     assert all("no source prose, figure, table, code, protocol or dataset imported" in m["modifications"][0] for m in mapping["modules"])
 
 
@@ -272,7 +315,7 @@ def test_synthetic_project_csv_recomputes_all_rehearsal_rows():
 
 
 def test_original_substantive_readings_have_explicit_honest_boundaries():
-    assert len(READINGS) == 15
+    assert len(READINGS) == 23
     for lid, text in READINGS.items():
         assert len(text.split()) >= 400, lid
         assert "synthetic" in text.lower(), lid
@@ -284,7 +327,7 @@ def test_original_substantive_readings_have_explicit_honest_boundaries():
     assert "do not pool" in READINGS[f"{CID}-7"].lower()
     assert "zero-point" in READINGS[f"{CID}-project-guide"]
     limitations = " ".join(MANIFEST["limitations"])
-    assert "Of the 48 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
+    assert "Of the 80 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
     assert "not independent replicates" in limitations
 
 

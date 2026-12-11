@@ -1423,12 +1423,16 @@ test("the week-14 written-design studio is accessible and keyboard operable", as
     name: "Variant mechanism and isogenic evidence",
   });
   await expect(studioLink).toHaveAttribute("aria-current", "page");
-  // The Lessons navigation precedes the reader, so Tab from its last link enters the reading.
+  // The reader begins with the focusable table scroll region, followed by the objective links.
   await page
     .getByRole("navigation", { name: "Lessons" })
     .getByRole("link")
     .last()
     .focus();
+  await page.keyboard.press("Tab");
+  await expect(
+    studio.getByRole("region", { name: "Data table" }),
+  ).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(objectiveLink).toBeFocused();
   await page.keyboard.press("Tab");

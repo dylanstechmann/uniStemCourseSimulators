@@ -7042,6 +7042,20 @@ The Agriculture, Construction and Closed-Loop Habitats package moves from 0.6.0 
 These are agent-run consistency checks, not independent scientific, engineering, coverage-confirmation or owner review. Pre-existing uncommitted working-tree changes (`docs/ASSESSMENT_AND_STUDY_TOOLS.md`, `frontend/src/studyTools.ts`, `frontend/src/studyTools.test.ts`, `.local/`) were preserved byte-identically; no commit, push, stash or reset occurred.
 
 
+## Study-tool diffusion WIP verification, calculator-count docs and agriculture E2E sync (2026-12-01)
+
+Finished and verified the pre-existing uncommitted diffusion study-tool work in progress and synced stale documentation and browser-test expectations without changing any course package or version. The diffusion calculator now reports the characteristic timescale `L²/D` alongside the times to reach a stated RMS distance along a line (`L²/2D`) and in a plane (`L²/4D`), with its page description and assumptions updated; the unit-test file gains a comparison test and `docs/ASSESSMENT_AND_STUDY_TOOLS.md` gains a worked diffusion exercise. Stale counts were corrected: `docs/ASSESSMENT_AND_STUDY_TOOLS.md` now lists fifteen local tools (adding habitat outage budget, shared workspace timing, water storage interval and storage-versus-generation dispatch), and `README.md` and `docs/ROADMAP.md` now say fifteen scientific calculators. The stale `frontend/e2e/habitat-survey.spec.ts` expectation was repaired from "11 available lessons" to "13 available lessons", and lessons 12 and 13 were added to its lesson list, with lesson 13's `labs/cross-ledger-reconciliation.csv` resource check. No course package version changed and no content pin moved.
+
+| Actual command/check | Result |
+| --- | --- |
+| `cd frontend && npm test` | PASS: **22 files / 151 tests passed** (Vitest 4.1.11), including the diffusion timescale/RMS comparison WIP test. |
+| `cd frontend && npm run lint` | PASS: ESLint and Prettier clean, including the updated E2E spec. |
+| `cd frontend && npm run build` | PASS: `tsc -b && vite build` (existing large-chunk advisory). |
+| `PYTHONDONTWRITEBYTECODE=1 ~/.cache/venvs/courselab/bin/python -B tools/validate_content.py` | PASS: **33 courses, 736 lessons, 4,365 questions, 2,485 cards, 201 cases; zero errors and zero warnings**. Inventory unchanged. |
+
+No Playwright E2E run was attempted because Docker/Compose/PostgreSQL and the application server are unavailable in this environment; the repaired spec is a static expectation sync, not browser-verified coverage. The pre-existing working-tree changes in `docs/ASSESSMENT_AND_STUDY_TOOLS.md`, `frontend/src/studyTools.ts` and `frontend/src/studyTools.test.ts` were extended additively, and `.local/` was left untouched; no commit, push or stage occurred.
+
+
 ## Agriculture/habitat 0.7.0 farm dispatch and recovery accounting (2026-12-01)
 
 The Agriculture, Construction and Closed-Loop Habitats package moves from 0.6.1 to 0.7.0. It adds lesson 14, `modules/09-farm-dispatch-and-recovery-accounting.md` and `labs/farm-dispatch-recovery.csv`, a six-row synthetic interval worksheet that replays a shared equipment energy store and a recovered-water ledger with carry, capacity bounds, spill and overflow. Three lesson objectives, six formative items (four numeric, one single choice, one multiple select), three retrieval cards, a seven-point practice assessment and a learner-resource entry were added, and the package now groups fourteen routes into eight manifest blocks over ten proposed study periods. The lesson reuses the shared `storage-vs-generation-dispatch` and `water-storage-interval` calculators and states that recovered flows are declared returns counted once, not new generation or supply. Registry entries for `owner-rural-florida-agriculture`, `owner-open-construction-equipment` and `mit-ocw-1-74-fall-2020` gained `agriculture-construction-habitats-module-8` as link-only context; no owner or comparator bytes are imported and every interval, quantity and capacity is newly invented synthetic data. `labs/cross-ledger-reconciliation.csv` (SHA-256 `aadce82df65b1be696c14072d2da99b8805f1c62572c2cac213c29c3af3c61de`), `modules/08-recurring-operating-energy-and-one-time-construction-energy.md` (SHA-256 `54da7b063520bf3c37d85a6b61992c593394024fea69e519995c16b84db9ef9c`), `labs/habitat-outage-budget.csv` (SHA-256 `8bc3a0834d2859bc9ab4c627e5ea5314e23a8f6b9db13f9e90c4c112c9858e20`) and `labs/sustainability-replay.csv` (SHA-256 `01271bb09c08b8beb99b8e8d2cde0d7f178f28d741cdcaec19f3405b2f0b9be3`) are unchanged. The package remains partial, unreviewed and formative-only.
@@ -7078,3 +7092,121 @@ The Agriculture, Construction and Closed-Loop Habitats package moves from 0.7.0 
 The Agriculture package itself moves from 14 lessons, 42 objectives, 84 practice items, 42 cards and 98 practice points to 15 lessons, 45 objectives, 90 practice items, 45 cards and 105 points, with 48 numeric answers (all 48 independently recomputed across the focused suites). Docker/Compose/PostgreSQL and the application server were unavailable in this environment, so no Playwright E2E run was attempted and no browser coverage is claimed; the E2E lesson list was updated statically to fifteen routes. The ledger and lesson are synthetic dependency bookkeeping, not construction scheduling, structural review, member sizing, inspection evidence, safety analysis or fabrication authorization. The pre-existing working-tree changes in `docs/ASSESSMENT_AND_STUDY_TOOLS.md`, `frontend/src/studyTools.ts`, `frontend/src/studyTools.test.ts` and `.local/` were preserved; no commit, push or stage occurred.
 
 The isolated review snapshot passed 150 frontend tests, lint and the production build. The historical 151-test runs above included the diffusion exercise tracked in [draft #4](https://github.com/dylanstechmann/uniStemCourseSimulators/pull/4).
+
+## Statics & Mechanics of Materials 0.9.0 friction batch (2026-12-08)
+
+Added original lesson `statics-materials-23`, `modules/19-friction-impending-slip-and-capstan.md`, four objectives, eight practice items (10 points), four retrieval cards and a week-1 practice assessment between planar trusses and frames/machines. The official MIT 2.001 Fall 2006 syllabus, readings, Lecture 4 resource page and actual Lecture 4 PDF were reread and remain link-only comparators. Exact-rational and transcendental checks independently recompute every new numeric key and use real grader calls for correct and incorrect responses. The 0.8.0 review snapshot is preserved verbatim; the current snapshot is repinned.
+
+| Actual command/check | Result |
+| --- | --- |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B tools/objective_coverage.py > docs/COURSE_GAP_REPORT.md` and `... tools/assessment_candidates.py --write docs/ASSESSMENT_CANDIDATE_REPORT.md` | Regenerated with repository tools. Statics row: **25 lessons, 73 objectives, 159 practice items, 91 cards**. Both subsequent `--check` commands passed. |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B tools/validate_content.py` | PASS: **33 courses, 752 lessons, 4,463 questions, 2,535 cards, 201 cases; zero errors and zero explicit limitation/depth warnings**. An initial run identified three short response-field prompts; those prompts were lengthened and this final run passed. |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m pytest -q tests/content/test_statics_materials_friction.py tests/content/test_statics_materials_frames.py tests/content/test_statics_materials_trusses.py tests/content/test_statics_semester_expansion.py tests/content/test_statics_materials_project_route.py tests/content/test_new_geroscience_and_statistics_lessons.py tests/content/test_statics_materials_review_snapshot.py tests/content/test_ai_assisted_checks.py tests/content/test_lesson_links_resolve.py tests/content/test_assessment_candidates.py tests/content/test_course_plan_completion.py tests/content/test_cell_biology_integrity.py::test_gap_report_is_current` | PASS: **1,643 tests in 430.36 s**. |
+| `.venv/bin/ruff check` on the eight focused statics test modules named in the batch | PASS: all checks clean. |
+| `git diff --check` | PASS. |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B tools/course_package_digest.py --course-id statics-materials` | Version **0.9.0**; **35 files, 605,042 bytes**; archive SHA-256 `84f46a4e37d58fe7a5dc553aab56fb8e6c57cdb850d67fed19e9bb2776cb1375`; manifest SHA-256 `d5abf53b167d6ad750cba85b5d251fd036aa23eb661a51998854e0d9d31f4e40`. |
+
+The host has no `python` alias, so the existing `.venv/bin/python` interpreter was used without installing dependencies. The full root/backend/frontend suites and browser checks were not run in this implementation batch; a later validation wave owns them. The new material is synthetic, non-design and non-operational. The pre-existing diffusion Study Tools work and `.local/` were preserved; no stage, commit, push or tag occurred.
+
+
+## Full-suite validation wave (2026-12-08)
+
+Full root, backend and frontend validation was completed after the Statics 0.9.0 batch. One pre-existing learner-format failure, `tests/content/test_learner_visible_number_formatting.py::test_readings_have_no_raw_exponents_or_float_artifacts_outside_code`, was fixed by LaTeX-grouping the exact CODATA Stefan-Boltzmann constant as `5.670\,374\,419` in `content/courses/agriculture-construction-habitats/modules/14-deep-space-transit-ledgers-and-fleet-relief.md` and `content/courses/agriculture-construction-habitats/labs/settlement-004-deep-space-and-cap-inc.md`; every digit and equation is unchanged. `ruff` also flagged one pre-existing unused `pt_base` assignment in `tests/content/test_agriculture_construction_habitats_settlement_005.py`, removed without behaviour change and revalidated (4 passed). The remainder-shard total moves from 3,192 passing with one failure to 3,193 passing; the complete shard 2 segment (lines 43-84 of `/tmp/statics-full-remainder-files.txt`) was rerun, not just the repaired test.
+
+| Actual command/check | Result |
+| --- | --- |
+| `.venv/bin/python -B -m pytest -q tests/content/test_learner_visible_number_formatting.py` | PASS: **4 passed in 7.17 s**. |
+| `.venv/bin/python -B -m pytest -q` on remainder shard 2 (42 files) | PASS: **987 passed in 349.49 s** (timeout 3,600 s; `/tmp/statics-full-shard-2-rerun.log`). |
+| `npm run test:legacy` | PASS: **7 passed** (81.46 ms). |
+| `.venv/bin/python -B tools/check_security.py` | PASS: 2,398 source files, 0 findings. |
+| `.venv/bin/ruff check backend tools tests` | PASS after removing the unused `pt_base` assignment; the initial run reported only that F841. |
+| `../.venv/bin/python -B -m pytest -q` (backend) | PASS: **9,485 passed, 7 skipped** in 232.51 s. |
+| `../.venv/bin/ruff check .` (backend) | PASS. |
+| `npm ci` (frontend) | PASS. |
+| `npm run lint` (frontend) | PASS: ESLint and Prettier clean. |
+| `npm test` (frontend) | PASS: **22 files / 151 tests**. |
+| `npm run build` (frontend) | PASS: `tsc -b && vite build` (existing large-chunk advisory). |
+| `.venv/bin/python -B tools/check_security.py --bundle frontend/dist` | PASS: 2,398 source files, 0 findings. |
+| `git diff --check` | PASS. |
+
+These are agent-run consistency checks, not independent scientific, engineering, coverage or owner review. Docker/Compose/PostgreSQL and the application server remain unavailable, so no Playwright E2E run was attempted and no browser coverage is claimed. No unexpected file changes appeared beyond the two formatting edits and the one-line lint fix; the pre-existing Study Tools work and `.local/` were preserved byte-identically, and no stage, commit, push or tag occurred.
+
+## Agriculture/habitat 0.16.0 crop lineage-by-environment evidence (2026-12-08)
+
+The Agriculture, Construction and Closed-Loop Habitats package moves from 0.15.0 to 0.16.0. It adds lesson 23, `modules/18-crop-lineage-by-environment-evidence.md`, immediately after lesson 4 in block 4, plus `labs/crop-lineage-environment.csv` (eight synthetic rows, 966 bytes, SHA-256 `ece2b801b145fc1cf262d97b85af3cd307bda3ccac1da1a2f2406e3183aa875a`) and lab worksheet `labs/crop-lineage-environment-lab.md`. Four objectives, six formative items (four numeric with authored `alternate-1` variants, one single choice, one multiple select, seven points), three retrieval cards, a seven-point practice assessment, a learner-resource entry and a source-map note were added. The lesson separates marker and phenotype observations from yield and resource-use claims on a claim ladder, computes descriptive cool/warm means (39.0/41.75 g/plant), lineage contrasts (L1 −4, L2 +11, L3 −5, L4 +9), the C>A>B>D to B>D>C>A rank crossover, both marker contrasts (+8.0 cool, −6.5 warm) and water/nitrogen intensity per measured yield (143.5897/165.2695 L/kg; 30.1282/31.7964 g N/kg), and records that one observation per cell supports no standard error, interval, p-value or mixed model. GDD/suitability mapping, yield-gap decomposition, true GxE, field validation and nutrient dosing remain deferred. Four MIT OCW 1.74 pages are link-only. The pre-existing diffusion Study Tools changes in `frontend/src/studyTools.ts`, `frontend/src/studyTools.test.ts` and `docs/ASSESSMENT_AND_STUDY_TOOLS.md`, the diffusion hunk in this report and `.local/` were preserved; `frontend/src`, lockfiles, `implementation_plan.md` and `HANDOFF_STATICS_0.8.0.md` were not edited.
+
+| Actual command/check | Result |
+| --- | --- |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B tools/validate_content.py` | PASS: **33 courses, 753 lessons, 4,469 questions, 2,538 cards, 201 cases; zero errors and zero explicit limitation/depth warnings**. |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m pytest -q -p no:cacheprovider` on the new lineage suite, package suite and all eleven prior agriculture suites | PASS: **87 passed in ~94 s**. The new `test_agriculture_construction_habitats_lineage_environment.py` independently recomputes every mean, contrast, rank and intensity and pins all 24 prior CSVs plus the new file. |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m pytest -q -p no:cacheprovider` on lesson-links, learner-number-format, package-line-ending, course-plan and cell-biology gap checks | PASS: **44 passed** (link checks took 274 s). |
+| `.venv/bin/python -B -m pytest -q -p no:cacheprovider tests/content/test_agriculture_construction_habitats_review_snapshot.py` | PASS: **1 passed**; the test reads the current snapshot and its 0.16.0 archive copy and asserts their bytes are identical. |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B tools/objective_coverage.py > docs/COURSE_GAP_REPORT.md`; `... tools/assessment_candidates.py --write docs/ASSESSMENT_CANDIDATE_REPORT.md`; both `--check` commands | Regenerated; agriculture row **23 lessons, 70 objectives, 138 items, 69 cards**; both checks PASS. |
+| `.venv/bin/ruff check` on the thirteen touched focused test modules; `git diff --check` | Both PASS. |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B tools/course_package_digest.py --course-id agriculture-construction-habitats` | Version **0.16.0**; **67 files, 1,079,056 bytes**; archive SHA-256 `513dbd96102b3f65a51b8242b93d8d022909f0db45a4c1cf82e1ada4c6669cbb`; manifest SHA-256 `207171e380c6f36d39e8209ec1077307c6ffe82debf606da217d3753ec309bc0`. |
+
+The Agriculture package itself moves from 22 lessons, 66 objectives, 132 items, 76 numeric answers, 154 points, 66 cards and 27 resources to 23 lessons, 70 objectives, 138 items, 80 numeric answers, 161 points, 69 cards and 28 resources. The repository inventory moves to 753 lessons, 4,469 questions and 2,538 cards. The E2E habitat spec was updated statically to 23 lessons, with lesson 23 inserted after lesson 4 and a CSV branch asserting `carrier_A` and `E1_cool_22c_400ppm`; Docker and the application server remain unavailable, so no Playwright run is claimed. These are agent-run structural and arithmetic checks, not field, agronomic or statistical review, and no stage, commit, push or tag occurred; the local full-validation wave is appended below.
+
+## Agriculture/habitat 0.16.0 local full-validation wave (2026-12-08)
+
+The 0.16.0 delivery was revalidated locally end to end after the review fixes. The full root suite ran in six bounded shards, logged at `/tmp/crop-full-shard-1.log` through `/tmp/crop-full-shard-6.log`, totaling **5,088 passed, 1 skipped and 0 failed** (shard 6 first hit a direct-`pytest` collection exit 2 because `tools` was not importable, then passed on a `python -m pytest` rerun). Legacy, security, both ruff checks, backend, frontend install/lint/test/build and the built-bundle scan followed as separate capped runs; every stage passed and every log and status file is under `/tmp` as `crop-gate-*`.
+
+| Actual command/check | Result |
+| --- | --- |
+| `npm run test:legacy` | PASS: **7 passed** in 82 ms (`/tmp/crop-gate-legacy.log`). |
+| `.venv/bin/python -B tools/check_security.py` | PASS: 2,405 source files, **0 findings** (`/tmp/crop-gate-security.log`). |
+| `.venv/bin/ruff check backend tools tests` | PASS (`/tmp/crop-gate-ruff-root.log`). |
+| `../.venv/bin/python -B -m pytest -q` (backend) | PASS: **9,489 passed, 7 skipped**, one Starlette/httpx deprecation warning, 181 s (`/tmp/crop-gate-pytest.log`). |
+| `../.venv/bin/ruff check .` (backend) | PASS (`/tmp/crop-gate-ruff-backend.log`). |
+| `npm ci` (frontend) | PASS, 150 s; esbuild postinstall approval warning only (`/tmp/crop-gate-npm-ci.log`). |
+| `npm run lint` (frontend) | PASS: ESLint and Prettier clean, 18 s (`/tmp/crop-gate-lint.log`). |
+| `npm test` (frontend) | PASS: **22 files / 151 tests**, 49 s (`/tmp/crop-gate-frontend-test.log`). |
+| `npm run build` (frontend) | PASS: `tsc -b && vite build`, 37 s, existing large-chunk advisory (`/tmp/crop-gate-build.log`). |
+| `.venv/bin/python -B tools/check_security.py --bundle frontend/dist` | PASS: dist inspected, **0 marker findings** (`/tmp/crop-gate-security-bundle.log`). |
+| `git diff --check` | PASS. |
+
+These are agent-run consistency checks, not independent scientific, engineering, coverage or owner review. Docker/Compose/PostgreSQL and the application server remain unavailable, so Playwright E2E remains pending remote CI and no browser coverage is claimed. The working tree matched the pre-wave status exactly and no stage, commit, push or tag occurred.
+
+## Validation-only gate evidence (2026-12-08)
+
+This is an evidence index for the local checks summarized in the preceding section; no tracked file was edited during the wave beyond this report.
+
+| Gate | Outcome | Log |
+| --- | --- | --- |
+| Root suite, six bounded shards | **5,088 passed, 1 skipped, 0 failed**; every shard exit 0 | `/tmp/crop-full-shard-1.log` through `/tmp/crop-full-shard-6.log` |
+| Legacy root tests | **7 passed** | `/tmp/crop-gate-legacy.log` |
+| Source security scan | **0 findings** in 2,405 files | `/tmp/crop-gate-security.log` |
+| Root ruff | Clean | `/tmp/crop-gate-ruff-root.log` |
+| Backend pytest | **9,489 passed, 7 skipped**; one deprecation warning | `/tmp/crop-gate-pytest.log` |
+| Backend ruff | Clean | `/tmp/crop-gate-ruff-backend.log` |
+| Frontend install | `npm ci` passed | `/tmp/crop-gate-npm-ci.log` |
+| Frontend lint | ESLint and Prettier clean | `/tmp/crop-gate-lint.log` |
+| Frontend tests | **22 files, 151 tests passed** | `/tmp/crop-gate-frontend-test.log` |
+| Frontend build | Passed; existing large-chunk advisory | `/tmp/crop-gate-build.log` |
+| Bundle security scan | **0 marker findings** in `frontend/dist` | `/tmp/crop-gate-security-bundle.log` |
+| `git diff --check` | Clean | — |
+
+All status files are `/tmp/crop-gate-*.status` and every recorded status is `0`. Docker/Compose/PostgreSQL and the application server were unavailable, so Playwright E2E remains pending remote CI and no browser coverage is claimed. These remain agent-run checks, not independent scientific, engineering, coverage or owner review, and no stage, commit, push or tag occurred.
+
+## Physiology 0.8.0 patch-clamp and multi-state gating lesson (2026-12-09)
+
+The Physiology package moves from 0.7.0 to 0.8.0 and adds one expert-following week-3 lesson after physiology-16, `modules/26-patch-clamp-evidence-and-multistate-gating.md`, with module `physiology-module-26`, 12 practice items (15 points), five cards and a fifteen-point practice assessment. Four objectives map to outcomes 3 and 4 and cover configurations, seal and signed series-resistance artifacts, two-state and three-state gating with Hodgkin–Huxley comparison, and discriminating evidence. Week 3 is retitled and reordered `[physiology-2, physiology-16, physiology-26]` with the matching assessment order; no week, lab, project, image or asset is added. Source-map module 26 uses `original-instruction-with-explicitly-synthetic-data-and-link-only-scientific-references`; eight new registry records (three 6.021J pages and five DOI papers) are link-only with permissions false except linking, accessed 2026-12-08 and no imported assets. The package is now 28 scheduled lessons, 175 practice items and 103 cards, with a limitation inventory of 177 numeric answers, 45 requiring units, 96 checking significant figures and 0 checking dimensions.
+
+### Review corrections (2026-12-11)
+
+Corrected: the cell-attached pipette face and outside-out cytosol cell; restored `junction potential and correction`; compensation now subtracts part of the `I_m R_s` voltage error; pure closed-state block is soft rather than absolute; five author–year DOI anchors are inline; two fraction feedback solutions name the `fraction` unit and their prompts require it; and every affected feedback answer across fourteen items now shows its key at the authored three significant figures. The source-map relationship is normalized. Numeric input accepts bounded typographic minus, NBSP and multiplicative/superscript power forms while preserving unit carets; public numeric response fields publish `significant_figures`; validator precision parity applies only when a field declares the key. The grader policy remains `practice-v10`. Non-physiology question banks were reverted to HEAD. The reading is **1,778 words**.
+
+| Actual command/check | Result |
+| --- | --- |
+| Backend focused grading, check-content, content-repository and API suites | **272 passed, 1 warning**. |
+| Exact combined focused command | **423 passed, 1 warning**. |
+| `tests/content/test_content_validation.py` | **106 passed**. |
+| Frontend Assessment, MarkdownReader and GradedAssessment tests; lint; typecheck | **32 passed**; lint and typecheck PASS. |
+| `python -m courselab.check_content ../content` | PASS: 33 packages, 4,575 supported practice specifications. |
+| Focused patch-clamp and multi-state gating suite (`tests/content/test_physiology_patch_clamp_and_multistate_gating.py`) and snapshot digest test | **45 passed**. |
+| `PYTHONDONTWRITEBYTECODE=1 ~/.cache/venvs/courselab/bin/python -B tools/validate_content.py` | PASS: 33 courses, 754 lessons, 4,481 questions, 2,543 cards, 201 cases; **0 errors, 0 warnings**. |
+| Ruff on the changed test files; Prettier check on the changed TS; `git diff --check` | All clean. |
+| `tools/course_package_digest.py --course-id physiology` | 0.8.0; **40 files; 681,644 bytes**; archive SHA-256 `859ba66d627abae6ad86f14a77784b3f351a33553d287a0fadde3d96e1eb2384`; manifest SHA-256 `356418cf13744a5ccd76ed8651bc3f289066df07aebe099ad1f7143267925b7c`. |
+| Reading length | **1,778 words**, inside the 1,500–1,900 test bound. |
+
+Remote CI run [48242092905](https://github.com/dylanstechmann/uniStemCourseSimulators/actions/runs/48242092905) is green for base commit `dfd4d8d`. The first correction run [48728585610](https://github.com/dylanstechmann/uniStemCourseSimulators/actions/runs/48728585610) failed only in `frontend-e2e`: the new focusable table scroll region added a legitimate Tab stop before the studio objective link, so the week-14 keyboard assertion was updated and pushed as `a7663e0`. Its run [48731818715](https://github.com/dylanstechmann/uniStemCourseSimulators/actions/runs/48731818715) is green across `content-backend`, `production-images` and `frontend-e2e`. No local browser coverage is claimed. The pre-existing diffusion working-tree changes in `docs/ASSESSMENT_AND_STUDY_TOOLS.md`, `docs/VALIDATION_REPORT.md`'s earlier section, `frontend/src/studyTools.ts` and `frontend/src/studyTools.test.ts`, and untracked `.local/`, were preserved and kept out of both correction commits. These are agent-run consistency checks, not independent physiology review.

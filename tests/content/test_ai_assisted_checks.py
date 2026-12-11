@@ -261,6 +261,13 @@ PHYSIOLOGY_NUMERIC = {
     "physiology-16:gk-fold-rise": (0.587 / 0.318) ** 4,
     "physiology-16:ina-instant": 120 * 0.9**3 * 0.3 * (0 - 50),
     "physiology-16:h-recovery-time": 8.52 * math.log((0.596 - 0.10) / (0.596 - 0.40)),
+    # physiology 0.8.0: patch-clamp artifacts and gating, recomputed from the numbers in each prompt
+    "physiology-26:seal-leak": 60e-3 / 2.0e9 * 1e12,
+    "physiology-26:unitary-current": 20e-12 * 70e-3 * 1e12,
+    "physiology-26:macroscopic-current": 2000 * 0.050 * 20e-12 * -70e-3 * 1e12,
+    "physiology-26:two-state-open": 0.40 / (0.40 + 0.60),
+    "physiology-26:two-state-tau": 1 / (0.40 + 0.60),
+    "physiology-26:three-state-open": 6 / 9,
     # physiology 0.7.0: acid-base balance and the cardiac cycle, recomputed from the numbers in each prompt
     "physiology-24:chronic-respiratory-ph": _bicarbonate_ph(30, 60),
     "physiology-24:ventilation-fall-ph": _bicarbonate_ph(24, 40 / 0.6),
@@ -2240,6 +2247,11 @@ STATICS_MATERIALS_NUMERIC = {
     # 0.8.0 frames and machines: toggle mechanical advantage; 30 N input gives 80 N clamp.
     "statics-materials-22:toggle-advantage": 8 / 3,
     "statics-materials-22:toggle-output": 8 * 30 / 3,
+    # 0.9.0 friction: impending horizontal bound, friction angle and ideal capstan in radians.
+    "statics-materials-23:horizontal-threshold": 120 * 0.30,
+    "statics-materials-23:friction-angle": math.degrees(math.atan(0.50)),
+    "statics-materials-23:capstan-ratio": math.exp(0.20 * 2 * math.pi),
+    "statics-materials-23:capstan-holding-force": 150 * math.exp(-0.20 * 2 * math.pi),
 }
 
 

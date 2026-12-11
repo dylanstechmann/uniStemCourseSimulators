@@ -2509,7 +2509,8 @@
           "type": "numeric",
           "prompt": "Calculate the average closure rate over 0 to 12 h in percentage points of starting area per hour. Report exactly 3 significant figures.",
           "unit": "%/h",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "inference",
@@ -4018,14 +4019,16 @@
           "type": "numeric",
           "prompt": "Rehearsal reference clearance, in mL/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "reference_rate",
           "type": "numeric",
           "prompt": "Reference urinary mass rate, in mg/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "assumption",
@@ -4070,7 +4073,7 @@
       },
       "feedback": {
         "hint": "Why does a reference clearance require more than a concentration ratio?",
-        "solution": "Reference excretion is 24 mg/mL × 1.5 mL/min = 36 mg/min. Divide by plasma concentration 0.5 mg/mL to obtain 72 mL/min. Equality with GFR is conditional on the stated filtration-only model.",
+        "solution": "Reference excretion is 24 mg/mL × 1.5 mL/min = 36.0 mg/min. Divide by plasma concentration 0.5 mg/mL to obtain 72.0 mL/min. Equality with GFR 72.0 mL/min is conditional on the stated filtration-only model.",
         "lesson_ids": [
           "physiology-project-guide"
         ],
@@ -4098,28 +4101,32 @@
           "type": "numeric",
           "prompt": "Solute A clearance, in mL/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "filtered_a",
           "type": "numeric",
           "prompt": "Solute A filtered mass rate, in mg/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "excreted_a",
           "type": "numeric",
           "prompt": "Solute A urinary mass rate, in mg/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "fraction_a",
           "type": "numeric",
           "prompt": "Solute A fractional excretion as a fraction, not a percentage.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "b",
@@ -4184,7 +4191,7 @@
       },
       "feedback": {
         "hint": "Why compare filtered and excreted mass rates rather than plasma and urine concentrations directly?",
-        "solution": "With GFR 72 mL/min, A has filtered load 72×0.040 = 2.88 mg/min and excretion 0.96×1.5 = 1.44 mg/min. Clearance is 36 mL/min and fractional excretion is 0.5. B has equal filtered and excreted rates of 0.216 mg/min; equality establishes zero net handling, not zero gross transport.",
+        "solution": "With GFR 72.0 mL/min, A has filtered load 72×0.040 = 2.88 mg/min and excretion 0.96×1.5 = 1.44 mg/min. Clearance is 36.0 mL/min and fractional excretion is 0.500. B has equal filtered and excreted rates of 0.216 mg/min; equality establishes zero net handling, not zero gross transport.",
         "lesson_ids": [
           "physiology-project-guide"
         ],
@@ -4212,21 +4219,24 @@
           "type": "numeric",
           "prompt": "Solute C clearance, in mL/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "net_c",
           "type": "numeric",
           "prompt": "Net tubular addition required for C, in mg/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "fraction_c",
           "type": "numeric",
           "prompt": "Solute C fractional excretion as a fraction.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "direction",
@@ -4281,7 +4291,7 @@
       },
       "feedback": {
         "hint": "Can clearance above GFR identify a transporter or quantify both opposing fluxes?",
-        "solution": "C excretion is 1.08×1.5 = 1.62 mg/min and filtered load is 72×0.015 = 1.08 mg/min. The required net addition is 0.54 mg/min. Clearance 108 mL/min exceeds model GFR and fractional excretion is 1.5; neither result decomposes the gross opposing fluxes.",
+        "solution": "C excretion is 1.08×1.5 = 1.62 mg/min and filtered load is 72×0.015 = 1.08 mg/min. The required net addition is 0.540 mg/min. Clearance 108 mL/min exceeds model GFR and fractional excretion is 1.50; neither result decomposes the gross opposing fluxes.",
         "lesson_ids": [
           "physiology-project-guide"
         ],
@@ -4309,21 +4319,24 @@
           "type": "numeric",
           "prompt": "Rehearsal glucose filtered load, in mg/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "excreted_glucose",
           "type": "numeric",
           "prompt": "Ideal glucose excretion above Tm, in mg/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "threshold",
           "type": "numeric",
           "prompt": "Model plasma threshold Tm/GFR, in mg/mL.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "splay",
@@ -4378,7 +4391,7 @@
       },
       "feedback": {
         "hint": "Why use max(filtered load − Tm, 0) rather than subtracting Tm unconditionally?",
-        "solution": "Filtered load is 72×3.0 = 216 mg/min. With stipulated Tm 180 mg/min, excretion is max(216−180,0) = 36 mg/min, matching urine concentration 24 mg/mL × flow 1.5 mL/min. The model threshold is 180/72 = 2.5 mg/mL and omits splay.",
+        "solution": "Filtered load is 72×3.0 = 216 mg/min. With stipulated Tm 180 mg/min, excretion is max(216−180,0) = 36.0 mg/min, matching urine concentration 24 mg/mL × flow 1.5 mL/min. The model threshold is 180/72 = 2.50 mg/mL and omits splay.",
         "lesson_ids": [
           "physiology-project-guide"
         ],
@@ -4484,21 +4497,24 @@
           "type": "numeric",
           "prompt": "Filtered sodium amount rate in mmol/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "excreted",
           "type": "numeric",
           "prompt": "Final sodium excretion amount rate in mmol/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "fraction",
           "type": "numeric",
           "prompt": "Fraction of filtered sodium excreted.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         }
       ],
       "solution_spec": {
@@ -4537,7 +4553,7 @@
       },
       "feedback": {
         "hint": "How do delivered-fraction removals combine?",
-        "solution": "Convert 80 mL/min to 0.080 L/min before multiplying by 125 mmol/L: filtered sodium is 10 mmol/min. Sequential remaining fractions give 10×0.5×0.2×0.25×0.1=0.025 mmol/min. Fractional excretion is 0.0025; segment fractions refer to delivered, not original filtered, amount.",
+        "solution": "Convert 80 mL/min to 0.080 L/min before multiplying by 125 mmol/L: filtered sodium is 10.0 mmol/min. Sequential remaining fractions give 10×0.5×0.2×0.25×0.1=0.0250 mmol/min. Fractional excretion is 0.00250; segment fractions refer to delivered, not original filtered, amount.",
         "lesson_ids": [
           "physiology-17"
         ],
@@ -4565,14 +4581,16 @@
           "type": "numeric",
           "prompt": "Final water/urine flow in mL/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "urine_na",
           "type": "numeric",
           "prompt": "Urine sodium concentration in mmol/L.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         }
       ],
       "solution_spec": {
@@ -4601,7 +4619,7 @@
       },
       "feedback": {
         "hint": "Why solve water and solute balances separately?",
-        "solution": "Water flow is 80×0.5×0.5×1×0.04=0.8 mL/min. Sodium output remains 0.025 mmol/min, so division by 0.0008 L/min gives 31.25 mmol/L. A concentration is an amount-to-volume ratio; its change alone does not identify a change in sodium excretion.",
+        "solution": "Water flow is 80×0.5×0.5×1×0.04=0.800 mL/min. Sodium output remains 0.0250 mmol/min, so division by 0.0008 L/min gives 31.2 mmol/L. A concentration is an amount-to-volume ratio; its change alone does not identify a change in sodium excretion.",
         "lesson_ids": [
           "physiology-17"
         ],
@@ -4629,21 +4647,24 @@
           "type": "numeric",
           "prompt": "New urine flow in mL/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "urine_na",
           "type": "numeric",
           "prompt": "New urine sodium concentration in mmol/L.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "excreted",
           "type": "numeric",
           "prompt": "Unchanged sodium excretion amount in mmol/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         }
       ],
       "solution_spec": {
@@ -4682,7 +4703,7 @@
       },
       "feedback": {
         "hint": "Does dilute urine necessarily mean less solute excretion?",
-        "solution": "Delivered final-segment water is 20 mL/min. Retaining 20 percent gives 4 mL/min, and 0.025/0.004=6.25 mmol/L. The fivefold dilution does not change sodium excretion in this controlled toy comparison; a coupled organism need not hold those other quantities fixed.",
+        "solution": "Delivered final-segment water is 20 mL/min. Retaining 20 percent gives 4.00 mL/min, and 0.0250/0.004=6.25 mmol/L. The fivefold dilution does not change sodium excretion in this controlled toy comparison; a coupled organism need not hold those other quantities fixed.",
         "lesson_ids": [
           "physiology-17"
         ],
@@ -4772,21 +4793,24 @@
           "type": "numeric",
           "prompt": "Steady normalized water deviation w.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "signal",
           "type": "numeric",
           "prompt": "Steady normalized control-signal deviation h.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "initial",
           "type": "numeric",
           "prompt": "Right-hand initial wdot in normalized time inverse.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         }
       ],
       "solution_spec": {
@@ -4825,7 +4849,7 @@
       },
       "feedback": {
         "hint": "Why can negative feedback leave a nonzero steady error?",
-        "solution": "At equilibrium h=−w and 0=0.3−w+2h, hence w=0.1 and h=−0.1. Starting from zero states, wdot=0.3/3=0.1. Negative h means a signal deviation below its reference, not a negative absolute hormone concentration or a measured human response.",
+        "solution": "At equilibrium h=−w and 0=0.3−w+2h, hence w=0.100 and h=−0.100. Starting from zero states, wdot=0.3/3=0.100. Negative h means a signal deviation below its reference, not a negative absolute hormone concentration or a measured human response.",
         "lesson_ids": [
           "physiology-18"
         ],
@@ -4853,14 +4877,16 @@
           "type": "numeric",
           "prompt": "Common real part of both eigenvalues.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "imaginary",
           "type": "numeric",
           "prompt": "Positive imaginary magnitude of the conjugate eigenvalues.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         }
       ],
       "solution_spec": {
@@ -4917,14 +4943,16 @@
           "type": "numeric",
           "prompt": "Saturated steady water deviation w.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "signal",
           "type": "numeric",
           "prompt": "Saturated steady signal deviation h.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "branch",
@@ -4969,7 +4997,7 @@
       },
       "feedback": {
         "hint": "How do you verify a bounded-controller equilibrium?",
-        "solution": "Assume the lower target −0.05. Water balance gives w=0.3+2(−0.05)=0.2; its unclipped target −0.2 is indeed below the bound. Both the balance and clipping branch must be checked. Clipping a controller target is not equivalent to truncating numerical state values after every step.",
+        "solution": "Assume the lower target −0.0500. Water balance gives w=0.3+2(−0.0500)=0.200; its unclipped target −0.200 is indeed below the bound. Both the balance and clipping branch must be checked. Clipping a controller target is not equivalent to truncating numerical state values after every step.",
         "lesson_ids": [
           "physiology-18"
         ],
@@ -4997,14 +5025,16 @@
           "type": "numeric",
           "prompt": "Biased steady water deviation w.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "signal",
           "type": "numeric",
           "prompt": "Biased steady control-signal deviation h.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "meaning",
@@ -5077,21 +5107,24 @@
           "type": "numeric",
           "prompt": "Content in outlet one, mL O2/L.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "content_two",
           "type": "numeric",
           "prompt": "Content in outlet two, mL O2/L.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "mixed",
           "type": "numeric",
           "prompt": "Mixed arterial content, mL O2/L.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         }
       ],
       "solution_spec": {
@@ -5158,14 +5191,16 @@
           "type": "numeric",
           "prompt": "Equivalent mixed pressure from the toy inverse curve.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "weighted",
           "type": "numeric",
           "prompt": "Flow-weighted outlet pressure (2×60+20)/3 for the supplied synthetic model.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         }
       ],
       "solution_spec": {
@@ -5222,21 +5257,24 @@
           "type": "numeric",
           "prompt": "Arterial oxygen delivery in mL O2/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "uptake",
           "type": "numeric",
           "prompt": "Net tissue oxygen uptake in mL O2/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "extraction",
           "type": "numeric",
           "prompt": "Fractional extraction (Ca−Cv)/Ca for the supplied synthetic model.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         }
       ],
       "solution_spec": {
@@ -5303,7 +5341,8 @@
           "type": "numeric",
           "prompt": "Equivalent bypass fraction q for the supplied synthetic model.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "claim",
@@ -5366,21 +5405,24 @@
           "type": "numeric",
           "prompt": "Passive time constant in ms.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "steady",
           "type": "numeric",
           "prompt": "New steady membrane potential in mV.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "voltage",
           "type": "numeric",
           "prompt": "Membrane potential at t=5 ms in mV.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         }
       ],
       "solution_spec": {
@@ -5447,28 +5489,32 @@
           "type": "numeric",
           "prompt": "Gate value n at t=5 ms.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "conductance",
           "type": "numeric",
           "prompt": "gbarK n^4 at t=5 ms in mS/cm².",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "current",
           "type": "numeric",
           "prompt": "Outward-positive potassium current at t=5 ms in uA/cm².",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "cable",
           "type": "numeric",
           "prompt": "Cable voltage deviation at x=3 mm in mV.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         }
       ],
       "solution_spec": {
@@ -5545,28 +5591,32 @@
           "type": "numeric",
           "prompt": "Mixed arterial oxygen content in mL O2/L.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "equivalent",
           "type": "numeric",
           "prompt": "Equivalent pressure from the common inverse binding curve.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "delivery",
           "type": "numeric",
           "prompt": "Oxygen delivery in mL/min for the supplied synthetic model.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "uptake",
           "type": "numeric",
           "prompt": "Tissue oxygen uptake in mL/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         }
       ],
       "solution_spec": {
@@ -5643,28 +5693,32 @@
           "type": "numeric",
           "prompt": "Initial equivalent parallel resistance for the supplied synthetic model.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "equivalent_fraction",
           "type": "numeric",
           "prompt": "Original equivalent bypass fraction for the supplied synthetic model.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "new_flow",
           "type": "numeric",
           "prompt": "New total blood flow in L/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "new_delivery",
           "type": "numeric",
           "prompt": "New oxygen delivery in mL/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "interpretation",
@@ -5729,7 +5783,7 @@
       },
       "feedback": {
         "hint": "Can mixed oxygen content improve while total delivery declines?",
-        "solution": "Initial total flow is four and equivalent resistance 30/4=7.5. Doubling R2 reduces its flow to 0.5 while Q1 remains three: total 3.5 and delivery 3×180+0.5×100=590. Mixed content rises to about 168.571, despite lower delivery. The original equivalent fraction is (180−160)/(180−80)=0.2 and remains a model summary.",
+        "solution": "Initial total flow is four and equivalent resistance 30/4=7.50. Doubling R2 reduces its flow to 0.5 while Q1 remains three: total 3.50 and delivery 3×180+0.5×100=5.90 × 10² in the same flow units. Mixed content rises to about 168.571, despite lower delivery. The original equivalent fraction is (180−160)/(180−80)=0.200 and remains a model summary.",
         "lesson_ids": [
           "physiology-21"
         ],
@@ -5757,35 +5811,40 @@
           "type": "numeric",
           "prompt": "Filtered sodium in mmol/min for the supplied synthetic model.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "excreted",
           "type": "numeric",
           "prompt": "Excreted sodium in mmol/min for the supplied synthetic model.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "fraction",
           "type": "numeric",
           "prompt": "Fractional sodium excretion for the supplied synthetic model.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "urine_flow",
           "type": "numeric",
           "prompt": "Urine flow in mL/min for the supplied synthetic model.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "urine_na",
           "type": "numeric",
           "prompt": "Urine sodium concentration in mmol/L.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         }
       ],
       "solution_spec": {
@@ -5844,7 +5903,7 @@
       },
       "feedback": {
         "hint": "Which consistency checks should a serial nephron solver retain?",
-        "solution": "Filtered amount is 0.090×120=10.8 mmol/min. Sodium remaining is 10.8×0.5×0.25×0.2×0.1=0.027, or fraction 0.0025. Water remaining is 90×0.4×0.5×1×0.1=1.8 mL/min; converting to liters before dividing gives urine sodium 15 mmol/L.",
+        "solution": "Filtered amount is 0.090×120=10.8 mmol/min. Sodium remaining is 10.8×0.5×0.25×0.2×0.1=0.0270, or fraction 0.00250. Water remaining is 90×0.4×0.5×1×0.1=1.80 mL/min; converting to liters before dividing gives urine sodium 15.0 mmol/L.",
         "lesson_ids": [
           "physiology-22"
         ],
@@ -5872,28 +5931,32 @@
           "type": "numeric",
           "prompt": "Perturbation A urine flow in mL/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "water_concentration",
           "type": "numeric",
           "prompt": "Perturbation A urine sodium in mmol/L.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "water_excreted",
           "type": "numeric",
           "prompt": "Perturbation A sodium excretion in mmol/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "salt_excreted",
           "type": "numeric",
           "prompt": "Perturbation B sodium excretion in mmol/min.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         }
       ],
       "solution_spec": {
@@ -5942,7 +6005,7 @@
       },
       "feedback": {
         "hint": "Why explicitly label separate perturbations?",
-        "solution": "A retains half of final delivered water, giving nine mL/min and 0.027/0.009=3 mmol/L without changing sodium amount. B doubles the retained sodium fraction from 0.1 to 0.2, giving 0.054 mmol/min at the original water flow. Combining A and B would be a third, separately solved model.",
+        "solution": "A retains half of final delivered water, giving 9.00 mL/min and 0.0270/0.009=3.00 mmol/L without changing sodium amount. B doubles the retained sodium fraction from 0.1 to 0.2, giving 0.0540 mmol/min at the original water flow. Combining A and B would be a third, separately solved model.",
         "lesson_ids": [
           "physiology-22"
         ],
@@ -5970,35 +6033,40 @@
           "type": "numeric",
           "prompt": "Steady normalized water deviation for the supplied synthetic model.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "signal",
           "type": "numeric",
           "prompt": "Steady normalized signal deviation for the supplied synthetic model.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "real",
           "type": "numeric",
           "prompt": "Common eigenvalue real part for the supplied synthetic model.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "imaginary",
           "type": "numeric",
           "prompt": "Positive imaginary eigenvalue magnitude for the supplied synthetic model.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "initial",
           "type": "numeric",
           "prompt": "Right-hand initial water derivative for the supplied synthetic model.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         }
       ],
       "solution_spec": {
@@ -6057,7 +6125,7 @@
       },
       "feedback": {
         "hint": "What should be verified before interpreting a simulated transient?",
-        "solution": "Steady balance gives w=0.3/(1+2)=0.1 and h=−0.2. The characteristic equation is 2lambda²+3lambda+3=0, giving −3/4±i sqrt(15)/4. Initially wdot=0.3/2=0.15 and hdot=0. These analytic checks constrain a numerical report without asserting any measured physiological time course.",
+        "solution": "Steady balance gives w=0.3/(1+2)=0.100 and h=−0.200. The characteristic equation is 2lambda²+3lambda+3=0, giving −3/4±i sqrt(15)/4 (real −0.750, imaginary 0.968). Initially wdot=0.3/2=0.150 and hdot=0. These analytic checks constrain a numerical report without asserting any measured physiological time course.",
         "lesson_ids": [
           "physiology-23"
         ],
@@ -6085,28 +6153,32 @@
           "type": "numeric",
           "prompt": "Variant A steady water deviation.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "bounded_signal",
           "type": "numeric",
           "prompt": "Variant A steady signal deviation.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "biased_water",
           "type": "numeric",
           "prompt": "Variant B steady water deviation.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "biased_signal",
           "type": "numeric",
           "prompt": "Variant B steady signal deviation.",
           "unit": "",
-          "points": 1
+          "points": 1,
+          "significant_figures": 3
         },
         {
           "id": "meaning",
@@ -6171,7 +6243,7 @@
       },
       "feedback": {
         "hint": "How can a normal-looking regulated quantity hide impaired reserve?",
-        "solution": "For A, h=−0.1 and w=0.3−0.1=0.2; the raw target −0.4 verifies the lower-bound branch. For B, w=(0.3−2×0.05)/3=1/15 and h=−2(w+0.05)=−7/30. Similar regulated values do not identify controller reserve or bias without additional evidence.",
+        "solution": "For A, h=−0.100 and w=0.3−0.1=0.200; the raw target −0.4 verifies the lower-bound branch. For B, w=(0.3−2×0.05)/3=1/15=0.0667 and h=−2(w+0.05)=−7/30=−0.233. Similar regulated values do not identify controller reserve or bias without additional evidence.",
         "lesson_ids": [
           "physiology-23"
         ],
@@ -6977,6 +7049,480 @@
         "answer": [
           0,
           1
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "physiology-26:config-cytoplasmic-face",
+      "type": "single_choice",
+      "prompt": "Which patch configuration exposes the cytoplasmic face of the membrane to the bath so that cytosolic-side solutions can be applied?",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-1"
+      ],
+      "feedback": {
+        "hint": "Name the configuration in which the patch turns inside out.",
+        "solution": "An inside-out patch excises membrane and turns it so the cytoplasmic face meets the bath; the pipette still contacts the extracellular face.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "inside-out-face-reversal"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "options": [
+        "Cell-attached",
+        "Whole-cell",
+        "Inside-out",
+        "Outside-out"
+      ],
+      "solution_spec": {
+        "answer": 2
+      }
+    },
+    {
+      "id": "physiology-26:config-preserve-cytosol",
+      "type": "single_choice",
+      "prompt": "Which configuration gives electrical access while largely retaining the cell's diffusible cytosol?",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-1"
+      ],
+      "feedback": {
+        "hint": "A pore-former permeabilizes the patch without rupturing it.",
+        "solution": "A perforated patch uses amphotericin or gramicidin pores for access, so large cytosolic molecules are not dialyzed away; access resistance is higher than in whole-cell recording.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "perforated-versus-whole-cell-dialysis"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "options": [
+        "Whole-cell",
+        "Perforated-patch",
+        "Inside-out",
+        "Outside-out"
+      ],
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "physiology-26:seal-leak",
+      "type": "numeric",
+      "prompt": "A patch has a 2.0 GΩ seal with 60 mV across it. What leak current flows? Enter the value and unit to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-2"
+      ],
+      "feedback": {
+        "hint": "Leak current follows Ohm law through the seal resistance.",
+        "solution": "I = V/R_seal = 60 mV / 2.0 GΩ = 60 × 10⁻³ V / 2.0 × 10⁹ Ω = 30.0 pA.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "seal-leak-gigaohm-division"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 30.0,
+        "unit": "pA",
+        "tolerance": 0.051,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "physiology-26:clamp-fidelity",
+      "type": "data_interpretation",
+      "prompt": "A whole-cell clamp steps from rest to −100 mV with R_s = 12 MΩ and C_m = 40 pF. The peak inward current is I_m = −800 pA. Compute the clamp time constant, the signed I_m R_s voltage drop and the actual membrane potential at the peak. Report exactly three significant figures for each field.",
+      "points": 3,
+      "objective_ids": [
+        "physiology-26-objective-2"
+      ],
+      "feedback": {
+        "hint": "Use τ = R_s C_m; the drop is negative because I_m is inward, and V_m = V_cmd − I_m R_s.",
+        "solution": "τ = 12 MΩ × 40 pF = 0.480 ms. I_m R_s = −800 pA × 12 MΩ = −9.60 mV, so V_m = −100 − (−9.60) = −90.4 mV.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "clamp-error-sign-and-settling"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "tau_ms",
+          "type": "numeric",
+          "prompt": "Clamp time constant. Report exactly 3 significant figures.",
+          "unit": "ms",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "ir_drop_mv",
+          "type": "numeric",
+          "prompt": "Signed I_m R_s voltage drop. Report exactly 3 significant figures.",
+          "unit": "mV",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "vm_mv",
+          "type": "numeric",
+          "prompt": "Actual membrane potential at the peak. Report exactly 3 significant figures.",
+          "unit": "mV",
+          "points": 1,
+          "significant_figures": 3
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tau_ms",
+            "type": "numeric",
+            "answer": 0.48,
+            "unit": "ms",
+            "tolerance": 0.00051,
+            "relative_tolerance": 0,
+            "unit_required": true,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "ir_drop_mv",
+            "type": "numeric",
+            "answer": -9.6,
+            "unit": "mV",
+            "tolerance": 0.0051,
+            "relative_tolerance": 0,
+            "unit_required": true,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "vm_mv",
+            "type": "numeric",
+            "answer": -90.4,
+            "unit": "mV",
+            "tolerance": 0.051,
+            "relative_tolerance": 0,
+            "unit_required": true,
+            "significant_figures": 3,
+            "dimensions": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "physiology-26:series-error-direction",
+      "type": "single_choice",
+      "prompt": "Under the outward-positive convention, how does uncompensated series resistance change the actual membrane potential relative to a negative voltage command?",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-2"
+      ],
+      "feedback": {
+        "hint": "The membrane sits on the far side of R_s from the amplifier.",
+        "solution": "The signed drop I_m R_s is subtracted from the command. An inward current therefore makes the actual potential less negative than the command; the error is not a constant offset and grows with current.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "series-error-sign"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "options": [
+        "There is no difference once the command is set",
+        "It differs by I·R_s, so an inward current makes it less negative than the command",
+        "It differs by I·R_s, so an inward current makes it more negative than the command",
+        "It differs by R_s/C_m, independent of current"
+      ],
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "physiology-26:unitary-current",
+      "type": "numeric",
+      "prompt": "A channel has a 20 pS conductance and the membrane is 70 mV from its reversal potential. What is the unitary current magnitude? Enter the value and unit to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-3"
+      ],
+      "feedback": {
+        "hint": "Multiply conductance by the driving force.",
+        "solution": "|i| = γ |V_m − E_rev| = 20 pS × 70 mV = 1.40 pA. The sign follows the driving-force direction.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "unitary-current-driving-force"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1.4,
+        "unit": "pA",
+        "tolerance": 0.0051,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "physiology-26:macroscopic-current",
+      "type": "numeric",
+      "prompt": "A patch contains 2,000 channels of 20 pS; 5.0% are open at 70 mV from reversal. Under the outward-positive convention, what is the macroscopic current for an inward driving force? Enter scientific notation with the unit, using three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-3"
+      ],
+      "feedback": {
+        "hint": "Multiply channel number, open fraction, conductance and driving force, and keep the inward sign.",
+        "solution": "I = 2,000 × 0.050 × 20 pS × (−70 mV) = −1.40 × 10² pA, to three significant figures.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "macroscopic-current-population"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": -140.0,
+        "unit": "pA",
+        "tolerance": 0.51,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "physiology-26:two-state-open",
+      "type": "numeric",
+      "prompt": "A two-state gate opens at α = 0.40 ms⁻¹ and closes at β = 0.60 ms⁻¹. What is its steady open fraction? Enter the value as a fraction, with the unit word `fraction`, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-3"
+      ],
+      "feedback": {
+        "hint": "At steady state, opening and closing fluxes balance.",
+        "solution": "P_open = α/(α + β) = 0.40/1.00 = 0.400 fraction.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "two-state-rate-ratio"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.4,
+        "unit": "fraction",
+        "tolerance": 0.00051,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "physiology-26:two-state-tau",
+      "type": "numeric",
+      "prompt": "For the same two-state gate (α = 0.40 ms⁻¹, β = 0.60 ms⁻¹), what is the relaxation time constant? Enter the value and unit to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-3"
+      ],
+      "feedback": {
+        "hint": "The relaxation rate is the sum of the two rates.",
+        "solution": "τ = 1/(α + β) = 1/1.00 ms⁻¹ = 1.00 ms.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "two-state-tau-reciprocal"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1.0,
+        "unit": "ms",
+        "tolerance": 0.00051,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "physiology-26:three-state-open",
+      "type": "numeric",
+      "prompt": "For the chain C1 ⇌ C2 ⇌ O with forward rates 2.0 and 3.0 s⁻¹ and reverse rates 1.0 and 1.0 s⁻¹, what is the steady P_open? Enter the value as a fraction, with the unit word `fraction`, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-3"
+      ],
+      "feedback": {
+        "hint": "At steady state each pair of fluxes balances; express every occupancy relative to C1.",
+        "solution": "C2 = 2 C1 and O = 3 C2 = 6 C1, so the parts are 1:2:6 and P_open = 6/9 = 0.667 fraction.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "three-state-normalization"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.667,
+        "unit": "fraction",
+        "tolerance": 0.00051,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "physiology-26:gating-charge",
+      "type": "single_choice",
+      "prompt": "With ionic current blocked and the linear capacitive transient subtracted, what does the integral of the remaining current transient measure?",
+      "points": 1,
+      "objective_ids": [
+        "physiology-26-objective-4"
+      ],
+      "feedback": {
+        "hint": "The remaining transient comes from voltage-sensor movement, not ion flow.",
+        "solution": "The integral Q = ∫I_g dt is the gating charge moved by the voltage sensors. Blocking ions removes pore current and subtraction removes linear capacitance, so the remainder reports sensor movement.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "gating-charge-versus-open-channels"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "options": [
+        "The number of open channels",
+        "The gating charge moved by the voltage sensors",
+        "The single-channel conductance",
+        "The membrane time constant"
+      ],
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "physiology-26:model-evidence",
+      "type": "multiple_select",
+      "prompt": "Which evidence can distinguish among proposed channel gating topologies? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "physiology-26-objective-4"
+      ],
+      "feedback": {
+        "hint": "Ask which measurements contain information about connectivity or state, not just steady openness.",
+        "solution": "Multi-component single-channel dwell times, gating-current time course and charge, and state-dependent block all constrain transitions or state identity. One macroscopic activation curve and a reversal potential alone can be matched by many schemes.",
+        "lesson_ids": [
+          "physiology-26"
+        ],
+        "misconception_ids": [
+          "steady-curve-identifies-topology"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic patch-clamp teaching item developed with substantial AI assistance; no source problem, trace or dataset imported."
+        ]
+      },
+      "options": [
+        "Single-channel records with multi-component dwell times",
+        "Gating-current time course and total charge",
+        "A single macroscopic activation curve",
+        "State-dependent block",
+        "The reversal potential alone"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
