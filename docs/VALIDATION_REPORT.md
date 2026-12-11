@@ -7262,7 +7262,9 @@ The full gates were then run green by the coordinator on this exact content befo
 | Full backend suite; Ruff over backend, tools and tests | PASS: **9,586 passed, 7 skipped**, one known Starlette deprecation warning; Ruff clean. |
 | Frontend unit suite; ESLint/Prettier; production build; bundle security scan; security pytest | PASS: **22 files, 162 tests**; lint/format clean; build passed **902 modules** with the pre-existing chunk-size advisory; bundle security **2,412 files, 0 findings**; security pytest **2 passed**. |
 | `tools/validate_content.py`; `courselab.check_content` | PASS: **33 courses, 755 lessons, 4,493 questions, 2,547 cards, 201 cases, 0 errors, 0 warnings**; **33 packages, 4,587 supported practice specifications**. |
-| Playwright | Not run locally because no stack was up; remote CI was pending, so no local browser coverage is claimed. |
+| Playwright | Not run locally because no stack was up; remote CI at `2386496` covered it instead: push run [48876566547](https://github.com/dylanstechmann/uniStemCourseSimulators/actions/runs/48876566547) and pull_request run [48876592630](https://github.com/dylanstechmann/uniStemCourseSimulators/actions/runs/48876592630) are both green at `2386496`, including frontend-e2e. |
 | `tools/course_package_digest.py --course-id physics-em` | Unchanged: Version **0.8.0**; **38 files, 660,230 bytes**; archive SHA-256 `302387c2d19548543613028dd22f594cb9a47276d11e09cb8a5baeb88f545f37`; manifest SHA-256 `a11ccb434b5aad4f3b6fc2c01a122b7c0d6a535802b09c7f87ec6514e006297a`. |
+
+PR #8 merged the branch as the actual merge commit `0591dd9d2b0fef5213fc733339c75e056c603f26`, and checkpoint tag `checkpoint/physics-em-driven-rlc-0.8.0-2026-12-11` points to `2386496f068e3f977c0885079170bf1c13b699a5`.
 
 The independent final review returned GO; it found only cosmetic notes (the ASCII comparator dash, a test name mentioning the guide, and handoff exact/root wording), none affecting behavior or evidence. These remain agent-run consistency checks, not independent scientific review.
