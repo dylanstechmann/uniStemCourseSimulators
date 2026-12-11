@@ -316,8 +316,8 @@ def test_connected_physics_reports_deliver_with_ungraded_partial_boundary():
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed"
     scheduled = [lid for w in MANIFEST["duration"]["weeks"] for lid in w["lesson_ids"]]
-    # 0.7.0 adds the week-1 dipole and week-9 LC/RLC readings.
-    assert len(scheduled) == len(set(scheduled)) == 27
+    # 0.7.0 adds the week-1 dipole and week-9 LC/RLC readings; 0.8.0 adds week-13 lesson 26.
+    assert len(scheduled) == len(set(scheduled)) == 28
     repository = ContentRepository(ROOT / "content")
     for number in range(17, 24):
         lesson = repository.lesson("physics-em", f"physics-em-{number}")

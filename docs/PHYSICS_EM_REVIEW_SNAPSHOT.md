@@ -2,11 +2,11 @@
 
 This identifies the public package; a digest does not approve physical interpretation or course depth.
 
-- **Course package:** `physics-em` 0.7.0
-- **Public package archive SHA-256:** `516fb6656179e3801ee70410d5f6e1873146d45dd68dbef35c7b6b51eda1ed0d`
-- **Manifest SHA-256:** `7a386d826aa18f147bf2f46415f70f7e2415e2643c42ca797ade27de65e1c20b`
-- **Archive inventory:** 37 files, 621,815 bytes
-- **Calculated:** 2026-10-27
+- **Course package:** `physics-em` 0.8.0
+- **Public package archive SHA-256:** `302387c2d19548543613028dd22f594cb9a47276d11e09cb8a5baeb88f545f37`
+- **Manifest SHA-256:** `a11ccb434b5aad4f3b6fc2c01a122b7c0d6a535802b09c7f87ec6514e006297a`
+- **Archive inventory:** 38 files, 660,230 bytes
+- **Calculated:** 2026-12-11
 - **Reproduce:** `python tools/course_package_digest.py --course-id physics-em`
 
-A scope crosswalk compares the package with MIT OCW 8.02 Spring 2007 and Open Yale Courses PHYS 201 by session and lecture titles and overviews. Two original readings close the gaps it found in topics both comparators teach: electric dipoles in week 1 and LC oscillation with the undriven series RLC response in week 9, with six objectives, 21 practice items and eight cards. All charges, circuits and values are synthetic. The course remains partial, unreviewed and formative-only; the previous 0.6.0 snapshot is preserved.
+Version 0.8.0 adds one original week-13 reading after the phasor lesson: driven series-RLC steady state, with impedance and phase, frequency limits, resonance as finite Z = R, Q and QV_peak reactive voltages, exact geometric half-power roots and bandwidth, RMS average power, the decaying natural response and ideal-lumped limits. Twelve items and four cards use a new synthetic 0.040 H / 0.25 µF / 50 Ω / 20 V circuit distinct from the optional project guide. Four new comparator records (8.02 sessions 28–29, Chapter 12, Yale Lecture 13) are link-only; the Chapter 12 direct PDF replaces an older hashed URL that now returns 404. Phase is practised in radians because no degree unit exists, and no design or safety claim is made. The package remains partial, unreviewed and formative-only; the [0.7.0 snapshot](PHYSICS_EM_REVIEW_SNAPSHOT-0.7.0.md) is preserved verbatim.

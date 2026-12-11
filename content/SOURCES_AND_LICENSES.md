@@ -251,3 +251,7 @@ The following owner repositories are personal hobby and learning projects. They 
 - [artificial-womb-models](https://github.com/dylanstechmann/artificial-womb-models) — geroscience developmental and artificial-womb evidence context (`geroscience-module-3`).
 
 Linking does not import source rights, establish qualified review, physical validation, clinical translation, endorsement or release authority.
+
+## Physics: E&M 0.8.0 driven series-RLC steady state (2026-12-11)
+
+Physics: E&M 0.8.0 adds one original AI-assisted week-13 reading on the driven series RLC steady state, with a synthetic circuit, twelve practice items and four cards. MIT OCW 8.02 Spring 2007 session 28 summary, session 29 problem-solving note, Chapter 12 AC-circuits notes and Open Yale Courses PHYS 201 Lecture 13 were retrieved and read on 2026-12-11 as link-only scope references. The Chapter 12 direct PDF URL is recorded because the older hashed resource URL returned HTTP 404. No source prose, equation numbering, figure, problem, transcript or dataset was imported. All component values, half-power roots, powers and phases are invented teaching values for one ideal series loop; the lesson is not a design procedure, component specification or safety validation. The frequency and phase conventions are local and stated. Same-agent recomputation does not establish qualified physics review, laboratory competence or measured workload.

@@ -6,33 +6,41 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 
 | Package | Maturity | Lessons | Objectives | Practice items | Cards | Objectives with no assessment mapping | Objectives with no practice item | Objectives linked to no outcome | Course outcomes | Outcomes no lesson objective links to | Outcomes no assessment lists |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| biochemistry | partial | 27 | 75 | 189 | 113 | 0 | 0 | 0 | 5 | 0 | 0 |
-| biomaterials | partial | 15 | 41 | 93 | 52 | 0 | 0 | 0 | 4 | 0 | 0 |
-| bioreactors | partial | 15 | 42 | 98 | 55 | 0 | 0 | 0 | 4 | 0 | 0 |
-| calculus-1 | partial | 15 | 41 | 102 | 52 | 0 | 0 | 0 | 5 | 0 | 0 |
-| calculus-2 | partial | 15 | 41 | 102 | 52 | 0 | 0 | 0 | 5 | 0 | 0 |
-| calculus-3 | partial | 14 | 38 | 100 | 51 | 0 | 0 | 0 | 4 | 0 | 0 |
-| cell-biology | partial | 43 | 69 | 166 | 89 | 0 | 0 | 0 | 4 | 0 | 0 |
-| cellular-biomechanics | partial | 15 | 41 | 95 | 52 | 0 | 0 | 0 | 4 | 0 | 0 |
-| circuits | partial | 15 | 39 | 102 | 52 | 0 | 0 | 0 | 4 | 0 | 0 |
-| differential-equations | partial | 15 | 42 | 104 | 55 | 0 | 0 | 0 | 4 | 0 | 0 |
-| general-chemistry-1 | partial | 14 | 39 | 102 | 54 | 0 | 0 | 0 | 4 | 0 | 0 |
-| general-chemistry-2 | partial | 15 | 41 | 98 | 52 | 0 | 0 | 0 | 4 | 0 | 0 |
-| genetics | partial | 18 | 51 | 96 | 66 | 0 | 0 | 0 | 6 | 0 | 0 |
-| geroscience | partial | 17 | 48 | 79 | 64 | 0 | 0 | 0 | 4 | 0 | 0 |
-| linear-algebra | partial | 14 | 39 | 97 | 52 | 0 | 0 | 0 | 4 | 0 | 0 |
-| organic-chemistry | partial | 17 | 47 | 118 | 60 | 0 | 0 | 0 | 4 | 0 | 0 |
-| physics-em | partial | 16 | 43 | 107 | 56 | 0 | 0 | 0 | 6 | 0 | 0 |
-| physics-mechanics | partial | 15 | 41 | 99 | 52 | 0 | 0 | 0 | 4 | 0 | 0 |
-| physiology | partial | 15 | 42 | 92 | 56 | 0 | 0 | 0 | 4 | 0 | 0 |
-| programming | partial | 16 | 44 | 106 | 56 | 0 | 0 | 0 | 5 | 0 | 0 |
-| robotics | partial | 14 | 38 | 100 | 52 | 0 | 0 | 0 | 4 | 0 | 0 |
-| signals-control | partial | 15 | 41 | 99 | 52 | 0 | 0 | 0 | 4 | 0 | 0 |
-| statics-materials | partial | 15 | 42 | 101 | 56 | 0 | 0 | 0 | 4 | 0 | 0 |
-| statistics | partial | 18 | 49 | 106 | 63 | 0 | 0 | 0 | 8 | 0 | 0 |
-| transport | partial | 16 | 44 | 103 | 56 | 0 | 0 | 0 | 6 | 0 | 0 |
+| agriculture-construction-habitats | partial | 23 | 70 | 138 | 69 | 0 | 0 | 0 | 8 | 0 | 0 |
+| biochemistry | partial | 45 | 97 | 290 | 170 | 0 | 0 | 0 | 6 | 0 | 0 |
+| biomaterials | partial | 22 | 58 | 122 | 73 | 0 | 0 | 0 | 4 | 0 | 0 |
+| bioreactors | partial | 24 | 65 | 132 | 82 | 0 | 0 | 0 | 4 | 0 | 0 |
+| calculus-1 | partial | 23 | 63 | 147 | 79 | 0 | 0 | 0 | 5 | 0 | 0 |
+| calculus-2 | partial | 24 | 63 | 146 | 79 | 0 | 0 | 0 | 5 | 0 | 0 |
+| calculus-3 | partial | 25 | 67 | 161 | 86 | 0 | 0 | 0 | 5 | 0 | 0 |
+| cell-biology | partial | 45 | 69 | 183 | 96 | 0 | 0 | 0 | 4 | 0 | 0 |
+| cell-culture-practice | partial | 8 | 40 | 96 | 32 | 0 | 0 | 0 | 10 | 0 | 0 |
+| cellular-biomechanics | partial | 24 | 64 | 131 | 79 | 0 | 0 | 0 | 7 | 0 | 0 |
+| chemical-engineering-foundations | partial | 8 | 24 | 48 | 24 | 0 | 0 | 0 | 8 | 0 | 0 |
+| chemical-process-design-scale-up | partial | 8 | 24 | 48 | 24 | 0 | 0 | 0 | 8 | 0 | 0 |
+| circuits | partial | 29 | 84 | 158 | 99 | 0 | 0 | 0 | 5 | 0 | 0 |
+| differential-equations | partial | 25 | 68 | 152 | 86 | 0 | 0 | 0 | 4 | 0 | 0 |
+| general-chemistry-1 | partial | 24 | 69 | 160 | 87 | 0 | 0 | 0 | 4 | 0 | 0 |
+| general-chemistry-2 | partial | 23 | 62 | 132 | 77 | 0 | 0 | 0 | 4 | 0 | 0 |
+| genetics | partial | 31 | 91 | 165 | 110 | 0 | 0 | 0 | 8 | 0 | 0 |
+| geroscience | partial | 28 | 81 | 135 | 99 | 0 | 0 | 0 | 4 | 0 | 0 |
+| lab-biosafety | partial | 7 | 24 | 64 | 26 | 0 | 0 | 0 | 4 | 0 | 0 |
+| lab-measurement | partial | 7 | 24 | 64 | 26 | 0 | 0 | 0 | 4 | 0 | 0 |
+| linear-algebra | partial | 22 | 62 | 133 | 79 | 0 | 0 | 0 | 5 | 0 | 0 |
+| materials-engineering-fabrication | partial | 9 | 27 | 54 | 27 | 0 | 0 | 0 | 9 | 0 | 0 |
+| materials-science | partial | 8 | 24 | 48 | 24 | 0 | 0 | 0 | 8 | 0 | 0 |
+| organic-chemistry | partial | 23 | 68 | 155 | 84 | 0 | 0 | 0 | 4 | 0 | 0 |
+| physics-em | partial | 28 | 75 | 177 | 95 | 0 | 0 | 0 | 6 | 0 | 0 |
+| physics-mechanics | partial | 24 | 63 | 143 | 79 | 0 | 0 | 0 | 4 | 0 | 0 |
+| physiology | partial | 28 | 85 | 175 | 103 | 0 | 0 | 0 | 4 | 0 | 0 |
+| programming | partial | 28 | 78 | 145 | 93 | 0 | 0 | 0 | 5 | 0 | 0 |
+| robotics | partial | 25 | 72 | 148 | 87 | 0 | 0 | 0 | 5 | 0 | 0 |
+| signals-control | partial | 26 | 76 | 151 | 89 | 0 | 0 | 0 | 6 | 0 | 0 |
+| statics-materials | partial | 25 | 73 | 159 | 91 | 0 | 0 | 0 | 4 | 0 | 0 |
+| statistics | partial | 31 | 92 | 183 | 108 | 0 | 0 | 0 | 12 | 0 | 0 |
+| transport | partial | 25 | 68 | 150 | 85 | 0 | 0 | 0 | 7 | 0 | 0 |
 
-Totals: 25 packages, 424 lessons, 1118 objectives, 2654 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 114 course outcomes that no lesson objective links to, 0 that no assessment lists.
+Totals: 33 packages, 755 lessons, 2070 objectives, 4493 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 190 course outcomes that no lesson objective links to, 0 that no assessment lists.
 
 Each assessment with items lists the course outcomes its own items assess (item, then its tagged lesson objective,
 then that objective's outcome links), and `tools/validate_content.py` rejects an outcome that none of the

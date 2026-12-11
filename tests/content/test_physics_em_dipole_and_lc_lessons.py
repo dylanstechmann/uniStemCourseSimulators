@@ -191,7 +191,8 @@ def test_crosswalk_records_both_comparators_and_stays_an_unreviewed_title_level_
         "https://oyc.yale.edu/physics/phys-201", "compiled with AI assistance", "not a review by the owner",
         "does not compare lecture content, problem sets, exams or workload",
         "| Electric dipoles | 2 | 2", "| LC oscillation and undriven LRC circuits | 27 | 12",
-        "| Driven LRC circuits, impedance and resonance | 28–29 | 13 (impedance, resonance) |", "Shallow:",
+        "| Driven LRC circuits, impedance and resonance | 28–29 | 13 (impedance, resonance) |",
+        "Covered in 0.8.0; previously shallow",
         "| Diffraction and gratings | — | 18", "Absent by policy",
     )
     for target in ("modules/24-electric-dipoles-fields-torque-energy-and-force.md", "modules/25-lc-oscillation-and-the-undriven-series-rlc-circuit.md"):

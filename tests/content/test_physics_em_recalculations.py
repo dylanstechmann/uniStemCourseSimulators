@@ -350,6 +350,32 @@ def expected_answers():
         damped_frequency=math.pi / damped_half,
         energy_per_cycle=(loop_state(*lc, 25, 9.0, period_25)[0] / (lc[1] * 9.0)) ** 2,
     )
+    # Lesson 26: driven series RLC. Complex impedance and a bisection on |Z|^2
+    # independently reproduce the exact half-power quadratic roots.
+    rlc = (0.040, 2.5e-7, 50.0)
+    w0 = 1 / math.sqrt(rlc[0] * rlc[1])
+    dx = rlc[2] / rlc[0]
+    off = 8000.0
+    z_off = complex(rlc[2], off * rlc[0] - 1 / (off * rlc[1]))
+    def root(w):
+        return abs(complex(rlc[2], w * rlc[0] - 1 / (w * rlc[1]))) - math.sqrt(2) * rlc[2]
+
+    w_low = bisect(root, 7000.0, w0)
+    w_high = bisect(root, w0, 12000.0)
+    assert w_low * w_high == pytest.approx(1 / (rlc[0] * rlc[1]), rel=1e-6)
+    assert w_high - w_low == pytest.approx(dx, rel=1e-6)
+    add(
+        26,
+        resonant_angular_frequency=w0,
+        resonant_frequency_hertz=w0 / (2 * math.pi),
+        quality_factor=math.sqrt(rlc[0] / rlc[1]) / rlc[2],
+        bandwidth=dx,
+        off_resonance_impedance=abs(z_off),
+        off_resonance_peak_current=20.0 / abs(z_off),
+        off_resonance_phase=cmath.phase(z_off),
+        average_resonance_power=20.0**2 / (2 * rlc[2]),
+        resonance_rms_current=20.0 / rlc[2] / math.sqrt(2),
+    )
     _, _, means = lab_data()
     source = 1e6 * (1 / calibrated(means, "ass") - 1)
     time = -0.05 / math.log(1 - calibrated(means, "b05") / calibrated(means, "bss"))
@@ -373,12 +399,41 @@ def test_numeric_key_matches_separate_calculation(item_id, expected):
     allowance = spec["tolerance"] + spec.get("relative_tolerance", 0) * abs(
         spec["answer"]
     )
+    if spec["answer"]:
+        # Allow the half-unit of the third significant figure when the prompt
+        # requests three figures, as the new 0.8.0 keys do.
+        rounding = 0.5 * 10 ** (math.floor(math.log10(abs(spec["answer"]))) - 2)
+        allowance = max(allowance, rounding)
     assert abs(spec["answer"] - expected) <= allowance + 1e-10
+
+
+HALF_POWER_FIELDS = {
+    "physics-em-26:half-power-pair": {
+        "omega_low": 9394.512,
+        "omega_high": 10644.512,
+    }
+}
 
 
 def test_all_numeric_keys_are_recalculated():
     numeric = {q["id"] for q in BANK.values() if q["type"] == "numeric"}
-    assert set(EXPECTED) == numeric and len(numeric) == 96
+    assert set(EXPECTED) == numeric and len(numeric) == 105
+
+
+def test_half_power_data_interpretation_fields_are_recalculated():
+    for item_id, fields in HALF_POWER_FIELDS.items():
+        specs = {field["id"]: field for field in BANK[item_id]["solution_spec"]["field_specs"]}
+        assert set(specs) == set(fields)
+        for field, expected in fields.items():
+            spec = specs[field]
+            assert spec["answer"] == float(f"{expected:.3g}"), (item_id, field)
+            assert abs(spec["answer"] - expected) <= 0.005 * abs(expected), (item_id, field)
+        assert fields["omega_low"] * fields["omega_high"] == pytest.approx(
+            1 / (0.040 * 2.5e-7), rel=1e-6
+        )
+        assert fields["omega_high"] - fields["omega_low"] == pytest.approx(
+            50 / 0.040, rel=1e-9
+        )
 
 
 def test_field_source_lesson_statements_match_numerical_biot_savart():

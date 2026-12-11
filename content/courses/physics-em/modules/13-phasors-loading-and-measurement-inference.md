@@ -48,6 +48,10 @@ Build parallel input admittance, add the series source drop and solve H=1/(1.1+j
 
 Do not treat impedance magnitudes as signed real resistances when adding branches. Do not confuse angular frequency with cycles per second, peak with RMS or reactive exchange with net dissipation. A calibrated loaded signal is still loaded; a fitted pole alone does not establish a unique biological mechanism.
 
+## Next: driven resonance
+
+The [driven series-RLC steady-state lesson](26-driven-series-rlc-steady-state.md) applies this phasor convention to a series loop and develops resonance, the quality factor, the exact half-power bandwidth, reactive voltages and RMS average power. It also separates the long-time driven response from the decaying natural response.
+
 ## Limits of this lesson
 
 All source, input and reporting values are synthetic. Linear steady-state and lumped-element models supply no real digitizer specification, patient connection or validated electrode transfer. Written inference and phasor drawings are not automatically graded. Original instruction has substantial AI assistance. Qualified review and measured workload remain absent; the package stays partial, unreviewed and formative-only.

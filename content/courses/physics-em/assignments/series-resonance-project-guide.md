@@ -3,7 +3,7 @@
 **Status:** open, optional and ungraded. Six milestone self-checks in the Case studio save responses privately; nothing is submitted, collected or scored. The separate inactive project draft and its proposed review rubric remain unreviewed and are not served to learners.
 **Introduced in:** course package version 0.5.0.
 **Suggested time (unvalidated author estimate):** 2–4 hours across weeks 13 and 14.
-**Prerequisite lessons:** [Phasors, loading and measurement inference](../modules/13-phasors-loading-and-measurement-inference.md), [Capacitance, dielectrics and energy boundaries](../modules/08-capacitance-dielectrics-and-energy-boundaries.md) and [Kirchhoff balances, Thevenin models and source loading](../modules/09-kirchhoff-thevenin-and-source-loading.md).
+**Prerequisite lessons:** [Phasors, loading and measurement inference](../modules/13-phasors-loading-and-measurement-inference.md), [Driven series RLC steady state: impedance, resonance, bandwidth and power](../modules/26-driven-series-rlc-steady-state.md), [Capacitance, dielectrics and energy boundaries](../modules/08-capacitance-dielectrics-and-energy-boundaries.md) and [Kirchhoff balances, Thevenin models and source loading](../modules/09-kirchhoff-thevenin-and-source-loading.md).
 
 ## Purpose
 

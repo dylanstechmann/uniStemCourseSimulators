@@ -7,7 +7,7 @@
   "domain": "Physics",
   "level": "Year 1",
   "maturity": "partial",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "license": "MIT OR CC-BY-4.0",
   "content_origin": {
     "kind": "legacy-prototype",
@@ -20,7 +20,8 @@
       "Expanded the week-8 magnetic-forces and induction reading with cross-product force direction, magnetic flux, Faraday emf magnitude, Lenz-law direction and circuit limits; clarified objectives and mapped them to outcome 3.",
       "Expanded the week-12 electrode and impedance reading with bounded interface models, resistance-divider loading, differential measurement, and careful interpretation of baseline drift; clarified objectives and mapped them to outcome 4.",
       "Added original two-source electromagnetic-wave interference instruction and formative practice in the existing week-11 wave block. MIT OCW 8.02 Spring 2007 class topics and interference problem-solving note are link-only scope references; antenna radiation generation and diffraction remain outside this bounded addition.",
-      "Added original electric-dipole and LC/undriven-RLC readings with formative practice in the existing weeks 1 and 9. MIT OCW 8.02 Spring 2007 class topics and Open Yale Courses PHYS 201 lecture pages are link-only scope comparators recorded in a new scope crosswalk; no source text, figure or problem is imported."
+      "Added original electric-dipole and LC/undriven-RLC readings with formative practice in the existing weeks 1 and 9. MIT OCW 8.02 Spring 2007 class topics and Open Yale Courses PHYS 201 lecture pages are link-only scope comparators recorded in a new scope crosswalk; no source text, figure or problem is imported.",
+      "0.8.0 adds an original driven series-RLC steady-state reading in week 13 with 12 practice items and four retrieval cards, plus four link-only comparator records and a forward link from lessons 13 and 25."
     ]
   },
   "prerequisites": {
@@ -647,11 +648,35 @@
       "course_outcome_ids": [
         "physics-em-outcome-2"
       ]
+    },
+    {
+      "id": "physics-em-26-objective-1",
+      "description": "Calculate series RLC impedance, peak current and phase from stated R, L, C and a prescribed sinusoidal drive, and interpret current lead versus lag.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "physics-em-outcome-2"
+      ]
+    },
+    {
+      "id": "physics-em-26-objective-2",
+      "description": "Relate resonance and quality factor to current maximum, reactive voltages and the exact half-power bandwidth.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "physics-em-outcome-2"
+      ]
+    },
+    {
+      "id": "physics-em-26-objective-3",
+      "description": "Compute average power with RMS values and explain driven steady state, natural-response decay and ideal lumped-element limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "physics-em-outcome-2"
+      ]
     }
   ],
   "duration": {
     "instructional_weeks": 14,
-    "equivalent_structure": "Proposed 14-week undergraduate scope only. Week 1 groups three related electrostatics readings, ending with electric dipoles; week 8 pairs magnetic vectors with field sources and magnetic dipoles; week 9 adds LC oscillation and the undriven RLC response after inductor energy and coupled coils; week 11 combines original displacement-current, Ampere-Maxwell, ideal plane-wave energy and two-source interference instruction after magnetic induction. The 21 topic readings, four connected reports and the synthetic-data lab use public ungraded practice. Antenna radiation generation and diffraction remain outside this package; the RLC portfolio remains inactive, there are no graded homework sets or exams, and workload is unmeasured. This schedule is not evidence of semester equivalence.",
+    "equivalent_structure": "Proposed 14-week undergraduate scope only. Week 1 groups three related electrostatics readings, ending with electric dipoles; week 8 pairs magnetic vectors with field sources and magnetic dipoles; week 9 adds LC oscillation and the undriven RLC response after inductor energy and coupled coils; week 11 combines original displacement-current, Ampere-Maxwell, ideal plane-wave energy and two-source interference instruction after magnetic induction; week 13 pairs phasors with the driven steady-state RLC response. The 22 topic readings, four connected reports and the synthetic-data lab use public ungraded practice. Antenna radiation generation and diffraction remain outside this package; the RLC portfolio remains inactive, there are no graded homework sets or exams, and workload is unmeasured. This schedule is not evidence of semester equivalence.",
     "weeks": [
       {
         "week": 1,
@@ -795,14 +820,16 @@
       },
       {
         "week": 13,
-        "title": "Phasors, loading and measurement inference; optional series-resonance project",
+        "title": "Phasors, driven series-RLC steady state and measurement inference; optional series-resonance project",
         "lesson_ids": [
           "physics-em-13",
+          "physics-em-26",
           "physics-em-project-guide",
           "physics-em-22"
         ],
         "assessment_ids": [
           "physics-em-13-practice",
+          "physics-em-26-practice",
           "physics-em-project-rehearsal-practice",
           "physics-em-22-practice"
         ]
@@ -1398,6 +1425,52 @@
             "physics-em-13-card-2",
             "physics-em-13-card-3",
             "physics-em-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "physics-em-module-26",
+      "title": "Driven series RLC steady state: impedance, resonance, bandwidth and power",
+      "source_ids": [
+        "em-semester-calendar",
+        "em-semester-syllabus",
+        "em-yale-phys201",
+        "em-802-session-28-summary",
+        "em-802-session-29-solving",
+        "em-802-chapter-12-ac-circuits",
+        "em-yale-phys201-lecture-13"
+      ],
+      "lessons": [
+        {
+          "id": "physics-em-26",
+          "title": "Driven series RLC steady state: impedance, resonance, bandwidth and power",
+          "reading": "modules/26-driven-series-rlc-steady-state.md",
+          "objectives": [
+            "physics-em-26-objective-1",
+            "physics-em-26-objective-2",
+            "physics-em-26-objective-3"
+          ],
+          "worked_example": "A synthetic series loop with L = 0.040 H, C = 2.5 × 10⁻⁷ F, R = 50 Ω and V_peak = 20 V has ω₀ = 1.00 × 10⁴ rad/s, Q = 8.00 and Δω = 1.25 × 10³ rad/s. At 8000 rad/s, X = −180 Ω, |Z| = 187 Ω, I_peak = 0.107 A and φ = −1.30 rad. At resonance I_peak = 0.400 A, I_rms = 0.283 A, P_avg = 4.00 W and each reactive peak voltage is 160 V; the half-power roots are 9.39 × 10³ and 1.06 × 10⁴ rad/s at three significant figures; the product ω₀² and difference R/L use the unrounded roots.",
+          "question_ids": [
+            "physics-em-26:resonant-angular-frequency",
+            "physics-em-26:resonant-frequency-hertz",
+            "physics-em-26:quality-factor",
+            "physics-em-26:bandwidth",
+            "physics-em-26:half-power-pair",
+            "physics-em-26:off-resonance-impedance",
+            "physics-em-26:off-resonance-peak-current",
+            "physics-em-26:off-resonance-phase",
+            "physics-em-26:average-resonance-power",
+            "physics-em-26:resonance-rms-current",
+            "physics-em-26:resonance-condition",
+            "physics-em-26:driven-limits-claims"
+          ],
+          "card_ids": [
+            "physics-em-26-card-1",
+            "physics-em-26-card-2",
+            "physics-em-26-card-3",
+            "physics-em-26-card-4"
           ]
         }
       ]
@@ -2402,6 +2475,35 @@
         "physics-em-25:switching-claims"
       ],
       "points": 12
+    },
+    {
+      "id": "physics-em-26-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Driven series RLC steady state practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "physics-em-26-objective-1",
+        "physics-em-26-objective-2",
+        "physics-em-26-objective-3",
+        "physics-em-outcome-2"
+      ],
+      "question_ids": [
+        "physics-em-26:resonant-angular-frequency",
+        "physics-em-26:resonant-frequency-hertz",
+        "physics-em-26:quality-factor",
+        "physics-em-26:bandwidth",
+        "physics-em-26:half-power-pair",
+        "physics-em-26:off-resonance-impedance",
+        "physics-em-26:off-resonance-peak-current",
+        "physics-em-26:off-resonance-phase",
+        "physics-em-26:average-resonance-power",
+        "physics-em-26:resonance-rms-current",
+        "physics-em-26:resonance-condition",
+        "physics-em-26:driven-limits-claims"
+      ],
+      "points": 14
     }
   ],
   "grading_policy": {
@@ -2516,11 +2618,16 @@
       "version": "0.7.0",
       "date": "2026-10-27",
       "summary": "Compared the course with a second university comparator, Open Yale Courses PHYS 201, alongside MIT OCW 8.02 Spring 2007, in a new scope crosswalk that records covered, shallow, absent and deferred topics. Two topics both comparators teach were absent and now have original readings: electric dipoles (superposed field and potential, far-field forms, torque, energy and the force in a nonuniform field), grouped in week 1, and LC oscillation with the undriven series RLC response (energy exchange, damping regimes, quality factor and energy per period), grouped in week 9. Added six objectives, 21 practice items and eight retrieval cards. Driven resonance is still taught only in the optional project guide, and diffraction, antenna radiation and magnetic materials remain deferred. The course remains partial, unreviewed and formative-only."
+    },
+    {
+      "version": "0.8.0",
+      "date": "2026-12-11",
+      "summary": "Added an original week-13 reading on the driven series RLC steady state: impedance and phase, low/high limits, resonance as Z = R, Q and reactive voltages, exact half-power roots and bandwidth, RMS average power, long-time driven response versus the decaying natural response, and ideal-lumped limits, with 12 practice items and four cards. Four comparator records are link-only and lessons 13 and 25 now forward-link lesson 26. The package remains partial, unreviewed and formative-only."
     }
   ],
   "limitations": [
-    "Twenty-one topic readings and four connected reports accompany one synthetic data lab and the optional project guide; this is not a full university semester.",
-    "The proposed 14-week sequence is unmeasured and unreviewed; its opening electrostatics block combines three related readings ending with electric dipoles, week 8 pairs magnetic vectors with field sources and magnetic dipoles, and week 9 groups three induction and LC/RLC readings. Graded homework, exams and a full laboratory sequence remain absent; the new RLC portfolio is inactive and ungraded.",
+    "Twenty-two topic readings and four connected reports accompany one synthetic data lab and the optional project guide; this is not a full university semester.",
+    "The proposed 14-week sequence is unmeasured and unreviewed; its opening electrostatics block combines three related readings ending with electric dipoles, week 8 pairs magnetic vectors with field sources and magnetic dipoles, and week 9 groups three induction and LC/RLC readings and week 13 pairs the phasor reading with the driven steady-state reading. Graded homework, exams and a full laboratory sequence remain absent; the new RLC portfolio is inactive and ungraded.",
     "New worked systems and parameters are synthetic; selected electrostatic, lumped-element and prescribed-field models provide no real apparatus or human-subject procedure.",
     "Public keys and feedback remain formative authoring specifications; practice points are not course grades.",
     "Subject-matter, accessibility and workload review remain outstanding; the original text circuit map has a verbal description but no assistive-technology review.",
@@ -2529,11 +2636,13 @@
     "The series-resonance project is optional and ungraded. Its six milestones are Case studio self-checks whose private drafts are never submitted or scored; the rehearsal practice uses a separate synthetic circuit, and no software check evaluates a learner's derivation or written interpretation. Milestone weeks are planning suggestions, not measured workload or deadlines.",
     "Three selected foundations and four connected open reports deepen continuous nonuniform charge/boundaries/energy, mutual coupling and mechanical induction power, source generation from an ideal infinite sheet, conducting reflection and standing-field storage/transport. Four reports do not reproduce the source course’s TEAL experimental/group format or complete assessment depth. Workload and qualified review remain open.",
     "All new geometries, circuits and waves are prescribed synthetic mathematical models, not tissue fields, finite antenna designs, exposure limits or equipment validation. The infinite sheet has finite power per area, not finite total antenna power. Grounded and isolated boundaries, signed source work and stored/transported energy require separate ledgers. Code, diagrams, derivations, plots and reports are retained locally and ungraded; finite-end/antenna/diffraction, lossy materials and nonlinear cores remain deferred.",
-    "Of the 159 numerical answers, 15 require units, 63 check significant figures and 0 check dimensions. New continuous checkpoint quantities request three significant figures; written arguments are not automatically evaluated.",
-    "The scope crosswalk compares the comparators' public session and lecture titles and overviews with the local readings, not their lectures, problem sets or exams. Driven resonance is taught only in the optional project guide; diffraction, finite antennas and magnetic materials remain deferred."
+    "Of the 170 numerical answers, 26 require units, 74 check significant figures and 0 check dimensions. New continuous checkpoint quantities request three significant figures; written arguments are not automatically evaluated.",
+    "The scope crosswalk compares the comparators' public session and lecture titles and overviews with the local readings, not their lectures, problem sets or exams. The driven steady-state reading uses one ideal series topology and ideal lumped elements; diffraction, finite antennas and magnetic materials remain deferred.",
+    "The driven RLC model is ideal and does not establish component ratings, real inductor loss, parasitic effects, hardware design, breadboard practice or equipment safety. Q is a circuit sharpness measure, not charge, and the half-power roots are geometric, not arithmetic. No degree unit exists in the bank, so phase is practised in radians."
   ],
   "intentionally_omitted": [
-    "Graded assessments, a complete laboratory sequence, an active graded project, measured workload and qualified human review remain outstanding."
+    "Graded assessments, a complete laboratory sequence, an active graded project, measured workload and qualified human review remain outstanding.",
+    "Component selection and design procedure, real RLC measurement, degree-based phase entry and software plotting of resonance curves are deferred."
   ],
   "learner_resources": [
     "labs/loading-reports.csv"

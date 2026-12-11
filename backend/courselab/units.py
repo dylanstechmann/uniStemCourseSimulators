@@ -1,8 +1,11 @@
 """Small, explicit unit-conversion grammar for deterministic practice grading.
 
 This is deliberately not a general unit package. Unknown or affine units fail
-closed so the grader never guesses about a scientific quantity. A few
-contextual labels are accepted only as exact, non-composable symbols.
+closed so the grader never guesses about a scientific quantity. Explicit
+contextual labels such as pH and pp are accepted only as exact, non-composable
+symbols. Angular frequency is detected after ordinary parsing: any rad-bearing
+expression with time dimension -1 is labelled angular-frequency, while Hz stays
+a plain s^-1 expression, so rad/s and Hz do not interchange.
 """
 
 import re
@@ -193,6 +196,9 @@ class _Parser:
         return result
 
 
+_ANGULAR_FREQUENCY_DIMENSIONS = _dims(time=-1)
+
+
 def parse_unit(value: str | None) -> Unit:
     """Parse a supported multiplicative unit expression; empty means dimensionless."""
     if value is None or not value.strip():
@@ -201,6 +207,12 @@ def parse_unit(value: str | None) -> Unit:
     result = parser.expression()
     if parser.peek() is not None:
         raise UnitParseError("Unexpected token in unit expression")
+    if (
+        result.context is None
+        and result.dimensions == _ANGULAR_FREQUENCY_DIMENSIONS
+        and "rad" in parser.tokens
+    ):
+        result = Unit(result.scale, result.dimensions, context="angular-frequency")
     return result
 
 
