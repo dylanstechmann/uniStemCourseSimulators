@@ -38,13 +38,20 @@ describe("MarkdownReader content boundary", () => {
         }
       </MarkdownReader>,
     );
-    const table = screen.getByRole("table");
+    const region = screen.getByRole("region", { name: "Data table" });
+    expect(region).toHaveAttribute("tabindex", "0");
+    const table = within(region).getByRole("table");
     expect(
       within(table)
         .getAllByRole("columnheader")
         .map((cell) => cell.textContent),
     ).toEqual(["Hypothesis", "P(unaffected | genotype)"]);
     expect(within(table).getAllByRole("row")).toHaveLength(3);
+    expect(
+      within(table)
+        .getAllByRole("rowheader")
+        .map((cell) => cell.textContent),
+    ).toEqual(["D/d", "d/d"]);
     expect(
       within(table).getByRole("cell", { name: "0.10" }),
     ).toBeInTheDocument();

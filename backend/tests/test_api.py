@@ -501,6 +501,8 @@ def test_data_interpretation_api_hides_specs_and_persists_component_scores(enrol
     assert question["type"] == "data_interpretation"
     assert [field["id"] for field in question["response_fields"]] == ["difference", "interpretation"]
     assert question["response_fields"][0]["unit"] == "μM"
+    assert question["response_fields"][0]["significant_figures"] == 2
+    assert question["response_fields"][1]["significant_figures"] is None
     forbidden_keys(question)
 
     correct = submit(enrolled, question="data", response={"difference": "4.0 μM", "interpretation": "0"})
@@ -801,7 +803,9 @@ def test_content_path_escape_rejected(client, content_root):
     item = json.loads(path.read_text())
     item["modules"][0]["lessons"][0]["reading"] = "../../../../private.txt"
     path.write_text(json.dumps(item))
-    assert client.get("/api/v1/courses/test-course/lessons/lesson-one").status_code == 503
+    response = client.get("/api/v1/courses/test-course/lessons/lesson-one")
+    assert response.status_code == 503
+    assert response.json()["detail"].startswith("Invalid server content package: ")
 
 
 def test_no_attempt_edit_endpoint(enrolled):

@@ -927,8 +927,35 @@ def validate_course(
                                 question["id"],
                                 f"Data-interpretation choice field {field['id']} has an answer outside its option array.",
                             )
+                        if "significant_figures" in field:
+                            report.error(
+                                "answer-spec",
+                                question["id"],
+                                f"Data-interpretation choice field {field['id']} must not declare significant figures.",
+                            )
                     if field.get("type") == "numeric":
                         check_text(field.get("prompt", ""), f"{question['id']}/{field['id']}", report, minimum_words=5)
+                        if field.get("unit") != spec.get("unit"):
+                            report.error(
+                                "answer-spec",
+                                question["id"],
+                                f"Data-interpretation numeric field {field['id']} must declare the answer-spec unit.",
+                            )
+                        if (
+                            "significant_figures" in field
+                            and field.get("significant_figures") != spec.get("significant_figures")
+                        ):
+                            report.error(
+                                "answer-spec",
+                                question["id"],
+                                f"Data-interpretation numeric field {field['id']} must match the answer-spec significant figures.",
+                            )
+                        if spec.get("unit_required") is True and not spec.get("unit"):
+                            report.error(
+                                "answer-spec",
+                                question["id"],
+                                f"Data-interpretation numeric field {field['id']} requires a nonempty unit.",
+                            )
                 field_points = sum(
                     field.get("points", 0)
                     for field in fields

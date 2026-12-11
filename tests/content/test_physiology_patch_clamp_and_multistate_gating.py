@@ -73,15 +73,17 @@ EXPECTED_OBJECTIVES = {
     "model-evidence": 4,
 }
 TABLE_ROWS = {
-    "Cell-attached": ("Extracellular", "Cytoplasmic", "Yes; the cell stays intact"),
+    "Cell-attached": ("Extracellular", "Extracellular", "Yes; the cell stays intact"),
     "Whole-cell": ("Extracellular", "Intracellular after rupture", "No; pipette solution dialyzes the cell"),
     "Inside-out": ("Cytoplasmic", "Extracellular", "No; the bath becomes the cytoplasmic side"),
-    "Outside-out": ("Extracellular", "Cytoplasmic", "Partly; pipette interior remains cytoplasmic"),
+    "Outside-out": ("Extracellular", "Cytoplasmic", "No; the pipette interior is the cytoplasmic side"),
     "Perforated-patch": ("Extracellular", "Cytoplasmic via pores", "Yes, largely"),
 }
 
 
 def shown(value: float) -> str:
+    if value == 0:
+        return f"{0:.3f}"
     if abs(value) >= 100:
         return f"{value:.2e}"
     return f"{value:.{max(0, 2 - math.floor(math.log10(abs(value))))}f}"
@@ -131,6 +133,44 @@ def test_practice_points_equal_the_sum_of_item_points():
     practice = next(a for a in MANIFEST["assessments"] if a["id"] == f"{LESSON}-practice")
     assert sum(BANK[qid]["points"] for qid in QUESTIONS) == 15
     assert practice["points"] == sum(BANK[qid]["points"] for qid in QUESTIONS)
+
+
+@pytest.mark.parametrize(("source_id", "anchor", "url", "title"), [
+    (
+        "neher-sakmann-1976-single-channel-currents",
+        "[Neher & Sakmann 1976]",
+        "https://doi.org/10.1038/260799a0",
+        "Single-channel currents recorded from membrane of denervated frog muscle fibres",
+    ),
+    (
+        "hamill-et-al-1981-patch-clamp-techniques",
+        "[Hamill et al. 1981]",
+        "https://doi.org/10.1007/BF00656997",
+        "Improved patch-clamp techniques for high-resolution current recording from cells and cell-free membrane patches",
+    ),
+    (
+        "armstrong-bezanilla-1974-gating-charge",
+        "[Armstrong & Bezanilla 1974]",
+        "https://doi.org/10.1085/jgp.63.5.533",
+        "Charge movement associated with the opening and closing of the activation gates of the Na channels",
+    ),
+    (
+        "colquhoun-hawkes-1982-burst-kinetics",
+        "[Colquhoun & Hawkes 1982]",
+        "https://doi.org/10.1098/rstb.1982.0156",
+        "On the stochastic properties of bursts of single ion channel openings and of clusters of bursts",
+    ),
+    (
+        "bezanilla-2000-voltage-sensor",
+        "[Bezanilla 2000]",
+        "https://doi.org/10.1152/physrev.2000.80.2.555",
+        "The voltage sensor in voltage-dependent ion channels",
+    ),
+])
+def test_reading_links_the_five_papers_inline(source_id, anchor, url, title):
+    assert f"{anchor}({url})" in READING
+    assert REGISTRY[source_id]["url"] == url
+    assert REGISTRY[source_id]["title"] == title
 
 
 def test_reading_floor_and_required_concepts():
@@ -243,6 +283,31 @@ def test_clamp_field_units_and_significant_figures_are_declared_and_enforced():
         assert not grade(item, AttemptRequest(response=wrong_unit)).correct, field
 
 
+def test_key_prompts_solutions_and_worked_example_are_pinned():
+    assert "Compute the clamp time constant, the signed I_m R_s voltage drop and the actual membrane potential at the peak. Report exactly three significant figures for each field." in BANK[f"{LESSON}:clamp-fidelity"]["prompt"]
+    assert "A patch has a 2.0 GΩ seal with 60 mV across it. What leak current flows? Enter the value and unit to three significant figures." in BANK[f"{LESSON}:seal-leak"]["prompt"]
+    assert "A two-state gate opens at α = 0.40 ms⁻¹ and closes at β = 0.60 ms⁻¹. What is its steady open fraction? Enter the value as a fraction, with the unit word `fraction`, to three significant figures." in BANK[f"{LESSON}:two-state-open"]["prompt"]
+    assert "For the chain C1 ⇌ C2 ⇌ O with forward rates 2.0 and 3.0 s⁻¹ and reverse rates 1.0 and 1.0 s⁻¹, what is the steady P_open? Enter the value as a fraction, with the unit word `fraction`, to three significant figures." in BANK[f"{LESSON}:three-state-open"]["prompt"]
+    assert "With ionic current blocked and the linear capacitive transient subtracted, what does the integral of the remaining current transient measure?" in BANK[f"{LESSON}:gating-charge"]["prompt"]
+    assert "τ = 12 MΩ × 40 pF = 0.480 ms. I_m R_s = −800 pA × 12 MΩ = −9.60 mV, so V_m = −100 − (−9.60) = −90.4 mV." in BANK[f"{LESSON}:clamp-fidelity"]["feedback"]["solution"]
+    assert "I = V/R_seal = 60 mV / 2.0 GΩ = 60 × 10⁻³ V / 2.0 × 10⁹ Ω = 30.0 pA." in BANK[f"{LESSON}:seal-leak"]["feedback"]["solution"]
+    assert "P_open = α/(α + β) = 0.40/1.00 = 0.400 fraction." in BANK[f"{LESSON}:two-state-open"]["feedback"]["solution"]
+    assert "C2 = 2 C1 and O = 3 C2 = 6 C1, so the parts are 1:2:6 and P_open = 6/9 = 0.667 fraction." in BANK[f"{LESSON}:three-state-open"]["feedback"]["solution"]
+    assert "The integral Q = ∫I_g dt is the gating charge moved by the voltage sensors." in BANK[f"{LESSON}:gating-charge"]["feedback"]["solution"]
+    assert "**Step 1.** τ = R_s C_m = 12 × 10⁶ Ω × 40 × 10⁻¹² F = 4.80 × 10⁻⁴ s = **0.480 ms**." in READING
+
+
+def test_clamp_field_wrong_precision_inside_tolerance_is_reported():
+    item = BANK[f"{LESSON}:clamp-fidelity"]
+    response = {"tau_ms": "0.480 ms", "ir_drop_mv": "-9.60 mV", "vm_mv": "-90.4 mV"}
+    assert grade(item, AttemptRequest(response=response)).correct
+    for field, wrong in (("tau_ms", "0.4800 ms"), ("ir_drop_mv", "-9.600 mV"), ("vm_mv", "-90.40 mV")):
+        result = grade(item, AttemptRequest(response={**response, field: wrong}))
+        assert not result.correct, field
+        component = next(item for item in result.feedback.components if item.field_id == field)
+        assert component.diagnosis == "significant_figures_mistake", field
+
+
 def test_all_nine_numeric_specs_require_three_significant_figures():
     numeric_specs = [
         BANK[f"{LESSON}:{slug}"]["solution_spec"] for slug in DIRECT
@@ -251,6 +316,32 @@ def test_all_nine_numeric_specs_require_three_significant_figures():
     assert len(numeric_specs) == 9
     assert all(spec["significant_figures"] == 3 for spec in numeric_specs)
     assert all(field["significant_figures"] == 3 for field in response_fields)
+
+
+PRECISION_SOLUTIONS = {
+    "physiology-project:rehearsal-1": ["72.0", "36.0"],
+    "physiology-project:rehearsal-2": ["72.0", "36.0", "2.88", "1.44", "0.500"],
+    "physiology-project:rehearsal-3": ["108", "0.540", "1.50"],
+    "physiology-project:rehearsal-4": ["216", "36.0", "2.50"],
+    "physiology-17:depth-1": ["10.0", "0.0250", "0.00250"],
+    "physiology-17:depth-2": ["0.800", "31.2"],
+    "physiology-17:depth-3": ["4.00", "6.25", "0.0250"],
+    "physiology-18:depth-1": ["0.100", "−0.100"],
+    "physiology-18:depth-3": ["0.200", "−0.0500"],
+    "physiology-21:depth-2": ["7.50", "0.200", "3.50", "5.90 × 10²"],
+    "physiology-22:depth-1": ["10.8", "0.0270", "0.00250", "1.80", "15.0"],
+    "physiology-22:depth-2": ["9.00", "3.00", "0.0270", "0.0540"],
+    "physiology-23:depth-1": ["0.100", "−0.200", "−0.750", "0.968", "0.150"],
+    "physiology-23:depth-2": ["0.200", "−0.100", "0.0667", "−0.233"],
+    "physiology-26:clamp-fidelity": ["0.480", "−9.60", "−90.4"],
+}
+
+@pytest.mark.parametrize(("question_id", "keys"), PRECISION_SOLUTIONS.items())
+def test_feedback_solutions_show_authored_precision(question_id, keys):
+    solution = BANK[question_id]["feedback"]["solution"]
+    for key in keys:
+        searchable = re.sub(r"(?<=\d)\.(?=\s|$)", " ", solution)
+        assert re.search(rf"(?<![\d.]){re.escape(key)}(?![\d.])", searchable), (question_id, key)
 
 
 def test_macroscopic_current_requires_scientific_notation_at_three_figures():
@@ -326,7 +417,7 @@ def test_objective_ids_map_to_the_intended_objective():
 
 def test_source_map_registry_and_licence_are_link_only():
     mapped = next(m for m in SOURCE_MAP["modules"] if m["module_id"] == "physiology-module-26")
-    assert mapped["relationship"] == "original-instruction-with-link-only-scope-comparators-and-scientific-references"
+    assert mapped["relationship"] == "original-instruction-with-explicitly-synthetic-data-and-link-only-scientific-references"
     assert mapped["original_content"] and mapped["license"] == "CC-BY-4.0" and mapped["modifications"]
     expected = {
         "mit-6-021j-cells-tissues-2004-readings",
@@ -364,7 +455,7 @@ def test_version_counts_and_no_clinical_advice():
     assert len(BANK) == 175
     assert "gives no medical advice" in READING or "treatment recommendation" in READING
     assert "synthetic" in READING and "clinical measurement" in READING
-    assert re.search(r"no value is claimed for a person", READING)
+    assert re.search(r"no value claimed for a person", READING)
 
 
 def test_limitation_inventory_and_omissions_updated():
@@ -372,17 +463,54 @@ def test_limitation_inventory_and_omissions_updated():
     assert "177 numerical answers" in inventory and "45 require units" in inventory
     assert "96 check significant figures" in inventory and "0 check dimensions" in inventory
     assert any("patch-clamp" in x.lower() for x in MANIFEST["limitations"])
+    assert any("written topology-selection reasoning" in x for x in MANIFEST["limitations"])
     assert any("dwell" in x.lower() for x in MANIFEST["intentionally_omitted"])
 
-def test_e2e_lesson_26_check_block_pins_units_and_metadata():
+
+def e2e_check_block(spec: str, question: str) -> str:
+    marker = spec.index(question)
+    search_end = marker
+    while True:
+        start = spec.rindex("{", 0, search_end)
+        depth = 0
+        quote = None
+        escaped = False
+        for index in range(start, len(spec)):
+            character = spec[index]
+            if quote is not None:
+                if escaped:
+                    escaped = False
+                elif character == "\\":
+                    escaped = True
+                elif character == quote:
+                    quote = None
+                continue
+            if character in "\"'`":
+                quote = character
+            elif character == "{":
+                depth += 1
+            elif character == "}":
+                depth -= 1
+                if depth == 0:
+                    if start <= marker <= index:
+                        return spec[start:index + 1]
+                    break
+        else:
+            raise AssertionError("unterminated E2E check block")
+        search_end = start
+
+
+def test_e2e_lesson_26_check_blocks_pin_units_and_metadata():
     spec = (ROOT / "frontend/e2e/course-projects.spec.ts").read_text(encoding="utf-8")
-    question = 'question: "physiology-26:clamp-fidelity"'
-    start = spec.rindex("number: 26", 0, spec.index(question))
-    end = spec.index("\n    },", start)
-    block = spec[start:end]
-    assert 'tau_ms: "0.480 ms"' in block
-    assert 'ir_drop_mv: "-9.60 mV"' in block
-    assert 'vm_mv: "-90.4 mV"' in block
-    assert question in block
-    assert "questions: 12" in block
-    assert "points: 3" in block
+    clamp = e2e_check_block(spec, 'question: "physiology-26:clamp-fidelity"')
+    assert "number: 26" in clamp
+    assert 'tau_ms: "0.480 ms"' in clamp
+    assert 'ir_drop_mv: "−9.60 mV"' in clamp
+    assert 'vm_mv: "−90.4 mV"' in clamp
+    assert "questions: 12" in clamp
+    assert "points: 3" in clamp
+    seal = e2e_check_block(spec, 'question: "physiology-26:seal-leak"')
+    assert "number: 26" in seal
+    assert 'value: "3.00e1"' in seal
+    assert 'unit: "pA"' in seal
+    assert "points: 1" in seal

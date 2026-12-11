@@ -104,7 +104,7 @@ def content_root(tmp_path):
         {"id": "data", "type": "data_interpretation", "prompt": "Compare the two group summaries and select the strongest conclusion supported by the data.",
          "visibility": "public-practice-authoring", "points": 2, "objective_ids": ["data-objective"],
          "response_fields": [
-             {"id": "difference", "type": "numeric", "prompt": "Calculate the treatment minus vehicle sample mean.", "unit": "μM", "points": 1},
+             {"id": "difference", "type": "numeric", "prompt": "Calculate the treatment minus vehicle sample mean.", "unit": "μM", "points": 1, "significant_figures": 2},
              {"id": "interpretation", "type": "single_choice", "prompt": "Choose the strongest supported conclusion.",
               "options": ["The sample means differ by 4.0 μM; the summary alone does not establish causation or uncertainty.", "The treatment caused every replicate to increase."], "points": 1}],
          "solution_spec": {"field_specs": [

@@ -3,7 +3,13 @@ import base64
 import pytest
 from pydantic import ValidationError
 
-from courselab.grading import GradingUnavailable, count_significant_figures, grade, question_spec_digest
+from courselab.grading import (
+    GradingUnavailable,
+    _normalize_numeric_text,
+    count_significant_figures,
+    grade,
+    question_spec_digest,
+)
 from courselab.schemas import AttemptRequest
 
 
@@ -96,6 +102,98 @@ def test_significant_figure_requirement_is_checked_after_numeric_tolerance(respo
     assert result.correct is correct
     assert result.score == (1 if correct else 0)
     assert result.feedback.diagnosis == diagnosis
+
+
+def power_item():
+    return {"type": "numeric", "points": 1,
+            "solution_spec": {"answer": -140.0, "unit": "pA", "tolerance": 0.51,
+                              "relative_tolerance": 0, "unit_required": True,
+                              "significant_figures": 3},
+            "feedback": {"hint": "Keep the population current.", "solution": "Do not expose"}}
+
+
+@pytest.mark.parametrize("response", [
+    "−1.40 × 10² pA",
+    "−1.40\u00a0×\u00a010² pA",
+    "-1.40 ×10² pA",
+    "-1.40x10^2 pA",
+    "-1.40X10**2 pA",
+    "-1.40*10^2 pA",
+    "-1.40·10² pA",
+    "-1.40⋅10^2 pA",
+    "-1.40 10² pA",
+    "-1.40 10^2 pA",
+    "1.40 × 10² pA".replace("1.40", "-1.40"),
+    "-140. pA",
+])
+def test_typographic_minus_nbsp_and_multiplicative_power_forms_are_accepted(response):
+    result = grade(power_item(), AttemptRequest(response=response))
+    assert result.correct
+    assert result.score == 1
+    assert result.feedback.diagnosis == "correct_result_reasoning_not_assessed"
+
+
+def scaled_item(answer, unit="pA"):
+    return {"type": "numeric", "points": 1,
+            "solution_spec": {"answer": answer, "unit": unit, "tolerance": 0,
+                              "relative_tolerance": 0, "unit_required": True},
+            "feedback": {}}
+
+
+def test_bare_multiplied_ten_means_one_exponent():
+    item = scaled_item(20)
+    assert grade(item, AttemptRequest(response="2 × 10 pA")).correct
+    assert grade(item, AttemptRequest(response="2 × 10^1 pA")).correct
+
+
+@pytest.mark.parametrize("response", ["2 × 10^3 pA", "2 × 10³ pA"])
+def test_multiplied_power_of_ten_is_not_truncated(response):
+    result = grade(scaled_item(2000), AttemptRequest(response=response))
+    assert result.correct
+
+
+@pytest.mark.parametrize("response", ["2 × 100 pA", "2 × 1000 pA"])
+def test_multiplied_hundreds_need_an_exponent(response):
+    result = grade(scaled_item(200), AttemptRequest(response=response))
+    assert result.feedback.diagnosis == "malformed_response"
+
+
+@pytest.mark.parametrize(("response", "answer"), [
+    ("2 × 10^3 × 10 pA", 20000),
+    ("10² × 10² pA", 10000),
+])
+def test_stacked_powers_are_combined(response, answer):
+    assert grade(scaled_item(answer), AttemptRequest(response=response)).correct
+
+
+def test_leading_bare_power_is_accepted():
+    assert grade(scaled_item(100), AttemptRequest(response="10² pA")).correct
+
+
+@pytest.mark.parametrize(("unit", "response"), [
+    ("m^2", "5 m ^2"),
+    ("m/(s)^2", "5 m/(s)^2"),
+])
+def test_carets_in_units_survive_the_numeric_rewrite(unit, response):
+    result = grade(scaled_item(5, unit), AttemptRequest(response=response))
+    assert result.correct
+
+
+def test_spaced_bare_power_replaces_the_mantissa_separator_only():
+    assert _normalize_numeric_text("8.00 10² μmol/min") == "8.00e2 μmol/min"
+    assert _normalize_numeric_text("8.00 10^2 μmol/min") == "8.00e2 μmol/min"
+    assert _normalize_numeric_text("102 μmol/min") == "102 μmol/min"
+
+
+@pytest.mark.parametrize("response", [
+    "10^ pA", "× 10 pA", "1.40 × 100 pA", "answer is 140 pA",
+    "__import__('os').system('whoami')",
+])
+def test_malformed_power_and_prose_variants_stay_malformed(response):
+    result = grade(power_item(), AttemptRequest(response=response))
+    assert not result.correct
+    assert result.score == 0
+    assert result.feedback.diagnosis == "malformed_response"
 
 
 @pytest.mark.parametrize(("value", "expected"), [

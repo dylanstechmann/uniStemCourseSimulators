@@ -171,6 +171,7 @@ class PublicResponseField(BaseModel):
     options: list[str] = Field(default_factory=list)
     unit: str | None = None
     points: float = Field(gt=0)
+    significant_figures: int | None = Field(default=None, ge=1, le=12)
 
 
 class PublicGraphAxis(BaseModel):

@@ -119,8 +119,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return JSONResponse({"detail": str(exception)}, status_code=404)
 
     @app.exception_handler(ContentInvalid)
-    async def invalid(_, __):
-        return JSONResponse({"detail": "Invalid server content package"}, status_code=503)
+    async def invalid(_, exception):
+        return JSONResponse(
+            {"detail": f"Invalid server content package: {exception}"}, status_code=503
+        )
 
     @app.exception_handler(GradingUnavailable)
     async def grading_unavailable(_, exception):

@@ -310,4 +310,87 @@ describe("graded assignment submission", () => {
     );
     expect(screen.getByText(/Automatic score: 0 \/ 2/)).toBeInTheDocument();
   });
+  it("uses value-only help for a unitless numeric question", async () => {
+    vi.mocked(api.gradedAssessment).mockResolvedValue({
+      ...assessment,
+      questions: [
+        {
+          id: "numeric",
+          type: "numeric",
+          prompt: "Report the calculated rate.",
+          options: [],
+          unit: undefined,
+          significant_figures: 3,
+          points: 2,
+          learning_objective_ids: ["objective"],
+          assessment_role: "graded",
+        },
+      ],
+    });
+    render(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-1"
+        enabled
+        history={[]}
+        onSubmitted={vi.fn()}
+        onAppeal={vi.fn()}
+      />,
+    );
+    await screen.findByText("Report the calculated rate.");
+    expect(
+      screen.getByText(/Report exactly 3 significant figures/),
+    ).toHaveTextContent("Enter the value only.");
+  });
+
+  it("uses value-only help and placeholder for a unitless data field", async () => {
+    vi.mocked(api.gradedAssessment).mockResolvedValue({
+      ...assessment,
+      questions: [
+        {
+          id: "data",
+          type: "data_interpretation",
+          prompt: "Calculate and choose.",
+          options: [],
+          points: 2,
+          learning_objective_ids: ["objective"],
+          assessment_role: "graded",
+          response_fields: [
+            {
+              id: "value",
+              type: "numeric",
+              prompt: "Calculate the value.",
+              options: [],
+              unit: "",
+              points: 1,
+              significant_figures: 3,
+            },
+            {
+              id: "choice",
+              type: "single_choice",
+              prompt: "Choose the better claim.",
+              options: ["A", "B"],
+              points: 1,
+            },
+          ],
+        },
+      ],
+    });
+    render(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-1"
+        enabled
+        history={[]}
+        onSubmitted={vi.fn()}
+        onAppeal={vi.fn()}
+      />,
+    );
+    await screen.findByText("Calculate and choose.");
+    const input = screen.getByPlaceholderText("Value");
+    expect(input).toBeInTheDocument();
+    expect(
+      document.getElementById(input.getAttribute("aria-describedby")!),
+    ).toHaveTextContent("no separate unit; enter the value only");
+  });
 });

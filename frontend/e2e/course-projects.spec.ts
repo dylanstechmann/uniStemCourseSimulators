@@ -1367,13 +1367,21 @@ test("physiology semester model packets deliver and grade", async ({
       number: 26,
       numeric: {
         tau_ms: "0.480 ms",
-        ir_drop_mv: "-9.60 mV",
-        vm_mv: "-90.4 mV",
+        ir_drop_mv: "−9.60 mV",
+        vm_mv: "−90.4 mV",
       },
       choices: {},
       questions: 12,
       question: "physiology-26:clamp-fidelity",
       points: 3,
+    },
+    {
+      number: 26,
+      numeric: { value: "3.00e1", unit: "pA" },
+      choices: {},
+      questions: 12,
+      question: "physiology-26:seal-leak",
+      points: 1,
     },
   ];
   await page.goto("/#/account");
@@ -1422,7 +1430,7 @@ test("physiology semester model packets deliver and grade", async ({
     const exported = await (
       await page.request.get("/api/v1/learner/export")
     ).json();
-    expect(exported.attempts).toHaveLength(8);
+    expect(exported.attempts).toHaveLength(9);
     expect(exported.graded_submissions).toEqual([]);
   } finally {
     const status = await page.evaluate(async () => {

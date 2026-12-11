@@ -171,7 +171,7 @@ def test_structure_assessment_and_generated_schemas():
         schema_path = ROOT / "content/schemas" / schema
         question_schema = json.loads((ROOT / "content/schemas/question.schema.json").read_text())
         registry = Registry().with_resource(
-            "urn:uni-stem-course-simulators:schema:question:1.0",
+            "urn:uni-stem-course-simulators:schema:question:1.1",
             Resource.from_contents(question_schema),
         )
         validator = jsonschema.Draft202012Validator(json.loads(schema_path.read_text()), registry=registry)

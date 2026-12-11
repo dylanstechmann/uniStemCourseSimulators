@@ -54,6 +54,7 @@ class ContentRepository:
         self.private_assessments_root = (
             private_assessments_root.resolve() if private_assessments_root else None
         )
+        self._question_cache: dict[tuple, list[dict]] = {}
         if package_snapshot is not None and self.private_assessments_root is not None:
             raise ValueError("Archived public content cannot access private assessment sources")
         if self.private_assessments_root and (
@@ -507,14 +508,25 @@ class ContentRepository:
         reference = manifest.get("practice_question_bank", "question-banks/practice.json")
         if not isinstance(reference, str) or not reference or "\\" in reference:
             raise ContentInvalid("Unsafe practice question-bank reference")
+        if self.package_snapshot is not None:
+            key = (course_id, reference, "snapshot", id(self.package_snapshot[1]))
+        else:
+            path = self._file(course_id, reference)
+            stat = path.stat()
+            key = (course_id, reference, stat.st_mtime_ns, stat.st_size)
+        cached = self._question_cache.get(key)
+        if cached is not None:
+            return list(cached)
         package = json.loads(self._read(course_id, reference))
         if package.get("course_id") != course_id:
             raise ContentInvalid("Question-bank course mismatch")
         # Fail closed: the unrestricted retry route only serves the explicitly
         # public seed practice bank. Restricted/untagged records are not gradeable
         # or readable through this repository interface.
-        return [question for question in package["questions"]
-                if question.get("visibility") == "public-practice-authoring"]
+        questions = [question for question in package["questions"]
+                     if question.get("visibility") == "public-practice-authoring"]
+        self._question_cache[key] = questions
+        return list(questions)
 
     def question(self, course_id: str, question_id: str) -> dict:
         for item in self.questions(course_id):
@@ -583,6 +595,11 @@ class ContentRepository:
         self, question: dict, variant_id: str | None = None, variant_token: str | None = None
     ) -> PublicQuestion:
         """Build a whitelisted learner DTO; never return the authored grader spec."""
+        def field_precision(field: dict) -> int | None:
+            if field["type"] != "numeric":
+                return None
+            return field.get("significant_figures")
+
         return PublicQuestion(
             id=question["id"], type=question["type"], prompt=question["prompt"],
             options=question.get("options", []), unit=question.get("solution_spec", {}).get("unit"),
@@ -595,7 +612,7 @@ class ContentRepository:
                 {
                     "id": field["id"], "type": field["type"], "prompt": field["prompt"],
                     "options": field.get("options", []), "unit": field.get("unit"),
-                    "points": field["points"],
+                    "points": field["points"], "significant_figures": field_precision(field),
                 }
                 for field in question.get("response_fields", [])
             ],
