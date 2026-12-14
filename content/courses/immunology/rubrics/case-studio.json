@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "immunology",
+  "cases": [
+    {
+      "id": "immunology:case",
+      "prompt": "Two synthetic antibodies share identical dense-plate apparent affinity Kd_eff = 0.1961 nM, and a longitudinal assay shows rising non-neutralizing titer alongside declining viral load. Explain why neither observation uniquely identifies intrinsic Fab affinity or causal clearance mechanism, and propose two orthogonal non-clinical perturbations that break these degeneracies.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "immunology-15-objective-1",
+        "immunology-15-objective-2",
+        "immunology-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "immunology-case-criterion-1",
+          "criterion": "Explains that dense-array Kd_eff = Kd_1^2 / C_eff confounds monovalent affinity with epitope spacing and proposes monovalent Fab or sparse-array titration.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "immunology-case-criterion-2",
+          "criterion": "Distinguishes passive temporal correlation from causal clearance in R_eff = M_inf / (delta + k_E * E) and proposes selective compartment perturbation or SPR kinetic washout.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "immunology-case-criterion-3",
+          "criterion": "Keeps all interpretations bounded to synthetic mathematical identifiability without clinical trial, human dosing, diagnostic, or wet-lab protocol claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "immunology:project-m1-affinity",
+      "prompt": "Integrative immune assay project milestone 1 (suggested week 13). Compute monovalent Kd and bivalent effective avidity Kd_eff for candidates P_A, P_B, P_C, and P_D in assessment-specs/immune-assay-candidates.csv and compare against the 25.0 nM and 0.50 nM thresholds (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "immunology-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed Kd = (koff_ag / kon) * 10^9 nM for every candidate P_A through P_D.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I computed bivalent Kd_eff = Kd / (1 + Ceff / Kd) and flagged P_C as failing both binding thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the scalar C_eff and steric-freedom assumptions behind the bivalent avidity formula.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "immunology:project-m2-proofreading",
+      "prompt": "Integrative immune assay project milestone 2 (suggested week 13). Compute the McKeithan kinetic proofreading discrimination ratio Phi_disc for P_A..P_D and explain why P_B fails the >= 100.0 threshold despite matching P_A in affinity and effector margin (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "immunology-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I evaluated ((kp + koff_self)/(kp + koff_ag))^N accurately for P_A..P_D.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I showed that lower self off-rate (0.90 vs 1.40 1/s) drops P_B's Phi_disc to 59.07 (< 100.0).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I tracked how step count N amplifies small differences in (kp + koff) exponentially.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "immunology:project-m3-clearance",
+      "prompt": "Integrative immune assay project milestone 3 (suggested week 14). Calculate critical effector density E_crit = (M_inf - delta)/k_E and clearance margin E_eff / E_crit for P_A..P_D against the >= 1.25 requirement (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "immunology-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed E_crit in cells accurately before dividing E_eff / E_crit.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I confirmed P_A (1.333), P_B (1.333), and P_D (1.440) pass while P_C (0.875) fails below 1.0.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that E_eff / E_crit < 1 implies R_eff > 1 and exponential pathogen growth.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "immunology:project-m4-compensation-decision",
+      "prompt": "Integrative immune assay project milestone 4 (suggested week 14). Solve the 2x2 flow-cytometry spillover matrix for x_comp1 across P_A..P_D, apply all five screening thresholds jointly, and name every passing candidate and rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "immunology-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I inverted M using determinant (1 - s12*s21) for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_A and P_D as passing all five thresholds, P_B as failing only Phi_disc, and P_C as failing all five metrics.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my arithmetic workflow on the separate rehearsal set R_ALPHA and R_BETA first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "immunology:project-m5-limits-scope",
+      "prompt": "Integrative immune assay project milestone 5 (suggested week 14). State at least two simplifying assumptions across the five coupled equations, propose an orthogonal non-operational check for each, and separate algebraic selection from clinical, diagnostic, or dosing claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "immunology-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (scalar C_eff, identical k_p, static E_eff, linear noiseless spillover).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational analytical or synthetic perturbation checks to test those assumptions.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly excluded human dosing, clinical immunotherapy trials, diagnostic cutoffs, and regulatory approval claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}
