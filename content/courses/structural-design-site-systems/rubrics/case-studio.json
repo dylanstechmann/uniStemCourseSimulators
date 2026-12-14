@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "structural-design-site-systems",
+  "cases": [
+    {
+      "id": "structural-design-site-systems:case",
+      "prompt": "A synthetic Terzaghi square-footing check at width B_1 = 2.00 m (D_f = 1.00 m, gamma = 18.0 kN/m^3) gives q_u = 834.3 kPa, and a single 1D oedometer load increment (100 to 180 kPa) settles 42.0 mm. Explain why neither scalar measurement uniquely identifies (c', phi') or (C_r, C_c, sigma'_p), and propose two orthogonal probes that break the degeneracies without claiming PE stamp or permit authority.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "structural-design-site-systems-16-objective-1",
+        "structural-design-site-systems-16-objective-2",
+        "structural-design-site-systems-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "structural-design-site-systems-case-criterion-1",
+          "criterion": "Explains that q_u at fixed B_1 constrains only a curve in (c', phi') and requires varying footing width B (or D_f) to isolate 0.4*gamma*N_gamma.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "structural-design-site-systems-case-criterion-2",
+          "criterion": "Shows that incremental oedometer steps bracketing sigma'_p plus an unload-reload loop separate recompression C_r from virgin C_c.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "structural-design-site-systems-case-criterion-3",
+          "criterion": "Keeps conclusions bounded to synthetic parameter identifiability without PE stamping, building permits, or field geotechnical authorization claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "structural-design-site-systems:project-m1-loads-framing",
+      "prompt": "Integrated facility structural-site project milestone 1 (suggested week 13). Verify your pipeline on rehearsal candidates R_FAC_1 and R_FAC_2 in assignments/facility-structural-site-rehearsal.csv and evaluate RC girder flexural DCR_RC = M_u / (phi*M_n) across P_S1..P_S4 in assessment-specs/facility-structural-site-candidates.csv (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "structural-design-site-systems-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed Whitney depth a, phi*M_n, and DCR_RC independently for R_FAC_1..2 and P_S1..P_S4.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified tension-controlled phi = 0.90 and flagged P_S3 as exceeding DCR_RC <= 1.00.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted that simplified singly reinforced flexure omits axial-flexure interaction and shrinkage cracking.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "structural-design-site-systems:project-m2-rc-steel",
+      "prompt": "Integrated facility structural-site project milestone 2 (suggested week 13). Compute AISC Euler-Johnson steel column buckling DCR_st = P_u / (phi_c*P_n) for P_S1..P_S4 and check DCR_st <= 1.00 alongside the 4.71*sqrt(E/F_y) inelastic-elastic transition (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "structural-design-site-systems-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I checked KL/r against 4.71*sqrt(200000/345) = 113.4 before computing F_cr and phi_c*P_n for every candidate.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I identified P_S3 as failing steel column buckling (DCR_st = 1.650 > 1.00) while P_S1, P_S2, and P_S4 pass.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted that uniaxial concentric column screening omits second-order P-Delta moments and connection eccentricity.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "structural-design-site-systems:project-m3-foundations",
+      "prompt": "Integrated facility structural-site project milestone 3 (suggested week 13). Compute Terzaghi square-footing bearing safety factor FS_b = q_u / q_app and 1D NC primary consolidation settlement Delta_H for P_S1..P_S4 and check FS_b >= 3.00 and Delta_H <= 25.0 mm (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "structural-design-site-systems-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed q_u = 1.3*c'*N_c + gamma*D_f*N_q + 0.4*gamma*B*N_gamma and q_app = P_serv / B^2 accurately.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I computed 1D NC settlement Delta_H in mm and flagged P_S3 as failing both bearing (FS_b = 1.89 < 3.00) and settlement (67.33 mm > 25.0 mm).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that scalar clay layer checks neglect layered stratigraphy and differential footing tilt.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "structural-design-site-systems:project-m4-hydrology-selection",
+      "prompt": "Integrated facility structural-site project milestone 4 (suggested week 14). Compute post-development stormwater detention outflow ratio R_out = Q_out / Q_allow for P_S1..P_S4, apply all five thresholds jointly, and name every passing candidate and every rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "structural-design-site-systems-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I evaluated Q_post = C_post*i*A/360 and Q_out = Q_post*(1 - eta_det) accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_S1 and P_S4 as passing all five checks, P_S2 as failing only stormwater outflow (R_out = 1.418 > 1.00), and P_S3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation workflow against R_FAC_1 and R_FAC_2 in the rehearsal CSV first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "structural-design-site-systems:project-m5-limits-scope",
+      "prompt": "Integrated facility structural-site project milestone 5 (suggested week 14). Identify at least two model idealizations across the five coupled screening equations, propose an orthogonal analytical check for each, and separate algebraic screening from PE stamping, building permits, OSHA shoring sign-off, and FEMA certification (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "structural-design-site-systems-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled model idealizations (e.g., uniaxial flexure/buckling, homogeneous Terzaghi clay layer, scalar detention attenuation eta_det).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational analytical checks (e.g., biaxial P-M interaction, multi-width footing probes, full Modified Puls storage-indication routing).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from PE structural stamping, building permits, OSHA excavation sign-off, and FEMA floodplain certification.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}
