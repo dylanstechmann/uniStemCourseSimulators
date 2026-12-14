@@ -1,0 +1,1617 @@
+{
+  "schema_version": "1.0",
+  "id": "computer-architecture-embedded-systems",
+  "title": "Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces",
+  "description": "Quantitative computer architecture and embedded systems course connecting ISA encoding, pipelined hazards, Roofline/SIMD bounds, multi-level caches and virtual memory, peripheral bus framing and DMA, interrupt jitter and WCET, RM/EDF real-time scheduling with Priority Ceiling blocking, bare-metal MMIO fences and SPSC rings, Q-format/ADC/PWM interfaces, DVFS energy budgets, and fault containment across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Electrical and computer engineering",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Computer Architecture & Embedded Systems course package across 14 proposed weeks (16 modules/lessons, 96 practice items with seeded authored-variants-v1 variants, 64 retrieval cards, 1 synthetic CSV timing/cache/bus virtual lab, 1 optional real-time firmware audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "digital-electronics",
+      "embedded-systems",
+      "programming"
+    ],
+    "recommended_course_ids": [],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Boolean combinational and sequential logic, finite-state machines, and static timing concepts",
+      "Microcontroller register basics, memory-mapped I/O concepts, and C-style pointers and bitwise operations",
+      "Imperative programming, binary/hexadecimal arithmetic, and elementary algorithm complexity"
+    ],
+    "statement": "Recommended sequence: Digital Logic and Computer Interfaces; Embedded Systems; Programming & Numerical Methods. These project-planned dependencies do not establish university equivalency or hardware safety certification."
+  },
+  "outcomes": [
+    {
+      "id": "computer-architecture-embedded-systems-outcome-1",
+      "description": "Quantify ISA instruction encoding, single-cycle critical-path clock limits, 5-stage pipeline hazard stalls, branch prediction penalties, and Roofline/SIMD throughput ceilings using timing and CPI equations.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-outcome-2",
+      "description": "Evaluate cache geometry (tag/index/offset bit splits), multi-level average memory access time (AMAT), write-back bandwidth, virtual-memory page tables, TLB reach, and DRAM row-buffer/refresh overhead.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-outcome-3",
+      "description": "Model peripheral bus framing overhead (SPI, I2C, CAN, AXI), DMA burst offload, interrupt latency/jitter, and worst-case execution time (WCET) bounds in deterministic hardware-software interfaces.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-outcome-4",
+      "description": "Verify real-time periodic task schedulability under Rate Monotonic (Liu-Layland and exact Response-Time Analysis) and Earliest Deadline First scheduling, including Priority Inheritance and Priority Ceiling blocking bounds, and reason about bare-metal MMIO memory ordering and lock-free ring buffers.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-outcome-5",
+      "description": "Compute fixed-point Q-format scaling/overflow margins, ADC quantization SNR, hardware timer PWM resolution, dynamic/leakage energy-delay budgets, DVFS trade-offs, and fault-containment bounds (ECC syndromes, CRC detection, windowed watchdogs).",
+      "bloom": "apply"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-outcome-6",
+      "description": "Reconcile synthetic architecture/timing/cache/bus traces and multi-domain embedded controller feasibility constraints while preserving unrecorded blanks, correlated-scenario boundaries, and non-certification limits.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "computer-architecture-embedded-systems-1-objective-1",
+      "description": "Relate fixed-width 32-bit ISA register specifiers and immediate bit widths to operand count and branch/jump reach.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-1-objective-2",
+      "description": "Compute single-cycle datapath critical-path clock periods and maximum clock frequencies from combinational delays.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-1-objective-3",
+      "description": "Evaluate processor execution time and Amdahl speedup ceilings across architectural enhancements.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-2-objective-1",
+      "description": "Compute 5-stage pipeline minimum clock period and maximum frequency from stage delays and inter-stage register overhead.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-2-objective-2",
+      "description": "Distinguish structural, RAW, WAR, WAW, and control hazards and identify which stalls bypass forwarding removes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-2-objective-3",
+      "description": "Calculate effective pipeline CPI from load-use interlock rates and branch misprediction penalties.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-3-objective-1",
+      "description": "Determine loop-carried dependence minimum initiation intervals and finite-length SIMD tail utilization.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-3-objective-2",
+      "description": "Compute kernel arithmetic intensity, Roofline ridge points, and attainable throughput ceilings.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-3-objective-3",
+      "description": "Classify compute-bound versus memory-bandwidth-bound kernels and explain how cache tiling shifts arithmetic intensity.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-4-objective-1",
+      "description": "Decompose physical addresses into tag, set-index, and block-offset fields and compute total tag+metadata SRAM overhead.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-4-objective-2",
+      "description": "Classify compulsory, capacity, and conflict misses and evaluate single-level AMAT and memory-stall CPI.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-4-objective-3",
+      "description": "Calculate write-back eviction memory traffic and compare write-through versus write-back DMA coherency implications.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-5-objective-1",
+      "description": "Distinguish local from global L2 miss rates and compute recursive two-level cache AMAT.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-5-objective-2",
+      "description": "Calculate TLB reach, radix page-table translation penalties, and VIPT cache page-offset constraints.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-5-objective-3",
+      "description": "Quantify DRAM row-buffer hit versus conflict latency and periodic auto-refresh availability overhead.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-6-objective-1",
+      "description": "Compute framed wire bit counts, goodput efficiency, and bus utilization across SPI, I2C, CAN, and AXI protocols.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-6-objective-2",
+      "description": "Quantify CPU interrupt-load savings achieved by DMA block offload versus per-byte interrupt service.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-6-objective-3",
+      "description": "Identify bus-master contention and cache-coherency hazards introduced by DMA transfers.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-7-objective-1",
+      "description": "Compute minimum/maximum hardware interrupt latency and release jitter including critical-section masking and preemption.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-7-objective-2",
+      "description": "Derive sound static WCET bounds over control-flow graphs with explicit loop bounds.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-7-objective-3",
+      "description": "Explain tail-chaining savings and why out-of-order timing anomalies complicate WCET verification.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-8-objective-1",
+      "description": "Evaluate processor utilization against the Liu-Layland sufficient bound and recognize inconclusive versus infeasible regimes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-8-objective-2",
+      "description": "Apply the Critical Instant Theorem and exact fixed-point Response-Time Analysis recurrence for RM tasks.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-8-objective-3",
+      "description": "Explain why harmonic periods permit full 100% RM utilization despite the asymptotic ln(2) Liu-Layland bound.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-9-objective-1",
+      "description": "Apply EDF utilization and processor-demand bound h(t) tests and contrast RM versus EDF overload degradation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-9-objective-2",
+      "description": "Compute worst-case single-blocking bounds B_i under Priority Ceiling Protocol and propagate them into exact RTA.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-9-objective-3",
+      "description": "Distinguish Priority Inheritance chained blocking and deadlock risks from Priority Ceiling single-blocking guarantees.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-10-objective-1",
+      "description": "Distinguish compiler volatile semantics from hardware memory fences and cache-clean barriers for MMIO and DMA.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-10-objective-2",
+      "description": "Compute usable SPSC ring-buffer capacities and burst-overflow durations under masked vs. monotonic indexing.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-10-objective-3",
+      "description": "Evaluate multi-producer atomic CAS contention latency and versioned-tag mitigations for the ABA hazard.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-11-objective-1",
+      "description": "Determine Q_m.n fixed-point step resolution, representable range, and multiplication shift/saturation bounds.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-11-objective-2",
+      "description": "Calculate ideal ADC LSB step, RMS quantization noise, SQNR, and ENOB from SINAD.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-11-objective-3",
+      "description": "Quantify the hardware timer PWM carrier-frequency versus duty-cycle bit-resolution trade-off.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-12-objective-1",
+      "description": "Compute CMOS dynamic power, static leakage energy, and Energy-Delay Product across DVFS operating points.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-12-objective-2",
+      "description": "Contrast DVFS voltage scaling against race-to-sleep when active leakage versus deep-sleep power dominates.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-12-objective-3",
+      "description": "Calculate duty-cycled average current and derated battery runtime from active and sleep budgets.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-14-objective-1",
+      "description": "Recompute two-level cache AMAT in cycles and nanoseconds from synthetic counter logs while preserving missing blanks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-14-objective-2",
+      "description": "Evaluate framed peripheral bus goodput and utilization across synthetic trace records.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-14-objective-3",
+      "description": "Reconcile real-time deadline slack against bus saturation while respecting correlated-scenario boundaries.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-13-objective-1",
+      "description": "Compute Hamming SEC and SEC-DED parity bit requirements and classify single-bit vs. double-bit syndrome pairs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-13-objective-2",
+      "description": "Evaluate CRC burst-error detection bounds and residual collision scaling for degree-r polynomials.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-13-objective-3",
+      "description": "Calculate windowed watchdog early/late kick timing margins while separating analytical containment from safety certification.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-project-guide-objective-1",
+      "description": "Reconcile pipeline CPI_eff and two-level cache AMAT across synthetic rehearsal and candidate firmware tables.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-project-guide-objective-2",
+      "description": "Evaluate framed bus utilization, exact RM+PCP response time R_3, and average power against multi-channel thresholds.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-project-guide-objective-3",
+      "description": "Identify binding failure modes, model idealizations, and non-certification boundaries in synthetic controller screening.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-15-objective-1",
+      "description": "Quantify how cache-miss CPI inflation and DVFS frequency downscaling shift utilization and exact RTA response times.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-15-objective-2",
+      "description": "Diagnose priority-inversion deadline overruns and volatile-only DMA stale-read races across hardware-software boundaries.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-15-objective-3",
+      "description": "State strict analytical modeling limits without claiming functional-safety certification or operational board signoff.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-architecture-embedded-systems-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "ISA encoding, single-cycle critical paths, CPU performance & Amdahl's law",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-1"
+        ],
+        "assessment_ids": [
+          "computer-architecture-embedded-systems-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Pipelined datapaths, hazards, forwarding, branch penalties & CPI",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-2"
+        ],
+        "assessment_ids": [
+          "computer-architecture-embedded-systems-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Instruction-level parallelism, Roofline arithmetic intensity & SIMD throughput",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-3"
+        ],
+        "assessment_ids": [
+          "computer-architecture-embedded-systems-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Memory hierarchy I: direct-mapped/set-associative caches, AMAT & write-back",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-4"
+        ],
+        "assessment_ids": [
+          "computer-architecture-embedded-systems-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Memory hierarchy II: multi-level AMAT, virtual memory, TLB reach & DRAM",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-5"
+        ],
+        "assessment_ids": [
+          "computer-architecture-embedded-systems-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Peripheral buses (SPI, I2C, CAN, AXI), framing overhead & DMA offload",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-6"
+        ],
+        "assessment_ids": [
+          "computer-architecture-embedded-systems-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Interrupt architecture, vector latency, jitter & static WCET bounds",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-7"
+        ],
+        "assessment_ids": [
+          "computer-architecture-embedded-systems-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Real-time scheduling I: Rate Monotonic Liu-Layland & exact RTA",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-8"
+        ],
+        "assessment_ids": [
+          "computer-architecture-embedded-systems-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Real-time scheduling II: EDF, priority inversion, PIP & Priority Ceiling",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-9"
+        ],
+        "assessment_ids": [
+          "computer-architecture-embedded-systems-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Bare-metal concurrency & MMIO correctness: volatile, fences & lock-free SPSC",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-10"
+        ],
+        "assessment_ids": [
+          "computer-architecture-embedded-systems-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Fixed-point Q-format arithmetic, ADC quantization SNR & timer PWM resolution",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-11"
+        ],
+        "assessment_ids": [
+          "computer-architecture-embedded-systems-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Energy-delay budgeting, DVFS & virtual timing/cache/bus reconciliation lab",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-12",
+          "computer-architecture-embedded-systems-14"
+        ],
+        "assessment_ids": [
+          "computer-architecture-embedded-systems-12-practice",
+          "computer-architecture-embedded-systems-14-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Fault containment (ECC, CRC, watchdogs) & real-time firmware audit project guide",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-13",
+          "computer-architecture-embedded-systems-project-guide"
+        ],
+        "assessment_ids": [
+          "computer-architecture-embedded-systems-13-practice",
+          "computer-architecture-embedded-systems-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative cross-layer synthesis & deterministic-I/O / WCET failure case",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-15"
+        ],
+        "assessment_ids": [
+          "computer-architecture-embedded-systems-15-practice",
+          "computer-architecture-embedded-systems-integrative-project",
+          "computer-architecture-embedded-systems-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured; proposed 14-week partial scope awaiting learner timing and subject-matter review."
+  },
+  "modules": [
+    {
+      "id": "computer-architecture-embedded-systems-module-1",
+      "title": "ISA Encoding, Single-Cycle Critical Paths, CPU Performance & Amdahl's Law",
+      "source_ids": [
+        "comparch-mit-ocw-6-004-spring-2017-syllabus",
+        "comparch-riscv-unpriv-spec"
+      ],
+      "lessons": [
+        {
+          "id": "computer-architecture-embedded-systems-1",
+          "title": "ISA Encoding, Single-Cycle Critical Paths, CPU Performance & Amdahl's Law",
+          "reading": "modules/01-isa-encoding-timing-amdahl.md",
+          "objectives": [
+            "computer-architecture-embedded-systems-1-objective-1",
+            "computer-architecture-embedded-systems-1-objective-2",
+            "computer-architecture-embedded-systems-1-objective-3"
+          ],
+          "worked_example": "For synthetic single-cycle core SynthCore-S1a (t_pc-q = 0.25 ns, t_imem = 1.75 ns, t_rf = 0.80 ns, t_alu = 1.40 ns, t_dmem = 2.20 ns, t_mux = 0.35 ns, t_setup = 0.25 ns), the load critical path totals 7.00 ns (142.86 MHz). Running 2.80 million instructions at CPI = 1.0 and 140 MHz takes 20.0 ms; a 4x speedup on 40% of time yields 1 / (0.60 + 0.10) = 1.429x overall speedup.",
+          "question_ids": [
+            "comp-arch-1:single-cycle-fmax",
+            "comp-arch-1:amdahl-speedup",
+            "comp-arch-1:isa-cpu-time-table",
+            "comp-arch-1:isa-encoding-select",
+            "comp-arch-1:critical-path-slack",
+            "comp-arch-1:amdahl-ceiling"
+          ],
+          "card_ids": [
+            "computer-architecture-embedded-systems-1-card-1",
+            "computer-architecture-embedded-systems-1-card-2",
+            "computer-architecture-embedded-systems-1-card-3",
+            "computer-architecture-embedded-systems-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-module-2",
+      "title": "Pipelined Datapaths, Hazards, Forwarding, Branch Penalties & CPI",
+      "source_ids": [
+        "comparch-mit-ocw-6-004-spring-2017-calendar",
+        "comparch-mit-ocw-6-823-fall-2005-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "computer-architecture-embedded-systems-2",
+          "title": "Pipelined Datapaths, Hazards, Forwarding, Branch Penalties & CPI",
+          "reading": "modules/02-pipelined-datapaths-hazards-cpi.md",
+          "objectives": [
+            "computer-architecture-embedded-systems-2-objective-1",
+            "computer-architecture-embedded-systems-2-objective-2",
+            "computer-architecture-embedded-systems-2-objective-3"
+          ],
+          "worked_example": "For synthetic 5-stage pipeline SynthPipe-2X with stage delays (1.50, 1.00, 1.40, 1.80, 0.90) ns and register overhead 0.20 ns, T_pipe,min = 1.80 + 0.20 = 2.00 ns (500.0 MHz). With CPI_base = 1.00, 6.0% load-use stalls (1 cycle), and 20% branches at 90% prediction accuracy (2-cycle EX flush), CPI_eff = 1.00 + 0.06 + 0.20*0.10*2 = 1.100.",
+          "question_ids": [
+            "comp-arch-2:pipeline-fmax",
+            "comp-arch-2:effective-cpi",
+            "comp-arch-2:hazard-stall-table",
+            "comp-arch-2:forwarding-paths-select",
+            "comp-arch-2:load-use-interlock",
+            "comp-arch-2:branch-stage-tradeoff"
+          ],
+          "card_ids": [
+            "computer-architecture-embedded-systems-2-card-1",
+            "computer-architecture-embedded-systems-2-card-2",
+            "computer-architecture-embedded-systems-2-card-3",
+            "computer-architecture-embedded-systems-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-module-3",
+      "title": "Instruction-Level Parallelism, Roofline Arithmetic Intensity & SIMD Throughput",
+      "source_ids": [
+        "comparch-mit-ocw-6-823-fall-2005-calendar",
+        "comparch-mit-ocw-6-172-fall-2018-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "computer-architecture-embedded-systems-3",
+          "title": "Instruction-Level Parallelism, Roofline Arithmetic Intensity & SIMD Throughput",
+          "reading": "modules/03-ilp-roofline-simd-throughput.md",
+          "objectives": [
+            "computer-architecture-embedded-systems-3-objective-1",
+            "computer-architecture-embedded-systems-3-objective-2",
+            "computer-architecture-embedded-systems-3-objective-3"
+          ],
+          "worked_example": "For synthetic SIMD engine VecCore-3X clocked at 500 MHz with 4 FMA lanes (2 FLOP/lane/cycle), P_peak = 0.500 * 4 * 2 = 4.00 GFLOP/s. With memory bandwidth 4.00 GB/s, the ridge point is I* = 4.00 / 4.00 = 1.00 FLOP/byte. A streaming dot product at I = 0.25 FLOP/byte attains min(4.00, 0.25*4.00) = 1.00 GFLOP/s (memory bound).",
+          "question_ids": [
+            "comp-arch-3:roofline-ridge-point",
+            "comp-arch-3:attainable-gflops",
+            "comp-arch-3:simd-roofline-table",
+            "comp-arch-3:ilp-dependences-select",
+            "comp-arch-3:loop-carried-bound",
+            "comp-arch-3:tiling-intensity-effect"
+          ],
+          "card_ids": [
+            "computer-architecture-embedded-systems-3-card-1",
+            "computer-architecture-embedded-systems-3-card-2",
+            "computer-architecture-embedded-systems-3-card-3",
+            "computer-architecture-embedded-systems-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-module-4",
+      "title": "Memory Hierarchy I: Direct-Mapped & Set-Associative Caches, AMAT & Write-Back",
+      "source_ids": [
+        "comparch-mit-ocw-6-004-spring-2017-syllabus",
+        "comparch-mit-ocw-6-823-fall-2005-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "computer-architecture-embedded-systems-4",
+          "title": "Memory Hierarchy I: Direct-Mapped & Set-Associative Caches, AMAT & Write-Back",
+          "reading": "modules/04-memory-hierarchy-caches-amat.md",
+          "objectives": [
+            "computer-architecture-embedded-systems-4-objective-1",
+            "computer-architecture-embedded-systems-4-objective-2",
+            "computer-architecture-embedded-systems-4-objective-3"
+          ],
+          "worked_example": "A 32-bit byte-addressed 16 KiB 2-way cache with 64 B blocks has b = 6 offset bits, S = 16384 / (64*2) = 128 sets (s = 7 index bits), and t = 32 - 7 - 6 = 19 tag bits. With 1.0 ns hit, 4.0% miss rate, and 50.0 ns miss penalty, AMAT = 1.0 + 0.04*50.0 = 3.00 ns.",
+          "question_ids": [
+            "comp-arch-4:cache-tag-bits",
+            "comp-arch-4:single-level-amat",
+            "comp-arch-4:cache-writeback-table",
+            "comp-arch-4:three-cs-select",
+            "comp-arch-4:conflict-miss-associativity",
+            "comp-arch-4:write-allocate-tradeoff"
+          ],
+          "card_ids": [
+            "computer-architecture-embedded-systems-4-card-1",
+            "computer-architecture-embedded-systems-4-card-2",
+            "computer-architecture-embedded-systems-4-card-3",
+            "computer-architecture-embedded-systems-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-module-5",
+      "title": "Memory Hierarchy II: Multi-Level AMAT, Virtual Memory, TLB Reach & DRAM Timing",
+      "source_ids": [
+        "comparch-mit-ocw-6-823-fall-2005-calendar",
+        "comparch-mit-ocw-6-828-fall-2012-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "computer-architecture-embedded-systems-5",
+          "title": "Memory Hierarchy II: Multi-Level AMAT, Virtual Memory, TLB Reach & DRAM Timing",
+          "reading": "modules/05-virtual-memory-tlb-dram-timing.md",
+          "objectives": [
+            "computer-architecture-embedded-systems-5-objective-1",
+            "computer-architecture-embedded-systems-5-objective-2",
+            "computer-architecture-embedded-systems-5-objective-3"
+          ],
+          "worked_example": "For MemSys-5X with t_L1 = 1.0 ns, MR_L1 = 0.05, t_L2 = 8.0 ns, MR_L2,local = 0.20, and t_mem = 100.0 ns, global L2 miss rate is 0.05*0.20 = 0.010 and cache AMAT = 1.0 + 0.05*(8.0 + 20.0) = 2.40 ns. A 64-entry TLB with 4 KiB pages reaches 256 KiB, and 260 ns refresh every 7800 ns consumes 3.33% rank availability.",
+          "question_ids": [
+            "comp-arch-5:two-level-amat",
+            "comp-arch-5:tlb-reach-kib",
+            "comp-arch-5:dram-tlb-table",
+            "comp-arch-5:vm-tlb-select",
+            "comp-arch-5:vipt-cache-indexing",
+            "comp-arch-5:dram-row-conflict"
+          ],
+          "card_ids": [
+            "computer-architecture-embedded-systems-5-card-1",
+            "computer-architecture-embedded-systems-5-card-2",
+            "computer-architecture-embedded-systems-5-card-3",
+            "computer-architecture-embedded-systems-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-module-6",
+      "title": "Peripheral Buses (SPI, I2C, CAN, AXI), Framing Overhead & DMA Burst Offload",
+      "source_ids": [
+        "comparch-mit-ocw-6-033-spring-2018-syllabus",
+        "comparch-mit-ocw-6-828-fall-2012-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "computer-architecture-embedded-systems-6",
+          "title": "Peripheral Buses (SPI, I2C, CAN, AXI), Framing Overhead & DMA Burst Offload",
+          "reading": "modules/06-peripheral-buses-dma-offload.md",
+          "objectives": [
+            "computer-architecture-embedded-systems-6-objective-1",
+            "computer-architecture-embedded-systems-6-objective-2",
+            "computer-architecture-embedded-systems-6-objective-3"
+          ],
+          "worked_example": "A 400 kbit/s I2C transaction carrying 4 payload bytes (32 bits) needs 9*(4+1)+2 = 47 bit-times, yielding 68.1% goodput and 0.1175 ms duration. At 2000 packets/s, wire rate is 94.0 kbit/s (23.5% bus utilization). Moving 64 B DMA blocks instead of byte ISRs cuts CPU I/O cycles by 40x.",
+          "question_ids": [
+            "comp-arch-6:i2c-effective-rate",
+            "comp-arch-6:dma-cpu-saving",
+            "comp-arch-6:bus-framing-table",
+            "comp-arch-6:bus-protocol-select",
+            "comp-arch-6:can-bit-stuffing",
+            "comp-arch-6:dma-coherency-hazard"
+          ],
+          "card_ids": [
+            "computer-architecture-embedded-systems-6-card-1",
+            "computer-architecture-embedded-systems-6-card-2",
+            "computer-architecture-embedded-systems-6-card-3",
+            "computer-architecture-embedded-systems-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-module-7",
+      "title": "Interrupt Architecture, Vector Latency, Jitter & Worst-Case Execution Time (WCET)",
+      "source_ids": [
+        "comparch-mit-ocw-6-004-spring-2017-calendar",
+        "comparch-mit-ocw-6-828-fall-2012-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "computer-architecture-embedded-systems-7",
+          "title": "Interrupt Architecture, Vector Latency, Jitter & Worst-Case Execution Time (WCET)",
+          "reading": "modules/07-interrupt-latency-jitter-wcet.md",
+          "objectives": [
+            "computer-architecture-embedded-systems-7-objective-1",
+            "computer-architecture-embedded-systems-7-objective-2",
+            "computer-architecture-embedded-systems-7-objective-3"
+          ],
+          "worked_example": "On a 100 MHz core (10 ns/cycle), 12 sync+stack cycles plus 1..8 drain cycles give L_hw in [0.130, 0.200] us. Adding 4.50 us critical-section masking, 3.20 us higher-priority ISR preemption, and 0.40 us bus wait yields L_max = 8.30 us and release jitter J = 8.17 us.",
+          "question_ids": [
+            "comp-arch-7:worst-case-irq-latency",
+            "comp-arch-7:cfg-wcet-cycles",
+            "comp-arch-7:irq-jitter-table",
+            "comp-arch-7:wcet-soundness-select",
+            "comp-arch-7:tail-chaining-mechanism",
+            "comp-arch-7:timing-anomaly-source"
+          ],
+          "card_ids": [
+            "computer-architecture-embedded-systems-7-card-1",
+            "computer-architecture-embedded-systems-7-card-2",
+            "computer-architecture-embedded-systems-7-card-3",
+            "computer-architecture-embedded-systems-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-module-8",
+      "title": "Real-Time Scheduling I: Rate Monotonic Liu-Layland & Exact Response-Time Analysis",
+      "source_ids": [
+        "comparch-mit-ocw-6-033-spring-2018-syllabus",
+        "comparch-freertos-task-kernel-ref"
+      ],
+      "lessons": [
+        {
+          "id": "computer-architecture-embedded-systems-8",
+          "title": "Real-Time Scheduling I: Rate Monotonic Liu-Layland & Exact Response-Time Analysis",
+          "reading": "modules/08-realtime-scheduling-rm-rta.md",
+          "objectives": [
+            "computer-architecture-embedded-systems-8-objective-1",
+            "computer-architecture-embedded-systems-8-objective-2",
+            "computer-architecture-embedded-systems-8-objective-3"
+          ],
+          "worked_example": "For three RM tasks (1.5/5 ms, 2.5/12 ms, 6.5/20 ms), total utilization is U = 0.8333, which exceeds U_LL(3) = 0.7798 (inconclusive). Fixed-point RTA starting at R3^(0) = 6.50 ms converges through 12.0, 13.5, 16.0, and 17.50 ms <= 20.0 ms, proving exact RM schedulability.",
+          "question_ids": [
+            "comp-arch-8:liu-layland-bound",
+            "comp-arch-8:exact-rta-response",
+            "comp-arch-8:rm-schedulability-table",
+            "comp-arch-8:rm-assumptions-select",
+            "comp-arch-8:harmonic-periods-bound",
+            "comp-arch-8:critical-instant-meaning"
+          ],
+          "card_ids": [
+            "computer-architecture-embedded-systems-8-card-1",
+            "computer-architecture-embedded-systems-8-card-2",
+            "computer-architecture-embedded-systems-8-card-3",
+            "computer-architecture-embedded-systems-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-module-9",
+      "title": "Real-Time Scheduling II: EDF, Priority Inversion, PIP & Priority Ceiling Protocols",
+      "source_ids": [
+        "comparch-mit-ocw-6-033-spring-2018-syllabus",
+        "comparch-freertos-task-kernel-ref"
+      ],
+      "lessons": [
+        {
+          "id": "computer-architecture-embedded-systems-9",
+          "title": "Real-Time Scheduling II: EDF, Priority Inversion, PIP & Priority Ceiling Protocols",
+          "reading": "modules/09-realtime-scheduling-edf-blocking.md",
+          "objectives": [
+            "computer-architecture-embedded-systems-9-objective-1",
+            "computer-architecture-embedded-systems-9-objective-2",
+            "computer-architecture-embedded-systems-9-objective-3"
+          ],
+          "worked_example": "Under Immediate Ceiling PCP with tau_1 (P=3, M1 0.4 ms), tau_2 (P=2, M2 0.5 ms), and tau_3 (P=1, M1 1.2 ms, M2 0.8 ms), ceil(M1) = 3 and ceil(M2) = 2. Task tau_2 experiences push-through blocking B_2 = max(1.2, 0.8) = 1.20 ms, yielding R_2 = 4.20 ms <= 10.0 ms.",
+          "question_ids": [
+            "comp-arch-9:edf-demand-bound",
+            "comp-arch-9:pcp-blocking-rta",
+            "comp-arch-9:blocking-protocol-table",
+            "comp-arch-9:pip-vs-pcp-select",
+            "comp-arch-9:edf-overload-behavior",
+            "comp-arch-9:deadlock-pcp-property"
+          ],
+          "card_ids": [
+            "computer-architecture-embedded-systems-9-card-1",
+            "computer-architecture-embedded-systems-9-card-2",
+            "computer-architecture-embedded-systems-9-card-3",
+            "computer-architecture-embedded-systems-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-module-10",
+      "title": "Bare-Metal Concurrency & MMIO Correctness: Volatile Ordering, Fences & Lock-Free SPSC",
+      "source_ids": [
+        "comparch-mit-ocw-6-172-fall-2018-syllabus",
+        "comparch-riscv-unpriv-spec"
+      ],
+      "lessons": [
+        {
+          "id": "computer-architecture-embedded-systems-10",
+          "title": "Bare-Metal Concurrency & MMIO Correctness: Volatile Ordering, Fences & Lock-Free SPSC",
+          "reading": "modules/10-baremetal-mmio-fences-spsc.md",
+          "objectives": [
+            "computer-architecture-embedded-systems-10-objective-1",
+            "computer-architecture-embedded-systems-10-objective-2",
+            "computer-architecture-embedded-systems-10-objective-3"
+          ],
+          "worked_example": "A 64-slot SPSC ring using 1-sentinel masked indexing with 16-byte slots provides 63*16 = 1008 B usable capacity. With producer rate 19200 B/s and consumer drain 12800 B/s (net fill 6400 B/s), the buffer absorbs bursts for 1008 / 6400 = 0.1575 s (157.5 ms).",
+          "question_ids": [
+            "comp-arch-10:spsc-ring-capacity",
+            "comp-arch-10:cas-retry-latency",
+            "comp-arch-10:spsc-dma-table",
+            "comp-arch-10:volatile-vs-fence-select",
+            "comp-arch-10:acquire-release-pair",
+            "comp-arch-10:aba-hazard-fix"
+          ],
+          "card_ids": [
+            "computer-architecture-embedded-systems-10-card-1",
+            "computer-architecture-embedded-systems-10-card-2",
+            "computer-architecture-embedded-systems-10-card-3",
+            "computer-architecture-embedded-systems-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-module-11",
+      "title": "Fixed-Point Q-Format Arithmetic, ADC Quantization SNR & Timer PWM Resolution",
+      "source_ids": [
+        "comparch-mit-ocw-6-004-spring-2017-syllabus",
+        "comparch-mit-ocw-16-36-spring-2009-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "computer-architecture-embedded-systems-11",
+          "title": "Fixed-Point Q-Format Arithmetic, ADC Quantization SNR & Timer PWM Resolution",
+          "reading": "modules/11-fixed-point-adc-snr-pwm.md",
+          "objectives": [
+            "computer-architecture-embedded-systems-11-objective-1",
+            "computer-architecture-embedded-systems-11-objective-2",
+            "computer-architecture-embedded-systems-11-objective-3"
+          ],
+          "worked_example": "A 12-bit unipolar ADC at V_ref = 3.30 V has step q = 3.30 / 4096 = 0.8057 mV, RMS quantization noise 0.2326 mV, and ideal SQNR = 6.02(12) + 1.76 = 74.00 dB. Driving a 72.0 MHz PWM timer with ARR = 1799 gives f_PWM = 40.0 kHz and log2(1800) = 10.81 bits resolution.",
+          "question_ids": [
+            "comp-arch-11:q15-step-resolution",
+            "comp-arch-11:adc-ideal-snr",
+            "comp-arch-11:pwm-adc-table",
+            "comp-arch-11:qformat-overflow-select",
+            "comp-arch-11:enob-interpretation",
+            "comp-arch-11:pwm-freq-res-tradeoff"
+          ],
+          "card_ids": [
+            "computer-architecture-embedded-systems-11-card-1",
+            "computer-architecture-embedded-systems-11-card-2",
+            "computer-architecture-embedded-systems-11-card-3",
+            "computer-architecture-embedded-systems-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-module-12",
+      "title": "Energy-Delay Budgeting, Dynamic Voltage-Frequency Scaling & Sleep Duty-Cycle Lifetime",
+      "source_ids": [
+        "comparch-mit-ocw-6-823-fall-2005-syllabus",
+        "comparch-mit-ocw-6-172-fall-2018-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "computer-architecture-embedded-systems-12",
+          "title": "Energy-Delay Budgeting, Dynamic Voltage-Frequency Scaling & Sleep Duty-Cycle Lifetime",
+          "reading": "modules/12-energy-delay-dvfs-sleep-budgets.md",
+          "objectives": [
+            "computer-architecture-embedded-systems-12-objective-1",
+            "computer-architecture-embedded-systems-12-objective-2",
+            "computer-architecture-embedded-systems-12-objective-3"
+          ],
+          "worked_example": "At C_dyn = 0.250 nF, V_DD = 1.80 V, and f_clk = 80.0 MHz, P_dyn = (2.50 × 10⁻¹⁰) * (1.80^2) * (8.0 × 10⁷) = 64.8 mW; scaling via DVFS to 1.20 V and 20.0 MHz cuts P_dyn to 7.20 mW and lowers total 1.0 s cycle energy (with leakage) from 3.897 mJ to 2.488 mJ.",
+          "question_ids": [
+            "comp-arch-12:cmos-dynamic-power",
+            "comp-arch-12:duty-cycle-battery-hours",
+            "comp-arch-12:dvfs-energy-table",
+            "comp-arch-12:dvfs-leakage-select",
+            "comp-arch-12:race-to-sleep-condition",
+            "comp-arch-12:edp-minimization"
+          ],
+          "card_ids": [
+            "computer-architecture-embedded-systems-12-card-1",
+            "computer-architecture-embedded-systems-12-card-2",
+            "computer-architecture-embedded-systems-12-card-3",
+            "computer-architecture-embedded-systems-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-module-13",
+      "title": "Virtual Lab: Cache AMAT, DMA Bus Utilization & Real-Time Schedulability Reconciliation",
+      "source_ids": [
+        "comparch-mit-ocw-6-823-fall-2005-calendar",
+        "comparch-mit-ocw-6-033-spring-2018-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "computer-architecture-embedded-systems-14",
+          "title": "Virtual Lab: Cache AMAT, DMA Bus Utilization & Real-Time Schedulability Reconciliation",
+          "reading": "labs/embedded-timing-cache-lab.md",
+          "objectives": [
+            "computer-architecture-embedded-systems-14-objective-1",
+            "computer-architecture-embedded-systems-14-objective-2",
+            "computer-architecture-embedded-systems-14-objective-3"
+          ],
+          "worked_example": "For TRACE01 (100 MHz -> 10.0 ns/cycle, L1=1 cycle, MR1=0.05, L2=8 cycles, MR2=0.20, mem=100 cycles), AMAT = 1 + 0.05*(8 + 20) = 2.40 cycles = 24.0 ns. Framed I/O uses 4000*100/1000 = 400 kbps (40.0% of 1000 kbps), leaving +0.80 ms deadline slack.",
+          "question_ids": [
+            "comp-arch-14:trace02-amat-ns",
+            "comp-arch-14:trace06-bus-util-pct",
+            "comp-arch-14:lab-trace-reconciliation",
+            "comp-arch-14:lab-methodology-select",
+            "comp-arch-14:trace05-blank-rule",
+            "comp-arch-14:correlated-rows-limit"
+          ],
+          "card_ids": [
+            "computer-architecture-embedded-systems-14-card-1",
+            "computer-architecture-embedded-systems-14-card-2",
+            "computer-architecture-embedded-systems-14-card-3",
+            "computer-architecture-embedded-systems-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-module-14",
+      "title": "Hardware-in-the-Loop Fault Containment: Windowed Watchdogs, Hamming SEC-DED ECC & CRC",
+      "source_ids": [
+        "comparch-mit-ocw-16-36-spring-2009-syllabus",
+        "comparch-mit-ocw-6-033-spring-2018-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "computer-architecture-embedded-systems-13",
+          "title": "Hardware-in-the-Loop Fault Containment: Windowed Watchdogs, Hamming SEC-DED ECC & CRC",
+          "reading": "modules/13-fault-containment-ecc-crc-watchdog.md",
+          "objectives": [
+            "computer-architecture-embedded-systems-13-objective-1",
+            "computer-architecture-embedded-systems-13-objective-2",
+            "computer-architecture-embedded-systems-13-objective-3"
+          ],
+          "worked_example": "A 32-bit word needs p = 6 Hamming bits (2^6 = 64 >= 39) plus 1 overall parity bit = 7 SEC-DED check bits. Nonzero syndrome s with overall parity P_ov = 0 signals an uncorrectable double-bit error trap. A [7.0, 12.0] ms watchdog window around [8.6, 10.4] ms kicks provides 1.60 ms margins on both bounds.",
+          "question_ids": [
+            "comp-arch-13:hamming-secded-bits",
+            "comp-arch-13:watchdog-window-margin",
+            "comp-arch-13:ecc-crc-table",
+            "comp-arch-13:fault-containment-select",
+            "comp-arch-13:secded-double-error",
+            "comp-arch-13:windowed-watchdog-purpose"
+          ],
+          "card_ids": [
+            "computer-architecture-embedded-systems-13-card-1",
+            "computer-architecture-embedded-systems-13-card-2",
+            "computer-architecture-embedded-systems-13-card-3",
+            "computer-architecture-embedded-systems-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-module-15",
+      "title": "Real-Time Firmware Timing, Memory & Power Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "comparch-mit-ocw-6-823-fall-2005-syllabus",
+        "comparch-freertos-task-kernel-ref"
+      ],
+      "lessons": [
+        {
+          "id": "computer-architecture-embedded-systems-project-guide",
+          "title": "Real-Time Firmware Timing, Memory & Power Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/realtime-firmware-audit-project-guide.md",
+          "objectives": [
+            "computer-architecture-embedded-systems-project-guide-objective-1",
+            "computer-architecture-embedded-systems-project-guide-objective-2",
+            "computer-architecture-embedded-systems-project-guide-objective-3"
+          ],
+          "worked_example": "For separate candidate FW_REF (CPI_base=1.12, bf=0.20, bmr=0.15, pen=3; L1=1.0, MR1=0.05, L2=8.0, MR2=0.20, mem=100; 4000 Hz * 125 b / 1000 kbps; RTA 1/5, 2/10, 6.0+1.5/20; 0.30*44 + 0.70*0.20 at 3.3 V), CPI_eff = 1.210, AMAT = 2.400 ns, U_bus = 50.0%, R_3 = 14.50 ms, and P_avg = 44.02 mW.",
+          "question_ids": [
+            "comp-arch-project-guide:rehearsal-amat",
+            "comp-arch-project-guide:rehearsal-rta",
+            "comp-arch-project-guide:rehearsal-full-reconcile",
+            "comp-arch-project-guide:rehearsal-assumptions",
+            "comp-arch-project-guide:rehearsal-bus-margin",
+            "comp-arch-project-guide:rehearsal-scope-boundary"
+          ],
+          "card_ids": [
+            "computer-architecture-embedded-systems-project-guide-card-1",
+            "computer-architecture-embedded-systems-project-guide-card-2",
+            "computer-architecture-embedded-systems-project-guide-card-3",
+            "computer-architecture-embedded-systems-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems-module-16",
+      "title": "Cumulative Synthesis & Deterministic-I/O / WCET Failure Case Analysis",
+      "source_ids": [
+        "comparch-mit-ocw-6-033-spring-2018-syllabus",
+        "comparch-mit-ocw-6-828-fall-2012-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "computer-architecture-embedded-systems-15",
+          "title": "Cumulative Synthesis & Deterministic-I/O / WCET Failure Case Analysis",
+          "reading": "modules/15-deterministic-io-wcet-case-synthesis.md",
+          "objectives": [
+            "computer-architecture-embedded-systems-15-objective-1",
+            "computer-architecture-embedded-systems-15-objective-2",
+            "computer-architecture-embedded-systems-15-objective-3"
+          ],
+          "worked_example": "In FaultNode-X15 (nominal U = 0.620 across 0.8/4, 2.0/10, 4.4/20 ms), a 1.40x cache-thrash CPI jump raises utilization to 0.868 and R_3 to 17.36 ms at 100 MHz. Dropping DVFS clock to 60 MHz pushes utilization to 1.447 (> 1.00), while maintaining U <= 1.00 requires at least 86.8 MHz.",
+          "question_ids": [
+            "comp-arch-15:coupled-wcet-inflation",
+            "comp-arch-15:dvfs-deadline-fmin",
+            "comp-arch-15:failure-case-table",
+            "comp-arch-15:cross-layer-coupling-select",
+            "comp-arch-15:mmio-dma-race-diagnosis",
+            "comp-arch-15:non-certification-boundary"
+          ],
+          "card_ids": [
+            "computer-architecture-embedded-systems-15-card-1",
+            "computer-architecture-embedded-systems-15-card-2",
+            "computer-architecture-embedded-systems-15-card-3",
+            "computer-architecture-embedded-systems-15-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "computer-architecture-embedded-systems-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "ISA Encoding, Single-Cycle Critical Paths, CPU Performance & Amdahl's Law practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-1-objective-1",
+        "computer-architecture-embedded-systems-1-objective-2",
+        "computer-architecture-embedded-systems-1-objective-3",
+        "computer-architecture-embedded-systems-outcome-1"
+      ],
+      "question_ids": [
+        "comp-arch-1:single-cycle-fmax",
+        "comp-arch-1:amdahl-speedup",
+        "comp-arch-1:isa-cpu-time-table",
+        "comp-arch-1:isa-encoding-select",
+        "comp-arch-1:critical-path-slack",
+        "comp-arch-1:amdahl-ceiling"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computer-architecture-embedded-systems-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Pipelined Datapaths, Hazards, Forwarding, Branch Penalties & CPI practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-2-objective-1",
+        "computer-architecture-embedded-systems-2-objective-2",
+        "computer-architecture-embedded-systems-2-objective-3",
+        "computer-architecture-embedded-systems-outcome-1"
+      ],
+      "question_ids": [
+        "comp-arch-2:pipeline-fmax",
+        "comp-arch-2:effective-cpi",
+        "comp-arch-2:hazard-stall-table",
+        "comp-arch-2:forwarding-paths-select",
+        "comp-arch-2:load-use-interlock",
+        "comp-arch-2:branch-stage-tradeoff"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computer-architecture-embedded-systems-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Instruction-Level Parallelism, Roofline Arithmetic Intensity & SIMD Throughput practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-3-objective-1",
+        "computer-architecture-embedded-systems-3-objective-2",
+        "computer-architecture-embedded-systems-3-objective-3",
+        "computer-architecture-embedded-systems-outcome-1"
+      ],
+      "question_ids": [
+        "comp-arch-3:roofline-ridge-point",
+        "comp-arch-3:attainable-gflops",
+        "comp-arch-3:simd-roofline-table",
+        "comp-arch-3:ilp-dependences-select",
+        "comp-arch-3:loop-carried-bound",
+        "comp-arch-3:tiling-intensity-effect"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computer-architecture-embedded-systems-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Memory Hierarchy I: Direct-Mapped & Set-Associative Caches, AMAT & Write-Back practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-4-objective-1",
+        "computer-architecture-embedded-systems-4-objective-2",
+        "computer-architecture-embedded-systems-4-objective-3",
+        "computer-architecture-embedded-systems-outcome-2"
+      ],
+      "question_ids": [
+        "comp-arch-4:cache-tag-bits",
+        "comp-arch-4:single-level-amat",
+        "comp-arch-4:cache-writeback-table",
+        "comp-arch-4:three-cs-select",
+        "comp-arch-4:conflict-miss-associativity",
+        "comp-arch-4:write-allocate-tradeoff"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computer-architecture-embedded-systems-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Memory Hierarchy II: Multi-Level AMAT, Virtual Memory, TLB Reach & DRAM Timing practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-5-objective-1",
+        "computer-architecture-embedded-systems-5-objective-2",
+        "computer-architecture-embedded-systems-5-objective-3",
+        "computer-architecture-embedded-systems-outcome-2"
+      ],
+      "question_ids": [
+        "comp-arch-5:two-level-amat",
+        "comp-arch-5:tlb-reach-kib",
+        "comp-arch-5:dram-tlb-table",
+        "comp-arch-5:vm-tlb-select",
+        "comp-arch-5:vipt-cache-indexing",
+        "comp-arch-5:dram-row-conflict"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computer-architecture-embedded-systems-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Peripheral Buses (SPI, I2C, CAN, AXI), Framing Overhead & DMA Burst Offload practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-6-objective-1",
+        "computer-architecture-embedded-systems-6-objective-2",
+        "computer-architecture-embedded-systems-6-objective-3",
+        "computer-architecture-embedded-systems-outcome-3"
+      ],
+      "question_ids": [
+        "comp-arch-6:i2c-effective-rate",
+        "comp-arch-6:dma-cpu-saving",
+        "comp-arch-6:bus-framing-table",
+        "comp-arch-6:bus-protocol-select",
+        "comp-arch-6:can-bit-stuffing",
+        "comp-arch-6:dma-coherency-hazard"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computer-architecture-embedded-systems-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Interrupt Architecture, Vector Latency, Jitter & Worst-Case Execution Time (WCET) practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-7-objective-1",
+        "computer-architecture-embedded-systems-7-objective-2",
+        "computer-architecture-embedded-systems-7-objective-3",
+        "computer-architecture-embedded-systems-outcome-3"
+      ],
+      "question_ids": [
+        "comp-arch-7:worst-case-irq-latency",
+        "comp-arch-7:cfg-wcet-cycles",
+        "comp-arch-7:irq-jitter-table",
+        "comp-arch-7:wcet-soundness-select",
+        "comp-arch-7:tail-chaining-mechanism",
+        "comp-arch-7:timing-anomaly-source"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computer-architecture-embedded-systems-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Real-Time Scheduling I: Rate Monotonic Liu-Layland & Exact Response-Time Analysis practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-8-objective-1",
+        "computer-architecture-embedded-systems-8-objective-2",
+        "computer-architecture-embedded-systems-8-objective-3",
+        "computer-architecture-embedded-systems-outcome-4"
+      ],
+      "question_ids": [
+        "comp-arch-8:liu-layland-bound",
+        "comp-arch-8:exact-rta-response",
+        "comp-arch-8:rm-schedulability-table",
+        "comp-arch-8:rm-assumptions-select",
+        "comp-arch-8:harmonic-periods-bound",
+        "comp-arch-8:critical-instant-meaning"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computer-architecture-embedded-systems-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Real-Time Scheduling II: EDF, Priority Inversion, PIP & Priority Ceiling Protocols practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-9-objective-1",
+        "computer-architecture-embedded-systems-9-objective-2",
+        "computer-architecture-embedded-systems-9-objective-3",
+        "computer-architecture-embedded-systems-outcome-4"
+      ],
+      "question_ids": [
+        "comp-arch-9:edf-demand-bound",
+        "comp-arch-9:pcp-blocking-rta",
+        "comp-arch-9:blocking-protocol-table",
+        "comp-arch-9:pip-vs-pcp-select",
+        "comp-arch-9:edf-overload-behavior",
+        "comp-arch-9:deadlock-pcp-property"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computer-architecture-embedded-systems-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Bare-Metal Concurrency & MMIO Correctness: Volatile Ordering, Fences & Lock-Free SPSC practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-10-objective-1",
+        "computer-architecture-embedded-systems-10-objective-2",
+        "computer-architecture-embedded-systems-10-objective-3",
+        "computer-architecture-embedded-systems-outcome-4"
+      ],
+      "question_ids": [
+        "comp-arch-10:spsc-ring-capacity",
+        "comp-arch-10:cas-retry-latency",
+        "comp-arch-10:spsc-dma-table",
+        "comp-arch-10:volatile-vs-fence-select",
+        "comp-arch-10:acquire-release-pair",
+        "comp-arch-10:aba-hazard-fix"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computer-architecture-embedded-systems-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fixed-Point Q-Format Arithmetic, ADC Quantization SNR & Timer PWM Resolution practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-11-objective-1",
+        "computer-architecture-embedded-systems-11-objective-2",
+        "computer-architecture-embedded-systems-11-objective-3",
+        "computer-architecture-embedded-systems-outcome-5"
+      ],
+      "question_ids": [
+        "comp-arch-11:q15-step-resolution",
+        "comp-arch-11:adc-ideal-snr",
+        "comp-arch-11:pwm-adc-table",
+        "comp-arch-11:qformat-overflow-select",
+        "comp-arch-11:enob-interpretation",
+        "comp-arch-11:pwm-freq-res-tradeoff"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computer-architecture-embedded-systems-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Energy-Delay Budgeting, Dynamic Voltage-Frequency Scaling & Sleep Duty-Cycle Lifetime practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-12-objective-1",
+        "computer-architecture-embedded-systems-12-objective-2",
+        "computer-architecture-embedded-systems-12-objective-3",
+        "computer-architecture-embedded-systems-outcome-5"
+      ],
+      "question_ids": [
+        "comp-arch-12:cmos-dynamic-power",
+        "comp-arch-12:duty-cycle-battery-hours",
+        "comp-arch-12:dvfs-energy-table",
+        "comp-arch-12:dvfs-leakage-select",
+        "comp-arch-12:race-to-sleep-condition",
+        "comp-arch-12:edp-minimization"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computer-architecture-embedded-systems-14-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: cache AMAT, DMA bus utilization & real-time schedulability (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-14-objective-1",
+        "computer-architecture-embedded-systems-14-objective-2",
+        "computer-architecture-embedded-systems-14-objective-3",
+        "computer-architecture-embedded-systems-outcome-6"
+      ],
+      "question_ids": [
+        "comp-arch-14:trace02-amat-ns",
+        "comp-arch-14:trace06-bus-util-pct",
+        "comp-arch-14:lab-trace-reconciliation",
+        "comp-arch-14:lab-methodology-select",
+        "comp-arch-14:trace05-blank-rule",
+        "comp-arch-14:correlated-rows-limit"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computer-architecture-embedded-systems-13-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Hardware-in-the-Loop Fault Containment: Windowed Watchdogs, Hamming SEC-DED ECC & CRC practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-13-objective-1",
+        "computer-architecture-embedded-systems-13-objective-2",
+        "computer-architecture-embedded-systems-13-objective-3",
+        "computer-architecture-embedded-systems-outcome-5"
+      ],
+      "question_ids": [
+        "comp-arch-13:hamming-secded-bits",
+        "comp-arch-13:watchdog-window-margin",
+        "comp-arch-13:ecc-crc-table",
+        "comp-arch-13:fault-containment-select",
+        "comp-arch-13:secded-double-error",
+        "comp-arch-13:windowed-watchdog-purpose"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computer-architecture-embedded-systems-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Real-time firmware audit project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-project-guide-objective-1",
+        "computer-architecture-embedded-systems-project-guide-objective-2",
+        "computer-architecture-embedded-systems-project-guide-objective-3",
+        "computer-architecture-embedded-systems-outcome-6"
+      ],
+      "question_ids": [
+        "comp-arch-project-guide:rehearsal-amat",
+        "comp-arch-project-guide:rehearsal-rta",
+        "comp-arch-project-guide:rehearsal-full-reconcile",
+        "comp-arch-project-guide:rehearsal-assumptions",
+        "comp-arch-project-guide:rehearsal-bus-margin",
+        "comp-arch-project-guide:rehearsal-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "computer-architecture-embedded-systems-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis & Deterministic-I/O / WCET Failure Case Analysis practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-15-objective-1",
+        "computer-architecture-embedded-systems-15-objective-2",
+        "computer-architecture-embedded-systems-15-objective-3",
+        "computer-architecture-embedded-systems-outcome-6"
+      ],
+      "question_ids": [
+        "comp-arch-15:coupled-wcet-inflation",
+        "comp-arch-15:dvfs-deadline-fmin",
+        "comp-arch-15:failure-case-table",
+        "comp-arch-15:cross-layer-coupling-select",
+        "comp-arch-15:mmio-dma-race-diagnosis",
+        "comp-arch-15:non-certification-boundary"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computer-architecture-embedded-systems-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Real-time firmware timing, memory & power audit milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "computer-architecture-embedded-systems-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Deterministic-I/O & WCET failure case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/embedded-timing-traces.csv",
+    "assignments/realtime-firmware-audit-rehearsal.csv",
+    "assessment-specs/realtime-firmware-audit-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations and timing paths are presented in LaTeX and text tables.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces course package across 14 proposed weeks (16 modules/lessons, 96 practice items, 64 retrieval cards, synthetic timing/cache/bus virtual lab, optional real-time firmware audit project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All processor timings, cache miss rates, bus traces, real-time task sets, and power profiles are synthetic analytical models rather than physical silicon or HIL oscilloscope measurements.",
+    "Functional-safety certification claims (ISO 26262, DO-178C, IEC 61508, ASIL/DAL compliance), clinical/medical device claims, human dosing, PCB layout/fabrication recipes, operational controller tuning targets, and commercialization are explicitly out of scope.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances; selected SI items enforce units while architectural items specify bare numbers in named units."
+  ],
+  "intentionally_omitted": [
+    "Functional-safety certification compliance (ISO 26262, DO-178C, IEC 61508), clinical translation, medical device qualification, and human dosing protocols.",
+    "Physical PCB schematic/layout instructions, soldering recipes, vendor SDK register-programming guides, and commercial product distribution.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}
