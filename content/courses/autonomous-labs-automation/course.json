@@ -1,0 +1,1706 @@
+{
+  "schema_version": "1.0",
+  "id": "autonomous-labs-automation",
+  "title": "Autonomous Laboratories, Liquid Handling & Closed-Loop Experimentation",
+  "description": "Quantitative engineering models for automated liquid-handling workcells covering gantry kinematics, air-displacement compressibility, viscous Poiseuille suction, gravimetric and optical metrology, deadlock-free Petri-net coordination, queueing throughput, Gaussian-process Bayesian optimization, EWMA/CUSUM anomaly detection, model-level fail-closed interlocks, provenance integrity, and open-source hardware cost scaling across synthetic benchmarks. Original, unreviewed, and formative-only.",
+  "domain": "Autonomous labs and robotics",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Autonomous Laboratories course package across 14 proposed weeks (17 modules/lessons, 102 practice items with seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV liquid-handling/schedule virtual lab, 1 optional closed-loop workcell audit project guide with rehearsal CSV and candidate CSV, and 6 zero-point self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "robotics-mechatronics",
+      "instrumentation-and-sensors",
+      "programming",
+      "statistics",
+      "lab-measurement"
+    ],
+    "recommended_course_ids": [],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Rigid-body transforms, forward/inverse kinematics, and basic actuation mechanics",
+      "Sensors, signal conditioning, uncertainty propagation, and calibration basics",
+      "Scientific Python scripting, probability distributions, and laboratory volumetric/gravimetric basics"
+    ],
+    "statement": "Recommended sequence: Robotics and Mechatronics; Instrumentation and Sensors; Programming & Numerical Methods; Probability, Biostatistics & Experimental Design; Laboratory Measurement and Solution Preparation. Planning dependencies establish no physical safety certification or university equivalency."
+  },
+  "outcomes": [
+    {
+      "id": "autonomous-labs-automation-outcome-1",
+      "description": "Model planar/Cartesian deck affine transforms, tip-to-well positioning error budgets, air-displacement Boyle compressibility, hydrostatic head deficits, Hagen-Poiseuille viscous pressure drops, and capillary/blowout retention errors.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "autonomous-labs-automation-outcome-2",
+      "description": "Reconcile load-cell buoyancy-corrected gravimetric mass, settling dynamics, Beer-Lambert plate-reader pathlength calibration, pipette pressure-waveform signatures, and EWMA/CUSUM statistical control boundaries.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "autonomous-labs-automation-outcome-3",
+      "description": "Formulate deadlock-free Petri-net resource locks, finite-state machine transitions, Little's Law and Gantt makespan bottlenecks, and model-level watchdog latency margins without claiming physical safety certification.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "autonomous-labs-automation-outcome-4",
+      "description": "Compute Gaussian-process posterior mean and variance updates, UCB and Expected Improvement acquisitions, sequential stopping/diversity trade-offs, barcode-plate schema checks, and missing-channel preservation.",
+      "bloom": "apply"
+    },
+    {
+      "id": "autonomous-labs-automation-outcome-5",
+      "description": "Reconcile coupled synthetic air-displacement compressibility, viscous pressure drops, gravimetric buoyancy mass, optical absorbance, and Little's Law throughput across multi-channel traces while preserving blank unknowns.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "autonomous-labs-automation-outcome-6",
+      "description": "Evaluate coupled throughput-accuracy-safety frontiers, stepper/lead-screw open-hardware calibration cost models, and model-identifiability / provenance failures across synthetic assay candidates.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "autonomous-labs-automation-1-objective-1",
+      "description": "Compute Jacobian rotational lever-arm dispersion and combine random stage, fiducial, and angular errors into an RSS tip-to-well budget.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-1"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-1-objective-2",
+      "description": "Formulate a 6-parameter 2D homogeneous affine deck calibration fit and identify collinear fiducial rank deficiency.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-1"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-1-objective-3",
+      "description": "Evaluate 3-sigma radial well clearance margins against systematic thermal drift and Z-axis tilt coupling.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-1"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-2-objective-1",
+      "description": "Calculate ideal-gas Boyle dead-volume aspiration deficits from hydrostatic column height, fluid density, and barometric pressure.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-1"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-2-objective-2",
+      "description": "Quantify thermal air-cushion volume drift caused by temperature mismatches between reagent reservoirs and pipette heads.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-1"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-2-objective-3",
+      "description": "Predict evaporative concentration upward bias across unsealed edge and interior microplate wells over dwell time.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-1"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-3-objective-1",
+      "description": "Calculate laminar Hagen-Poiseuille aspiration pressure drops and diagnose quartic tip-radius sensitivity.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-1"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-3-objective-2",
+      "description": "Derive the pneumatic-hydraulic RC relaxation time constant tau_lag and specify post-stroke equilibration dwell times.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-1"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-3-objective-3",
+      "description": "Evaluate Young-Laplace capillary rise, dimensionless Bond numbers, and blowout vs. aerosol retention trade-offs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-1"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-4-objective-1",
+      "description": "Apply analytical load-cell air-buoyancy corrections to convert apparent mass readings into true dispensed liquid volumes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-2"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-4-objective-2",
+      "description": "Calculate second-order load-cell 2% settling times and cylindrical microplate optical pathlengths under meniscus limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-2"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-4-objective-3",
+      "description": "Evaluate replicate CV% and Zhang Z'-factor separation while distinguishing technical repeats from independent batches.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-2"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-5-objective-1",
+      "description": "Specify deterministic finite-state machine transition guards and non-retrying FAULT_LOCKED dispense timeouts.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-3"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-5-objective-2",
+      "description": "Prove mutual exclusion using Petri-net P-invariants and break Coffman circular-wait deadlock topologies.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-3"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-5-objective-3",
+      "description": "Apply Banker's safety-sequence algorithm to verify whether shared incubator buffer allocations remain deadlock-free.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-3"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-6-objective-1",
+      "description": "Relate average work-in-process inventory, arrival rate, and mean station residence time via Little's Law.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-3"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-6-objective-2",
+      "description": "Identify binding pipeline bottlenecks across serial and parallel multi-slot stations to compute steady throughput.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-3"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-6-objective-3",
+      "description": "Calculate non-preemptive flow-shop Gantt makespans and diagnose queue-wait blowup near full utilization.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-3"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-7-objective-1",
+      "description": "Compute RBF covariance kernel entries and exact Gaussian-process posterior predictive mean from noisy observations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-4"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-7-objective-2",
+      "description": "Calculate GP posterior latent variance and verify its independence from observed response magnitudes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-4"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-7-objective-3",
+      "description": "Evaluate Upper Confidence Bound (UCB) and Expected Improvement (EI) acquisition scores for candidate experiments.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-4"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-8-objective-1",
+      "description": "Apply economic Expected-Improvement ceilings and posterior simple-regret bounds to trigger safe campaign stopping.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-4"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-8-objective-2",
+      "description": "Use Kriging Believer and local penalization repulsion factors to maintain diversity across parallel assay batches.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-4"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-8-objective-3",
+      "description": "Diagnose GP lengthscale collapse and noise-floor underestimation using metrology variance clamps and LOO residuals.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-4"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-9-objective-1",
+      "description": "Distinguish particulate tip clogs from air/foam aspiration using pressure-time integrals and peak suction residuals.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-2"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-9-objective-2",
+      "description": "Compute EWMA asymptotic control limits and sequential tabular CUSUM drift accumulators across gravimetric checks.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-2"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-9-objective-3",
+      "description": "Apply median-and-MAD modified z-scores to flag gross optical bubbles without deleting or zero-imputing raw records.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-2"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-10-objective-1",
+      "description": "Calculate watchdog heartbeat latency margins and enforce fail-closed active-high conjunction logic.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-3"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-10-objective-2",
+      "description": "Evaluate redundant 1-out-of-2 interlock fault-tree probabilities including beta-factor common-cause coupling.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-3"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-10-objective-3",
+      "description": "Verify non-auto-resetting E-STOP reachability and spill containment bounds strictly as non-certified logic models.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-3"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-11-objective-1",
+      "description": "Design content-addressed SHA-256 provenance records and 1-to-1 (plate_barcode, well_id) schema checks.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-4"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-11-objective-2",
+      "description": "Quantify mean and CV% corruption caused by zero-imputing unrecorded sensor channels instead of preserving blanks.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-4"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-11-objective-3",
+      "description": "Distinguish technical repeat pseudoreplication from independent experimental units and respect non-regulatory boundaries.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-4"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-12-objective-1",
+      "description": "Recompute Boyle dead-volume aspiration deficits and Hagen-Poiseuille viscous pressure drops across synthetic lab traces.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-5"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-12-objective-2",
+      "description": "Reconcile buoyancy-corrected gravimetric volumes against Boyle predictions to flag clogs (LH04) while preserving LH05 blanks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-5"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-12-objective-3",
+      "description": "Invert Beer-Lambert optical absorbances and reconcile Little's Law incubator residence times across correlated rows.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-5"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-13-objective-1",
+      "description": "Quantify how varying aspiration flow rate Q and tip radius r_tip couples pipette cycle time, viscous pressure, and pneumatic lag.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-6"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-13-objective-2",
+      "description": "Identify Pareto-dominant vs. non-dominated workcell architectures across cycle time, fluidic accuracy, and watchdog margins.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-6"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-13-objective-3",
+      "description": "Diagnose why accelerating non-bottleneck fluidics sacrifices pressure margin for zero steady-state throughput gain.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-6"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-14-objective-1",
+      "description": "Calculate stepper linear microstep displacement and syringe-pump volumetric step resolution from lead-screw geometry.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-6"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-14-objective-2",
+      "description": "Compute lead-screw shaft torque requirements and open-loop holding-torque safety factors under viscous plunger loads.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-6"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-14-objective-3",
+      "description": "Model amortized per-plate capital and automated self-calibration costs without implying commercial procurement claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-6"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-project-guide-objective-1",
+      "description": "Reconcile RSS positioning error and Boyle dead-volume deficits across synthetic rehearsal and project workcell candidates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-6"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-project-guide-objective-2",
+      "description": "Evaluate Hagen-Poiseuille suction, bottleneck throughput, and watchdog margins jointly to isolate passing vs. failing designs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-6"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-project-guide-objective-3",
+      "description": "Document model idealizations, orthogonal verification checks, and non-certified, non-regulatory scope boundaries.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-6"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-15-objective-1",
+      "description": "Propagate independent volumetric, optical absorbance, and pathlength relative uncertainties into combined concentration uncertainty.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-6"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-15-objective-2",
+      "description": "Integrate pneumatic 4*tau_lag wait times, bottleneck cycle budgets, and watchdog latency margins in one workcell model.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-6"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-15-objective-3",
+      "description": "Identify dominant variance contributors and volume-pathlength covariance caveats across coupled subsystems.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-6"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-16-objective-1",
+      "description": "Diagnose why scalar optical absorbance drops cannot uniquely identify fluidic, barcode, or software-imputation faults.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-6"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-16-objective-2",
+      "description": "Combine pressure-waveform signatures, gravimetric mass checks, and raw CSV audit logs to break fault degeneracies.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-6"
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation-16-objective-3",
+      "description": "Articulate non-clinical, non-regulatory (FDA/GLP/21 CFR Part 11), and non-certified boundaries for workcell audits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "autonomous-labs-automation-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Workcell kinematics, affine fiducial calibration & RSS error budgets",
+        "lesson_ids": [
+          "autonomous-labs-automation-1"
+        ],
+        "assessment_ids": [
+          "autonomous-labs-automation-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Liquid-handling physics I: Boyle dead volume, hydrostatics & evaporation",
+        "lesson_ids": [
+          "autonomous-labs-automation-2"
+        ],
+        "assessment_ids": [
+          "autonomous-labs-automation-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Liquid-handling physics II: viscous Hagen-Poiseuille flow & capillary retention",
+        "lesson_ids": [
+          "autonomous-labs-automation-3"
+        ],
+        "assessment_ids": [
+          "autonomous-labs-automation-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Inline gravimetric buoyancy, load-cell settling & microplate Beer-Lambert metrology",
+        "lesson_ids": [
+          "autonomous-labs-automation-4"
+        ],
+        "assessment_ids": [
+          "autonomous-labs-automation-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Deterministic workcell finite-state machines, Petri-net locks & Banker safety",
+        "lesson_ids": [
+          "autonomous-labs-automation-5"
+        ],
+        "assessment_ids": [
+          "autonomous-labs-automation-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "High-throughput scheduling: Little's Law, bottlenecks & Gantt makespans",
+        "lesson_ids": [
+          "autonomous-labs-automation-6"
+        ],
+        "assessment_ids": [
+          "autonomous-labs-automation-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Closed-loop experimental design I: Gaussian-process surrogates & UCB/EI",
+        "lesson_ids": [
+          "autonomous-labs-automation-7"
+        ],
+        "assessment_ids": [
+          "autonomous-labs-automation-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Closed-loop experimental design II: stopping rules, batch diversity & safeguards",
+        "lesson_ids": [
+          "autonomous-labs-automation-8"
+        ],
+        "assessment_ids": [
+          "autonomous-labs-automation-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Inline anomaly detection: pressure waveforms, EWMA/CUSUM & MAD outlier gating",
+        "lesson_ids": [
+          "autonomous-labs-automation-9"
+        ],
+        "assessment_ids": [
+          "autonomous-labs-automation-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Fail-closed safety interlocks, watchdog margins & fault-tree coupling",
+        "lesson_ids": [
+          "autonomous-labs-automation-10"
+        ],
+        "assessment_ids": [
+          "autonomous-labs-automation-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Automated data provenance, barcode bijection & missing-channel preservation",
+        "lesson_ids": [
+          "autonomous-labs-automation-11"
+        ],
+        "assessment_ids": [
+          "autonomous-labs-automation-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Virtual lab reconciliation & coupled throughput-accuracy-safety trade-offs",
+        "lesson_ids": [
+          "autonomous-labs-automation-12",
+          "autonomous-labs-automation-13"
+        ],
+        "assessment_ids": [
+          "autonomous-labs-automation-12-lab",
+          "autonomous-labs-automation-13-practice"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Open-source hardware BOM modeling & closed-loop workcell project guide",
+        "lesson_ids": [
+          "autonomous-labs-automation-14",
+          "autonomous-labs-automation-project-guide"
+        ],
+        "assessment_ids": [
+          "autonomous-labs-automation-14-practice",
+          "autonomous-labs-automation-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative workcell synthesis & failure/provenance case analysis",
+        "lesson_ids": [
+          "autonomous-labs-automation-15",
+          "autonomous-labs-automation-16"
+        ],
+        "assessment_ids": [
+          "autonomous-labs-automation-15-practice",
+          "autonomous-labs-automation-16-practice",
+          "autonomous-labs-automation-integrative-project",
+          "autonomous-labs-automation-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured; proposed 14-week partial scope awaiting learner timing and subject-matter review."
+  },
+  "modules": [
+    {
+      "id": "autolab-module-1",
+      "title": "Workcell Kinematics, Deck Calibration, Affine Fiducials & Tip-to-Well Error Budgets",
+      "source_ids": [
+        "autolab-mit-ocw-2-12-syllabus",
+        "autolab-mit-ocw-2-12-notes",
+        "autolab-nist-tn1297-uncertainty"
+      ],
+      "lessons": [
+        {
+          "id": "autonomous-labs-automation-1",
+          "title": "Workcell Kinematics, Deck Calibration, Affine Fiducials & Tip-to-Well Error Budgets",
+          "reading": "modules/01-workcell-kinematics-deck-calibration.md",
+          "objectives": [
+            "autonomous-labs-automation-1-objective-1",
+            "autonomous-labs-automation-1-objective-2",
+            "autonomous-labs-automation-1-objective-3"
+          ],
+          "worked_example": "For synthetic workcell SynthDeck-01 with stage repeatability 0.060 mm, fiducial residual 0.050 mm, lever arm 240.0 mm, and angular repeatability 0.00030 rad, rotational error is 0.0720 mm and RSS tip error is sqrt(0.060^2 + 0.050^2 + 0.0720^2) = 0.1062 mm. In a 384-well opening (r_well = 1.65 mm, r_tip = 0.70 mm), 3-sigma clearance margin is 1.65 - 0.70 - 3(0.1062) = 0.6313 mm.",
+          "question_ids": [
+            "autonomous-labs-automation-1:rss-tip-error",
+            "autonomous-labs-automation-1:well-clearance-margin",
+            "autonomous-labs-automation-1:affine-fiducial-table",
+            "autonomous-labs-automation-1:kinematics-select",
+            "autonomous-labs-automation-1:thermal-bias-check",
+            "autonomous-labs-automation-1:tilt-coupling"
+          ],
+          "card_ids": [
+            "autonomous-labs-automation-1-card-1",
+            "autonomous-labs-automation-1-card-2",
+            "autonomous-labs-automation-1-card-3",
+            "autonomous-labs-automation-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autolab-module-2",
+      "title": "Liquid-Handling Physics I: Air-Displacement Compressibility, Hydrostatic Head & Evaporation Drift",
+      "source_ids": [
+        "autolab-openstax-uphy1-ch14",
+        "autolab-mit-ocw-5-310-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "autonomous-labs-automation-2",
+          "title": "Liquid-Handling Physics I: Air-Displacement Compressibility, Hydrostatic Head & Evaporation Drift",
+          "reading": "modules/02-liquid-handling-physics-air-displacement.md",
+          "objectives": [
+            "autonomous-labs-automation-2-objective-1",
+            "autonomous-labs-automation-2-objective-2",
+            "autonomous-labs-automation-2-objective-3"
+          ],
+          "worked_example": "For synthetic channel SynthAir-02 aspirating 80.0 uL of 1050 kg/m^3 buffer to height 52.0 mm with air cushion V_d = 240.0 uL at P0 = 101325 Pa, hydrostatic head is 535.44 Pa and Boyle deficit is 240.0 * (535.44 / 100789.56) = 1.2750 uL (1.594%), leaving V_asp = 78.725 uL.",
+          "question_ids": [
+            "autonomous-labs-automation-2:boyle-deficit",
+            "autonomous-labs-automation-2:thermal-cushion-drift",
+            "autonomous-labs-automation-2:air-displacement-table",
+            "autonomous-labs-automation-2:air-physics-select",
+            "autonomous-labs-automation-2:evap-conc-shift",
+            "autonomous-labs-automation-2:dead-vol-ratio"
+          ],
+          "card_ids": [
+            "autonomous-labs-automation-2-card-1",
+            "autonomous-labs-automation-2-card-2",
+            "autonomous-labs-automation-2-card-3",
+            "autonomous-labs-automation-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autolab-module-3",
+      "title": "Liquid-Handling Physics II: Viscous Hagen-Poiseuille Flow, Capillary Retention & Blowout Residual Error",
+      "source_ids": [
+        "autolab-mit-ocw-2-25-syllabus",
+        "autolab-openstax-uphy1-ch14"
+      ],
+      "lessons": [
+        {
+          "id": "autonomous-labs-automation-3",
+          "title": "Liquid-Handling Physics II: Viscous Hagen-Poiseuille Flow, Capillary Retention & Blowout Residual Error",
+          "reading": "modules/03-liquid-handling-physics-viscous-capillary.md",
+          "objectives": [
+            "autonomous-labs-automation-3-objective-1",
+            "autonomous-labs-automation-3-objective-2",
+            "autonomous-labs-automation-3-objective-3"
+          ],
+          "worked_example": "For synthetic channel SynthVisc-03 aspirating 12.0 mPa*s liquid at Q = 40.0 uL/s through a 14.0 mm tip of radius 0.25 mm with V_d = 250 uL, hydraulic resistance is R_hyd = 1.0952 × 10¹¹ Pa*s/m^3, yielding delta_P_HP = 4380.8 Pa and pneumatic lag tau_lag = R_hyd * (V_d / P0) = 0.2702 s (4*tau_lag = 1.08 s).",
+          "question_ids": [
+            "autonomous-labs-automation-3:hp-pressure-drop",
+            "autonomous-labs-automation-3:rc-lag-tau",
+            "autonomous-labs-automation-3:capillary-bond-table",
+            "autonomous-labs-automation-3:viscous-select",
+            "autonomous-labs-automation-3:wait-4tau-fraction",
+            "autonomous-labs-automation-3:blowout-tradeoff"
+          ],
+          "card_ids": [
+            "autonomous-labs-automation-3-card-1",
+            "autonomous-labs-automation-3-card-2",
+            "autonomous-labs-automation-3-card-3",
+            "autonomous-labs-automation-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autolab-module-4",
+      "title": "Inline Gravimetric & Optical Metrology: Load-Cell Buoyancy, Settling & Beer-Lambert Plate Readers",
+      "source_ids": [
+        "autolab-mit-ocw-5-310-syllabus",
+        "autolab-mit-ocw-20-109-syllabus",
+        "autolab-nist-tn1297-uncertainty"
+      ],
+      "lessons": [
+        {
+          "id": "autonomous-labs-automation-4",
+          "title": "Inline Gravimetric & Optical Metrology: Load-Cell Buoyancy, Settling & Beer-Lambert Plate Readers",
+          "reading": "modules/04-gravimetric-optical-inline-metrology.md",
+          "objectives": [
+            "autonomous-labs-automation-4-objective-1",
+            "autonomous-labs-automation-4-objective-2",
+            "autonomous-labs-automation-4-objective-3"
+          ],
+          "worked_example": "For synthetic metrology check SynthMet-04 recording m_app = 99.20 mg of 1.020 g/mL buffer in 1.20 kg/m^3 air against 8000 kg/m^3 steel standards, buoyancy factor is 1.001028 and true volume is (99.20 / 1.020) * 1.001028 = 97.355 uL. In a 3.20 mm radius well filled with 128.68 uL, nominal vertical pathlength is 0.4000 cm.",
+          "question_ids": [
+            "autonomous-labs-automation-4:gravimetric-buoyancy",
+            "autonomous-labs-automation-4:z-prime-factor",
+            "autonomous-labs-automation-4:metrology-settling-bl",
+            "autonomous-labs-automation-4:metrology-select",
+            "autonomous-labs-automation-4:evap-back-extrap",
+            "autonomous-labs-automation-4:nir-pathlength-check"
+          ],
+          "card_ids": [
+            "autonomous-labs-automation-4-card-1",
+            "autonomous-labs-automation-4-card-2",
+            "autonomous-labs-automation-4-card-3",
+            "autonomous-labs-automation-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autolab-module-5",
+      "title": "Deterministic Workcell Finite-State Machines, Resource Locks & Deadlock-Free Petri Nets",
+      "source_ids": [
+        "autolab-mit-ocw-16-410-syllabus",
+        "autolab-mit-ocw-2-017j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "autonomous-labs-automation-5",
+          "title": "Deterministic Workcell Finite-State Machines, Resource Locks & Deadlock-Free Petri Nets",
+          "reading": "modules/05-deterministic-fsm-petri-net-locks.md",
+          "objectives": [
+            "autonomous-labs-automation-5-objective-1",
+            "autonomous-labs-automation-5-objective-2",
+            "autonomous-labs-automation-5-objective-3"
+          ],
+          "worked_example": "With W_total = 6 shared slots and allocations (2, 2, 1) against maximum demands (4, 5, 3), free count is W = 1 while remaining needs are (2, 3, 2). Because no batch satisfies N_i <= 1, the marking is unsafe; adding 1 swap slot raises W = 2, enabling safe completion order <Batch 1, Batch 3, Batch 2>.",
+          "question_ids": [
+            "autonomous-labs-automation-5:banker-free-slots",
+            "autonomous-labs-automation-5:petri-invariant-bound",
+            "autonomous-labs-automation-5:fsm-deadlock-table",
+            "autonomous-labs-automation-5:fsm-coffman-select",
+            "autonomous-labs-automation-5:fsm-structured-audit",
+            "autonomous-labs-automation-5:coffman-single"
+          ],
+          "card_ids": [
+            "autonomous-labs-automation-5-card-1",
+            "autonomous-labs-automation-5-card-2",
+            "autonomous-labs-automation-5-card-3",
+            "autonomous-labs-automation-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autolab-module-6",
+      "title": "High-Throughput Scheduling & Throughput Theory: Little's Law, Gantt Makespan & Bottlenecks",
+      "source_ids": [
+        "autolab-mit-ocw-15-053-syllabus",
+        "autolab-mit-ocw-16-410-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "autonomous-labs-automation-6",
+          "title": "High-Throughput Scheduling & Throughput Theory: Little's Law, Gantt Makespan & Bottlenecks",
+          "reading": "modules/06-high-throughput-scheduling-littles-law.md",
+          "objectives": [
+            "autonomous-labs-automation-6-objective-1",
+            "autonomous-labs-automation-6-objective-2",
+            "autonomous-labs-automation-6-objective-3"
+          ],
+          "worked_example": "For synthetic pipeline SynthSched-06 processing N = 12 plates through Pipette (210 s, 1 slot), Incubator (1200 s, 5 parallel slots -> 240 s/plate), and Reader (150 s, 1 slot), the incubator binds at T_bn = 240 s/plate (15.0 plates/h), yielding makespan C_max = (210 + 1200 + 150) + 11(240) = 4200 s.",
+          "question_ids": [
+            "autonomous-labs-automation-6:bottleneck-throughput",
+            "autonomous-labs-automation-6:gantt-makespan",
+            "autonomous-labs-automation-6:littles-law-table",
+            "autonomous-labs-automation-6:scheduling-select",
+            "autonomous-labs-automation-6:kingman-saturation",
+            "autonomous-labs-automation-6:serial-vs-pipeline"
+          ],
+          "card_ids": [
+            "autonomous-labs-automation-6-card-1",
+            "autonomous-labs-automation-6-card-2",
+            "autonomous-labs-automation-6-card-3",
+            "autonomous-labs-automation-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autolab-module-7",
+      "title": "Closed-Loop Experimental Design I: Gaussian-Process Surrogates & Acquisition Functions (UCB / EI)",
+      "source_ids": [
+        "autolab-mit-ocw-6-867-syllabus",
+        "autolab-scikit-learn-gp"
+      ],
+      "lessons": [
+        {
+          "id": "autonomous-labs-automation-7",
+          "title": "Closed-Loop Experimental Design I: Gaussian-Process Surrogates & Acquisition Functions (UCB / EI)",
+          "reading": "modules/07-closed-loop-gp-bayesian-optimization.md",
+          "objectives": [
+            "autonomous-labs-automation-7-objective-1",
+            "autonomous-labs-automation-7-objective-2",
+            "autonomous-labs-automation-7-objective-3"
+          ],
+          "worked_example": "With RBF kernel (sigma_f^2 = 1.00, l = 1.00), noise sigma_n^2 = 0.050, and observations y(0) = 0.400, y(2) = 0.800, candidate x_* = 1.0 has symmetric weights w1 = w2 = 0.51169, yielding posterior mean mu_*(1.0) = 0.6140, variance 0.37929 (sigma_* = 0.6159), UCB(kappa=2) = 1.8458, and EI = 0.1637.",
+          "question_ids": [
+            "autonomous-labs-automation-7:gp-posterior-mean",
+            "autonomous-labs-automation-7:expected-improvement",
+            "autonomous-labs-automation-7:gp-variance-ucb-table",
+            "autonomous-labs-automation-7:bo-select",
+            "autonomous-labs-automation-7:ei-zero-mu",
+            "autonomous-labs-automation-7:rbf-lengthscale"
+          ],
+          "card_ids": [
+            "autonomous-labs-automation-7-card-1",
+            "autonomous-labs-automation-7-card-2",
+            "autonomous-labs-automation-7-card-3",
+            "autonomous-labs-automation-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autolab-module-8",
+      "title": "Closed-Loop Experimental Design II: Stopping Rules, Batch Diversity & Model-Mismatch Safeguards",
+      "source_ids": [
+        "autolab-mit-ocw-6-867-syllabus",
+        "autolab-scikit-learn-gp",
+        "autolab-mit-ocw-15-053-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "autonomous-labs-automation-8",
+          "title": "Closed-Loop Experimental Design II: Stopping Rules, Batch Diversity & Model-Mismatch Safeguards",
+          "reading": "modules/08-sequential-stopping-batch-diversity.md",
+          "objectives": [
+            "autonomous-labs-automation-8-objective-1",
+            "autonomous-labs-automation-8-objective-2",
+            "autonomous-labs-automation-8-objective-3"
+          ],
+          "worked_example": "With already-selected x^(1) = 1.00 and repulsion scale r_pen = 0.50, candidate x_B = 1.20 (raw EI = 0.230) drops by factor 1 - exp(-0.080) = 0.07688 to alpha_batch = 0.01768, whereas distant candidate x_C = 2.00 (raw EI = 0.160) retains 0.86466 * 0.160 = 0.13835 and wins selection.",
+          "question_ids": [
+            "autonomous-labs-automation-8:local-penalization",
+            "autonomous-labs-automation-8:regret-bound",
+            "autonomous-labs-automation-8:stopping-mismatch-table",
+            "autonomous-labs-automation-8:batch-safeguards-select",
+            "autonomous-labs-automation-8:premature-stopping",
+            "autonomous-labs-automation-8:anchor-points"
+          ],
+          "card_ids": [
+            "autonomous-labs-automation-8-card-1",
+            "autonomous-labs-automation-8-card-2",
+            "autonomous-labs-automation-8-card-3",
+            "autonomous-labs-automation-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autolab-module-9",
+      "title": "Inline Anomaly Detection: Pipette Pressure Waveforms, EWMA/CUSUM Control & Optical Outlier Gating",
+      "source_ids": [
+        "autolab-nist-handbook-pmc",
+        "autolab-mit-ocw-20-109-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "autonomous-labs-automation-9",
+          "title": "Inline Anomaly Detection: Pipette Pressure Waveforms, EWMA/CUSUM Control & Optical Outlier Gating",
+          "reading": "modules/09-inline-anomaly-ewma-cusum.md",
+          "objectives": [
+            "autonomous-labs-automation-9-objective-1",
+            "autonomous-labs-automation-9-objective-2",
+            "autonomous-labs-automation-9-objective-3"
+          ],
+          "worked_example": "For target mu_0 = 100.0 uL and baseline sigma = 0.80 uL, EWMA (lambda = 0.25, L = 3.0) has asymptotic half-width 2.40 * sqrt(0.25/1.75) = 0.9071 uL (UCL = 100.91 uL). Observing 101.2 and 101.4 uL updates z_2 = 100.575 uL and upper CUSUM (K = 0.40 uL) to C_2^+ = 1.80 uL.",
+          "question_ids": [
+            "autonomous-labs-automation-9:ewma-ucl",
+            "autonomous-labs-automation-9:cusum-step3",
+            "autonomous-labs-automation-9:anomaly-ewma-mad",
+            "autonomous-labs-automation-9:anomaly-select",
+            "autonomous-labs-automation-9:waveform-clog-vs-air",
+            "autonomous-labs-automation-9:cusum-reset-rule"
+          ],
+          "card_ids": [
+            "autonomous-labs-automation-9-card-1",
+            "autonomous-labs-automation-9-card-2",
+            "autonomous-labs-automation-9-card-3",
+            "autonomous-labs-automation-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autolab-module-10",
+      "title": "Fail-Closed Safety Interlocks & Watchdog State Invariants",
+      "source_ids": [
+        "autolab-mit-ocw-16-842-syllabus",
+        "autolab-mit-ocw-16-410-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "autonomous-labs-automation-10",
+          "title": "Fail-Closed Safety Interlocks & Watchdog State Invariants",
+          "reading": "modules/10-fail-closed-interlocks-watchdogs.md",
+          "objectives": [
+            "autonomous-labs-automation-10-objective-1",
+            "autonomous-labs-automation-10-objective-2",
+            "autonomous-labs-automation-10-objective-3"
+          ],
+          "worked_example": "For watchdog timeout T_wd = 0.650 s, poll interval 0.150 s, and actuation stop delay 0.120 s, latency margin is 0.650 - 0.270 = 0.380 s. For two spill detectors with P_A = P_B = 0.020 and beta_CCF = 0.050, coupled system failure probability is (0.95^2)(0.0004) + 0.05(0.020) = 0.001361.",
+          "question_ids": [
+            "autonomous-labs-automation-10:watchdog-margin",
+            "autonomous-labs-automation-10:fault-tree-ccf",
+            "autonomous-labs-automation-10:interlock-fault-table",
+            "autonomous-labs-automation-10:interlock-select",
+            "autonomous-labs-automation-10:interlock-structured",
+            "autonomous-labs-automation-10:fail-open-hazard"
+          ],
+          "card_ids": [
+            "autonomous-labs-automation-10-card-1",
+            "autonomous-labs-automation-10-card-2",
+            "autonomous-labs-automation-10-card-3",
+            "autonomous-labs-automation-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autolab-module-11",
+      "title": "Automated Data Provenance, Schema Validation, Barcode Binding & Missing-Channel Preservation",
+      "source_ids": [
+        "autolab-mit-ocw-20-109-syllabus",
+        "autolab-nist-tn1297-uncertainty"
+      ],
+      "lessons": [
+        {
+          "id": "autonomous-labs-automation-11",
+          "title": "Automated Data Provenance, Schema Validation, Barcode Binding & Missing-Channel Preservation",
+          "reading": "modules/11-data-provenance-schema-plate-binding.md",
+          "objectives": [
+            "autonomous-labs-automation-11-objective-1",
+            "autonomous-labs-automation-11-objective-2",
+            "autonomous-labs-automation-11-objective-3"
+          ],
+          "worked_example": "Across four valid gravimetric wells [49.8, 50.1, 50.3, 49.8] uL with a fifth well blank, valid mean is 50.00 uL (SD = 0.2449 uL, CV = 0.490%). Erroneously imputing 0.0 for the blank drops mean to 40.00 uL and explodes SD to 22.36 uL (CV = 55.90%).",
+          "question_ids": [
+            "autonomous-labs-automation-11:missing-preserving-cv",
+            "autonomous-labs-automation-11:zero-imputation-cv",
+            "autonomous-labs-automation-11:provenance-audit-table",
+            "autonomous-labs-automation-11:provenance-select",
+            "autonomous-labs-automation-11:bijection-collision",
+            "autonomous-labs-automation-11:imputation-bo-impact"
+          ],
+          "card_ids": [
+            "autonomous-labs-automation-11-card-1",
+            "autonomous-labs-automation-11-card-2",
+            "autonomous-labs-automation-11-card-3",
+            "autonomous-labs-automation-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autolab-module-12",
+      "title": "Virtual Lab: Synthetic Air-Displacement Compressibility, Gravimetric Calibration & Schedule Makespan Reconciliation",
+      "source_ids": [
+        "autolab-mit-ocw-5-310-syllabus",
+        "autolab-nist-tn1297-uncertainty",
+        "autolab-openstax-uphy1-ch14"
+      ],
+      "lessons": [
+        {
+          "id": "autonomous-labs-automation-12",
+          "title": "Virtual Lab: Synthetic Air-Displacement Compressibility, Gravimetric Calibration & Schedule Makespan Reconciliation",
+          "reading": "labs/autonomous-liquid-handling-lab.md",
+          "objectives": [
+            "autonomous-labs-automation-12-objective-1",
+            "autonomous-labs-automation-12-objective-2",
+            "autonomous-labs-automation-12-objective-3"
+          ],
+          "worked_example": "In trace LH01 of liquid-handling-traces.csv, Boyle deficit is 0.8961 uL (V_asp = 99.1039 uL), Hagen-Poiseuille pressure drop is 91.64 Pa, buoyancy-corrected gravimetric volume matches 99.1039 uL, optical concentration is 80.0 uM, and Little's Law incubator residence time is 4 * 180.0 = 720.0 s.",
+          "question_ids": [
+            "autonomous-labs-automation-12:lh02-boyle-deficit",
+            "autonomous-labs-automation-12:lh02-hp-pressure",
+            "autonomous-labs-automation-12:lab-reconciliation",
+            "autonomous-labs-automation-12:lab-bounds-select",
+            "autonomous-labs-automation-12:lh05-missing-rule",
+            "autonomous-labs-automation-12:lh02-vs-lh01-visc"
+          ],
+          "card_ids": [
+            "autonomous-labs-automation-12-card-1",
+            "autonomous-labs-automation-12-card-2",
+            "autonomous-labs-automation-12-card-3",
+            "autonomous-labs-automation-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autolab-module-13",
+      "title": "Coupled Throughput-Accuracy-Safety Multi-Objective Trade-Offs in Self-Driving Labs",
+      "source_ids": [
+        "autolab-mit-ocw-16-842-syllabus",
+        "autolab-mit-ocw-15-053-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "autonomous-labs-automation-13",
+          "title": "Coupled Throughput-Accuracy-Safety Multi-Objective Trade-Offs in Self-Driving Labs",
+          "reading": "modules/12-coupled-throughput-accuracy-safety-tradeoffs.md",
+          "objectives": [
+            "autonomous-labs-automation-13-objective-1",
+            "autonomous-labs-automation-13-objective-2",
+            "autonomous-labs-automation-13-objective-3"
+          ],
+          "worked_example": "Transferring 12000 uL/plate (120 s fixed move+wait, reader 210 s, incubator 200 s/plate) at Q = 120 uL/s achieves 16.36 plates/h but spikes viscous suction to 7509.7 Pa (> 6000 Pa ceiling); lowering Q to 90.0 uL/s reduces suction to feasible 5632.3 Pa at 14.21 plates/h.",
+          "question_ids": [
+            "autonomous-labs-automation-13:coupled-pipette-cycle",
+            "autonomous-labs-automation-13:max-feasible-flow",
+            "autonomous-labs-automation-13:pareto-tradeoff-table",
+            "autonomous-labs-automation-13:tradeoff-select",
+            "autonomous-labs-automation-13:zero-gain-flow-boost",
+            "autonomous-labs-automation-13:pareto-definition"
+          ],
+          "card_ids": [
+            "autonomous-labs-automation-13-card-1",
+            "autonomous-labs-automation-13-card-2",
+            "autonomous-labs-automation-13-card-3",
+            "autonomous-labs-automation-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autolab-module-14",
+      "title": "Open-Source Hardware BOM & Calibration Cost-Reduction Modeling",
+      "source_ids": [
+        "autolab-mit-ocw-2-017j-syllabus",
+        "autolab-mit-ocw-2-12-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "autonomous-labs-automation-14",
+          "title": "Open-Source Hardware BOM & Calibration Cost-Reduction Modeling",
+          "reading": "modules/13-open-source-hardware-bom-modeling.md",
+          "objectives": [
+            "autonomous-labs-automation-14-objective-1",
+            "autonomous-labs-automation-14-objective-2",
+            "autonomous-labs-automation-14-objective-3"
+          ],
+          "worked_example": "For synthetic pump SynthPump-13 (200 steps/rev, 16x microstepping, 2.00 mm/rev screw, 40% efficiency, r_syr = 2.50 mm, tau_motor = 0.180 N*m, F_ax = 45.0 N), volumetric step is 0.01227 uL/microstep, required torque is 0.03581 N*m (safety factor 5.03), and amortized cost is 2.54 units/plate.",
+          "question_ids": [
+            "autonomous-labs-automation-14:syringe-step-vol",
+            "autonomous-labs-automation-14:lead-screw-torque-margin",
+            "autonomous-labs-automation-14:bom-cost-table",
+            "autonomous-labs-automation-14:bom-select",
+            "autonomous-labs-automation-14:pitch-vs-resolution",
+            "autonomous-labs-automation-14:bom-scope-check"
+          ],
+          "card_ids": [
+            "autonomous-labs-automation-14-card-1",
+            "autonomous-labs-automation-14-card-2",
+            "autonomous-labs-automation-14-card-3",
+            "autonomous-labs-automation-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autolab-module-15",
+      "title": "Closed-Loop Liquid-Handling & Assay Workcell Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "autolab-mit-ocw-16-842-syllabus",
+        "autolab-mit-ocw-2-017j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "autonomous-labs-automation-project-guide",
+          "title": "Closed-Loop Liquid-Handling & Assay Workcell Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/closed-loop-assay-project-guide.md",
+          "objectives": [
+            "autonomous-labs-automation-project-guide-objective-1",
+            "autonomous-labs-automation-project-guide-objective-2",
+            "autonomous-labs-automation-project-guide-objective-3"
+          ],
+          "worked_example": "For separate worked bench X_BENCH, RSS positioning error is 0.06403 mm, Boyle deficit is 0.583%, Hagen-Poiseuille pressure drop is 254.55 Pa, bottleneck throughput is 22.50 plates/h, and watchdog margin is 0.380 s.",
+          "question_ids": [
+            "autonomous-labs-automation-project-guide:rehearsal-rss",
+            "autonomous-labs-automation-project-guide:rehearsal-boyle",
+            "autonomous-labs-automation-project-guide:rehearsal-full-reconcile",
+            "autonomous-labs-automation-project-guide:rehearsal-assumptions",
+            "autonomous-labs-automation-project-guide:rehearsal-alpha-boyle",
+            "autonomous-labs-automation-project-guide:rehearsal-scope-boundary"
+          ],
+          "card_ids": [
+            "autonomous-labs-automation-project-guide-card-1",
+            "autonomous-labs-automation-project-guide-card-2",
+            "autonomous-labs-automation-project-guide-card-3",
+            "autonomous-labs-automation-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autolab-module-16",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Error Propagation Across an Autonomous Workcell",
+      "source_ids": [
+        "autolab-mit-ocw-16-842-syllabus",
+        "autolab-mit-ocw-16-410-syllabus",
+        "autolab-nist-tn1297-uncertainty"
+      ],
+      "lessons": [
+        {
+          "id": "autonomous-labs-automation-15",
+          "title": "Cumulative Quantitative Synthesis: End-to-End Error Propagation Across an Autonomous Workcell",
+          "reading": "modules/14-cumulative-workcell-synthesis.md",
+          "objectives": [
+            "autonomous-labs-automation-15-objective-1",
+            "autonomous-labs-automation-15-objective-2",
+            "autonomous-labs-automation-15-objective-3"
+          ],
+          "worked_example": "In synthetic assembly SynthCell-14 (mu = 5.00 mPa*s, r = 0.30 mm, L = 12 mm, V_d = 200 uL), Boyle deficit is 0.973%, delta_P_HP is 943.1 Pa, and 4*tau_lag wait is 0.1489 s. Combining u_V/V = 1.20%, u_A/A = 0.80%, and u_ell/ell = 1.50% in quadrature gives u_c/c = 2.081%.",
+          "question_ids": [
+            "autonomous-labs-automation-15:coupled-conc-uncertainty",
+            "autonomous-labs-automation-15:synthesis-4tau-wait",
+            "autonomous-labs-automation-15:end-to-end-table",
+            "autonomous-labs-automation-15:synthesis-select",
+            "autonomous-labs-automation-15:variance-dominance-choice",
+            "autonomous-labs-automation-15:coupled-pathlength-corr"
+          ],
+          "card_ids": [
+            "autonomous-labs-automation-15-card-1",
+            "autonomous-labs-automation-15-card-2",
+            "autonomous-labs-automation-15-card-3",
+            "autonomous-labs-automation-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autolab-module-17",
+      "title": "Case Analysis: Closed-Loop Failure, Provenance Audit & Model Identifiability",
+      "source_ids": [
+        "autolab-mit-ocw-20-109-syllabus",
+        "autolab-nist-handbook-pmc"
+      ],
+      "lessons": [
+        {
+          "id": "autonomous-labs-automation-16",
+          "title": "Case Analysis: Closed-Loop Failure, Provenance Audit & Model Identifiability",
+          "reading": "modules/15-closed-loop-failure-provenance-case.md",
+          "objectives": [
+            "autonomous-labs-automation-16-objective-1",
+            "autonomous-labs-automation-16-objective-2",
+            "autonomous-labs-automation-16-objective-3"
+          ],
+          "worked_example": "In audit scenario SynthAudit-15, Wells B1-B3 average 0.800 AU (CV = 0.50%) while raw Well B4 is blank ('optical-channel-unrecorded'). Zero-imputing B4 pulls the 4-well average down to 0.600 AU (CV = 66.7%), whereas nominal pressure integrals and gravimetry prove the defect is purely software zero imputation.",
+          "question_ids": [
+            "autonomous-labs-automation-16:case-opt-conc",
+            "autonomous-labs-automation-16:case-imputation-ratio",
+            "autonomous-labs-automation-16:case-identifiability-table",
+            "autonomous-labs-automation-16:case-select",
+            "autonomous-labs-automation-16:case-structured-audit",
+            "autonomous-labs-automation-16:barcode-swap-signature"
+          ],
+          "card_ids": [
+            "autonomous-labs-automation-16-card-1",
+            "autonomous-labs-automation-16-card-2",
+            "autonomous-labs-automation-16-card-3",
+            "autonomous-labs-automation-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "autonomous-labs-automation-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Workcell Kinematics, Deck Calibration, Affine Fiducials & Tip-to-Well Error Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "autonomous-labs-automation-1-objective-1",
+        "autonomous-labs-automation-1-objective-2",
+        "autonomous-labs-automation-1-objective-3",
+        "autonomous-labs-automation-outcome-1"
+      ],
+      "question_ids": [
+        "autonomous-labs-automation-1:rss-tip-error",
+        "autonomous-labs-automation-1:well-clearance-margin",
+        "autonomous-labs-automation-1:affine-fiducial-table",
+        "autonomous-labs-automation-1:kinematics-select",
+        "autonomous-labs-automation-1:thermal-bias-check",
+        "autonomous-labs-automation-1:tilt-coupling"
+      ],
+      "points": 9
+    },
+    {
+      "id": "autonomous-labs-automation-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Liquid-Handling Physics I: Air-Displacement Compressibility, Hydrostatic Head & Evaporation Drift practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "autonomous-labs-automation-2-objective-1",
+        "autonomous-labs-automation-2-objective-2",
+        "autonomous-labs-automation-2-objective-3",
+        "autonomous-labs-automation-outcome-1"
+      ],
+      "question_ids": [
+        "autonomous-labs-automation-2:boyle-deficit",
+        "autonomous-labs-automation-2:thermal-cushion-drift",
+        "autonomous-labs-automation-2:air-displacement-table",
+        "autonomous-labs-automation-2:air-physics-select",
+        "autonomous-labs-automation-2:evap-conc-shift",
+        "autonomous-labs-automation-2:dead-vol-ratio"
+      ],
+      "points": 9
+    },
+    {
+      "id": "autonomous-labs-automation-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Liquid-Handling Physics II: Viscous Hagen-Poiseuille Flow, Capillary Retention & Blowout Residual Error practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "autonomous-labs-automation-3-objective-1",
+        "autonomous-labs-automation-3-objective-2",
+        "autonomous-labs-automation-3-objective-3",
+        "autonomous-labs-automation-outcome-1"
+      ],
+      "question_ids": [
+        "autonomous-labs-automation-3:hp-pressure-drop",
+        "autonomous-labs-automation-3:rc-lag-tau",
+        "autonomous-labs-automation-3:capillary-bond-table",
+        "autonomous-labs-automation-3:viscous-select",
+        "autonomous-labs-automation-3:wait-4tau-fraction",
+        "autonomous-labs-automation-3:blowout-tradeoff"
+      ],
+      "points": 9
+    },
+    {
+      "id": "autonomous-labs-automation-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Inline Gravimetric & Optical Metrology: Load-Cell Buoyancy, Settling & Beer-Lambert Plate Readers practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "autonomous-labs-automation-4-objective-1",
+        "autonomous-labs-automation-4-objective-2",
+        "autonomous-labs-automation-4-objective-3",
+        "autonomous-labs-automation-outcome-2"
+      ],
+      "question_ids": [
+        "autonomous-labs-automation-4:gravimetric-buoyancy",
+        "autonomous-labs-automation-4:z-prime-factor",
+        "autonomous-labs-automation-4:metrology-settling-bl",
+        "autonomous-labs-automation-4:metrology-select",
+        "autonomous-labs-automation-4:evap-back-extrap",
+        "autonomous-labs-automation-4:nir-pathlength-check"
+      ],
+      "points": 9
+    },
+    {
+      "id": "autonomous-labs-automation-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Deterministic Workcell Finite-State Machines, Resource Locks & Deadlock-Free Petri Nets practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "autonomous-labs-automation-5-objective-1",
+        "autonomous-labs-automation-5-objective-2",
+        "autonomous-labs-automation-5-objective-3",
+        "autonomous-labs-automation-outcome-3"
+      ],
+      "question_ids": [
+        "autonomous-labs-automation-5:banker-free-slots",
+        "autonomous-labs-automation-5:petri-invariant-bound",
+        "autonomous-labs-automation-5:fsm-deadlock-table",
+        "autonomous-labs-automation-5:fsm-coffman-select",
+        "autonomous-labs-automation-5:fsm-structured-audit",
+        "autonomous-labs-automation-5:coffman-single"
+      ],
+      "points": 10
+    },
+    {
+      "id": "autonomous-labs-automation-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "High-Throughput Scheduling & Throughput Theory: Little's Law, Gantt Makespan & Bottlenecks practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "autonomous-labs-automation-6-objective-1",
+        "autonomous-labs-automation-6-objective-2",
+        "autonomous-labs-automation-6-objective-3",
+        "autonomous-labs-automation-outcome-3"
+      ],
+      "question_ids": [
+        "autonomous-labs-automation-6:bottleneck-throughput",
+        "autonomous-labs-automation-6:gantt-makespan",
+        "autonomous-labs-automation-6:littles-law-table",
+        "autonomous-labs-automation-6:scheduling-select",
+        "autonomous-labs-automation-6:kingman-saturation",
+        "autonomous-labs-automation-6:serial-vs-pipeline"
+      ],
+      "points": 9
+    },
+    {
+      "id": "autonomous-labs-automation-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Closed-Loop Experimental Design I: Gaussian-Process Surrogates & Acquisition Functions (UCB / EI) practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "autonomous-labs-automation-7-objective-1",
+        "autonomous-labs-automation-7-objective-2",
+        "autonomous-labs-automation-7-objective-3",
+        "autonomous-labs-automation-outcome-4"
+      ],
+      "question_ids": [
+        "autonomous-labs-automation-7:gp-posterior-mean",
+        "autonomous-labs-automation-7:expected-improvement",
+        "autonomous-labs-automation-7:gp-variance-ucb-table",
+        "autonomous-labs-automation-7:bo-select",
+        "autonomous-labs-automation-7:ei-zero-mu",
+        "autonomous-labs-automation-7:rbf-lengthscale"
+      ],
+      "points": 9
+    },
+    {
+      "id": "autonomous-labs-automation-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Closed-Loop Experimental Design II: Stopping Rules, Batch Diversity & Model-Mismatch Safeguards practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "autonomous-labs-automation-8-objective-1",
+        "autonomous-labs-automation-8-objective-2",
+        "autonomous-labs-automation-8-objective-3",
+        "autonomous-labs-automation-outcome-4"
+      ],
+      "question_ids": [
+        "autonomous-labs-automation-8:local-penalization",
+        "autonomous-labs-automation-8:regret-bound",
+        "autonomous-labs-automation-8:stopping-mismatch-table",
+        "autonomous-labs-automation-8:batch-safeguards-select",
+        "autonomous-labs-automation-8:premature-stopping",
+        "autonomous-labs-automation-8:anchor-points"
+      ],
+      "points": 9
+    },
+    {
+      "id": "autonomous-labs-automation-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Inline Anomaly Detection: Pipette Pressure Waveforms, EWMA/CUSUM Control & Optical Outlier Gating practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "autonomous-labs-automation-9-objective-1",
+        "autonomous-labs-automation-9-objective-2",
+        "autonomous-labs-automation-9-objective-3",
+        "autonomous-labs-automation-outcome-2"
+      ],
+      "question_ids": [
+        "autonomous-labs-automation-9:ewma-ucl",
+        "autonomous-labs-automation-9:cusum-step3",
+        "autonomous-labs-automation-9:anomaly-ewma-mad",
+        "autonomous-labs-automation-9:anomaly-select",
+        "autonomous-labs-automation-9:waveform-clog-vs-air",
+        "autonomous-labs-automation-9:cusum-reset-rule"
+      ],
+      "points": 9
+    },
+    {
+      "id": "autonomous-labs-automation-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fail-Closed Safety Interlocks & Watchdog State Invariants practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "autonomous-labs-automation-10-objective-1",
+        "autonomous-labs-automation-10-objective-2",
+        "autonomous-labs-automation-10-objective-3",
+        "autonomous-labs-automation-outcome-3"
+      ],
+      "question_ids": [
+        "autonomous-labs-automation-10:watchdog-margin",
+        "autonomous-labs-automation-10:fault-tree-ccf",
+        "autonomous-labs-automation-10:interlock-fault-table",
+        "autonomous-labs-automation-10:interlock-select",
+        "autonomous-labs-automation-10:interlock-structured",
+        "autonomous-labs-automation-10:fail-open-hazard"
+      ],
+      "points": 10
+    },
+    {
+      "id": "autonomous-labs-automation-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Automated Data Provenance, Schema Validation, Barcode Binding & Missing-Channel Preservation practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "autonomous-labs-automation-11-objective-1",
+        "autonomous-labs-automation-11-objective-2",
+        "autonomous-labs-automation-11-objective-3",
+        "autonomous-labs-automation-outcome-4"
+      ],
+      "question_ids": [
+        "autonomous-labs-automation-11:missing-preserving-cv",
+        "autonomous-labs-automation-11:zero-imputation-cv",
+        "autonomous-labs-automation-11:provenance-audit-table",
+        "autonomous-labs-automation-11:provenance-select",
+        "autonomous-labs-automation-11:bijection-collision",
+        "autonomous-labs-automation-11:imputation-bo-impact"
+      ],
+      "points": 9
+    },
+    {
+      "id": "autonomous-labs-automation-12-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic air-displacement compressibility, gravimetric calibration & schedule reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "autonomous-labs-automation-12-objective-1",
+        "autonomous-labs-automation-12-objective-2",
+        "autonomous-labs-automation-12-objective-3",
+        "autonomous-labs-automation-outcome-5"
+      ],
+      "question_ids": [
+        "autonomous-labs-automation-12:lh02-boyle-deficit",
+        "autonomous-labs-automation-12:lh02-hp-pressure",
+        "autonomous-labs-automation-12:lab-reconciliation",
+        "autonomous-labs-automation-12:lab-bounds-select",
+        "autonomous-labs-automation-12:lh05-missing-rule",
+        "autonomous-labs-automation-12:lh02-vs-lh01-visc"
+      ],
+      "points": 10
+    },
+    {
+      "id": "autonomous-labs-automation-13-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coupled Throughput-Accuracy-Safety Multi-Objective Trade-Offs in Self-Driving Labs practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "autonomous-labs-automation-13-objective-1",
+        "autonomous-labs-automation-13-objective-2",
+        "autonomous-labs-automation-13-objective-3",
+        "autonomous-labs-automation-outcome-6"
+      ],
+      "question_ids": [
+        "autonomous-labs-automation-13:coupled-pipette-cycle",
+        "autonomous-labs-automation-13:max-feasible-flow",
+        "autonomous-labs-automation-13:pareto-tradeoff-table",
+        "autonomous-labs-automation-13:tradeoff-select",
+        "autonomous-labs-automation-13:zero-gain-flow-boost",
+        "autonomous-labs-automation-13:pareto-definition"
+      ],
+      "points": 9
+    },
+    {
+      "id": "autonomous-labs-automation-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Open-Source Hardware BOM & Calibration Cost-Reduction Modeling practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "autonomous-labs-automation-14-objective-1",
+        "autonomous-labs-automation-14-objective-2",
+        "autonomous-labs-automation-14-objective-3",
+        "autonomous-labs-automation-outcome-6"
+      ],
+      "question_ids": [
+        "autonomous-labs-automation-14:syringe-step-vol",
+        "autonomous-labs-automation-14:lead-screw-torque-margin",
+        "autonomous-labs-automation-14:bom-cost-table",
+        "autonomous-labs-automation-14:bom-select",
+        "autonomous-labs-automation-14:pitch-vs-resolution",
+        "autonomous-labs-automation-14:bom-scope-check"
+      ],
+      "points": 9
+    },
+    {
+      "id": "autonomous-labs-automation-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Closed-loop liquid-handling & workcell audit project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "autonomous-labs-automation-project-guide-objective-1",
+        "autonomous-labs-automation-project-guide-objective-2",
+        "autonomous-labs-automation-project-guide-objective-3",
+        "autonomous-labs-automation-outcome-6"
+      ],
+      "question_ids": [
+        "autonomous-labs-automation-project-guide:rehearsal-rss",
+        "autonomous-labs-automation-project-guide:rehearsal-boyle",
+        "autonomous-labs-automation-project-guide:rehearsal-full-reconcile",
+        "autonomous-labs-automation-project-guide:rehearsal-assumptions",
+        "autonomous-labs-automation-project-guide:rehearsal-alpha-boyle",
+        "autonomous-labs-automation-project-guide:rehearsal-scope-boundary"
+      ],
+      "points": 10
+    },
+    {
+      "id": "autonomous-labs-automation-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Error Propagation Across an Autonomous Workcell practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "autonomous-labs-automation-15-objective-1",
+        "autonomous-labs-automation-15-objective-2",
+        "autonomous-labs-automation-15-objective-3",
+        "autonomous-labs-automation-outcome-6"
+      ],
+      "question_ids": [
+        "autonomous-labs-automation-15:coupled-conc-uncertainty",
+        "autonomous-labs-automation-15:synthesis-4tau-wait",
+        "autonomous-labs-automation-15:end-to-end-table",
+        "autonomous-labs-automation-15:synthesis-select",
+        "autonomous-labs-automation-15:variance-dominance-choice",
+        "autonomous-labs-automation-15:coupled-pathlength-corr"
+      ],
+      "points": 9
+    },
+    {
+      "id": "autonomous-labs-automation-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Closed-Loop Failure, Provenance Audit & Model Identifiability practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "autonomous-labs-automation-16-objective-1",
+        "autonomous-labs-automation-16-objective-2",
+        "autonomous-labs-automation-16-objective-3",
+        "autonomous-labs-automation-outcome-6"
+      ],
+      "question_ids": [
+        "autonomous-labs-automation-16:case-opt-conc",
+        "autonomous-labs-automation-16:case-imputation-ratio",
+        "autonomous-labs-automation-16:case-identifiability-table",
+        "autonomous-labs-automation-16:case-select",
+        "autonomous-labs-automation-16:case-structured-audit",
+        "autonomous-labs-automation-16:barcode-swap-signature"
+      ],
+      "points": 10
+    },
+    {
+      "id": "autonomous-labs-automation-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Closed-loop liquid-handling & assay workcell audit project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "autonomous-labs-automation-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Closed-loop failure, provenance audit & model identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/liquid-handling-traces.csv",
+    "assignments/autolab-workcell-rehearsal.csv",
+    "assessment-specs/autolab-workcell-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original 14-week Autonomous Laboratories, Liquid Handling & Closed-Loop Experimentation package (partial, unreviewed, formative-only)."
+    }
+  ],
+  "limitations": [
+    "Package maturity is partial, unreviewed, and formative-only with workload estimated_total_hours = null.",
+    "All workcell specifications, liquid-handling traces, pressure waveforms, gravimetric records, and schedules are original synthetic engineering models.",
+    "Interlock, watchdog, and provenance models verify abstract state-machine and schema logic only and provide no physical robot safety certification or regulatory compliance."
+  ],
+  "intentionally_omitted": [
+    "Physical robot safety certification (ISO/ANSI), electrical E-stop hardware wiring, and real-time controller firmware.",
+    "Regulatory validation pathways including FDA, GLP, GMP, and 21 CFR Part 11 electronic-record compliance.",
+    "Clinical diagnostics, therapeutic human dosing, and commercial vendor procurement or deployment.",
+    "Summative grading, proctored exams, and independent human subject-matter review."
+  ]
+}
