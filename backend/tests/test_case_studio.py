@@ -191,6 +191,7 @@ def test_all_authored_courses_expose_their_existing_case_studies():
             "organic-chemistry", "statistics", "robotics", "geroscience", "lab-measurement",
             "lab-biosafety", "biophysics", "nanomedicine",
             "thermodynamics", "molecular-biology", "organic-chemistry-2", "analytical-chemistry",
+            "nuclear-engineering", "power-systems-lab-energy", "immunology", "stem-cell-biology",
         )
     }
     # Physics E&M authored six milestones for its six project tasks.

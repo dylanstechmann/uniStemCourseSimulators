@@ -82,6 +82,26 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "secondary_zones": ("fabrication-yard",),
         "rationale": "Process design, recovery, and scale-up fundamentals for utility and recycling loops.",
     },
+    "nuclear-engineering": {
+        "primary_zone": "life-support",
+        "secondary_zones": ("fabrication-yard",),
+        "rationale": (
+            "First-principles fission energy conservation, decay-heat thermal budgets, and "
+            "radiation-shielding attenuation models support closed-loop high-density habitat "
+            "power and shielding energy ledgers, with secondary radiation-damage DPA alignment "
+            "to structural alloy selection in fabrication-yard."
+        ),
+    },
+    "power-systems-lab-energy": {
+        "primary_zone": "life-support",
+        "secondary_zones": ("robotics-bay", "fabrication-yard", "farm"),
+        "rationale": (
+            "Models three-phase AC distribution, power electronics/inverters, solar-plus-storage "
+            "N-1 outage autonomy, protection coordination, and facility CHP thermal recovery "
+            "budgets supporting life-support power/thermal infrastructure alongside robotics-bay, "
+            "fabrication-yard, and farm energy loads."
+        ),
+    },
     "thermodynamics": {
         "primary_zone": "life-support",
         "secondary_zones": ("fabrication-yard", "bio-lab"),
@@ -193,6 +213,15 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "secondary_zones": ("farm", "medical-research"),
         "rationale": "Volumetric/gravimetric verification, dilution arithmetic, and solution preparation.",
     },
+    "stem-cell-biology": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("medical-research", "gene-editing-evidence"),
+        "rationale": (
+            "Quantitative potency, Markov branching, niche drift, single-cell RNA velocity, and "
+            "genomic stability modeling anchor experimental bio-lab lineage verification while "
+            "informing medical-research and gene-editing evidence boundaries."
+        ),
+    },
     # gene-editing-evidence (base-editing-evidence)
     "biochemistry": {
         "primary_zone": "gene-editing-evidence",
@@ -223,6 +252,15 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "primary_zone": "medical-research",
         "secondary_zones": ("bio-lab",),
         "rationale": "Aging biology, regenerative hypotheses, and translational evidence limits.",
+    },
+    "immunology": {
+        "primary_zone": "medical-research",
+        "secondary_zones": ("bio-lab", "gene-editing-evidence"),
+        "rationale": (
+            "Quantitative immune recognition, effector clearance, tolerance thresholds, and "
+            "immunometric assay identifiability anchor biomedical research models while supporting "
+            "bio-lab metrology and gene/cell evidence synthesis."
+        ),
     },
     "nanomedicine": {
         "primary_zone": "medical-research",

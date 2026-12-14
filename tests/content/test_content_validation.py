@@ -175,7 +175,7 @@ def test_preserved_inventory_is_honest_partial(repository):
     # self-checks for each course whose project has a learner route, 6 E&M milestones, the 8-lesson
     # cell-culture partial's 8 cases, 6 cases each for the agriculture/materials/chemical-engineering surveys,
     # and the Biomaterials fabrication/implant dossier case.
-    assert result.inventory["courses"] == 39 and result.inventory["cases"] == 238
+    assert result.inventory["courses"] == 43 and result.inventory["cases"] == 262
     assert sum(warning["code"] == "legacy-depth" for warning in result.warnings) == 0
     # Assessments list the course outcomes their items assess, so no package has an unmapped outcome.
     assert not [warning for warning in result.warnings if warning["code"] == "objective-coverage"]

@@ -299,3 +299,32 @@ Analytical Chemistry 0.1.0 is an original AI-assisted 14-week package (16 module
 - [Analytical Chemistry 2.1 (David Harvey), Chemistry LibreTexts](https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_%28Harvey%29)
 
 Clinical diagnostics, human dosing, FDA/EMA/ICH regulatory validation, GMP release, distribution, commercialization, and operational instrument SOP recipes remain strictly excluded.
+
+## Materials Engineering for Fabrication (0.3.0 semester deepening)
+
+Six additional link-only comparator and methods records (`fab2-mit-ocw-3-044-spring-2013-syllabus`, `fab2-mit-ocw-3-063-spring-2007-syllabus`, `fab2-mit-ocw-3-11-fall-1999-syllabus`, `fab2-mit-ocw-2-002-spring-2004-syllabus`, `fab2-mit-ocw-3-37-fall-2002-syllabus`, and `fab2-nist-sematech-product-reliability`) were verified on 2026-12-14 to scope Modules 8–12 (solidification/shrinkage/thermal stress, polymer cure/composite laminates, subtractive surface integrity/fatigue, joining dilution/Volkersen shear-lag/NDE detectability, and Weibull lot reliability/DFM synthesis). All records remain strictly link-only with zero imported prose, figures, tables, problems, datasets or code, and existing 0.1.0/0.2.0 `mapped_courses` arrays are untouched.
+
+## Nuclear Engineering: Neutron Transport & Reactor Physics (0.1.0)
+
+The `nuclear-engineering` package (`0.1.0`) was authored on 2026-12-14 as an original AI-assisted CC-BY-4.0 14-week Year 3 curriculum (17 modules/lessons, 102 practice items with 17 seeded `authored-variants-v1` variants, 68 retrieval cards, 1 synthetic CSV criticality/inhour/gamma-shielding virtual lab, 1 optional coupled core-shielding project guide with rehearsal and candidate CSVs, and 6 zero-point Case studio entries). Eleven distinct link-only comparator and reference records (`nuceng-mit-ocw-22-01-fall-2016`, `nuceng-mit-ocw-22-01-fall-2016-syllabus`, `nuceng-mit-ocw-22-01-fall-2016-readings`, `nuceng-mit-ocw-22-05-fall-2009-syllabus`, `nuceng-mit-ocw-22-05-fall-2009-notes`, `nuceng-mit-ocw-22-06-fall-2010-syllabus`, `nuceng-mit-ocw-22-06-fall-2010-lectures`, `nuceng-mit-ocw-22-02-spring-2012-syllabus`, `nuceng-nist-xcom-database`, `nuceng-bnl-nndc-nudat3`, and `nuceng-openstax-uphy3-ch10`) were verified reachable on 2026-12-14 with `imported_assets: []` and `checksum: null`. Zero third-party prose, figures, problems, or datasets were imported. Reactor operating authorization/licensing, NRC compliance, operational startup/scram recipes, isotopic enrichment/proliferation design, human radiation dosing, clinical radiotherapy, and commercialization remain strictly excluded.
+
+## Electrical Power, Microgrids & Facility Energy Systems (`power-systems-lab-energy` 0.1.0)
+
+The partial `power-systems-lab-energy` (0.1.0) package provides original AI-assisted readings, quantitative derivations, worked examples, synthetic microgrid/feeder CSV datasets, 96 practice items (including 16 seeded `authored-variants-v1` items), 64 retrieval cards, and 6 zero-point Case studio entries licensed under CC BY 4.0. It registers eleven distinct link-only comparator and reference records (`pwrgrid-mit-ocw-6-061-spring-2011-syllabus`, `pwrgrid-mit-ocw-6-061-spring-2011-calendar`, `pwrgrid-mit-ocw-6-061-spring-2011-readings`, `pwrgrid-mit-ocw-6-334-spring-2007-syllabus`, `pwrgrid-mit-ocw-6-334-spring-2007-calendar`, `pwrgrid-mit-ocw-2-60j-spring-2020-syllabus`, `pwrgrid-mit-ocw-6-002-spring-2007-syllabus`, `pwrgrid-openstax-uphy2-ac-power`, `pwrgrid-openstax-uphy2-em-induction`, `pwrgrid-pveducation-iv-curve`, and `pwrgrid-nist-tn1297-uncertainty`) checked on 2026-12-14 (`imported_assets: []`, `checksum: null`). Electrical licensing/PE stamps, utility interconnection approval, NEC/IEEE/UL certification, energized switching SOPs, commercial tariff/market-trading advice, and clinical/regulatory claims remain strictly out of scope.
+
+## Immunology (`immunology` `0.1.0`)
+
+The original `immunology` course package (`0.1.0`) links MIT OCW HST.176 (Fall 2005 syllabus, calendar, and lecture-notes listing), MIT OCW 7.016 (Fall 2018 syllabus), MIT OCW 7.05 (Spring 2020 syllabus), and OpenStax conceptual chapters (Microbiology Ch. 17–18, Anatomy and Physiology 2e Ch. 21, Biology 2e Ch. 42) strictly as `link-only-comparator` / `link-only-reference` records (`immuno-*`), checked on 2026-12-14. All readings, worked examples, synthetic CSV datasets, practice items, retrieval cards, and Case studio rubrics are original AI-assisted CC BY 4.0 works with zero third-party prose, figures, problems, or data imported.
+
+## Stem Cell Biology (0.1.0)
+
+Stem Cell Biology 0.1.0 is an original AI-assisted 14-week package (16 modules/lessons, 96 practice items with seeded `authored-variants-v1` variants, 64 retrieval cards, 1 synthetic clonal-kinetics virtual lab CSV, 1 optional lineage-potency audit project guide with rehearsal and candidate CSVs, and 6 zero-point Case studio entries). All third-party curriculum comparators and conceptual references are strictly link-only with `imported_assets: []` and `checksum: null`:
+
+- [MIT OCW 7.016 Introductory Biology, Fall 2018 — syllabus](https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/pages/syllabus/) and [7.06x Cell Biology](https://ocw.mit.edu/courses/res-7-007-7-06x-cell-biology/)
+- [MIT OCW 20.320 Analysis of Biomolecular and Cellular Systems, Fall 2012 — syllabus](https://ocw.mit.edu/courses/20-320-analysis-of-biomolecular-and-cellular-systems-fall-2012/pages/syllabus/)
+- [MIT OCW 20.430J Fields, Forces, and Flows in Biological Systems, Fall 2015 — syllabus](https://ocw.mit.edu/courses/20-430j-fields-forces-and-flows-in-biological-systems-fall-2015/pages/syllabus/)
+- [MIT OCW 2.787J Tissue Engineering and Organ Regeneration, Fall 2024 — syllabus](https://ocw.mit.edu/courses/2-787j-tissue-engineering-and-organ-regeneration-fall-2024/pages/syllabus/)
+- [OpenStax Biology 2e — Ch. 16](https://openstax.org/books/biology-2e/pages/16-introduction) and [Ch. 43](https://openstax.org/books/biology-2e/pages/43-introduction)
+- [NIH Stem Cell Basics](https://stemcells.nih.gov/info/basics/stc-basics) and [ISSCR Guidelines](https://www.isscr.org/guidelines)
+
+Theoretical human dosing, clinical cell-therapy trials, patient transplantation decisions, FDA/EMA regulatory approval, GMP cell-bank release, commercialization, and wet-lab culture recipes remain strictly excluded.

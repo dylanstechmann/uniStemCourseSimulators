@@ -19,7 +19,7 @@ const fixtures = [
   },
   {
     id: "materials-engineering-fabrication",
-    lessonCount: 9,
+    lessonCount: 14,
     learnerResourceCount: 3,
     search: "Materials Engineering for Fabrication",
     pathway: "Mechanical Engineering and Robotics",
