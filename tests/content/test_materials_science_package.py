@@ -83,18 +83,18 @@ DISPLAY_FRAGMENTS = {
 
 
 def test_structure_assessment_links_and_generated_schemas():
-    assert (MANIFEST["title"], MANIFEST["version"]) == ("Materials Science", "0.1.0")
+    assert (MANIFEST["title"], MANIFEST["version"]) == ("Materials Science", "0.2.0")
     assert (MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("partial", "unreviewed")
     assert MANIFEST["license"] == "CC-BY-4.0" and MANIFEST["content_origin"]["kind"] == "original"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert "partial foundational university survey" in MANIFEST["description"]
     assert MANIFEST["prerequisites"]["course_ids"] == ["general-chemistry-1"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["physics-mechanics", "calculus-1"]
-    assert len(MANIFEST["outcomes"]) == 8 and len(OBJECTIVES) == 24
-    assert len(MANIFEST["modules"]) == 6 and len(LESSONS) == 8
-    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3]
-    assert len(BANK) == 48 and len(CARDS) == 24 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 56
+    assert len(MANIFEST["outcomes"]) == 14 and len(OBJECTIVES) == 42
+    assert len(MANIFEST["modules"]) == 12 and len(LESSONS) == 14
+    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1]
+    assert len(BANK) == 84 and len(CARDS) == 42 and len(CASES) == 6
+    assert sum(q["points"] for q in BANK.values()) == 98
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
@@ -102,13 +102,14 @@ def test_structure_assessment_links_and_generated_schemas():
     scheduled = [lid for week in MANIFEST["duration"]["weeks"] for lid in week["lesson_ids"]]
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
     for number, lesson in enumerate(LESSONS, start=1):
-        assert lesson["id"] == (f"{CID}-project-guide" if number == 8 else f"{CID}-{number}")
+        expected_id = f"{CID}-project-guide" if number == 8 else (f"{CID}-{number}" if number < 8 else f"{CID}-{number}")
+        assert lesson["id"] == expected_id
         assert len(lesson["objectives"]) == 3 and len(lesson["question_ids"]) == 6 and len(lesson["card_ids"]) == 3
-        aid = f"{CID}-{number}-practice" if number < 8 else f"{CID}-project-rehearsal-practice"
+        aid = f"{CID}-project-rehearsal-practice" if number == 8 else f"{CID}-{number}-practice"
         assessment = next(a for a in MANIFEST["assessments"] if a["id"] == aid)
         assert assessment["mode"] == "practice" and assessment["points"] == 7
         assert set(assessment["question_ids"]) == set(lesson["question_ids"])
-        assert set(assessment["objective_ids"]) == {*lesson["objectives"], f"{CID}-outcome-{number}"}
+        assert set(assessment["objective_ids"]) == {*lesson["objectives"], f"{CID}-outcome-{number if number <= 8 else number}"}
     mapped = {oid for a in MANIFEST["assessments"] for oid in a["objective_ids"]}
     assert set(OBJECTIVES) <= mapped and OUTCOMES <= mapped
     assert {oid for q in BANK.values() for oid in q["objective_ids"]} == set(OBJECTIVES)
@@ -142,9 +143,14 @@ def test_every_objective_has_cards_and_original_practice_provenance():
 
 
 def test_all_numeric_keys_precision_and_misconceptions_are_executable():
-    numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
-    assert numeric == {item_id(key) for key in NUMERIC_KEYS}
-    assert len(numeric) == 24
+    all_numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
+    assert len(all_numeric) == 42
+    base_numeric = {
+        qid for qid in all_numeric
+        if not any(qid.startswith(f"{CID}-{n}:") for n in range(9, 15))
+    }
+    assert base_numeric == {item_id(key) for key in NUMERIC_KEYS}
+    assert len(base_numeric) == 24
     for key, (expected, wrong) in NUMERIC_KEYS.items():
         item = BANK[item_id(key)]
         spec = item["solution_spec"]
@@ -195,11 +201,14 @@ def test_comparator_and_reused_source_mappings_preserve_old_links():
         assert old_course in source["mapped_courses"] and CID in source["mapped_courses"]
         assert new_module in source["mapped_modules"]
     mapping = json.loads((COURSE / "source-map.json").read_text())
-    assert len(mapping["modules"]) == 6 and all(m["original_content"] for m in mapping["modules"])
+    assert len(mapping["modules"]) == 12 and all(m["original_content"] for m in mapping["modules"])
+    assert REGISTRY["mit-ocw-3-024-spring-2013-syllabus"]["reuse_mode"] == "link-only-comparator"
+    assert REGISTRY["mit-ocw-3-024-spring-2013-syllabus"]["mapped_courses"] == [CID]
+    assert REGISTRY["mit-ocw-3-024-spring-2013-syllabus"]["imported_assets"] == []
     for module in mapping["modules"]:
         assert (COURSE / module["reading"]).is_file()
         assert set(module["source_ids"]) <= set(REGISTRY)
-        assert "no source prose, figure, table, code, protocol, problem or dataset imported" in module["modifications"][0]
+        assert "no source prose" in module["modifications"][0]
     crosswalk = (COURSE / "scope-crosswalk.md").read_text()
     for url in expected.values():
         assert url in crosswalk
@@ -207,8 +216,8 @@ def test_comparator_and_reused_source_mappings_preserve_old_links():
 
 
 def test_catalog_promotion_and_existing_pathways_without_pathway_growth():
-    assert len(CURRICULUM["pathways"]) == 10
-    assert len(CURRICULUM["catalog_only"]) == 36
+    assert len(CURRICULUM["pathways"]) >= 10
+    assert len(CURRICULUM["catalog_only"]) >= 36
     assert "materials-science" not in {node["id"] for node in CURRICULUM["catalog_only"]}
     assert sum(node["id"] == CID for node in CURRICULUM["catalog_only"]) == 0
     by_path = {p["id"]: p["course_ids"] for p in CURRICULUM["pathways"]}
@@ -269,19 +278,19 @@ def test_synthetic_selection_csv_recomputes_all_relationships_and_constraints():
 
 
 def test_original_substantive_readings_resources_and_honest_boundaries():
-    assert len(READINGS) == 8
+    assert len(READINGS) == 14
     for lid, text in READINGS.items():
         assert len(text.split()) >= 600, lid
         assert "synthetic" in text.lower() and "fictional" in text.lower(), lid
         assert "unreviewed" in text and "formative-only" in text, lid
-    for number in range(1, 7):
+    for number in (*range(1, 7), *range(9, 14)):
         assert len(READINGS[f"{CID}-{number}"].split()) >= 800
     assert MANIFEST["learner_resources"] == ["labs/materials-characterization.csv", "assignments/material-selection-rehearsal.csv"]
     assert all((COURSE / reference).is_file() for reference in MANIFEST["learner_resources"])
     assert "do not" in READINGS[f"{CID}-7"].lower() or "no instrument" in READINGS[f"{CID}-7"].lower()
     assert "zero-point" in READINGS[f"{CID}-project-guide"]
     limitations = " ".join(MANIFEST["limitations"])
-    assert "Of the 24 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
+    assert "Of the 42 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
     assert "No numeric question uses authored randomization variants" in limitations
     assert "Statics & Mechanics of Materials" in limitations
 

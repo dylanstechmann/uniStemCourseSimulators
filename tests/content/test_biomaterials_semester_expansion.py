@@ -163,14 +163,14 @@ def test_coupled_architecture_window_and_interface_threshold_failure():
 
 
 def test_biomaterials_open_delivery_preserves_partial_boundary():
-    assert len(NEW) == 14 and MANIFEST["version"] == "0.5.1"
+    assert len(NEW) == 14 and MANIFEST["version"] == "0.6.0"
     assert (
         MANIFEST["maturity"] == "partial"
         and MANIFEST["review"]["status"] == "unreviewed"
     )
     repository = ContentRepository(ROOT / "content")
     ids = [x for w in MANIFEST["duration"]["weeks"] for x in w["lesson_ids"]]
-    assert len(ids) == len(set(ids)) == 22
+    assert len(ids) == len(set(ids)) == 26
     for n in range(16, 21):
         lesson = repository.lesson("biomaterials", f"biomaterials-{n}")
         assert len(lesson.markdown.split()) >= 700

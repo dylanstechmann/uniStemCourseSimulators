@@ -189,12 +189,12 @@ def test_all_authored_courses_expose_their_existing_case_studies():
             "differential-equations", "linear-algebra",
             "circuits", "physiology", "signals-control", "general-chemistry-1",
             "organic-chemistry", "statistics", "robotics", "geroscience", "lab-measurement",
-            "lab-biosafety",
+            "lab-biosafety", "biophysics", "nanomedicine",
         )
     }
     # Physics E&M authored six milestones for its six project tasks.
     milestone_cases["physics-em"] = 6
-    additional_cases = {"cell-culture-practice": 7, "agriculture-construction-habitats": 5, "materials-science": 5, "chemical-engineering-foundations": 5, "materials-engineering-fabrication": 5,
+    additional_cases = {"biomaterials": 1, "cell-culture-practice": 7, "agriculture-construction-habitats": 5, "materials-science": 5, "chemical-engineering-foundations": 5, "materials-engineering-fabrication": 5,
         "chemical-process-design-scale-up": 5}
     for summary in courses:
         course = repository.course(summary.id)

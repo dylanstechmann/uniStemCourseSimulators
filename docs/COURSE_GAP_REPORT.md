@@ -8,7 +8,8 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | agriculture-construction-habitats | partial | 23 | 70 | 138 | 69 | 0 | 0 | 0 | 8 | 0 | 0 |
 | biochemistry | partial | 45 | 97 | 290 | 170 | 0 | 0 | 0 | 6 | 0 | 0 |
-| biomaterials | partial | 22 | 58 | 122 | 73 | 0 | 0 | 0 | 4 | 0 | 0 |
+| biomaterials | partial | 26 | 69 | 150 | 89 | 0 | 0 | 0 | 4 | 0 | 0 |
+| biophysics | partial | 16 | 48 | 96 | 64 | 0 | 0 | 0 | 6 | 0 | 0 |
 | bioreactors | partial | 24 | 65 | 132 | 82 | 0 | 0 | 0 | 4 | 0 | 0 |
 | calculus-1 | partial | 23 | 63 | 147 | 79 | 0 | 0 | 0 | 5 | 0 | 0 |
 | calculus-2 | partial | 24 | 63 | 146 | 79 | 0 | 0 | 0 | 5 | 0 | 0 |
@@ -28,7 +29,8 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | lab-measurement | partial | 7 | 24 | 64 | 26 | 0 | 0 | 0 | 4 | 0 | 0 |
 | linear-algebra | partial | 22 | 62 | 133 | 79 | 0 | 0 | 0 | 5 | 0 | 0 |
 | materials-engineering-fabrication | partial | 9 | 27 | 54 | 27 | 0 | 0 | 0 | 9 | 0 | 0 |
-| materials-science | partial | 8 | 24 | 48 | 24 | 0 | 0 | 0 | 8 | 0 | 0 |
+| materials-science | partial | 14 | 42 | 84 | 42 | 0 | 0 | 0 | 14 | 0 | 0 |
+| nanomedicine | partial | 17 | 51 | 102 | 54 | 0 | 0 | 0 | 6 | 0 | 0 |
 | organic-chemistry | partial | 23 | 68 | 155 | 84 | 0 | 0 | 0 | 4 | 0 | 0 |
 | physics-em | partial | 28 | 75 | 177 | 95 | 0 | 0 | 0 | 6 | 0 | 0 |
 | physics-mechanics | partial | 24 | 63 | 143 | 79 | 0 | 0 | 0 | 4 | 0 | 0 |
@@ -40,7 +42,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | statistics | partial | 31 | 92 | 183 | 108 | 0 | 0 | 0 | 12 | 0 | 0 |
 | transport | partial | 25 | 68 | 150 | 85 | 0 | 0 | 0 | 7 | 0 | 0 |
 
-Totals: 33 packages, 755 lessons, 2070 objectives, 4493 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 190 course outcomes that no lesson objective links to, 0 that no assessment lists.
+Totals: 35 packages, 798 lessons, 2198 objectives, 4755 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 208 course outcomes that no lesson objective links to, 0 that no assessment lists.
 
 Each assessment with items lists the course outcomes its own items assess (item, then its tagged lesson objective,
 then that objective's outcome links), and `tools/validate_content.py` rejects an outcome that none of the

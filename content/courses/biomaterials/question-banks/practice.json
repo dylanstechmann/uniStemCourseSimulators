@@ -5754,6 +5754,1275 @@
           "Original synthetic biomaterials practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
         ]
       }
+    },
+    {
+      "id": "biomaterials-21:krogh-radius",
+      "type": "numeric",
+      "prompt": "A synthetic vascularized construct has oxygen diffusivity D = 1.8 × 10⁻⁹ m²/s, capillary-wall oxygen concentration C₀ = 0.18 mol/m³, and volumetric cell uptake q_v = 0.054 mol/(m³·s). Using the Krogh-cylinder limit R_max = √(4 D C₀ / q_v), what is R_max? Report your answer with units to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-21-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 154.91933384829667,
+        "unit": "μm",
+        "tolerance": 0.51,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute SI values into √(4 D C₀ / q_v) and convert meters to micrometers (1 m = 10⁶ μm).",
+        "solution": "R_max = √(4 × 1.8 × 10⁻⁹ × 0.18 / 0.054) = 154.92 μm.",
+        "lesson_ids": [
+          "biomaterials-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-21:planar-vs-krogh",
+      "type": "numeric",
+      "prompt": "A construct switches from cylindrical Krogh-cylinder diffusion (R_max = √(4 D C₀ / q_v)) to a planar slab bathed on both faces (L_max = √(2 D C₀ / q_v)) while volumetric oxygen uptake q_v simultaneously triples at fixed D and C₀. What is the ratio L_max,new / R_max,old? Enter a bare dimensionless number to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-21-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.408248290463863,
+        "unit": "",
+        "tolerance": 0.00051,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compare √(2 / (3 q_v)) against √(4 / q_v).",
+        "solution": "L_max,new / R_max,old = √((2/4)/3) = √(1/6) ≈ 0.4082.",
+        "lesson_ids": [
+          "biomaterials-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-21:mmp-timp-steady-state",
+      "type": "numeric",
+      "prompt": "In a synthetic ECM remodeling balance, matrix synthesis is k_syn = 0.90 mg/(mL·day), cleavage sensitivity is k_deg = 0.040 mL/(nmol·day), total MMP is [M]_tot = 15.0 nmol/mL, inhibition constant is K_I = 5.0 nmol/mL, and TIMP concentration is [T] = 10.0 nmol/mL with [M]_act = [M]_tot / (1 + [T]/K_I). What is the steady-state ECM density ρ_ss? Report your answer with units to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-21-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4.5,
+        "unit": "mg/mL",
+        "tolerance": 0.0051,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute [M]_act first, then set dρ_ECM/dt = k_syn − k_deg [M]_act ρ_ss = 0.",
+        "solution": "[M]_act = 15 / (1 + 10/5) = 5.0 nmol/mL, so ρ_ss = 0.90 / (0.040 × 5.0) = 4.50 mg/mL.",
+        "lesson_ids": [
+          "biomaterials-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-21:capsule-flux-fraction",
+      "type": "numeric",
+      "prompt": "A synthetic scaffold has bare boundary resistance R_scaf = 4.0 × 10⁴ s/m. A fibrous capsule grows to thickness δ_cap = 96 μm with effective solute diffusivity D_eff = 6.0 × 10⁻¹⁰ m²/s. Under series mass-transfer resistance J = ΔC / (R_scaf + R_cap) with R_cap = δ_cap / D_eff, what fraction J_encap / J_bare of bare flux remains? Enter a bare dimensionless number to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-21-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.2,
+        "unit": "",
+        "tolerance": 0.00051,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute R_cap = δ_cap / D_eff in s/m, then divide R_scaf by (R_scaf + R_cap).",
+        "solution": "R_cap = 1.60 × 10⁵ s/m, so J_encap / J_bare = (4.0 × 10⁴) / (2.0 × 10⁵) = 0.200.",
+        "lesson_ids": [
+          "biomaterials-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-21:paracrine-immune-accounting",
+      "type": "data_interpretation",
+      "prompt": "A synthetic progenitor-seeded construct starts with 2.0 × 10⁶ seeded cells. At day 14, 6.0 × 10⁴ viable donor cells remain engrafted, total measured matrix gain is 1.50 mg (of which direct donor synthesis contributes 3.0 μg per 10⁴ surviving donor cells), and macrophage counts are N_M1 = 1.2 × 10⁵ and N_M2 = 3.6 × 10⁵. Report numeric fields to three significant figures.",
+      "points": 4,
+      "objective_ids": [
+        "biomaterials-21-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "engraftment_pct",
+          "type": "numeric",
+          "prompt": "Surviving donor engraftment percentage relative to seeded cells at day 14 (in %).",
+          "unit": "%",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "paracrine_share",
+          "type": "numeric",
+          "prompt": "Fraction of total matrix gain attributable to host-mediated paracrine remodeling.",
+          "unit": "",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "m2_fraction",
+          "type": "numeric",
+          "prompt": "M2 macrophage fraction f_M2 = N_M2 / (N_M1 + N_M2).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "interpretation",
+          "type": "single_choice",
+          "prompt": "Which conclusion is supported by this synthetic accounting?",
+          "options": [
+            "Direct donor differentiation produced almost all new matrix because total matrix reached 1.50 mg.",
+            "Because f_M2 = 0.750, no fibrous capsule or functional deficit can occur.",
+            "Most matrix gain is host-mediated rather than direct donor synthesis, and f_M2 alone does not establish functional tissue architecture."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "engraftment_pct",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "%",
+            "tolerance": 0.0051,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          },
+          {
+            "id": "paracrine_share",
+            "type": "numeric",
+            "answer": 0.988,
+            "unit": "",
+            "tolerance": 0.00051,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          },
+          {
+            "id": "m2_fraction",
+            "type": "numeric",
+            "answer": 0.75,
+            "unit": "",
+            "tolerance": 0.00051,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          },
+          {
+            "id": "interpretation",
+            "type": "single_choice",
+            "answer": 2
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Convert donor synthesis to mg before subtracting from 1.50 mg, and remember macrophage ratios are not functional mechanical endpoints.",
+        "solution": "Engraftment is 3.00%, donor synthesis is 0.018 mg leaving 98.8% (0.988) host-mediated, and f_M2 is 0.750; early marker shifts do not verify organized tissue function.",
+        "lesson_ids": [
+          "biomaterials-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-21:damkohler-hypoxia",
+      "type": "single_choice",
+      "prompt": "In the dimensionless Krogh reaction-diffusion number Da_O = q_v R² / (4 D C₀), what physical condition occurs when Da_O > 1 under zero-order oxygen uptake?",
+      "options": [
+        "Diffusion is faster than consumption throughout the cylinder, preventing hypoxia.",
+        "Steady cellular oxygen demand outpaces radial diffusion, creating an anoxic core at radius R.",
+        "TIMP concentration exceeds MMP concentration and arrests collagen turnover.",
+        "Macrophages polarize instantaneously to M2 regardless of scaffold porosity."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-21-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Compare R against R_max = √(4 D C₀ / q_v).",
+        "solution": "Da_O > 1 is algebraically equivalent to R > R_max, meaning oxygen drops to zero before reaching the outer Krogh boundary.",
+        "lesson_ids": [
+          "biomaterials-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-21:paracrine-attribution",
+      "type": "single_choice",
+      "prompt": "Which experimental comparison is required to separate paracrine host-cell remodeling from direct donor-cell matrix synthesis in a synthetic regeneration study?",
+      "options": [
+        "Measuring total collagen mass at a single late time point without controls.",
+        "Assuming 100% of seeded cells engraft if total scaffold DNA increases.",
+        "Pairing donor-lineage tracing with cell-free conditioned-medium or non-viable donor controls.",
+        "Reporting the M2/M1 transcript ratio instead of matrix mechanics."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-21-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2
+      },
+      "feedback": {
+        "hint": "Both donor persistence and cell-free paracrine signals must be isolated against controls.",
+        "solution": "Lineage tracing quantifies surviving donor contribution while cell-free or non-viable controls isolate paracrine/scaffold effects.",
+        "lesson_ids": [
+          "biomaterials-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-21:regeneration-model-limits",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately describe limitations of the synthetic regeneration models in Lesson 21? Select all that apply.",
+      "options": [
+        "The zero-order Krogh limit omits axial oxygen depletion along capillaries and low-pO₂ Michaelis–Menten saturation.",
+        "The buffered MMP/TIMP balance omits zymogen activation, spatial localization, and matrix crosslinking effects.",
+        "A high M2/M1 surface marker ratio guarantees that a construct meets clinical load-bearing specifications.",
+        "Macrophage polarization spans a continuous phenotypic spectrum rather than two discrete binary states."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-21-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Identify every genuine modeling simplification and reject any claim that markers guarantee clinical performance.",
+        "solution": "Options 1, 2, and 4 correctly state model assumptions; marker ratios never guarantee clinical or mechanical performance.",
+        "lesson_ids": [
+          "biomaterials-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-22:power-law-viscosity",
+      "type": "numeric",
+      "prompt": "A synthetic shear-thinning bioink obeys η(γ̇) = K γ̇^(n−1) with consistency index K = 32 Pa·s^0.40 and flow index n = 0.40. What is its apparent viscosity at shear rate γ̇ = 250 s⁻¹? Report your answer with units to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-22-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.1651610899366915,
+        "unit": "Pa·s",
+        "tolerance": 0.0051,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 32 × 250^(−0.60).",
+        "solution": "η = 32 × 250^(−0.60) = 1.165 Pa·s.",
+        "lesson_ids": [
+          "biomaterials-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-22:wall-shear-stress",
+      "type": "numeric",
+      "prompt": "Using the Rabinowitsch-corrected power-law extrusion relations γ̇_w = ((3n+1)/(4n)) × (4Q/(π R³)) and τ_w = K γ̇_w^n for K = 32 Pa·s^0.40, n = 0.40, nozzle radius R = 0.20 mm, and flow rate Q = 5.0 mm³/s, what is the wall shear stress τ_w? Report your answer with units to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-22-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 525.759479708684,
+        "unit": "Pa",
+        "tolerance": 0.51,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert R to meters and Q to m³/s, apply the (3n+1)/(4n) factor, then compute K γ̇_w^n.",
+        "solution": "γ̇_w,app = 795.77 s⁻¹, γ̇_w = 1094.2 s⁻¹, and τ_w = 32 × 1094.2^0.40 = 525.8 Pa.",
+        "lesson_ids": [
+          "biomaterials-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-22:lyophilization-pore-size",
+      "type": "numeric",
+      "prompt": "In directional lyophilization, pore diameter scales with freezing-front velocity as d_p ∝ v^(−m) with m = 0.65. A synthetic gelatin scaffold frozen at v₁ = 0.40 mm/min has mean pore diameter d_p,1 = 210 μm. What mean pore diameter d_p,2 is predicted at v₂ = 1.60 mm/min? Report your answer with units to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-22-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 85.28650161740472,
+        "unit": "μm",
+        "tolerance": 0.051000000000000004,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use d_p,2 = d_p,1 × (v₁ / v₂)^m.",
+        "solution": "d_p,2 = 210 × (0.40/1.60)^0.65 = 210 × 4^(−0.65) = 85.29 μm.",
+        "lesson_ids": [
+          "biomaterials-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-22:printability-shape-factor",
+      "type": "numeric",
+      "prompt": "An extruded grid pore has measured inner perimeter L_pore = 2.40 mm and enclosed area A_pore = 0.30 mm². Using the printability shape index P_r = L_pore² / (16 A_pore), what is P_r? Enter a bare dimensionless number to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-22-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.2,
+        "unit": "",
+        "tolerance": 0.0051,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate L_pore² / (16 A_pore) directly in consistent mm units.",
+        "solution": "P_r = 2.40² / (16 × 0.30) = 5.76 / 4.80 = 1.20.",
+        "lesson_ids": [
+          "biomaterials-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-22:electrospinning-and-nozzle-scaling",
+      "type": "data_interpretation",
+      "prompt": "In a synthetic electrospinning scaling model d_f = d_f,0 (Q/Q₀)^0.5 (V₀/V)^0.5, baseline d_f,0 = 480 nm occurs at Q₀ = 1.0 mL/h and V₀ = 12 kV; now set Q = 2.0 mL/h and V = 15 kV. Separately, a constant-viscosity fluid (η = 2.5 Pa·s) flows at Q = 4.0 mm³/s through Newtonian nozzles (τ_w = 4 Q η / (π R³)) of radii R_A = 0.25 mm and R_B = 0.125 mm. Report numeric fields to three significant figures.",
+      "points": 4,
+      "objective_ids": [
+        "biomaterials-22-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "fiber_diameter",
+          "type": "numeric",
+          "prompt": "Predicted electrospun fiber diameter d_f at Q = 2.0 mL/h and V = 15 kV (in nm).",
+          "unit": "nm",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "shear_a",
+          "type": "numeric",
+          "prompt": "Newtonian wall shear stress τ_w,A for R_A = 0.25 mm (in Pa).",
+          "unit": "Pa",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "shear_b",
+          "type": "numeric",
+          "prompt": "Newtonian wall shear stress τ_w,B for R_B = 0.125 mm (in Pa).",
+          "unit": "Pa",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "viability_check",
+          "type": "single_choice",
+          "prompt": "Against a stipulated 5.0 kPa cell-viability threshold, which nozzle comparison holds?",
+          "options": [
+            "Both nozzles exceed 5.0 kPa because viscosity is 2.5 Pa·s.",
+            "Nozzle A stays well below 5.0 kPa while Nozzle B exceeds 5.0 kPa because wall shear scales as R⁻³.",
+            "Nozzle B has lower wall shear stress because a narrower radius reduces velocity gradient."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "fiber_diameter",
+            "type": "numeric",
+            "answer": 607.1573107523288,
+            "unit": "nm",
+            "tolerance": 0.51,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          },
+          {
+            "id": "shear_a",
+            "type": "numeric",
+            "answer": 814.8733086305042,
+            "unit": "Pa",
+            "tolerance": 0.51,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          },
+          {
+            "id": "shear_b",
+            "type": "numeric",
+            "answer": 6518.986469044034,
+            "unit": "Pa",
+            "tolerance": 5.1,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          },
+          {
+            "id": "viability_check",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Note that halving nozzle radius R multiplies 4Qη/(πR³) by 2³ = 8.",
+        "solution": "d_f = 607.2 nm; τ_w,A = 814.9 Pa (< 5 kPa); τ_w,B = 6519.0 Pa (> 5 kPa).",
+        "lesson_ids": [
+          "biomaterials-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-22:nozzle-radius-scaling",
+      "type": "single_choice",
+      "prompt": "At fixed volumetric extrusion rate Q, if nozzle inner radius R is halved, by what factors do apparent wall shear rate γ̇_w,app and power-law wall shear stress τ_w (index n) multiply?",
+      "options": [
+        "Both γ̇_w,app and τ_w double (2×).",
+        "γ̇_w,app multiplies by 4× and τ_w multiplies by 4^n.",
+        "γ̇_w,app multiplies by 8× and τ_w multiplies by 8^n.",
+        "γ̇_w,app multiplies by 8× while τ_w decreases by 8^(−n)."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-22-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2
+      },
+      "feedback": {
+        "hint": "Look at the exponent of R in 4Q/(πR³) and how τ_w depends on γ̇_w^n.",
+        "solution": "Since γ̇_w,app ∝ R⁻³, halving R multiplies γ̇_w by 2³ = 8, and τ_w = K γ̇_w^n multiplies by 8^n.",
+        "lesson_ids": [
+          "biomaterials-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-22:gelation-window-fidelity",
+      "type": "single_choice",
+      "prompt": "In extrusion bioprinting of a grid lattice, an under-gelled bioink with t_layer ≪ t_gel spreads at filament intersections toward circular pores. What happens to the printability shape factor P_r = L_pore² / (16 A_pore)?",
+      "options": [
+        "P_r drops below 1 toward π/4 ≈ 0.785 because a circle minimizes perimeter for a given area.",
+        "P_r stays identically equal to 1.00 for every rounded pore.",
+        "P_r rises above 1.5 because smooth rounding increases perimeter.",
+        "P_r proves that post-print cell viability exceeds 95%."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-22-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute L² / (16 A) for a circle of radius r: (2πr)² / (16 π r²).",
+        "solution": "For a circular pore, L²/(16A) = 4π²r²/(16πr²) = π/4 ≈ 0.785 < 1; jagged over-gelled filaments give P_r > 1.",
+        "lesson_ids": [
+          "biomaterials-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-22:fabrication-tradeoffs",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately reflect coupled trade-offs and evidence boundaries in scaffold fabrication? Select all that apply.",
+      "options": [
+        "Increasing lyophilization freezing velocity shrinks pore size d_p and lowers Darcy permeability roughly as d_p².",
+        "A printability index P_r ≈ 1.0 verifies geometric lattice fidelity only and does not prove cell viability or biological function.",
+        "The owner bioprinting-workbench link supplies validated clinical print parameters and regulatory approval.",
+        "Simple power-law viscosity fits omit yield stress, thixotropy, and viscoelastic die swell at nozzle tapers."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-22-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember that link-only context imports no parameters or clinical claims.",
+        "solution": "Statements 1, 2, and 4 are accurate fabrication trade-offs and model boundaries; bioprinting-workbench is strictly link-only context.",
+        "lesson_ids": [
+          "biomaterials-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-23:stress-shielding-ratio",
+      "type": "numeric",
+      "prompt": "Under iso-strain axial load sharing, cortical bone has modulus E_b = 18 GPa and area A_b = 220 mm², while an intramedullary stem has modulus E_i = 110 GPa and area A_i = 54 mm². What is the bone stress-retention ratio σ_b / σ_native? Enter a bare dimensionless number to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-23-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.4,
+        "unit": "",
+        "tolerance": 0.00051,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use σ_b / σ_native = 1 / [1 + (E_i A_i)/(E_b A_b)].",
+        "solution": "E_b A_b = 3960 kN and E_i A_i = 5940 kN, so σ_b / σ_native = 3960 / 9900 = 0.400.",
+        "lesson_ids": [
+          "biomaterials-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-23:goodman-safety-factor",
+      "type": "numeric",
+      "prompt": "A synthetic load-bearing stem experiences cyclic stress amplitude σ_a = 120 MPa and tensile mean stress σ_m = 200 MPa. With endurance limit σ_e = 300 MPa and ultimate tensile strength σ_uts = 800 MPa, what is the modified Goodman fatigue safety factor n_G? Enter a bare dimensionless number to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-23-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.5384615384615383,
+        "unit": "",
+        "tolerance": 0.0051,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Solve 1 / n_G = σ_a / σ_e + σ_m / σ_uts.",
+        "solution": "1/n_G = 120/300 + 200/800 = 0.65, so n_G = 1/0.65 = 1.538.",
+        "lesson_ids": [
+          "biomaterials-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-23:archard-wear-volume",
+      "type": "numeric",
+      "prompt": "A synthetic bearing couple has Archard wear coefficient k_wear = 1.5 × 10⁻⁶, normal load F_N = 1800 N, sliding distance s = 3.0 × 10⁴ m, and softer-counterface hardness H = 1.2 × 10⁹ Pa. Compute the predicted wear volume V = k_wear F_N s / H. Report your answer with units (mm^3) to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-23-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 67.5,
+        "unit": "mm^3",
+        "tolerance": 0.051000000000000004,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute V in m³ first, then convert 1 m³ = 10⁹ mm³.",
+        "solution": "V = 6.75 × 10⁻⁸ m³ = 67.50 mm³.",
+        "lesson_ids": [
+          "biomaterials-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-23:faraday-ion-release",
+      "type": "numeric",
+      "prompt": "A synthetic trivalent alloy coupon (M = 52.0 g/mol, z = 3) corrodes at steady current I_corr = 2.5 μA (F = 96,485 C/mol). Using Faraday's law ṁ = M I_corr / (z F), what is the daily ion-release rate in μg/day? Enter a bare number only to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-23-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 38.803959164636986,
+        "unit": "",
+        "tolerance": 0.051000000000000004,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply g/s by 86,400 s/day and 10⁶ μg/g.",
+        "solution": "ṁ = (52.0 × 2.5 × 10⁻⁶ / (3 × 96485)) × 86400 × 10⁶ = 38.80 μg/day.",
+        "lesson_ids": [
+          "biomaterials-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-23:fatigue-galvanic-coupled",
+      "type": "data_interpretation",
+      "prompt": "A geometric notch raises local cyclic stress amplitude from σ_a,1 = 110 MPa to σ_a,2 = 143 MPa on a Basquin curve with slope b = −0.10 (N_f ∝ σ_a^(1/b)). Separately, in a synthetic galvanic-couple model, a less-noble fastener (A_anode = 0.50 cm²) contacts a noble plate (A_cathode = 10.0 cm²) with anodic current density i_a = i₀ (1 + A_cathode / A_anode) where i₀ = 0.20 μA/cm². Report numeric fields to three significant figures.",
+      "points": 4,
+      "objective_ids": [
+        "biomaterials-23-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "cycle_fraction",
+          "type": "numeric",
+          "prompt": "Remaining Basquin fatigue life fraction N_f,2 / N_f,1 after the 1.30× stress-amplitude rise.",
+          "unit": "",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "anode_current_density",
+          "type": "numeric",
+          "prompt": "Anodic corrosion current density i_a on the fastener in μA/cm² (enter number only).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "total_anode_current",
+          "type": "numeric",
+          "prompt": "Total galvanic corrosion current I_corr = i_a × A_anode (in μA).",
+          "unit": "μA",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "galvanic_design_choice",
+          "type": "single_choice",
+          "prompt": "Which failure-budget conclusion holds for this notch and galvanic geometry?",
+          "options": [
+            "A 30% stress rise lowers cycle life by only 30%, and a small anode with a large cathode is benign.",
+            "A 30% stress rise removes over 92% of Basquin cycle life, and a small-anode/large-cathode ratio concentrates dissolution onto the fastener.",
+            "Reversing the areas to a large anode and small cathode increases anodic current density on the fastener."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cycle_fraction",
+            "type": "numeric",
+            "answer": 0.07253815028640576,
+            "unit": "",
+            "tolerance": 5.1000000000000006e-05,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          },
+          {
+            "id": "anode_current_density",
+            "type": "numeric",
+            "answer": 4.2,
+            "unit": "",
+            "tolerance": 0.0051,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          },
+          {
+            "id": "total_anode_current",
+            "type": "numeric",
+            "answer": 2.1,
+            "unit": "μA",
+            "tolerance": 0.0051,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          },
+          {
+            "id": "galvanic_design_choice",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Note 1/b = −10 in Basquin scaling, and multiply i_a by A_anode to obtain total current in μA.",
+        "solution": "N_f,2/N_f,1 = 1.30⁻¹⁰ = 0.0725, i_a = 4.20 μA/cm², and I_corr = 2.10 μA.",
+        "lesson_ids": [
+          "biomaterials-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-23:stress-shielding-direction",
+      "type": "single_choice",
+      "prompt": "In an iso-strain composite bone-implant model, how does replacing a solid high-modulus stem with a lower-modulus porous stem of equal cross-sectional area affect bone loading?",
+      "options": [
+        "It decreases bone stress retention σ_b / σ_native because a compliant stem absorbs more axial force.",
+        "It increases bone stress retention σ_b / σ_native and reduces the stress-shielding fraction.",
+        "It leaves bone stress unchanged because total axial load P_tot is constant.",
+        "It reverses the sign of the modified Goodman mean stress."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-23-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Check how (E_i A_i)/(E_b A_b) enters 1 / [1 + (E_i A_i)/(E_b A_b)].",
+        "solution": "Lowering E_i reduces the stiffness ratio (E_i A_i)/(E_b A_b), so bone carries a larger fraction of P_tot and experiences less stress shielding.",
+        "lesson_ids": [
+          "biomaterials-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-23:galvanic-area-ratio",
+      "type": "single_choice",
+      "prompt": "Why is a small less-noble fastener electrically coupled to a large noble plate much more corrosion-hazardous than a large less-noble plate coupled to a small noble fastener?",
+      "options": [
+        "Because total cathodic current over the large noble plate concentrates onto the small anodic fastener area, raising anodic current density.",
+        "Because noble metals corrode preferentially whenever their surface area exceeds the anode area.",
+        "Because Faraday's constant F decreases when cathode area increases.",
+        "Because galvanic coupling eliminates all passive oxide films on both metals simultaneously."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-23-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Charge conservation requires total anodic current to balance total cathodic current.",
+        "solution": "With I_a = |I_c|, a large cathode area supports a large total current that concentrates onto the small anode area, accelerating local dissolution.",
+        "lesson_ids": [
+          "biomaterials-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-23:implant-budget-limits",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately describe limitations of the first-order implant design models in Lesson 23? Select all that apply.",
+      "options": [
+        "Iso-strain axial load sharing omits bending, torsion, bone-implant interface micromotion, and biological remodeling feedback.",
+        "Modified Goodman and Basquin calculations in air/buffer omit fretting-corrosion synergy and physiological crevice acidification.",
+        "Archard total wear volume alone specifies debris particle-size distribution and macrophage osteolytic reactivity.",
+        "Passing synthetic load-sharing, fatigue, wear, and Faraday budgets does not constitute FDA/EMA regulatory qualification or clinical approval."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-23-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Identify every genuine omission and keep regulatory claims out of scope.",
+        "solution": "Statements 1, 2, and 4 are true limitations; Archard total volume does not determine particle-size distribution or osteolytic biology.",
+        "lesson_ids": [
+          "biomaterials-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-24:dossier-fabrication-krogh",
+      "type": "data_interpretation",
+      "prompt": "Using assignments/implant-fabrication-candidates.csv from Assignment 4, evaluate extrusion wall shear stress τ_w = K [((3n+1)/(4n)) × (4Q/(πR³))]^n (gate τ_w ≤ 5000 Pa) and Krogh oxygen radius R_max = √(4 D C₀ / q_v) (gate R_max ≥ 180 μm). Report numeric fields to three significant figures.",
+      "points": 4,
+      "objective_ids": [
+        "biomaterials-24-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "cand1_shear",
+          "type": "numeric",
+          "prompt": "Rabinowitsch power-law wall shear stress τ_w for Cand-1 (in Pa).",
+          "unit": "Pa",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "cand2_krogh",
+          "type": "numeric",
+          "prompt": "Krogh-cylinder oxygen diffusion limit R_max for Cand-2 (in μm).",
+          "unit": "μm",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "cand4_krogh",
+          "type": "numeric",
+          "prompt": "Krogh-cylinder oxygen diffusion limit R_max for Cand-4 (in μm).",
+          "unit": "μm",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "gate_a_status",
+          "type": "single_choice",
+          "prompt": "Which statement correctly summarizes the Part A shear and Krogh gates?",
+          "options": [
+            "Cand-1 passes shear while Cand-2 passes Krogh diffusion.",
+            "Cand-1 fails extrusion wall shear (> 5000 Pa), Cand-2 fails Krogh diffusion (< 180 μm), and Cand-4 passes both.",
+            "Cand-4 fails Krogh diffusion because its cell uptake is 0.040 mol/(m³·s)."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cand1_shear",
+            "type": "numeric",
+            "answer": 6770.275002573075,
+            "unit": "Pa",
+            "tolerance": 5.1,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          },
+          {
+            "id": "cand2_krogh",
+            "type": "numeric",
+            "answer": 138.5640646055102,
+            "unit": "μm",
+            "tolerance": 0.51,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          },
+          {
+            "id": "cand4_krogh",
+            "type": "numeric",
+            "answer": 224.94443758403986,
+            "unit": "μm",
+            "tolerance": 0.51,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          },
+          {
+            "id": "gate_a_status",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Convert nozzle radius to meters, flow rate to m³/s, and D from 10⁻⁹ m²/s to m²/s before computing.",
+        "solution": "Cand-1 τ_w = 6770 Pa (> 5000 Pa fail), Cand-2 R_max = 138.6 μm (< 180 μm fail), and Cand-4 R_max = 224.9 μm (pass).",
+        "lesson_ids": [
+          "biomaterials-24"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-24:dossier-implant-budget",
+      "type": "data_interpretation",
+      "prompt": "Using assignments/implant-fabrication-candidates.csv from Assignment 4, evaluate bone stress retention σ_b / σ_native (gate ≥ 0.500), Goodman safety factor n_G (gate ≥ 1.50), and Faraday release ṁ (gate ≤ 50.0 μg/day). Report numeric fields to three significant figures.",
+      "points": 4,
+      "objective_ids": [
+        "biomaterials-24-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "cand3_stress_ret",
+          "type": "numeric",
+          "prompt": "Bone stress-retention ratio σ_b / σ_native for Cand-3.",
+          "unit": "",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "cand3_ion_rate",
+          "type": "numeric",
+          "prompt": "Faraday corrosion ion-release rate ṁ for Cand-3 in μg/day (enter number only).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "cand4_goodman",
+          "type": "numeric",
+          "prompt": "Modified Goodman cyclic fatigue safety factor n_G for Cand-4.",
+          "unit": "",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "cand4_ion_rate",
+          "type": "numeric",
+          "prompt": "Faraday corrosion ion-release rate ṁ for Cand-4 in μg/day (enter number only).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": 3
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cand3_stress_ret",
+            "type": "numeric",
+            "answer": 0.2222222222222222,
+            "unit": "",
+            "tolerance": 0.00051,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          },
+          {
+            "id": "cand3_ion_rate",
+            "type": "numeric",
+            "answer": 78.83322796289578,
+            "unit": "",
+            "tolerance": 0.051000000000000004,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          },
+          {
+            "id": "cand4_goodman",
+            "type": "numeric",
+            "answer": 1.9411764705882353,
+            "unit": "",
+            "tolerance": 0.0051,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          },
+          {
+            "id": "cand4_ion_rate",
+            "type": "numeric",
+            "answer": 25.719861118308543,
+            "unit": "",
+            "tolerance": 0.051000000000000004,
+            "unit_required": false,
+            "dimensions": null,
+            "significant_figures": 3
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Note Cand-3 has z = 2 and M = 58.69 g/mol, whereas Cand-4 has z = 4 and M = 47.87 g/mol.",
+        "solution": "Cand-3 σ_b/σ_native = 0.222 (fail) and ṁ = 78.8 μg/day (fail); Cand-4 n_G = 1.94 (pass) and ṁ = 25.7 μg/day (pass).",
+        "lesson_ids": [
+          "biomaterials-24"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-24:noncompensatory-disqualification",
+      "type": "single_choice",
+      "prompt": "Under Assignment 4's non-compensatory evaluation rules across all five stipulated gates in implant-fabrication-candidates.csv, which candidate satisfies every quantitative threshold?",
+      "options": [
+        "Cand-1, because its high stress retention and low corrosion rate compensate for nozzle wall shear > 5000 Pa.",
+        "Cand-2, because its low extrusion wall shear compensates for R_max < 180 μm.",
+        "Cand-3, because its Goodman fatigue safety factor of 1.75 compensates for stress shielding and corrosion.",
+        "Cand-4 alone, because every individual gate must pass without averaging failures away."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-24-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3
+      },
+      "feedback": {
+        "hint": "A candidate that fails even one stipulated gate is disqualified regardless of margins on other gates.",
+        "solution": "Cand-1 fails wall shear, Cand-2 fails Krogh diffusion, and Cand-3 fails both stress retention and Faraday release; only Cand-4 passes all five gates.",
+        "lesson_ids": [
+          "biomaterials-24"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-24:dossier-evidence-boundary",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately define what passing all five quantitative gates for Cand-4 does and does NOT establish? Select all that apply.",
+      "options": [
+        "It establishes consistency with five simplified, synthetic lumped equations under stated teaching thresholds.",
+        "It establishes clinical translation readiness, regulatory (FDA/EMA) approval, and commercial manufacturability.",
+        "Post-extrusion cell viability assays, in-vivo immune/capsule trajectories, and multiaxial fretting-fatigue tests remain missing.",
+        "Independent material batches, biological donor/animal units, and process-matched sterilization controls are still required for real claims."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-24-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Keep synthetic model checks strictly separate from biological evidence, clinical translation, and regulatory claims.",
+        "solution": "Options 1, 3, and 4 correctly state the evidence boundary; synthetic arithmetic never establishes clinical or regulatory readiness.",
+        "lesson_ids": [
+          "biomaterials-24"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
     }
   ]
 }

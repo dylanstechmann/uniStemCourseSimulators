@@ -417,8 +417,8 @@ def test_biomaterials_schedule_places_every_lesson_once_and_stays_partial():
     assert [w["week"] for w in weeks] == list(range(1, 15))
     scheduled = [lesson for w in weeks for lesson in w["lesson_ids"]]
     all_lessons = [lesson["id"] for m in manifest["modules"] for lesson in m["lessons"]]
-    # 16 topic and lab lessons plus the optional scaffold project guide added in 0.4.0.
-    assert len(all_lessons) == 22
+    # 16 topic and lab lessons plus the optional scaffold project guide added in 0.4.0 and 4 lessons (biomaterials-21..24) in 0.6.0.
+    assert len(all_lessons) == 26
     assert sorted(scheduled) == sorted(all_lessons) and len(scheduled) == len(set(scheduled))
     assessments = {a["id"]: a for a in manifest["assessments"]}
     assert all(a in assessments for w in weeks for a in w["assessment_ids"])

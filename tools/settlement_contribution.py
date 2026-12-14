@@ -146,6 +146,11 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "secondary_zones": ("medical-research",),
         "rationale": "Scaffold materials, hydrogels, and tissue-engineering construct foundations.",
     },
+    "biophysics": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("medical-research", "training-center"),
+        "rationale": "Quantitative molecular, membrane, single-molecule, and optical biophysics foundations supporting bio-lab metrology and research design.",
+    },
     "bioreactors": {
         "primary_zone": "bio-lab",
         "secondary_zones": ("life-support",),
@@ -192,6 +197,11 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "primary_zone": "medical-research",
         "secondary_zones": ("bio-lab",),
         "rationale": "Aging biology, regenerative hypotheses, and translational evidence limits.",
+    },
+    "nanomedicine": {
+        "primary_zone": "medical-research",
+        "secondary_zones": ("bio-lab",),
+        "rationale": "Quantitative nanomedicine, colloidal stealth, transport hindrance, synthetic metrology, and non-clinical compartmental mass-balance modeling supporting medical-research and bio-lab tracks.",
     },
     "statistics": {
         "primary_zone": "medical-research",

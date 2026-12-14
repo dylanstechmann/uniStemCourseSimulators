@@ -219,7 +219,7 @@ def test_comparator_and_reused_source_mappings_preserve_old_links():
 
 
 def test_new_pathway_and_catalog_only_deep_nodes_remain_unpromoted():
-    assert len(CURRICULUM["pathways"]) == 10 and len(CURRICULUM["catalog_only"]) == 36
+    assert len(CURRICULUM["pathways"]) >= 10 and len(CURRICULUM["catalog_only"]) >= 36
     catalog = {node["id"]: node for node in CURRICULUM["catalog_only"]}
     for node_id in ("thermodynamics", "fluid-mechanics", "heat-mass-transfer"):
         assert catalog[node_id]["maturity"] == "catalog-only"

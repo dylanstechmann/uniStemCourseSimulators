@@ -1,0 +1,184 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+
+type TrackProject = {
+  id: string;
+  title: string;
+  cost_and_sourcing_focus: string;
+};
+
+type DegreeTrack = {
+  id: string;
+  title: string;
+  goal: string;
+  non_credential_disclaimer: string;
+  foundation_course_ids: string[];
+  core_course_ids: string[];
+  advanced_or_queued_course_ids: string[];
+  hands_on_projects: TrackProject[];
+};
+
+type CurriculumNode = {
+  id: string;
+  package_id: string | null;
+};
+
+type ApiCurriculumData = {
+  nodes: CurriculumNode[];
+  degree_tracks: DegreeTrack[];
+};
+
+const curriculum = JSON.parse(
+  readFileSync(
+    new URL("../../content/curriculum-map.json", import.meta.url),
+    "utf8",
+  ),
+) as { degree_tracks: DegreeTrack[] };
+
+function monitorApiWrites(page: Page) {
+  const writes: string[] = [];
+  page.on("request", (request) => {
+    if (
+      request.url().includes("/api/") &&
+      !["GET", "HEAD", "OPTIONS"].includes(request.method())
+    ) {
+      writes.push(`${request.method()} ${request.url()}`);
+    }
+  });
+  return writes;
+}
+
+async function expectBasicAccessibility(page: Page) {
+  const accessibility = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(accessibility.violations).toEqual([]);
+}
+
+test("goal-driven degree tracks render with disclaimers, keyboard navigation, track filtering, and zero writes", async ({
+  page,
+}) => {
+  const writes = monitorApiWrites(page);
+  await page.goto("/");
+
+  const tracksSection = page.locator("section.track-section");
+  await expect(
+    tracksSection.getByRole("heading", {
+      name: "Goal-Driven Degree Tracks",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    tracksSection.getByText(
+      /not HR degree certificates, academic credit, or accredited credentials/i,
+    ),
+  ).toBeVisible();
+
+  expect(curriculum.degree_tracks).toHaveLength(4);
+  for (const track of curriculum.degree_tracks) {
+    await expect(
+      tracksSection.locator("summary", { hasText: track.title }),
+    ).toBeVisible();
+  }
+
+  // Expand the Regenerative Medicine & Bioengineering track via keyboard.
+  const regenTrack = curriculum.degree_tracks.find(
+    (track) => track.id === "track-regenerative-medicine-bioengineering",
+  )!;
+  const regenCard = tracksSection.locator("details.track-card", {
+    hasText: regenTrack.title,
+  });
+  const regenSummary = regenCard.locator("summary");
+  await regenSummary.focus();
+  await page.keyboard.press("Enter");
+  await expect(regenCard).toHaveAttribute("open", "");
+  await expect(regenCard.getByText(regenTrack.goal)).toBeVisible();
+  await expect(
+    regenCard.getByText(regenTrack.non_credential_disclaimer),
+  ).toBeVisible();
+  await expect(
+    regenCard.getByRole("heading", { name: "Foundation", exact: true }),
+  ).toBeVisible();
+  await expect(
+    regenCard.getByRole("heading", { name: "Core", exact: true }),
+  ).toBeVisible();
+  await expect(
+    regenCard.getByRole("heading", { name: "Advanced & Queued", exact: true }),
+  ).toBeVisible();
+  await expect(
+    regenCard.getByRole("heading", {
+      name: "Open-Source & Cost-Reducing Hands-On Projects",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    regenCard.getByText(regenTrack.hands_on_projects[0].title),
+  ).toBeVisible();
+
+  await expectBasicAccessibility(page);
+
+  // Filter catalog from inside the expanded track card.
+  const filterButton = regenCard.getByRole("button", {
+    name: "Filter catalog to this track",
+  });
+  await filterButton.click();
+  await expect(filterButton).toHaveAttribute("aria-pressed", "true");
+
+  const statusBanner = page.locator(".track-filter-status");
+  await expect(statusBanner).toBeVisible();
+  await expect(statusBanner).toContainText(regenTrack.title);
+
+  const apiResponse = await page.request.get("/api/v1/curriculum");
+  expect(apiResponse.ok()).toBe(true);
+  const apiCurriculum = (await apiResponse.json()) as ApiCurriculumData;
+  const authoredIds = new Set(
+    apiCurriculum.nodes
+      .filter((node) => Boolean(node.package_id))
+      .map((node) => node.id),
+  );
+  const regenIds = [
+    ...regenTrack.foundation_course_ids,
+    ...regenTrack.core_course_ids,
+    ...regenTrack.advanced_or_queued_course_ids,
+  ];
+  const regenAuthoredCount = regenIds.filter((id) =>
+    authoredIds.has(id),
+  ).length;
+  const regenQueuedCount = regenIds.length - regenAuthoredCount;
+
+  await expect(statusBanner).toContainText(
+    `Showing ${regenAuthoredCount} of ${regenAuthoredCount} authored course package(s)`,
+  );
+  if (regenQueuedCount > 0) {
+    await expect(statusBanner).toContainText(
+      `${regenQueuedCount} queued catalog-only topic(s)`,
+    );
+  }
+
+  // Newly authored biophysics and nanomedicine packages appear in this track.
+  await expect(
+    page.locator(".course-grid").getByRole("link", {
+      name: "Biophysics",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.locator(".course-grid").getByRole("link", {
+      name: "Nanomedicine & Targeted Drug Delivery",
+      exact: true,
+    }),
+  ).toBeVisible();
+
+  // Switch track via the catalog Track select and reset via Show all tracks.
+  const trackSelect = page.getByRole("combobox", { name: "Track" });
+  await trackSelect.selectOption("track-autonomous-labs-robotics");
+  await expect(statusBanner).toContainText(
+    "Autonomous Labs, Instrumentation & Robotics",
+  );
+  await statusBanner.getByRole("button", { name: "Show all tracks" }).click();
+  await expect(statusBanner).toBeHidden();
+  await expect(trackSelect).toHaveValue("all");
+
+  expect(writes).toEqual([]);
+});

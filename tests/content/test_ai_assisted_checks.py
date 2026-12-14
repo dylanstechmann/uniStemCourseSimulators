@@ -1093,6 +1093,19 @@ BIOMATERIALS_NUMERIC = {
     "biomaterials-15:first-order-percent": (1 - math.exp(-0.05 * 24)) * 100,
     "biomaterials-15:first-order-half-time": math.log(2) / 0.05,
     "biomaterials-15:release-exponent": math.log(0.30 / 0.10) / math.log(4.0),
+    # 2026-12-13 regeneration, scaffold fabrication, and implant design modules (0.6.0)
+    "biomaterials-21:krogh-radius": math.sqrt(4 * 1.8e-9 * 0.18 / 0.054) * 1e6,
+    "biomaterials-21:planar-vs-krogh": math.sqrt(1.0 / 6.0),
+    "biomaterials-21:mmp-timp-steady-state": 0.90 / (0.040 * (15.0 / (1.0 + 10.0 / 5.0))),
+    "biomaterials-21:capsule-flux-fraction": 4.0e4 / (4.0e4 + (96e-6 / 6.0e-10)),
+    "biomaterials-22:power-law-viscosity": 32.0 * (250.0 ** (0.40 - 1.0)),
+    "biomaterials-22:wall-shear-stress": 32.0 * (((3 * 0.40 + 1) / (4 * 0.40)) * (4 * 5.0e-9 / (math.pi * (0.20e-3) ** 3))) ** 0.40,
+    "biomaterials-22:lyophilization-pore-size": 210.0 * ((0.40 / 1.60) ** 0.65),
+    "biomaterials-22:printability-shape-factor": (2.40 ** 2) / (16.0 * 0.30),
+    "biomaterials-23:stress-shielding-ratio": 1.0 / (1.0 + (110.0 * 54.0) / (18.0 * 220.0)),
+    "biomaterials-23:goodman-safety-factor": 1.0 / (120.0 / 300.0 + 200.0 / 800.0),
+    "biomaterials-23:archard-wear-volume": (1.5e-6 * 1800.0 * 3.0e4 / 1.2e9) * 1e9,
+    "biomaterials-23:faraday-ion-release": (52.0 * 2.5e-6 / (3 * 96485.0)) * 86400.0 * 1e6,
 }
 
 

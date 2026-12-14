@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useRef, useState } from "react";
 import type {
   CourseSummary,
   CurriculumMap,
+  DegreeTrack,
   Enrollment,
   Source,
 } from "../types";
@@ -24,21 +25,64 @@ export function CourseCatalog({
 }) {
   const [search, setSearch] = useState("");
   const [domain, setDomain] = useState("all");
+  const [trackId, setTrackId] = useState("all");
+  const catalogHeadingRef = useRef<HTMLHeadingElement>(null);
   const domains = [...new Set(courses.map((course) => course.domain))].sort();
-  const nodes = new Map(
-    (curriculum?.nodes ?? []).map((node) => [node.id, node]),
+  const tracks = useMemo(
+    () => curriculum?.degree_tracks ?? [],
+    [curriculum?.degree_tracks],
   );
+  const nodes = useMemo(
+    () => new Map((curriculum?.nodes ?? []).map((node) => [node.id, node])),
+    [curriculum?.nodes],
+  );
+  const selectedTrack: DegreeTrack | null = useMemo(
+    () => tracks.find((track) => track.id === trackId) ?? null,
+    [tracks, trackId],
+  );
+  const selectedTrackCourseIds = useMemo(() => {
+    if (!selectedTrack) return null;
+    return new Set([
+      ...selectedTrack.foundation_course_ids,
+      ...selectedTrack.core_course_ids,
+      ...selectedTrack.advanced_or_queued_course_ids,
+    ]);
+  }, [selectedTrack]);
+  const selectedTrackAuthoredCount = useMemo(() => {
+    if (!selectedTrackCourseIds) return 0;
+    return courses.filter((course) => selectedTrackCourseIds.has(course.id))
+      .length;
+  }, [courses, selectedTrackCourseIds]);
+  const selectedTrackQueuedCount = useMemo(() => {
+    if (!selectedTrackCourseIds) return 0;
+    return [...selectedTrackCourseIds].filter(
+      (id) =>
+        nodes.get(id)?.maturity === "catalog-only" ||
+        (!nodes.has(id) && !courses.some((course) => course.id === id)),
+    ).length;
+  }, [selectedTrackCourseIds, nodes, courses]);
   const filtered = useMemo(
     () =>
       courses.filter(
         (course) =>
           (domain === "all" || course.domain === domain) &&
+          (!selectedTrackCourseIds || selectedTrackCourseIds.has(course.id)) &&
           `${course.title} ${course.description}`
             .toLowerCase()
             .includes(search.toLowerCase()),
       ),
-    [courses, search, domain],
+    [courses, search, domain, selectedTrackCourseIds],
   );
+  function handleFilterToTrack(nextTrackId: string) {
+    setTrackId(nextTrackId);
+    const heading = catalogHeadingRef.current;
+    if (heading) {
+      if (typeof heading.scrollIntoView === "function") {
+        heading.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      heading.focus({ preventScroll: true });
+    }
+  }
   return (
     <>
       {!compact && (
@@ -61,6 +105,260 @@ export function CourseCatalog({
         courses. No course currently satisfies the project’s complete-course
         standard.
       </aside>
+      {!compact && tracks.length > 0 && (
+        <section
+          className="pathway-section track-section"
+          aria-labelledby="degree-tracks-heading"
+        >
+          <div className="section-heading pathway-heading">
+            <div>
+              <h2 id="degree-tracks-heading">Goal-Driven Degree Tracks</h2>
+              <p>
+                {tracks.length} interdisciplinary self-study tracks · courses,
+                prerequisites, and open-source hands-on builds
+              </p>
+            </div>
+          </div>
+          <p className="notice pathway-disclaimer">
+            Goal-driven tracks organize courses and open-source hands-on
+            projects for genuine self-study, practical execution, and
+            cost-reducing lab or hardware building. They are not HR degree
+            certificates, academic credit, or accredited credentials.
+          </p>
+          <div className="pathway-grid">
+            {tracks.map((track) => {
+              const allTrackIds = [
+                ...track.foundation_course_ids,
+                ...track.core_course_ids,
+                ...track.advanced_or_queued_course_ids,
+              ];
+              const authoredInTrack = allTrackIds.filter(
+                (id) =>
+                  Boolean(nodes.get(id)?.package_id) ||
+                  courses.some((course) => course.id === id),
+              ).length;
+              const queuedInTrack = allTrackIds.filter(
+                (id) => nodes.get(id)?.maturity === "catalog-only",
+              ).length;
+              const stages = [
+                {
+                  key: "foundation",
+                  label: "Foundation",
+                  ids: track.foundation_course_ids,
+                },
+                {
+                  key: "core",
+                  label: "Core",
+                  ids: track.core_course_ids,
+                },
+                {
+                  key: "advanced",
+                  label: "Advanced & Queued",
+                  ids: track.advanced_or_queued_course_ids,
+                },
+              ];
+              return (
+                <details className="card track-card" key={track.id}>
+                  <summary>
+                    <span className="pathway-title">{track.title}</span>
+                    <span className="pathway-count">
+                      {allTrackIds.length} topics · {authoredInTrack} authored ·{" "}
+                      {queuedInTrack} queued
+                    </span>
+                  </summary>
+                  <p className="track-goal">{track.goal}</p>
+                  <p className="notice track-disclaimer">
+                    {track.non_credential_disclaimer}
+                  </p>
+                  <div className="track-actions">
+                    <button
+                      type="button"
+                      onClick={() => handleFilterToTrack(track.id)}
+                      aria-pressed={trackId === track.id}
+                    >
+                      Filter catalog to this track
+                    </button>
+                  </div>
+                  {stages.map((stage) => (
+                    <div
+                      className="track-stage"
+                      key={`${track.id}-${stage.key}`}
+                    >
+                      <h3>{stage.label}</h3>
+                      <ol className="pathway-steps">
+                        {stage.ids.map((id, index) => {
+                          const node = nodes.get(id);
+                          if (!node) return null;
+                          const prerequisites =
+                            node.prerequisites.course_ids.map(
+                              (ref) => nodes.get(ref)?.title ?? ref,
+                            );
+                          const recommended =
+                            node.prerequisites.recommended_course_ids.map(
+                              (ref) => nodes.get(ref)?.title ?? ref,
+                            );
+                          const concurrent =
+                            node.prerequisites.concurrent_course_ids.map(
+                              (ref) => nodes.get(ref)?.title ?? ref,
+                            );
+                          return (
+                            <li
+                              className="pathway-step"
+                              key={`${track.id}-${stage.key}-${id}`}
+                            >
+                              <span
+                                className="pathway-number"
+                                aria-hidden="true"
+                              >
+                                {index + 1}
+                              </span>
+                              <div className="pathway-step-content">
+                                <div className="pathway-step-heading">
+                                  <h4>{node.title}</h4>
+                                  <MaturityBadge maturity={node.maturity} />
+                                </div>
+                                <p className="pathway-domain">
+                                  {node.domain} · {node.level}
+                                </p>
+                                {(prerequisites.length > 0 ||
+                                  recommended.length > 0 ||
+                                  concurrent.length > 0 ||
+                                  node.prerequisites.knowledge.length > 0) && (
+                                  <p className="pathway-prereqs">
+                                    <strong>Preparation:</strong>{" "}
+                                    {[
+                                      prerequisites.length
+                                        ? `Prerequisites: ${prerequisites.join(", ")}`
+                                        : "",
+                                      recommended.length
+                                        ? `Recommended: ${recommended.join(", ")}`
+                                        : "",
+                                      concurrent.length
+                                        ? `Concurrent: ${concurrent.join(", ")}`
+                                        : "",
+                                      node.prerequisites.knowledge.length
+                                        ? `Knowledge: ${node.prerequisites.knowledge.join(", ")}`
+                                        : "",
+                                    ]
+                                      .filter(Boolean)
+                                      .join(" · ")}
+                                  </p>
+                                )}
+                                {node.package_id ? (
+                                  <a
+                                    href={`#/course/${encodeURIComponent(node.package_id)}`}
+                                  >
+                                    Open available {node.maturity} package:{" "}
+                                    {node.title}
+                                  </a>
+                                ) : (
+                                  <div className="related-packages">
+                                    <p className="catalog-only-note">
+                                      Queued for full course package authoring
+                                      (catalog-only planning node).
+                                    </p>
+                                    {node.related_package_ids.map(
+                                      (packageId) => {
+                                        const related = courses.find(
+                                          (course) => course.id === packageId,
+                                        );
+                                        if (!related) return null;
+                                        return (
+                                          <a
+                                            key={packageId}
+                                            href={`#/course/${encodeURIComponent(packageId)}`}
+                                          >
+                                            Related {related.maturity} package:{" "}
+                                            {related.title}
+                                          </a>
+                                        );
+                                      },
+                                    )}
+                                  </div>
+                                )}
+                              </div>
+                            </li>
+                          );
+                        })}
+                      </ol>
+                    </div>
+                  ))}
+                  <div className="track-projects">
+                    <h3>Open-Source &amp; Cost-Reducing Hands-On Projects</h3>
+                    <ul className="track-project-list">
+                      {track.hands_on_projects.map((project) => {
+                        const projectSources = (project.source_ids ?? [])
+                          .map((sourceId) =>
+                            sources.find((item) => item.id === sourceId),
+                          )
+                          .filter((item): item is Source => Boolean(item));
+                        return (
+                          <li className="track-project-item" key={project.id}>
+                            <h4>{project.title}</h4>
+                            <p>{project.summary}</p>
+                            <p className="track-sourcing">
+                              <strong>Cost &amp; sourcing focus:</strong>{" "}
+                              {project.cost_and_sourcing_focus}
+                            </p>
+                            <p className="track-project-courses">
+                              <strong>Linked courses:</strong>{" "}
+                              {project.course_ids.map((courseId, index) => {
+                                const node = nodes.get(courseId);
+                                const label = node?.title ?? courseId;
+                                const authored =
+                                  Boolean(node?.package_id) ||
+                                  courses.some((c) => c.id === courseId);
+                                return (
+                                  <Fragment key={courseId}>
+                                    {index > 0 ? ", " : ""}
+                                    {authored ? (
+                                      <a
+                                        href={`#/course/${encodeURIComponent(courseId)}`}
+                                      >
+                                        {label}
+                                      </a>
+                                    ) : (
+                                      <span>{label} (queued)</span>
+                                    )}
+                                  </Fragment>
+                                );
+                              })}
+                            </p>
+                            {projectSources.length > 0 && (
+                              <div className="pathway-sources">
+                                <strong>
+                                  Open-source &amp; reference links
+                                </strong>
+                                <ul>
+                                  {projectSources.map((source) => (
+                                    <li key={source.id}>
+                                      <a
+                                        href={source.url}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                      >
+                                        {source.institution}: {source.title}
+                                        <span className="sr-only">
+                                          {" "}
+                                          (opens in a new tab)
+                                        </span>
+                                      </a>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </details>
+              );
+            })}
+          </div>
+        </section>
+      )}
       {!compact && curriculum && (
         <section className="pathway-section" aria-labelledby="pathways-heading">
           <div className="section-heading pathway-heading">
@@ -220,7 +518,9 @@ export function CourseCatalog({
       )}
       <div className="section-heading">
         <div>
-          <h2>Course catalog</h2>
+          <h2 ref={catalogHeadingRef} tabIndex={-1}>
+            Course catalog
+          </h2>
           <p>{courses.length} packages with explicit maturity labels</p>
         </div>
         <div className="filters">
@@ -245,11 +545,46 @@ export function CourseCatalog({
               ))}
             </select>
           </label>
+          {tracks.length > 0 && (
+            <label>
+              Track
+              <select
+                value={trackId}
+                onChange={(event) => setTrackId(event.target.value)}
+              >
+                <option value="all">All tracks</option>
+                {tracks.map((track) => (
+                  <option key={track.id} value={track.id}>
+                    {track.title}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
         </div>
       </div>
       <p className="sr-only" aria-live="polite">
         {filtered.length} courses shown
       </p>
+      {selectedTrack && (
+        <div className="notice track-filter-status" role="status">
+          <p>
+            Showing <strong>{filtered.length}</strong> of{" "}
+            <strong>{selectedTrackAuthoredCount}</strong> authored course
+            package(s) in <strong>{selectedTrack.title}</strong>.{" "}
+            {selectedTrackQueuedCount > 0 && (
+              <>
+                {selectedTrackQueuedCount} queued <code>catalog-only</code>{" "}
+                topic(s) in this track appear in the track outline above and are
+                not yet authored course packages in this grid.
+              </>
+            )}
+          </p>
+          <button type="button" onClick={() => setTrackId("all")}>
+            Show all tracks
+          </button>
+        </div>
+      )}
       <div className="course-grid">
         {filtered.map((course) => (
           <article className="card course-card" key={course.id}>

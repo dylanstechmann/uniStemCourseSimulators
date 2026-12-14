@@ -1,6 +1,6 @@
 # Repository-wide roadmap
 
-The active scope is all 33 partial course packages and their shared learning platform. No package is complete or independently reviewed. Historical authoring and validation records remain in [PROGRESS_REVIEW.md](PROGRESS_REVIEW.md), [VALIDATION_REPORT.md](VALIDATION_REPORT.md), and the course review packets; they are not the current work queue.
+The active scope is all 35 partial course packages, 43 queued `catalog-only` planning nodes, 10 pathway maps, 4 goal-driven interdisciplinary self-study tracks ([DEGREE_TRACKS.md](DEGREE_TRACKS.md)), and their shared learning platform. No package is complete or independently reviewed, and tracks provide no academic credit, HR certificates, or accreditation. Concurrent course authoring follows [PARALLEL_AUTHORING_PLAN.md](PARALLEL_AUTHORING_PLAN.md). Historical authoring and validation records remain in [PROGRESS_REVIEW.md](PROGRESS_REVIEW.md), [VALIDATION_REPORT.md](VALIDATION_REPORT.md), and the course review packets; they are not the current work queue.
 
 ## Owner priority (2026-10-22): expand to semester depth
 
@@ -26,7 +26,7 @@ The audit retains open work for every package. Cellular Biomechanics, Geroscienc
 
 ## Shared platform
 
-Delivered: guest/account access; version-pinned enrollment; server-backed notes, progress, bookmarks and practice; formative gradebooks; retrieval scheduling; protected graded-assessment infrastructure and appeal/archive handling; public curriculum explorer; fifteen scientific calculators; and a shared React case studio for all 33 packages.
+Delivered: guest/account access; version-pinned enrollment; server-backed notes, progress, bookmarks and practice; formative gradebooks; retrieval scheduling; protected graded-assessment infrastructure and appeal/archive handling; public curriculum explorer with **Goal-Driven Degree Tracks** and track filtering; fifteen scientific calculators; and a shared React case studio for all 35 packages.
 
 The case studio supports private drafts, version/prompt snapshots, conflict protection, earlier response history, account export/deletion and read-only archived cases. Historical feature-batch verification is recorded in the linked review reports. Since 2026-10-13 each batch runs the full root, backend and frontend suites; earlier batches recorded "no test suite was run", and the drift they left was repaired in one pass. Platform verification is not course review or protected-exam release approval.
 
@@ -54,6 +54,6 @@ Develop coherent instruction, appropriately challenging assessment, source suppo
 
 ## Catalog and operation
 
-The catalog contains 33 authored partial packages (including the eight-lesson Cell Culture Practice partial and twenty-three-route habitat survey, plus eight-route materials-science and chemical-engineering surveys), 36 planning nodes and ten pathway maps. Validate prerequisite edges and subject boundaries against appropriate references before promoting planning nodes to instruction. Preserve historical packages and assessment evidence during consolidation.
+The catalog contains 35 authored partial packages (including the initial 2026-12-13 track batch: `biomaterials` `0.6.0`, `biophysics` `0.1.0`, `nanomedicine` `0.1.0`, and 14-week `materials-science` `0.2.0`), 43 `catalog-only` planning nodes (adding `nuclear-engineering`, `nuclear-thermal-hydraulics-materials`, `construction-engineering`, `power-systems-lab-energy`, `autonomous-labs-automation`, `organic-chemistry-2`, and `computer-architecture-embedded-systems`), ten pathway maps, and four goal-driven self-study tracks ([DEGREE_TRACKS.md](DEGREE_TRACKS.md)). Concurrent authoring across remaining queued nodes follows [PARALLEL_AUTHORING_PLAN.md](PARALLEL_AUTHORING_PLAN.md). Validate prerequisite edges and subject boundaries against appropriate references before promoting planning nodes to instruction. Preserve historical packages and assessment evidence during consolidation.
 
 Operational work remains bounded by verified needs: deployment/backup and archive recovery, privacy and learner isolation, distributed throttling, accessibility and protected-delivery validation. The existing [historical assessment archive recovery runbook](HISTORICAL_ASSESSMENT_ARCHIVE_RECOVERY.md) documents conservative handling of unverifiable records. Local test passes do not establish public deployment readiness or independently reviewed courses.

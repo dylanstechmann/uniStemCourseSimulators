@@ -1,0 +1,190 @@
+# Parallel Course-Authoring Plan & Worktree Isolation
+
+This document defines the operational workflow for authoring new university-grade course packages and deepening existing partial packages concurrently across `uniStemCourseSimulators` without git conflicts, validation drift, or cross-branch interference.
+
+This is a personal hobby and learning project developed with AI assistance. All newly authored courses remain `partial`, `unreviewed`, and `formative-only` per [CONTENT_QUALITY_STANDARD.md](CONTENT_QUALITY_STANDARD.md) until independent subject review and full-course gate evidence exist.
+
+---
+
+## 1. Preserving Active `main` WIP (`general-chemistry-2` `0.7.0`)
+
+`/workspace/uniStemCourseSimulators` on branch `main` holds active uncommitted work for `general-chemistry-2` (`0.7.0` entropy / second- and third-law batch). **No parallel course worker, integrator, test writer, or verifier may edit, stage, stash, checkout, reset, or clean `/workspace/uniStemCourseSimulators`.**
+
+All parallel course authoring and integration work runs in dedicated git worktrees branched from a clean base commit (for example `main` HEAD `b7bfb6b` or a wave integration branch `integration/<wave>`).
+
+---
+
+## 2. Branch & Worktree Topology
+
+| Role | Branch pattern | Worktree path pattern | Lifetime |
+| :--- | :--- | :--- | :--- |
+| **Wave integration branch** | `integration/<wave>` (e.g., `feat/tracks-parallel-plan-initial-batch`) | `/workspace/uniStemCourseSimulators-wt-tracks` | Created from clean base commit; collects validated course branches sequentially |
+| **Per-course authoring worker** | `author/<course-id>-<target-version>` (e.g., `author/biophysics-0.1.0`, `author/nuclear-engineering-0.1.0`) | `/workspace/uniStemCourseSimulators-wt-<course-id>` (or `/tmp/wt-<course-id>` in constrained containers) | Branched from wave integration head; removed after sequential integration |
+
+### Creating and Cleaning Up a Course Worktree
+
+```sh
+# 1. Create an isolated worktree from the wave base commit (never touch main's working tree)
+git -C /workspace/uniStemCourseSimulators worktree add \
+  -b author/<course-id>-<version> \
+  /workspace/uniStemCourseSimulators-wt-<course-id> <wave-base-ref>
+
+# 2. Reuse the existing Python virtualenv read-only without modifying /workspace/uniStemCourseSimulators
+/workspace/uniStemCourseSimulators/.venv/bin/python -u tools/validate_content.py --help
+
+# 3. If frontend checks are needed in a worktree, copy node_modules or run npm ci inside the worktree
+cp -a /workspace/uniStemCourseSimulators/frontend/node_modules \
+  /workspace/uniStemCourseSimulators-wt-<course-id>/frontend/node_modules
+
+# 4. After sequential integration into integration/<wave>, remove the worktree and branch
+git -C /workspace/uniStemCourseSimulators worktree remove /workspace/uniStemCourseSimulators-wt-<course-id>
+git -C /workspace/uniStemCourseSimulators branch -d author/<course-id>-<version>
+```
+
+---
+
+## 3. Disjoint File Ownership & Conflict Prevention
+
+Parallel workers never edit shared repository-wide registries, maps, or generated reports directly. Instead, each worker owns only its course directory, course-specific tests/snapshots, and an out-of-repo integration fragment.
+
+### 3.1 Per-Course Isolated Ownership (Safe for Parallel Workers)
+
+| Artifact | Ownership Rule |
+| :--- | :--- |
+| `content/courses/<course-id>/**` | Exclusive to the worker for `<course-id>` (`course.json`, `syllabus.md`, `scope-crosswalk.md`, `source-map.json`, `modules/`, `labs/`, `assignments/`, `question-banks/`, `assessment-specs/`). |
+| `tests/content/test_<course_id_snake>_*.py` | Exclusive per-course recalculation, schema, and non-operational guardrail tests. |
+| `docs/<COURSE_ID>_REVIEW_SNAPSHOT*.md` / `docs/reviews/<course-id>-*.md` | Course-specific review snapshot archive and handoff documents. |
+| `<scratch>/fragments/<course-id>.json` | Out-of-tree staging fragment specifying: (a) new entries for `content/sources/registry.json`, (b) `curriculum-map.json` promotion/track linkage delta, and (c) `COURSE_ZONE_MAPPING` entry for `tools/settlement_contribution.py`. |
+
+### 3.2 Shared Central Files (Single Sequential Integrator Only)
+
+Parallel course workers **MUST NOT** modify any of the following shared files in their branches:
+
+1. **`content/curriculum-map.json`**:
+   - Promoting a `catalog_only` planning node into an authored course package requires removing its entry from `catalog_only` and verifying `pathways` and `degree_tracks` references.
+   - `tools/validate_content.py` enforces `duplicate-curriculum-node` and fails if an ID exists simultaneously in `catalog_only` and under `content/courses/`.
+2. **`content/sources/registry.json` and `content/SOURCES_AND_LICENSES.md`**:
+   - Note the `mapped_courses` test invariant: several existing `tests/content/test_*_package.py` suites assert exact list equality on `source["mapped_courses"]` for legacy source IDs (e.g., `mit-ocw-3-091sc-fall-2010-syllabus`, `mit-ocw-3-032-fall-2007-syllabus`).
+   - Therefore, newly authored courses **must register distinct link-only comparator/reference source IDs** in their registry fragment rather than appending to `mapped_courses` on unrelated existing source IDs.
+3. **`tools/settlement_contribution.py` (`COURSE_ZONE_MAPPING`)**:
+   - `COURSE_ZONE_MAPPING` must exhaustively partition every directory in `content/courses/*/course.json` into exactly one `primary_zone` (checked by `tests/test_settlement_contribution.py` and `tests/test_settlement_multisite.py`).
+   - Do **not** mutate `examples/settlement-001/contribution.json` (pinned by `FROZEN_PHASE2_CONTRIBUTION_SHA256`).
+4. **Generated Reports & Repository Indexes**:
+   - `docs/ASSESSMENT_CANDIDATE_REPORT.md`
+   - `docs/COURSE_GAP_REPORT.md`
+   - `docs/OBJECTIVE_COVERAGE_REPORT.md`
+   - `docs/COURSE_SCOPE_AUDIT.md`
+   - `docs/COURSE_PLAN_COMPLETION.md`
+   - `docs/SEMESTER_DEPTH_EXPANSION.md`
+   - `docs/ROADMAP.md`
+   - `README.md`
+
+### 3.3 Cross-Course Uniqueness Rules
+
+Even when files are disjoint, `tools/validate_content.py` enforces two global invariants across all courses:
+- **Globally unique `question["prompt"]` (and variant prompts)**: prefix or domain-contextualize every prompt so normalized text never collides with another course (`duplicate-question`).
+- **Globally unique normalized lesson prose**: every non-legacy reading must be >= 250 words (`prose_only`), `worked_example` >= 35 words, with zero `TODO`/`TBD`/placeholder tokens and zero repeated 35-word paragraphs.
+
+---
+
+## 4. Per-Course Isolated Pre-Integration Validation Gate
+
+Before a parallel worker hands off `author/<course-id>-<version>` to the Integrator, it runs isolated checks inside `/workspace/uniStemCourseSimulators-wt-<course-id>`:
+
+1. **Build an out-of-tree merged source registry** in scratch space (e.g., `/tmp/<course-id>-registry.json`) combining `content/sources/registry.json` with the course's new link-only source records.
+2. **Run content validation with `--source-registry`**:
+   ```sh
+   /workspace/uniStemCourseSimulators/.venv/bin/python -u tools/validate_content.py \
+     --root /workspace/uniStemCourseSimulators-wt-<course-id> \
+     --source-registry /tmp/<course-id>-registry.json
+   ```
+   > **Important limitation of `tools/validate_content.py`:** `validate_content.py` provides `--source-registry` to override `content/sources/registry.json`, but it has **no** `--curriculum-map` CLI override flag. When an isolated branch authors a course that promotes an existing `catalog_only` node (such as `nuclear-engineering` or `organic-chemistry-2`), `validate_content.py` will report `duplicate-curriculum-node` for that single promoted ID until integration. Workers must verify either:
+   > - **(a)** against a temporary scratch copy of the worktree where only that promoted ID has been removed from `catalog_only` (confirming 0 errors and 0 unexpected warnings), **or**
+   > - **(b)** that the sole error in the unmerged worker branch is `duplicate-curriculum-node` for `<course-id>`, which the Integrator clears upon merging.
+3. **Verify URL reachability for new comparator links**:
+   ```sh
+   /workspace/uniStemCourseSimulators/.venv/bin/python -u tools/validate_content.py \
+     --root /workspace/uniStemCourseSimulators-wt-<course-id> \
+     --source-registry /tmp/<course-id>-registry.json \
+     --check-links
+   ```
+4. **Run course-scoped tests, lint, security, and digest checks**:
+   ```sh
+   /workspace/uniStemCourseSimulators/.venv/bin/python -m pytest tests/content/test_<course_id_snake>_*.py -q
+   /workspace/uniStemCourseSimulators/.venv/bin/python tools/check_security.py
+   ruff check tests/content/test_<course_id_snake>_*.py
+   /workspace/uniStemCourseSimulators/.venv/bin/python tools/course_package_digest.py --course-id <course-id>
+   ```
+5. **Check `test_course_plan_completion.py` contract**:
+   - Every course with a project guide under `assignments/` must have at most **one** lesson matching `"project" in lesson["id"] and lesson["reading"].startswith("assignments/")` (additional coursework assignments must omit `"project"` from `lesson["id"]`).
+   - Courses with a project guide must include one scheduled `practice` rehearsal assessment covering `guide["question_ids"]`, one scheduled `type: "project", mode: "self-assessment", points: 0, question_ids: []` assessment, and >= 5 `:project-m*` cases in `case-studio.json`.
+
+---
+
+## 5. Sequential Merge & Integration Protocol
+
+The single Integrator merges validated worker branches one at a time onto `integration/<wave>` using this checklist:
+
+1. **Merge or cherry-pick** `author/<course-id>-<version>` into `integration/<wave>` (`content/courses/<course-id>/**`, `tests/content/test_<course_id_snake>_*.py`, and course review snapshots).
+2. **Apply `content/sources/registry.json` delta** from the course's fragment (confirming `reuse_mode: "link-only-comparator"` or `"link-only-reference"`, `permissions.linking: true`, `quotation/adaptation/redistribution: false`, `imported_assets: []`, `checksum: null`, and no unintended `mapped_courses` mutations on legacy source IDs) and update `content/SOURCES_AND_LICENSES.md`.
+3. **Update `content/curriculum-map.json`**:
+   - If `<course-id>` was previously in `catalog_only`, remove its `catalog_only` object while preserving all references in `pathways`, `alignment_maps`, and `degree_tracks` (and checking prerequisite acyclicity).
+   - If `<course-id>` is brand-new, confirm it is linked into the appropriate `degree_tracks` and `pathways`.
+4. **Update `tools/settlement_contribution.py`**:
+   - Add `<course-id>` to `COURSE_ZONE_MAPPING` with one `primary_zone` and appropriate `secondary_zones`.
+   - Never modify `examples/settlement-001/contribution.json`.
+5. **Update shared documentation and regenerate automated reports**:
+   - Update `docs/COURSE_PLAN_COMPLETION.md` (required by `tests/content/test_course_plan_completion.py` for every manifest's `syllabus.md` link, `version`, `len(weeks)`, and project guide path).
+   - Regenerate:
+     ```sh
+     /workspace/uniStemCourseSimulators/.venv/bin/python tools/assessment_candidates.py --write docs/ASSESSMENT_CANDIDATE_REPORT.md
+     /workspace/uniStemCourseSimulators/.venv/bin/python tools/objective_coverage.py > docs/COURSE_GAP_REPORT.md
+     /workspace/uniStemCourseSimulators/.venv/bin/python tools/objective_coverage.py > docs/OBJECTIVE_COVERAGE_REPORT.md
+     ```
+   - Update `docs/COURSE_SCOPE_AUDIT.md`, `docs/SEMESTER_DEPTH_EXPANSION.md`, `docs/ROADMAP.md`, and `README.md`.
+6. **Update repository-count assertions cleanly** where needed (e.g., `tests/content/test_content_validation.py`, `tests/content/test_course_plan_completion.py`, `tests/content/test_assessment_candidates.py`, `tests/content/test_robotics_recalculations.py`, and `catalog_only` count checks in `tests/content/test_*_package.py`).
+7. **Run full integration verification gate**:
+   ```sh
+   /workspace/uniStemCourseSimulators/.venv/bin/python -u tools/validate_content.py
+   /workspace/uniStemCourseSimulators/.venv/bin/python tools/assessment_candidates.py --check docs/ASSESSMENT_CANDIDATE_REPORT.md
+   /workspace/uniStemCourseSimulators/.venv/bin/python tools/objective_coverage.py --check docs/COURSE_GAP_REPORT.md
+   /workspace/uniStemCourseSimulators/.venv/bin/python tools/objective_coverage.py --check docs/OBJECTIVE_COVERAGE_REPORT.md
+   /workspace/uniStemCourseSimulators/.venv/bin/python -m pytest tests -q
+   npm run test:legacy
+   cd backend && /workspace/uniStemCourseSimulators/.venv/bin/python -m pytest -q
+   cd ../frontend && npm run lint && npm test && npm run build
+   cd .. && /workspace/uniStemCourseSimulators/.venv/bin/python tools/check_security.py --bundle frontend/dist
+   ruff check backend tools tests
+   ```
+
+---
+
+## 6. Wave-Scheduled Course Backlog Across All 16 Requested Disciplines
+
+Every discipline requested for self-study and open-source engineering capability is mapped below into:
+- **Delivered / Initial Batch (`integration/wave-1`)**: Authored partial packages (including the 4 initial-batch deliveries: `biomaterials` `0.6.0`, `biophysics` `0.1.0`, `nanomedicine` `0.1.0`, `materials-science` `0.2.0`; plus `general-chemistry-2` `0.7.0` remaining untouched on `main`).
+- **Queued `catalog_only` Nodes (Wave 1–3)**: Existing 36 `catalog_only` nodes plus the **7 newly added immediate `catalog_only` discipline nodes** in `content/curriculum-map.json` (`organic-chemistry-2`, `power-systems-lab-energy`, `computer-architecture-embedded-systems`, `autonomous-labs-automation`, `construction-engineering`, `nuclear-engineering`, `nuclear-thermal-hydraulics-materials`).
+- **Wave-2 Future Backlog Proposals**: Two proposed follow-on courses (`statistical-quantum-physics`, `structural-design-site-systems`) that are **not yet** `catalog_only` nodes in `content/curriculum-map.json` and will be queued as `catalog_only` or authored in Wave 2+.
+
+| Discipline | Existing Authored / Initial-Batch Packages | Queued `catalog_only` Nodes (Ready for `author/<id>-0.1.0`) | Deepening Priority & Wave-2 Future Proposals |
+| :--- | :--- | :--- | :--- |
+| **1. Biology** | `cell-biology` (`0.62.1`), `genetics` (`0.10.1`), `cell-culture-practice` (`0.5.0`), `geroscience` (`0.12.0`), `physiology` (`0.8.0`) | `molecular-biology`, `developmental-biology`, `microbiology`, `immunology`, `stem-cell-biology`, `cell-culture-stem-cell-lab` | Wave 2A: `molecular-biology`, `immunology`, `stem-cell-biology`; Wave 2B: `developmental-biology`, `microbiology`, `cell-culture-stem-cell-lab`. |
+| **2. Biochemistry** | `biochemistry` (`0.7.0`) | — | Deepen remaining recorded gaps (allosteric models, Bohr effect, carbohydrate structure) in Wave 2B after human review prep. |
+| **3. Chemistry** | `general-chemistry-1` (`0.7.0`), `general-chemistry-2` (`0.6.0` base / `0.7.0` WIP untouched on `main`), `lab-measurement` (`0.1.0`) | `analytical-chemistry`, `physical-chemistry` | Wave 2A: `analytical-chemistry` (instrumental calibration/spectroscopy); Wave 2B: `physical-chemistry`. |
+| **4. Organic Chemistry** | `organic-chemistry` (`0.7.0`) | `organic-chemistry-2` *(new immediate `catalog_only` node)*, `medicinal-chemistry` | Wave 2A: `organic-chemistry-2` (synthesis, catalysis, spectroscopy); Wave 3: `medicinal-chemistry`. |
+| **5. Physics** | `physics-mechanics` (`0.7.0`), `physics-em` (`0.8.0`), **`biophysics` (`0.1.0`, initial batch)** | — | **Wave-2 future proposal (not yet in `catalog_only`):** `statistical-quantum-physics` (statistical mechanics, partition functions, quantum states for materials & nuclear physics). |
+| **6. Electronics** | `circuits` (`0.8.0`) | `circuits-1`, `circuits-2`, `analog-electronics`, `digital-electronics` | Wave 2A: `analog-electronics` & `digital-electronics` (sensor front-ends and hardware logic); Wave 2B: split `circuits-1` / `circuits-2`. |
+| **7. Materials Science** | **`materials-science` (`0.2.0` semester expansion, initial batch)**, `materials-engineering-fabrication` (`0.2.0`), **`biomaterials` (`0.6.0`, initial batch)** | — | Wave 2B: deepen `materials-engineering-fabrication` from 9-week survey to 14-week semester depth. |
+| **8. Mechanics** | `statics-materials` (`0.9.0`), `cellular-biomechanics` (`0.5.0`) | `statics`, `dynamics`, `mechanics-of-materials`, `mechanical-design` | Wave 2A: `dynamics` & `mechanics-of-materials`; Wave 2B: `statics`, `mechanical-design`. |
+| **9. Thermodynamics** | `transport` (`0.7.0`) | `thermodynamics`, `fluid-mechanics`, `heat-mass-transfer` | Wave 2A: `thermodynamics` (cycles, exergy, phase equilibria); Wave 2B: `fluid-mechanics`, `heat-mass-transfer`. |
+| **10. Chemical Engineering** | `chemical-engineering-foundations` (`0.1.0`), `chemical-process-design-scale-up` (`0.1.0`) | `biotherapeutic-manufacturing` | Wave 2A: semester deepening of `chemical-engineering-foundations` (`0.2.0`); Wave 2B: `chemical-process-design-scale-up` (`0.2.0`) & `biotherapeutic-manufacturing`. |
+| **11. Biomedical Engineering** | **`biomaterials` (`0.6.0`, initial batch)**, `bioreactors` (`0.7.1`), **`biophysics` (`0.1.0`, initial batch)**, **`nanomedicine` (`0.1.0`, initial batch)**, `lab-biosafety` (`0.1.0`) | `instrumentation-and-sensors`, `biomedical-engineering-design`, `regenerative-medicine`, `gene-therapy`, `tissue-engineered-drug-discovery`, `pharmacology`, `drug-discovery-translation`, `bioethics` | Wave 2A: `instrumentation-and-sensors`, `regenerative-medicine`; Wave 2B: `gene-therapy`, `tissue-engineered-drug-discovery`, `biomedical-engineering-design`. |
+| **12. Electrical Engineering** | `signals-control` (`0.6.0`), `circuits` (`0.8.0`) | `signals-and-systems`, `feedback-control`, `power-systems-lab-energy` *(new immediate `catalog_only` node)* | Wave 2A: `power-systems-lab-energy` (microgrids, inverters, facility energy storage); Wave 2B: `signals-and-systems`, `feedback-control`. |
+| **13. Computer Engineering** | `programming` (`0.7.0`) | `embedded-systems`, `digital-electronics`, `computer-architecture-embedded-systems` *(new immediate `catalog_only` node)*, `numerical-methods` | Wave 2A: `embedded-systems` & `computer-architecture-embedded-systems` (real-time firmware, buses, deterministic I/O). |
+| **14. Autonomous Labs & Robotics** | `robotics` (`0.8.1`) | `robotics-mechatronics`, `autonomous-labs-automation` *(new immediate `catalog_only` node)*, `engineering-design-experimental-methods` | Wave 2A: `autonomous-labs-automation` (liquid handling, closed-loop assay planning, safety interlocks); Wave 2B: `robotics-mechatronics`. |
+| **15. Construction Engineering** | `agriculture-construction-habitats` (`0.16.0`) | `construction-engineering` *(new immediate `catalog_only` node)* | Wave 2A: `construction-engineering` (structural systems, foundations, site utilities); **Wave-2 future proposal (not yet in `catalog_only`):** `structural-design-site-systems`. |
+| **16. Nuclear Engineering** | — | `nuclear-engineering` *(new immediate `catalog_only` node)*, `nuclear-thermal-hydraulics-materials` *(new immediate `catalog_only` node)* | Wave 2A: `nuclear-engineering` (neutron transport, criticality, decay heat, radiation shielding); Wave 2B: `nuclear-thermal-hydraulics-materials`. |
+
+### Parallel Wave Execution Example
+
+Because worktrees and course directories are strictly disjoint, up to 4–6 workers can run concurrently per wave (e.g., Wave 2A: `author/nuclear-engineering-0.1.0`, `author/construction-engineering-0.1.0`, `author/autonomous-labs-automation-0.1.0`, `author/power-systems-lab-energy-0.1.0`, `author/thermodynamics-0.1.0`, `author/molecular-biology-0.1.0`), followed by a single sequential Integrator pass to merge fragments into `content/curriculum-map.json`, `content/sources/registry.json`, `tools/settlement_contribution.py`, and regenerated reports.

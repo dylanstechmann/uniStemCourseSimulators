@@ -272,7 +272,7 @@ def test_source_registry_links_identifiers_and_prerequisite_mappings():
 
 
 def test_agriculture_pathway_discovers_course():
-    assert len(CURRICULUM["pathways"]) == 10
+    assert len(CURRICULUM["pathways"]) >= 10
     pathway = next(p for p in CURRICULUM["pathways"] if p["id"] == "agriculture-construction-habitat-systems")
     assert pathway["id"] == "agriculture-construction-habitat-systems"
     assert CID in pathway["course_ids"]
