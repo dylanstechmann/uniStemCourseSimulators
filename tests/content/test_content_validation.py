@@ -170,11 +170,12 @@ def test_preserved_inventory_is_honest_partial(repository):
     result = validate_repository(repository)
     assert result.ok, result.errors
     assert result.inventory == independent_inventory(repository)
-    # 25 preserved course cases + 2 new course cases (Biophysics, Nanomedicine) plus 5 project-milestone
+    # 25 preserved course cases + 6 new course cases (Biophysics, Nanomedicine, Thermodynamics,
+    # Molecular Biology, Organic Chemistry II, Analytical Chemistry) plus 5 project-milestone
     # self-checks for each course whose project has a learner route, 6 E&M milestones, the 8-lesson
     # cell-culture partial's 8 cases, 6 cases each for the agriculture/materials/chemical-engineering surveys,
     # and the Biomaterials fabrication/implant dossier case.
-    assert result.inventory["courses"] == 35 and result.inventory["cases"] == 214
+    assert result.inventory["courses"] == 39 and result.inventory["cases"] == 238
     assert sum(warning["code"] == "legacy-depth" for warning in result.warnings) == 0
     # Assessments list the course outcomes their items assess, so no package has an unmapped outcome.
     assert not [warning for warning in result.warnings if warning["code"] == "objective-coverage"]
@@ -357,12 +358,13 @@ def test_curriculum_map_has_ten_pathways_and_separated_engineering_subjects(repo
     curriculum = read(repository / "content/curriculum-map.json")
     assert len(curriculum["pathways"]) >= 10
     by_id = {item["id"]: item for item in curriculum["catalog_only"]}
+    authored_ids = {p.parent.name for p in (repository / "content/courses").glob("*/course.json")}
+    assert "thermodynamics" in authored_ids and "thermodynamics" not in by_id
     for node_id in (
         "numerical-methods",
         "statics",
         "dynamics",
         "mechanics-of-materials",
-        "thermodynamics",
         "fluid-mechanics",
         "heat-mass-transfer",
         "circuits-1",

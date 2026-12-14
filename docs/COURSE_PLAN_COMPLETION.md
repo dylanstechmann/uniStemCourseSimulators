@@ -11,6 +11,7 @@ This is a personal hobby and learning project developed with substantial AI assi
 | Course and syllabus | Version | Calendar blocks | Project guide block | Guide |
 | --- | --- | ---: | ---: | --- |
 | [Agriculture, Construction and Closed-Loop Habitats (partial survey)](../content/courses/agriculture-construction-habitats/syllabus.md) | 0.16.0 | 18 | 8 | [Project guide](../content/courses/agriculture-construction-habitats/assignments/integrative-habitat-project-guide.md) |
+| [Analytical Chemistry](../content/courses/analytical-chemistry/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/analytical-chemistry/assignments/method-validation-project-guide.md) |
 | [Biochemistry I: Proteins, Enzymes & Metabolism](../content/courses/biochemistry/syllabus.md) | 0.7.0 | 14 | 5 | [Project guide](../content/courses/biochemistry/assignments/protein-state-project-guide.md) |
 | [Biomaterials & Tissue Engineering](../content/courses/biomaterials/syllabus.md) | 0.6.0 | 14 | 12 | [Project guide](../content/courses/biomaterials/assignments/scaffold-property-project-guide.md) |
 | [Biophysics](../content/courses/biophysics/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/biophysics/assignments/biophysics-assay-project-guide.md) |
@@ -21,7 +22,7 @@ This is a personal hobby and learning project developed with substantial AI assi
 | [Foundations of Cell and Molecular Biology](../content/courses/cell-biology/syllabus.md) | 0.62.1 | 14 | 10 | [Project guide](../content/courses/cell-biology/assignments/integrative-project-guide.md) |
 | [Cell Culture Practice (partial: the eight outlined lessons)](../content/courses/cell-culture-practice/syllabus.md) | 0.5.0 | 8 | — | Eight-lesson partial; no project |
 | [Cellular Biomechanics & Mechanobiology](../content/courses/cellular-biomechanics/syllabus.md) | 0.5.0 | 14 | 13 | [Project guide](../content/courses/cellular-biomechanics/assignments/viscoelastic-material-selection-project-guide.md) |
-| [Chemical Engineering Foundations (partial survey)](../content/courses/chemical-engineering-foundations/syllabus.md) | 0.1.0 | 8 | 8 | [Project guide](../content/courses/chemical-engineering-foundations/assignments/flowsheet-model-audit-project-guide.md) |
+| [Chemical Engineering Foundations (partial survey)](../content/courses/chemical-engineering-foundations/syllabus.md) | 0.2.0 | 14 | 8 | [Project guide](../content/courses/chemical-engineering-foundations/assignments/flowsheet-model-audit-project-guide.md) |
 | [Chemical Process Design & Scale-Up (partial advanced survey)](../content/courses/chemical-process-design-scale-up/syllabus.md) | 0.1.0 | 8 | 8 | [Project guide](../content/courses/chemical-process-design-scale-up/assignments/industry-design-review-capstone-guide.md) |
 | [Electrical Circuits & Instrumentation](../content/courses/circuits/syllabus.md) | 0.8.0 | 14 | 13 | [Project guide](../content/courses/circuits/assignments/sensor-channel-project-guide.md) |
 | [Differential Equations for Living & Engineered Systems](../content/courses/differential-equations/syllabus.md) | 0.7.0 | 14 | 12 | [Project guide](../content/courses/differential-equations/assignments/stiff-two-compartment-project-guide.md) |
@@ -34,8 +35,10 @@ This is a personal hobby and learning project developed with substantial AI assi
 | [Linear Algebra for Modeling & Robotics](../content/courses/linear-algebra/syllabus.md) | 0.5.0 | 14 | 12 | [Project guide](../content/courses/linear-algebra/assignments/hidden-state-reconstruction-project-guide.md) |
 | [Materials Engineering for Fabrication (partial advanced design-review survey)](../content/courses/materials-engineering-fabrication/syllabus.md) | 0.2.0 | 9 | 8 | [Project guide](../content/courses/materials-engineering-fabrication/assignments/release-gap-analysis-project-guide.md) |
 | [Materials Science](../content/courses/materials-science/syllabus.md) | 0.2.0 | 14 | 13 | [Project guide](../content/courses/materials-science/assignments/material-selection-project-guide.md) |
+| [Molecular Biology](../content/courses/molecular-biology/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/molecular-biology/assignments/gene-circuit-audit-project-guide.md) |
 | [Nanomedicine & Targeted Drug Delivery](../content/courses/nanomedicine/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/nanomedicine/assignments/nanocarrier-design-project-guide.md) |
 | [Organic Chemistry I for Life Sciences](../content/courses/organic-chemistry/syllabus.md) | 0.7.0 | 12 | 11 | [Project guide](../content/courses/organic-chemistry/assignments/aldol-identity-project-guide.md) |
+| [Organic Chemistry II: Synthesis, Catalysis & Spectroscopic Analysis](../content/courses/organic-chemistry-2/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/organic-chemistry-2/assignments/retrosynthesis-audit-project-guide.md) |
 | [Physics: Electricity & Magnetism](../content/courses/physics-em/syllabus.md) | 0.8.0 | 14 | 13 | [Project guide](../content/courses/physics-em/assignments/series-resonance-project-guide.md) |
 | [Physics: Mechanics for Biomedical Engineers](../content/courses/physics-mechanics/syllabus.md) | 0.7.0 | 14 | 11 | [Project guide](../content/courses/physics-mechanics/assignments/rotor-tradeoff-project-guide.md) |
 | [Human Physiology for Engineers](../content/courses/physiology/syllabus.md) | 0.8.0 | 14 | 11 | [Project guide](../content/courses/physiology/assignments/renal-clearance-project-guide.md) |
@@ -44,6 +47,7 @@ This is a personal hobby and learning project developed with substantial AI assi
 | [Signals, Systems & Feedback Control](../content/courses/signals-control/syllabus.md) | 0.6.0 | 14 | 13 | [Project guide](../content/courses/signals-control/assignments/sampled-loop-project-guide.md) |
 | [Statics & Mechanics of Materials](../content/courses/statics-materials/syllabus.md) | 0.9.0 | 14 | 8 | [Project guide](../content/courses/statics-materials/assignments/beam-strength-and-stiffness-project-guide.md) |
 | [Probability, Biostatistics & Experimental Design](../content/courses/statistics/syllabus.md) | 0.9.1 | 14 | 14 | [Project guide](../content/courses/statistics/assignments/confirmatory-protocol-project-guide.md) |
+| [Engineering Thermodynamics](../content/courses/thermodynamics/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/thermodynamics/assignments/thermodynamic-cycle-project-guide.md) |
 | [Thermodynamics & Transport in Bioengineering](../content/courses/transport/syllabus.md) | 0.7.0 | 14 | 13 | [Project guide](../content/courses/transport/assignments/heat-generation-slab-project-guide.md) |
 
 ## Work through a plan

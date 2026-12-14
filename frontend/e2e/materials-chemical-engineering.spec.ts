@@ -12,7 +12,7 @@ const fixtures = [
   },
   {
     id: "chemical-engineering-foundations",
-    lessonCount: 8,
+    lessonCount: 14,
     learnerResourceCount: 2,
     search: "Chemical Engineering Foundations",
     pathway: "Chemical Process Engineering",

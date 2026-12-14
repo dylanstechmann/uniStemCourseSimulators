@@ -217,7 +217,7 @@ def test_comparator_and_reused_source_mappings_preserve_old_links():
 
 def test_catalog_promotion_and_existing_pathways_without_pathway_growth():
     assert len(CURRICULUM["pathways"]) >= 10
-    assert len(CURRICULUM["catalog_only"]) >= 36
+    assert len(CURRICULUM["catalog_only"]) >= 31
     assert "materials-science" not in {node["id"] for node in CURRICULUM["catalog_only"]}
     assert sum(node["id"] == CID for node in CURRICULUM["catalog_only"]) == 0
     by_path = {p["id"]: p["course_ids"] for p in CURRICULUM["pathways"]}

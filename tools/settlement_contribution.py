@@ -82,6 +82,14 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "secondary_zones": ("fabrication-yard",),
         "rationale": "Process design, recovery, and scale-up fundamentals for utility and recycling loops.",
     },
+    "thermodynamics": {
+        "primary_zone": "life-support",
+        "secondary_zones": ("fabrication-yard", "bio-lab"),
+        "rationale": (
+            "Macroscopic energy/entropy balances, exergy, psychrometrics, and thermodynamic cycle "
+            "efficiency underpin closed-loop life-support power and thermal-management budgets."
+        ),
+    },
     "transport": {
         "primary_zone": "life-support",
         "secondary_zones": ("bio-lab", "neonatal-support-research"),
@@ -141,6 +149,15 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "rationale": "Signals, sampling, stability, and feedback control for autonomous aerial flight.",
     },
     # bio-lab (bioprinting-workbench, organoid-oxygen-lab, organoid-phenotyping)
+    "analytical-chemistry": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("farm", "life-support", "medical-research"),
+        "rationale": (
+            "Calibration, uncertainty propagation, spectroscopy, chromatography, and spike-recovery "
+            "QA/QC directly anchor analytical bio-lab assay workflows while supporting "
+            "environmental/life-support monitoring."
+        ),
+    },
     "biomaterials": {
         "primary_zone": "bio-lab",
         "secondary_zones": ("medical-research",),
@@ -186,6 +203,15 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "primary_zone": "gene-editing-evidence",
         "secondary_zones": ("medical-research", "farm"),
         "rationale": "Genetics, genomics, variant interpretation, and experimental controls.",
+    },
+    "molecular-biology": {
+        "primary_zone": "gene-editing-evidence",
+        "secondary_zones": ("bio-lab", "medical-research"),
+        "rationale": (
+            "Focuses on quantitative genome organization, nucleic-acid hybridization, "
+            "transcriptional/CRISPRi perturbation energetics, and causal-vs-associative assay "
+            "evidence while keeping clinical translation and dosing out of scope."
+        ),
     },
     # medical-research (regen-workbench, iris-color-without-contacts)
     "cell-biology": {
@@ -254,6 +280,15 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "primary_zone": "training-center",
         "secondary_zones": ("bio-lab", "medical-research"),
         "rationale": "Shared organic structure and reactivity supporting life-science courses.",
+    },
+    "organic-chemistry-2": {
+        "primary_zone": "training-center",
+        "secondary_zones": ("bio-lab", "medical-research"),
+        "rationale": (
+            "Foundational second-semester synthetic, mechanistic, catalytic, and spectroscopic "
+            "training assigned to training-center with analytical and chemical-synthesis support "
+            "for bio-lab and medical-research."
+        ),
     },
     "physics-em": {
         "primary_zone": "training-center",

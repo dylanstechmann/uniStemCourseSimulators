@@ -9,6 +9,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | Package | Version | Maturity | Declared review | Grading | Inactive drafts |
 | --- | --- | --- | --- | --- | ---: |
 | agriculture-construction-habitats | 0.16.0 | partial | unreviewed | formative-only | 0 |
+| analytical-chemistry | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | biochemistry | 0.7.0 | partial | unreviewed | formative-only | 11 |
 | biomaterials | 0.6.0 | partial | unreviewed | formative-only | 0 |
 | biophysics | 0.1.0 | partial | unreviewed | formative-only | 0 |
@@ -19,7 +20,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | cell-biology | 0.62.1 | partial | unreviewed | formative-only | 15 |
 | cell-culture-practice | 0.5.0 | partial | unreviewed | formative-only | 0 |
 | cellular-biomechanics | 0.5.0 | partial | unreviewed | formative-only | 0 |
-| chemical-engineering-foundations | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| chemical-engineering-foundations | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | chemical-process-design-scale-up | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | circuits | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | differential-equations | 0.7.0 | partial | unreviewed | formative-only | 0 |
@@ -32,8 +33,10 @@ No course or candidate is activated by this command. `--check` detects report dr
 | linear-algebra | 0.5.0 | partial | unreviewed | formative-only | 0 |
 | materials-engineering-fabrication | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | materials-science | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| molecular-biology | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | nanomedicine | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | organic-chemistry | 0.7.0 | partial | unreviewed | formative-only | 0 |
+| organic-chemistry-2 | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | physics-em | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | physics-mechanics | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | physiology | 0.8.0 | partial | unreviewed | formative-only | 0 |
@@ -42,6 +45,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | signals-control | 0.6.0 | partial | unreviewed | formative-only | 0 |
 | statics-materials | 0.9.0 | partial | unreviewed | formative-only | 0 |
 | statistics | 0.9.1 | partial | unreviewed | formative-only | 0 |
+| thermodynamics | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | transport | 0.7.0 | partial | unreviewed | formative-only | 0 |
 
 ## Candidate inventory
