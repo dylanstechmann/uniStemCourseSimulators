@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "robotics-mechatronics",
+  "cases": [
+    {
+      "id": "robotics-mechatronics:case",
+      "prompt": "A synthetic single-axis servo trace matches steady current I = 1.500 A at omega_m = 40.0 rad/s and load tau_eff = 0.220 N*m, while a 1D EKF matches Kalman gain K = 0.800. Explain why neither scalar match uniquely identifies (K_t, b_eff) or (P_pred, R), and propose orthogonal multi-condition checks without claiming physical robot safety certification.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "robotics-mechatronics-16-objective-1",
+        "robotics-mechatronics-16-objective-2",
+        "robotics-mechatronics-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "robotics-mechatronics-case-criterion-1",
+          "criterion": "Explains that I = (tau_eff + b_eff*omega_m)/K_t constrains only a line in (1/K_t, b_eff/K_t) at one speed-load point and requires multi-speed plus multi-torque excitation.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "robotics-mechatronics-case-criterion-2",
+          "criterion": "Explains that K = P_pred/(P_pred + R) is invariant to scaling (P_pred, R) by a common constant, requiring Normalized Innovation Squared (NIS = y^2 / S) to verify absolute covariance scale.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "robotics-mechatronics-case-criterion-3",
+          "criterion": "Keeps claims strictly bounded to synthetic mathematical identifiability without ISO 10218, ISO/TS 15066, UL, CE, or regulatory safety certification claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "robotics-mechatronics:project-m1-manipulability",
+      "prompt": "Coupled drive audit project milestone 1 (suggested week 13). Compute planar 2R manipulability |det J| = L^2 |sin(q_2)| for P_M1, P_M2, P_M3, and P_M4 in assessment-specs/mechatronic-drive-candidates.csv and check |det J| >= 0.140 m^2 (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "robotics-mechatronics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed |det J| = L^2 |sin(q_2)| independently for all four project candidates without reusing rehearsal numbers.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I flagged P_M3 as failing workspace manipulability (0.06869 m^2 < 0.140 m^2) near elbow extension while P_M1, P_M2, and P_M4 clear 0.140 m^2.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the equal-link planar idealization and singularity risk as |sin(q_2)| approaches zero.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "robotics-mechatronics:project-m2-inertia",
+      "prompt": "Coupled drive audit project milestone 2 (suggested week 13). Compute reflected inertia J_L/N^2, effective motor-shaft inertia J_eff, and mismatch ratio gamma_J = (J_L/N^2)/J_m for P_M1..P_M4 and check gamma_J <= 4.00 (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "robotics-mechatronics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I applied the 1/N^2 inertia reflection law consistently before dividing by J_m for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I confirmed P_M1, P_M2, and P_M4 satisfy gamma_J <= 4.00 while P_M3 exceeds the threshold (6.574 > 4.00).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted that rigid-shaft inertia matching ignores drivetrain torsional compliance and gear backlash.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "robotics-mechatronics:project-m3-torque",
+      "prompt": "Coupled drive audit project milestone 3 (suggested week 13). Compute peak motor shaft torque tau_m = J_m N ddq + (tau_grav + J_L ddq)/(N eta) for P_M1..P_M4 and evaluate margin below 2.50 N*m (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "robotics-mechatronics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I included both motor-rotor acceleration torque J_m N ddq and efficiency-adjusted reflected load torque (tau_grav + J_L ddq)/(N eta).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified P_M1, P_M2, and P_M4 as satisfying tau_m <= 2.50 N*m while P_M3 exceeds 2.50 N*m.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that constant scalar gear efficiency neglects speed-dependent viscous drag and breakaway stiction.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "robotics-mechatronics:project-m4-thermal-voltage",
+      "prompt": "Coupled drive audit project milestone 4 (suggested week 14). Compute RMS winding copper loss P_cu and peak bus voltage V_req for P_M1..P_M4, apply all five thresholds jointly, and document every passing and failing candidate (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "robotics-mechatronics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed P_cu and V_req accurately in SI units for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_M1 and P_M4 as clearing all five checks, P_M2 as failing only peak bus voltage V_req (> 48.0 V due to high gear ratio back-EMF), and P_M3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my equations on the separate rehearsal CSV (R_DRV_1, R_DRV_2) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "robotics-mechatronics:project-m5-limits-scope",
+      "prompt": "Coupled drive audit project milestone 5 (suggested week 14). State at least two idealizations across the five coupled drive equations, propose an orthogonal physical/analytical check for each, and separate algebraic screening from physical robot safety certification or regulatory approval (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "robotics-mechatronics-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (rigid drivetrain, constant R_a, constant eta, planar 2R Jacobian abstraction, unmodeled PWM current ripple).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational verification checks (step-chirp resonance identification, hot-winding resistance measurement, multi-speed dyno sweep).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from ISO 10218 / ISO/TS 15066 / ANSI R15.06 safety certification, UL/CE approval, and human-contact clearance.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}
