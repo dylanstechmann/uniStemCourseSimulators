@@ -1,0 +1,646 @@
+{
+  "schema_version": "1.0",
+  "course_id": "analytical-chemistry",
+  "cards": [
+    {
+      "id": "analytical-chemistry-1-card-1",
+      "lesson_id": "analytical-chemistry-1",
+      "front": "Analytical vs. calibration sensitivity",
+      "back": "Calibration sensitivity is slope m = dS/dC; analytical sensitivity gamma_A = m / s_S normalizes slope by measurement standard deviation.",
+      "objective_ids": [
+        "analytical-chemistry-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-1-card-2",
+      "lesson_id": "analytical-chemistry-1",
+      "front": "IUPAC signal-based LOD and LOQ",
+      "back": "LOD = 3 * sigma_blank / m balances false-positive and false-negative rates (~5% each); LOQ = 10 * sigma_blank / m caps signal RSD at 10%.",
+      "objective_ids": [
+        "analytical-chemistry-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-1-card-3",
+      "lesson_id": "analytical-chemistry-1",
+      "front": "GUM additive vs. multiplicative uncertainty",
+      "back": "For independent inputs, absolute variances add in sums/differences (u(S_meas - S_blank) increases!) while relative variances add in products/quotients.",
+      "objective_ids": [
+        "analytical-chemistry-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-1-card-4",
+      "lesson_id": "analytical-chemistry-1",
+      "front": "Bias vs. precision and shared covariance",
+      "back": "Replicates reduce random error s/sqrt(n) but leave systematic bias unchanged; shared systematic terms cancel in ratios and amplify sums.",
+      "objective_ids": [
+        "analytical-chemistry-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-2-card-1",
+      "lesson_id": "analytical-chemistry-2",
+      "front": "OLS inverse prediction uncertainty s_x0",
+      "back": "s_x0 = (s_y/x / |b1|) * sqrt(1/m_rep + 1/n + (y0 - y_bar)^2 / (b1^2 S_xx)); finite 1/n calibration error persists even as m_rep -> infinity.",
+      "objective_ids": [
+        "analytical-chemistry-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-2-card-2",
+      "lesson_id": "analytical-chemistry-2",
+      "front": "Weighted least squares (WLS) weights",
+      "back": "When standard deviation scales proportionally with concentration (constant RSD), optimal inverse-variance weights are w_i = 1 / x_i^2.",
+      "objective_ids": [
+        "analytical-chemistry-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-2-card-3",
+      "lesson_id": "analytical-chemistry-2",
+      "front": "Internal standard response factor",
+      "back": "S_A / S_IS = F_resp * (C_A / C_IS) cancels multiplicative injection-volume or drift factors phi_k provided phi_k affects analyte and IS equally.",
+      "objective_ids": [
+        "analytical-chemistry-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-2-card-4",
+      "lesson_id": "analytical-chemistry-2",
+      "front": "Standard additions scope and blind spot",
+      "back": "Constant-volume C_0 = S_0 * Delta_C / (S_1 - S_0) corrects multiplicative matrix suppression/enhancement, but cannot remove additive baseline interferents.",
+      "objective_ids": [
+        "analytical-chemistry-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-3-card-1",
+      "lesson_id": "analytical-chemistry-3",
+      "front": "Conditional EDTA formation constant K_f'",
+      "back": "K_f' = alpha_Y4-(pH) * alpha_M * K_f; sharp complexometric end-points generally require K_f' * C_M,eq >= 10^6.",
+      "objective_ids": [
+        "analytical-chemistry-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-3-card-2",
+      "lesson_id": "analytical-chemistry-3",
+      "front": "Gran plot linearization",
+      "back": "For weak acid HA before V_e, V_b * 10^(-pH) = K_a * (V_e - V_b) extracts both K_a (negative slope) and equivalence volume V_e (x-intercept).",
+      "objective_ids": [
+        "analytical-chemistry-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-3-card-3",
+      "lesson_id": "analytical-chemistry-3",
+      "front": "Asymmetric redox equivalence potential",
+      "back": "E_eq = (n_1 E_1^o' + n_2 E_2^o') / (n_1 + n_2) weights each formal potential by its electron stoichiometry n_i.",
+      "objective_ids": [
+        "analytical-chemistry-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-3-card-4",
+      "lesson_id": "analytical-chemistry-3",
+      "front": "Gravimetric relative supersaturation",
+      "back": "Keeping (Q - S)/S small favors crystal growth over burst nucleation, minimizing specific surface area and surface coprecipitation.",
+      "objective_ids": [
+        "analytical-chemistry-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-4-card-1",
+      "lesson_id": "analytical-chemistry-4",
+      "front": "Stray-light Beer-Lambert saturation",
+      "back": "A_app = -log10((10^-A_true + rho_s)/(1 + rho_s)) curves downward and plateaus near -log10(rho_s / (1 + rho_s)) at high concentration.",
+      "objective_ids": [
+        "analytical-chemistry-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-4-card-2",
+      "lesson_id": "analytical-chemistry-4",
+      "front": "Polychromatic bandpass & isosbestic point",
+      "back": "Finite bandpass across steep epsilon(lambda) bends calibration curves downward; measuring at an isosbestic point eliminates speciation curvature.",
+      "objective_ids": [
+        "analytical-chemistry-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-4-card-3",
+      "lesson_id": "analytical-chemistry-4",
+      "front": "Two-component UV-Vis deconvolution",
+      "back": "Solving A = K c requires knowing every absorber in K; unmodeled background interferents bias CLS concentration estimates.",
+      "objective_ids": [
+        "analytical-chemistry-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-4-card-4",
+      "lesson_id": "analytical-chemistry-4",
+      "front": "Dynamic vs. static Stern-Volmer quenching",
+      "back": "Dynamic quenching lowers both intensity and lifetime equally (I_0/I = tau_0/tau = 1 + k_q tau_0 [Q]); static quenching lowers I without changing tau.",
+      "objective_ids": [
+        "analytical-chemistry-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-5-card-1",
+      "lesson_id": "analytical-chemistry-5",
+      "front": "Boltzmann atomic population ratio",
+      "back": "N_j / N_0 = (g_j / g_0) * exp(-E_j / (k_B T)); ground-state N_0 dominates (>99.99%), making AAS far less T-sensitive than ICP-OES.",
+      "objective_ids": [
+        "analytical-chemistry-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-5-card-2",
+      "lesson_id": "analytical-chemistry-5",
+      "front": "Saha ionization equilibrium",
+      "back": "alpha_ion = S(T) / (S(T) + n_e); easily ionizable matrix elements raise n_e and push M+ + e- -> M backward toward neutrals.",
+      "objective_ids": [
+        "analytical-chemistry-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-5-card-3",
+      "lesson_id": "analytical-chemistry-5",
+      "front": "Isobaric vs. polyatomic ICP-MS overlap",
+      "back": "Isobaric elemental overlaps can be subtracted using clean monitor isotopes; polyatomic overlaps (e.g., 40Ar35Cl+ on 75As+) require high R_m or reaction cells.",
+      "objective_ids": [
+        "analytical-chemistry-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-5-card-4",
+      "lesson_id": "analytical-chemistry-5",
+      "front": "Narrow-line AAS hollow-cathode sources",
+      "back": "Atomic gas-phase absorption lines are ~0.002-0.005 nm wide, requiring element-matched narrow-line lamps for Beer-Lambert linearity.",
+      "objective_ids": [
+        "analytical-chemistry-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-6-card-1",
+      "lesson_id": "analytical-chemistry-6",
+      "front": "FTIR retardation and resolution",
+      "back": "Nominal FTIR spectral resolution scales inversely with maximum mirror optical path difference: Delta nu_tilde ~ 1 / delta_max.",
+      "objective_ids": [
+        "analytical-chemistry-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-6-card-2",
+      "lesson_id": "analytical-chemistry-6",
+      "front": "ATR evanescent penetration depth",
+      "back": "d_p = lambda / (2 pi n_1 sqrt(sin^2 theta - (n_2/n_1)^2)) scales linearly with wavelength, probing deeper at lower wavenumbers.",
+      "objective_ids": [
+        "analytical-chemistry-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-6-card-3",
+      "lesson_id": "analytical-chemistry-6",
+      "front": "Raman selection rule and nu_0^4 scaling",
+      "back": "Raman scattering requires polarizability change (mutually exclusive with IR in centrosymmetric molecules) and scales as laser frequency nu_0^4.",
+      "objective_ids": [
+        "analytical-chemistry-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-6-card-4",
+      "lesson_id": "analytical-chemistry-6",
+      "front": "qNMR spin-lattice T_1 delay budget",
+      "back": "90-deg pulse recovery follows 1 - exp(-T_R / T_1); setting T_R >= 5 * T_1,max achieves >= 99.3% recovery so peak integrals match proton stoichiometry.",
+      "objective_ids": [
+        "analytical-chemistry-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-7-card-1",
+      "lesson_id": "analytical-chemistry-7",
+      "front": "Mass resolving power and accuracy",
+      "back": "R = m / Delta m separates close isobars; mass accuracy ppm = ((m_meas - m_calc)/m_calc) * 10^6 constrains elemental formula, not isomer connectivity.",
+      "objective_ids": [
+        "analytical-chemistry-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-7-card-2",
+      "lesson_id": "analytical-chemistry-7",
+      "front": "Nuclear mass defect",
+      "back": "12C = 12.000000 Da exactly; 1H (+0.007825 Da) and 14N (+0.003074 Da) have positive defects while 16O (-0.005085 Da) has a negative defect.",
+      "objective_ids": [
+        "analytical-chemistry-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-7-card-3",
+      "lesson_id": "analytical-chemistry-7",
+      "front": "Binomial isotopic cluster envelopes",
+      "back": "P(k) = C(n, k) p^k (1-p)^(n-k) predicts Cl/Br halogen M, M+2, M+4 patterns and ~1.08% * n_C for 13C M+1 peaks.",
+      "objective_ids": [
+        "analytical-chemistry-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-7-card-4",
+      "lesson_id": "analytical-chemistry-7",
+      "front": "ESI Matrix Factor (MF)",
+      "back": "MF = A_post / A_neat quantifies droplet charge-competition suppression (< 1) or enhancement (> 1); co-eluting isotope-labeled IS compensates multiplicative MF.",
+      "objective_ids": [
+        "analytical-chemistry-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-8-card-1",
+      "lesson_id": "analytical-chemistry-8",
+      "front": "Retention factor k' and selectivity alpha",
+      "back": "k' = (t_R - t_0)/t_0 = K * (V_S / V_M) and alpha = k_2' / k_1' > 1 quantify thermodynamic partitioning.",
+      "objective_ids": [
+        "analytical-chemistry-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-8-card-2",
+      "lesson_id": "analytical-chemistry-8",
+      "front": "van Deemter and Golay plate height",
+      "back": "H(u) = A + B/u + Cu; open-tubular columns eliminate packing eddy diffusion (A = 0, Golay); u_opt = sqrt(B/C) minimizes H.",
+      "objective_ids": [
+        "analytical-chemistry-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-8-card-3",
+      "lesson_id": "analytical-chemistry-8",
+      "front": "Purnell resolution equation",
+      "back": "R_s = (sqrt(N)/4) * ((alpha - 1)/alpha) * (k_2' / (1 + k_2')); selectivity alpha offers far stronger leverage than lengthening column L.",
+      "objective_ids": [
+        "analytical-chemistry-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-8-card-4",
+      "lesson_id": "analytical-chemistry-8",
+      "front": "Opposite velocity regimes",
+      "back": "Slow u < u_opt suffers B/u axial diffusion broadening; fast u > u_opt suffers Cu radial mass-transfer resistance.",
+      "objective_ids": [
+        "analytical-chemistry-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-9-card-1",
+      "lesson_id": "analytical-chemistry-9",
+      "front": "RP-HPLC Linear Solvent Strength (LSS)",
+      "back": "log10 k'(phi) = log10 k_w' - S_LSS * phi; gradient k* = t_G / (t_0 * Delta_phi * S_LSS) compresses late bands uniformly.",
+      "objective_ids": [
+        "analytical-chemistry-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-9-card-2",
+      "lesson_id": "analytical-chemistry-9",
+      "front": "Ion chromatography eluent scaling",
+      "back": "log10 k' scales as -(x/y) * log10 [E^y-], so doubling monovalent eluent cuts divalent analyte retention 4x vs. 2x for monovalent.",
+      "objective_ids": [
+        "analytical-chemistry-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-9-card-3",
+      "lesson_id": "analytical-chemistry-9",
+      "front": "Gradient peak capacity & statistical overlap",
+      "back": "n_c = 1 + t_G / W_g; Giddings Poisson spacing requires n_c >= 10 * m_comp to resolve m_comp random peaks cleanly.",
+      "objective_ids": [
+        "analytical-chemistry-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-9-card-4",
+      "lesson_id": "analytical-chemistry-9",
+      "front": "Peak-apex concentration dilution",
+      "back": "C_max = m_inj sqrt(N) / (sqrt(2 pi) V_M (1 + k')) rises with column efficiency sqrt(N) and falls with isocratic (1 + k').",
+      "objective_ids": [
+        "analytical-chemistry-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-10-card-1",
+      "lesson_id": "analytical-chemistry-10",
+      "front": "Apparent CE mobility and migration time",
+      "back": "mu_app = mu_ep + mu_eo (plug EOF carries cations, neutrals, and slower anions to cathode); t_m = L_d L_t / (mu_app V).",
+      "objective_ids": [
+        "analytical-chemistry-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-10-card-2",
+      "lesson_id": "analytical-chemistry-10",
+      "front": "Ideal CE efficiency and Joule heating",
+      "back": "Diffusion-limited N = mu_app V L_d / (2 D L_t) degrades once volumetric heating kappa E^2 creates parabolic radial delta_T ~ r_c^2 (detected via upward Ohm's plot).",
+      "objective_ids": [
+        "analytical-chemistry-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-10-card-3",
+      "lesson_id": "analytical-chemistry-10",
+      "front": "Taylor-Aris dispersion in pressure flow",
+      "back": "D_eff = D*(1 + Pe^2 / 48) in tubes (Pe = u_bar R_c / D); hydrodynamic plate height grows with u_bar * R_c^2 / D.",
+      "objective_ids": [
+        "analytical-chemistry-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-10-card-4",
+      "lesson_id": "analytical-chemistry-10",
+      "front": "Plug EOF vs. parabolic Poiseuille flow",
+      "back": "EOF originates in the nanometer-thick wall double layer, giving flat velocity across the core unlike pressure-driven parabolic flow.",
+      "objective_ids": [
+        "analytical-chemistry-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-11-card-1",
+      "lesson_id": "analytical-chemistry-11",
+      "front": "Nicolsky-Eisenman ISE selectivity",
+      "back": "E_ISE = E^o + (59.16 mV / z_A) * log10(a_A + K_AB^pot * a_B^(z_A/z_B)) at 298.15 K; TISAB locks ionic strength and gamma_A constant.",
+      "objective_ids": [
+        "analytical-chemistry-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-11-card-2",
+      "lesson_id": "analytical-chemistry-11",
+      "front": "Cottrell planar diffusion decay",
+      "back": "i(t) = n F A D^(1/2) C* / sqrt(pi t), so i(t)*sqrt(t) is constant until long-time convection or radial edge diffusion enters.",
+      "objective_ids": [
+        "analytical-chemistry-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-11-card-3",
+      "lesson_id": "analytical-chemistry-11",
+      "front": "Randles-Sevcik CV peak current",
+      "back": "i_p = (2.686 × 10⁵) n^(3/2) A D^(1/2) C* nu^(1/2) at 298.15 K; solution diffusion scales with nu^(1/2), whereas surface adsorption scales with nu^1.",
+      "objective_ids": [
+        "analytical-chemistry-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-11-card-4",
+      "lesson_id": "analytical-chemistry-11",
+      "front": "Reversible Delta E_p vs. iR_u artifacts",
+      "back": "Reversible couples maintain Delta E_p ~ 59.16 mV / n independent of scan rate; slow kinetics or uncompensated R_u widens Delta E_p as nu rises.",
+      "objective_ids": [
+        "analytical-chemistry-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-12-card-1",
+      "lesson_id": "analytical-chemistry-12",
+      "front": "Sampling vs. analytical variance",
+      "back": "sigma_xbar^2 = sigma_s^2 / n_s + sigma_a^2 / (n_s n_a); pseudo-replicating 1 sample cannot reduce field sampling variance sigma_s^2.",
+      "objective_ids": [
+        "analytical-chemistry-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-12-card-2",
+      "lesson_id": "analytical-chemistry-12",
+      "front": "Gy's particulate sampling scaling",
+      "back": "sigma_FSE^2 proportional to d^3 / m_s (and Ingamells m_s R_samp^2 = K_s); halving particle diameter d cuts required mass 8x.",
+      "objective_ids": [
+        "analytical-chemistry-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-12-card-3",
+      "lesson_id": "analytical-chemistry-12",
+      "front": "Matrix spike recovery and blind spot",
+      "back": "%R = 100 * (C_spiked - C_unspiked) / Delta_C detects matrix suppression, but free spikes can recover 100% even when bound native analyte fails to extract.",
+      "objective_ids": [
+        "analytical-chemistry-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-12-card-4",
+      "lesson_id": "analytical-chemistry-12",
+      "front": "Shewhart limits & TOST equivalence",
+      "back": "Warning +/- 2 sigma_0, action +/- 3 sigma_0, and 7-point one-sided run rules detect drift; method equivalence requires CI inside +/- Delta_eq (TOST).",
+      "objective_ids": [
+        "analytical-chemistry-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-13-card-1",
+      "lesson_id": "analytical-chemistry-13",
+      "front": "Lab matrix suppression diagnostic",
+      "back": "Comparing m_SA = (S_1 - S_0)/Delta_C to neat slope m flags matrix suppression (e.g., AC04 m_SA/m = 0.60, 40% external underestimate).",
+      "objective_ids": [
+        "analytical-chemistry-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-13-card-2",
+      "lesson_id": "analytical-chemistry-13",
+      "front": "Preserving unrecorded spike channels",
+      "back": "Blank spiked_signal in AC05 means unrecorded, never 0; keep C_SA undetermined while retaining valid chromatographic calculations.",
+      "objective_ids": [
+        "analytical-chemistry-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-13-card-3",
+      "lesson_id": "analytical-chemistry-13",
+      "front": "Opposite branches of van Deemter",
+      "back": "Both slow u (B/u axial diffusion, AC03) and fast u (Cu mass transfer, AC02) raise H symmetrically above H_min at u_opt.",
+      "objective_ids": [
+        "analytical-chemistry-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-13-card-4",
+      "lesson_id": "analytical-chemistry-13",
+      "front": "Scenario rows are not replicates",
+      "back": "Rows AC01-AC06 are correlated synthetic test conditions; pooling them into one sample standard deviation is invalid.",
+      "objective_ids": [
+        "analytical-chemistry-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-project-guide-card-1",
+      "lesson_id": "analytical-chemistry-project-guide",
+      "front": "Five-criterion algebraic screening",
+      "back": "Jointly enforces LOD <= 0.50 μM, MR in [0.85, 1.15], N >= 12000, R_s >= 1.50, and combined u_rel <= 3.50%.",
+      "objective_ids": [
+        "analytical-chemistry-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-project-guide-card-2",
+      "lesson_id": "analytical-chemistry-project-guide",
+      "front": "Rehearsal-before-candidate discipline",
+      "back": "Verify workflow arithmetic on R_ALPHA (passes all 5) and R_BETA (fails all 5) before screening P_A..P_D.",
+      "objective_ids": [
+        "analytical-chemistry-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-project-guide-card-3",
+      "lesson_id": "analytical-chemistry-project-guide",
+      "front": "Binding failure attribution",
+      "back": "Distinguish single-criterion bottlenecks (P_B fails only LOD = 0.600 μM) from multi-mode failures (P_C fails all five).",
+      "objective_ids": [
+        "analytical-chemistry-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-project-guide-card-4",
+      "lesson_id": "analytical-chemistry-project-guide",
+      "front": "Screening vs. regulatory validation",
+      "back": "Passing synthetic algebraic inequalities never replaces ICH/FDA/EMA experimental validation, clinical studies, or GMP release.",
+      "objective_ids": [
+        "analytical-chemistry-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-14-card-1",
+      "lesson_id": "analytical-chemistry-14",
+      "front": "Multi-stage quadrature error budget",
+      "back": "u_rel^2(C) = sum of squared independent stage RSDs; total uncertainty is governed by the dominant variance term.",
+      "objective_ids": [
+        "analytical-chemistry-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-14-card-2",
+      "lesson_id": "analytical-chemistry-14",
+      "front": "Instrument architecture trade-offs",
+      "back": "ICP-MS leads trace sensitivity, ICP-OES tolerates higher TDS, qNMR gives primary stoichiometry at high LOQ, and GC maximizes N for volatiles.",
+      "objective_ids": [
+        "analytical-chemistry-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-14-card-3",
+      "lesson_id": "analytical-chemistry-14",
+      "front": "Spectral condition number kappa(K)",
+      "back": "Near-collinear overlapping spectra inflate noise into negatively correlated concentration errors unless chromatographic resolution decouples them.",
+      "objective_ids": [
+        "analytical-chemistry-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-14-card-4",
+      "lesson_id": "analytical-chemistry-14",
+      "front": "Isotope-labeled IS cross-stage cancellation",
+      "back": "Adding an isotope-labeled IS prior to extraction cancels correlated multiplicative losses across extraction and ESI ionization.",
+      "objective_ids": [
+        "analytical-chemistry-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-15-card-1",
+      "lesson_id": "analytical-chemistry-15",
+      "front": "Scalar-signal analytical degeneracy",
+      "back": "A single S_0 with external R^2 = 0.9999 confounds true low concentration, multiplicative matrix suppression, and additive co-elution.",
+      "objective_ids": [
+        "analytical-chemistry-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-15-card-2",
+      "lesson_id": "analytical-chemistry-15",
+      "front": "Matrix vs. additive interferent controls",
+      "back": "Standard additions measures multiplicative slope m_SA, while PDA spectral purity, MS/MS qualifier ratios, and blanks isolate additive S_int.",
+      "objective_ids": [
+        "analytical-chemistry-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-15-card-3",
+      "lesson_id": "analytical-chemistry-15",
+      "front": "Dilution/path-length optical check",
+      "back": "Halving path length or diluting 2x exposes stray-light absorbance saturation and fluorescence inner-filter attenuation.",
+      "objective_ids": [
+        "analytical-chemistry-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analytical-chemistry-15-card-4",
+      "lesson_id": "analytical-chemistry-15",
+      "front": "Non-clinical, non-SOP scope boundary",
+      "back": "Analytical identifiability reasoning applies strictly to synthetic signal models with zero clinical, regulatory, or operational SOP claims.",
+      "objective_ids": [
+        "analytical-chemistry-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}
