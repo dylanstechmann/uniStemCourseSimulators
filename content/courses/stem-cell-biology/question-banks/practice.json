@@ -1,0 +1,4673 @@
+{
+  "schema_version": "1.0",
+  "course_id": "stem-cell-biology",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "stem-cell-biology-1:shannon-entropy",
+      "type": "numeric",
+      "prompt": "A synthetic pluripotent clone generates progeny across four fate bins (ectoderm, mesoderm, endoderm, trophectoderm) with proportions (0.50, 0.25, 0.25, 0.00). Calculate its Shannon lineage-state entropy H in bits. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.5,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply H = -sum(p_i * log2(p_i)) with 0*log2(0) = 0.",
+        "solution": "H = -[0.50*(-1) + 2*0.25*(-2)] = 0.50 + 1.00 = 1.500 bits.",
+        "lesson_ids": [
+          "stem-cell-biology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "An alternate synthetic pluripotent clone generates progeny across four fate bins with proportions (0.40, 0.40, 0.20, 0.00). Calculate its Shannon lineage-state entropy H in bits. Enter the bare number.",
+            "solution_spec": {
+              "answer": 1.5219280948873621,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate -2*0.40*log2(0.40) - 0.20*log2(0.20).",
+              "solution": "H = 1.5219 bits.",
+              "lesson_ids": [
+                "stem-cell-biology-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-1:effective-lineages",
+      "type": "numeric",
+      "prompt": "A lineage-biased synthetic clone yields four-state proportions (0.70, 0.15, 0.10, 0.05). Calculate its effective lineage dimensionality K_eff = 2^H. Enter the bare dimensionless number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.494992146410085,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute H in bits first, then evaluate 2^H.",
+        "solution": "H = 1.3190 bits, so K_eff = 2^H = 2.4950.",
+        "lesson_ids": [
+          "stem-cell-biology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-1:mixture-concavity-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic dish contains 60% unipotent lineage-1 clones (1, 0, 0, 0) and 40% unipotent lineage-2 clones (0, 1, 0, 0). Evaluate the bulk vs. clonal entropy decomposition. Enter numeric answers as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "stem-cell-biology-1-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "h_bulk",
+          "type": "numeric",
+          "prompt": "Bulk population Shannon entropy H(p_bar) in bits.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "h_clone_avg",
+          "type": "numeric",
+          "prompt": "Weighted mean single-clone entropy in bits.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "interp",
+          "type": "single_choice",
+          "prompt": "What does H(p_bar) - mean(H_clone) represent?",
+          "options": [
+            "Inter-clonal heterogeneity (Jensen-Shannon mixture excess), not single-cell multipotency.",
+            "True totipotent reprogramming across every clone.",
+            "Experimental PCR primer bias that proves germline competence."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "h_bulk",
+            "type": "numeric",
+            "answer": 0.9709505944546686,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "h_clone_avg",
+            "type": "numeric",
+            "answer": 0.0,
+            "unit": "",
+            "tolerance": 0.001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "interp",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Each unipotent clone has H = 0, while the pooled distribution is (0.60, 0.40, 0, 0).",
+        "solution": "Bulk entropy is 0.9710 bits whereas mean single-clone entropy is 0.000 bits.",
+        "lesson_ids": [
+          "stem-cell-biology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-1:potency-hierarchy-select",
+      "type": "multiple_select",
+      "prompt": "Select every statement that holds accurately for developmental potency definitions in stem-cell biology.",
+      "options": [
+        "Totipotency encompasses both embryonic epiblast derivatives and extraembryonic trophectoderm/primitive endoderm.",
+        "Pluripotency spans all three embryonic germ layers (ectoderm, mesoderm, endoderm) without requiring autonomous trophectoderm formation.",
+        "Positive OCT4 mRNA alone proves functional pluripotency regardless of differentiation competence.",
+        "True stem-cell identity couples lineage differentiation breadth with sustained self-renewal."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "stem-cell-biology-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Separate functional potency criteria from single-marker fallacies.",
+        "solution": "Totipotency includes extraembryonic lineages, pluripotency covers all three germ layers, and static marker expression is insufficient without self-renewal and functional differentiation.",
+        "lesson_ids": [
+          "stem-cell-biology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-1:evenness-index",
+      "type": "single_choice",
+      "prompt": "For a fixed taxonomy of K = 4 equiprobable fate bins, what is Pielou's normalized evenness index J = H / log2(K) when a clone exhibits H = 1.50 bits?",
+      "options": [
+        "0.75",
+        "0.375",
+        "1.50",
+        "0.50"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Divide H by log2(4) = 2.00 bits.",
+        "solution": "J = 1.50 / log2(4) = 1.50 / 2.00 = 0.75.",
+        "lesson_ids": [
+          "stem-cell-biology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-1:finite-clone-bias",
+      "type": "single_choice",
+      "prompt": "Why does the naive plug-in Shannon entropy estimator bias downward when a clone produces only a small number N_c of sampled daughter cells?",
+      "options": [
+        "Rare accessible fates with p_i << 1/N_c are frequently unsampled in small finite clones.",
+        "Shannon entropy becomes negative whenever N_c is below 100.",
+        "Logarithm base 2 diverges above 1 for binary fates.",
+        "Asymmetric division increases the sample size without changing proportions."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider what happens to low-probability categories when drawing N_c cells.",
+        "solution": "Finite-sample under-sampling misses rare lineages, biasing the plug-in entropy estimator downward by roughly (K_+ - 1)/(2 N_c ln 2).",
+        "lesson_ids": [
+          "stem-cell-biology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-2:extinction-prob",
+      "type": "numeric",
+      "prompt": "A synthetic stem-cell clone divides with symmetric self-renewal probability p = 0.40, asymmetric probability r = 0.35, and symmetric differentiation probability q = 0.25. Calculate the ultimate extinction probability pi_ext for a single founder cell. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.625,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Solve pi = q + r*pi + p*pi^2, giving pi_ext = min(1, q/p).",
+        "solution": "pi_ext = q/p = 0.25 / 0.40 = 0.6250.",
+        "lesson_ids": [
+          "stem-cell-biology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "An alternate synthetic stem-cell clone divides with p = 0.45, r = 0.25, and q = 0.30. Calculate the single-founder clonal extinction probability pi_ext. Enter the bare number.",
+            "solution_spec": {
+              "answer": 0.6666666666666666,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate min(1, q/p).",
+              "solution": "pi_ext = 0.30 / 0.45 = 0.6667.",
+              "lesson_ids": [
+                "stem-cell-biology-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-2:branch-variance",
+      "type": "numeric",
+      "prompt": "A homeostatic synthetic stem-cell population maintains p = 0.30, r = 0.40, and q = 0.30. Calculate the single-division variance sigma^2 in stem-daughter number. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.6,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use sigma^2 = p + q - (p - q)^2.",
+        "solution": "Since p = q = 0.30, sigma^2 = 0.30 + 0.30 - 0 = 0.60.",
+        "lesson_ids": [
+          "stem-cell-biology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-2:branching-table",
+      "type": "data_interpretation",
+      "prompt": "Synthetic stem-cell lineage SynthBranch-2C has division probabilities p = 0.38, r = 0.42, q = 0.20, asynchronous division rate lambda = 0.50 /h, and N_0 = 2 independent founder stem cells. Compute the requested metrics as bare numbers in the stated units.",
+      "points": 4,
+      "objective_ids": [
+        "stem-cell-biology-2-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "mu",
+          "type": "numeric",
+          "prompt": "Mean stem-cell offspring per division (mu).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "export_flux",
+          "type": "numeric",
+          "prompt": "Differentiated daughter export flux per stem cell J_D in /h.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ext_two",
+          "type": "numeric",
+          "prompt": "Joint extinction probability for N_0 = 2 independent founders.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "regime",
+          "type": "single_choice",
+          "prompt": "Which statement describes this clone's branching regime?",
+          "options": [
+            "Supercritical (p > q), yet single-founder clones still face nonzero early extinction risk.",
+            "Deterministic invariant homeostasis because r > 0.",
+            "Subcritical decay because pi_ext < 1."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mu",
+            "type": "numeric",
+            "answer": 1.18,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "export_flux",
+            "type": "numeric",
+            "answer": 0.41000000000000003,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ext_two",
+            "type": "numeric",
+            "answer": 0.27700831024930744,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "regime",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Recall mu = 2p + r, J_D = lambda*(1 - p + q), and pi_ext(N_0) = (q/p)^N_0.",
+        "solution": "mu = 1.18, J_D = 0.410 /h, and pi_ext(2) = (0.20/0.38)^2 = 0.2770.",
+        "lesson_ids": [
+          "stem-cell-biology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-2:branching-properties",
+      "type": "multiple_select",
+      "prompt": "Select every exact property of the discrete Galton-Watson stem-cell branching model with p + r + q = 1.",
+      "options": [
+        "Only p - q determines expected stem-cell growth rate per generation.",
+        "Strict asymmetric division (r = 1, p = q = 0) gives zero single-division variance.",
+        "Balanced stochastic homeostasis (p = q > 0) guarantees that a single founder clone survives forever with probability 1.",
+        "Increasing r while keeping the ratio q/p fixed leaves ultimate extinction probability min(1, q/p) unchanged."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "stem-cell-biology-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check mean mu = 1 + p - q, variance sigma^2 = p + q - (p - q)^2, and extinction root pi = q/p.",
+        "solution": "Mean growth depends on p - q, r = 1 has sigma^2 = 0, pi_ext depends only on q/p, and critical p = q > 0 still undergoes certain extinction (pi_ext = 1).",
+        "lesson_ids": [
+          "stem-cell-biology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-2:critical-survival-decay",
+      "type": "single_choice",
+      "prompt": "In a balanced critical branching process (p = q > 0, mu = 1), how does the probability P_surv(n) that a single-founder clone remains non-extinct scale at large generation number n?",
+      "options": [
+        "Algebraically as 1 / (p * n), while surviving clones grow in mean size proportional to p * n.",
+        "Exponentially as exp(-p * n) while surviving clones stay at size 1.",
+        "Constant at 0.50 for all generations n >= 1.",
+        "Logarithmically as 1 / ln(n) with constant variance."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Remember P_surv(n) * E[N_n | N_n > 0] = 1 when mu = 1.",
+        "solution": "Critical branching survival decays as 2/(sigma^2 n) = 1/(p n), balanced by linear growth of surviving clones so expected total size stays 1.",
+        "lesson_ids": [
+          "stem-cell-biology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-2:doubling-time",
+      "type": "single_choice",
+      "prompt": "An asynchronous supercritical stem-cell pool has p - q = 0.15 and division rate lambda = 0.40 /day. What is the expected stem-cell pool doubling time in days?",
+      "options": [
+        "11.55 days",
+        "6.00 days",
+        "16.67 days",
+        "4.62 days"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate t_double = ln(2) / [lambda * (p - q)].",
+        "solution": "Rate = 0.40 * 0.15 = 0.060 /day, so t_double = ln(2)/0.060 = 11.55 days.",
+        "lesson_ids": [
+          "stem-cell-biology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-3:saddle-attractor",
+      "type": "numeric",
+      "prompt": "In the 1D cooperative pluripotency ODE dx/dt = alpha * x^2/(1 + x^2) - gamma * x with alpha = 1.16 /h and gamma = 0.40 /h, calculate the high pluripotent steady-state value x_+*. Enter the bare dimensionless number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.499999999999999,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute a = alpha/gamma and solve x^2 - a*x + 1 = 0 for the larger root.",
+        "solution": "a = 2.90, giving x_+* = (2.90 + sqrt(2.90^2 - 4))/2 = 2.5000.",
+        "lesson_ids": [
+          "stem-cell-biology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "In an alternate 1D cooperative pluripotency ODE dx/dt = alpha * x^2/(1 + x^2) - gamma * x with alpha = 1.30 /h and gamma = 0.50 /h, calculate the high pluripotent steady-state value x_+*. Enter the bare dimensionless number.",
+            "solution_spec": {
+              "answer": 2.1306623862918075,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute a = 1.30/0.50 = 2.60 and take (a + sqrt(a^2 - 4))/2.",
+              "solution": "x_+* = 2.1307.",
+              "lesson_ids": [
+                "stem-cell-biology-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-3:waddington-barrier",
+      "type": "numeric",
+      "prompt": "For the dimensionless 1D auto-activation model dx/dt = a * x^2/(1 + x^2) - x with a = 2.50 (x_-* = 0.500, x_+* = 2.000), compute the positive Waddington barrier height Delta U = U(x_-*) - U(x_+*) = integral from x_-* to x_+* of [a*u^2/(1+u^2) - u] du. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.26624722801678924,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use the antiderivative a*(u - arctan(u)) - u^2 / 2 evaluated from 0.500 to 2.000.",
+        "solution": "Delta U = 0.26625.",
+        "lesson_ids": [
+          "stem-cell-biology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-3:toggle-bifurcation-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate the symmetric mutual cross-repression toggle switch dP/dt = alpha/(1 + D^n) - P, dD/dt = alpha/(1 + P^n) - D for Hill cooperativity n = 3 and synthesis strength alpha = 2.00. Enter numeric fields as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "stem-cell-biology-3-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "scrit",
+          "type": "numeric",
+          "prompt": "Critical symmetric steady state s_c = (n - 1)^(-1/n) above which symmetry breaks.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "acrit",
+          "type": "numeric",
+          "prompt": "Critical synthesis strength alpha_c = s_c * (1 + s_c^n) for pitchfork bifurcation.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "status",
+          "type": "single_choice",
+          "prompt": "At alpha = 2.00 and n = 3, is the symmetric co-expression point stable or bistable?",
+          "options": [
+            "Unstable symmetric point; the switch is bistable between P-high and D-high attractors.",
+            "Globally stable symmetric co-expression point with no lineage splitting.",
+            "Purely oscillatory limit cycle with zero fixed points."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "scrit",
+            "type": "numeric",
+            "answer": 0.7937005259840998,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "acrit",
+            "type": "numeric",
+            "answer": 1.1905507889761497,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "status",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "For n = 3, s_c = 2^(-1/3) and s_c^3 = 0.50.",
+        "solution": "s_c = 0.7937, alpha_c = 0.7937 * 1.50 = 1.1906 < 2.00, so alpha = 2.00 is bistable.",
+        "lesson_ids": [
+          "stem-cell-biology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-3:grn-bistability-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about OCT4-SOX2-NANOG bistable feedback and Waddington quasi-potentials.",
+      "options": [
+        "Positive auto-regulation with Hill coefficient n = 2 and zero basal leak produces a saddle-node bifurcation at a = alpha/gamma = 2.",
+        "The intermediate unstable root x_-* acts as a separatrix threshold dividing pluripotent convergence from differentiation collapse.",
+        "Linear cooperative auto-activation (n = 1) with zero basal leak already generates three distinct positive steady states.",
+        "Higher-dimensional gene-regulatory vector fields are generally non-gradient and rely on Freidlin-Wentzell quasi-potentials rather than conservative energy."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "stem-cell-biology-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check Hill cooperativity requirements for bistability and non-gradient dynamics in 2D+.",
+        "solution": "n >= 2 is required for bistable S-shaped feedback; x_-* is the separatrix, and multi-gene networks have non-zero curl requiring quasi-potentials.",
+        "lesson_ids": [
+          "stem-cell-biology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-3:collapse-below-ac",
+      "type": "single_choice",
+      "prompt": "In the 1D n = 2 auto-activation model dx/dt = alpha * x^2/(1 + x^2) - gamma * x, what happens if degradation rate gamma increases until alpha / gamma = 1.80?",
+      "options": [
+        "The nonzero roots disappear in a saddle-node bifurcation and all trajectories collapse to x* = 0.",
+        "The pluripotent state x_+* rises above 3.0.",
+        "The system becomes tristable with three positive steady states.",
+        "The separatrix x_-* becomes negative."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check the discriminant a^2 - 4 when a = 1.80 < 2.",
+        "solution": "For a < 2, a^2 - 4 < 0 so no positive fixed points exist and x* = 0 is globally attracting.",
+        "lesson_ids": [
+          "stem-cell-biology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-3:kramers-escape-scaling",
+      "type": "single_choice",
+      "prompt": "How does noise-induced escape rate k_escape out of a pluripotent attractor basin scale with effective Waddington barrier height Delta U_eff and transcriptional noise intensity D_noise?",
+      "options": [
+        "Exponentially as exp(-Delta U_eff / D_noise), so raising the barrier steeply suppresses spontaneous exit.",
+        "Linearly as D_noise / Delta U_eff, independent of barrier shape.",
+        "Inversely with exp(+Delta U_eff / D_noise).",
+        "Independent of D_noise whenever alpha > 2 gamma."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall Freidlin-Wentzell / Kramers weak-noise escape scaling.",
+        "solution": "Noise-driven attractor switching scales exponentially as exp(-Delta U_eff / D_noise).",
+        "lesson_ids": [
+          "stem-cell-biology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-4:meth-steady-state",
+      "type": "numeric",
+      "prompt": "A synthetic CpG locus has mitotic maintenance fidelity f_m = 0.970 and de novo methylation probability f_d = 0.015 per division. Calculate its asymptotic steady-state methylation fraction M_inf. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.33333333333333315,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply M_inf = f_d / (1 - f_m + f_d).",
+        "solution": "M_inf = 0.015 / (1 - 0.970 + 0.015) = 0.015 / 0.045 = 0.3333.",
+        "lesson_ids": [
+          "stem-cell-biology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "An alternate synthetic CpG locus has maintenance fidelity f_m = 0.980 and de novo methylation probability f_d = 0.005 per division. Calculate its asymptotic steady-state methylation fraction M_inf. Enter the bare number.",
+            "solution_spec": {
+              "answer": 0.19999999999999984,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate f_d / (1 - f_m + f_d).",
+              "solution": "M_inf = 0.005 / 0.025 = 0.2000.",
+              "lesson_ids": [
+                "stem-cell-biology-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-4:meth-after-n-divs",
+      "type": "numeric",
+      "prompt": "A synthetic locus begins at M_0 = 0.900 and undergoes pure passive dilution (f_d = 0) with maintenance fidelity f_m = 0.950 per cell division. Calculate the retained methylation M(15) after n = 15 divisions. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.41696210714377774,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate M_0 * f_m^n.",
+        "solution": "M(15) = 0.900 * 0.950^15 = 0.4170.",
+        "lesson_ids": [
+          "stem-cell-biology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-4:bivalent-methylation-table",
+      "type": "data_interpretation",
+      "prompt": "A poised bivalent promoter transitions to active state A at rate k_BA = 0.30 /h and to repressed state R at rate k_BR = 0.20 /h. Meanwhile, a flanking CpG locus with M_0 = 0.850 has f_m = 0.950 and f_d = 0.010 over n = 10 divisions. Evaluate the metrics as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "stem-cell-biology-4-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "p_act",
+          "type": "numeric",
+          "prompt": "Branching probability P_act of resolving to active state A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tau_res",
+          "type": "numeric",
+          "prompt": "Mean bivalent resolution time tau_res in hours.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "m_10",
+          "type": "numeric",
+          "prompt": "CpG methylation M_10 after 10 divisions.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "x_state",
+          "type": "single_choice",
+          "prompt": "Which female X-chromosome configuration represents true naive pluripotency without erosion?",
+          "options": [
+            "XaXa with XIST repressed and biallelic X-linked expression.",
+            "XaXi with permanent Barr-body condensation.",
+            "XaXe with spontaneous XIST loss and partial reactivation in primed culture."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "p_act",
+            "type": "numeric",
+            "answer": 0.6,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tau_res",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "m_10",
+            "type": "numeric",
+            "answer": 0.5347203279648478,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "x_state",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Recall P_act = k_BA/(k_BA + k_BR), tau_res = 1/(k_BA + k_BR), and M_n = M_inf + (M_0 - M_inf)*(f_m - f_d)^n.",
+        "solution": "P_act = 0.600, tau_res = 2.00 h, M_inf = 0.010/0.060 = 0.1667, and M_10 = 0.5347.",
+        "lesson_ids": [
+          "stem-cell-biology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-4:epigenetic-plasticity-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding bivalent chromatin, DNA methylation memory, and X-chromosome state.",
+      "options": [
+        "Bivalent domains carry both H3K4me3 (Trithorax/COMPASS) and H3K27me3 (PRC2) to poise lineage genes at low output.",
+        "Deep H3K9me3 and CpG methylation create kinetic hysteresis that elevates reprogramming barriers relative to bivalent poising.",
+        "Even when f_m = 0.50 (pure replication dilution), 10 cell divisions leave over 50% of initial CpG methylation intact.",
+        "X-chromosome erosion (XaXe) is an artifact of primed maintenance rather than true naive XaXa reactivation."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "stem-cell-biology-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check 0.50^10 = 1/1024 for pure passive dilution.",
+        "solution": "Bivalency poises lineage promoters, heterochromatin introduces hysteresis, XaXe is an erosion artifact, and 0.50^10 is 0.000977 (far below 50%).",
+        "lesson_ids": [
+          "stem-cell-biology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-4:passive-vs-active-erasure",
+      "type": "single_choice",
+      "prompt": "If DNMT1/UHRF1 maintenance recruitment is completely blocked (f_m = 0.50, f_d = 0) at a methylated CpG site, how many cell divisions are required to reduce methylation from M_0 = 1.00 to below 0.05?",
+      "options": [
+        "5 divisions",
+        "2 divisions",
+        "10 divisions",
+        "20 divisions"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Find the smallest integer n with 0.50^n < 0.05.",
+        "solution": "0.50^4 = 0.0625 > 0.05, whereas 0.50^5 = 0.03125 < 0.05.",
+        "lesson_ids": [
+          "stem-cell-biology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-4:epigenetic-memory-cause",
+      "type": "single_choice",
+      "prompt": "In the combined maintenance/de novo Markov model, why does residual somatic methylation memory persist when low-passage reprogrammed cells are assayed after only n = 8 divisions with f_m - f_d = 0.94?",
+      "options": [
+        "The contraction factor 0.94^8 = 0.610 leaves over 60% of the initial displacement (M_0 - M_inf) unrelaxed.",
+        "Because M_inf always equals M_0 whenever f_d > 0.",
+        "Because DNMT1 doubles methylation each S phase.",
+        "Because H3K4me3 directly methylates cytosine bases."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check the decay factor (f_m - f_d)^n after n = 8 divisions.",
+        "solution": "Since (f_m - f_d)^8 = 0.94^8 = 0.6096, the system has relaxed less than 40% toward M_inf.",
+        "lesson_ids": [
+          "stem-cell-biology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-5:naive-n-star",
+      "type": "numeric",
+      "prompt": "In synthetic ESC model SynthESC-5B (alpha_N = 1.20 /h, gamma_N = 0.40 /h, sigma_STAT3 = 0.70, w_beta = 0.50, w_E = 2.00, s_beta = 1.00 /h, gamma_0 = 0.25 /h, gamma_beta = 0.75 /h, kappa = 4.00), apply i_MEK = 0.85 and i_GSK = 0.80. Calculate steady-state naive module N*. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.3428571428571425,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Ep* = kappa*(1-i_MEK)/[1 + kappa*(1-i_MEK)], beta* = s_beta/[gamma_0 + gamma_beta*(1-i_GSK)], then N*.",
+        "solution": "Ep* = 0.3750, beta* = 2.500, and N* = 3.0*(0.70 + 1.25)/(1 + 0.75) = 3.3429.",
+        "lesson_ids": [
+          "stem-cell-biology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "In alternate synthetic ESC model SynthESC-5C (alpha_N = 1.20 /h, gamma_N = 0.40 /h, sigma_STAT3 = 0.80, w_beta = 0.60, w_E = 2.00, s_beta = 1.00 /h, gamma_0 = 0.20 /h, gamma_beta = 0.80 /h, kappa = 5.00), apply i_MEK = 0.80 and i_GSK = 0.75. Calculate steady-state N*. Enter the bare number.",
+            "solution_spec": {
+              "answer": 3.4499999999999993,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute Ep*, beta*, and N* = (alpha_N/gamma_N)*(sigma_STAT3 + w_beta*beta*)/(1 + w_E*Ep*).",
+              "solution": "N* = 3.4500.",
+              "lesson_ids": [
+                "stem-cell-biology-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-5:erk-attenuation",
+      "type": "numeric",
+      "prompt": "An autocrine FGF/ERK kinase cascade has baseline activation-to-deactivation gain kappa = k_a / k_d = 9.00. What fractional MEK attenuation i_MEK is required to reduce steady-state phosphorylated ERK Ep* from 0.900 down to 0.500? Enter the bare fraction between 0 and 1.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.8888888888888888,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Set kappa*(1 - i_MEK) / [1 + kappa*(1 - i_MEK)] = 0.500, which means kappa*(1 - i_MEK) = 1.",
+        "solution": "kappa*(1 - i_MEK) = 1 requires 1 - i_MEK = 1/9, so i_MEK = 8/9 = 0.8889.",
+        "lesson_ids": [
+          "stem-cell-biology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-5:lif-2i-comparison-table",
+      "type": "data_interpretation",
+      "prompt": "Compare single-axis MEK attenuation (i_MEK = 0.90, i_GSK = 0.00) in SynthESC-5A (alpha_N = 1.50 /h, gamma_N = 0.50 /h, sigma_STAT3 = 0.80, w_beta = 0.50, w_E = 2.00, s_beta = 1.20 /h, gamma_0 = 0.20 /h, gamma_beta = 1.00 /h, kappa = 4.00). Enter numeric fields as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "stem-cell-biology-5-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "ep_mek",
+          "type": "numeric",
+          "prompt": "Steady-state ERK activity Ep* with MEK attenuation alone.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "beta_mek",
+          "type": "numeric",
+          "prompt": "Steady-state beta-catenin beta* when i_GSK = 0.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "n_mek",
+          "type": "numeric",
+          "prompt": "Resulting naive module level N*.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "synergy",
+          "type": "single_choice",
+          "prompt": "Why does adding i_GSK = 0.80 boost N* much further than i_MEK alone?",
+          "options": [
+            "It multiplies numerator derepression (via elevated beta*) while MEK attenuation lowers denominator ERK repression.",
+            "GSK3beta inhibition directly activates FGF4 transcription.",
+            "MEK inhibition turns off STAT3 phosphorylation."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ep_mek",
+            "type": "numeric",
+            "answer": 0.28571428571428564,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "beta_mek",
+            "type": "numeric",
+            "answer": 1.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "n_mek",
+            "type": "numeric",
+            "answer": 2.4818181818181824,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "synergy",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate Ep* at i_MEK = 0.90 and beta* at i_GSK = 0.00.",
+        "solution": "Ep* = 0.2857, beta* = 1.000, and N* = 2.4818 (still well below the 2i value 4.391).",
+        "lesson_ids": [
+          "stem-cell-biology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-5:naive-vs-primed-select",
+      "type": "multiple_select",
+      "prompt": "Select every trait characteristic of naive ground-state pluripotency relative to primed epiblast-like pluripotency.",
+      "options": [
+        "Global DNA hypomethylation and biallelic XaXa expression in female lines.",
+        "Expression of naive transcription-factor subnetwork genes such as KLF4, ESRRB, and TFCP2L1.",
+        "Strict dependence on exogenous FGF/ERK activation to sustain self-renewal.",
+        "Lower cell-to-cell transcriptional variance in NANOG under dual MEK/GSK3 attenuation."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "stem-cell-biology-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Primed pluripotency depends on FGF/Activin, whereas naive ground state suppresses ERK drive.",
+        "solution": "Naive pluripotency features hypomethylation, XaXa, KLF4/ESRRB/TFCP2L1, and tightened NANOG expression under 2i suppression of FGF/ERK.",
+        "lesson_ids": [
+          "stem-cell-biology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-5:tcf3-role",
+      "type": "single_choice",
+      "prompt": "In the modeled Wnt/GSK3beta pathway, how does elevating stabilized nuclear beta-catenin reinforce the naive pluripotency core?",
+      "options": [
+        "It relieves TCF3 (TCF7L1)-mediated transcriptional repression on ESRRB and NANOG enhancers.",
+        "It phosphorylates JAK kinases directly on the plasma membrane.",
+        "It induces XIST RNA coating of both X chromosomes.",
+        "It accelerates proteasomal degradation of OCT4."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the role of TCF3 in naive ESC enhancers.",
+        "solution": "Nuclear beta-catenin binds and neutralizes the repressor TCF3, derepressing ESRRB and NANOG.",
+        "lesson_ids": [
+          "stem-cell-biology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-5:primed-state-signature",
+      "type": "single_choice",
+      "prompt": "Which transcriptional pair marks primed post-implantation epiblast-like pluripotency alongside core OCT4 and SOX2?",
+      "options": [
+        "OTX2 and ZIC2 with elevated lineage priming and XaXi X-inactivation.",
+        "CDX2 and GATA6 exclusively in trophectoderm.",
+        "TBX3 and KLF2 with global DNA erasure.",
+        "RUNX2 and SOX9 without OCT4 expression."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Contrast primed epiblast regulators against naive factors.",
+        "solution": "Primed pluripotent cells express OTX2 and ZIC2 alongside OCT4/SOX2 and carry an inactive X chromosome (XaXi).",
+        "lesson_ids": [
+          "stem-cell-biology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-6:competing-conversion",
+      "type": "numeric",
+      "prompt": "In a synthetic competing-risks iPSC model, intermediate cells reprogram at rate k_rep = 0.020 /day and arrest into p53-senescence at rate k_sen = 0.180 /day. Calculate the cumulative conversion fraction F(10.0 d) at t = 10.0 days. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.08646647167633874,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute F_inf = k_rep/(k_rep + k_sen) and F(t) = F_inf * [1 - exp(-(k_rep + k_sen)*t)].",
+        "solution": "F_inf = 0.100, total rate = 0.200 /day, so F(10) = 0.100*(1 - exp(-2.0)) = 0.08647.",
+        "lesson_ids": [
+          "stem-cell-biology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "In an alternate competing-risks iPSC model, k_rep = 0.030 /day and k_sen = 0.120 /day. Calculate the cumulative conversion fraction F(10.0 d) at t = 10.0 days. Enter the bare number.",
+            "solution_spec": {
+              "answer": 0.15537396797031405,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use F_inf = 0.030/0.150 = 0.200 and k_tot = 0.150 /day.",
+              "solution": "F(10) = 0.15537.",
+              "lesson_ids": [
+                "stem-cell-biology-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-6:division-dilution-ipsc",
+      "type": "numeric",
+      "prompt": "A proliferation-gated reprogramming step has per-division transition probability p_div = 0.040 and zero senescence loss. Calculate the cumulative conversion fraction after n = 12 cell divisions. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.38729024267023293,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 1 - (1 - p_div)^n.",
+        "solution": "F_div(12) = 1 - 0.960^12 = 0.3873.",
+        "lesson_ids": [
+          "stem-cell-biology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-6:roadblock-attenuation-table",
+      "type": "data_interpretation",
+      "prompt": "In a synthetic reprogramming model with baseline k_rep = 0.020 /day, p53-pathway attenuation reduces senescence hazard k_sen from 0.180 /day down to 0.060 /day. Evaluate the kinetic metrics as bare numbers in the stated units.",
+      "points": 4,
+      "objective_ids": [
+        "stem-cell-biology-6-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "finf_new",
+          "type": "numeric",
+          "prompt": "New asymptotic conversion yield F_inf after senescence attenuation.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tau_cond",
+          "type": "numeric",
+          "prompt": "Conditional mean waiting time tau_cond = 1/(k_rep + k_sen) of surviving clones in days.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "f15",
+          "type": "numeric",
+          "prompt": "Cumulative conversion F(15.0 d) at day 15.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "paradox",
+          "type": "single_choice",
+          "prompt": "Why does raising k_sen shorten the conditional latency tau_cond of successful clones while lowering overall yield?",
+          "options": [
+            "Slow trajectories are pruned into senescence before they can complete reprogramming, leaving only early transitions.",
+            "Higher k_sen accelerates RNA polymerase elongation at OCT4.",
+            "Senescent cells convert back into naive ESCs faster than dividing cells."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "finf_new",
+            "type": "numeric",
+            "answer": 0.25,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tau_cond",
+            "type": "numeric",
+            "answer": 12.5,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "f15",
+            "type": "numeric",
+            "answer": 0.17470144702194945,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "paradox",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute k_tot = 0.020 + 0.060 = 0.080 /day.",
+        "solution": "F_inf = 0.250, tau_cond = 12.50 days, and F(15.0) = 0.1747.",
+        "lesson_ids": [
+          "stem-cell-biology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-6:stochastic-vs-elite-select",
+      "type": "multiple_select",
+      "prompt": "Select every diagnostic signature of a multi-step stochastic (Erlang) reprogramming model versus a single-step Poisson model.",
+      "options": [
+        "Multi-step sequential barriers (m >= 2) produce a pronounced initial lag scaling as t^m at small t.",
+        "Coefficient of variation of waiting times narrows as 1/sqrt(m) when m sequential steps have equal rates.",
+        "Single-step Poisson kinetics (m = 1) begins with zero initial conversion slope F'(0) = 0.",
+        "Counting colonies alone without tracking cell arrest/death cannot separate elite subpopulation fraction from competing-risks senescence loss."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "stem-cell-biology-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check F_m'(0) for m = 1 versus m >= 2 and competing-risks identifiability.",
+        "solution": "m >= 2 yields t^m lag and CV = 1/sqrt(m), whereas m = 1 has nonzero initial slope F'(0) = k_rep. Arrest tracking is needed to separate elite fraction from senescence.",
+        "lesson_ids": [
+          "stem-cell-biology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-6:erlang-cv",
+      "type": "single_choice",
+      "prompt": "If an idealized reprogramming trajectory traverses m = 4 sequential rate-limiting steps in series with identical rate constant k_s, what is the coefficient of variation (std / mean) of waiting times?",
+      "options": [
+        "0.50",
+        "0.25",
+        "1.00",
+        "2.00"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply CV = 1 / sqrt(m).",
+        "solution": "For an m-stage Erlang distribution, CV = 1 / sqrt(4) = 0.50.",
+        "lesson_ids": [
+          "stem-cell-biology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-6:division-rate-lever",
+      "type": "single_choice",
+      "prompt": "In a purely division-coupled reprogramming model where per-mitosis conversion probability p_div is fixed, what is the effect of doubling the somatic cell-division rate lambda_c?",
+      "options": [
+        "It halves the physical clock time required to reach a given conversion fraction.",
+        "It squares the asymptotic conversion ceiling.",
+        "It leaves physical conversion time completely unchanged.",
+        "It eliminates the need for chromatin remodeling."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall n = lambda_c * t.",
+        "solution": "Because cumulative conversion depends on division count n = lambda_c * t, doubling lambda_c reaches the same n in half the physical time.",
+        "lesson_ids": [
+          "stem-cell-biology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-7:hsc-mature-flux",
+      "type": "numeric",
+      "prompt": "A synthetic hematopoietic model contains N_LT = 3,000 LT-HSCs with quiescence exit rate k_QA = 0.020 /day, return rate k_AQ = 0.080 /day, active division rate lambda_A = 0.50 /day at homeostasis (phi_exp = 1), and m = 9 transit-amplifying divisions. Calculate daily mature cell output flux J_mat (cells/day). Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 153600.00000000006,
+        "unit": "",
+        "tolerance": 500.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find active fraction f_A* = k_QA/(k_QA + k_AQ), lambda_eff = lambda_A * f_A*, and J_mat = N_LT * lambda_eff * 2^m.",
+        "solution": "f_A* = 0.200, lambda_eff = 0.100 /day, 2^9 = 512, so J_mat = 3000 * 0.100 * 512 = 153600 cells/day.",
+        "lesson_ids": [
+          "stem-cell-biology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "An alternate synthetic hematopoietic model contains N_LT = 4,000 LT-HSCs with k_QA = 0.015 /day, k_AQ = 0.085 /day, lambda_A = 0.40 /day at homeostasis (phi_exp = 1), and m = 10 transit-amplifying divisions. Calculate daily mature output flux J_mat (cells/day). Enter the bare number.",
+            "solution_spec": {
+              "answer": 245760.00000000006,
+              "unit": "",
+              "tolerance": 800.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "f_A* = 0.150, lambda_eff = 0.060 /day, and 2^10 = 1024.",
+              "solution": "J_mat = 245760 cells/day.",
+              "lesson_ids": [
+                "stem-cell-biology-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-7:hsc-clonal-competition",
+      "type": "numeric",
+      "prompt": "A mutant HSC clone starts at niche fraction x_0 = 0.050 with differential self-renewal growth advantage delta_r = 0.040 /day over wild-type HSCs. Calculate its niche fraction x(t) at t = 40.0 days under logistic replicator competition. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.20678101781178523,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use x(t) = x_0*exp(delta_r*t) / [1 - x_0 + x_0*exp(delta_r*t)].",
+        "solution": "x(40) = 1 / [1 + 19*exp(-1.60)] = 0.2068.",
+        "lesson_ids": [
+          "stem-cell-biology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-7:hsc-quiescence-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate synthetic hematopoietic hierarchy SynthHSC-7B with N_LT = 2,500 LT-HSCs, k_QA = 0.012 /day, k_AQ = 0.108 /day, active division rate lambda_A = 0.60 /day (homeostasis), and m = 10 TA divisions. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "stem-cell-biology-7-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "fq",
+          "type": "numeric",
+          "prompt": "Steady-state quiescent G0 fraction f_Q*.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "lam_eff",
+          "type": "numeric",
+          "prompt": "Pool-averaged effective LT-HSC division rate lambda_eff in /day.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "jmat",
+          "type": "numeric",
+          "prompt": "Daily mature cell output flux J_mat in cells/day.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "caveat",
+          "type": "single_choice",
+          "prompt": "If a clone adds one extra TA division (m = 10 -> 11) without changing p_A or q_A, what happens?",
+          "options": [
+            "Its peripheral mature representation doubles without expanding its share of the LT-HSC stem pool.",
+            "It immediately drives all other LT-HSCs to extinction in the bone marrow.",
+            "Its effective LT-HSC quiescence fraction drops by 50%."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "fq",
+            "type": "numeric",
+            "answer": 0.9,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "lam_eff",
+            "type": "numeric",
+            "answer": 0.059999999999999984,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "jmat",
+            "type": "numeric",
+            "answer": 153599.99999999997,
+            "unit": "",
+            "tolerance": 500.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "caveat",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "f_Q* = k_AQ / (k_QA + k_AQ), lambda_eff = lambda_A * (1 - f_Q*), and J_mat = N_LT * lambda_eff * 2^m.",
+        "solution": "f_Q* = 0.900, lambda_eff = 0.060 /day, and J_mat = 153600 cells/day.",
+        "lesson_ids": [
+          "stem-cell-biology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-7:hsc-hierarchy-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid insight from quantitative hematopoietic stem-cell hierarchy modeling.",
+      "options": [
+        "Inserting m transit-amplifying divisions amplifies mature output by 2^m while sparing LT-HSCs from frequent S-phase replication.",
+        "Higher cycling rate lambda_1 with balanced p_1 = q_1 gives zero selective drift advantage (delta_r = 0) yet elevates stochastic drift variance and mutation accumulation.",
+        "Quiescent G0 partitioning dilutes the pool-averaged division rate by the active fraction k_QA / (k_QA + k_AQ).",
+        "Peripheral mature blood clone fractions always equal bone-marrow LT-HSC clone fractions."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "stem-cell-biology-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how TA division count m decouples peripheral output from LT-HSC pool share.",
+        "solution": "TA amplification provides 2^m leverage, balanced faster cycling increases variance without delta_r > 0, and quiescence dilutes lambda_eff; peripheral fractions need not mirror LT-HSC fractions.",
+        "lesson_ids": [
+          "stem-cell-biology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-7:ta-leverage",
+      "type": "single_choice",
+      "prompt": "How many transit-amplifying doubling divisions m are required for a single exported progenitor (with zero progenitor loss) to generate at least 16,384 mature cells?",
+      "options": [
+        "m = 14",
+        "m = 10",
+        "m = 12",
+        "m = 16"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve 2^m = 16,384.",
+        "solution": "2^14 = 16,384 divisions.",
+        "lesson_ids": [
+          "stem-cell-biology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-7:quiescence-dwell",
+      "type": "single_choice",
+      "prompt": "If an LT-HSC exits quiescence at first-order rate k_QA = 0.0080 /day, what is its mean dwell time in the G0 quiescent compartment before activation?",
+      "options": [
+        "125.0 days",
+        "80.0 days",
+        "8.0 days",
+        "250.0 days"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Mean dwell time in a first-order state is 1 / k_QA.",
+        "solution": "tau_Q = 1 / 0.0080 = 125.0 days.",
+        "lesson_ids": [
+          "stem-cell-biology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-8:neutral-fixation-time",
+      "type": "numeric",
+      "prompt": "In a 1D periodic crypt niche ring of N_eff = 16 equipotent stem cells with symmetric replacement rate lambda_rep = 0.25 /day, calculate the conditional mean time to monoclonal fixation tau_fix in days from a single labeled founder. Enter the bare number in days.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 170.0,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use tau_fix = (N_eff^2 - 1) / (6 * lambda_rep).",
+        "solution": "tau_fix = (256 - 1) / (6 * 0.25) = 255 / 1.50 = 170.00 days.",
+        "lesson_ids": [
+          "stem-cell-biology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "In an alternate 1D periodic crypt niche ring of N_eff = 20 equipotent stem cells with symmetric replacement rate lambda_rep = 0.30 /day, calculate the conditional mean time to monoclonal fixation tau_fix in days from a single labeled founder. Enter the bare number in days.",
+            "solution_spec": {
+              "answer": 221.66666666666669,
+              "unit": "",
+              "tolerance": 1.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (N_eff^2 - 1) / (6 * lambda_rep).",
+              "solution": "tau_fix = 399 / 1.80 = 221.67 days.",
+              "lesson_ids": [
+                "stem-cell-biology-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-8:wnt-niche-depth",
+      "type": "numeric",
+      "prompt": "Wnt3 diffuses up a 1D intestinal crypt with D_W = 18.0 um^2/h and clearance rate k_W = 0.020 /h from base concentration W_0 = 120.0 nM to stem-competence threshold W_crit = 30.0 nM. Calculate the niche depth x_niche in micrometers. Enter the value and unit (um).",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 41.58883083359672,
+        "unit": "μm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "First find lambda_W = sqrt(D_W / k_W), then x_niche = lambda_W * ln(W_0 / W_crit).",
+        "solution": "lambda_W = sqrt(900) = 30.0 um, so x_niche = 30.0 * ln(4) = 41.59 um.",
+        "lesson_ids": [
+          "stem-cell-biology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-8:crypt-drift-table",
+      "type": "data_interpretation",
+      "prompt": "Synthetic crypt ring SynthCrypt-8B contains N_eff = 10 equipotent stem cells with symmetric replacement rate lambda_rep = 0.20 /day and Wnt decay length lambda_W = 24.0 um (W_0 = 90.0 nM, W_crit = 15.0 nM). Enter numeric values as bare numbers in the stated units.",
+      "points": 4,
+      "objective_ids": [
+        "stem-cell-biology-8-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "p_fix",
+          "type": "numeric",
+          "prompt": "Single-cell monoclonal fixation probability P_fix.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tau_fix",
+          "type": "numeric",
+          "prompt": "Conditional mean fixation time tau_fix in days.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "x_niche",
+          "type": "numeric",
+          "prompt": "Wnt stem-competence niche depth x_niche in micrometers.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "scaling",
+          "type": "single_choice",
+          "prompt": "How does doubling N_eff affect tau_fix at fixed lambda_rep?",
+          "options": [
+            "It roughly quadruples tau_fix because conditional fixation time scales as N_eff^2 - 1.",
+            "It halves tau_fix because more stem cells compete faster.",
+            "It leaves tau_fix unchanged."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "p_fix",
+            "type": "numeric",
+            "answer": 0.1,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tau_fix",
+            "type": "numeric",
+            "answer": 82.49999999999999,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "x_niche",
+            "type": "numeric",
+            "answer": 43.00222726147332,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "scaling",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "P_fix = 1/N_eff, tau_fix = (N_eff^2 - 1)/(6*lambda_rep), and x_niche = lambda_W * ln(W_0/W_crit).",
+        "solution": "P_fix = 0.100, tau_fix = 99/1.20 = 82.5 days, x_niche = 43.00 um.",
+        "lesson_ids": [
+          "stem-cell-biology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-8:crypt-niche-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate mechanism governing intestinal crypt homeostasis and patterning.",
+      "options": [
+        "Paneth and stromal Wnt/R-spondin gradients spatially restrict stem competence to the crypt base.",
+        "Notch-Delta lateral inhibition breaks symmetry via a pitchfork instability to alternate secretory and absorptive/stem neighbors.",
+        "In 1D neutral drift, surviving clones grow on average as sqrt(lambda_rep * t) while surviving clone number decays as 1/sqrt(t).",
+        "Monoclonal crypt conversion requires a stem cell to acquire an oncogenic driver mutation."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "stem-cell-biology-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that neutral drift achieves monoclonality purely by stochastic symmetric replacement.",
+        "solution": "Wnt confines the niche, Notch-Delta drives salt-and-pepper alternation, and neutral drift drives monoclonal conversion without any selective fitness bias.",
+        "lesson_ids": [
+          "stem-cell-biology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-8:notch-delta-output",
+      "type": "single_choice",
+      "prompt": "In the two-cell Notch-Delta lateral inhibition motif, what role does Hes1 activation play inside the Notch-receiving cell?",
+      "options": [
+        "It represses ATOH1 (Math1), suppressing secretory differentiation and preserving stem/absorptive identity.",
+        "It directly increases Delta ligand expression to amplify secretory commitment in the receiving cell.",
+        "It eliminates the Wnt diffusion gradient along the crypt axis.",
+        "It forces strictly asymmetric spindle orientation in all dividing cells."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Remember the direction of Notch -> Hes1 -> ATOH1 signaling.",
+        "solution": "Notch signaling activates Hes1, which represses secretory master regulator ATOH1 in neighboring cells.",
+        "lesson_ids": [
+          "stem-cell-biology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-8:multi-founder-fixation",
+      "type": "single_choice",
+      "prompt": "If k_0 = 3 contiguous stem cells in an N_eff = 15 neutral-drift crypt ring are labeled simultaneously, what is the probability that this clone eventually reaches monoclonal fixation?",
+      "options": [
+        "0.20",
+        "0.067",
+        "0.50",
+        "0.333"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "By symmetry of the unbiased random walk, P_fix(k_0) = k_0 / N_eff.",
+        "solution": "P_fix(3) = 3 / 15 = 0.20.",
+        "lesson_ids": [
+          "stem-cell-biology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-9:yap-nc-ratio",
+      "type": "numeric",
+      "prompt": "Synthetic MSC model SynthMech-9B follows R_N/C(E) = R_0 + Delta R * E^2 / (E_c^2 + E^2) with R_0 = 0.50, Delta R = 3.50, and E_c = 10.0 kPa. Calculate the steady-state nuclear-to-cytoplasmic YAP ratio R_N/C on a stiff substrate with E = 20.0 kPa. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.3,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Plug E = 20.0 kPa and E_c = 10.0 kPa into the Hill n = 2 equation.",
+        "solution": "R_N/C = 0.50 + 3.50 * (400 / 500) = 0.50 + 2.80 = 3.30.",
+        "lesson_ids": [
+          "stem-cell-biology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "Alternate synthetic MSC model SynthMech-9C follows R_N/C(E) = R_0 + Delta R * E^2 / (E_c^2 + E^2) with R_0 = 0.40, Delta R = 3.60, and E_c = 15.0 kPa. Calculate R_N/C at the threshold modulus E = 15.0 kPa. Enter the bare number.",
+            "solution_spec": {
+              "answer": 2.2,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "At E = E_c, the Hill factor equals 1/2.",
+              "solution": "R_N/C = 0.40 + 3.60*(0.5) = 2.20.",
+              "lesson_ids": [
+                "stem-cell-biology-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-9:clutch-traction",
+      "type": "numeric",
+      "prompt": "In the series-spring molecular-clutch traction law sigma_trac(E) = sigma_max * E / (E + E_1/2), a cell has sigma_max = 8.00 kPa and crossover modulus E_1/2 = 12.0 kPa. Calculate traction stress in pascals (Pa) on an intermediate matrix of modulus E = 4.00 kPa. Enter the value and unit (Pa).",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2000.0,
+        "unit": "Pa",
+        "tolerance": 20.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute sigma_trac in kPa and convert 1 kPa = 1000 Pa.",
+        "solution": "sigma_trac = 8.00 * (4 / 16) = 2.00 kPa = 2000 Pa.",
+        "lesson_ids": [
+          "stem-cell-biology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-9:mechano-table",
+      "type": "data_interpretation",
+      "prompt": "For synthetic MSC model SynthMech-9D on E = 24.0 kPa matrix (sigma_max = 5.00 kPa, E_1/2 = 8.00 kPa, R_0 = 0.30, Delta R = 2.70, E_c = 12.0 kPa, n = 2), compute the mechanotransduction outputs as bare numbers in the stated units.",
+      "points": 4,
+      "objective_ids": [
+        "stem-cell-biology-9-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "sigma",
+          "type": "numeric",
+          "prompt": "Steady-state traction stress sigma_trac in kPa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r_nc",
+          "type": "numeric",
+          "prompt": "YAP/TAZ nuclear-to-cytoplasmic ratio R_N/C.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "f_nuc",
+          "type": "numeric",
+          "prompt": "Nuclear YAP/TAZ fraction f_nuc = R_N/C / (1 + R_N/C).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "visco",
+          "type": "single_choice",
+          "prompt": "Which mechanical variable can rescue osteogenic or spreading responses on soft matrices despite low initial Young's modulus E?",
+          "options": [
+            "Fast viscoelastic stress relaxation combined with high integrin ligand density.",
+            "Eliminating talin and focal adhesion integrins.",
+            "Doubling extracellular osmotic pressure alone without adhesion."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "sigma",
+            "type": "numeric",
+            "answer": 3.75,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r_nc",
+            "type": "numeric",
+            "answer": 2.46,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "f_nuc",
+            "type": "numeric",
+            "answer": 0.7109826589595376,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "visco",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate sigma_trac = 5*(24/32), R_N/C = 0.30 + 2.70*(576/720), and f_nuc = R_N/C/(1 + R_N/C).",
+        "solution": "sigma = 3.75 kPa, R_N/C = 2.460, and f_nuc = 0.7110.",
+        "lesson_ids": [
+          "stem-cell-biology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-9:mechanosensing-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate principle of stem-cell stiffness sensing and YAP/TAZ mechanotransduction.",
+      "options": [
+        "In a series focal-adhesion/substrate spring model, traction saturates at sigma_max when E >> E_1/2 because internal clutch compliance limits force.",
+        "Nuclear lamina tension stretches nuclear pores and inhibits Hippo LATS1/2 phosphorylation, raising nuclear YAP/TAZ fraction.",
+        "Purely elastic modulus E uniquely determines lineage fate regardless of stress-relaxation timescale or ligand tethering.",
+        "Prolonged culture on stiff substrates can leave persistent chromatin-mediated mechanical memory after transfer to soft matrices."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "stem-cell-biology-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish idealized elastic scaling from viscoelastic and memory realities.",
+        "solution": "Clutch saturation occurs at E >> E_1/2, nuclear tension elevates YAP/TAZ import, and mechanical memory persists across transfers; viscoelasticity and ligand spacing modify pure-E predictions.",
+        "lesson_ids": [
+          "stem-cell-biology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-9:lineage-stiffness-match",
+      "type": "single_choice",
+      "prompt": "In canonical 2D elastic-substrate stem-cell models, which tissue modulus range most strongly favors neural stem-cell neurogenesis over astroglial or osteogenic commitment?",
+      "options": [
+        "Soft brain-like matrices around E ~ 0.1 to 1 kPa.",
+        "Intermediate striated-muscle-like matrices around E ~ 12 kPa.",
+        "Rigid osteoid-like matrices around E >= 35 kPa.",
+        "Gigapascal metallic surfaces around E ~ 100 GPa."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Match tissue stiffness hierarchy: brain < muscle < osteoid.",
+        "solution": "Neurogenesis is favored on soft ~0.1-1 kPa matrices, whereas stiffer matrices push MSCs toward myogenic (~10 kPa) and osteogenic (>= 25-40 kPa) fates.",
+        "lesson_ids": [
+          "stem-cell-biology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-9:series-spring-limit",
+      "type": "single_choice",
+      "prompt": "If substrate stiffness E drops far below the crossover modulus (E << E_1/2) in the molecular-clutch series model, how does steady-state traction stress sigma_trac scale with E?",
+      "options": [
+        "Linearly proportional to E (sigma_trac ~ sigma_max * E / E_1/2).",
+        "Inversely proportional to E (sigma_trac ~ 1 / E).",
+        "Constant at sigma_max independent of E.",
+        "Quadratically as E^2 above sigma_max."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Take the small-E Taylor limit of E / (E + E_1/2).",
+        "solution": "When E << E_1/2, E / (E + E_1/2) simplifies to E / E_1/2, giving linear scaling.",
+        "lesson_ids": [
+          "stem-cell-biology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-10:turing-wavelength",
+      "type": "numeric",
+      "prompt": "In an organoid activator-inhibitor Turing model, activator diffusivity is D_A = 2.0 um^2/h, inhibitor diffusivity is D_I = 162.0 um^2/h, and linearized Jacobian determinant is det(J) = 0.040 /h^2. Calculate the dominant Turing pattern wavelength Lambda_T in micrometers (um). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 59.60752959477661,
+        "unit": "μm",
+        "tolerance": 0.8,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate q_c^2 = sqrt(det(J)/(D_A*D_I)) and Lambda_T = 2*pi / q_c.",
+        "solution": "q_c^2 = sqrt(0.040/324) = 0.2/18 = 1/90 um^-2, q_c = 0.10541 /um, so Lambda_T = 59.61 um.",
+        "lesson_ids": [
+          "stem-cell-biology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "In an alternate organoid activator-inhibitor Turing model, D_A = 4.0 um^2/h, D_I = 144.0 um^2/h, and det(J) = 0.025 /h^2. Calculate the dominant Turing pattern wavelength Lambda_T in micrometers (um). Enter the value and unit.",
+            "solution_spec": {
+              "answer": 77.41060952062556,
+              "unit": "μm",
+              "tolerance": 0.8,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute q_c^2 = sqrt(det(J)/(D_A*D_I)) then 2*pi/q_c.",
+              "solution": "Lambda_T = 77.41 um.",
+              "lesson_ids": [
+                "stem-cell-biology-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-10:thiele-modulus",
+      "type": "numeric",
+      "prompt": "A morphogen with diffusivity D = 25.0 um^2/h and clearance rate k = 0.090 /h diffuses into a synthetic aggregate of radius R = 150.0 um. Calculate the dimensionless Thiele modulus Phi_T = R / lambda. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 9.0,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute lambda = sqrt(D / k) first, then divide R by lambda.",
+        "solution": "lambda = sqrt(25/0.09) = 50/3 = 16.667 um, so Phi_T = 150 / 16.667 = 9.00.",
+        "lesson_ids": [
+          "stem-cell-biology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-10:organoid-morphogen-table",
+      "type": "data_interpretation",
+      "prompt": "Synthetic organoid SynthOrg-10B (radius R = 200.0 um) receives surface morphogen at C_0 = 90.0 nM with diffusivity D = 40.0 um^2/h, clearance k = 0.040 /h, and lineage threshold C_theta = 15.0 nM. Enter numeric values as bare numbers in the stated units.",
+      "points": 4,
+      "objective_ids": [
+        "stem-cell-biology-10-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "lam",
+          "type": "numeric",
+          "prompt": "Morphogen decay length lambda in micrometers.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "x_theta",
+          "type": "numeric",
+          "prompt": "French-flag boundary penetration depth x_theta in micrometers.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "err_x",
+          "type": "numeric",
+          "prompt": "Boundary shift Delta x_theta (um) for a 10% threshold perturbation (Delta C_theta / C_theta = 0.10).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "regime",
+          "type": "single_choice",
+          "prompt": "Which Thiele regime best characterizes R = 200 um and this lambda?",
+          "options": [
+            "Sharp boundary patterning regime (Phi_T ~ 6.3), producing distinct outer and inner zones.",
+            "Uniform flat exposure (Phi_T << 1) incapable of generating spatial thresholds.",
+            "Instantaneous complete core saturation without decay."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lam",
+            "type": "numeric",
+            "answer": 31.622776601683793,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "x_theta",
+            "type": "numeric",
+            "answer": 56.66040941935031,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "err_x",
+            "type": "numeric",
+            "answer": 3.1622776601683795,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "regime",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "lambda = sqrt(D/k), x_theta = lambda*ln(C_0/C_theta), and Delta x_theta = lambda * |Delta C_theta / C_theta|.",
+        "solution": "lambda = 31.62 um, x_theta = 56.66 um, Delta x_theta = 3.16 um.",
+        "lesson_ids": [
+          "stem-cell-biology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-10:organoid-patterning-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate condition or scaling behavior for directed differentiation and organoid Turing patterning.",
+      "options": [
+        "Turing instability requires short-range self-activation paired with faster-diffusing inhibition (D_I > D_A).",
+        "An aggregate whose diameter is much smaller than half a Turing wavelength cannot sustain multiple periodic domains.",
+        "Directed differentiation uses exogenous boundary agonists/antagonists, whereas organoid self-organization breaks symmetry endogenously.",
+        "Increasing Thiele modulus Phi_T -> 0 sharpens French-flag fate boundaries inside an organoid."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "stem-cell-biology-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check what Phi_T << 1 implies for concentration flatness.",
+        "solution": "Turing patterns require D_I > D_A and sufficient domain size; Phi_T << 1 creates a flat profile with no spatial boundary.",
+        "lesson_ids": [
+          "stem-cell-biology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-10:french-flag-tradeoff",
+      "type": "single_choice",
+      "prompt": "Why does an overly long morphogen decay length lambda (>> R) degrade French-flag positional precision inside a differentiating aggregate?",
+      "options": [
+        "Shallow spatial gradients convert small fluctuations in threshold sensitivity Delta C_theta/C_theta into large positional shifts Delta x_theta = lambda * |Delta C_theta/C_theta|.",
+        "Long decay lengths force instantaneous morphogen degradation at the outer boundary.",
+        "Diffusivity D drops to zero whenever lambda > R.",
+        "It doubles the Hill cooperativity of receptor binding."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect Delta x_theta = lambda * |Delta C_theta / C_theta|.",
+        "solution": "Positional error scales linearly with decay length lambda; shallow gradients amplify threshold noise into large boundary shifts.",
+        "lesson_ids": [
+          "stem-cell-biology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-10:turing-diffusivity-exponent",
+      "type": "single_choice",
+      "prompt": "In the onset Turing wavelength expression Lambda_T = 2*pi * [D_A * D_I / det(J)]^(1/4), by what factor does Lambda_T change if both D_A and D_I are scaled upward by a factor of 16 at fixed Jacobian determinant?",
+      "options": [
+        "4-fold increase",
+        "16-fold increase",
+        "2-fold increase",
+        "No change"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute (16 * 16)^(1/4) = 256^(1/4).",
+        "solution": "(16 * 16)^(1/4) = (16^2)^(1/4) = 16^(1/2) = 4-fold increase.",
+        "lesson_ids": [
+          "stem-cell-biology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-11:rna-velocity-calc",
+      "type": "numeric",
+      "prompt": "A lineage-marker transcript has splicing rate beta = 1.40 /h and spliced decay rate gamma = 0.50 /h. At unspliced count u = 20.0 and spliced count s = 32.0, calculate the instantaneous RNA velocity v = beta*u - gamma*s in /h. Enter the bare number (include sign if negative).",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 12.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate v = beta*u - gamma*s directly.",
+        "solution": "v = 1.40*(20.0) - 0.50*(32.0) = 28.0 - 16.0 = 12.00 /h.",
+        "lesson_ids": [
+          "stem-cell-biology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "An alternate lineage-marker transcript has beta = 1.80 /h and gamma = 0.60 /h. At unspliced count u = 15.0 and spliced count s = 30.0, calculate the instantaneous RNA velocity v in /h. Enter the bare number.",
+            "solution_spec": {
+              "answer": 9.0,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate beta*u - gamma*s.",
+              "solution": "v = 27.0 - 18.0 = 9.00 /h.",
+              "lesson_ids": [
+                "stem-cell-biology-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-11:crispr-collision",
+      "type": "numeric",
+      "prompt": "A CRISPR barcoding site produces four possible scar outcomes with probabilities (0.60, 0.20, 0.15, 0.05). Calculate the probability that two independent editing events across L_s = 2 identical independent sites yield the exact same two-site scar genotype by homoplasy collision. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.18062500000000004,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute single-site collision sum(p_a^2), then square it for L_s = 2 independent sites.",
+        "solution": "Single-site P_coll = 0.36 + 0.04 + 0.0225 + 0.0025 = 0.4250; for 2 sites, P_coll^2 = 0.1806.",
+        "lesson_ids": [
+          "stem-cell-biology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-11:scrna-velocity-barcoding-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate a synthetic single-cell gene with beta = 1.20 /h and gamma = 0.30 /h at s = 40.0 and u = 8.0, alongside a static random barcode library of diversity B = 10,000 unique tags used to label N_c = 100 founder cells. Enter numeric fields as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "stem-cell-biology-11-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "u_eq",
+          "type": "numeric",
+          "prompt": "Steady-state unspliced count u_eq = (gamma/beta)*s at s = 40.0.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "vel",
+          "type": "numeric",
+          "prompt": "Instantaneous RNA velocity v in /h (signed).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_bday",
+          "type": "numeric",
+          "prompt": "Approximate probability 1 - exp(-N_c*(N_c-1)/(2B)) of at least one founder barcode collision.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "phase",
+          "type": "single_choice",
+          "prompt": "Which transcriptional regime applies to u = 8.0, s = 40.0?",
+          "options": [
+            "Transcriptional repression (v < 0), sitting below the steady-state diagonal u_eq.",
+            "Transcriptional induction (v > 0), sitting above the steady-state diagonal.",
+            "Exact steady state (v = 0)."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "u_eq",
+            "type": "numeric",
+            "answer": 10.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "vel",
+            "type": "numeric",
+            "answer": -2.4000000000000004,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_bday",
+            "type": "numeric",
+            "answer": 0.39042909270369075,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "phase",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute u_eq = (gamma/beta)*s, v = beta*u - gamma*s, and birthday collision 1 - exp(-N_c*(N_c-1)/(2B)).",
+        "solution": "u_eq = 10.0, v = -2.40 /h (repression), and collision probability = 0.3904.",
+        "lesson_ids": [
+          "stem-cell-biology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-11:manifold-velocity-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate limitation of static scRNA-seq manifolds, RNA velocity ODEs, and CRISPR barcoding.",
+      "options": [
+        "Static gene-expression manifolds lack intrinsic arrow-of-time directionality between forward differentiation and dedifferentiation.",
+        "Nonlinear 2D UMAP/t-SNE step lengths distort global expression distances and true differentiation speeds.",
+        "Constant-rate RNA velocity can fail when splicing or degradation rate constants shift abruptly across cell states.",
+        "Sharing an identical CRISPR scar allele proves two cells share a unique common ancestor even when MMEJ outcomes are heavily skewed."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "stem-cell-biology-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how homoplasy affects shared CRISPR scar interpretation.",
+        "solution": "Static manifolds are directionless, 2D embeddings warp distances, kinetic regime shifts break constant-rate RNA velocity, and skewed MMEJ scars create convergent homoplasy collisions.",
+        "lesson_ids": [
+          "stem-cell-biology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-11:steady-state-diagonal",
+      "type": "single_choice",
+      "prompt": "In the (s, u) phase plane under normalized units (beta = 1), what does the slope of the steady-state diagonal line u* = slope * s* measure?",
+      "options": [
+        "The ratio gamma / beta of spliced mRNA decay rate to splicing rate.",
+        "The transcription burst frequency alpha / gamma.",
+        "The CRISPR scar collision rate.",
+        "The Shannon entropy of the cell cluster."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Set ds/dt = beta*u - gamma*s = 0.",
+        "solution": "At ds/dt = 0, u* = (gamma/beta)*s*.",
+        "lesson_ids": [
+          "stem-cell-biology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-11:multi-site-excision",
+      "type": "single_choice",
+      "prompt": "Why do large multi-site deletions in a tandem CRISPR barcoding cassette degrade phylogenetic tree reconstruction?",
+      "options": [
+        "They excise intermediate target sites, erasing earlier heritable scars and creating false apparent branch drops.",
+        "They increase RNA splicing rate beta across all genes.",
+        "They convert all cells to totipotency.",
+        "They guarantee zero barcode homoplasy across clones."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider what happens when Cas9 cuts two sites in the same array simultaneously.",
+        "solution": "Simultaneous double-strand breaks delete intervening scars, erasing prior lineage history.",
+        "lesson_ids": [
+          "stem-cell-biology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-12:sc03-pext",
+      "type": "numeric",
+      "prompt": "From record SC03 in labs/lineage-kinetics-traces.csv, calculate the single-founder clonal extinction probability pi_ext = min(1, q_sym_diff / p_sym_self). Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.6666666666666667,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Read p_sym_self and q_sym_diff for SC03 and divide q/p.",
+        "solution": "SC03 has q = 0.28 and p = 0.42, giving pi_ext = 0.6667.",
+        "lesson_ids": [
+          "stem-cell-biology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "From record SC05 in labs/lineage-kinetics-traces.csv, calculate the single-founder clonal extinction probability pi_ext = min(1, q_sym_diff / p_sym_self). Enter the bare number.",
+            "solution_spec": {
+              "answer": 0.5,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Read p_sym_self = 0.40 and q_sym_diff = 0.20 for SC05.",
+              "solution": "pi_ext = 0.20 / 0.40 = 0.5000.",
+              "lesson_ids": [
+                "stem-cell-biology-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-12:sc02-tau-fix",
+      "type": "numeric",
+      "prompt": "From record SC02 in labs/lineage-kinetics-traces.csv, calculate the 1D neutral-drift conditional mean fixation time tau_fix in days. Enter the bare number in days.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 170.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use tau_fix = (N_eff^2 - 1) / (6 * rep_rate_per_day).",
+        "solution": "SC02 has N_eff = 16 and rep_rate = 0.25 /day, giving tau_fix = 255 / 1.50 = 170.00 days.",
+        "lesson_ids": [
+          "stem-cell-biology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-12:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile records SC03, SC04, and SC06 in labs/lineage-kinetics-traces.csv. Enter numeric responses as bare numbers in the stated units.",
+      "points": 4,
+      "objective_ids": [
+        "stem-cell-biology-12-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "sc03_vel",
+          "type": "numeric",
+          "prompt": "Calculated RNA velocity v_calc for SC03 in /h.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sc04_vcalc",
+          "type": "numeric",
+          "prompt": "Calculated RNA velocity v_calc for SC04 in /h (compare against reported_velocity_per_h = -4.00).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sc06_tau",
+          "type": "numeric",
+          "prompt": "Neutral-drift conditional fixation time tau_fix for SC06 in days.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sc04_diag",
+          "type": "single_choice",
+          "prompt": "What does the discrepancy between v_calc and reported_velocity_per_h in SC04 indicate?",
+          "options": [
+            "A sign-inversion or kinetic-regime mismatch requiring audit rather than assuming transcriptional repression.",
+            "Proof that SC04 has zero unspliced counts.",
+            "That SC04 must be averaged with SC05 after replacing SC05 blanks with zero."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "sc03_vel",
+            "type": "numeric",
+            "answer": 10.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sc04_vcalc",
+            "type": "numeric",
+            "answer": 6.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sc06_tau",
+            "type": "numeric",
+            "answer": 248.8888888888889,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sc04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate v_calc = beta*u - gamma*s and tau_fix = (N_eff^2 - 1)/(6*rep_rate).",
+        "solution": "SC03 v_calc = 10.00 /h, SC04 v_calc = 6.00 /h (vs -4.00 reported), SC06 tau_fix = 248.89 days.",
+        "lesson_ids": [
+          "stem-cell-biology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-12:lab-bounds-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid data-integrity rule for labs/lineage-kinetics-traces.csv.",
+      "options": [
+        "Blank RNA fields in SC05 represent unrecorded observations and must never be imputed as zero.",
+        "Rows SC01 through SC06 are correlated synthetic scenario checks rather than independent biological replicates.",
+        "SC06 is subcritical (p < q), so its single-founder extinction probability is 1.00.",
+        "SC04's mismatch can be resolved by averaging SC04 and SC05 velocities together."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "stem-cell-biology-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall blank-unknown preservation and correlated scenario boundaries.",
+        "solution": "SC05 blanks are unrecorded, rows are correlated scenarios, SC06 is subcritical (pi_ext = 1.00), and pooling SC04/SC05 is invalid.",
+        "lesson_ids": [
+          "stem-cell-biology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-12:sc05-missing-rule",
+      "type": "single_choice",
+      "prompt": "In labs/lineage-kinetics-traces.csv, record SC05 leaves unspliced_u, spliced_s, and reported_velocity_per_h blank with evidence_status = rna-velocity-unrecorded. What is the only valid handling of SC05's RNA velocity?",
+      "options": [
+        "Preserve it as explicitly unrecorded / missing rather than substituting u = s = 0.",
+        "Impute u = 0 and s = 0 to report steady-state velocity v = 0.00 /h.",
+        "Copy SC01's RNA velocity into SC05.",
+        "Delete SC05's branching and neutral-drift columns."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Blank means unknown, never zero.",
+        "solution": "Preserving missing channels prevents fabricating a spurious v = 0 steady state.",
+        "lesson_ids": [
+          "stem-cell-biology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-12:sc06-branching-regime",
+      "type": "single_choice",
+      "prompt": "Which record in labs/lineage-kinetics-traces.csv represents a subcritical branching clone (mean stem-cell offspring mu < 1)?",
+      "options": [
+        "SC06 (mu = 0.92)",
+        "SC01 (mu = 1.10)",
+        "SC02 (mu = 1.00)",
+        "SC03 (mu = 1.14)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check mu = 1 + (p - q) across rows.",
+        "solution": "Only SC06 has p = 0.22 < q = 0.30, giving mu = 0.92 < 1.",
+        "lesson_ids": [
+          "stem-cell-biology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-13:sweep-fraction-t",
+      "type": "numeric",
+      "prompt": "A synthetic stem-cell pool starts with aneuploid fraction f_0 = 0.020 carrying differential growth advantage delta_r = 0.10 /day. Calculate the mutant fraction f(25.0 d) after t = 25.0 days under logistic takeover. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.19911731562508864,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply f(t) = 1 / [1 + ((1 - f_0)/f_0) * exp(-delta_r * t)].",
+        "solution": "f(25) = 1 / [1 + 49*exp(-2.50)] = 0.1991.",
+        "lesson_ids": [
+          "stem-cell-biology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "An alternate synthetic stem-cell pool starts with aneuploid fraction f_0 = 0.015 carrying differential growth advantage delta_r = 0.12 /day. Calculate f(25.0 d) after t = 25.0 days. Enter the bare number.",
+            "solution_spec": {
+              "answer": 0.2342276475978987,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use (1 - f_0)/f_0 = 0.985/0.015 and exp(-3.00).",
+              "solution": "f(25) = 0.2342.",
+              "lesson_ids": [
+                "stem-cell-biology-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-13:neutral-passage-snvs",
+      "type": "numeric",
+      "prompt": "A diploid synthetic stem-cell line begins at passage P = 0 with M_0 = 60 baseline variants, experiences d_div = 3.2 population doublings per passage, and accumulates mu = 1.5 neutral SNVs per division. Calculate the expected mean SNV burden M(30) after P = 30 passages. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 204.00000000000003,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply M(P) = M_0 + mu * d_div * P.",
+        "solution": "M(30) = 60 + 1.5 * 3.2 * 30 = 60 + 144 = 204 SNVs/cell.",
+        "lesson_ids": [
+          "stem-cell-biology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-13:sweep-takeover-table",
+      "type": "data_interpretation",
+      "prompt": "Synthetic line SynthGenom-12B starts at f_0 = 0.010 aneuploid cells with growth advantage delta_r = 0.15 /day, alongside neutral burden parameters M_0 = 40, mu = 1.0 SNV/div, d_div = 3.0 div/passage at P = 20 passages. Enter numeric responses as bare numbers in the stated units.",
+      "points": 4,
+      "objective_ids": [
+        "stem-cell-biology-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "t50",
+          "type": "numeric",
+          "prompt": "Takeover midpoint time t_50 (days) to reach f = 0.50.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "f20",
+          "type": "numeric",
+          "prompt": "Mutant fraction f(20.0 d) at day 20.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "m20",
+          "type": "numeric",
+          "prompt": "Neutral SNV count M(20) at passage 20.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "discrim",
+          "type": "single_choice",
+          "prompt": "How can a time-series logit plot ln[f/(1-f)] vs. time separate a selective sweep from a single bottleneck event?",
+          "options": [
+            "A selective sweep yields a linear positive slope equal to delta_r, whereas a bottleneck produces a flat post-event plateau (slope ~ 0).",
+            "A bottleneck produces exponential logit slope while a sweep stays flat.",
+            "Logit plots cannot change even when f(t) increases from 0.01 to 0.90."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "t50",
+            "type": "numeric",
+            "answer": 30.6341323342306,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "f20",
+            "type": "numeric",
+            "answer": 0.16866478870682008,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "m20",
+            "type": "numeric",
+            "answer": 100.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "discrim",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "t_50 = ln((1-f_0)/f_0)/delta_r, f(20) = 1/(1 + 99*exp(-3.0)), and M(20) = 40 + 60.",
+        "solution": "t_50 = 30.63 days, f(20) = 0.1687, M(20) = 100 SNVs/cell.",
+        "lesson_ids": [
+          "stem-cell-biology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-13:genomic-sweep-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate principle of stem-cell genomic stability and selective sweep dynamics.",
+      "options": [
+        "Low-density clonal bottlenecks can fix neutral heterozygous passenger variants at VAF ~ 0.50 without selective fitness advantage.",
+        "Selective sweeps produce reproducible positive logit slopes across replicate sublines once the advantaged variant arises.",
+        "Bulk karyotyping with a 10% detection limit can miss an exponentially expanding subclone until shortly before rapid takeover.",
+        "Passing a mathematical sweep bound constitutes GMP cell-bank release certification."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "stem-cell-biology-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Keep R4 regulatory/GMP exclusions strictly separated from mathematical modeling.",
+        "solution": "Bottlenecks fix neutral alleles by drift, sweeps follow reproducible delta_r trajectories, and low detection limits mask early expansion; no GMP release criteria are taught here.",
+        "lesson_ids": [
+          "stem-cell-biology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-13:doublings-per-passage",
+      "type": "single_choice",
+      "prompt": "Under ideal exponential growth without cell loss, approximately how many population doublings d_div occur per passage when splitting a population at a 1:16 ratio?",
+      "options": [
+        "4.0 doublings",
+        "16.0 doublings",
+        "2.0 doublings",
+        "8.0 doublings"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate log2(16).",
+        "solution": "1:16 expansion corresponds to log2(16) = 4.0 population doublings per passage.",
+        "lesson_ids": [
+          "stem-cell-biology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-13:logit-linearity",
+      "type": "single_choice",
+      "prompt": "In the logistic selective sweep model, which transformed quantity grows strictly linearly with time t at slope delta_r?",
+      "options": [
+        "The log-odds ratio ln[f(t) / (1 - f(t))].",
+        "The raw mutant fraction f(t).",
+        "The square root sqrt(f(t)).",
+        "The wild-type fraction 1 - f(t)."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Take the logarithm of u(t) = f(t)/(1 - f(t)) = u_0 * exp(delta_r * t).",
+        "solution": "ln[f/(1 - f)] = ln[f_0/(1 - f_0)] + delta_r * t.",
+        "lesson_ids": [
+          "stem-cell-biology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-project-guide:rehearsal-entropy-drift",
+      "type": "numeric",
+      "prompt": "From assignments/lineage-potency-rehearsal.csv, compute the Shannon lineage-state entropy H (in bits) of rehearsal candidate R_DRIFT. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.319035274338866,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Read p_state_1..p_state_4 for R_DRIFT and apply -sum(p_i * log2(p_i)).",
+        "solution": "R_DRIFT probabilities (0.70, 0.15, 0.10, 0.05) yield H = 1.3190 bits.",
+        "lesson_ids": [
+          "stem-cell-biology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "From assignments/lineage-potency-rehearsal.csv, compute the Shannon lineage-state entropy H (in bits) of rehearsal candidate R_NAIVE. Enter the bare number.",
+            "solution_spec": {
+              "answer": 2.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "R_NAIVE has four equal probabilities of 0.25.",
+              "solution": "H = -4 * 0.25 * log2(0.25) = 2.000 bits.",
+              "lesson_ids": [
+                "stem-cell-biology-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-project-guide:rehearsal-tau-naive",
+      "type": "numeric",
+      "prompt": "From assignments/lineage-potency-rehearsal.csv, calculate the 1D neutral-drift conditional mean fixation time tau_fix in days for R_NAIVE. Enter the bare number in days.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 170.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use tau_fix = (N_eff^2 - 1) / (6 * rep_rate_per_day).",
+        "solution": "R_NAIVE has N_eff = 16 and rep_rate = 0.25 /day, giving tau_fix = 255 / 1.50 = 170.00 days.",
+        "lesson_ids": [
+          "stem-cell-biology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Reconcile all remaining rehearsal metrics for R_NAIVE and R_DRIFT in assignments/lineage-potency-rehearsal.csv against the stricter rehearsal screening thresholds (H >= 1.80 bits, P_ext <= 0.65, M_ret >= 0.70, tau_fix >= 80.0 d, f(30 d) <= 0.08). Enter numeric responses as bare numbers.",
+      "points": 6,
+      "objective_ids": [
+        "stem-cell-biology-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "rn_pext",
+          "type": "numeric",
+          "prompt": "R_NAIVE single-founder branching extinction probability P_ext.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rn_m",
+          "type": "numeric",
+          "prompt": "R_NAIVE passive CpG methylation retention M_ret = f_m^n.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rn_f",
+          "type": "numeric",
+          "prompt": "R_NAIVE logistic sweep fraction f(30.0 d).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rd_m",
+          "type": "numeric",
+          "prompt": "R_DRIFT passive CpG methylation retention M_ret.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rd_f",
+          "type": "numeric",
+          "prompt": "R_DRIFT logistic sweep fraction f(30.0 d).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate passes all five stricter rehearsal screening thresholds?",
+          "options": [
+            "R_NAIVE passes all five thresholds, whereas R_DRIFT fails all five.",
+            "R_DRIFT passes all five thresholds, whereas R_NAIVE fails entropy.",
+            "Both candidates fail due to tau_fix < 80 d."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rn_pext",
+            "type": "numeric",
+            "answer": 0.5714285714285714,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rn_m",
+            "type": "numeric",
+            "answer": 0.7858690127248708,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rn_f",
+            "type": "numeric",
+            "answer": 0.043309005782576605,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rd_m",
+            "type": "numeric",
+            "answer": 0.4420024338794074,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rd_f",
+            "type": "numeric",
+            "answer": 0.382711790044418,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate P_ext = min(1, q/p), M_ret = f_m^n, and f(t) = 1 / [1 + ((1-f0)/f0)*exp(-delta_r*t)].",
+        "solution": "R_NAIVE: P_ext=0.5714, M_ret=0.7859, f=0.0433 (all pass); R_DRIFT: M_ret=0.4420, f=0.3827 (all fail).",
+        "lesson_ids": [
+          "stem-cell-biology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every simplifying assumption built into the five project screening equations.",
+      "options": [
+        "Passive methylation retention M_ret = f_m^n omits active TET erasure and de novo methylation f_d.",
+        "Neutral-drift tau_fix assumes identical replacement fitness among all N_eff cells in a 1D ring.",
+        "Logistic sweep f(t) assumes constant density-independent relative fitness delta_r above establishment.",
+        "Passing all five algebraic inequalities proves clinical safety and GMP bank release readiness."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "stem-cell-biology-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Identify mathematical idealizations and reject clinical/GMP overclaims.",
+        "solution": "Equations omit f_d, fitness heterogeneity in the ring, and density dependence; algebraic screening establishes zero clinical or GMP claims.",
+        "lesson_ids": [
+          "stem-cell-biology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-project-guide:rehearsal-rd-pext",
+      "type": "single_choice",
+      "prompt": "Why does R_DRIFT have single-founder extinction probability P_ext = 1.00 in assignments/lineage-potency-rehearsal.csv?",
+      "options": [
+        "Because p_sym_self = 0.28 < q_sym_diff = 0.32 places it in the subcritical regime.",
+        "Because its Shannon entropy is below 1.50 bits.",
+        "Because its methylation fidelity is 0.960.",
+        "Because its niche size N_eff = 8 is even."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare p_sym_self against q_sym_diff for R_DRIFT.",
+        "solution": "When p_self <= q_diff, mu <= 1 and single-founder extinction is certain (P_ext = 1.00).",
+        "lesson_ids": [
+          "stem-cell-biology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-project-guide:rehearsal-scope-boundary",
+      "type": "single_choice",
+      "prompt": "After verifying that synthetic project candidates P_A and P_D pass all five mathematical thresholds in assessment-specs/lineage-potency-candidates.csv, what conclusion is legitimately warranted?",
+      "options": [
+        "P_A and P_D satisfy the stipulated synthetic algebraic inequalities under stated model assumptions, pending non-clinical orthogonal checks.",
+        "P_A and P_D are approved for human cell-therapy clinical trials.",
+        "P_A and P_D require no functional identity assay because their Shannon entropy exceeds 1.75 bits.",
+        "The model prescribes exact wet-lab incubator CO2 and media recipes."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply strict R4 scientific boundaries.",
+        "solution": "Algebraic model screening verifies internal mathematical consistency only—never clinical, regulatory, or wet-lab protocol claims.",
+        "lesson_ids": [
+          "stem-cell-biology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-14:bayes-ppv-marker",
+      "type": "numeric",
+      "prompt": "A stem-cell reprogramming pool has true functional pluripotent prevalence pi = 0.040. A surface-marker screen has sensitivity Se = 0.96 and specificity Sp = 0.88. Calculate the Positive Predictive Value (PPV) of a marker-positive colony. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.25,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply PPV = (pi * Se) / [pi * Se + (1 - pi) * (1 - Sp)].",
+        "solution": "PPV = (0.040*0.96) / (0.040*0.96 + 0.960*0.12) = 0.0384 / 0.1536 = 0.2500.",
+        "lesson_ids": [
+          "stem-cell-biology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "An alternate reprogramming pool has true functional prevalence pi = 0.100. A marker screen has Se = 0.90 and Sp = 0.85. Calculate the Positive Predictive Value (PPV). Enter the bare number.",
+            "solution_spec": {
+              "answer": 0.39999999999999997,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (0.10*0.90) / [0.10*0.90 + 0.90*0.15].",
+              "solution": "PPV = 0.090 / 0.225 = 0.4000.",
+              "lesson_ids": [
+                "stem-cell-biology-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-14:sequential-bayes-ppv",
+      "type": "numeric",
+      "prompt": "Starting from true prevalence pi = 0.050, a colony passes Stage 1 marker screen (Se_1 = 0.95, Sp_1 = 0.85, giving PPV_1 = 0.2500) and then passes a conditionally independent Stage 2 functional trilineage/organoid screen (Se_2 = 0.90, Sp_2 = 0.98). Calculate the posterior probability PPV_2. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.9375,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use PPV_1 = 0.2500 as the prior for Stage 2.",
+        "solution": "PPV_2 = (0.25*0.90) / (0.25*0.90 + 0.75*0.02) = 0.225 / 0.240 = 0.9375.",
+        "lesson_ids": [
+          "stem-cell-biology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-14:assay-bayes-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic screen starts at prior prevalence pi = 0.060, applies a marker panel (Se_1 = 0.92, Sp_1 = 0.80), and follows positive clones with an orthogonal functional test (Se_2 = 0.85, Sp_2 = 0.98). Enter numeric fields as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "stem-cell-biology-14-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "lr1",
+          "type": "numeric",
+          "prompt": "Positive likelihood ratio LR_+,1 = Se_1 / (1 - Sp_1) of the marker panel.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "lr2",
+          "type": "numeric",
+          "prompt": "Positive likelihood ratio LR_+,2 = Se_2 / (1 - Sp_2) of the functional assay.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ppv2",
+          "type": "numeric",
+          "prompt": "Final posterior PPV_2 after both conditionally independent stages.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "corr",
+          "type": "single_choice",
+          "prompt": "Why does chaining two correlated OCT4-based assays NOT multiply their likelihood ratios?",
+          "options": [
+            "They share common failure modes (transcriptional noise/pre-iPSC arrest), violating conditional independence.",
+            "Likelihood ratios can never exceed 10 in probability theory.",
+            "Specificity drops to zero whenever sensitivity exceeds 0.80."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lr1",
+            "type": "numeric",
+            "answer": 4.600000000000001,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "lr2",
+            "type": "numeric",
+            "answer": 42.499999999999964,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ppv2",
+            "type": "numeric",
+            "answer": 0.925808997632202,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "corr",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "LR_+ = Se/(1 - Sp); update pi_0 -> PPV_1 -> PPV_2.",
+        "solution": "LR_+,1 = 4.60, LR_+,2 = 42.5, PPV_1 = 0.2270, PPV_2 = 0.9258.",
+        "lesson_ids": [
+          "stem-cell-biology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-14:functional-hierarchy-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate distinction among stem-cell functional identity assays.",
+      "options": [
+        "Teratoma formation tests spontaneous three-germ-layer differentiation without testing embryonic morphogenesis or naive vs. primed status.",
+        "Tetraploid (4n) complementation is a stringent theoretical test in murine models where 4n host cells form extraembryonic tissues and donor 2n stem cells must construct the entire embryo proper.",
+        "Directed trilineage/organoid assays challenge germ-layer differentiation capacity in vitro without testing host embryo integration.",
+        "Surface-marker expression alone establishes germline transmission competence."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "stem-cell-biology-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Compare stringency across Level 1-4 functional challenges vs. static markers.",
+        "solution": "Trilineage, teratoma, diploid chimerism, and 4n complementation form an ascending stringency hierarchy; surface markers alone cannot establish functional competence.",
+        "lesson_ids": [
+          "stem-cell-biology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-14:marker-fallacy-reason",
+      "type": "single_choice",
+      "prompt": "Why do partially reprogrammed pre-iPSCs frequently trigger false positives in marker-only screens?",
+      "options": [
+        "They can express endogenous OCT4 or surface antigens while remaining epigenetically blocked from functional multi-lineage differentiation.",
+        "They always carry tetraploid 4n genomes.",
+        "They lack any RNA polymerase II activity.",
+        "They have specificity Sp = 1.00 by definition."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider the difference between marker transcription and chromatin/functional competence.",
+        "solution": "Partial reprogramming can activate surface or core transcripts while leaving lineage enhancers epigenetically locked.",
+        "lesson_ids": [
+          "stem-cell-biology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-14:lr-interpretation",
+      "type": "single_choice",
+      "prompt": "If an assay has sensitivity Se = 0.80 and specificity Sp = 0.96, what is its positive likelihood ratio LR_+?",
+      "options": [
+        "20.0",
+        "4.0",
+        "0.83",
+        "50.0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute Se / (1 - Sp).",
+        "solution": "LR_+ = 0.80 / (1 - 0.96) = 0.80 / 0.04 = 20.0.",
+        "lesson_ids": [
+          "stem-cell-biology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-15:jensen-shannon-excess",
+      "type": "numeric",
+      "prompt": "A synthetic culture with bulk proportions (0.40, 0.30, 0.30, 0.00) is composed of 40% lineage-1 unipotent clones, 30% lineage-2 unipotent clones, and 30% lineage-3 unipotent clones. Calculate the Jensen-Shannon mixture excess Delta H_mix = H(p_bar) - mean(H_clone) in bits. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.5709505944546684,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Since each subclone is unipotent (H_clone = 0), Delta H_mix equals H(p_bar).",
+        "solution": "H(p_bar) = 1.5710 bits and mean(H_clone) = 0, so Delta H_mix = 1.5710 bits.",
+        "lesson_ids": [
+          "stem-cell-biology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "An alternate synthetic culture with bulk proportions (0.50, 0.25, 0.25, 0.00) is composed of 50% lineage-1, 25% lineage-2, and 25% lineage-3 unipotent clones. Calculate Delta H_mix in bits. Enter the bare number.",
+            "solution_spec": {
+              "answer": 1.5,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Each clone has H = 0, so compute H(0.50, 0.25, 0.25, 0.00).",
+              "solution": "Delta H_mix = 1.500 bits.",
+              "lesson_ids": [
+                "stem-cell-biology-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-15:euploid-decay-masking",
+      "type": "numeric",
+      "prompt": "A synthetic line contains 98% euploid cells (f_eu,0 = 0.98) and 2% aneuploid cells (f_0 = 0.02) with differential growth advantage delta_r = 0.090 /day. Calculate the remaining euploid fraction 1 - f(30.0 d) at day 30. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.7670664650102293,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute f(30) from the logistic sweep equation and subtract from 1.",
+        "solution": "f(30) = 0.2329, so euploid fraction is 0.7671.",
+        "lesson_ids": [
+          "stem-cell-biology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-15:artifact-audit-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic culture mixes 50% Subclone A [fate (0.80, 0.20, 0.00, 0.00)] and 50% Subclone B [fate (0.20, 0.30, 0.50, 0.00)], yielding bulk distribution (0.50, 0.25, 0.25, 0.00). Evaluate the entropy decomposition as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "stem-cell-biology-15-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "h_bulk",
+          "type": "numeric",
+          "prompt": "Bulk entropy H(p_bar) in bits.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "h_mean",
+          "type": "numeric",
+          "prompt": "Weighted mean single-clone entropy 0.5*H_A + 0.5*H_B in bits.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dh",
+          "type": "numeric",
+          "prompt": "Jensen-Shannon mixture excess Delta H_mix = H(p_bar) - mean(H_clone) in bits.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "audit",
+          "type": "single_choice",
+          "prompt": "What does a nonzero Delta H_mix prove?",
+          "options": [
+            "Subclones differ in their intrinsic lineage-fate distributions rather than representing one homogeneous pluripotent clone.",
+            "Both subclones are strictly totipotent.",
+            "No epigenetic heterogeneity exists in the culture."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "h_bulk",
+            "type": "numeric",
+            "answer": 1.5,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "h_mean",
+            "type": "numeric",
+            "answer": 1.1037016960573482,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dh",
+            "type": "numeric",
+            "answer": 0.39629830394265175,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "audit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate H(A), H(B), their average, and subtract from H(p_bar) = 1.500 bits.",
+        "solution": "H(p_bar) = 1.500 bits, mean(H_clone) = 1.1037 bits, Delta H_mix = 0.3963 bits.",
+        "lesson_ids": [
+          "stem-cell-biology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-15:synthesis-artifact-select",
+      "type": "multiple_select",
+      "prompt": "Select every mechanism by which a synthetic stem-cell line can mimic healthy pluripotency in bulk assays despite underlying failure.",
+      "options": [
+        "Pooling distinct lineage-restricted subclones inflates bulk Shannon entropy above single-clone potency.",
+        "An expanding aneuploid subclone (delta_r > 0) can sustain bulk colony growth even while the euploid stem fraction decays.",
+        "Residual somatic CpG methylation or XaXe X-erosion can coexist with bulk OCT4/SOX2 marker positivity.",
+        "Higher Jensen-Shannon mixture excess Delta H_mix proves that every individual clone is more pluripotent."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "stem-cell-biology-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Identify true illusion mechanisms and reject the inverted interpretation of Delta H_mix.",
+        "solution": "Mixture pooling, aneuploid masking, and epigenetic arrest create bulk illusions; Delta H_mix measures inter-clonal divergence, not higher single-cell potency.",
+        "lesson_ids": [
+          "stem-cell-biology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-15:correlated-assay-trap",
+      "type": "single_choice",
+      "prompt": "When auditing a candidate pluripotent line, why is pairing an OCT4 mRNA qPCR test with an OCT4 immunofluorescence test insufficient as an orthogonal confirmation?",
+      "options": [
+        "Both readouts probe the same transcriptional/protein axis and share common false-positive modes such as partial reprogramming.",
+        "qPCR and immunofluorescence always produce negative correlation.",
+        "Neither assay can detect OCT4 in diploid cells.",
+        "Conditional independence only fails when PPV exceeds 0.99."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall what conditional independence requires in Bayesian assay chaining.",
+        "solution": "Correlated readouts of the same factor share failure modes, so their likelihood ratios do not multiply independently.",
+        "lesson_ids": [
+          "stem-cell-biology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-15:r4-boundary-check",
+      "type": "single_choice",
+      "prompt": "Which boundary strictly governs all quantitative models, datasets, and project audits in this Stem Cell Biology package?",
+      "options": [
+        "All models are unreviewed, formative-only synthetic abstractions excluding human dosing, clinical trials, regulatory approval, commercialization, and wet-lab recipes.",
+        "Passing the project thresholds certifies a line for clinical cell-therapy trials.",
+        "The models prescribe GMP manufacturing release criteria.",
+        "The course substitutes for FDA/EMA regulatory qualification."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "stem-cell-biology-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Review the R4 non-clinical, non-operational boundaries.",
+        "solution": "This package strictly excludes dosing, clinical trials, regulatory pathways, commercialization, and wet-lab recipes.",
+        "lesson_ids": [
+          "stem-cell-biology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}

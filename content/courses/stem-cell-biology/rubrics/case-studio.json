@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "stem-cell-biology",
+  "cases": [
+    {
+      "id": "stem-cell-biology:case",
+      "prompt": "A synthetic stem-cell line displays strong OCT4/SOX2 bulk expression and bulk lineage entropy H = 1.58 bits across three germ-layer markers, while an aneuploid subclone expands at differential rate delta_r = 0.08 /day from f0 = 0.02. Explain why bulk markers and bulk entropy cannot distinguish true pluripotency from a heterogeneous mixture or selective sweep, and propose two orthogonal verification steps without clinical or wet-lab protocol claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "stem-cell-biology-15-objective-1",
+        "stem-cell-biology-15-objective-2",
+        "stem-cell-biology-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "stem-cell-biology-case-criterion-1",
+          "criterion": "Applies Shannon entropy concavity to distinguish bulk lineage diversity from single-clone multipotency (Jensen-Shannon excess).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "stem-cell-biology-case-criterion-2",
+          "criterion": "Explains how logistic selective sweep takeover masks euploid self-renewal decay and proposes clonal barcoding plus orthogonal functional assays.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "stem-cell-biology-case-criterion-3",
+          "criterion": "Keeps interpretation strictly bounded to synthetic mathematical models without clinical, dosing, regulatory, or wet-lab recipe claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "stem-cell-biology:project-m1-entropy",
+      "prompt": "Lineage and potency audit project milestone 1 (suggested week 13). Compute Shannon lineage-state entropy H and effective lineage dimensionality K_eff = 2^H for candidates P_A, P_B, P_C, and P_D in assessment-specs/lineage-potency-candidates.csv and evaluate against H >= 1.75 bits (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "stem-cell-biology-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed H = -sum(p_i log2 p_i) and K_eff = 2^H for all four project candidates without reusing rehearsal values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I checked which candidate fails the H >= 1.75 bits potency breadth threshold.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted that bulk entropy cannot distinguish single-clone multipotency from clonal mixtures.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "stem-cell-biology:project-m2-branching",
+      "prompt": "Lineage and potency audit project milestone 2 (suggested week 13). Compute Markov single-founder extinction probability P_ext = min(1, q_diff / p_self) for P_A..P_D and explain why P_C exhibits certain single-founder extinction (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "stem-cell-biology-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I evaluated P_ext = min(1, q_diff / p_self) accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I explained why p_self < q_diff places P_C in the subcritical regime with P_ext = 1.00.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I verified which candidates meet P_ext <= 0.70.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "stem-cell-biology:project-m3-epigenetics-drift",
+      "prompt": "Lineage and potency audit project milestone 3 (suggested week 13). Calculate passive CpG methylation retention M_ret = f_m^n and 1D neutral-drift conditional mean fixation time tau_fix = (N_eff^2 - 1)/(6 * lambda_rep) for P_A..P_D (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "stem-cell-biology-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed M_ret = f_m^n to four decimal places for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I computed tau_fix in days using (N_eff^2 - 1)/(6 * lambda_rep) and checked tau_fix >= 60.0 d.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted the quadratic N_eff^2 dependence driving fast monoclonal drift in smaller niches.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "stem-cell-biology:project-m4-sweep-screening",
+      "prompt": "Lineage and potency audit project milestone 4 (suggested week 14). Compute logistic aneuploid sweep fraction f(30 d) for P_A..P_D, apply all five screening thresholds jointly, and name every passing candidate and every rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "stem-cell-biology-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I evaluated f(30 d) = 1 / (1 + ((1 - f0)/f0) * exp(-delta_r * t)) for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_A and P_D as passing all five thresholds and named the single binding failure for P_B (f = 0.2342 > 0.10) plus all five failures for P_C.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I checked my arithmetic workflow on the separate rehearsal set first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "stem-cell-biology:project-m5-limits-scope",
+      "prompt": "Lineage and potency audit project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an orthogonal non-operational check for each, and separate algebraic selection from clinical, regulatory, or wet-lab claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "stem-cell-biology-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., zero de novo methylation, constant branching rates, neutral ring fitness, density-independent delta_r).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational analytical or clonal-resolution checks to test those assumptions.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic model screening from clinical, dosing, regulatory, or wet-lab protocol claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

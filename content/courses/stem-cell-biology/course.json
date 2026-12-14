@@ -1,0 +1,1627 @@
+{
+  "schema_version": "1.0",
+  "id": "stem-cell-biology",
+  "title": "Stem Cell Biology",
+  "description": "Quantitative stem-cell biology connecting potency states and Shannon lineage entropy, Markov self-renewal branching, bistable pluripotency gene-regulatory ODEs, epigenetic chromatin memory, naive/primed signaling flux, reprogramming kinetics, hematopoietic and intestinal crypt niche drift, YAP/TAZ mechanosensing, organoid reaction-diffusion patterning, single-cell RNA velocity, CRISPR barcoding, aneuploid selective sweeps, and functional identity verification across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Life sciences",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Stem Cell Biology course package across 14 proposed weeks (16 modules/lessons, 96 practice items, 64 retrieval cards, 1 synthetic clonal-kinetics CSV virtual lab, 1 optional lineage-potency audit project guide with rehearsal CSV and candidate CSV, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "cell-biology",
+      "molecular-biology",
+      "developmental-biology"
+    ],
+    "recommended_course_ids": [
+      "genetics"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Cellular organelles, cell-cycle regulation, and signaling pathways",
+      "Nucleic acid transcription, gene-regulatory networks, and chromatin organization",
+      "Foundational embryonic germ layers, morphogen patterning, and Mendelian/clonal genetics"
+    ],
+    "statement": "Recommended sequence: Foundations of Cell and Molecular Biology; Molecular Biology; Developmental Biology; Genetics & Genomics (recommended). These project-planned dependencies do not establish any university's admission or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "stem-cell-biology-outcome-1",
+      "description": "Quantify stem-cell potency hierarchies, Shannon lineage-state entropy, mixture artifacts, and Markov self-renewal/differentiation branching thresholds across synthetic clonal ensembles.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "stem-cell-biology-outcome-2",
+      "description": "Model pluripotency gene-regulatory network bistability, Waddington quasi-potential barriers, bivalent chromatin poising, and CpG maintenance methylation memory decay.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "stem-cell-biology-outcome-3",
+      "description": "Analyze naive versus primed pluripotency pathway flux (LIF/STAT3 and 2i GSK3/MEK attenuation) and stochastic versus competing-risks iPSC reprogramming kinetics.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "stem-cell-biology-outcome-4",
+      "description": "Evaluate adult tissue stem-cell niches including hematopoietic transit-amplifying scaling, intestinal crypt Wnt/Notch gradients, 1D neutral clonal drift, and YAP/TAZ stiffness mechanosensing.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "stem-cell-biology-outcome-5",
+      "description": "Reconcile organoid reaction-diffusion patterning, spliced/unspliced RNA velocity ODEs, CRISPR barcode collision bounds, and synthetic clonal kinetics traces while preserving unrecorded channels.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "stem-cell-biology-outcome-6",
+      "description": "Audit passage-dependent mutation accumulation, logistic selective sweeps, Bayesian functional identity verification, and multi-criteria potency-vs-artifact models under strict non-clinical, non-operational boundaries.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "stem-cell-biology-1-objective-1",
+      "description": "Distinguish totipotent, pluripotent, multipotent, and unipotent states using clonal fate potential rather than static surface markers.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-1"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-1-objective-2",
+      "description": "Compute Shannon lineage-state entropy H, effective lineage dimensionality 2^H, and normalized evenness J from synthetic progeny distributions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-1"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-1-objective-3",
+      "description": "Separate single-clone multipotency from heterogeneous population mixtures using entropy concavity and Jensen-Shannon excess.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-1"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-2-objective-1",
+      "description": "Calculate mean stem-cell offspring per division mu = 2p + r and single-division variance sigma^2 from p, r, and q.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-1"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-2-objective-2",
+      "description": "Identify subcritical, homeostatic critical, and supercritical branching regimes from the proliferation margin p - q.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-1"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-2-objective-3",
+      "description": "Compute single-founder and multi-founder clonal extinction probabilities pi_ext = min(1, q/p) and progenitor export flux.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-1"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-3-objective-1",
+      "description": "Determine saddle-node bistability thresholds and unstable separatrix roots for cooperative OCT4-SOX2-NANOG auto-activation ODEs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-3-objective-2",
+      "description": "Evaluate pitchfork bifurcation stability in symmetric mutual cross-repression toggle switches.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-3-objective-3",
+      "description": "Compute 1D Waddington quasi-potential barrier heights separating pluripotent and differentiated attractors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-4-objective-1",
+      "description": "Relate bivalent H3K4me3/H3K27me3 chromatin poising to branching activation probability and resolution timescales.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-4-objective-2",
+      "description": "Compute mitotic CpG methylation retention M(n) under pure passive dilution and combined maintenance/de novo Markov recurrence.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-4-objective-3",
+      "description": "Distinguish naive XaXa, primed XaXi, and X-chromosome erosion XaXe states in epigenetic memory audits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-5-objective-1",
+      "description": "Contrast naive ground-state and primed epiblast-like pluripotency across signaling, chromatin, and clonogenic dimensions.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-5-objective-2",
+      "description": "Compute steady-state ERK, beta-catenin, and naive NANOG-module abundances under LIF/STAT3 and 2i pathway attenuation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-5-objective-3",
+      "description": "Explain why combined MEK and GSK3beta attenuation multiplicatively stabilizes naive pluripotency relative to single-pathway shifts.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-6-objective-1",
+      "description": "Compare stochastic multi-step Erlang reprogramming trajectories against deterministic elite-progenitor kinetics.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-6-objective-2",
+      "description": "Compute asymptotic reprogramming yield F_inf and time-dependent cumulative conversion under competing senescence roadblocks.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-6-objective-3",
+      "description": "Calculate division-coupled chromatin dilution probabilities across proliferating somatic lineages.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-7-objective-1",
+      "description": "Compute quiescent G0 fraction f_Q* and pool-averaged effective division rate from reversible LT-HSC switching kinetics.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-7-objective-2",
+      "description": "Calculate mature blood output flux from LT-HSC turnover and exponential 2^m transit-amplifying divisions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-7-objective-3",
+      "description": "Distinguish peripheral transit-amplifying expansion from true bone-marrow LT-HSC clonal competition.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-8-objective-1",
+      "description": "Calculate 1D niche Wnt decay length lambda_W and threshold spatial depth x_niche from diffusivity and uptake rate.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-8-objective-2",
+      "description": "Explain Notch-Delta lateral inhibition pitchfork symmetry breaking between secretory and absorptive/stem neighbors.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-8-objective-3",
+      "description": "Compute 1D neutral-drift monoclonal fixation probability 1/N_eff and conditional mean fixation time (N_eff^2 - 1)/(6 lambda_rep).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-9-objective-1",
+      "description": "Compute series molecular-clutch traction stress sigma_trac(E) across compliant and clutch-saturated stiffness regimes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-9-objective-2",
+      "description": "Calculate steady-state nuclear-to-cytoplasmic YAP/TAZ ratio R_N/C and nuclear fraction f_nuc across matrix moduli.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-9-objective-3",
+      "description": "Identify viscoelastic stress relaxation and mechanical memory limits omitted by purely elastic modulus models.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-10-objective-1",
+      "description": "Evaluate morphogen penetration length lambda, Thiele modulus R/lambda, and French-flag boundary error scaling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-5"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-10-objective-2",
+      "description": "Determine activator-inhibitor Turing instability wavelength bounds Lambda_T relative to organoid aggregate diameter.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-5"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-10-objective-3",
+      "description": "Distinguish exogenous directed-differentiation forcing from autonomous endogenous symmetry breaking.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-5"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-11-objective-1",
+      "description": "Explain why static scRNA-seq manifolds and nonlinear embeddings lack intrinsic developmental directionality.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-5"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-11-objective-2",
+      "description": "Calculate instantaneous RNA velocity v = beta*u - gamma*s and distinguish transcriptional induction from repression.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-5"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-11-objective-3",
+      "description": "Compute single-site and multi-site CRISPR scar homoplasy collision probabilities under skewed MMEJ outcomes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-5"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-12-objective-1",
+      "description": "Recompute Markov branching mean offspring, variance, and extinction probability across synthetic trace records SC01-SC06.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-5"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-12-objective-2",
+      "description": "Calculate 1D neutral-drift fixation probability and conditional mean fixation time across synthetic niche records.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-5"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-12-objective-3",
+      "description": "Reconcile calculated RNA velocity against reported values to flag SC04 mismatch while preserving blank unknown SC05.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-5"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-13-objective-1",
+      "description": "Compute linear passage-dependent neutral mutation accumulation M(P) = M0 + mu * d_div * P.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-13-objective-2",
+      "description": "Calculate logistic selective-sweep mutant fractions f(t) and 50%-takeover times t_50 from differential growth rate delta_r.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-13-objective-3",
+      "description": "Distinguish deterministic selective sweeps from random clonal-bottleneck allele fixation without clinical or GMP claims.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-project-guide-objective-1",
+      "description": "Evaluate Shannon lineage entropy and Markov branching extinction probability across synthetic rehearsal and project candidates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-project-guide-objective-2",
+      "description": "Compute CpG methylation retention, neutral-drift fixation time, and logistic sweep fraction against multi-criteria screening thresholds.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-project-guide-objective-3",
+      "description": "State idealizing model assumptions and strictly separate algebraic candidate screening from wet-lab or clinical claims.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-14-objective-1",
+      "description": "Rank trilineage/organoid, teratoma, diploid chimerism, and tetraploid complementation assays by functional stringency.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-14-objective-2",
+      "description": "Apply Bayes' rule and positive likelihood ratios LR_+ to compute single-stage and sequential assay PPV.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-14-objective-3",
+      "description": "Explain why correlated marker panels fail conditional independence and inflate false-positive stemness claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-15-objective-1",
+      "description": "Decompose bulk lineage entropy into single-clone entropy plus Jensen-Shannon mixture excess across multi-clone cultures.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-15-objective-2",
+      "description": "Reconcile bulk expansion with euploid self-renewal decay under concurrent aneuploid selective sweeps.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "stem-cell-biology-15-objective-3",
+      "description": "Enforce non-clinical, non-dosing, non-regulatory, and non-recipe scope boundaries when auditing synthetic stem-cell models.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "stem-cell-biology-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Potency states, Shannon lineage-state entropy & functional potency criteria",
+        "lesson_ids": [
+          "stem-cell-biology-1"
+        ],
+        "assessment_ids": [
+          "stem-cell-biology-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Self-renewal vs. differentiation Markov branching processes & critical thresholds",
+        "lesson_ids": [
+          "stem-cell-biology-2"
+        ],
+        "assessment_ids": [
+          "stem-cell-biology-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Pluripotency gene-regulatory networks: bistable feedback ODEs & Waddington landscapes",
+        "lesson_ids": [
+          "stem-cell-biology-3"
+        ],
+        "assessment_ids": [
+          "stem-cell-biology-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Epigenetic plasticity & chromatin memory: bivalent domains, methylation fidelity & X-state",
+        "lesson_ids": [
+          "stem-cell-biology-4"
+        ],
+        "assessment_ids": [
+          "stem-cell-biology-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Embryonic stem-cell states: naive vs. primed pluripotency & LIF/2i pathway flux",
+        "lesson_ids": [
+          "stem-cell-biology-5"
+        ],
+        "assessment_ids": [
+          "stem-cell-biology-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Induced pluripotent stem cells: reprogramming kinetics & roadblock dynamics",
+        "lesson_ids": [
+          "stem-cell-biology-6"
+        ],
+        "assessment_ids": [
+          "stem-cell-biology-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Hematopoietic stem-cell hierarchy: quiescent LT-HSCs, transit amplification & clonal competition",
+        "lesson_ids": [
+          "stem-cell-biology-7"
+        ],
+        "assessment_ids": [
+          "stem-cell-biology-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Epithelial & intestinal crypt niches: Wnt/Notch signaling & neutral clonal drift",
+        "lesson_ids": [
+          "stem-cell-biology-8"
+        ],
+        "assessment_ids": [
+          "stem-cell-biology-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Neural & mesenchymal stem-cell mechanosensing: stiffness scaling & YAP/TAZ partitioning",
+        "lesson_ids": [
+          "stem-cell-biology-9"
+        ],
+        "assessment_ids": [
+          "stem-cell-biology-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Directed differentiation & organoid self-organization: morphogen scaling & Turing patterning",
+        "lesson_ids": [
+          "stem-cell-biology-10"
+        ],
+        "assessment_ids": [
+          "stem-cell-biology-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Single-cell transcriptomics, RNA velocity ODEs & CRISPR lineage barcoding",
+        "lesson_ids": [
+          "stem-cell-biology-11"
+        ],
+        "assessment_ids": [
+          "stem-cell-biology-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Virtual lab: branching probability, neutral-drift fixation & RNA velocity reconciliation",
+        "lesson_ids": [
+          "stem-cell-biology-12"
+        ],
+        "assessment_ids": [
+          "stem-cell-biology-12-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Genomic stability, selective sweeps & lineage-potency audit project guide",
+        "lesson_ids": [
+          "stem-cell-biology-13",
+          "stem-cell-biology-project-guide"
+        ],
+        "assessment_ids": [
+          "stem-cell-biology-13-practice",
+          "stem-cell-biology-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Functional identity verification & potency-vs-artifact synthesis",
+        "lesson_ids": [
+          "stem-cell-biology-14",
+          "stem-cell-biology-15"
+        ],
+        "assessment_ids": [
+          "stem-cell-biology-14-practice",
+          "stem-cell-biology-15-practice",
+          "stem-cell-biology-integrative-project",
+          "stem-cell-biology-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured; proposed 14-week partial scope awaiting learner timing and subject-matter review."
+  },
+  "modules": [
+    {
+      "id": "stem-cell-biology-module-1",
+      "title": "Potency States, Shannon Lineage Entropy, and Functional Potency Criteria",
+      "source_ids": [
+        "stemcell-mit-ocw-7-016-syllabus",
+        "stemcell-nih-stem-cell-basics",
+        "stemcell-openstax-bio2e-ch43"
+      ],
+      "lessons": [
+        {
+          "id": "stem-cell-biology-1",
+          "title": "Potency States, Shannon Lineage Entropy, and Functional Potency Criteria",
+          "reading": "modules/01-potency-states-lineage-entropy.md",
+          "objectives": [
+            "stem-cell-biology-1-objective-1",
+            "stem-cell-biology-1-objective-2",
+            "stem-cell-biology-1-objective-3"
+          ],
+          "worked_example": "Synthetic clone SynthClone-1A with four-state fate distribution (0.32, 0.34, 0.34, 0.00) yields Shannon entropy H = 1.5844 bits, effective dimensionality 2^H = 2.999 lineages, and evenness J = 0.7922. Conversely, a 60:40 mixture of unipotent ectoderm and mesoderm clones yields zero mean single-clone entropy yet apparent bulk entropy 0.9710 bits.",
+          "question_ids": [
+            "stem-cell-biology-1:shannon-entropy",
+            "stem-cell-biology-1:effective-lineages",
+            "stem-cell-biology-1:mixture-concavity-table",
+            "stem-cell-biology-1:potency-hierarchy-select",
+            "stem-cell-biology-1:evenness-index",
+            "stem-cell-biology-1:finite-clone-bias"
+          ],
+          "card_ids": [
+            "stem-cell-biology-1-card-1",
+            "stem-cell-biology-1-card-2",
+            "stem-cell-biology-1-card-3",
+            "stem-cell-biology-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stem-cell-biology-module-2",
+      "title": "Self-Renewal vs. Differentiation: Markov Branching Processes and Critical Thresholds",
+      "source_ids": [
+        "stemcell-mit-ocw-7-016-syllabus",
+        "stemcell-mit-ocw-7-06x-landing"
+      ],
+      "lessons": [
+        {
+          "id": "stem-cell-biology-2",
+          "title": "Self-Renewal vs. Differentiation: Markov Branching Processes and Critical Thresholds",
+          "reading": "modules/02-markov-branching-self-renewal.md",
+          "objectives": [
+            "stem-cell-biology-2-objective-1",
+            "stem-cell-biology-2-objective-2",
+            "stem-cell-biology-2-objective-3"
+          ],
+          "worked_example": "Synthetic clone SynthBranch-2A (p = 0.36, r = 0.40, q = 0.24, division rate 0.50 /day) has mean offspring mu = 1.12, single-division variance 0.5856, single-founder extinction probability 0.24/0.36 = 0.6667, and differentiated export flux 0.440 /day per stem cell, whereas balanced stochastic clone SynthBranch-2B (p = q = 0.25) faces eventual extinction pi_ext = 1.00.",
+          "question_ids": [
+            "stem-cell-biology-2:extinction-prob",
+            "stem-cell-biology-2:branch-variance",
+            "stem-cell-biology-2:branching-table",
+            "stem-cell-biology-2:branching-properties",
+            "stem-cell-biology-2:critical-survival-decay",
+            "stem-cell-biology-2:doubling-time"
+          ],
+          "card_ids": [
+            "stem-cell-biology-2-card-1",
+            "stem-cell-biology-2-card-2",
+            "stem-cell-biology-2-card-3",
+            "stem-cell-biology-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stem-cell-biology-module-3",
+      "title": "Pluripotency Gene-Regulatory Networks: Bistable Feedback ODEs and Waddington Landscapes",
+      "source_ids": [
+        "stemcell-mit-ocw-20-320-syllabus",
+        "stemcell-openstax-bio2e-ch16"
+      ],
+      "lessons": [
+        {
+          "id": "stem-cell-biology-3",
+          "title": "Pluripotency Gene-Regulatory Networks: Bistable Feedback ODEs and Waddington Landscapes",
+          "reading": "modules/03-pluripotency-grn-waddington.md",
+          "objectives": [
+            "stem-cell-biology-3-objective-1",
+            "stem-cell-biology-3-objective-2",
+            "stem-cell-biology-3-objective-3"
+          ],
+          "worked_example": "In synthetic circuit SynthGRN-3A (n = 2, degradation rate gamma = 0.40 /h, synthesis alpha = 1.00 /h, dimensionless gain a = 2.50 > 2.00), positive equilibria sit at x_-* = 0.500 (unstable threshold) and x_+* = 2.000 (pluripotent attractor), separated by normalized Waddington barrier Delta U / gamma = 0.26625.",
+          "question_ids": [
+            "stem-cell-biology-3:saddle-attractor",
+            "stem-cell-biology-3:waddington-barrier",
+            "stem-cell-biology-3:toggle-bifurcation-table",
+            "stem-cell-biology-3:grn-bistability-select",
+            "stem-cell-biology-3:collapse-below-ac",
+            "stem-cell-biology-3:kramers-escape-scaling"
+          ],
+          "card_ids": [
+            "stem-cell-biology-3-card-1",
+            "stem-cell-biology-3-card-2",
+            "stem-cell-biology-3-card-3",
+            "stem-cell-biology-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stem-cell-biology-module-4",
+      "title": "Epigenetic Plasticity and Chromatin Memory: Bivalent Domains, Methylation Fidelity, and X-State",
+      "source_ids": [
+        "stemcell-mit-ocw-7-06x-landing",
+        "stemcell-openstax-bio2e-ch16"
+      ],
+      "lessons": [
+        {
+          "id": "stem-cell-biology-4",
+          "title": "Epigenetic Plasticity and Chromatin Memory: Bivalent Domains, Methylation Fidelity, and X-State",
+          "reading": "modules/04-epigenetic-plasticity-chromatin-memory.md",
+          "objectives": [
+            "stem-cell-biology-4-objective-1",
+            "stem-cell-biology-4-objective-2",
+            "stem-cell-biology-4-objective-3"
+          ],
+          "worked_example": "Synthetic locus SynthEpi-4A starting at M0 = 0.950 with maintenance fidelity fm = 0.960 and de novo rate fd = 0.010 converges toward steady state M_inf = 0.200, retaining M_20 = 0.4689 after 20 cell divisions (compared with 0.4199 under pure passive loss), illustrating residual somatic epigenetic memory.",
+          "question_ids": [
+            "stem-cell-biology-4:meth-steady-state",
+            "stem-cell-biology-4:meth-after-n-divs",
+            "stem-cell-biology-4:bivalent-methylation-table",
+            "stem-cell-biology-4:epigenetic-plasticity-select",
+            "stem-cell-biology-4:passive-vs-active-erasure",
+            "stem-cell-biology-4:epigenetic-memory-cause"
+          ],
+          "card_ids": [
+            "stem-cell-biology-4-card-1",
+            "stem-cell-biology-4-card-2",
+            "stem-cell-biology-4-card-3",
+            "stem-cell-biology-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stem-cell-biology-module-5",
+      "title": "Embryonic Stem-Cell States: Naive vs. Primed Pluripotency and LIF/2i Pathway Flux",
+      "source_ids": [
+        "stemcell-mit-ocw-20-320-syllabus",
+        "stemcell-nih-stem-cell-basics",
+        "stemcell-openstax-bio2e-ch16"
+      ],
+      "lessons": [
+        {
+          "id": "stem-cell-biology-5",
+          "title": "Embryonic Stem-Cell States: Naive vs. Primed Pluripotency and LIF/2i Pathway Flux",
+          "reading": "modules/05-esc-states-lif-2i-flux.md",
+          "objectives": [
+            "stem-cell-biology-5-objective-1",
+            "stem-cell-biology-5-objective-2",
+            "stem-cell-biology-5-objective-3"
+          ],
+          "worked_example": "In synthetic signaling model SynthESC-5A, baseline LIF-only state gives active ERK Ep* = 0.800, beta-catenin = 1.000, and naive module N* = 1.500. Applying dual 2i-modeled pathway attenuation (i_MEK = 0.90, i_GSK = 0.80) drops Ep* to 0.2857, raises beta-catenin to 3.000, and boosts N* nearly threefold to 4.391.",
+          "question_ids": [
+            "stem-cell-biology-5:naive-n-star",
+            "stem-cell-biology-5:erk-attenuation",
+            "stem-cell-biology-5:lif-2i-comparison-table",
+            "stem-cell-biology-5:naive-vs-primed-select",
+            "stem-cell-biology-5:tcf3-role",
+            "stem-cell-biology-5:primed-state-signature"
+          ],
+          "card_ids": [
+            "stem-cell-biology-5-card-1",
+            "stem-cell-biology-5-card-2",
+            "stem-cell-biology-5-card-3",
+            "stem-cell-biology-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stem-cell-biology-module-6",
+      "title": "Induced Pluripotent Stem Cells: Reprogramming Kinetics and Roadblock Dynamics",
+      "source_ids": [
+        "stemcell-mit-ocw-20-320-syllabus",
+        "stemcell-nih-stem-cell-basics",
+        "stemcell-openstax-bio2e-ch16"
+      ],
+      "lessons": [
+        {
+          "id": "stem-cell-biology-6",
+          "title": "Induced Pluripotent Stem Cells: Reprogramming Kinetics and Roadblock Dynamics",
+          "reading": "modules/06-ipsc-reprogramming-kinetics.md",
+          "objectives": [
+            "stem-cell-biology-6-objective-1",
+            "stem-cell-biology-6-objective-2",
+            "stem-cell-biology-6-objective-3"
+          ],
+          "worked_example": "In synthetic model SynthIPSC-6A with productive rate k_rep = 0.015 /day and competing p53-senescence rate k_sen = 0.135 /day, total exit hazard is 0.150 /day, asymptotic yield saturates at F_inf = 0.100, and day-20 conversion is 0.09502; cutting k_sen by 60% lifts F_inf to 0.2174 without changing k_rep.",
+          "question_ids": [
+            "stem-cell-biology-6:competing-conversion",
+            "stem-cell-biology-6:division-dilution-ipsc",
+            "stem-cell-biology-6:roadblock-attenuation-table",
+            "stem-cell-biology-6:stochastic-vs-elite-select",
+            "stem-cell-biology-6:erlang-cv",
+            "stem-cell-biology-6:division-rate-lever"
+          ],
+          "card_ids": [
+            "stem-cell-biology-6-card-1",
+            "stem-cell-biology-6-card-2",
+            "stem-cell-biology-6-card-3",
+            "stem-cell-biology-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stem-cell-biology-module-7",
+      "title": "Hematopoietic Stem-Cell Hierarchy: Quiescent LT-HSCs, Transit Amplification, and Clonal Competition",
+      "source_ids": [
+        "stemcell-mit-ocw-7-06x-landing",
+        "stemcell-mit-ocw-2-787j-syllabus",
+        "stemcell-nih-stem-cell-basics"
+      ],
+      "lessons": [
+        {
+          "id": "stem-cell-biology-7",
+          "title": "Hematopoietic Stem-Cell Hierarchy: Quiescent LT-HSCs, Transit Amplification, and Clonal Competition",
+          "reading": "modules/07-hematopoietic-hierarchy-clonal-amplification.md",
+          "objectives": [
+            "stem-cell-biology-7-objective-1",
+            "stem-cell-biology-7-objective-2",
+            "stem-cell-biology-7-objective-3"
+          ],
+          "worked_example": "Synthetic model SynthHSC-7A with 2,000 LT-HSCs, activation rate 0.010 /day, quiescence return 0.090 /day, active division rate 0.50 /day, and m = 10 TA divisions holds 90.0% of LT-HSCs in G0 (effective rate 0.050 /day) while generating 2,000 * 0.050 * 1,024 = 102,400 mature cells/day.",
+          "question_ids": [
+            "stem-cell-biology-7:hsc-mature-flux",
+            "stem-cell-biology-7:hsc-clonal-competition",
+            "stem-cell-biology-7:hsc-quiescence-table",
+            "stem-cell-biology-7:hsc-hierarchy-select",
+            "stem-cell-biology-7:ta-leverage",
+            "stem-cell-biology-7:quiescence-dwell"
+          ],
+          "card_ids": [
+            "stem-cell-biology-7-card-1",
+            "stem-cell-biology-7-card-2",
+            "stem-cell-biology-7-card-3",
+            "stem-cell-biology-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stem-cell-biology-module-8",
+      "title": "Epithelial and Intestinal Crypt Niches: Wnt/Notch Signaling and Neutral Clonal Drift",
+      "source_ids": [
+        "stemcell-mit-ocw-20-430j-syllabus",
+        "stemcell-mit-ocw-2-787j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "stem-cell-biology-8",
+          "title": "Epithelial and Intestinal Crypt Niches: Wnt/Notch Signaling and Neutral Clonal Drift",
+          "reading": "modules/08-epithelial-crypt-niches-neutral-drift.md",
+          "objectives": [
+            "stem-cell-biology-8-objective-1",
+            "stem-cell-biology-8-objective-2",
+            "stem-cell-biology-8-objective-3"
+          ],
+          "worked_example": "Synthetic crypt SynthCrypt-8A with Wnt diffusivity 12.0 um^2/h and clearance 0.030 /h has decay length 20.0 um and threshold depth 32.19 um (for W0/W_crit = 5). With N_eff = 14 ring stem cells and symmetric replacement rate 0.25 /day, single-cell fixation probability is 1/14 = 0.07143 and conditional mean fixation time is (196 - 1)/1.50 = 130.0 days.",
+          "question_ids": [
+            "stem-cell-biology-8:neutral-fixation-time",
+            "stem-cell-biology-8:wnt-niche-depth",
+            "stem-cell-biology-8:crypt-drift-table",
+            "stem-cell-biology-8:crypt-niche-select",
+            "stem-cell-biology-8:notch-delta-output",
+            "stem-cell-biology-8:multi-founder-fixation"
+          ],
+          "card_ids": [
+            "stem-cell-biology-8-card-1",
+            "stem-cell-biology-8-card-2",
+            "stem-cell-biology-8-card-3",
+            "stem-cell-biology-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stem-cell-biology-module-9",
+      "title": "Neural and Mesenchymal Stem-Cell Mechanosensing: Stiffness Scaling and YAP/TAZ Partitioning",
+      "source_ids": [
+        "stemcell-mit-ocw-7-06x-landing",
+        "stemcell-mit-ocw-20-430j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "stem-cell-biology-9",
+          "title": "Neural and Mesenchymal Stem-Cell Mechanosensing: Stiffness Scaling and YAP/TAZ Partitioning",
+          "reading": "modules/09-neural-msc-mechanosensing-yap-taz.md",
+          "objectives": [
+            "stem-cell-biology-9-objective-1",
+            "stem-cell-biology-9-objective-2",
+            "stem-cell-biology-9-objective-3"
+          ],
+          "worked_example": "Synthetic MSC model SynthMech-9A (sigma_max = 6.00 kPa, E_1/2 = 10.0 kPa, R0 = 0.40, Delta R = 3.60, Ec = 15.0 kPa, n = 2) yields traction stress 0.5455 kPa and nuclear YAP fraction 0.2937 on soft 1.00 kPa matrix, jumping to traction 4.500 kPa and nuclear fraction 0.7664 on stiff 30.0 kPa matrix.",
+          "question_ids": [
+            "stem-cell-biology-9:yap-nc-ratio",
+            "stem-cell-biology-9:clutch-traction",
+            "stem-cell-biology-9:mechano-table",
+            "stem-cell-biology-9:mechanosensing-select",
+            "stem-cell-biology-9:lineage-stiffness-match",
+            "stem-cell-biology-9:series-spring-limit"
+          ],
+          "card_ids": [
+            "stem-cell-biology-9-card-1",
+            "stem-cell-biology-9-card-2",
+            "stem-cell-biology-9-card-3",
+            "stem-cell-biology-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stem-cell-biology-module-10",
+      "title": "Directed Differentiation and Organoid Self-Organization: Morphogen Scaling and Turing Patterning",
+      "source_ids": [
+        "stemcell-mit-ocw-20-430j-syllabus",
+        "stemcell-mit-ocw-2-787j-syllabus",
+        "stemcell-openstax-bio2e-ch43"
+      ],
+      "lessons": [
+        {
+          "id": "stem-cell-biology-10",
+          "title": "Directed Differentiation and Organoid Self-Organization: Morphogen Scaling and Turing Patterning",
+          "reading": "modules/10-directed-differentiation-organoid-patterning.md",
+          "objectives": [
+            "stem-cell-biology-10-objective-1",
+            "stem-cell-biology-10-objective-2",
+            "stem-cell-biology-10-objective-3"
+          ],
+          "worked_example": "Synthetic organoid SynthOrg-10A (radius 180.0 um, D = 36.0 um^2/h, k = 0.040 /h, C0 = 80.0 nM, C_theta = 10.0 nM) gives decay length 30.0 um, Thiele modulus 6.00, and boundary depth 62.38 um. An activator-inhibitor pair (D_A = 4.0, D_I = 100.0 um^2/h, det J = 0.025 /h^2) produces Turing wavelength 70.67 um, permitting multi-domain patterning across the 360 um diameter.",
+          "question_ids": [
+            "stem-cell-biology-10:turing-wavelength",
+            "stem-cell-biology-10:thiele-modulus",
+            "stem-cell-biology-10:organoid-morphogen-table",
+            "stem-cell-biology-10:organoid-patterning-select",
+            "stem-cell-biology-10:french-flag-tradeoff",
+            "stem-cell-biology-10:turing-diffusivity-exponent"
+          ],
+          "card_ids": [
+            "stem-cell-biology-10-card-1",
+            "stem-cell-biology-10-card-2",
+            "stem-cell-biology-10-card-3",
+            "stem-cell-biology-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stem-cell-biology-module-11",
+      "title": "Single-Cell Transcriptomics, RNA Velocity ODEs, and CRISPR Lineage Barcoding",
+      "source_ids": [
+        "stemcell-mit-ocw-20-320-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "stem-cell-biology-11",
+          "title": "Single-Cell Transcriptomics, RNA Velocity ODEs, and CRISPR Lineage Barcoding",
+          "reading": "modules/11-scrnaseq-rna-velocity-crispr-barcoding.md",
+          "objectives": [
+            "stem-cell-biology-11-objective-1",
+            "stem-cell-biology-11-objective-2",
+            "stem-cell-biology-11-objective-3"
+          ],
+          "worked_example": "In synthetic model SynthSingleCell-11A (beta = 1.60 /h, gamma = 0.40 /h), cluster C1 (u = 15.0, s = 40.0) sits above steady state u_eq = 10.0 with inducing velocity +8.00 /h, whereas C2 (u = 6.0, s = 40.0) has repressing velocity -6.40 /h. Skewed CRISPR scar probabilities (0.50, 0.25, 0.15, 0.10) yield single-site collision 0.3450 and 3-site collision 0.04106.",
+          "question_ids": [
+            "stem-cell-biology-11:rna-velocity-calc",
+            "stem-cell-biology-11:crispr-collision",
+            "stem-cell-biology-11:scrna-velocity-barcoding-table",
+            "stem-cell-biology-11:manifold-velocity-select",
+            "stem-cell-biology-11:steady-state-diagonal",
+            "stem-cell-biology-11:multi-site-excision"
+          ],
+          "card_ids": [
+            "stem-cell-biology-11-card-1",
+            "stem-cell-biology-11-card-2",
+            "stem-cell-biology-11-card-3",
+            "stem-cell-biology-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stem-cell-biology-module-12",
+      "title": "Virtual Lab: Stem-Cell Branching Probability, Neutral-Drift Fixation, and RNA Velocity Reconciliation",
+      "source_ids": [
+        "stemcell-mit-ocw-2-787j-syllabus",
+        "stemcell-isscr-guidelines"
+      ],
+      "lessons": [
+        {
+          "id": "stem-cell-biology-12",
+          "title": "Virtual Lab: Stem-Cell Branching Probability, Neutral-Drift Fixation, and RNA Velocity Reconciliation",
+          "reading": "labs/stem-cell-lineage-kinetics-lab.md",
+          "objectives": [
+            "stem-cell-biology-12-objective-1",
+            "stem-cell-biology-12-objective-2",
+            "stem-cell-biology-12-objective-3"
+          ],
+          "worked_example": "In record SC01 of lineage-kinetics-traces.csv, p = 0.35, r = 0.40, and q = 0.25 give mu = 1.10 and extinction probability 0.7143; N_eff = 12 and replacement rate 0.20 /day yield P_fix = 0.08333 and tau_fix = 119.17 days; u = 18.0, s = 24.0, beta = 1.50 /h, and gamma = 0.75 /h give v = +9.00 /h matching reported velocity.",
+          "question_ids": [
+            "stem-cell-biology-12:sc03-pext",
+            "stem-cell-biology-12:sc02-tau-fix",
+            "stem-cell-biology-12:lab-reconciliation",
+            "stem-cell-biology-12:lab-bounds-select",
+            "stem-cell-biology-12:sc05-missing-rule",
+            "stem-cell-biology-12:sc06-branching-regime"
+          ],
+          "card_ids": [
+            "stem-cell-biology-12-card-1",
+            "stem-cell-biology-12-card-2",
+            "stem-cell-biology-12-card-3",
+            "stem-cell-biology-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stem-cell-biology-module-13",
+      "title": "Genomic Stability, Passage-Dependent Mutation Accumulation, and Selective Sweeps",
+      "source_ids": [
+        "stemcell-mit-ocw-2-787j-syllabus",
+        "stemcell-isscr-guidelines"
+      ],
+      "lessons": [
+        {
+          "id": "stem-cell-biology-13",
+          "title": "Genomic Stability, Passage-Dependent Mutation Accumulation, and Selective Sweeps",
+          "reading": "modules/12-genomic-stability-mutation-sweeps.md",
+          "objectives": [
+            "stem-cell-biology-13-objective-1",
+            "stem-cell-biology-13-objective-2",
+            "stem-cell-biology-13-objective-3"
+          ],
+          "worked_example": "Synthetic line SynthGenom-12A with initial aneuploid fraction f0 = 0.010 and growth advantage delta_r = 0.12 /day reaches 50% takeover at t_50 = ln(99)/0.12 = 38.29 days and f(30.0 d) = 0.2699, while neutral replication burden rises linearly from M0 = 50 to 140 SNVs/cell over 25 three-doubling passages.",
+          "question_ids": [
+            "stem-cell-biology-13:sweep-fraction-t",
+            "stem-cell-biology-13:neutral-passage-snvs",
+            "stem-cell-biology-13:sweep-takeover-table",
+            "stem-cell-biology-13:genomic-sweep-select",
+            "stem-cell-biology-13:doublings-per-passage",
+            "stem-cell-biology-13:logit-linearity"
+          ],
+          "card_ids": [
+            "stem-cell-biology-13-card-1",
+            "stem-cell-biology-13-card-2",
+            "stem-cell-biology-13-card-3",
+            "stem-cell-biology-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stem-cell-biology-module-14",
+      "title": "Lineage & Potency Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "stemcell-mit-ocw-20-430j-syllabus",
+        "stemcell-mit-ocw-2-787j-syllabus",
+        "stemcell-isscr-guidelines"
+      ],
+      "lessons": [
+        {
+          "id": "stem-cell-biology-project-guide",
+          "title": "Lineage & Potency Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/lineage-potency-audit-project-guide.md",
+          "objectives": [
+            "stem-cell-biology-project-guide-objective-1",
+            "stem-cell-biology-project-guide-objective-2",
+            "stem-cell-biology-project-guide-objective-3"
+          ],
+          "worked_example": "Separate worked candidate X (p = (0.40, 0.25, 0.20, 0.15), p_self = 0.38, q_diff = 0.19, fm = 0.990, n = 20, N_eff = 12, lambda_rep = 0.25 /day, f0 = 0.010, delta_r = 0.050 /day, t = 20 d) yields H = 1.904 bits, P_ext = 0.5000, M_ret = 0.8179, tau_fix = 95.33 days, and f(20 d) = 0.02672.",
+          "question_ids": [
+            "stem-cell-biology-project-guide:rehearsal-entropy-drift",
+            "stem-cell-biology-project-guide:rehearsal-tau-naive",
+            "stem-cell-biology-project-guide:rehearsal-full-reconcile",
+            "stem-cell-biology-project-guide:rehearsal-assumptions",
+            "stem-cell-biology-project-guide:rehearsal-rd-pext",
+            "stem-cell-biology-project-guide:rehearsal-scope-boundary"
+          ],
+          "card_ids": [
+            "stem-cell-biology-project-guide-card-1",
+            "stem-cell-biology-project-guide-card-2",
+            "stem-cell-biology-project-guide-card-3",
+            "stem-cell-biology-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stem-cell-biology-module-15",
+      "title": "Functional Identity Verification: Quantitative Assays vs. Marker-Only Fallacies",
+      "source_ids": [
+        "stemcell-mit-ocw-7-016-syllabus",
+        "stemcell-openstax-bio2e-ch43",
+        "stemcell-nih-stem-cell-basics",
+        "stemcell-isscr-guidelines"
+      ],
+      "lessons": [
+        {
+          "id": "stem-cell-biology-14",
+          "title": "Functional Identity Verification: Quantitative Assays vs. Marker-Only Fallacies",
+          "reading": "modules/13-functional-identity-verification.md",
+          "objectives": [
+            "stem-cell-biology-14-objective-1",
+            "stem-cell-biology-14-objective-2",
+            "stem-cell-biology-14-objective-3"
+          ],
+          "worked_example": "In synthetic screen SynthVerify-13A with true functional prevalence 0.080, a marker screen (Se = 0.92, Sp = 0.84, LR_+ = 5.75) yields PPV_1 = 0.3333 (two-thirds false positives). Chaining an orthogonal functional assay (Se = 0.88, Sp = 0.97, LR_+ = 29.33) updates posterior PPV_2 to 0.9362.",
+          "question_ids": [
+            "stem-cell-biology-14:bayes-ppv-marker",
+            "stem-cell-biology-14:sequential-bayes-ppv",
+            "stem-cell-biology-14:assay-bayes-table",
+            "stem-cell-biology-14:functional-hierarchy-select",
+            "stem-cell-biology-14:marker-fallacy-reason",
+            "stem-cell-biology-14:lr-interpretation"
+          ],
+          "card_ids": [
+            "stem-cell-biology-14-card-1",
+            "stem-cell-biology-14-card-2",
+            "stem-cell-biology-14-card-3",
+            "stem-cell-biology-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stem-cell-biology-module-16",
+      "title": "Case Synthesis: Separating Genuine Pluripotency from Clonal and Transcriptional Artifacts",
+      "source_ids": [
+        "stemcell-mit-ocw-7-016-syllabus",
+        "stemcell-nih-stem-cell-basics",
+        "stemcell-isscr-guidelines"
+      ],
+      "lessons": [
+        {
+          "id": "stem-cell-biology-15",
+          "title": "Case Synthesis: Separating Genuine Pluripotency from Clonal and Transcriptional Artifacts",
+          "reading": "modules/14-potency-vs-artifact-case-synthesis.md",
+          "objectives": [
+            "stem-cell-biology-15-objective-1",
+            "stem-cell-biology-15-objective-2",
+            "stem-cell-biology-15-objective-3"
+          ],
+          "worked_example": "Synthetic lines SynthLine-14X and SynthLine-14Y share identical bulk proportions (0.34, 0.33, 0.33, 0.00) and bulk entropy 1.585 bits, yet SynthLine-14X decomposes into three unipotent subpopulations (mean clone entropy 0.00 bits, 100% mixture artifact) with a 29.1% aneuploid sweep at day 30, whereas SynthLine-14Y sustains single-clone entropy 1.585 bits and orthogonal PPV 0.8333.",
+          "question_ids": [
+            "stem-cell-biology-15:jensen-shannon-excess",
+            "stem-cell-biology-15:euploid-decay-masking",
+            "stem-cell-biology-15:artifact-audit-table",
+            "stem-cell-biology-15:synthesis-artifact-select",
+            "stem-cell-biology-15:correlated-assay-trap",
+            "stem-cell-biology-15:r4-boundary-check"
+          ],
+          "card_ids": [
+            "stem-cell-biology-15-card-1",
+            "stem-cell-biology-15-card-2",
+            "stem-cell-biology-15-card-3",
+            "stem-cell-biology-15-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "stem-cell-biology-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Potency States, Shannon Lineage Entropy, and Functional Potency Criteria practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "stem-cell-biology-1-objective-2",
+        "stem-cell-biology-1-objective-3",
+        "stem-cell-biology-1-objective-1",
+        "stem-cell-biology-outcome-1"
+      ],
+      "question_ids": [
+        "stem-cell-biology-1:shannon-entropy",
+        "stem-cell-biology-1:effective-lineages",
+        "stem-cell-biology-1:mixture-concavity-table",
+        "stem-cell-biology-1:potency-hierarchy-select",
+        "stem-cell-biology-1:evenness-index",
+        "stem-cell-biology-1:finite-clone-bias"
+      ],
+      "points": 9
+    },
+    {
+      "id": "stem-cell-biology-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Self-Renewal vs. Differentiation: Markov Branching Processes and Critical Thresholds practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "stem-cell-biology-2-objective-3",
+        "stem-cell-biology-2-objective-1",
+        "stem-cell-biology-2-objective-2",
+        "stem-cell-biology-outcome-1"
+      ],
+      "question_ids": [
+        "stem-cell-biology-2:extinction-prob",
+        "stem-cell-biology-2:branch-variance",
+        "stem-cell-biology-2:branching-table",
+        "stem-cell-biology-2:branching-properties",
+        "stem-cell-biology-2:critical-survival-decay",
+        "stem-cell-biology-2:doubling-time"
+      ],
+      "points": 10
+    },
+    {
+      "id": "stem-cell-biology-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Pluripotency Gene-Regulatory Networks: Bistable Feedback ODEs and Waddington Landscapes practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "stem-cell-biology-3-objective-1",
+        "stem-cell-biology-3-objective-3",
+        "stem-cell-biology-3-objective-2",
+        "stem-cell-biology-outcome-2"
+      ],
+      "question_ids": [
+        "stem-cell-biology-3:saddle-attractor",
+        "stem-cell-biology-3:waddington-barrier",
+        "stem-cell-biology-3:toggle-bifurcation-table",
+        "stem-cell-biology-3:grn-bistability-select",
+        "stem-cell-biology-3:collapse-below-ac",
+        "stem-cell-biology-3:kramers-escape-scaling"
+      ],
+      "points": 9
+    },
+    {
+      "id": "stem-cell-biology-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Epigenetic Plasticity and Chromatin Memory: Bivalent Domains, Methylation Fidelity, and X-State practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "stem-cell-biology-4-objective-2",
+        "stem-cell-biology-4-objective-1",
+        "stem-cell-biology-4-objective-3",
+        "stem-cell-biology-outcome-2"
+      ],
+      "question_ids": [
+        "stem-cell-biology-4:meth-steady-state",
+        "stem-cell-biology-4:meth-after-n-divs",
+        "stem-cell-biology-4:bivalent-methylation-table",
+        "stem-cell-biology-4:epigenetic-plasticity-select",
+        "stem-cell-biology-4:passive-vs-active-erasure",
+        "stem-cell-biology-4:epigenetic-memory-cause"
+      ],
+      "points": 10
+    },
+    {
+      "id": "stem-cell-biology-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Embryonic Stem-Cell States: Naive vs. Primed Pluripotency and LIF/2i Pathway Flux practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "stem-cell-biology-5-objective-2",
+        "stem-cell-biology-5-objective-3",
+        "stem-cell-biology-5-objective-1",
+        "stem-cell-biology-outcome-3"
+      ],
+      "question_ids": [
+        "stem-cell-biology-5:naive-n-star",
+        "stem-cell-biology-5:erk-attenuation",
+        "stem-cell-biology-5:lif-2i-comparison-table",
+        "stem-cell-biology-5:naive-vs-primed-select",
+        "stem-cell-biology-5:tcf3-role",
+        "stem-cell-biology-5:primed-state-signature"
+      ],
+      "points": 10
+    },
+    {
+      "id": "stem-cell-biology-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Induced Pluripotent Stem Cells: Reprogramming Kinetics and Roadblock Dynamics practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "stem-cell-biology-6-objective-2",
+        "stem-cell-biology-6-objective-3",
+        "stem-cell-biology-6-objective-1",
+        "stem-cell-biology-outcome-3"
+      ],
+      "question_ids": [
+        "stem-cell-biology-6:competing-conversion",
+        "stem-cell-biology-6:division-dilution-ipsc",
+        "stem-cell-biology-6:roadblock-attenuation-table",
+        "stem-cell-biology-6:stochastic-vs-elite-select",
+        "stem-cell-biology-6:erlang-cv",
+        "stem-cell-biology-6:division-rate-lever"
+      ],
+      "points": 10
+    },
+    {
+      "id": "stem-cell-biology-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Hematopoietic Stem-Cell Hierarchy: Quiescent LT-HSCs, Transit Amplification, and Clonal Competition practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "stem-cell-biology-7-objective-2",
+        "stem-cell-biology-7-objective-3",
+        "stem-cell-biology-7-objective-1",
+        "stem-cell-biology-outcome-4"
+      ],
+      "question_ids": [
+        "stem-cell-biology-7:hsc-mature-flux",
+        "stem-cell-biology-7:hsc-clonal-competition",
+        "stem-cell-biology-7:hsc-quiescence-table",
+        "stem-cell-biology-7:hsc-hierarchy-select",
+        "stem-cell-biology-7:ta-leverage",
+        "stem-cell-biology-7:quiescence-dwell"
+      ],
+      "points": 10
+    },
+    {
+      "id": "stem-cell-biology-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Epithelial and Intestinal Crypt Niches: Wnt/Notch Signaling and Neutral Clonal Drift practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "stem-cell-biology-8-objective-3",
+        "stem-cell-biology-8-objective-1",
+        "stem-cell-biology-8-objective-2",
+        "stem-cell-biology-outcome-4"
+      ],
+      "question_ids": [
+        "stem-cell-biology-8:neutral-fixation-time",
+        "stem-cell-biology-8:wnt-niche-depth",
+        "stem-cell-biology-8:crypt-drift-table",
+        "stem-cell-biology-8:crypt-niche-select",
+        "stem-cell-biology-8:notch-delta-output",
+        "stem-cell-biology-8:multi-founder-fixation"
+      ],
+      "points": 10
+    },
+    {
+      "id": "stem-cell-biology-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Neural and Mesenchymal Stem-Cell Mechanosensing: Stiffness Scaling and YAP/TAZ Partitioning practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "stem-cell-biology-9-objective-2",
+        "stem-cell-biology-9-objective-1",
+        "stem-cell-biology-9-objective-3",
+        "stem-cell-biology-outcome-4"
+      ],
+      "question_ids": [
+        "stem-cell-biology-9:yap-nc-ratio",
+        "stem-cell-biology-9:clutch-traction",
+        "stem-cell-biology-9:mechano-table",
+        "stem-cell-biology-9:mechanosensing-select",
+        "stem-cell-biology-9:lineage-stiffness-match",
+        "stem-cell-biology-9:series-spring-limit"
+      ],
+      "points": 10
+    },
+    {
+      "id": "stem-cell-biology-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Directed Differentiation and Organoid Self-Organization: Morphogen Scaling and Turing Patterning practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "stem-cell-biology-10-objective-2",
+        "stem-cell-biology-10-objective-1",
+        "stem-cell-biology-10-objective-3",
+        "stem-cell-biology-outcome-5"
+      ],
+      "question_ids": [
+        "stem-cell-biology-10:turing-wavelength",
+        "stem-cell-biology-10:thiele-modulus",
+        "stem-cell-biology-10:organoid-morphogen-table",
+        "stem-cell-biology-10:organoid-patterning-select",
+        "stem-cell-biology-10:french-flag-tradeoff",
+        "stem-cell-biology-10:turing-diffusivity-exponent"
+      ],
+      "points": 10
+    },
+    {
+      "id": "stem-cell-biology-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Single-Cell Transcriptomics, RNA Velocity ODEs, and CRISPR Lineage Barcoding practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "stem-cell-biology-11-objective-2",
+        "stem-cell-biology-11-objective-3",
+        "stem-cell-biology-11-objective-1",
+        "stem-cell-biology-outcome-5"
+      ],
+      "question_ids": [
+        "stem-cell-biology-11:rna-velocity-calc",
+        "stem-cell-biology-11:crispr-collision",
+        "stem-cell-biology-11:scrna-velocity-barcoding-table",
+        "stem-cell-biology-11:manifold-velocity-select",
+        "stem-cell-biology-11:steady-state-diagonal",
+        "stem-cell-biology-11:multi-site-excision"
+      ],
+      "points": 10
+    },
+    {
+      "id": "stem-cell-biology-12-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: stem-cell branching probability, neutral-drift fixation, and RNA velocity reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "stem-cell-biology-12-objective-1",
+        "stem-cell-biology-12-objective-2",
+        "stem-cell-biology-12-objective-3",
+        "stem-cell-biology-outcome-5"
+      ],
+      "question_ids": [
+        "stem-cell-biology-12:sc03-pext",
+        "stem-cell-biology-12:sc02-tau-fix",
+        "stem-cell-biology-12:lab-reconciliation",
+        "stem-cell-biology-12:lab-bounds-select",
+        "stem-cell-biology-12:sc05-missing-rule",
+        "stem-cell-biology-12:sc06-branching-regime"
+      ],
+      "points": 10
+    },
+    {
+      "id": "stem-cell-biology-13-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Genomic Stability, Passage-Dependent Mutation Accumulation, and Selective Sweeps practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "stem-cell-biology-13-objective-2",
+        "stem-cell-biology-13-objective-1",
+        "stem-cell-biology-13-objective-3",
+        "stem-cell-biology-outcome-6"
+      ],
+      "question_ids": [
+        "stem-cell-biology-13:sweep-fraction-t",
+        "stem-cell-biology-13:neutral-passage-snvs",
+        "stem-cell-biology-13:sweep-takeover-table",
+        "stem-cell-biology-13:genomic-sweep-select",
+        "stem-cell-biology-13:doublings-per-passage",
+        "stem-cell-biology-13:logit-linearity"
+      ],
+      "points": 10
+    },
+    {
+      "id": "stem-cell-biology-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Lineage and potency audit project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "stem-cell-biology-project-guide-objective-1",
+        "stem-cell-biology-project-guide-objective-2",
+        "stem-cell-biology-project-guide-objective-3",
+        "stem-cell-biology-outcome-6"
+      ],
+      "question_ids": [
+        "stem-cell-biology-project-guide:rehearsal-entropy-drift",
+        "stem-cell-biology-project-guide:rehearsal-tau-naive",
+        "stem-cell-biology-project-guide:rehearsal-full-reconcile",
+        "stem-cell-biology-project-guide:rehearsal-assumptions",
+        "stem-cell-biology-project-guide:rehearsal-rd-pext",
+        "stem-cell-biology-project-guide:rehearsal-scope-boundary"
+      ],
+      "points": 12
+    },
+    {
+      "id": "stem-cell-biology-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Functional Identity Verification: Quantitative Assays vs. Marker-Only Fallacies practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "stem-cell-biology-14-objective-2",
+        "stem-cell-biology-14-objective-1",
+        "stem-cell-biology-14-objective-3",
+        "stem-cell-biology-outcome-6"
+      ],
+      "question_ids": [
+        "stem-cell-biology-14:bayes-ppv-marker",
+        "stem-cell-biology-14:sequential-bayes-ppv",
+        "stem-cell-biology-14:assay-bayes-table",
+        "stem-cell-biology-14:functional-hierarchy-select",
+        "stem-cell-biology-14:marker-fallacy-reason",
+        "stem-cell-biology-14:lr-interpretation"
+      ],
+      "points": 10
+    },
+    {
+      "id": "stem-cell-biology-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Synthesis: Separating Genuine Pluripotency from Clonal and Transcriptional Artifacts practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "stem-cell-biology-15-objective-1",
+        "stem-cell-biology-15-objective-2",
+        "stem-cell-biology-15-objective-3",
+        "stem-cell-biology-outcome-6"
+      ],
+      "question_ids": [
+        "stem-cell-biology-15:jensen-shannon-excess",
+        "stem-cell-biology-15:euploid-decay-masking",
+        "stem-cell-biology-15:artifact-audit-table",
+        "stem-cell-biology-15:synthesis-artifact-select",
+        "stem-cell-biology-15:correlated-assay-trap",
+        "stem-cell-biology-15:r4-boundary-check"
+      ],
+      "points": 10
+    },
+    {
+      "id": "stem-cell-biology-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Lineage and potency audit project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "stem-cell-biology-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Stem Cell Biology potency-vs-artifact case synthesis self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/lineage-kinetics-traces.csv",
+    "assignments/lineage-potency-rehearsal.csv",
+    "assessment-specs/lineage-potency-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Stem Cell Biology course package across 14 proposed weeks (16 modules/lessons, 96 practice items, 64 retrieval cards, synthetic clonal-kinetics virtual lab, optional lineage-potency audit project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All clones, division probabilities, niche sizes, RNA counts, methylation rates, and candidate parameters are synthetic teaching models rather than physical laboratory measurements.",
+    "Theoretical human dosing, clinical cell-therapy trials, patient transplantation decisions, FDA/EMA regulatory approval pathways, GMP cell-bank release, commercialization, and wet-lab culture recipes are explicitly out of scope.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances; selected items require supported SI units (um, Pa) while others specify bare numbers in named units."
+  ],
+  "intentionally_omitted": [
+    "Theoretical human dosing, clinical cell-therapy trials, patient transplantation guidance, and regulatory approval pathways (FDA/EMA).",
+    "GMP cell-bank release criteria, distribution, commercialization, and wet-lab culture recipes (media formulations, feeder layers, passaging/cryopreservation procedures).",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}

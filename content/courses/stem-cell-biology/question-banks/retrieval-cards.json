@@ -1,0 +1,646 @@
+{
+  "schema_version": "1.0",
+  "course_id": "stem-cell-biology",
+  "cards": [
+    {
+      "id": "stem-cell-biology-1-card-1",
+      "lesson_id": "stem-cell-biology-1",
+      "front": "Totipotency vs. pluripotency",
+      "back": "Totipotent cells generate both embryonic and extraembryonic (trophectoderm/primitive endoderm) lineages; pluripotent cells generate all three embryonic germ layers without autonomous trophectoderm.",
+      "objective_ids": [
+        "stem-cell-biology-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-1-card-2",
+      "lesson_id": "stem-cell-biology-1",
+      "front": "Shannon lineage entropy H(p)",
+      "back": "H = -sum(p_i * log2 p_i) in bits, with effective lineage dimensionality K_eff = 2^H and Pielou evenness J = H / log2(K).",
+      "objective_ids": [
+        "stem-cell-biology-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-1-card-3",
+      "lesson_id": "stem-cell-biology-1",
+      "front": "Entropy concavity (mixture artifact)",
+      "back": "H(sum w_m p_m) >= sum w_m H(p_m); pooled unipotent clones create apparent bulk entropy via Jensen-Shannon excess Delta H_mix.",
+      "objective_ids": [
+        "stem-cell-biology-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-1-card-4",
+      "lesson_id": "stem-cell-biology-1",
+      "front": "Marker-only fallacy",
+      "back": "Surface antigens or core TF transcripts can persist in non-functional states; true stemness requires coupled self-renewal and functional differentiation.",
+      "objective_ids": [
+        "stem-cell-biology-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-2-card-1",
+      "lesson_id": "stem-cell-biology-2",
+      "front": "Galton-Watson branching mean and variance",
+      "back": "With p + r + q = 1, mean stem offspring is mu = 2p + r = 1 + (p - q) and single-division variance is sigma^2 = p + q - (p - q)^2.",
+      "objective_ids": [
+        "stem-cell-biology-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-2-card-2",
+      "lesson_id": "stem-cell-biology-2",
+      "front": "Critical threshold p = q",
+      "back": "Subcritical p < q decays to extinction; supercritical p > q grows on average; critical p = q > 0 maintains mean 1 yet still extinguishes with P_surv ~ 1/(p n).",
+      "objective_ids": [
+        "stem-cell-biology-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-2-card-3",
+      "lesson_id": "stem-cell-biology-2",
+      "front": "Single-founder extinction probability",
+      "back": "pi_ext = min(1, q/p) independent of asymmetric probability r; for N_0 independent founders, pi_ext(N_0) = [min(1, q/p)]^N_0.",
+      "objective_ids": [
+        "stem-cell-biology-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-2-card-4",
+      "lesson_id": "stem-cell-biology-2",
+      "front": "Differentiated export flux J_D",
+      "back": "J_D = lambda * (r + 2q) = lambda * (1 - p + q) = lambda * (2 - mu), equaling lambda at homeostasis (p = q).",
+      "objective_ids": [
+        "stem-cell-biology-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-3-card-1",
+      "lesson_id": "stem-cell-biology-3",
+      "front": "Saddle-node bistability (n = 2)",
+      "back": "For dx/dt = a x^2/(1 + x^2) - x, bistability arises above a_c = 2 with stable pluripotent attractor x_+* = (a + sqrt(a^2 - 4))/2 and unstable threshold x_-*.",
+      "objective_ids": [
+        "stem-cell-biology-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-3-card-2",
+      "lesson_id": "stem-cell-biology-3",
+      "front": "Toggle-switch pitchfork threshold",
+      "back": "Symmetric mutual cross-repression breaks symmetry into two lineage attractors when symmetric steady state s exceeds (n - 1)^(-1/n).",
+      "objective_ids": [
+        "stem-cell-biology-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-3-card-3",
+      "lesson_id": "stem-cell-biology-3",
+      "front": "1D Waddington potential barrier",
+      "back": "U(x) = -integral f(u) du turns stable fixed points into valleys and x_-* into the ridge separating pluripotent from differentiated states.",
+      "objective_ids": [
+        "stem-cell-biology-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-3-card-4",
+      "lesson_id": "stem-cell-biology-3",
+      "front": "Quasi-potential and noise escape",
+      "back": "In 2D+ non-gradient GRNs, escape follows Freidlin-Wentzell quasi-potential Delta U_eff with rate scaling as exp(-Delta U_eff / D_noise).",
+      "objective_ids": [
+        "stem-cell-biology-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-4-card-1",
+      "lesson_id": "stem-cell-biology-4",
+      "front": "Bivalent chromatin poising",
+      "back": "Co-occupancy of H3K4me3 (COMPASS) and H3K27me3 (PRC2) keeps lineage promoters poised with branching activation probability k_BA/(k_BA + k_BR).",
+      "objective_ids": [
+        "stem-cell-biology-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-4-card-2",
+      "lesson_id": "stem-cell-biology-4",
+      "front": "Passive CpG methylation decay",
+      "back": "Without de novo methylation (f_d = 0), maintenance fidelity f_m yields geometric retention M(n) = M_0 * f_m^n after n divisions.",
+      "objective_ids": [
+        "stem-cell-biology-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-4-card-3",
+      "lesson_id": "stem-cell-biology-4",
+      "front": "Combined maintenance and de novo recurrence",
+      "back": "M_n = M_inf + (M_0 - M_inf)*(f_m - f_d)^n, converging to M_inf = f_d / (1 - f_m + f_d).",
+      "objective_ids": [
+        "stem-cell-biology-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-4-card-4",
+      "lesson_id": "stem-cell-biology-4",
+      "front": "X-chromosome state taxonomy",
+      "back": "Naive pluripotency maintains XaXa (XIST repressed), primed/somatic cells maintain XaXi (one silenced X), and XaXe denotes culture-induced X-erosion artifact.",
+      "objective_ids": [
+        "stem-cell-biology-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-5-card-1",
+      "lesson_id": "stem-cell-biology-5",
+      "front": "Naive vs. primed pluripotency",
+      "back": "Naive cells show hypomethylation, XaXa, KLF4/ESRRB/TFCP2L1, and dome colonies; primed cells rely on FGF/Activin, express OTX2/ZIC2, and carry XaXi.",
+      "objective_ids": [
+        "stem-cell-biology-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-5-card-2",
+      "lesson_id": "stem-cell-biology-5",
+      "front": "MEK attenuation on ERK flux",
+      "back": "Fractional MEK attenuation i_MEK scales phosphorylated ERK as Ep* = kappa(1 - i_MEK) / [1 + kappa(1 - i_MEK)].",
+      "objective_ids": [
+        "stem-cell-biology-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-5-card-3",
+      "lesson_id": "stem-cell-biology-5",
+      "front": "GSK3beta attenuation on beta-catenin",
+      "back": "Reducing GSK3-dependent degradation raises stabilized beta* = s_beta / [gamma_0 + gamma_beta*(1 - i_GSK)], relieving TCF3 repression of ESRRB/NANOG.",
+      "objective_ids": [
+        "stem-cell-biology-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-5-card-4",
+      "lesson_id": "stem-cell-biology-5",
+      "front": "Multiplicative 2i synergy",
+      "back": "Simultaneously raising beta* (numerator) and lowering Ep* (denominator) boosts naive stability far more strongly than perturbing either pathway alone.",
+      "objective_ids": [
+        "stem-cell-biology-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-6-card-1",
+      "lesson_id": "stem-cell-biology-6",
+      "front": "Erlang multi-step lag vs. Poisson",
+      "back": "Passing m >= 2 sequential steps produces initial lag ~ t^m and narrower waiting-time CV = 1 / sqrt(m) compared with single-step exponential kinetics.",
+      "objective_ids": [
+        "stem-cell-biology-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-6-card-2",
+      "lesson_id": "stem-cell-biology-6",
+      "front": "Competing-risks iPSC saturation",
+      "back": "With conversion rate k_rep and senescence exit k_sen, asymptotic yield saturates at F_inf = k_rep / (k_rep + k_sen) rather than 100%.",
+      "objective_ids": [
+        "stem-cell-biology-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-6-card-3",
+      "lesson_id": "stem-cell-biology-6",
+      "front": "Senescence pruning paradox",
+      "back": "Raising k_sen lowers F_inf while shortening conditional latency 1/(k_rep + k_sen) of surviving clones by pruning slow trajectories.",
+      "objective_ids": [
+        "stem-cell-biology-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-6-card-4",
+      "lesson_id": "stem-cell-biology-6",
+      "front": "Division-coupled chromatin dilution",
+      "back": "If each mitosis resolves barriers with probability p_div, cumulative conversion is 1 - (1 - p_div)^n with n = lambda_c * t.",
+      "objective_ids": [
+        "stem-cell-biology-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-7-card-1",
+      "lesson_id": "stem-cell-biology-7",
+      "front": "LT-HSC quiescence partitioning",
+      "back": "Steady quiescent G0 fraction is f_Q* = k_AQ / (k_QA + k_AQ), diluting pool-averaged division rate to lambda_eff = lambda_A * (1 - f_Q*).",
+      "objective_ids": [
+        "stem-cell-biology-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-7-card-2",
+      "lesson_id": "stem-cell-biology-7",
+      "front": "Transit-amplifying 2^m leverage",
+      "back": "m sequential progenitor doublings yield J_mat = N_LT * lambda_eff * phi_exp * 2^m mature cells while shielding LT-HSC DNA from frequent replication.",
+      "objective_ids": [
+        "stem-cell-biology-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-7-card-3",
+      "lesson_id": "stem-cell-biology-7",
+      "front": "Replicator clonal competition",
+      "back": "Differential self-renewal advantage delta_r drives logistic clone fraction x(t) = x_0 exp(delta_r t) / [1 - x_0 + x_0 exp(delta_r t)].",
+      "objective_ids": [
+        "stem-cell-biology-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-7-card-4",
+      "lesson_id": "stem-cell-biology-7",
+      "front": "Peripheral vs. LT-HSC decoupling",
+      "back": "Extra TA divisions double peripheral blood output without expanding bone-marrow LT-HSC share; faster neutral cycling raises drift variance without delta_r > 0.",
+      "objective_ids": [
+        "stem-cell-biology-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-8-card-1",
+      "lesson_id": "stem-cell-biology-8",
+      "front": "1D Wnt niche decay length",
+      "back": "W(x) = W_0 exp(-x / lambda_W) with lambda_W = sqrt(D_W / k_W), setting niche boundary depth at x_niche = lambda_W * ln(W_0 / W_crit).",
+      "objective_ids": [
+        "stem-cell-biology-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-8-card-2",
+      "lesson_id": "stem-cell-biology-8",
+      "front": "Notch-Delta lateral inhibition",
+      "back": "Mutual Delta-Notch-Hes1-ATOH1 repression breaks symmetry into a checkerboard of secretory Paneth cells and Notch-high stem neighbors.",
+      "objective_ids": [
+        "stem-cell-biology-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-8-card-3",
+      "lesson_id": "stem-cell-biology-8",
+      "front": "1D neutral-drift fixation probability",
+      "back": "In a ring of N_eff equipotent stem cells with symmetric replacement, a clone starting from k_0 cells reaches monoclonality with probability k_0 / N_eff.",
+      "objective_ids": [
+        "stem-cell-biology-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-8-card-4",
+      "lesson_id": "stem-cell-biology-8",
+      "front": "Neutral-drift quadratic timescale",
+      "back": "Conditional mean fixation time from one cell is tau_fix = (N_eff^2 - 1) / (6 * lambda_rep), quadrupling when N_eff doubles.",
+      "objective_ids": [
+        "stem-cell-biology-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-9-card-1",
+      "lesson_id": "stem-cell-biology-9",
+      "front": "Series molecular-clutch traction",
+      "back": "sigma_trac(E) = sigma_max * E / (E + E_1/2): linear in E for soft matrices (E << E_1/2) and saturated at sigma_max when stiff (E >> E_1/2).",
+      "objective_ids": [
+        "stem-cell-biology-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-9-card-2",
+      "lesson_id": "stem-cell-biology-9",
+      "front": "YAP/TAZ nuclear partitioning",
+      "back": "R_N/C(E) = R_0 + Delta R * E^n / (E_c^n + E^n) and nuclear fraction f_nuc = R_N/C / (1 + R_N/C) drive stiffness-gated commitment.",
+      "objective_ids": [
+        "stem-cell-biology-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-9-card-3",
+      "lesson_id": "stem-cell-biology-9",
+      "front": "Tissue stiffness lineage ordering",
+      "back": "Soft ~0.1-1 kPa favors neurogenesis; intermediate ~8-17 kPa favors myogenesis; stiff >= 25-40 kPa favors osteogenic programs in 2D elastic models.",
+      "objective_ids": [
+        "stem-cell-biology-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-9-card-4",
+      "lesson_id": "stem-cell-biology-9",
+      "front": "Viscoelasticity and mechanical memory",
+      "back": "Matrix stress-relaxation speed, ligand spacing, and chromatin mechanical memory alter lineage outcomes beyond static Young's modulus E alone.",
+      "objective_ids": [
+        "stem-cell-biology-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-10-card-1",
+      "lesson_id": "stem-cell-biology-10",
+      "front": "Organoid Thiele modulus Phi_T",
+      "back": "Phi_T = R / lambda = R * sqrt(k / D) = sqrt(Da_II) classifies uniform exposure (<< 1), sharp boundary patterning (~ 2-8), and outer-rim depletion (>> 10).",
+      "objective_ids": [
+        "stem-cell-biology-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-10-card-2",
+      "lesson_id": "stem-cell-biology-10",
+      "front": "French-flag positional error",
+      "back": "Boundary shift scales as Delta x_theta = lambda * |Delta C_theta / C_theta|; overly long lambda degrades spatial boundary precision.",
+      "objective_ids": [
+        "stem-cell-biology-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-10-card-3",
+      "lesson_id": "stem-cell-biology-10",
+      "front": "Turing instability conditions",
+      "back": "Short-range self-activation (f_A > 0) plus faster-diffusing inhibition (D_I > D_A) creates spatial patterning with onset wavelength Lambda_T = 2*pi * [D_A D_I / det(J)]^(1/4).",
+      "objective_ids": [
+        "stem-cell-biology-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-10-card-4",
+      "lesson_id": "stem-cell-biology-10",
+      "front": "Aggregate size vs. Turing wavelength",
+      "back": "Spontaneous periodic domains require aggregate diameter 2R >= Lambda_T / 2; smaller aggregates stay uniform or single-pole polarized.",
+      "objective_ids": [
+        "stem-cell-biology-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-11-card-1",
+      "lesson_id": "stem-cell-biology-11",
+      "front": "Static scRNA-seq manifold limits",
+      "back": "Expression manifolds and UMAP embeddings lack intrinsic temporal directionality and distort global Euclidean distances.",
+      "objective_ids": [
+        "stem-cell-biology-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-11-card-2",
+      "lesson_id": "stem-cell-biology-11",
+      "front": "RNA velocity ODE",
+      "back": "v = ds/dt = beta*u - gamma*s: above steady-state diagonal u_eq = (gamma/beta)*s indicates induction (v > 0); below indicates repression (v < 0).",
+      "objective_ids": [
+        "stem-cell-biology-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-11-card-3",
+      "lesson_id": "stem-cell-biology-11",
+      "front": "CRISPR scar homoplasy collision",
+      "back": "Single-site pairwise collision probability is sum(p_a^2), inflated by dominant MMEJ alleles; across L_s independent sites collision falls as [sum(p_a^2)]^L_s.",
+      "objective_ids": [
+        "stem-cell-biology-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-11-card-4",
+      "lesson_id": "stem-cell-biology-11",
+      "front": "Birthday-paradox static barcode bound",
+      "back": "Labeling N_c founders from diversity B tags yields collision probability ~ 1 - exp(-N_c*(N_c - 1)/(2B)).",
+      "objective_ids": [
+        "stem-cell-biology-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-12-card-1",
+      "lesson_id": "stem-cell-biology-12",
+      "front": "Lab branching reconciliation",
+      "back": "Check p + r + q = 1, mu = 1 + (p - q), sigma^2 = p + q - (p - q)^2, and pi_ext = min(1, q/p) across SC01-SC06.",
+      "objective_ids": [
+        "stem-cell-biology-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-12-card-2",
+      "lesson_id": "stem-cell-biology-12",
+      "front": "Lab neutral-drift scaling",
+      "back": "Compute P_fix = 1/N_eff and tau_fix = (N_eff^2 - 1)/(6 * rep_rate_per_day) separately from branching growth rate.",
+      "objective_ids": [
+        "stem-cell-biology-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-12-card-3",
+      "lesson_id": "stem-cell-biology-12",
+      "front": "SC04 RNA-velocity mismatch",
+      "back": "SC04 exhibits v_calc = +6.00 /h vs. reported -4.00 /h, flagging a sign-inversion or kinetic-regime inconsistency.",
+      "objective_ids": [
+        "stem-cell-biology-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-12-card-4",
+      "lesson_id": "stem-cell-biology-12",
+      "front": "SC05 blank-unknown rule",
+      "back": "Blank unspliced_u, spliced_s, and reported_velocity_per_h in SC05 denote unrecorded measurements—never impute zeros or pool correlated scenarios.",
+      "objective_ids": [
+        "stem-cell-biology-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-13-card-1",
+      "lesson_id": "stem-cell-biology-13",
+      "front": "Linear passage mutation accumulation",
+      "back": "Neutral replication-coupled SNV burden rises linearly with cumulative doublings as M(P) = M_0 + mu * d_div * P.",
+      "objective_ids": [
+        "stem-cell-biology-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-13-card-2",
+      "lesson_id": "stem-cell-biology-13",
+      "front": "Logistic selective-sweep takeover",
+      "back": "f(t) = 1 / [1 + ((1 - f_0)/f_0)*exp(-delta_r * t)], crossing f = 0.50 at t_50 = ln[(1 - f_0)/f_0] / delta_r.",
+      "objective_ids": [
+        "stem-cell-biology-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-13-card-3",
+      "lesson_id": "stem-cell-biology-13",
+      "front": "Logit diagnostic slope",
+      "back": "Plotting ln[f / (1 - f)] vs. time separates selective sweeps (linear positive slope delta_r) from random bottlenecks (flat post-event plateau).",
+      "objective_ids": [
+        "stem-cell-biology-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-13-card-4",
+      "lesson_id": "stem-cell-biology-13",
+      "front": "Detection-limit lag before sweep",
+      "back": "A rare advantaged subclone stays below 5-10% bulk detection limits for many divisions before racing through the steep middle of the logistic curve.",
+      "objective_ids": [
+        "stem-cell-biology-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-project-guide-card-1",
+      "lesson_id": "stem-cell-biology-project-guide",
+      "front": "Project five coupled metrics",
+      "back": "Evaluate H (bits), P_ext = min(1, q/p), M_ret = f_m^n, tau_fix = (N_eff^2 - 1)/(6 * lambda_rep), and logistic sweep f(30 d).",
+      "objective_ids": [
+        "stem-cell-biology-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-project-guide-card-2",
+      "lesson_id": "stem-cell-biology-project-guide",
+      "front": "Rehearsal vs. candidate separation",
+      "back": "Verify calculations first on R_NAIVE (all 5 pass) and R_DRIFT (all 5 fail) before screening P_A..P_D.",
+      "objective_ids": [
+        "stem-cell-biology-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-project-guide-card-3",
+      "lesson_id": "stem-cell-biology-project-guide",
+      "front": "Candidate P_B binding failure",
+      "back": "In assessment-specs/lineage-potency-candidates.csv, P_A and P_D pass all five criteria while P_B fails solely on aneuploid sweep f(30 d) = 0.2342 > 0.10.",
+      "objective_ids": [
+        "stem-cell-biology-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-project-guide-card-4",
+      "lesson_id": "stem-cell-biology-project-guide",
+      "front": "Algebraic screening boundary",
+      "back": "Meeting five simplified inequalities demonstrates internal synthetic model consistency only—never wet-lab or clinical qualification.",
+      "objective_ids": [
+        "stem-cell-biology-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-14-card-1",
+      "lesson_id": "stem-cell-biology-14",
+      "front": "Functional assay stringency hierarchy",
+      "back": "Ascending functional challenge stringency: directed trilineage/organoid -> teratoma -> diploid blastocyst chimerism -> tetraploid (4n) complementation.",
+      "objective_ids": [
+        "stem-cell-biology-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-14-card-2",
+      "lesson_id": "stem-cell-biology-14",
+      "front": "Bayesian PPV formula",
+      "back": "PPV = (pi * Se) / [pi * Se + (1 - pi)*(1 - Sp)]; low prior prevalence pi causes high false-discovery rates even for 90%+ marker sensitivity.",
+      "objective_ids": [
+        "stem-cell-biology-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-14-card-3",
+      "lesson_id": "stem-cell-biology-14",
+      "front": "Positive likelihood ratio LR_+",
+      "back": "LR_+ = Se / (1 - Sp) measures diagnostic updating power in odds form: posterior odds = prior odds * LR_+.",
+      "objective_ids": [
+        "stem-cell-biology-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-14-card-4",
+      "lesson_id": "stem-cell-biology-14",
+      "front": "Correlated-assay non-independence",
+      "back": "Chaining two correlated assays (e.g., OCT4 transcript and OCT4 protein) fails conditional independence because both share pre-iPSC false-positive modes.",
+      "objective_ids": [
+        "stem-cell-biology-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-15-card-1",
+      "lesson_id": "stem-cell-biology-15",
+      "front": "Clonal entropy decomposition",
+      "back": "Delta H_mix = H(p_bar) - sum w_m H(p_m) isolates clonal heterogeneity from genuine single-cell multipotency.",
+      "objective_ids": [
+        "stem-cell-biology-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-15-card-2",
+      "lesson_id": "stem-cell-biology-15",
+      "front": "Aneuploid proliferative masking",
+      "back": "A fast-sweeping aneuploid clone (delta_r > 0) can raise bulk cell counts even as the euploid stem-cell fraction collapses.",
+      "objective_ids": [
+        "stem-cell-biology-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-15-card-3",
+      "lesson_id": "stem-cell-biology-15",
+      "front": "Multi-mechanism artifact audit",
+      "back": "Reliable synthetic potency audits combine clonal barcoding, logit sweep tracking, methylation memory decay, and orthogonal functional PPV.",
+      "objective_ids": [
+        "stem-cell-biology-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "stem-cell-biology-15-card-4",
+      "lesson_id": "stem-cell-biology-15",
+      "front": "Strict R4 non-operational boundary",
+      "back": "This entire course package excludes theoretical human dosing, clinical trials, FDA/EMA regulatory approval, GMP release, commercialization, and wet-lab recipes.",
+      "objective_ids": [
+        "stem-cell-biology-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}
