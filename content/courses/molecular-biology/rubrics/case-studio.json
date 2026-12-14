@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "molecular-biology",
+  "cases": [
+    {
+      "id": "molecular-biology:case",
+      "prompt": "A synthetic perturbation study reports a 5-fold drop in RNA-seq TPM for Locus-Z alongside unchanged DESeq2 size-factor normalized counts, and a 4-fold drop in steady-state mRNA for Locus-W while nascent transcription rate remains constant. Explain why associative steady-state ratios fail to identify direct transcriptional repression and propose two orthogonal counterfactual checks without inventing clinical claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "molecular-biology-16-objective-1",
+        "molecular-biology-16-objective-2",
+        "molecular-biology-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "molecular-biology-case-criterion-1",
+          "criterion": "Diagnoses TPM compositional library-depth artifacts versus DESeq2 median-of-ratios size-factor stability at Locus-Z.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "molecular-biology-case-criterion-2",
+          "criterion": "Separates transcriptional initiation changes (alpha_m) from post-transcriptional decay acceleration (gamma_m) at Locus-W using nascent RNA vs. steady-state balance.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "molecular-biology-case-criterion-3",
+          "criterion": "Keeps causal audit conclusions bounded to synthetic mechanistic models without clinical, diagnostic, or wet-lab protocol claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "molecular-biology:project-m1-hybridization",
+      "prompt": "Integrative gene-circuit audit milestone 1 (suggested week 13). Compute non-self-complementary duplex melting temperature Tm for candidates G_A, G_B, G_C, and G_D in assessment-specs/gene-circuit-candidates.csv and check against the 330.0 K stability threshold (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "molecular-biology-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I converted ct_um from micromolar to molarity before evaluating R * ln(C_T / 4) for every candidate without reusing rehearsal values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I identified which candidates satisfy or violate the Tm >= 330.0 K threshold.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I stated the two-state nearest-neighbor melting assumptions (zero delta Cp, no hairpins or mismatches).",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "molecular-biology:project-m2-transcription",
+      "prompt": "Integrative gene-circuit audit milestone 2 (suggested week 13). Compute Boltzmann simple-repression fold-change FC_rep for G_A..G_D and verify which candidates achieve at least 20-fold repression (FC_rep <= 0.050) (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "molecular-biology-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I evaluated FC_rep = 1 / (1 + (R_tf / N_NS) * exp(binding_energy_kbt)) accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I checked every candidate against the FC_rep <= 0.050 threshold and identified why G_C fails repression.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I explicitly noted the weak-promoter and nonspecific genomic reservoir assumptions.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "molecular-biology:project-m3-stochastic",
+      "prompt": "Integrative gene-circuit audit milestone 3 (suggested week 13). Calculate mRNA half-life t_1/2 and exact two-state telegraph Fano factor F_m for G_A..G_D, and compare exact F_m against the bursting-limit approximation 1 + k_tx/k_off (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "molecular-biology-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed t_1/2 = ln(2) / gamma_m in minutes and checked the t_1/2 <= 10.0 min responsiveness ceiling.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I evaluated the exact telegraph Fano factor F_m = 1 + (k_off * k_tx)/((k_on + k_off)*(k_on + k_off + gamma_m)) for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I quantified how finite k_on and gamma_m lower exact F_m below the asymptotic 1 + k_tx/k_off estimate.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "molecular-biology:project-m4-specificity",
+      "prompt": "Integrative gene-circuit audit milestone 4 (suggested week 14). Compute CRISPRi mismatch specificity ratio S_off for G_A..G_D, apply all five screening thresholds jointly, and name every passing candidate and every rejection reason (Project Task 4).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "molecular-biology-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I evaluated S_off = exp(ddg_mm / RT) at RT = 0.616 kcal/mol for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified G_A and G_D as passing all five thresholds, G_B as failing only Tm (319.95 K < 330.0 K), and G_C as failing all five channels.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my arithmetic pipeline on the separate rehearsal set R_ALPHA and R_BETA first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "molecular-biology:project-m5-limits-scope",
+      "prompt": "Integrative gene-circuit audit milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an orthogonal non-operational check for each, and keep algebraic circuit screening separate from wet-lab or clinical claims (Project Tasks 5 and 6).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "molecular-biology-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., weak-promoter limit, Markovian promoter dwell times, equilibrium Kd CRISPRi specificity).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational conceptual checks (e.g., concentration titration to test Kd saturation, dual-reporter covariance).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly kept synthetic model screening separate from human dosing, clinical translation, or wet-lab cloning/transfection protocols.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}
