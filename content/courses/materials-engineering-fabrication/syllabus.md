@@ -1,8 +1,8 @@
 # Materials Engineering for Fabrication
 
-**Maturity: partial. Version: 0.2.0.**
+**Maturity: partial. Version: 0.3.0.**
 
-This original package is an **explicitly partial advanced university/industry design-review survey**, not a complete or measured course. It offers **nine lesson routes in seven thematic modules**: service-driven selection; process–structure–property/defects; comparative fabrication/joining and DFM/DFA; datums/GD&T/fits/stacks; metrology/SPC/capability/yield; drawing-to-release governance with a synthetic evidence lab and optional release-evidence gap-analysis project in module six; and R0–R5 fabrication readiness levels, physical bounds and fail-closed release-gate holds in module seven.
+This original package is an **explicitly partial advanced university/industry design-review survey**, not a complete or measured course. It offers **fourteen lesson routes in twelve thematic modules** across a fourteen-week semester sequence: service-driven selection; process–structure–property/defects; comparative fabrication/joining and DFM/DFA; datums/GD&T/fits/stacks; metrology/SPC/capability/yield; drawing-to-release governance with a synthetic evidence lab and optional release-evidence gap-analysis project in module six; R0–R5 fabrication readiness levels, physical bounds and fail-closed release-gate holds in module seven; solidification, casting shrinkage and thermal-mismatch stress in module eight; polymer cure conversion, shrinkage warpage and composite laminate stiffness bounds in module nine; subtractive mechanics, surface-integrity geometry and fatigue-notch sensitivity in module ten; joining mechanics, dilution and NDE flaw detectability in module eleven; and Weibull lot reliability, environmental margin and digital-thread DFM synthesis in module twelve.
 
 The package was developed with substantial AI assistance. It is **partial, unreviewed and formative-only**. Fabrication readiness is the **review objective, never an achieved claim**. It confers no credit, competency record, professional qualification, experimental validation, standard-specific compliance, supplier approval or production release. All components, suppliers, scenarios and data are original synthetic fictional teaching constructions.
 
@@ -14,9 +14,9 @@ The package joins the existing Mechanical Engineering and Robotics pathway witho
 
 ## Routes and schedule
 
-The nine periods below are proposed study blocks, not measured instructional weeks. Seven manifest modules group the nine routes; module 6 contains routes 6–8 and module 7 contains route 9.
+The fourteen weeks below are proposed study blocks, not measured instructional workload. Twelve manifest modules group the fourteen routes; module 6 contains routes 6–8, module 7 contains route 9, and modules 8–12 contain routes 10–14.
 
-| Period | Manifest module and lesson route |
+| Week | Manifest module and lesson route |
 | --- | --- |
 | 1 | Module 1: [Service requirements and constraints-based material/process selection](modules/01-service-requirements-selection.md) |
 | 2 | Module 2: [Process–structure–property relationships, defects and property scatter](modules/02-process-structure-property-defects.md) |
@@ -27,16 +27,21 @@ The nine periods below are proposed study blocks, not measured instructional wee
 | 7 | Module 6: [Original synthetic fabrication-evidence laboratory](labs/fabrication-evidence-lab.md) and [CSV](labs/fabrication-evidence.csv) |
 | 8 | Module 6: [Fabrication release-evidence gap-analysis project guide](assignments/release-gap-analysis-project-guide.md) and [rehearsal CSV](assignments/release-gap-rehearsal.csv) |
 | 9 | Module 7: [Fabrication readiness levels (R0–R5), physical bounds and release-gate holds](modules/07-fabrication-readiness-levels.md) and [readiness-ladder CSV](labs/readiness-ladder.csv) |
+| 10 | Module 8: [Solidification, casting shrinkage and thermal-mismatch stress](modules/08-solidification-shrinkage-thermal-stress.md) |
+| 11 | Module 9: [Polymer cure conversion, shrinkage warpage and laminate stiffness bounds](modules/09-polymer-cure-composite-laminates.md) |
+| 12 | Module 10: [Subtractive mechanics, surface-integrity geometry and fatigue-notch sensitivity](modules/10-subtractive-surface-integrity-fatigue.md) |
+| 13 | Module 11: [Joining mechanics, dilution and nondestructive flaw detectability](modules/11-joining-mechanics-nde-pod.md) |
+| 14 | Module 12: [Lot reliability, Weibull bounds, environmental margin and DFM synthesis](modules/12-weibull-reliability-dfm-synthesis.md) |
 
 ## Assessment and study policy
 
-Every route has three lesson objectives, six public formative items and three retrieval cards: **27 objectives, nine outcomes, 54 items worth 63 practice points and 27 cards** overall. Every lesson objective and course outcome has public practice mapping. There are **27 base numeric items and 27 authored numeric variants**, all independently recomputed with misconception and tolerance-boundary tests. No numeric form requires unit entry, significant-figure checking or dimensional checking in the grader, so learners must show units and derivations themselves.
+Every route has three lesson objectives, six public formative items and three retrieval cards: **42 objectives, fourteen outcomes, 84 items worth 98 practice points and 42 cards** overall. Every lesson objective and course outcome has public practice mapping. There are **42 base numeric items and 42 authored numeric variants**, all independently recomputed with misconception and tolerance-boundary tests. No numeric form requires unit entry, significant-figure checking or dimensional checking in the grader, so learners must show units and derivations themselves.
 
 The Case studio contains **six zero-point cases**: one integrative case and five optional project milestones. All rubric criteria carry zero points and all cases are self-assessment. Nothing is graded, and there are no protected examinations, deadlines or late penalties.
 
 ## Honest boundaries
 
-Worst-case and RSS tolerance stacks remain distinct; RSS requires declared independence. Cp/Cpk is interpreted only as arithmetic for declared stable and appropriately pooled synthetic processes, never for L04’s special-cause record or improperly pooled lots. Repeated gauge measurements are not independent parts.
+Worst-case and RSS tolerance stacks remain distinct; RSS requires declared independence. Cp/Cpk is interpreted only as arithmetic for declared stable and appropriately pooled synthetic processes, never for L04’s special-cause record or improperly pooled lots. Repeated gauge measurements are not independent parts, and repeated identical NDE scans are not independent detection events.
 
 Automated tools set only R0–R2 readiness ceilings; non-printable full-scale concept CAD caps at R0/R1, arbitrary-unit illustrative GLBs cap at R0, R3–R4 require owner measurement records with positive uncertainty and role-only zero-PII attribution, and R5 remains a manual owner release outside all tools and coursework. Any missing uncertainty, PII violation or attempted R5 tool claim produces an automatic `evidence_gaps_remain` hold.
 
@@ -46,6 +51,6 @@ Synthetic cases may conclude only `synthetic_review_complete` when every declare
 
 ## Sources and licensing
 
-Readings, items, variants, cards, cases and CSVs are original CC BY 4.0 content. Official link-only comparators are [MIT 2.008 Design and Manufacturing II Spring 2025 calendar](https://ocw.mit.edu/courses/2-008-design-and-manufacturing-ii-spring-2025/pages/calendar/), [MIT 2.830J Control of Manufacturing Processes Spring 2008 calendar](https://ocw.mit.edu/courses/2-830j-control-of-manufacturing-processes-sma-6303-spring-2008/pages/calendar/), [MIT 3.032 Mechanical Behavior of Materials Fall 2007 syllabus](https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/pages/syllabus/) and the [NIST/SEMATECH process monitoring/control handbook chapter](https://www.itl.nist.gov/div898/handbook/pmc/pmc.htm). Existing MIT 3.091SC, 3.012, mechanics and statistics records are reused only where accurate.
+Readings, items, variants, cards, cases and CSVs are original CC BY 4.0 content. Official link-only comparators include [MIT 2.008 Design and Manufacturing II Spring 2025 calendar](https://ocw.mit.edu/courses/2-008-design-and-manufacturing-ii-spring-2025/pages/calendar/), [MIT 2.830J Control of Manufacturing Processes Spring 2008 calendar](https://ocw.mit.edu/courses/2-830j-control-of-manufacturing-processes-sma-6303-spring-2008/pages/calendar/), [MIT 3.032 Mechanical Behavior of Materials Fall 2007 syllabus](https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/pages/syllabus/), [NIST/SEMATECH process monitoring/control handbook chapter](https://www.itl.nist.gov/div898/handbook/pmc/pmc.htm), [MIT 3.044 Materials Processing Spring 2013 syllabus](https://ocw.mit.edu/courses/3-044-materials-processing-spring-2013/pages/syllabus/), [MIT 3.063 Polymer Physics Spring 2007 syllabus](https://ocw.mit.edu/courses/3-063-polymer-physics-spring-2007/pages/syllabus/), [MIT 3.11 Mechanics of Materials Fall 1999 syllabus](https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/pages/syllabus/), [MIT 2.002 Mechanics and Materials II Spring 2004 syllabus](https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-spring-2004/pages/syllabus/), [MIT 3.37 Welding and Joining Processes Fall 2002 syllabus](https://ocw.mit.edu/courses/3-37-welding-and-joining-processes-fall-2002/pages/syllabus/), and the [NIST/SEMATECH Assessing Product Reliability handbook chapter](https://www.itl.nist.gov/div898/handbook/apr/apr.htm). Existing MIT 3.091SC, 3.012, mechanics and statistics records are reused only where accurate.
 
 The owner’s open-construction-equipment, machine-cad-agent, diaper-changing-machines, follow-me-drone-agent, open-perfusion-rig and bioprinting-workbench repositories are personal hobby and learning projects linked only for application context. No artifacts or code are copied. See the [source map](source-map.json), [scope crosswalk](scope-crosswalk.md) and [source registry](../../sources/registry.json). All sources are **link-only**; topic alignment establishes no scientific review, course equivalence, endorsement or release authority.

@@ -2524,6 +2524,1406 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "materials-engineering-fabrication-10:chvorinov-time",
+      "type": "numeric",
+      "prompt": "Under Chvorinov scaling t_s = B(V/A)² with mold constant B = 2.5 min/cm², a fictional casting section has volume 240 cm³ and cooling surface area 120 cm². What is solidification time in minutes? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-10-objective-1"
+      ],
+      "feedback": {
+        "hint": "Use the declared synthetic equation, keep units consistent and preserve the stated model boundary.",
+        "solution": "Casting modulus V/A = 240/120 = 2.0 cm, so t_s = 2.5 × 2.0² = 10.0 min.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-10 numeric practice and authored variant developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 10.0,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In an alternate synthetic casting geometry with mold constant B = 3.2 min/cm², volume 450 cm³ and surface area 150 cm², what is Chvorinov solidification time in minutes (exponent n = 2)? Enter the number only.",
+            "solution_spec": {
+              "answer": 28.8,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently and do not reuse the base answer.",
+              "solution": "Alternate modulus V/A = 450/150 = 3.0 cm, so t_s = 3.2 × 3.0² = 28.8 min.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-10:pattern-allowance",
+      "type": "numeric",
+      "prompt": "Using the declared linearized isotropic pattern model L_pattern = L_part(1 + β_V/3), a fictional casting has nominal part span 150 mm and volumetric solid contraction β_V = 0.06. What is pattern span in mm? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-10-objective-2"
+      ],
+      "feedback": {
+        "hint": "Use the declared synthetic equation, keep units consistent and preserve the stated model boundary.",
+        "solution": "Linear shrinkage fraction is β_V/3 = 0.02, giving L_pattern = 150 × 1.02 = 153.0 mm.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-10 numeric practice and authored variant developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 153.0,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Using the alternate linearized isotropic pattern model L_pattern = L_part(1 + β_V/3), a fictional span of 200 mm undergoes volumetric solid contraction β_V = 0.045. What is pattern span in mm? Enter the number only.",
+            "solution_spec": {
+              "answer": 203.0,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently and do not reuse the base answer.",
+              "solution": "Alternate linear shrinkage fraction is 0.045/3 = 0.015, giving L_pattern = 200 × 1.015 = 203.0 mm.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-10:thermal-mismatch-stress",
+      "type": "numeric",
+      "prompt": "Under the constrained uniaxial thermoelastic bound σ_th = E_eff |α₁ − α₂| ΔT, a fictional assembly has E_eff = 80,000 MPa, α₁ = 22 × 10⁻⁶ K⁻¹, α₂ = 12 × 10⁻⁶ K⁻¹ and thermal excursion ΔT = 150 K. What is the stress magnitude bound in MPa? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-10-objective-3"
+      ],
+      "feedback": {
+        "hint": "Use the declared synthetic equation, keep units consistent and preserve the stated model boundary.",
+        "solution": "Differential expansion is |22 − 12| × 10⁻⁶ = 10 × 10⁻⁶ K⁻¹, so σ_th = 80,000 × 10 × 10⁻⁶ × 150 = 120.0 MPa.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-10 numeric practice and authored variant developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 120.0,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Under the alternate constrained thermoelastic bound σ_th = E_eff |α₁ − α₂| ΔT, a fictional assembly has E_eff = 100,000 MPa, α₁ = 18 × 10⁻⁶ K⁻¹, α₂ = 10 × 10⁻⁶ K⁻¹ and ΔT = 125 K. What is the stress magnitude bound in MPa? Enter the number only.",
+            "solution_spec": {
+              "answer": 100.0,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently and do not reuse the base answer.",
+              "solution": "Alternate differential expansion is |18 − 10| × 10⁻⁶ = 8 × 10⁻⁶ K⁻¹, so σ_th = 100,000 × 8 × 10⁻⁶ × 125 = 100.0 MPa.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-10:riser-modulus",
+      "type": "single_choice",
+      "prompt": "In Chvorinov feeder review, what condition must hold so a feeder riser supplies liquid metal until the connected casting section finishes freezing?",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-10-objective-1"
+      ],
+      "feedback": {
+        "hint": "The feeder must remain liquid longer than the casting section it feeds.",
+        "solution": "Directional feeding requires M_riser > M_casting (with n = 2, larger V/A solidifies later) and an unobstructed feed path.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-10 conceptual practice developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "The riser modulus V/A must exceed the casting section modulus across an open feeding path",
+        "The riser surface area must be minimized while keeping its volume strictly smaller than the casting",
+        "The riser modulus must be half the casting modulus so the gate freezes first",
+        "Any riser volume guarantees zero porosity regardless of neck thickness"
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-10:yield-cap-boundary",
+      "type": "single_choice",
+      "prompt": "Why is the constrained thermoelastic calculation σ_th = E_eff |α₁ − α₂| ΔT treated only as an upper-bound screening stress?",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-10-objective-3"
+      ],
+      "feedback": {
+        "hint": "Consider inelastic mechanisms and interface fracture when elastic mismatch exceeds material limits.",
+        "solution": "Yielding, hot tearing, creep relaxation and interfacial debonding truncate or redistribute stress below the elastic bound.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-10 conceptual practice developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Because real alloys and interfaces can yield plastically, creep-relax, tear hot or debond before reaching the purely elastic bound",
+        "Because thermal mismatch depends on the sum α₁ + α₂ rather than the difference",
+        "Because rigid constraint always doubles the elastic modulus during cooling",
+        "Because elastic screening replaces radiographic and dimensional inspection"
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-10:solidification-review",
+      "type": "multiple_select",
+      "prompt": "Which principles belong in a non-operational solidification and casting-shrinkage design review? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "materials-engineering-fabrication-10-objective-1",
+        "materials-engineering-fabrication-10-objective-2",
+        "materials-engineering-fabrication-10-objective-3"
+      ],
+      "feedback": {
+        "hint": "Retain scaling exponents, volumetric-vs-linear distinctions, elastic bounds and non-operational exclusions.",
+        "solution": "Chvorinov scaling, β_V/3 pattern logic and elastic-bound caps belong in review; operational pouring recipes are excluded.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-10 evidence-review practice developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Compare riser and casting V/A ratios with the Chvorinov exponent n = 2 rather than linearly",
+        "Separate liquid/freezing feeding demand from linearized solid-state pattern allowance β_V/3",
+        "Treat thermoelastic mismatch stress as a yield-capped screening bound rather than full qualification",
+        "Specify exact pouring temperatures and mold preheat recipes from Chvorinov arithmetic alone"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-11:degree-of-conversion",
+      "type": "numeric",
+      "prompt": "A fictional thermoset matrix has total uncured reaction enthalpy ΔH_total = 400 J/g and synthetic residual enthalpy ΔH_res = 48 J/g. Using α = 1 − ΔH_res/ΔH_total, what is degree of conversion α? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-11-objective-1"
+      ],
+      "feedback": {
+        "hint": "Use the declared synthetic equation, keep units consistent and preserve the stated model boundary.",
+        "solution": "Degree of conversion α = 1 − 48/400 = 0.88.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-11 numeric practice and authored variant developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.88,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In an alternate synthetic calorimeter scan, ΔH_total = 360 J/g and residual enthalpy ΔH_res = 54 J/g. What is degree of conversion α? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.85,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently and do not reuse the base answer.",
+              "solution": "Alternate degree of conversion α = 1 − 54/360 = 0.85.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-11:laminate-voigt-modulus",
+      "type": "numeric",
+      "prompt": "A fictional unidirectional composite ply has fiber volume fraction V_f = 0.60, fiber modulus E_f = 230 GPa and matrix modulus E_m = 4 GPa. What is the longitudinal Voigt upper-bound modulus E₁ in GPa? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-11-objective-2"
+      ],
+      "feedback": {
+        "hint": "Use the declared synthetic equation, keep units consistent and preserve the stated model boundary.",
+        "solution": "Voigt parallel bound E₁ = 0.60 × 230 + 0.40 × 4 = 138 + 1.6 = 139.6 GPa.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-11 numeric practice and authored variant developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 139.6,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate unidirectional composite ply has V_f = 0.55, E_f = 240 GPa and E_m = 3.5 GPa. What is the longitudinal Voigt upper-bound modulus E₁ in GPa? Enter the number only.",
+            "solution_spec": {
+              "answer": 133.575,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently and do not reuse the base answer.",
+              "solution": "Alternate Voigt bound E₁ = 0.55 × 240 + 0.45 × 3.5 = 132 + 1.575 = 133.575 GPa.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-11:bilayer-cure-warpage",
+      "type": "numeric",
+      "prompt": "Using the declared equal-modulus bilayer warpage model δ = (3 Δε L²)/(16 h), a fictional unsymmetric strip has differential shrinkage strain Δε = 0.004, span L = 100 mm and total thickness h = 2.0 mm. What is predicted midspan deflection δ in mm? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-11-objective-3"
+      ],
+      "feedback": {
+        "hint": "Use the declared synthetic equation, keep units consistent and preserve the stated model boundary.",
+        "solution": "Midspan deflection δ = (3 × 0.004 × 100²) / (16 × 2.0) = 120 / 32 = 3.75 mm.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-11 numeric practice and authored variant developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 3.75,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Using the alternate equal-modulus bilayer warpage model δ = (3 Δε L²)/(16 h), a strip has Δε = 0.003, span L = 120 mm and total thickness h = 1.5 mm. What is predicted midspan deflection δ in mm? Enter the number only.",
+            "solution_spec": {
+              "answer": 5.4,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently and do not reuse the base answer.",
+              "solution": "Alternate deflection δ = (3 × 0.003 × 120²) / (16 × 1.5) = 129.6 / 24 = 5.4 mm.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-11:cure-conversion-boundary",
+      "type": "single_choice",
+      "prompt": "Why does a high calorimetric conversion value (such as α = 0.90) fail to prove a composite laminate is structurally ready?",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-11-objective-1"
+      ],
+      "feedback": {
+        "hint": "Distinguish chemical reaction extent from physical consolidation and defect absence.",
+        "solution": "Voids, delamination, fiber waviness and spatial vitrification gradients can degrade strength even at high resin conversion.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-11 conceptual practice developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Resin conversion alone does not detect entrapped voids, dry fiber bridging, contaminated ply interfaces or thickness gradients",
+        "Calorimetric conversion α above 0.50 guarantees zero residual stress",
+        "Conversion α automatically proves the laminate meets Voigt stiffness in the transverse direction",
+        "High conversion eliminates the need for symmetric layup verification"
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-11:symmetric-layup-warpage",
+      "type": "single_choice",
+      "prompt": "How does a balanced symmetric layup reduce unconstrained cure-shrinkage warpage compared with an unsymmetric bilayer strip?",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-11-objective-3"
+      ],
+      "feedback": {
+        "hint": "Recall how laminate midplane symmetry affects extension–bending coupling.",
+        "solution": "Midplane symmetry sets extension–bending coupling B_ij = 0, preventing uniform through-thickness shrinkage from inducing ideal curvature.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-11 conceptual practice developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "It eliminates the extension–bending coupling matrix (B_ij = 0) under ideal midplane symmetry",
+        "It reduces longitudinal fiber modulus E_f to zero",
+        "It forces Reuss series behavior along the 0-degree plies",
+        "It doubles the span-squared warpage factor"
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-11:composite-evidence",
+      "type": "multiple_select",
+      "prompt": "Which evidence boundaries apply to polymer-matrix composite design review? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "materials-engineering-fabrication-11-objective-1",
+        "materials-engineering-fabrication-11-objective-2",
+        "materials-engineering-fabrication-11-objective-3"
+      ],
+      "feedback": {
+        "hint": "Keep bounds, consolidation limits and non-operational exclusions intact.",
+        "solution": "Voigt bounds, conversion-vs-consolidation separation and warpage-inspection checks belong in review; operational recipes are excluded.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-11 evidence-review practice developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Treat Voigt E₁ as an idealized upper bound sensitive to fiber waviness, voids and interface quality",
+        "Distinguish chemical degree of conversion α from void-free interlaminar consolidation",
+        "Check symmetric layup balance while recognizing tool friction and corner spring-in still require inspection",
+        "Publish proprietary autoclave dwell schedules and pressure ramps as verified compliance recipes"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-12:merchant-shear-force",
+      "type": "numeric",
+      "prompt": "In a fictional orthogonal cutting dynamometer record, cutting force is F_c = 800 N, thrust force is F_t = 300 N and shear angle φ satisfies cos φ = 0.8 and sin φ = 0.6. Using F_s = F_c cos φ − F_t sin φ, what is shear-plane force F_s in N? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-12-objective-1"
+      ],
+      "feedback": {
+        "hint": "Use the declared synthetic equation, keep units consistent and preserve the stated model boundary.",
+        "solution": "Shear-plane force F_s = 800 × 0.8 − 300 × 0.6 = 640 − 180 = 460 N.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-12 numeric practice and authored variant developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 460.0,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In an alternate orthogonal cutting record, F_c = 950 N, F_t = 400 N, cos φ = 0.8 and sin φ = 0.6. What is shear-plane force F_s in N? Enter the number only.",
+            "solution_spec": {
+              "answer": 520.0,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently and do not reuse the base answer.",
+              "solution": "Alternate shear-plane force F_s = 950 × 0.8 − 400 × 0.6 = 760 − 240 = 520 N.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-12:cusp-height",
+      "type": "numeric",
+      "prompt": "Using the idealized parabolic cusp model h_cusp = s²/(8 R), a fictional ball-nose radius is R = 5.0 mm and geometric stepover spacing is s = 0.40 mm. What is theoretical cusp height in micrometers (μm)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-12-objective-2"
+      ],
+      "feedback": {
+        "hint": "Use the declared synthetic equation, keep units consistent and preserve the stated model boundary.",
+        "solution": "Cusp height h_cusp = 0.40² / (8 × 5.0) = 0.004 mm = 4.0 μm.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-12 numeric practice and authored variant developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 4.0,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In an alternate geometric pass, tool radius is R = 4.0 mm and stepover spacing is s = 0.48 mm. What is theoretical cusp height in micrometers (μm)? Enter the number only.",
+            "solution_spec": {
+              "answer": 7.2,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently and do not reuse the base answer.",
+              "solution": "Alternate cusp height h_cusp = 0.48² / (8 × 4.0) = 0.0072 mm = 7.2 μm.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-12:fatigue-notch-factor",
+      "type": "numeric",
+      "prompt": "A fictional machined fillet has elastic stress concentration factor K_t = 2.6 and material notch sensitivity q = 0.75. Using K_f = 1 + q(K_t − 1), what is fatigue notch factor K_f? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-12-objective-3"
+      ],
+      "feedback": {
+        "hint": "Use the declared synthetic equation, keep units consistent and preserve the stated model boundary.",
+        "solution": "Fatigue notch factor K_f = 1 + 0.75 × (2.6 − 1) = 1 + 1.2 = 2.2.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-12 numeric practice and authored variant developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 2.2,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate machined fillet has K_t = 3.0 and notch sensitivity q = 0.65. Using K_f = 1 + q(K_t − 1), what is fatigue notch factor K_f? Enter the number only.",
+            "solution_spec": {
+              "answer": 2.3,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently and do not reuse the base answer.",
+              "solution": "Alternate fatigue notch factor K_f = 1 + 0.65 × (3.0 − 1) = 1 + 1.3 = 2.3.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-12:surface-integrity-residual",
+      "type": "single_choice",
+      "prompt": "Why can two machined parts with identical profilometer roughness R_a exhibit sharply different fatigue lives?",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-12-objective-3"
+      ],
+      "feedback": {
+        "hint": "Contrast geometric roughness against subsurface metallurgical and residual-stress integrity.",
+        "solution": "Subsurface tensile residual stresses, white layers and microcracks drive crack initiation independently of arithmetic roughness R_a.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-12 conceptual practice developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "R_a captures surface topography only and misses subsurface tensile residual stress, thermal recast layers and microcracks",
+        "Because lower R_a always increases elastic stress concentration K_t",
+        "Because Merchant shear force F_s eliminates all subsurface strain",
+        "Because notch sensitivity q is always zero for smooth metals"
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-12:kinematic-approximation",
+      "type": "single_choice",
+      "prompt": "How should a reviewer interpret the theoretical cusp height h_cusp = s²/(8 R)?",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-12-objective-1"
+      ],
+      "feedback": {
+        "hint": "Compare ideal geometry against real dynamic cutting effects.",
+        "solution": "Kinematic cusp geometry is a minimum theoretical envelope; physical surfaces include deflection, chatter and tearing.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-12 conceptual practice developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "As an optimistic geometric lower bound that ignores deflection, runout, chatter and built-up edge",
+        "As a guaranteed maximum surface roughness replacing profilometry",
+        "As a direct CNC toolpath program specifying spindle rpm",
+        "As a proof that notch sensitivity q equals 1.0"
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-12:subtractive-evidence",
+      "type": "multiple_select",
+      "prompt": "Which practices uphold rigorous subtractive and surface-integrity design review? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "materials-engineering-fabrication-12-objective-1",
+        "materials-engineering-fabrication-12-objective-2",
+        "materials-engineering-fabrication-12-objective-3"
+      ],
+      "feedback": {
+        "hint": "Combine non-operational force/kinematic bounds with subsurface integrity and empirical fatigue validation.",
+        "solution": "Force bounds, surface-integrity distinction and K_f boundary awareness belong in review; certifying life from cusp math alone is invalid.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-12 evidence-review practice developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Keep Merchant shear-plane force decomposition distinct from operational machine speed/feed recipes",
+        "Require surface-integrity and coupon fatigue evidence rather than relying solely on R_a or h_cusp",
+        "Use K_f = 1 + q(K_t − 1) while checking whether tensile residual stress invalidates neutral-surface assumptions",
+        "Use kinematic cusp equations to certify production fatigue life without testing"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-13:weld-dilution",
+      "type": "numeric",
+      "prompt": "A fictional fusion-weld cross-section shows melted base-metal area A_base = 12 mm² and deposited filler area A_filler = 28 mm². Using D = A_base/(A_base + A_filler), what is weld dilution as a percentage? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-13-objective-1"
+      ],
+      "feedback": {
+        "hint": "Use the declared synthetic equation, keep units consistent and preserve the stated model boundary.",
+        "solution": "Dilution D = 12 / (12 + 28) × 100 = 30.0%.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-13 numeric practice and authored variant developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 30.0,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fusion-weld cross-section has melted base-metal area A_base = 14 mm² and filler area A_filler = 26 mm². What is weld dilution as a percentage? Enter the number only.",
+            "solution_spec": {
+              "answer": 35.0,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently and do not reuse the base answer.",
+              "solution": "Alternate dilution D = 14 / (14 + 26) × 100 = 35.0%.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-13:volkersen-decay-length",
+      "type": "numeric",
+      "prompt": "A fictional symmetric single-lap adhesive joint has identical adherends (E = 72,000 MPa, t = 2.5 mm) and adhesive (t_a = 0.20 mm, G_a = 500 MPa). Using ℓ_c = √[(E t t_a)/(2 G_a)], what is the characteristic shear-lag length ℓ_c in mm? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-13-objective-2"
+      ],
+      "feedback": {
+        "hint": "Use the declared synthetic equation, keep units consistent and preserve the stated model boundary.",
+        "solution": "Shear-lag length ℓ_c = √[(72,000 × 2.5 × 0.20)/(2 × 500)] = √36 = 6.0 mm.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-13 numeric practice and authored variant developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 6.0,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate symmetric single-lap adhesive joint has adherends (E = 64,000 MPa, t = 2.0 mm) and adhesive (t_a = 0.25 mm, G_a = 250 MPa). What is the Volkersen shear-lag length ℓ_c in mm? Enter the number only.",
+            "solution_spec": {
+              "answer": 8.0,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently and do not reuse the base answer.",
+              "solution": "Alternate shear-lag length ℓ_c = √[(64,000 × 2.0 × 0.25)/(2 × 250)] = √64 = 8.0 mm.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-13:nde-combined-pod",
+      "type": "numeric",
+      "prompt": "Two declared independent NDE modalities inspect a fictional joint with single-pass detection probabilities P₁ = 0.80 and P₂ = 0.85. Using P_comb = 1 − (1 − P₁)(1 − P₂), what is combined detection probability as a percentage? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-13-objective-3"
+      ],
+      "feedback": {
+        "hint": "Use the declared synthetic equation, keep units consistent and preserve the stated model boundary.",
+        "solution": "Combined detection P_comb = [1 − (1 − 0.80)(1 − 0.85)] × 100 = 97.0% under declared independence.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-13 numeric practice and authored variant developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 97.0,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In an alternate joint inspection, two declared independent NDE modalities have detection probabilities P₁ = 0.75 and P₂ = 0.80. What is combined detection probability as a percentage? Enter the number only.",
+            "solution_spec": {
+              "answer": 95.0,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently and do not reuse the base answer.",
+              "solution": "Alternate combined detection P_comb = [1 − (1 − 0.75)(1 − 0.80)] × 100 = 95.0% under declared independence.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-13:volkersen-overlap",
+      "type": "single_choice",
+      "prompt": "In Volkersen shear-lag mechanics, why does doubling adhesive overlap length well past 6 ℓ_c produce minimal peak-load improvement?",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-13-objective-1"
+      ],
+      "feedback": {
+        "hint": "Recall where shear stress peaks along an elastic lap-joint bondline.",
+        "solution": "Load transfer decays exponentially over ~ℓ_c from both overlap edges, saturating peak shear stress for long overlaps.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-13 conceptual practice developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Adhesive shear concentrates within ~ℓ_c of the overlap ends while the central bondline stays nearly unloaded",
+        "Because adhesive shear modulus G_a drops to zero in long joints",
+        "Because peel stresses convert into uniform compressive weld dilution",
+        "Because overlap length never enters the Volkersen parameter"
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-13:nde-independence",
+      "type": "single_choice",
+      "prompt": "When is the formula P_comb = 1 − (1 − P₁)(1 − P₂) invalid for nondestructive flaw screening?",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-13-objective-3"
+      ],
+      "feedback": {
+        "hint": "Check the statistical independence requirement behind multiplying miss probabilities.",
+        "solution": "Repeated identical scans fail systematically on the same unfavorable flaw orientation and violate statistical independence.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-13 conceptual practice developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "When the two scans repeat the same physical probe, angle and operator, making miss events correlated",
+        "When P₁ and P₂ represent orthogonal physical modalities on independent flaw cues",
+        "When target detectable flaw size a_90/95 sits well below critical crack size a_c",
+        "When both detection probabilities lie strictly between 0 and 1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-13:joining-audit",
+      "type": "multiple_select",
+      "prompt": "Which elements are required for a bounded joining and NDE design review? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "materials-engineering-fabrication-13-objective-1",
+        "materials-engineering-fabrication-13-objective-2",
+        "materials-engineering-fabrication-13-objective-3"
+      ],
+      "feedback": {
+        "hint": "Preserve dilution/HAZ bounds, shear-lag edge effects, POD margins and independence discipline.",
+        "solution": "Dilution tracking, shear-lag physics and POD-vs-a_c checks are required; correlated repeated scans are not independent.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-13 evidence-review practice developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Track fusion-zone dilution and HAZ metallurgical risks without prescribing operational weld currents or voltages",
+        "Account for Volkersen edge shear concentration and surface-preparation sensitivity in adhesive joints",
+        "Verify NDE detectability benchmarks (such as a_90/95) stay safely below critical flaw size a_c",
+        "Assume two passes with the identical ultrasonic probe orientation yield independent miss probabilities"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-14:weibull-survival",
+      "type": "numeric",
+      "prompt": "A fictional ceramic lot follows a two-parameter Weibull survival model S(σ) = exp[−(σ/σ₀)^m] with modulus m = 4 and scale strength σ₀ = 300 MPa. What is survival probability S (between 0 and 1) at applied stress σ = 150 MPa? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-14-objective-1"
+      ],
+      "feedback": {
+        "hint": "Use the declared synthetic equation, keep units consistent and preserve the stated model boundary.",
+        "solution": "With (σ/σ₀)^m = (150/300)^4 = 0.0625, S = exp(−0.0625) ≈ 0.9394.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-14 numeric practice and authored variant developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.93941306,
+        "unit": "",
+        "tolerance": 1e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic lot follows S(σ) = exp[−(σ/σ₀)^m] with m = 5 and scale strength σ₀ = 250 MPa. What is survival probability S (between 0 and 1) at applied stress σ = 125 MPa? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.96923323,
+              "unit": "",
+              "tolerance": 1e-05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently and do not reuse the base answer.",
+              "solution": "With (σ/σ₀)^m = (125/250)^5 = 0.03125, S = exp(−0.03125) ≈ 0.9692.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-14:corrosion-wall-margin",
+      "type": "numeric",
+      "prompt": "A fictional manifold wall has initial thickness t₀ = 6.0 mm, bounded synthetic uniform corrosion rate r = 0.08 mm/yr over 15 yr, and minimum required end-of-life wall t_min = 4.0 mm. What is remaining thickness margin above t_min in mm? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-14-objective-2"
+      ],
+      "feedback": {
+        "hint": "Use the declared synthetic equation, keep units consistent and preserve the stated model boundary.",
+        "solution": "Remaining wall t_rem = 6.0 − 0.08 × 15 = 4.8 mm; margin above t_min is 4.8 − 4.0 = 0.8 mm.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-14 numeric practice and authored variant developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.8,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate manifold wall has initial thickness t₀ = 8.0 mm, bounded uniform corrosion rate r = 0.12 mm/yr over 10 yr, and minimum required wall t_min = 5.5 mm. What is remaining thickness margin above t_min in mm? Enter the number only.",
+            "solution_spec": {
+              "answer": 1.3,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently and do not reuse the base answer.",
+              "solution": "Alternate remaining wall t_rem = 8.0 − 0.12 × 10 = 6.8 mm; margin above t_min is 6.8 − 5.5 = 1.3 mm.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-14:series-system-survival",
+      "type": "numeric",
+      "prompt": "A fictional assembly has three declared independent critical series interfaces with synthetic survival probabilities 0.96, 0.95 and 0.98 at the reference cycle. What is the series-system survival probability as a percentage? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-14-objective-3"
+      ],
+      "feedback": {
+        "hint": "Use the declared synthetic equation, keep units consistent and preserve the stated model boundary.",
+        "solution": "Series-system survival = 0.96 × 0.95 × 0.98 × 100 = 89.376%.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-14 numeric practice and authored variant developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 89.376,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate assembly has three declared independent critical series interfaces with survival probabilities 0.94, 0.97 and 0.95. What is the series-system survival probability as a percentage? Enter the number only.",
+            "solution_spec": {
+              "answer": 86.621,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently and do not reuse the base answer.",
+              "solution": "Alternate series-system survival = 0.94 × 0.97 × 0.95 × 100 = 86.621%.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-14:weibull-scatter",
+      "type": "single_choice",
+      "prompt": "How does a lower Weibull modulus m affect lot strength reliability interpretation at stress levels below σ₀?",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-14-objective-1"
+      ],
+      "feedback": {
+        "hint": "Examine how exponent m shapes the Weibull survival tail when σ < σ₀.",
+        "solution": "Because (σ/σ₀)^m is larger for smaller m when σ < σ₀, lower Weibull modulus reflects broader scatter and heavier low-stress tail risk.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-14 conceptual practice developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Lower m indicates wider flaw scatter and higher probability of early low-stress tail failures",
+        "Lower m eliminates volume dependence and forces normal Gaussian symmetry",
+        "Lower m increases survival probability above exp(−σ/σ₀) at every stress",
+        "Lower m guarantees zero defect sensitivity across large castings"
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-14:galvanic-area-ratio",
+      "type": "single_choice",
+      "prompt": "Why can a uniform corrosion-allowance calculation severely underpredict failure risk in a galvanic bimetallic joint?",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-14-objective-3"
+      ],
+      "feedback": {
+        "hint": "Consider cathode-to-anode surface-area ratios in electrochemical coupling.",
+        "solution": "An unfavorable small-anode/large-cathode area ratio drives rapid localized penetration that uniform recession rates fail to capture.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-14 conceptual practice developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Coupling a small active anode to a large noble cathode concentrates attack onto the anode far faster than uniform coupon rates",
+        "Because uniform recession rates always add thickness to the cathodic member",
+        "Because galvanic attack reduces wall loss by subtracting t_min",
+        "Because corrosion never interacts with tensile residual stresses or crevices"
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-14:dfm-synthesis-gates",
+      "type": "multiple_select",
+      "prompt": "Which controls keep an end-to-end digital-thread DFM release synthesis scientifically honest and fail-closed? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "materials-engineering-fabrication-14-objective-1",
+        "materials-engineering-fabrication-14-objective-2",
+        "materials-engineering-fabrication-14-objective-3"
+      ],
+      "feedback": {
+        "hint": "Combine quantitative systems synthesis with R0–R5 ceilings and fail-closed release boundaries.",
+        "solution": "Series survival rigor, R0–R4 ceilings and fail-closed holds belong in synthesis; production_approved is never granted here.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-14 evidence-review practice developed with substantial AI assistance on 2026-12-14; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Propagate series-system survival products and worst-case/independent tolerance bounds without substituting single-link averages",
+        "Cap automated analytical models at R2 and require R3/R4 owner measurements with uncertainty and zero-PII role attribution",
+        "Resolve any missing evidence, unstable SPC lot, or unauthorized R5 claim to evidence_gaps_remain",
+        "Upgrade synthetic_review_complete directly to production_approved once all 14 module equations match"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
     }
   ]
 }
