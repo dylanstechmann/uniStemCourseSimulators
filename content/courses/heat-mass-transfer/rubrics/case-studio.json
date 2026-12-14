@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "heat-mass-transfer",
+  "cases": [
+    {
+      "id": "heat-mass-transfer:case",
+      "prompt": "A steady 1D heated wall of thickness Lw = 0.020 m exhibits total unit thermal resistance R''_tot = Lw/kw + 1/h = 0.0250 m^2*K/W, and a wet-surface rig exhibits an observed evaporation rate N''_A. Explain why neither single-condition scalar uniquely identifies (kw, h) or (hm, Le) and propose two orthogonal experimental or geometric perturbations that break the degeneracies without claiming clinical or regulatory device validation.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "heat-mass-transfer-16-objective-1",
+        "heat-mass-transfer-16-objective-2",
+        "heat-mass-transfer-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "heat-mass-transfer-case-criterion-1",
+          "criterion": "Explains that a single R''_tot = Lw/kw + 1/h constrains only a one-dimensional curve in (kw, h) and requires varying wall thickness Lw or flow velocity (Wilson plot) to isolate intercept 1/h from slope 1/kw.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "heat-mass-transfer-case-criterion-2",
+          "criterion": "Shows that varying surface temperature/vacuum pressure separates radiative h_rad from convective h, while varying Schmidt/Lewis numbers or boundary-layer velocity separates hm from bulk concentration error.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "heat-mass-transfer-case-criterion-3",
+          "criterion": "Keeps all claims bounded to synthetic mathematical model identifiability without clinical thermal-ablation, medical-device approval, or pressure-vessel certification claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "heat-mass-transfer:project-m1-biot",
+      "prompt": "Coupled thermal-diffusive project milestone 1 (suggested week 13). Compute the lumped-capacitance Biot number Bi = h * Lc / ks for candidates P_H1, P_H2, P_H3, and P_H4 in assessment-specs/thermal-mass-candidates.csv and check Bi <= 0.100 (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "heat-mass-transfer-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed Bi = h * Lc / ks independently for all four project candidates P_H1..P_H4 without reusing rehearsal numbers.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified that P_H1, P_H2, and P_H4 satisfy Bi <= 0.100 while P_H3 exceeds the lumped-capacitance bound (Bi = 0.1571 > 0.100).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I stated the assumption of uniform internal properties and constant convective coefficient h.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "heat-mass-transfer:project-m2-wall-temp",
+      "prompt": "Coupled thermal-diffusive project milestone 2 (suggested week 13). Compute steady 1D junction temperature T_wall = T_inf + q''_wall * (Lw/kw + 1/h) with T_inf = 300.0 K for P_H1..P_H4 and check T_wall <= 390.0 K (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "heat-mass-transfer-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I summed conductive resistance Lw/kw and convective resistance 1/h in consistent SI units (m^2*K/W) for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I identified P_H2 (418.83 K) and P_H3 (440.17 K) as exceeding 390.0 K while P_H1 and P_H4 stay below 390.0 K.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted that 1D wall resistance neglects contact resistance, 2D edge spreading, and radiative cooling.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "heat-mass-transfer:project-m3-exchanger",
+      "prompt": "Coupled thermal-diffusive project milestone 3 (suggested week 13). Compute NTU = UA/C_min, C_r = C_min/C_max, counterflow effectiveness epsilon, and heat duty Q = epsilon * C_min * (420 - 300) for P_H1..P_H4 and check Q >= 24,000 W (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "heat-mass-transfer-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed NTU, C_r, and counterflow effectiveness accurately for P_H1..P_H4.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I verified that P_H1, P_H2, and P_H4 exceed 24,000 W while P_H3 delivers only 18,297 W.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted constant-UA and adiabatic-shell idealizations.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "heat-mass-transfer:project-m4-mass-fins",
+      "prompt": "Coupled thermal-diffusive project milestone 4 (suggested week 14). Compute Chilton-Colburn species loss N''_A and fin-array overall efficiency eta_o for P_H1..P_H4, apply all five thresholds jointly, and name every passing candidate and failure mode (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "heat-mass-transfer-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed N''_A <= 1.80e-3 mol/(m^2*s) and eta_o >= 0.850 accurately for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_H1 and P_H4 as passing all five checks, P_H2 as failing solely T_wall (418.83 K > 390.0 K), and P_H3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation script against R_HM_1 and R_HM_2 in thermal-mass-rehearsal.csv first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "heat-mass-transfer:project-m5-limits-scope",
+      "prompt": "Coupled thermal-diffusive project milestone 5 (suggested week 14). Identify two simplifying assumptions across the five coupled equations, propose an orthogonal analytical check for each, and separate algebraic screening from regulatory or clinical thermal claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "heat-mass-transfer-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (constant kw, neglected radiation, uniform U, low-flux Chilton-Colburn analogy, adiabatic fin tips).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational analytical checks (wall thickness sweep, variable C_min Wilson plot, multi-velocity analogy check).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from ASME pressure-vessel certification, clinical thermal-ablation dosing, and pharmaceutical commercialization.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}
