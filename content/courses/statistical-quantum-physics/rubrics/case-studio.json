@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "statistical-quantum-physics",
+  "cases": [
+    {
+      "id": "statistical-quantum-physics:case",
+      "prompt": "A synthetic specimen exhibits molar heat capacity C_V = 0.1150 J/(mol*K) at T = 10.0 K, while a separate rectangular oxide barrier yields WKB tunneling transmission T = 2.558e-3 at electron energy E = 1.50 eV. Explain why neither single-point match uniquely determines (gamma_e, Theta_D) or (V_0, L) and propose two orthogonal parameter sweeps that break these degeneracies without making cryostat qualification or experimental metrology claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "statistical-quantum-physics-16-objective-1",
+        "statistical-quantum-physics-16-objective-2",
+        "statistical-quantum-physics-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "statistical-quantum-physics-case-criterion-1",
+          "criterion": "Shows that C_V(T_0) = gamma_e*T_0 + beta_ph*T_0^3 defines an affine degeneracy curve at fixed T_0, broken by plotting C_V/T against T^2 across cryogenic temperatures.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "statistical-quantum-physics-case-criterion-2",
+          "criterion": "Shows that fixed-energy tunneling T(E_0) constrains L*sqrt(V_0 - E_0) and requires varying incident electron energy E across a wide span to separate V_0 from L.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "statistical-quantum-physics-case-criterion-3",
+          "criterion": "Keeps all claims bounded to synthetic mathematical model identifiability without device fabrication, cryostat safety, clinical imaging, or metrology claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics:project-m1-confinement",
+      "prompt": "Coupled cryogenic quantum-semiconductor project milestone 1 (suggested week 13). Compute 1D infinite quantum-well ground confinement energy E_1 in meV for candidates P_S1, P_S2, P_S3, and P_S4 in assessment-specs/cryo-bandgap-candidates.csv and check E_1 >= 25.0 meV (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "statistical-quantum-physics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed E_1 = h^2 / (8 * m_eff * W^2) in meV independently for P_S1..P_S4 using effective mass m* = m_eff_ratio * m_e.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I flagged P_S3 (8.913 meV) as failing the 25.0 meV confinement floor while P_S1, P_S2, and P_S4 exceed 49 meV.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I documented the infinite-wall parabolic-band idealizations underlying the 1D well formula.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics:project-m2-thermal-carriers",
+      "prompt": "Coupled cryogenic quantum-semiconductor project milestone 2 (suggested week 13). Compute low-T Debye lattice heat capacity C_V,lat and intrinsic carrier density n_i(T) for P_S1..P_S4 and compare against C_V,lat <= 0.300 J/(mol*K) and n_i <= 1.00e10 cm^-3 (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "statistical-quantum-physics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I evaluated C_V,lat = (12*pi^4/5)*R*(T/Theta_D)^3 accurately for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I evaluated n_i(T) = N_eff * exp(-E_g/(2*k_B*T)) using consistent eV units for E_g and k_B*T.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I flagged P_S3 as failing both C_V,lat (1.486 J/(mol*K)) and n_i (5.015e12 cm^-3) while P_S1, P_S2, and P_S4 satisfy both bounds.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics:project-m3-tunneling-zeeman",
+      "prompt": "Coupled cryogenic quantum-semiconductor project milestone 3 (suggested week 13). Compute thick-barrier oxide tunneling transmission T_tun and Zeeman margin chi_Z = g*mu_B*B/(k_B*T) for P_S1..P_S4 and check T_tun <= 1.00e-4 and chi_Z >= 1.50 (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "statistical-quantum-physics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I calculated kappa = sqrt(2*m_e*(V_b - E_e))/hbar and T_tun accurately without dropping the factor of 2 in exp(-2*kappa*L_ox).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified P_S2 (T_tun = 4.212e-4) and P_S3 (T_tun = 3.664e-3) as violating the 1.00e-4 tunneling leakage ceiling.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I verified chi_Z >= 1.50 for P_S1, P_S2, and P_S4 while flagging P_S3 (0.588) as thermally washed out.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics:project-m4-joint-screening",
+      "prompt": "Coupled cryogenic quantum-semiconductor project milestone 4 (suggested week 14). Apply all five screening thresholds jointly to P_S1..P_S4, name every passing candidate and failure mode, and confirm your pipeline against the separate rehearsal pair R_SQ_1 and R_SQ_2 (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "statistical-quantum-physics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I verified my workflow on rehearsal candidates R_SQ_1 (passes all 5) and R_SQ_2 (fails all 5) prior to screening P_S1..P_S4.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_S1 and P_S4 as passing all five checks, P_S2 as failing only T_tun (4.212e-4 > 1.00e-4), and P_S3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I compared the design trade-offs between P_S1 and P_S4 across effective mass, oxide thickness, and magnetic field.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics:project-m5-limits-scope",
+      "prompt": "Coupled cryogenic quantum-semiconductor project milestone 5 (suggested week 14). State at least two physical idealizations across the five screening equations, propose an orthogonal check for each, and separate algebraic candidate screening from foundry process recipes, cryostat certification, or clinical claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "statistical-quantum-physics-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified key idealizations (e.g., infinite square well, pure T^3 Debye truncation, constant N_eff, flat rectangular oxide barrier, free-electron g=2).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed orthogonal analytical checks (e.g., C_V/T vs T^2 intercept, Arrhenius ln(n_i) sweep, multi-bias tunneling slope).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated synthetic algebraic screening from semiconductor cleanroom recipes, cryostat/magnet safety certification, and clinical imaging/dosimetry.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}
