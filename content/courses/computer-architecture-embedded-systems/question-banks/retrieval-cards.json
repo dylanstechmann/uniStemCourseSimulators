@@ -1,0 +1,646 @@
+{
+  "schema_version": "1.0",
+  "course_id": "computer-architecture-embedded-systems",
+  "cards": [
+    {
+      "id": "computer-architecture-embedded-systems-1-card-1",
+      "lesson_id": "computer-architecture-embedded-systems-1",
+      "front": "Fixed-width 32-bit ISA immediate reach",
+      "back": "B-type 12-bit signed field shifted left by 1 bit spans [-4096, +4094] bytes; J-type 20-bit spans +/-1 MiB.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-1-card-2",
+      "lesson_id": "computer-architecture-embedded-systems-1",
+      "front": "Single-cycle critical path",
+      "back": "T_clk,min = t_pc-q + t_imem + t_rf-read + t_alu + t_dmem + t_mux + t_setup, usually set by the load instruction.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-1-card-3",
+      "lesson_id": "computer-architecture-embedded-systems-1",
+      "front": "Iron Law of CPU performance",
+      "back": "T_exec = IC * CPI * T_clk = (IC * CPI) / f_clk; all three factors must be evaluated jointly.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-1-card-4",
+      "lesson_id": "computer-architecture-embedded-systems-1",
+      "front": "Amdahl's Law speedup ceiling",
+      "back": "S_total = 1 / ((1 - f_enh) + f_enh / S_enh), bounded strictly above by S_max = 1 / (1 - f_enh).",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-2-card-1",
+      "lesson_id": "computer-architecture-embedded-systems-2",
+      "front": "5-stage pipeline clock period",
+      "back": "T_pipe,min = max(t_stage,j) + t_reg, capped by the slowest combinational stage plus pipeline register overhead.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-2-card-2",
+      "lesson_id": "computer-architecture-embedded-systems-2",
+      "front": "In-order 5-stage data hazards",
+      "back": "Writes occur in WB after ID reads, so WAR/WAW cannot occur; only RAW true dependences hazard.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-2-card-3",
+      "lesson_id": "computer-architecture-embedded-systems-2",
+      "front": "Load-use RAW stall",
+      "back": "Data from DMEM emerges at end of MEM, forcing a 1-cycle interlock bubble even with EX/MEM and MEM/WB forwarding.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-2-card-4",
+      "lesson_id": "computer-architecture-embedded-systems-2",
+      "front": "Effective pipeline CPI",
+      "back": "CPI_eff = CPI_base + f_lu * s_lu + f_br * (1 - p_hit) * p_mispred.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-3-card-1",
+      "lesson_id": "computer-architecture-embedded-systems-3",
+      "front": "Loop-carried recurrence bound",
+      "back": "Minimum initiation interval is II_min = ceil(Delta_rec / d) cycles/iteration regardless of superscalar width.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-3-card-2",
+      "lesson_id": "computer-architecture-embedded-systems-3",
+      "front": "SIMD tail utilization",
+      "back": "Vectorizing M elements on N_lanes gives utilization eta = M / (N_lanes * ceil(M / N_lanes)).",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-3-card-3",
+      "lesson_id": "computer-architecture-embedded-systems-3",
+      "front": "Roofline ridge point I*",
+      "back": "I* = P_peak / B_mem (FLOP/byte) separates memory-bandwidth-bound (I < I*) from compute-bound (I > I*) kernels.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-3-card-4",
+      "lesson_id": "computer-architecture-embedded-systems-3",
+      "front": "Cache tiling effect on Roofline",
+      "back": "Blocking reused data in SRAM lowers off-chip Q_bytes, shifting arithmetic intensity I rightward past I*.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-4-card-1",
+      "lesson_id": "computer-architecture-embedded-systems-4",
+      "front": "Cache address bit split",
+      "back": "For capacity C, block B, associativity W, address width A: b = log2(B), S = C/(B*W), s = log2(S), t = A - s - b.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-4-card-2",
+      "lesson_id": "computer-architecture-embedded-systems-4",
+      "front": "Associativity tag scaling",
+      "back": "Doubling associativity W at fixed C and B halves sets S, reducing index bits s by 1 and raising tag bits t by 1.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-4-card-3",
+      "lesson_id": "computer-architecture-embedded-systems-4",
+      "front": "Three-C miss taxonomy",
+      "back": "Compulsory (first touch), capacity (working set > C), and conflict (set collisions removable by higher associativity).",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-4-card-4",
+      "lesson_id": "computer-architecture-embedded-systems-4",
+      "front": "Write-back traffic and DMA hazard",
+      "back": "Each miss moves B*(1 + f_dirty) bytes; dirty CPU lines must be cleaned before non-coherent DMA reads RAM.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-5-card-1",
+      "lesson_id": "computer-architecture-embedded-systems-5",
+      "front": "Local vs. global L2 miss rate",
+      "back": "MR_L2,global = MR_L1 * MR_L2,local; two-level AMAT = t_L1 + MR_L1*(t_L2 + MR_L2,local * t_mem).",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-5-card-2",
+      "lesson_id": "computer-architecture-embedded-systems-5",
+      "front": "TLB reach and superpages",
+      "back": "R_TLB = N_TLB * P; mapping larger superpages expands R_TLB without adding associative TLB SRAM.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-5-card-3",
+      "lesson_id": "computer-architecture-embedded-systems-5",
+      "front": "VIPT L1 aliasing constraint",
+      "back": "Keeping s + b <= p (C / W <= P) ensures set index bits stay inside the invariant page offset.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-5-card-4",
+      "lesson_id": "computer-architecture-embedded-systems-5",
+      "front": "DRAM row conflict & refresh",
+      "back": "Same-bank row conflict incurs t_RP + t_RCD + t_CAS; periodic refresh consumes fraction t_RFC / t_REFI.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-6-card-1",
+      "lesson_id": "computer-architecture-embedded-systems-6",
+      "front": "I2C transaction bit count",
+      "back": "An N_bytes I2C transfer uses 9*(N_bytes + 1) + 2 bit-times (START, address+ACK, N bytes+ACKs, STOP).",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-6-card-2",
+      "lesson_id": "computer-architecture-embedded-systems-6",
+      "front": "Classic CAN worst-case bit-stuffing",
+      "back": "Opposite stuff bit inserted after 5 identical bits adds up to floor((N_stuff - 1) / 4) bits across SOF..CRC.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-6-card-3",
+      "lesson_id": "computer-architecture-embedded-systems-6",
+      "front": "DMA CPU offload scaling",
+      "back": "Block DMA moves N_bytes per setup+completion ISR instead of 1 byte/ISR, cutting CPU interrupt load ~N_bytes x.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-6-card-4",
+      "lesson_id": "computer-architecture-embedded-systems-6",
+      "front": "DMA bus contention and coherency",
+      "back": "DMA steals interconnect master cycles and requires D-cache clean/invalidate on non-coherent SRAM.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-7-card-1",
+      "lesson_id": "computer-architecture-embedded-systems-7",
+      "front": "Worst-case interrupt latency",
+      "back": "L_max = t_crit + t_hp + t_bus + L_hw,max, and release jitter equals J = L_max - L_min.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-7-card-2",
+      "lesson_id": "computer-architecture-embedded-systems-7",
+      "front": "Tail-chaining optimization",
+      "back": "Skips redundant unstacking and re-stacking when a second IRQ is already pending at ISR return.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-7-card-3",
+      "lesson_id": "computer-architecture-embedded-systems-7",
+      "front": "IPET static WCET formulation",
+      "back": "Maximizes sum(c_i * x_i) over CFG flow-conservation equations plus explicit developer loop bounds N_max.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-7-card-4",
+      "lesson_id": "computer-architecture-embedded-systems-7",
+      "front": "Out-of-order timing anomalies",
+      "back": "Speculation/port contention can let an L1 hit lengthen global execution, breaking monotonic WCET composition.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-8-card-1",
+      "lesson_id": "computer-architecture-embedded-systems-8",
+      "front": "Liu-Layland RM utilization bound",
+      "back": "U <= n*(2^(1/n) - 1) is sufficient for RM schedulability; exceeding it while U <= 1.0 is inconclusive.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-8-card-2",
+      "lesson_id": "computer-architecture-embedded-systems-8",
+      "front": "Harmonic RM schedulability",
+      "back": "When every larger period is an integer multiple of shorter periods, RM remains schedulable up to U = 1.00.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-8-card-3",
+      "lesson_id": "computer-architecture-embedded-systems-8",
+      "front": "Critical Instant Theorem",
+      "back": "Worst-case response R_i occurs when tau_i releases simultaneously with all higher-priority tasks hp(i).",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-8-card-4",
+      "lesson_id": "computer-architecture-embedded-systems-8",
+      "front": "Exact RTA fixed-point iteration",
+      "back": "R_i^(k+1) = C_i + sum_{j in hp(i)} ceil(R_i^(k)/T_j)*C_j, converged iff R_i <= D_i.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-9-card-1",
+      "lesson_id": "computer-architecture-embedded-systems-9",
+      "front": "EDF optimality & processor demand",
+      "back": "EDF achieves U <= 1.00 for D_i = T_i; for D_i < T_i, check h(t) = sum floor((t+T_i-D_i)/T_i)*C_i <= t.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-9-card-2",
+      "lesson_id": "computer-architecture-embedded-systems-9",
+      "front": "Overload: RM vs. EDF",
+      "back": "RM isolates overload to lowest priorities; EDF suffers a cascading domino effect of missed deadlines.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-9-card-3",
+      "lesson_id": "computer-architecture-embedded-systems-9",
+      "front": "PIP vs. Priority Ceiling Protocol",
+      "back": "PIP suffers chained blocking and deadlock risks; PCP ensures single-blocking and deadlock freedom on single cores.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-9-card-4",
+      "lesson_id": "computer-architecture-embedded-systems-9",
+      "front": "PCP blocking bound B_i",
+      "back": "B_i = max{delta_{j,k} | tau_j in lp(i), ceil(S_k) >= P_i}, including push-through blocking, added into R_i^(0).",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-10-card-1",
+      "lesson_id": "computer-architecture-embedded-systems-10",
+      "front": "What `volatile` guarantees—and omits",
+      "back": "`volatile` prevents register caching and dead-store removal on that MMIO address, but provides zero hardware memory fence.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-10-card-2",
+      "lesson_id": "computer-architecture-embedded-systems-10",
+      "front": "Release-acquire + DMA fences",
+      "back": "Release-store/acquire-load pairs synchronize cores; non-coherent DMA also needs cache clean + DSB/fence w,o.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-10-card-3",
+      "lesson_id": "computer-architecture-embedded-systems-10",
+      "front": "SPSC masked vs. free-running slots",
+      "back": "Masked `(head+1)&(N-1)==tail` yields N - 1 usable slots; monotonic unsigned counters allow all N slots.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-10-card-4",
+      "lesson_id": "computer-architecture-embedded-systems-10",
+      "front": "Atomic CAS contention and ABA",
+      "back": "Contention adds (k-1)*C_retry cycles; pairing a version tag `(ptr, tag)` defeats recycled-address ABA hazards.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-11-card-1",
+      "lesson_id": "computer-architecture-embedded-systems-11",
+      "front": "Q_m.n fixed-point range & step",
+      "back": "Resolution Delta = 2^(-n) and signed range [-2^m, 2^m - 2^(-n)]; Q15*(-1)*(-1) overflows without saturation.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-11-card-2",
+      "lesson_id": "computer-architecture-embedded-systems-11",
+      "front": "Ideal ADC quantization SQNR",
+      "back": "LSB q = V_FS / 2^N, V_q,rms = q / sqrt(12), and full-scale sine SQNR = 6.02*N + 1.76 dB.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-11-card-3",
+      "lesson_id": "computer-architecture-embedded-systems-11",
+      "front": "ENOB from measured SINAD",
+      "back": "ENOB = (SINAD_dB - 1.76) / 6.02 captures thermal noise and harmonic distortion loss.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-11-card-4",
+      "lesson_id": "computer-architecture-embedded-systems-11",
+      "front": "Timer PWM frequency-resolution trade-off",
+      "back": "f_PWM = f_tim / (ARR + 1) and B_PWM = log2(ARR + 1); raising f_PWM shrinks duty-cycle resolution.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-12-card-1",
+      "lesson_id": "computer-architecture-embedded-systems-12",
+      "front": "CMOS dynamic power vs. energy",
+      "back": "P_dyn = C_dyn * V_DD^2 * f_clk; lowering f_clk alone at fixed V_DD leaves dynamic energy per op unchanged and raises leakage energy.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-12-card-2",
+      "lesson_id": "computer-architecture-embedded-systems-12",
+      "front": "Energy-Delay Product (EDP)",
+      "back": "EDP = E_task * T_task penalizes excessive latency blowup when scaling voltage/frequency downward.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-12-card-3",
+      "lesson_id": "computer-architecture-embedded-systems-12",
+      "front": "DVFS vs. race-to-sleep",
+      "back": "DVFS wins when dynamic energy dominates; race-to-sleep wins when active static power >> deep-sleep retention power.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-12-card-4",
+      "lesson_id": "computer-architecture-embedded-systems-12",
+      "front": "Duty-cycled average current",
+      "back": "I_avg = d_act * I_act + (1 - d_act) * I_sleep; at low duty cycle, sleep current often dominates battery life.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-14-card-1",
+      "lesson_id": "computer-architecture-embedded-systems-14",
+      "front": "Two-level trace AMAT in ns",
+      "back": "Convert clock to period T_clk = 1000 / f_MHz, then multiply (L1 + MR1*(L2 + MR2*mem)) by T_clk.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-14-card-2",
+      "lesson_id": "computer-architecture-embedded-systems-14",
+      "front": "Framed bus utilization vs. goodput",
+      "back": "U_bus uses total wire bits (sample_rate * b_wire / bus_rate), while goodput ratio is b_payload / b_wire.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-14-card-3",
+      "lesson_id": "computer-architecture-embedded-systems-14",
+      "front": "Missing telemetry preservation",
+      "back": "Unrecorded cells (e.g., TRACE05 L2 counters) stay explicitly unknown; never substitute 0.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-14-card-4",
+      "lesson_id": "computer-architecture-embedded-systems-14",
+      "front": "Correlated scenario rows boundary",
+      "back": "TRACE01-TRACE06 represent distinct correlated configurations, not independent statistical replicates.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-13-card-1",
+      "lesson_id": "computer-architecture-embedded-systems-13",
+      "front": "Hamming SEC-DED check bits",
+      "back": "Smallest p with 2^p >= k + p + 1 plus 1 overall parity bit gives d_min = 4 (7 bits for k=32, 8 bits for k=64).",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-13-card-2",
+      "lesson_id": "computer-architecture-embedded-systems-13",
+      "front": "SEC-DED syndrome decoding",
+      "back": "s != 0 and P_ov = 1 -> correctable 1-bit flip at bit s; s != 0 and P_ov = 0 -> uncorrectable 2-bit DED trap.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-13-card-3",
+      "lesson_id": "computer-architecture-embedded-systems-13",
+      "front": "CRC burst-detection bound",
+      "back": "Degree-r CRC detects 100% of single burst errors of length <= r bits; longer random bursts collide at rate 2^(-r).",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-13-card-4",
+      "lesson_id": "computer-architecture-embedded-systems-13",
+      "front": "Windowed watchdog & non-certification",
+      "back": "WWDG traps both late hangs (> t_max) and early runaway loops (< t_min); analytical bounds confer zero safety certification.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-project-guide-card-1",
+      "lesson_id": "computer-architecture-embedded-systems-project-guide",
+      "front": "Project 5-channel feasibility screen",
+      "back": "Candidates must jointly satisfy CPI_eff <= 1.35, AMAT <= 5.50 ns, U_bus <= 65%, R_3 <= 20 ms, and P_avg <= 50 mW.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-project-guide-card-2",
+      "lesson_id": "computer-architecture-embedded-systems-project-guide",
+      "front": "Rehearsal-before-candidate discipline",
+      "back": "Verify all five formulas on REV_ALPHA (pass) and REV_BETA (fail) before screening FW_A..FW_D.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-project-guide-card-3",
+      "lesson_id": "computer-architecture-embedded-systems-project-guide",
+      "front": "Blocking-induced RTA jump",
+      "back": "In FW_C, PCP blocking B_3 pushes R_3 past 20 ms into an extra preemption wave, jumping to 23.5 ms.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-project-guide-card-4",
+      "lesson_id": "computer-architecture-embedded-systems-project-guide",
+      "front": "Algebraic screening vs. signoff",
+      "back": "Satisfying synthetic inequalities does not replace hardware verification or safety certification.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-15-card-1",
+      "lesson_id": "computer-architecture-embedded-systems-15",
+      "front": "Cache-thrash WCET inflation",
+      "back": "CPI increase stretches every task's C_i proportionally, eroding RM slack even when nominal U < U_LL.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-15-card-2",
+      "lesson_id": "computer-architecture-embedded-systems-15",
+      "front": "DVFS schedulability floor",
+      "back": "Lowering f_clk stretches C_i by f_nom / f_clk; utilization <= 1.0 and exact RTA set strict f_min ceilings.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-15-card-3",
+      "lesson_id": "computer-architecture-embedded-systems-15",
+      "front": "Priority inversion & DMA race anatomy",
+      "back": "Missing PCP causes unbounded inversion; missing D-cache invalidate + fence causes stale DMA reads despite `volatile`.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-15-card-4",
+      "lesson_id": "computer-architecture-embedded-systems-15",
+      "front": "Strict non-certification boundary",
+      "back": "Cross-layer failure cases teach analytical debugging only, with zero ISO 26262, DO-178C, or IEC 61508 claims.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}
