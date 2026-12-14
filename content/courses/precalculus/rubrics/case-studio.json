@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "precalculus",
+  "cases": [
+    {
+      "id": "precalculus:case",
+      "prompt": "A synthetic growth model matches (0, 10) and (2, 20) using both linear L(t) = 10 + 5t and exponential E(t) = 10*2^(t/2), while two harmonic signals y_1(t) = cos(pi*t) and y_2(t) = cos(3*pi*t) agree at every integer t. Explain why neither matched sample set uniquely identifies the underlying model family and propose two orthogonal sampling checks that break both degeneracies cleanly.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "precalculus-16-objective-1",
+        "precalculus-16-objective-2",
+        "precalculus-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "precalculus-case-criterion-1",
+          "criterion": "Explains why two positive points uniquely fix both a line and an exponential curve and proposes a third non-collinear time sample (e.g., t = 4 where E(4) - L(4) = 10) or semilog slope check.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "precalculus-case-criterion-2",
+          "criterion": "Diagnoses sinusoidal aliasing at integer intervals where (3*pi - pi)*1 = 2*pi and specifies sub-Nyquist sampling (e.g., t = 0.25) to separate cos(pi*t) and cos(3*pi*t).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "precalculus-case-criterion-3",
+          "criterion": "Keeps claims bounded to synthetic algebraic model identifiability without statistical inference, calculus differentiation, or institutional credit claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "precalculus:project-m1-functions-scaling",
+      "prompt": "Trajectory-envelope project milestone 1 (suggested week 13). Compute quadratic apex height h_max = quad_c + quad_b^2/(4*quad_a) and exponential envelope E(t_chk) = amp_a0 * exp(-decay_k * t_chk) for candidates P_T1..P_T4 in assessment-specs/trajectory-envelope-candidates.csv and check h_max >= 25.0 m and E <= 1.50.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "precalculus-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed h_max and E(t_chk) independently for P_T1, P_T2, P_T3, and P_T4 without reusing rehearsal numbers.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I flagged P_T3 as failing both h_max >= 25.0 m (15.0 m) and E <= 1.50 (2.9754), while P_T1, P_T2, and P_T4 clear both bounds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the constant-coefficient parabola and zero-offset exponential decay idealizations.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "precalculus:project-m2-trig-vectors",
+      "prompt": "Trajectory-envelope project milestone 2 (suggested week 13). Compute 2D scalar projection p_v = (u_x*v_x + u_y*v_y)/hypot(v_x, v_y) and interior alignment angle arccos(p_v / ||u||) for P_T1..P_T4 and verify p_v >= 12.0 m.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "precalculus-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I normalized by ||v|| rather than ||v||^2 when computing scalar projection p_v in meters.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I identified P_T3 (p_v = 8.8 m) as failing the 12.0 m alignment threshold while P_T1 (17.0 m), P_T2 (16.0 m), and P_T4 (20.0 m) pass.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I verified alignment angles in radians using arccos(p_v / ||u||).",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "precalculus:project-m3-conics-series",
+      "prompt": "Trajectory-envelope project milestone 3 (suggested week 13). Compute conic ellipse eccentricity eps = sqrt(ell_a^2 - ell_b^2)/ell_a and infinite geometric series sum S_inf = geom_s1/(1 - geom_r) for P_T1..P_T4 and check eps <= 0.800 and S_inf <= 100.0.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "precalculus-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I confirmed |geom_r| < 1 before evaluating S_inf = geom_s1 / (1 - geom_r) for every candidate.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified P_T2 as failing eccentricity (0.8660 > 0.800) while clearing S_inf = 88.0, and P_T3 as failing both (eps = 0.9231, S_inf = 114.29).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that increasing ell_b toward ell_a lowers eccentricity independently of the other four equations.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "precalculus:project-m4-screening-synthesis",
+      "prompt": "Trajectory-envelope project milestone 4 (suggested week 14). Apply all five thresholds jointly to P_T1..P_T4, name every passing candidate and every rejection reason, and cross-check your formulas against the separate rehearsal CSV (R_PATH_1, R_PATH_2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "precalculus-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I confirmed my calculation pipeline on R_PATH_1 (passes all five) and R_PATH_2 (fails all five) first.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_T1 and P_T4 as passing all five bounds, P_T2 as failing only eccentricity (0.8660 > 0.800), and P_T3 as failing all five.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I preserved exact units and tolerances across every tabulated candidate check.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "precalculus:project-m5-identifiability-limits",
+      "prompt": "Trajectory-envelope project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled precalculus equations, propose an orthogonal algebraic check for each, and separate synthetic candidate screening from calculus optimization or operational certification.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "precalculus-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified key model idealizations (constant quadratic coefficients, zero-offset exponential decay, planar 2D projection, unrotated conic axes, constant |r| < 1 series ratio).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed orthogonal parameter checks (e.g., third-point exponential check, minor-axis perturbation, multi-angle projection check).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold checks from calculus differentiation, physical system certification, and academic placement credit.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}
