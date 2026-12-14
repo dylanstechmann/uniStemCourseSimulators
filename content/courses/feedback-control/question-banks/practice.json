@@ -1,0 +1,4911 @@
+{
+  "schema_version": "1.0",
+  "course_id": "feedback-control",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "feedback-control-1:motor-time-constant",
+      "type": "numeric",
+      "prompt": "A synthetic armature-controlled DC motor (negligible inductance) has rotor inertia J = 0.026 kg*m^2, viscous damping b = 0.030 N*m*s/rad, torque and back-EMF constants K_t = K_e = 0.50 (SI), and armature resistance R_a = 2.50 ohm. Calculate the open-loop mechanical time constant tau_m in seconds. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.19999999999999998,
+        "unit": "s",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute b_eff = b + K_t*K_e/R_a, then divide J by b_eff.",
+        "solution": "b_eff = 0.030 + 0.25/2.50 = 0.1300 N*m*s/rad, so tau_m = 0.026 / 0.1300 = 0.2000 s.",
+        "lesson_ids": [
+          "feedback-control-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "tau-02",
+            "prompt": "An alternate synthetic DC motor has inertia J = 0.028 kg*m^2, viscous damping b = 0.020 N*m*s/rad, K_t = K_e = 0.60 (SI), and R_a = 3.00 ohm. Calculate the open-loop mechanical time constant tau_m in seconds. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.2,
+              "unit": "s",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute b_eff = b + K_t*K_e/R_a and evaluate tau_m = J / b_eff.",
+              "solution": "b_eff = 0.020 + 0.36/3.00 = 0.1400, giving tau_m = 0.028 / 0.1400 = 0.2000 s.",
+              "lesson_ids": [
+                "feedback-control-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-1:mason-nontouching-gain",
+      "type": "numeric",
+      "prompt": "A synthetic signal-flow graph has two forward paths P_1 = 2.40 and P_2 = 0.60, and two nontouching negative feedback loops L_1 = -0.40 and L_2 = -0.25. Path P_1 touches L_1 only (not L_2), while path P_2 touches both L_1 and L_2. Calculate the overall DC gain T = Y/R using Mason's gain formula. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.0571428571428574,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Delta = 1 - (L_1 + L_2) + L_1*L_2, Delta_1 = 1 - L_2, Delta_2 = 1, and T = (P_1*Delta_1 + P_2*Delta_2)/Delta.",
+        "solution": "Delta = 1 - (-0.65) + 0.10 = 1.7500, Delta_1 = 1.25, Delta_2 = 1, so T = (2.40*1.25 + 0.60)/1.7500 = 2.0571.",
+        "lesson_ids": [
+          "feedback-control-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-1:modeling-mason-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate the DC velocity gain of the synthetic motor (J = 0.026, b = 0.030, K_t = K_e = 0.50, R_a = 2.50) and a separate negative feedback loop (G = 12.0, H = 0.25). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "feedback-control-1-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "km_dc",
+          "type": "numeric",
+          "prompt": "DC velocity gain K_m = (K_t/R_a)/b_eff of the motor in Lesson 1 (rad/(s*V)).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tfb_dc",
+          "type": "numeric",
+          "prompt": "Closed-loop DC gain of forward block G = 12.0 with negative feedback gain H = 0.25.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mason_rule",
+          "type": "single_choice",
+          "prompt": "In Mason's gain formula, what does the cofactor Delta_k represent?",
+          "options": [
+            "Graph determinant evaluated after deleting every loop that touches forward path P_k",
+            "Sum of all loop gains that touch forward path P_k",
+            "Product of all forward path gains divided by total loop count"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "km_dc",
+            "type": "numeric",
+            "answer": 1.5384615384615385,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tfb_dc",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mason_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Recall K_m = (K_t/R_a)/(b + K_t*K_e/R_a) and T = G/(1 + G*H).",
+        "solution": "K_m = 0.20 / 0.1300 = 1.5385, and T = 12 / (1 + 3) = 3.0000.",
+        "lesson_ids": [
+          "feedback-control-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-1:block-mason-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about linear transfer-function modeling, block diagrams, and Mason's gain formula.",
+      "options": [
+        "Electrical back-EMF raises effective motor damping by K_t*K_e/R_a without external velocity sensors.",
+        "In Mason's determinant Delta, pairs of mutually nontouching loops enter with a positive sign (+ L_i*L_j).",
+        "Cascaded plant blocks always multiply cleanly as G_2(s)*G_1(s) even when stage 2 draws heavy current from an unbuffered stage 1.",
+        "Moving a summing junction upstream past block G(s) requires inserting 1/G(s) in the incoming branch to preserve signal equivalence."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "feedback-control-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check loading effects between unbuffered physical stages and the alternating signs of Mason's determinant.",
+        "solution": "Statements 0, 1, and 3 are true; unbuffered loading alters upstream states so simple transfer multiplication fails.",
+        "lesson_ids": [
+          "feedback-control-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-1:thermal-plant-pole",
+      "type": "single_choice",
+      "prompt": "A synthetic lumped thermal chamber has thermal capacitance C_th = 400 J/K and thermal resistance R_th = 0.50 K/W to ambient. Where does the open-loop thermal pole sit in the s-plane?",
+      "options": [
+        "s = -0.0050 rad/s",
+        "s = -200 rad/s",
+        "s = -0.50 rad/s",
+        "s = -2.00 rad/s"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute tau_th = R_th * C_th and invert for the pole at s = -1/tau_th.",
+        "solution": "tau_th = 0.50 * 400 = 200 s, placing the pole at s = -1/200 = -0.0050 rad/s.",
+        "lesson_ids": [
+          "feedback-control-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-1:nontouching-loops-def",
+      "type": "single_choice",
+      "prompt": "Two feedback loops in a signal-flow graph are classified as nontouching when they:",
+      "options": [
+        "Share no common signal nodes",
+        "Have equal loop-gain magnitudes at s = 0",
+        "Lie in separate forward paths with identical poles",
+        "Have opposite signs in the summing junction"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check the graph-theoretic condition for loop independence in Mason's determinant.",
+        "solution": "Nontouching loops have zero shared nodes in the signal-flow graph.",
+        "lesson_ids": [
+          "feedback-control-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-2:second-order-overshoot",
+      "type": "numeric",
+      "prompt": "A canonical second-order unity-DC-gain system (zero finite zeros) has damping ratio zeta = 0.480 and natural frequency w_n = 12.0 rad/s. Calculate the unit-step percent overshoot (%OS). Enter the value and unit (%).",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 17.925757503511456,
+        "unit": "%",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate %OS = 100 * exp(-pi * zeta / sqrt(1 - zeta^2)).",
+        "solution": "%OS = 100 * exp(-pi * 0.480 / sqrt(1 - 0.480^2)) = 17.926%.",
+        "lesson_ids": [
+          "feedback-control-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "os-02",
+            "prompt": "An alternate canonical second-order system has damping ratio zeta = 0.550 and natural frequency w_n = 10.0 rad/s. Calculate the unit-step percent overshoot (%OS). Enter the value and unit (%).",
+            "solution_spec": {
+              "answer": 12.632408676149348,
+              "unit": "%",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply %OS = 100 * exp(-pi * zeta / sqrt(1 - zeta^2)).",
+              "solution": "%OS = 100 * exp(-pi * 0.550 / sqrt(1 - 0.550^2)) = 12.632%.",
+              "lesson_ids": [
+                "feedback-control-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-2:second-order-settling",
+      "type": "numeric",
+      "prompt": "Using the same canonical underdamped parameters (zeta = 0.480, w_n = 12.0 rad/s), compute the 2% settling time t_s = 4 / (zeta * w_n) in seconds. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.6944444444444444,
+        "unit": "s",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute the real decay rate sigma = zeta * w_n and divide 4 by sigma.",
+        "solution": "sigma = 0.480 * 12.0 = 5.76 rad/s, so t_s = 4 / 5.76 = 0.6944 s.",
+        "lesson_ids": [
+          "feedback-control-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-2:transient-specs-table",
+      "type": "data_interpretation",
+      "prompt": "Reconcile peak time for the synthetic loop (zeta = 0.480, w_n = 12.0 rad/s), target damping for an 8.0% overshoot limit, and zero effects. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "feedback-control-2-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "tp_sec",
+          "type": "numeric",
+          "prompt": "Unit-step peak time t_p (in s) for zeta = 0.480, w_n = 12.0 rad/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "zeta_8pct",
+          "type": "numeric",
+          "prompt": "Minimum damping ratio zeta required to cap canonical overshoot at 8.0%.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rhp_zero",
+          "type": "single_choice",
+          "prompt": "What transient signature is introduced by adding a real right-half-plane zero (1 - s/z, z > 0) to a stable second-order step response?",
+          "options": [
+            "Initial inverse undershoot before rising toward the positive steady-state value",
+            "Strict elimination of all overshoot regardless of damping ratio",
+            "Sustained undamped sinusoidal oscillation at frequency z"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tp_sec",
+            "type": "numeric",
+            "answer": 0.2984256147196521,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "zeta_8pct",
+            "type": "numeric",
+            "answer": 0.6265771868559205,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rhp_zero",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use t_p = pi / (w_n*sqrt(1 - zeta^2)) and zeta = -ln(M_p)/sqrt(pi^2 + ln^2(M_p)).",
+        "solution": "t_p = 0.2984 s, zeta_req = 0.6266, and an RHP zero causes initial inverse undershoot.",
+        "lesson_ids": [
+          "feedback-control-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-2:dominant-poles-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about second-order pole geometry and extra-pole/zero effects.",
+      "options": [
+        "Lines of constant 2% settling time form vertical boundaries Re(s) = -4/t_s in the s-plane.",
+        "Adding a finite LHP zero near the dominant complex poles reduces percent overshoot by smoothing the initial derivative.",
+        "When an extra real LHP pole sits more than 5x farther left than zeta*w_n, the dominant second-order approximation remains accurate.",
+        "Lines of constant damping ratio zeta form rays from the origin at angle theta = arccos(zeta) from the negative real axis."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "feedback-control-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that an LHP zero adds +1/z * d/dt of the step response, boosting initial slope and overshoot.",
+        "solution": "Statements 0, 2, and 3 hold; an LHP zero increases rather than reduces overshoot.",
+        "lesson_ids": [
+          "feedback-control-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-2:first-order-rise-time",
+      "type": "single_choice",
+      "prompt": "A synthetic first-order low-pass plant G(s) = 1 / (0.25*s + 1) receives a unit step at t = 0. What is its 10%-to-90% rise time t_r = tau * ln(9)?",
+      "options": [
+        "0.549 s",
+        "0.250 s",
+        "1.000 s",
+        "2.197 s"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Multiply time constant tau = 0.25 s by ln(9) = 2.1972.",
+        "solution": "t_r = 0.25 * ln(9) = 0.5493 s.",
+        "lesson_ids": [
+          "feedback-control-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-2:complex-pole-damping",
+      "type": "single_choice",
+      "prompt": "A unity-DC-gain second-order loop has closed-loop poles at s = -4.0 +/- j3.0 rad/s. What are its natural frequency w_n and damping ratio zeta?",
+      "options": [
+        "w_n = 5.0 rad/s and zeta = 0.80",
+        "w_n = 3.0 rad/s and zeta = 0.60",
+        "w_n = 7.0 rad/s and zeta = 0.57",
+        "w_n = 5.0 rad/s and zeta = 0.60"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate w_n = sqrt(sigma^2 + w_d^2) and zeta = sigma / w_n.",
+        "solution": "w_n = sqrt(4^2 + 3^2) = 5.0 rad/s and zeta = 4.0 / 5.0 = 0.80.",
+        "lesson_ids": [
+          "feedback-control-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-3:ramp-steady-state-error",
+      "type": "numeric",
+      "prompt": "A stable unity-feedback loop has open-loop transfer function L(s) = 36*(s + 2) / [s*(s + 4)*(s + 6)]. Calculate the steady-state error to a unit-ramp reference r(t) = t*u(t) in seconds. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.3333333333333333,
+        "unit": "s",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate K_v = lim_{s->0} s*L(s) and invert e_ss = 1/K_v.",
+        "solution": "K_v = (36 * 2) / (4 * 6) = 3.000 s^-1, so e_ss = 1 / 3.000 = 0.3333 s.",
+        "lesson_ids": [
+          "feedback-control-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ramp-02",
+            "prompt": "An alternate stable unity-feedback loop has L(s) = 48*(s + 3) / [s*(s + 4)*(s + 9)]. Calculate the steady-state unit-ramp tracking error in seconds. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.25,
+              "unit": "s",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute K_v = lim_{s->0} s*L(s) and invert for e_ss.",
+              "solution": "K_v = (48 * 3) / (4 * 9) = 4.000 s^-1, giving e_ss = 0.2500 s.",
+              "lesson_ids": [
+                "feedback-control-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-3:type0-step-error",
+      "type": "numeric",
+      "prompt": "A stable Type 0 unity-feedback loop has L(s) = 15*(s + 2) / [(s + 3)*(s + 5)]. Calculate the steady-state tracking error to a unit step r(t) = u(t). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.3333333333333333,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute position constant K_p = L(0), then evaluate e_ss = 1 / (1 + K_p).",
+        "solution": "K_p = (15 * 2) / (3 * 5) = 2.000, so e_ss = 1 / (1 + 2.000) = 0.3333.",
+        "lesson_ids": [
+          "feedback-control-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-3:error-constants-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze a stable Type 2 unity-feedback loop L_2(s) = 45*(s + 2)/[s^2*(s + 3)*(s + 5)] and upstream disturbance placement. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "feedback-control-3-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "ka_val",
+          "type": "numeric",
+          "prompt": "Acceleration error constant K_a (in s^-2) for stable L_2(s) = 45*(s+2)/[s^2*(s+3)*(s+5)].",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ess_parab",
+          "type": "numeric",
+          "prompt": "Steady-state error to a unit parabola r(t) = 0.5*t^2*u(t) for L_2(s).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dist_int",
+          "type": "single_choice",
+          "prompt": "A unit-step load disturbance D(s) = 1/s enters at the input of plant G_p(s) = 4/(s*(s+2)) under pure proportional control G_c(s) = 5 (unity feedback). What is the steady-state disturbance output y_d(inf)?",
+          "options": [
+            "0.200 (nonzero offset because no integrator sits inside G_c upstream of D)",
+            "0.000 (zero offset because G_p contains a pole at s = 0)",
+            "Infinite divergence regardless of closed-loop stability"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ka_val",
+            "type": "numeric",
+            "answer": 6.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ess_parab",
+            "type": "numeric",
+            "answer": 0.16666666666666666,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dist_int",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate K_a = lim_{s->0} s^2*L_2(s), e_ss = 1/K_a, and lim_{s->0} s*G_p/(1 + G_c*G_p)*(1/s).",
+        "solution": "K_a = 6.000 s^-2, e_ss = 0.1667, and y_d(inf) = 1/G_c(0) = 0.200.",
+        "lesson_ids": [
+          "feedback-control-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-3:system-type-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding system type, non-unity feedback, and sensitivity.",
+      "options": [
+        "In a non-unity feedback loop with H(0) != 1, a forward integrator makes y(inf) converge to r_0 / H(0) rather than r_0.",
+        "The Internal Model Principle states that zero steady-state sinusoidal error at w_0 requires loop poles at +/- j*w_0.",
+        "Logarithmic sensitivity S_{G_p}^T = 1 / (1 + L) shrinks when open-loop gain |L| is large in the operating band.",
+        "Applying the Final Value Theorem to L(s) = 10/(s - 2) still yields the exact physical steady-state error."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "feedback-control-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that the Final Value Theorem is strictly invalid whenever closed-loop poles lie in Re(s) >= 0.",
+        "solution": "Statements 0, 1, and 2 are accurate; FVT fails for unstable closed-loop systems.",
+        "lesson_ids": [
+          "feedback-control-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-3:sensor-gain-sensitivity",
+      "type": "single_choice",
+      "prompt": "In a high-loop-gain feedback loop (|G_c*G_p*H| >> 1), what is the approximate logarithmic sensitivity S_H^T of closed-loop T(s) to small calibration drift in sensor H(s)?",
+      "options": [
+        "Approximately -1 (sensor calibration errors pass directly to the output)",
+        "Approximately 0 (feedback completely cancels sensor drift)",
+        "Approximately +1/L (inversely proportional to loop gain)",
+        "Infinite at DC regardless of loop stability"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Differentiate T = G_c*G_p / (1 + G_c*G_p*H) with respect to H.",
+        "solution": "S_H^T = -G_c*G_p*H / (1 + G_c*G_p*H) -> -1 when loop gain is large; feedback cannot correct sensor errors.",
+        "lesson_ids": [
+          "feedback-control-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-3:type1-parabola-error",
+      "type": "single_choice",
+      "prompt": "A stable unity-feedback loop is Type 1 with K_v = 12.0 s^-1. What is its steady-state error to a unit-parabolic input r(t) = 0.5*t^2*u(t)?",
+      "options": [
+        "Infinite (diverges unboundedly as t -> infinity)",
+        "0.0833",
+        "0.0000",
+        "0.5000"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check K_a = lim_{s->0} s^2*L(s) for a Type 1 system.",
+        "solution": "For Type 1, K_a = 0, so e_ss,parabola = 1/K_a = infinity.",
+        "lesson_ids": [
+          "feedback-control-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-4:routh-cubic-max-gain",
+      "type": "numeric",
+      "prompt": "A synthetic closed-loop characteristic polynomial is P(s) = s^3 + 8*s^2 + 20*s + K = 0. Calculate the strict upper stability limit K_max above which closed-loop poles enter the right half-plane. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 160.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "For s^3 + a_2*s^2 + a_1*s + a_0, Hurwitz stability requires a_2*a_1 > a_0.",
+        "solution": "K_max = 8 * 20 = 160.0 (stable for 0 < K < 160).",
+        "lesson_ids": [
+          "feedback-control-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "routh-02",
+            "prompt": "An alternate synthetic closed-loop characteristic polynomial is P(s) = s^3 + 7*s^2 + 18*s + K = 0. Calculate the strict upper stability limit K_max. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 126.0,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply the cubic Routh-Hurwitz condition K < a_2 * a_1.",
+              "solution": "K_max = 7 * 18 = 126.0.",
+              "lesson_ids": [
+                "feedback-control-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-4:routh-boundary-freq",
+      "type": "numeric",
+      "prompt": "At the marginal gain K = K_max for P(s) = s^3 + 8*s^2 + 20*s + K = 0, form the Routh auxiliary polynomial from the s^2 row to determine the exact imaginary-axis oscillation frequency w_cross in rad/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4.47213595499958,
+        "unit": "rad/s",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Set A(s) = 8*s^2 + K_max = 0 and solve for |s| = w_cross.",
+        "solution": "A(s) = 8*s^2 + 160 = 0 gives s^2 = -20, so w_cross = sqrt(20) = 4.4721 rad/s.",
+        "lesson_ids": [
+          "feedback-control-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-4:routh-quartic-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze the synthetic quartic characteristic polynomial s^4 + 5*s^3 + 12*s^2 + 20*s + K = 0 and unstable pole-zero cancellation. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "feedback-control-4-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "b1_pivot",
+          "type": "numeric",
+          "prompt": "Entry b_1 in the s^2 row of the Routh array for s^4 + 5*s^3 + 12*s^2 + 20*s + K.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "k_qmax",
+          "type": "numeric",
+          "prompt": "Upper Routh stability limit K_max for s^4 + 5*s^3 + 12*s^2 + 20*s + K = 0.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "wq_cross",
+          "type": "numeric",
+          "prompt": "Auxiliary-polynomial oscillation frequency (in rad/s) at K = K_max.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "internal_cancel",
+          "type": "single_choice",
+          "prompt": "If compensator G_c(s) = (s - 2)/(s + 4) cancels an unstable pole of G_p(s) = 3/((s - 2)*(s + 1)), is the unity-feedback loop internally stable?",
+          "options": [
+            "No; the hidden factor (s - 2) remains in the closed-loop characteristic polynomial and destabilizes disturbance/control paths",
+            "Yes; cancelling (s - 2) removes it from T_yr(s) so all four Gang-of-Four maps are stable",
+            "Yes; as long as gain K < 4"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "b1_pivot",
+            "type": "numeric",
+            "answer": 8.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "k_qmax",
+            "type": "numeric",
+            "answer": 32.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "wq_cross",
+            "type": "numeric",
+            "answer": 1.5811388300841898,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "internal_cancel",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Build the Routh array rows s^4, s^3, s^2, s^1, s^0 and solve A(s) = b_1*s^2 + K_max = 0.",
+        "solution": "b_1 = (5*12 - 20)/5 = 8.00, K_max = 32.00, w_cross = 1.5811 rad/s, and RHP cancellation is internally unstable.",
+        "lesson_ids": [
+          "feedback-control-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-4:routh-special-cases-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about BIBO stability, internal stability, and Routh-Hurwitz special cases.",
+      "options": [
+        "If column 1 of a nonzero Routh row is zero, substituting epsilon -> 0+ preserves the exact RHP root count.",
+        "An all-zero Routh row occurs only when roots appear symmetrically about the origin (such as +/- j*w or +/- r).",
+        "A polynomial with strictly positive coefficients is automatically guaranteed to have all roots in the open LHP.",
+        "Internal stability requires every root of N_c*N_p + D_c*D_p = 0 to lie strictly in the open left half-plane."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "feedback-control-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember that positive coefficients are necessary, NOT sufficient, for polynomials of degree >= 3.",
+        "solution": "Statements 0, 1, and 3 hold; e.g., s^3 + s^2 + s + 6 has all positive coefficients yet is unstable.",
+        "lesson_ids": [
+          "feedback-control-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-4:rhp-root-count-sign",
+      "type": "single_choice",
+      "prompt": "Suppose a standard Routh array (no zero rows) yields column-1 entries [1, 4, -2, +5, +12]. How many closed-loop poles lie strictly in the open right half-plane?",
+      "options": [
+        "2 RHP poles (two sign changes: +4 to -2, and -2 to +5)",
+        "1 RHP pole (one negative entry in the first column)",
+        "3 RHP poles",
+        "0 RHP poles because the constant term +12 is positive"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Count sign transitions moving sequentially down column 1.",
+        "solution": "Signs (+, +, -, +, +) undergo two sign changes, indicating exactly 2 open-RHP roots.",
+        "lesson_ids": [
+          "feedback-control-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-4:shifted-routh-margin",
+      "type": "single_choice",
+      "prompt": "To verify using Routh-Hurwitz that every closed-loop pole of P(s) satisfies Re(s) < -2.0 (settling decay margin >= 2.0 s^-1), what substitution should be applied to P(s)?",
+      "options": [
+        "Substitute s = u - 2.0 and check that the transformed polynomial in u is Hurwitz",
+        "Substitute s = u + 2.0 and check for zero sign changes",
+        "Multiply the s^1 coefficient by 2.0",
+        "Divide every coefficient by 2^k"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Find u such that Re(s) < -2 corresponds to Re(u) < 0.",
+        "solution": "With s = u - 2.0, Re(u) = Re(s) + 2.0 < 0 iff Re(s) < -2.0.",
+        "lesson_ids": [
+          "feedback-control-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-5:root-locus-centroid",
+      "type": "numeric",
+      "prompt": "A unity-feedback system has open-loop transfer function G(s)H(s) = K / [s*(s + 3)*(s + 9)]. Calculate the real-axis asymptote centroid sigma_a. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": -4.0,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute sigma_a = (sum of finite poles - sum of finite zeros) / (n - m).",
+        "solution": "sigma_a = ((0 - 3 - 9) - 0) / (3 - 0) = -4.000.",
+        "lesson_ids": [
+          "feedback-control-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "cent-02",
+            "prompt": "An alternate open-loop transfer function is G(s)H(s) = K / [s*(s + 4)*(s + 11)]. Calculate the real-axis asymptote centroid sigma_a. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": -5.0,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute sigma_a = (sum of poles - sum of zeros) / (n - m).",
+              "solution": "sigma_a = (0 - 4 - 11) / 3 = -5.000.",
+              "lesson_ids": [
+                "feedback-control-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-5:root-locus-breakaway",
+      "type": "numeric",
+      "prompt": "For G(s)H(s) = K / [s*(s + 3)*(s + 9)], solve dK/ds = 0 to find the real-axis breakaway point s_b inside the interval (-3, 0). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": -1.3542486889354093,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Set d/ds(s^3 + 12*s^2 + 27*s) = 3*s^2 + 24*s + 27 = 0 and select the root in (-3, 0).",
+        "solution": "s^2 + 8*s + 9 = 0 yields s = -4 +/- sqrt(7); the root in (-3, 0) is s_b = -1.3542.",
+        "lesson_ids": [
+          "feedback-control-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-5:root-locus-metrics-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate the breakaway gain of G(s)H(s) = K/[s(s+3)(s+9)] and the asymptotes of G_2(s)H_2(s) = K(s+8)/[s(s+1)(s+3)(s+6)]. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "feedback-control-5-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "kb_break",
+          "type": "numeric",
+          "prompt": "Breakaway gain K_b at s_b = -4 + sqrt(7) for G(s)H(s) = K / [s*(s+3)*(s+9)].",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sigma_4p1z",
+          "type": "numeric",
+          "prompt": "Asymptote centroid sigma_a for G_2(s)H_2(s) = K*(s + 8) / [s*(s + 1)*(s + 3)*(s + 6)].",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "asym_angle",
+          "type": "single_choice",
+          "prompt": "What are the asymptote angles for G_2(s)H_2(s) with n = 4 poles and m = 1 finite zero (K > 0)?",
+          "options": [
+            "60 deg, 180 deg, and 300 deg",
+            "45 deg, 135 deg, 225 deg, and 315 deg",
+            "90 deg and 270 deg"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "kb_break",
+            "type": "numeric",
+            "answer": 17.04051835490427,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sigma_4p1z",
+            "type": "numeric",
+            "answer": -0.6666666666666666,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "asym_angle",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use K_b = -s_b*(s_b+3)*(s_b+9), sigma_a = (sum p_i - sum z_j)/(n-m), and theta_k = (2k+1)*180/(n-m).",
+        "solution": "K_b = 17.041, sigma_a = -0.6667, and n - m = 3 gives asymptotes at 60, 180, 300 deg.",
+        "lesson_ids": [
+          "feedback-control-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-5:root-locus-rules-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about positive-gain (K > 0) root-locus geometry.",
+      "options": [
+        "Every point on the locus satisfies sum angle(s - z_j) - sum angle(s - p_i) = (2k + 1)*180 deg.",
+        "A negative centroid sigma_a < 0 guarantees the closed-loop system stays stable for arbitrarily large K -> infinity.",
+        "A real-axis point belongs to the K > 0 locus iff the total count of real poles and real zeros to its right is odd.",
+        "Branches that do not terminate at finite zeros approach asymptotes at infinity as K -> infinity."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "feedback-control-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether 60 deg asymptotes (for n - m >= 3) eventually cross into the right half-plane even when sigma_a < 0.",
+        "solution": "Statements 0, 2, and 3 are true; asymptotes at +/- 60 deg enter the RHP at high K even with sigma_a < 0.",
+        "lesson_ids": [
+          "feedback-control-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-5:departure-angle-complex-pole",
+      "type": "single_choice",
+      "prompt": "An open-loop plant G(s)H(s) = K / [s*(s^2 + 4*s + 8)] has poles at 0 and -2 +/- j2. What is the angle of departure from the upper complex pole p_1 = -2 + j2?",
+      "options": [
+        "-45 deg (or +315 deg)",
+        "+45 deg",
+        "-90 deg",
+        "+180 deg"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply phi_dep = 180 deg - angle(p_1 - 0) - angle(p_1 - (-2 - j2)).",
+        "solution": "angle(-2+j2) = 135 deg and angle(j4) = 90 deg, so phi_dep = 180 - 135 - 90 = -45 deg.",
+        "lesson_ids": [
+          "feedback-control-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-5:gain-magnitude-condition",
+      "type": "single_choice",
+      "prompt": "If point s_0 = -1 + j2 lies on the root locus of G(s)H(s) = K*(s + 2) / [s*(s + 4)], what positive gain K places a closed-loop pole at s_0?",
+      "options": [
+        "K = sqrt(5) * sqrt(13) / sqrt(5) = sqrt(13) = 3.606",
+        "K = 5.000",
+        "K = 1 / sqrt(13) = 0.277",
+        "K = 2.000"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate K = |s_0| * |s_0 + 4| / |s_0 + 2|.",
+        "solution": "|s_0| = sqrt(5), |s_0 + 4| = |3 + j2| = sqrt(13), |s_0 + 2| = |1 + j2| = sqrt(5), so K = sqrt(13) = 3.606.",
+        "lesson_ids": [
+          "feedback-control-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-6:series-to-parallel-kp",
+      "type": "numeric",
+      "prompt": "A series (interacting) PID controller G_c(s) = K_c*(1 + 1/(tau_i*s))*(tau_d*s + 1) has K_c = 3.00, tau_i = 0.80 s, and tau_d = 0.20 s. Calculate the equivalent parallel proportional gain K_P. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3.75,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Expand K_c*(1 + tau_d/tau_i + 1/(tau_i*s) + tau_d*s).",
+        "solution": "K_P = K_c*(1 + tau_d/tau_i) = 3.00*(1 + 0.20/0.80) = 3.750.",
+        "lesson_ids": [
+          "feedback-control-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "pid-02",
+            "prompt": "An alternate series PID controller has K_c = 4.00, tau_i = 0.60 s, and tau_d = 0.15 s. Calculate the equivalent parallel proportional gain K_P. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 5.0,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate K_P = K_c*(1 + tau_d/tau_i).",
+              "solution": "K_P = 4.00*(1 + 0.15/0.60) = 5.000.",
+              "lesson_ids": [
+                "feedback-control-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-6:derivative-filter-pole",
+      "type": "numeric",
+      "prompt": "A filtered PID derivative channel D_filt(s) = K_P*T_d*s / (1 + (T_d/N)*s) uses T_d = 0.200 s and roll-off factor N = 12. Calculate the filter corner pole frequency p_f = N / T_d in rad/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 60.0,
+        "unit": "rad/s",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Identify the denominator pole 1 + s/p_f = 0 where p_f = N / T_d.",
+        "solution": "p_f = 12 / 0.200 = 60.0 rad/s.",
+        "lesson_ids": [
+          "feedback-control-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-6:pid-tuning-antiwindup-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate Ziegler-Nichols PID tuning, back-calculation anti-windup rate, and derivative-on-measurement structure. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "feedback-control-6-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "zn_kp",
+          "type": "numeric",
+          "prompt": "Ziegler-Nichols closed-loop PID proportional gain K_P = 0.60*K_u for K_u = 18.0, T_u = 1.60 s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "aw_rate",
+          "type": "numeric",
+          "prompt": "Back-calculation integrator derivative dx_I/dt = K_I*e + (u_sat - v)/T_t for K_I = 6.0, e = 0.50, T_t = 0.25, u_sat = 10.0, v = 14.5.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "deriv_kick",
+          "type": "single_choice",
+          "prompt": "How does derivative-on-measurement (-T_d*s*Y(s)/(1 + (T_d/N)*s)) affect step tracking compared with derivative-on-error?",
+          "options": [
+            "Eliminates the setpoint step derivative spike while leaving closed-loop poles and disturbance rejection unchanged",
+            "Removes integral windup during actuator saturation",
+            "Turns a Type 1 loop into a Type 2 loop"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "zn_kp",
+            "type": "numeric",
+            "answer": 10.799999999999999,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "aw_rate",
+            "type": "numeric",
+            "answer": -15.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "deriv_kick",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply K_P = 0.60*K_u and dx_I/dt = K_I*e + (u_sat - v)/T_t.",
+        "solution": "K_P = 10.80, dx_I/dt = -15.00, and derivative-on-measurement prevents step derivative kick.",
+        "lesson_ids": [
+          "feedback-control-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-6:pid-architecture-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about practical PID implementation and integrator anti-windup.",
+      "options": [
+        "Ideal differentiation K_D*s is improper and amplifies high-frequency measurement noise unboundedly.",
+        "Conditional integration pauses integral accumulation whenever the actuator is saturated and error e pushes further into saturation.",
+        "Back-calculation anti-windup slows down recovery after saturation compared with unbounded integration.",
+        "Lowering setpoint weight b on the proportional term reduces step overshoot without altering load-disturbance rejection."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "feedback-control-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that anti-windup *speeds up* recovery from saturation by preventing excess integrator charge.",
+        "solution": "Statements 0, 1, and 3 are accurate; anti-windup speeds recovery rather than slowing it.",
+        "lesson_ids": [
+          "feedback-control-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-6:zn-integral-time",
+      "type": "single_choice",
+      "prompt": "Under the classical closed-loop Ziegler-Nichols PID rule with ultimate period T_u = 2.40 s, what are the recommended integral time T_i and derivative time T_d?",
+      "options": [
+        "T_i = 1.20 s and T_d = 0.30 s",
+        "T_i = 0.50 s and T_d = 0.125 s",
+        "T_i = 2.40 s and T_d = 0.60 s",
+        "T_i = 4.80 s and T_d = 1.20 s"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply T_i = 0.50*T_u and T_d = 0.125*T_u.",
+        "solution": "T_i = 0.50 * 2.40 = 1.20 s and T_d = 0.125 * 2.40 = 0.30 s.",
+        "lesson_ids": [
+          "feedback-control-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-6:windup-mechanism",
+      "type": "single_choice",
+      "prompt": "Why does actuator amplitude saturation trigger severe overshoot in a standard PI controller lacking anti-windup?",
+      "options": [
+        "The integrator keeps accumulating unacted error while the plant is pinned at u_max, requiring large negative error later to unwind",
+        "Saturation reverses the sign of plant DC gain K_p",
+        "Derivative gain automatically doubles during saturation",
+        "The proportional term stops contributing once u_sat is reached"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Trace the integrator state while u_sat < v.",
+        "solution": "Without anti-windup, the integrator charges up while the actuator is clamped, forcing delayed overshoot until negative error unwinds it.",
+        "lesson_ids": [
+          "feedback-control-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-7:lead-max-phase-deg",
+      "type": "numeric",
+      "prompt": "A synthetic phase-lead compensator has transfer function C_lead(s) = K_c*(s + 2.0)/(s + 18.0). Calculate its maximum achievable phase lead phi_m in degrees. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 53.13010235415597,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute alpha = z_c / p_c and evaluate phi_m = arcsin((1 - alpha)/(1 + alpha)) in degrees.",
+        "solution": "alpha = 2/18 = 1/9, so sin(phi_m) = (8/9)/(10/9) = 0.800 and phi_m = 53.13 deg.",
+        "lesson_ids": [
+          "feedback-control-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "lead-02",
+            "prompt": "An alternate synthetic phase-lead compensator has C_lead(s) = K_c*(s + 3.0)/(s + 15.0). Calculate its maximum achievable phase lead phi_m in degrees. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 41.8103148957786,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute alpha = z_c / p_c and phi_m = arcsin((1 - alpha)/(1 + alpha)).",
+              "solution": "alpha = 3/15 = 0.20, so sin(phi_m) = 0.80/1.20 = 2/3 and phi_m = 41.81 deg.",
+              "lesson_ids": [
+                "feedback-control-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-7:lead-center-freq",
+      "type": "numeric",
+      "prompt": "For the same phase-lead compensator C_lead(s) = K_c*(s + 2.0)/(s + 18.0), calculate the frequency w_m (in rad/s) where maximum phase lead occurs. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 6.0,
+        "unit": "rad/s",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "The peak phase frequency is the geometric mean w_m = sqrt(z_c * p_c).",
+        "solution": "w_m = sqrt(2.0 * 18.0) = 6.00 rad/s.",
+        "lesson_ids": [
+          "feedback-control-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-7:lead-lag-design-table",
+      "type": "data_interpretation",
+      "prompt": "Design a phase-lead compensator for G_p(s) = 1/[s*(s + 2)] to place dominant poles at s_d = -3 + j4, and evaluate lag design principles. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "feedback-control-7-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "phi_req",
+          "type": "numeric",
+          "prompt": "Angle deficiency phi_req (in degrees) required at s_d = -3 + j4 for plant G_p(s) = 1/[s*(s + 2)].",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pc_loc",
+          "type": "numeric",
+          "prompt": "Required lead pole magnitude p_c (with pole at -p_c) if the lead zero is placed at z_c = 3.0 directly below s_d.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "lag_goal",
+          "type": "single_choice",
+          "prompt": "What is the primary purpose of placing a lag compensator's zero-pole pair very close to s = 0?",
+          "options": [
+            "Multiply low-frequency error constant K_p or K_v by beta = z_lag/p_lag while barely shifting dominant closed-loop poles",
+            "Add +60 deg of phase lead at crossover",
+            "Eliminate all high-frequency sensor noise above w_n without affecting DC gain"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "phi_req",
+            "type": "numeric",
+            "answer": 50.9061411137705,
+            "unit": "",
+            "tolerance": 0.15,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pc_loc",
+            "type": "numeric",
+            "answer": 7.923076923076923,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "lag_goal",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Sum angles from poles 0 and -2 to s_d = -3+j4, find 180 + sum(angles), then set pole angle = 90 - phi_req.",
+        "solution": "phi_req = 50.91 deg, p_c = 7.923, and lag stages boost DC gain near the origin.",
+        "lesson_ids": [
+          "feedback-control-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-7:lead-lag-tradeoffs-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about lead, lag, and lead-lag compensation.",
+      "options": [
+        "In unity-DC-gain form (1 + tau*s)/(1 + alpha*tau*s), a lead stage amplifies high-frequency noise by 1/alpha.",
+        "A single lead stage with phi_m = 45 deg requires alpha = (1 - sin 45)/(1 + sin 45) = 0.1716.",
+        "A lag compensator with z_lag > p_lag contributes positive phase lead near w = sqrt(z_lag*p_lag).",
+        "Cascading two moderate lead stages achieves large phase boost (> 70 deg) with less extreme high-frequency gain than one tiny-alpha stage."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "feedback-control-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that a lag compensator (p_lag < z_lag) introduces negative phase lag, not positive phase lead.",
+        "solution": "Statements 0, 1, and 3 are true; lag stages introduce negative phase near their corner frequencies.",
+        "lesson_ids": [
+          "feedback-control-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-7:lag-kv-multiplier",
+      "type": "single_choice",
+      "prompt": "A compensated loop with K_v = 4.0 s^-1 adds a lag stage C_lag(s) = (s + 0.080) / (s + 0.016) near the origin. What is the new velocity error constant K_v?",
+      "options": [
+        "20.0 s^-1",
+        "0.80 s^-1",
+        "4.00 s^-1",
+        "64.0 s^-1"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate C_lag(0) = z_lag / p_lag and multiply by the existing K_v.",
+        "solution": "C_lag(0) = 0.080 / 0.016 = 5.0, increasing K_v to 5.0 * 4.0 = 20.0 s^-1.",
+        "lesson_ids": [
+          "feedback-control-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-7:lag-slow-tail-pole",
+      "type": "single_choice",
+      "prompt": "Why must a phase-lag pole-zero pair (z_lag > p_lag) not be placed too close to the origin when fast settling to within 0.1% is demanded?",
+      "options": [
+        "The closed-loop pole trapped between -p_lag and -z_lag creates a small-amplitude but very slow exponential settling tail",
+        "Placing poles near the origin makes the closed-loop system unstable for all gains",
+        "It reduces K_p to zero",
+        "It adds +90 deg phase shift at crossover"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider the closed-loop real pole trapped near -p_lag.",
+        "solution": "A closed-loop pole near -p_lag has small residue if z_lag << |s_d|, but still decays slowly at rate ~p_lag.",
+        "lesson_ids": [
+          "feedback-control-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-8:bode-phase-crossover",
+      "type": "numeric",
+      "prompt": "An open-loop transfer function is L(s) = 48.0 / [s*(s + 3.0)*(s + 4.0)]. Calculate the phase crossover frequency w_pc (in rad/s) where angle(L(j*w_pc)) = -180 deg. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.4641016151377544,
+        "unit": "rad/s",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Set atan(w_pc/3) + atan(w_pc/4) = 90 deg, which simplifies to w_pc = sqrt(3 * 4).",
+        "solution": "w_pc = sqrt(3.0 * 4.0) = 3.4641 rad/s.",
+        "lesson_ids": [
+          "feedback-control-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-8:bode-gain-margin-linear",
+      "type": "numeric",
+      "prompt": "For L(s) = 48.0 / [s*(s + 3.0)*(s + 4.0)], calculate the linear Gain Margin (GM = 1 / |L(j*w_pc)|). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.75,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate |L(j*w_pc)| at w_pc = sqrt(12) rad/s and invert.",
+        "solution": "|L(j*sqrt(12))| = 48 / (sqrt(12)*sqrt(21)*sqrt(28)) = 48/84 = 0.5714, so GM = 84/48 = 1.7500 (4.86 dB).",
+        "lesson_ids": [
+          "feedback-control-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "gm-02",
+            "prompt": "For L(s) = 42.0 / [s*(s + 3.0)*(s + 4.0)], calculate the linear Gain Margin (GM = 1 / |L(j*w_pc)|). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 2.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 1 / |L(j*sqrt(12))| with numerator 42.0.",
+              "solution": "GM = 84.0 / 42.0 = 2.0000.",
+              "lesson_ids": [
+                "feedback-control-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-8:bode-margins-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate Bode crossover margins for L_2(s) = 18.0 / [s*(s + 2)*(s + 8)] and second-order resonance for zeta = 0.350. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "feedback-control-8-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "wpc_l2",
+          "type": "numeric",
+          "prompt": "Phase crossover frequency w_pc (in rad/s) for L_2(s) = 18.0 / [s*(s + 2)*(s + 8)].",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "gm_l2",
+          "type": "numeric",
+          "prompt": "Linear Gain Margin for L_2(s) = 18.0 / [s*(s + 2)*(s + 8)].",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mr_peak",
+          "type": "numeric",
+          "prompt": "Linear resonant peak M_r of a second-order closed-loop system with zeta = 0.350.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pm_rule",
+          "type": "single_choice",
+          "prompt": "If a dominant second-order loop exhibits Phase Margin PM = 52 deg, what effective damping ratio zeta does the PM/100 rule predict?",
+          "options": [
+            "Approximately 0.52",
+            "Approximately 0.052",
+            "Approximately 1.92"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "wpc_l2",
+            "type": "numeric",
+            "answer": 4.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "gm_l2",
+            "type": "numeric",
+            "answer": 8.888888888888891,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mr_peak",
+            "type": "numeric",
+            "answer": 1.525030036238925,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pm_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use w_pc = sqrt(2*8), GM = 1/|L_2(j*w_pc)|, and M_r = 1/(2*zeta*sqrt(1 - zeta^2)).",
+        "solution": "w_pc = 4.00 rad/s, GM = 8.8889, M_r = 1.5250, and zeta ~ 0.52.",
+        "lesson_ids": [
+          "feedback-control-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-8:bode-asymptotes-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about asymptotic Bode diagrams and frequency response.",
+      "options": [
+        "A single real LHP pole at corner w_c shifts the high-frequency magnitude slope by -20 dB/decade and has actual magnitude -3.01 dB at w = w_c.",
+        "A complex conjugate pole pair with zeta < 1/sqrt(2) exhibits a magnitude resonant peak M_r > 1 near w_n.",
+        "Increasing loop gain K shifts the entire Bode phase curve upward while leaving the magnitude curve unchanged.",
+        "A pure integrator 1/s contributes a constant -20 dB/decade magnitude slope and constant -90 deg phase across all frequencies."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "feedback-control-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that positive gain K shifts the log-magnitude curve vertically without altering phase.",
+        "solution": "Statements 0, 1, and 3 hold; positive gain K shifts magnitude by +20*log10(K) dB and leaves phase unchanged.",
+        "lesson_ids": [
+          "feedback-control-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-8:bode-db-factor",
+      "type": "single_choice",
+      "prompt": "An open-loop transfer function has |L(j*w_pc)| = 0.250 at its phase crossover frequency. What is the Gain Margin in decibels (dB)?",
+      "options": [
+        "+12.04 dB",
+        "+4.00 dB",
+        "-12.04 dB",
+        "+6.02 dB"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute GM_dB = -20 * log10(0.250) = 20 * log10(4).",
+        "solution": "GM = 1 / 0.250 = 4.0, so GM_dB = 20 * log10(4.0) = +12.04 dB.",
+        "lesson_ids": [
+          "feedback-control-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-8:bode-slope-phase-rule",
+      "type": "single_choice",
+      "prompt": "Why do classical Bode loop-shaping guidelines prefer a -20 dB/decade magnitude slope across the gain crossover frequency w_gc?",
+      "options": [
+        "A -20 dB/decade slope corresponds to roughly -90 deg phase, maintaining a generous phase margin (~45-70 deg) over a wide gain range",
+        "A -20 dB/decade slope guarantees infinite gain margin regardless of delays",
+        "A -40 dB/decade slope gives +90 deg phase lead",
+        "It forces steady-state step error to vanish without integrators"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Connect Bode's magnitude-phase relationship: -20*n dB/dec corresponds to roughly -90*n deg.",
+        "solution": "Crossing 0 dB at -20 dB/decade keeps phase well above -180 deg, whereas -40 dB/decade hovers near -180 deg with tiny phase margin.",
+        "lesson_ids": [
+          "feedback-control-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-9:nyquist-unstable-plant-kmin",
+      "type": "numeric",
+      "prompt": "An open-loop unstable plant G_p(s) = 3.0 / (s - 2.0) (P = 1 open-loop RHP pole) is placed in unity negative feedback with proportional gain K > 0. Using the Nyquist criterion Z = N + P, find the minimum stabilizing gain K_min. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.6666666666666666,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate L(j0) = -1.5*K and enforce one counter-clockwise encirclement of -1+j0 (-1.5*K < -1).",
+        "solution": "L(j*w) sweeps counter-clockwise from 0 through -1.5*K; enclosing -1+j0 (N = -1, Z = 0) requires 1.5*K > 1, so K_min = 0.6667.",
+        "lesson_ids": [
+          "feedback-control-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "nyq-02",
+            "prompt": "An alternate open-loop unstable plant G_p(s) = 5.0 / (s - 2.0) is placed in unity negative feedback with gain K > 0. Find the minimum stabilizing gain K_min. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.4,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Enforce L(j0) = -2.5*K < -1 for one counter-clockwise encirclement of -1+j0.",
+              "solution": "Stabilization (N = -1, Z = 0) requires 2.5*K > 1, giving K_min = 0.4000.",
+              "lesson_ids": [
+                "feedback-control-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-9:nyquist-dmin-to-ms",
+      "type": "numeric",
+      "prompt": "A nominally stable Nyquist curve stays at minimum Euclidean distance d_min = 0.400 from the critical point -1 + j0. Calculate the resulting sensitivity peak M_s = ||S||_infty. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2.5,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recall |1 + L(j*w)| is the distance from L(j*w) to -1+j0, so M_s = 1 / d_min.",
+        "solution": "M_s = 1 / 0.400 = 2.50.",
+        "lesson_ids": [
+          "feedback-control-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-9:nyquist-encirclement-table",
+      "type": "data_interpretation",
+      "prompt": "Apply the Nyquist encirclement formula Z = N + P, read gain margin on the negative real axis, and classify multiple crossings. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "feedback-control-9-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "n_req",
+          "type": "numeric",
+          "prompt": "Required net clockwise encirclements N (signed integer) of -1+j0 for stability (Z = 0) when P = 2 open-loop RHP poles.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "z_unstable",
+          "type": "numeric",
+          "prompt": "Number of closed-loop RHP poles Z when P = 1 and the Nyquist plot encircles -1+j0 once clockwise (N = +1).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "gm_nyq",
+          "type": "numeric",
+          "prompt": "Gain Margin of L(s) = 3.0 / [s*(s + 1)*(s + 2)] read from its negative-real crossing at w_pc = sqrt(2) rad/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cond_stab",
+          "type": "single_choice",
+          "prompt": "When a Nyquist plot crosses the negative real axis twice (at -1.5 and -0.4 for K = 1) with P = 0, what stability behavior occurs as gain K scales?",
+          "options": [
+            "Conditionally stable: stable only for a bounded interval of gain K, destabilized by either raising or lowering K too far",
+            "Unconditionally stable for all K > 0",
+            "Unstable for every positive gain K"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "n_req",
+            "type": "numeric",
+            "answer": -2.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "z_unstable",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "gm_nyq",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cond_stab",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use Z = N + P (clockwise N > 0, counter-clockwise N < 0) and GM = 1 / |L(j*w_pc)|.",
+        "solution": "N = -2 for Z = 0 when P = 2; Z = 1 + 1 = 2 when N = +1, P = 1; GM = 2.00; multiple crossings yield conditional stability.",
+        "lesson_ids": [
+          "feedback-control-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-9:nyquist-contour-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about the Nyquist D-contour and stability criterion.",
+      "options": [
+        "When L(s) has a single pole at s = 0, indenting the D-contour to the right (s = eps*e^{j*theta}, -90 to +90 deg) maps to a 180 deg clockwise arc at infinite radius.",
+        "If P = 0, any encirclement of -1 + j0 (N != 0) implies closed-loop instability.",
+        "Positive Bode phase margin alone always guarantees closed-loop stability even when P > 0.",
+        "Nyquist stability tests apply directly to loops with pure time delay e^{-s*tau_d} without polynomial approximations."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "feedback-control-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that open-loop unstable plants (P > 0) require checking net counter-clockwise encirclements N = -P, not just Bode PM > 0.",
+        "solution": "Statements 0, 1, and 3 are true; positive Bode PM does not guarantee stability when P > 0.",
+        "lesson_ids": [
+          "feedback-control-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-9:nyquist-negative-real-pm",
+      "type": "single_choice",
+      "prompt": "On a Nyquist plot, where is the Phase Margin (PM) measured geometrically?",
+      "options": [
+        "The angle from the negative real axis to the ray connecting the origin to the intersection of L(j*w) with the unit circle |L| = 1",
+        "The reciprocal of the negative-real-axis intercept",
+        "The vertical intercept on the positive imaginary axis",
+        "The radius of the largest circle centered at the origin enclosing L(j*w)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Locate |L(j*w_gc)| = 1 on the unit circle and measure angle above -180 deg.",
+        "solution": "PM is the angle between the negative real axis (-180 deg) and the unit-circle intersection of L(j*w).",
+        "lesson_ids": [
+          "feedback-control-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-9:nyquist-detour-double-origin",
+      "type": "single_choice",
+      "prompt": "Suppose L(s) has a double integrator (pole of multiplicity 2 at s = 0). As the Nyquist D-contour takes a small RHP semicircle from -90 deg to +90 deg around s = 0, through what angle does L(s) sweep at infinite radius?",
+      "options": [
+        "360 deg clockwise",
+        "180 deg counter-clockwise",
+        "90 deg clockwise",
+        "Zero degrees"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Substitute s = eps*e^{j*theta} into 1/s^2 as theta runs from -pi/2 to +pi/2.",
+        "solution": "1/(eps^2 * e^{j*2*theta}) has angle -2*theta running from +180 deg to -180 deg, a 360 deg clockwise sweep.",
+        "lesson_ids": [
+          "feedback-control-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-10:max-tolerable-delay",
+      "type": "numeric",
+      "prompt": "A delay-free unity-feedback loop has gain crossover frequency w_gc = 7.00 rad/s and nominal Phase Margin PM_0 = 56.0 deg. Calculate the maximum pure transport delay tau_max (in seconds) before closed-loop instability occurs. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.13962634015954636,
+        "unit": "s",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Convert PM_0 to radians and divide by w_gc: tau_max = PM_0(rad) / w_gc.",
+        "solution": "PM_0 = 56.0 * pi/180 = 0.97738 rad, so tau_max = 0.97738 / 7.00 = 0.13963 s.",
+        "lesson_ids": [
+          "feedback-control-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "delay-02",
+            "prompt": "An alternate delay-free loop has w_gc = 8.00 rad/s and nominal PM_0 = 48.0 deg. Calculate the maximum pure transport delay tau_max in seconds. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.10471975511965978,
+              "unit": "s",
+              "tolerance": 0.002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate tau_max = (PM_0 * pi / 180) / w_gc.",
+              "solution": "tau_max = (48.0 * pi/180) / 8.00 = 0.10472 s.",
+              "lesson_ids": [
+                "feedback-control-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-10:ms-guaranteed-gm",
+      "type": "numeric",
+      "prompt": "A feedback design limits peak sensitivity to M_s = ||S||_infty = 1.60. Calculate the guaranteed minimum linear Gain Margin lower bound GM >= M_s / (M_s - 1). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.6666666666666665,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use the geometric circle bound GM >= M_s / (M_s - 1).",
+        "solution": "GM >= 1.60 / (1.60 - 1.0) = 2.6667.",
+        "lesson_ids": [
+          "feedback-control-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-10:robustness-delay-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate M_s margin bounds, multiplicative uncertainty limits, delay phase cost, and Bode's waterbed integral. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "feedback-control-10-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "pm_lb_ms",
+          "type": "numeric",
+          "prompt": "Guaranteed minimum Phase Margin (in degrees) from M_s = 1.60 via 2*arcsin(1/(2*M_s)).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "wm_bound",
+          "type": "numeric",
+          "prompt": "Maximum tolerable multiplicative uncertainty W_m(w) at a frequency where |T(jw)| = 1.15.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pm_with_td",
+          "type": "numeric",
+          "prompt": "Remaining Phase Margin (in degrees) when PM_0 = 60.0 deg, w_gc = 8.00 rad/s, and delay tau_d = 0.045 s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "waterbed_rule",
+          "type": "single_choice",
+          "prompt": "According to Bode's Sensitivity Integral for relative degree >= 2, what happens when an open-loop RHP pole p > 0 is present?",
+          "options": [
+            "The integral of ln|S(jw)| equals pi*p > 0, forcing a larger peak sensitivity amplification bulge above |S| = 1 elsewhere",
+            "The integral of ln|S(jw)| becomes negative, eliminating sensitivity peaking",
+            "|S(jw)| + |T(jw)| increases above 2 at all frequencies"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "pm_lb_ms",
+            "type": "numeric",
+            "answer": 36.41991372856602,
+            "unit": "",
+            "tolerance": 0.15,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "wm_bound",
+            "type": "numeric",
+            "answer": 0.8695652173913044,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pm_with_td",
+            "type": "numeric",
+            "answer": 39.373519375290364,
+            "unit": "",
+            "tolerance": 0.15,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "waterbed_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply 2*arcsin(1/(2*M_s)), |T|*W_m < 1, and PM = PM_0 - (180/pi)*w_gc*tau_d.",
+        "solution": "PM_min = 36.42 deg, W_m < 0.8696, PM(0.045 s) = 39.37 deg, and RHP poles worsen the waterbed area.",
+        "lesson_ids": [
+          "feedback-control-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-10:sensitivity-tradeoffs-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about sensitivity S(s), complementary sensitivity T(s), and time delays.",
+      "options": [
+        "S(s) + T(s) = 1 holds identically at every complex frequency s.",
+        "Attenuating high-frequency sensor noise requires |T(jw)| << 1 above the crossover band.",
+        "Pure transport delay e^{-s*tau_d} lowers Bode magnitude |L(jw)| by 20*log10(tau_d) dB at all frequencies.",
+        "The first-order Pade approximation (1 - s*tau_d/2)/(1 + s*tau_d/2) introduces an RHP zero at +2/tau_d."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "feedback-control-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall |e^{-j*w*tau_d}| = 1 for every real frequency w; delay modifies phase only, not magnitude.",
+        "solution": "Statements 0, 1, and 3 hold; pure delay has unity magnitude at all frequencies.",
+        "lesson_ids": [
+          "feedback-control-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-10:st-noise-disturbance-split",
+      "type": "single_choice",
+      "prompt": "In a unity-feedback loop y = T(r - n) + S*d_y, why must loop gain |L(jw)| be large at low frequencies and small at high frequencies?",
+      "options": [
+        "Large |L| at low frequency makes |S| << 1 (rejecting slow load disturbances d_y), while small |L| at high frequency makes |T| << 1 (rejecting sensor noise n)",
+        "Large |L| at high frequency makes |T| << 1",
+        "Small |L| at low frequency makes |S| << 1",
+        "It ensures S(s) and T(s) both vanish simultaneously at w_gc"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check S = 1/(1 + L) and T = L/(1 + L) in the limits |L| >> 1 and |L| << 1.",
+        "solution": "Because S + T = 1, we separate bands: |L| >> 1 at low w for tracking/disturbance rejection, and |L| << 1 at high w for noise/uncertainty robustness.",
+        "lesson_ids": [
+          "feedback-control-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-10:pade-validity-bound",
+      "type": "single_choice",
+      "prompt": "Over what frequency range is the first-order Pade delay approximation (1 - s*tau_d/2)/(1 + s*tau_d/2) reasonably accurate in phase?",
+      "options": [
+        "Low frequencies where w * tau_d <= 1 rad (phase lag under ~60 deg)",
+        "All frequencies up to w -> infinity",
+        "Only above w * tau_d > 10 rad",
+        "Only when tau_d = 0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare -2*arctan(w*tau_d/2) (bounded at -180 deg) against exact -w*tau_d.",
+        "solution": "First-order Pade phase matches -w*tau_d well only for w*tau_d <= 1 rad before saturating at -180 deg.",
+        "lesson_ids": [
+          "feedback-control-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-11:kalman-controllability-det",
+      "type": "numeric",
+      "prompt": "A synthetic two-state plant has A = [[-3, 1], [0, 2]] and B = [[1], [2]]. Form the Kalman controllability matrix C = [B, A*B] and calculate det(C). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 6.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute A*B first, place [B, A*B] as a 2x2 matrix, and take its determinant.",
+        "solution": "A*B = [[-1], [4]], so C = [[1, -1], [2, 4]] and det(C) = 1*4 - (-1)*2 = 6.0.",
+        "lesson_ids": [
+          "feedback-control-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ctrl-02",
+            "prompt": "An alternate synthetic plant has A = [[-4, 1], [0, 3]] and B = [[1], [2]]. Compute det(C) for C = [B, A*B]. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 10.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate A*B and compute det([B, A*B]).",
+              "solution": "A*B = [[-2], [6]], giving C = [[1, -2], [2, 6]] and det(C) = 10.0.",
+              "lesson_ids": [
+                "feedback-control-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-11:kalman-observability-det",
+      "type": "numeric",
+      "prompt": "A two-state system in companion form has A = [[0, 1], [-6, -5]] and output matrix C = [4, 1]. Form the observability matrix O = [C; C*A] and calculate det(O). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute row vector C*A, stack [C; C*A], and evaluate its 2x2 determinant.",
+        "solution": "C*A = [-6, -1], so O = [[4, 1], [-6, -1]] and det(O) = 4*(-1) - 1*(-6) = 2.0.",
+        "lesson_ids": [
+          "feedback-control-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-11:state-space-modal-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate Kalman controllability, observability, and DC gain for A = [[-1, 2], [0, -4]], B = [[0], [1]], C = [1, 0], and diagnose hidden unstable modes. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "feedback-control-11-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "det_c_di",
+          "type": "numeric",
+          "prompt": "Determinant of controllability matrix C = [B, A*B] for A = [[-1, 2], [0, -4]], B = [[0], [1]].",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "det_o_di",
+          "type": "numeric",
+          "prompt": "Determinant of observability matrix O = [C; C*A] for A = [[-1, 2], [0, -4]], C = [1, 0].",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ss_dc_gain",
+          "type": "numeric",
+          "prompt": "Zero-state DC gain G(0) = -C*A^{-1}*B for the same (A, B, C) with D = 0.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "hidden_pole",
+          "type": "single_choice",
+          "prompt": "If A = [[2, 0], [0, -3]], B = [[0], [1]], and C = [1, 1], what is the system's controllability/stabilizability status?",
+          "options": [
+            "Uncontrollable and unstabilizable because the unstable mode lambda = +2 is uncontrollable",
+            "Uncontrollable but stabilizable because only the stable mode -3 is hidden",
+            "Completely controllable and minimal"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "det_c_di",
+            "type": "numeric",
+            "answer": -2.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "det_o_di",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ss_dc_gain",
+            "type": "numeric",
+            "answer": 0.5,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "hidden_pole",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute A*B, C*A, G(0) = 2/((s+1)(s+4))|_{s=0}, and inspect row 1 of B for lambda = +2.",
+        "solution": "det(C) = -2.0, det(O) = 2.0, G(0) = 0.50, and B=[0,1]^T cannot steer lambda=+2.",
+        "lesson_ids": [
+          "feedback-control-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-11:realization-properties-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about state-space realizations, controllability, and observability.",
+      "options": [
+        "A state-space realization (A, B, C, D) is minimal iff it is both completely controllable and completely observable.",
+        "Pole-zero cancellation in C*(sI - A)^{-1}*B always signals loss of controllability, observability, or both.",
+        "Transforming coordinates via x_tilde = T*x (invertible T) alters the eigenvalues of A and changes the transfer function G(s).",
+        "By the PBH test, eigenvalue lambda is controllable iff rank([lambda*I - A, B]) = n."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "feedback-control-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that similarity transformations T*A*T^{-1} preserve eigenvalues and G(s) identically.",
+        "solution": "Statements 0, 1, and 3 are true; similarity transformations preserve eigenvalues and input-output transfer functions.",
+        "lesson_ids": [
+          "feedback-control-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-11:observable-cancellation",
+      "type": "single_choice",
+      "prompt": "For A = [[0, 1], [-6, -5]], B = [[0], [1]], what output vector C = [c_1, 1] makes the eigenvalue lambda = -2 unobservable?",
+      "options": [
+        "C = [2, 1] (creating transfer numerator s + 2 that cancels the s + 2 pole)",
+        "C = [3, 1]",
+        "C = [0, 1]",
+        "C = [5, 1]"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check when det([C; C*A]) = 0 or when C*(sI - A)^{-1}*B = (c_1 + s)/((s+2)(s+3)) cancels (s+2).",
+        "solution": "With C = [2, 1], C*A = [-6, -3] = -3*C, so rank(O) = 1 and mode lambda = -2 cancels out of G(s).",
+        "lesson_ids": [
+          "feedback-control-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-11:matrix-exp-definition",
+      "type": "single_choice",
+      "prompt": "Which Laplace-domain formula produces the state transition matrix Phi(t) = exp(A*t)?",
+      "options": [
+        "Inverse Laplace transform of (s*I - A)^{-1}",
+        "Inverse Laplace transform of C*(s*I - A)^{-1}*B",
+        "Inverse Laplace transform of (s*I + A)",
+        "Determinant of (s*I - A)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve s*X(s) - x(0) = A*X(s) for zero input.",
+        "solution": "X(s) = (s*I - A)^{-1}*x(0), so Phi(t) = exp(A*t) = L^{-1}{(s*I - A)^{-1}}.",
+        "lesson_ids": [
+          "feedback-control-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-12:state-fb-k1",
+      "type": "numeric",
+      "prompt": "A synthetic double-integrator plant has A = [[0, 1], [0, 0]] and B = [[0], [1]]. State feedback u = -k_1*x_1 - k_2*x_2 places closed-loop poles at s = -4.0 +/- j3.0. Calculate position feedback gain k_1. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 25.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Match det(s*I - A + B*K) = s^2 + k_2*s + k_1 to (s + 4)^2 + 3^2.",
+        "solution": "(s + 4)^2 + 9 = s^2 + 8*s + 25, giving k_1 = 25.0 (and k_2 = 8.0).",
+        "lesson_ids": [
+          "feedback-control-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "pole-02",
+            "prompt": "For the same double-integrator plant (A = [[0, 1], [0, 0]], B = [[0], [1]]), place closed-loop poles at s = -5.0 +/- j2.0. Calculate position feedback gain k_1. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 29.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Match k_1 to the constant term of (s + 5)^2 + 2^2.",
+              "solution": "s^2 + 10*s + 29 yields k_1 = 29.0.",
+              "lesson_ids": [
+                "feedback-control-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-12:observer-l2-gain",
+      "type": "numeric",
+      "prompt": "For A = [[0, 1], [0, 0]] and C = [1, 0], design a full-order Luenberger observer with L = [l_1, l_2]^T placing both observer poles at s = -15.0 (repeated). Calculate l_2. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 225.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Match det(s*I - A + L*C) = s^2 + l_1*s + l_2 to (s + 15)^2.",
+        "solution": "(s + 15)^2 = s^2 + 30*s + 225, yielding l_2 = 225.0.",
+        "lesson_ids": [
+          "feedback-control-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-12:pole-placement-observer-table",
+      "type": "data_interpretation",
+      "prompt": "Compute state-feedback gains K = [k_1, k_2] and observer gains L = [l_1, l_2]^T for A = [[0, 1], [-4, -3]], B = [[0], [1]], C = [1, 0] targeting controller polynomial s^2 + 10s + 29 and observer polynomial s^2 + 20s + 100. Enter numeric responses as bare numbers.",
+      "points": 5,
+      "objective_ids": [
+        "feedback-control-12-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "k1_gain",
+          "type": "numeric",
+          "prompt": "State-feedback gain k_1 placing poles of A = [[0, 1], [-4, -3]], B = [[0], [1]] at s^2 + 10s + 29.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "k2_gain",
+          "type": "numeric",
+          "prompt": "Velocity-feedback gain k_2 for the same pole-placement target s^2 + 10s + 29.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "l1_obs",
+          "type": "numeric",
+          "prompt": "Observer gain l_1 placing eig(A - L*C) for C = [1, 0] at s^2 + 20s + 100.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "l2_obs",
+          "type": "numeric",
+          "prompt": "Observer gain l_2 for the same observer target s^2 + 20s + 100.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sep_prin",
+          "type": "single_choice",
+          "prompt": "When combining u = -K*x_hat with the Luenberger observer, what are the 4 eigenvalues of the closed-loop system?",
+          "options": [
+            "The exact union of eig(A - B*K) and eig(A - L*C)",
+            "The sum eig(A - B*K) + eig(A - L*C)",
+            "Only eig(A - L*C) because observer dynamics dominate"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "k1_gain",
+            "type": "numeric",
+            "answer": 25.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "k2_gain",
+            "type": "numeric",
+            "answer": 7.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "l1_obs",
+            "type": "numeric",
+            "answer": 17.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "l2_obs",
+            "type": "numeric",
+            "answer": 45.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sep_prin",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Match s^2 + (3+k_2)*s + (4+k_1) = s^2 + 10s + 29 and s^2 + (3+l_1)*s + (3*l_1 + 4 + l_2) = s^2 + 20s + 100.",
+        "solution": "k_1 = 25.0, k_2 = 7.0, l_1 = 17.0, l_2 = 45.0, and the Separation Principle holds.",
+        "lesson_ids": [
+          "feedback-control-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-12:state-feedback-observer-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about state feedback, precompensation, and Luenberger observers.",
+      "options": [
+        "Arbitrary pole placement for (A, B) requires complete controllability.",
+        "The precompensator N_r = -1 / (C*(A - B*K)^{-1}*B) achieves zero steady-state step error without needing an integrator, provided plant parameters are exact.",
+        "Observer estimation error e = x - x_hat satisfies de/dt = (A - L*C)*e independently of reference r(t).",
+        "Adding a fast Luenberger observer automatically guarantees identical Bode gain and phase margins to full-state feedback."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "feedback-control-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that observer-based feedback can lose phase margin relative to full-state feedback (motivating LTR).",
+        "solution": "Statements 0, 1, and 2 are true; observers preserve closed-loop eigenvalues but do not preserve loop transfer margins automatically.",
+        "lesson_ids": [
+          "feedback-control-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-12:precompensator-nr-calc",
+      "type": "single_choice",
+      "prompt": "For A = [[0, 1], [0, 0]], B = [[0], [1]], C = [1, 0] with closed-loop poles placed at s^2 + 8*s + 25 via K = [25, 8], what reference precompensator gain N_r in u = -K*x + N_r*r gives unity DC gain y(inf)/r = 1?",
+      "options": [
+        "N_r = 25.0",
+        "N_r = 8.0",
+        "N_r = 1.0",
+        "N_r = 0.040"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate N_r = -1 / (C*(A - B*K)^{-1}*B), or note closed-loop T(s) = N_r / (s^2 + 8*s + 25).",
+        "solution": "At s = 0, T(0) = N_r / 25 = 1 requires N_r = 25.0.",
+        "lesson_ids": [
+          "feedback-control-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-12:observer-speed-rule",
+      "type": "single_choice",
+      "prompt": "Why are observer poles typically placed 3x to 5x faster than controller poles, rather than 100x faster?",
+      "options": [
+        "Excessively fast observer poles require huge L gains that amplify high-frequency measurement noise and degrade robustness",
+        "The Separation Principle breaks down if observer poles are more than 5x faster",
+        "Slower observers yield faster disturbance rejection",
+        "Observer poles must lie on the imaginary axis"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Balance fast estimation decay against sensor noise sensitivity through L.",
+        "solution": "3x-5x speed lets estimation error decay well before the control transient without blowing up noise gain L.",
+        "lesson_ids": [
+          "feedback-control-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-13:fc02-overshoot",
+      "type": "numeric",
+      "prompt": "Using record FC02 in labs/loop-frequency-step-traces.csv (zeta = 0.60, w_n = 10.0 rad/s), recompute the theoretical canonical second-order step percent overshoot (%OS). Enter the value and unit (%).",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 9.478022484215485,
+        "unit": "%",
+        "tolerance": 0.15,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute %OS = 100 * exp(-pi * zeta / sqrt(1 - zeta^2)).",
+        "solution": "%OS(FC02) = 100 * exp(-pi * 0.60 / 0.80) = 9.478%.",
+        "lesson_ids": [
+          "feedback-control-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "fc03-os",
+            "prompt": "Using record FC03 in labs/loop-frequency-step-traces.csv (zeta = 0.75, w_n = 10.0 rad/s), recompute the theoretical canonical step percent overshoot (%OS). Enter the value and unit (%).",
+            "solution_spec": {
+              "answer": 2.837544174570507,
+              "unit": "%",
+              "tolerance": 0.15,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 100 * exp(-pi * 0.75 / sqrt(1 - 0.75^2)).",
+              "solution": "%OS(FC03) = 2.838%.",
+              "lesson_ids": [
+                "feedback-control-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-13:fc06-delay-pm",
+      "type": "numeric",
+      "prompt": "Using record FC06 in labs/loop-frequency-step-traces.csv (PM_0 = 65.0 deg, w_gc = 5.00 rad/s, loop_delay_s = 0.120 s), recompute the delay-adjusted phase margin PM_pred in degrees. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 30.62253229215061,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute PM_pred = PM_0 - (180/pi)*w_gc*tau_d.",
+        "solution": "PM_pred(FC06) = 65.0 - (180/pi)*5.00*0.120 = 30.62 deg.",
+        "lesson_ids": [
+          "feedback-control-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile synthetic trace records FC04 and FC05 from labs/loop-frequency-step-traces.csv. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "feedback-control-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "fc04_ts",
+          "type": "numeric",
+          "prompt": "Predicted 2% settling time T_s (in s) for FC04 (zeta = 0.50, w_n = 6.00 rad/s).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fc04_pm_pred",
+          "type": "numeric",
+          "prompt": "Theoretical delay-adjusted PM_pred (in degrees) for FC04 (PM_0 = 65.0, w_gc = 5.00, tau_d = 0.040).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fc05_pm_pred",
+          "type": "numeric",
+          "prompt": "Theoretical delay-adjusted PM_pred (in degrees) for unrecorded channel FC05 (tau_d = 0.080).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fc04_diag",
+          "type": "single_choice",
+          "prompt": "What does comparing FC04's measured_pm_deg (35.50 deg) against PM_pred (53.54 deg) indicate?",
+          "options": [
+            "An unmodeled phase lag (such as a high-frequency sensor filter pole or RHP zero) beyond the stated delay tau_d",
+            "That FC04 is statically Type 0 rather than Type 1",
+            "That FC05 must be filled in with 0.00 deg"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "fc04_ts",
+            "type": "numeric",
+            "answer": 1.3333333333333333,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fc04_pm_pred",
+            "type": "numeric",
+            "answer": 53.540844097383534,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fc05_pm_pred",
+            "type": "numeric",
+            "answer": 42.08168819476707,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fc04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use T_s = 4/(zeta*w_n) and PM_pred = PM_0 - (180/pi)*w_gc*tau_d; never impute zero for blank FC05.",
+        "solution": "FC04 T_s = 1.3333 s, PM_pred = 53.54 deg (vs 35.50 deg measured), and FC05 PM_pred = 42.08 deg.",
+        "lesson_ids": [
+          "feedback-control-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-13:lab-provenance-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate data-provenance and missing-channel practice for labs/loop-frequency-step-traces.csv.",
+      "options": [
+        "Blank measured_pm_deg in FC05 signifies an unrecorded channel and must never be replaced by 0 deg.",
+        "Records FC01-FC03 (lead-sweep) and FC04-FC06 (delay-sweep) are correlated parameter sweeps, not six independent physical experiments.",
+        "All values carry data_status = synthetic-original and provide no hardware commissioning clearance.",
+        "Pooling all six rows into an unweighted mean estimates true industrial actuator manufacturing variance."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "feedback-control-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check correlated sweep structure and blank channel rules.",
+        "solution": "Statements 0, 1, and 2 are required; correlated synthetic sweeps cannot estimate physical hardware variance.",
+        "lesson_ids": [
+          "feedback-control-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-13:fc05-blank-rule",
+      "type": "single_choice",
+      "prompt": "In labs/loop-frequency-step-traces.csv, why is substituting 0.00 into the blank measured_pm_deg cell of FC05 scientifically invalid?",
+      "options": [
+        "0.00 deg represents a physical stability boundary (imminent oscillation), whereas blank means the phase margin was not recorded",
+        "0.00 deg indicates infinite phase margin",
+        "CSV parsers cannot read floating-point zeros",
+        "FC05 is a Type 0 loop with zero steady-state error"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish missing observation from a zero-degree stability margin.",
+        "solution": "Zero phase margin means marginal instability on the -1+j0 point, completely distinct from an unrecorded measurement.",
+        "lesson_ids": [
+          "feedback-control-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-13:fc01-ramp-ess-check",
+      "type": "single_choice",
+      "prompt": "For FC01 in labs/loop-frequency-step-traces.csv (kv_per_s = 5.00 s^-1), how does the theoretical unit-ramp error compare with measured_ramp_ess?",
+      "options": [
+        "1 / 5.00 = 0.20000 s, matching measured_ramp_ess identically",
+        "1 / 5.00 = 5.00000 s, differing by 25x",
+        "0.00000 s because lead-sweep loops have zero ramp error",
+        "0.45000 s equal to damping ratio zeta"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Divide 1 by K_v = 5.00 s^-1.",
+        "solution": "Type 1 ramp error is e_ss = 1/K_v = 1/5.00 = 0.20000 s, matching FC01.",
+        "lesson_ids": [
+          "feedback-control-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-14:zoh-proportional-kmax",
+      "type": "numeric",
+      "prompt": "A continuous plant G_p(s) = 4.0 / (s + 4.0) is discretized with a Zero-Order Hold at sample period T_s = 0.10 s and placed in unity feedback with discrete proportional gain K > 0. Calculate the maximum stabilizing gain K_max before the discrete pole exits the unit circle at z = -1. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.0664895634394735,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find G_ZOH(z) = (1 - e^{-0.4})/(z - e^{-0.4}) and set z_cl = e^{-0.4} - K*(1 - e^{-0.4}) = -1.",
+        "solution": "e^-0.4 = 0.67032; setting z_cl = -1 yields K_max = (1 + 0.67032)/(1 - 0.67032) = 5.0665.",
+        "lesson_ids": [
+          "feedback-control-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "zoh-02",
+            "prompt": "An alternate plant G_p(s) = 5.0 / (s + 5.0) is ZOH-discretized at T_s = 0.050 s under proportional gain K > 0. Calculate the maximum stabilizing gain K_max before z_cl = -1. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 8.041623328375598,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (1 + exp(-0.25)) / (1 - exp(-0.25)).",
+              "solution": "e^-0.25 = 0.77880, giving K_max = 8.0416.",
+              "lesson_ids": [
+                "feedback-control-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-14:tustin-prewarp-factor",
+      "type": "numeric",
+      "prompt": "A continuous compensator is discretized at sample period T_s = 0.050 s using pre-warped Tustin s <- K_w*(z - 1)/(z + 1) matched exactly at w_0 = 8.00 rad/s. Calculate the pre-warped scaling constant K_w in rad/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 39.46523900469514,
+        "unit": "rad/s",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate K_w = w_0 / tan(w_0 * T_s / 2).",
+        "solution": "K_w = 8.00 / tan(8.00 * 0.050 / 2) = 8.00 / tan(0.20) = 39.4652 rad/s.",
+        "lesson_ids": [
+          "feedback-control-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-14:digital-jury-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate the Jury/Schur stability triangle for P(z) = z^2 - 1.30*z + 0.50 and the ZOH half-sample phase cost at T_s = 0.050 s, w_gc = 6.00 rad/s. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "feedback-control-14-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "jury_p1",
+          "type": "numeric",
+          "prompt": "Jury boundary value P(1) = 1 + a_1 + a_2 for P(z) = z^2 - 1.30*z + 0.50.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "jury_pm1",
+          "type": "numeric",
+          "prompt": "Jury alternating-sign boundary P(-1) = 1 - a_1 + a_2 for P(z) = z^2 - 1.30*z + 0.50.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "zoh_lag_deg",
+          "type": "numeric",
+          "prompt": "Approximate ZOH phase margin reduction (in degrees) for w_gc = 6.00 rad/s and T_s = 0.050 s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "jury_verdict",
+          "type": "single_choice",
+          "prompt": "Is the discrete characteristic polynomial P(z) = z^2 - 1.30*z + 0.50 Schur-stable (all roots inside |z| < 1)?",
+          "options": [
+            "Yes; P(1) > 0, P(-1) > 0, and |a_2| = 0.50 < 1 all hold simultaneously",
+            "No; complex roots lie outside the unit circle",
+            "No; P(-1) is negative"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "jury_p1",
+            "type": "numeric",
+            "answer": 0.19999999999999996,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "jury_pm1",
+            "type": "numeric",
+            "answer": 2.8,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "zoh_lag_deg",
+            "type": "numeric",
+            "answer": 8.59436692696235,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "jury_verdict",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check P(1), P(-1), |a_2| < 1, and (180/pi)*w_gc*(T_s/2).",
+        "solution": "P(1) = 0.20, P(-1) = 2.80, ZOH lag = 8.594 deg, and all three Jury conditions hold.",
+        "lesson_ids": [
+          "feedback-control-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-14:digital-control-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about sampled-data control, ZOH, and Tustin discretization.",
+      "options": [
+        "Exact mapping z = exp(s*T_s) maps the open left half-plane strictly inside the open unit disk |z| < 1.",
+        "Tustin discretization s <- (2/T_s)*(z - 1)/(z + 1) maps stable continuous poles inside |z| < 1 without unstable distortion.",
+        "Zero-Order Hold sampling preserves infinite gain margin for a first-order plant just like continuous feedback.",
+        "In a 2nd-order discrete polynomial z^2 + a_1*z + a_2, violating P(-1) > 0 places a pole at z <= -1 causing sample-by-sample sign alternation."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "feedback-control-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that ZOH introduces half-sample delay lag, creating a finite upper gain limit K_max even on first-order plants.",
+        "solution": "Statements 0, 1, and 3 are true; ZOH creates finite stability bounds even for first-order loops.",
+        "lesson_ids": [
+          "feedback-control-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-14:s-to-z-pole-mag",
+      "type": "single_choice",
+      "prompt": "A continuous closed-loop pole sits at s = -4.0 +/- j6.0 rad/s and is sampled at T_s = 0.050 s. What is the discrete pole radius |z| = exp(Re(s)*T_s)?",
+      "options": [
+        "0.8187",
+        "0.7408",
+        "0.9048",
+        "1.2214"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute |z| = exp(-4.0 * 0.050) = exp(-0.20).",
+        "solution": "|z| = exp(-4.0 * 0.050) = exp(-0.20) = 0.8187.",
+        "lesson_ids": [
+          "feedback-control-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-14:sampling-nyquist-anti-alias",
+      "type": "single_choice",
+      "prompt": "Why must an analog anti-aliasing low-pass filter precede the ADC sampler in a digital feedback loop?",
+      "options": [
+        "Sensor noise above the Nyquist frequency pi/T_s folds down into the control bandwidth as aliased low-frequency disturbances",
+        "The ADC sampler amplifies DC signals by 2/T_s",
+        "Anti-aliasing removes the Zero-Order Hold from the DAC output",
+        "It doubles the discrete velocity constant K_v"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider frequency folding around w_s/2 = pi/T_s.",
+        "solution": "Unfiltered high-frequency noise aliases down into low frequencies inside the control passband, corrupting feedback.",
+        "lesson_ids": [
+          "feedback-control-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-project-guide:rehearsal-r1-zeta",
+      "type": "numeric",
+      "prompt": "Using rehearsal candidate R_CTRL_1 in assignments/compensator-audit-rehearsal.csv (K_p = 2.00, a_p = 1.50, K_P = 3.50, K_I = 12.0), compute the closed-loop damping ratio zeta. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.867527617235709,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute w_n = sqrt(K_p*K_I) and zeta = (a_p + K_p*K_P)/(2*w_n).",
+        "solution": "w_n = sqrt(24.0) = 4.8990 rad/s, zeta = (1.50 + 7.00)/(2*4.8990) = 0.8675.",
+        "lesson_ids": [
+          "feedback-control-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "r2-zeta",
+            "prompt": "Using rehearsal candidate R_CTRL_2 in assignments/compensator-audit-rehearsal.csv (K_p = 0.35, a_p = 1.60, K_P = 6.50, K_I = 45.0), compute the closed-loop damping ratio zeta. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.48820411097025185,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (a_p + K_p*K_P)/(2*sqrt(K_p*K_I)).",
+              "solution": "w_n = sqrt(15.75) = 3.9686, zeta = 3.875/(2*3.9686) = 0.4882.",
+              "lesson_ids": [
+                "feedback-control-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-project-guide:rehearsal-r1-pm-eff",
+      "type": "numeric",
+      "prompt": "For rehearsal candidate R_CTRL_1 (PM_0 = 62.0 deg, w_gc = 6.00 rad/s, tau_d = 0.030 s, T_samp = 0.020 s), compute the delay- and hold-adjusted effective phase margin PM_eff in degrees. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 48.24901291686024,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute PM_eff = PM_0 - (180/pi)*w_gc*(tau_d + T_samp/2).",
+        "solution": "tau_eff = 0.030 + 0.010 = 0.040 s, giving PM_eff = 62.0 - (180/pi)*6.00*0.040 = 48.25 deg.",
+        "lesson_ids": [
+          "feedback-control-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Reconcile all five screening metrics across R_CTRL_1 and R_CTRL_2 in assignments/compensator-audit-rehearsal.csv. Enter numeric responses as bare numbers.",
+      "points": 5,
+      "objective_ids": [
+        "feedback-control-project-guide-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_ts",
+          "type": "numeric",
+          "prompt": "Underdamped 2% settling time T_s (in s) for R_CTRL_1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_ess",
+          "type": "numeric",
+          "prompt": "Unit-ramp steady-state error e_ss_ramp (in s) for R_CTRL_1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_pm_eff",
+          "type": "numeric",
+          "prompt": "Effective delay-and-hold phase margin PM_eff (in degrees) for R_CTRL_2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_ess",
+          "type": "numeric",
+          "prompt": "Unit-ramp steady-state error e_ss_ramp (in s) for R_CTRL_2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "reh_decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate clears all five synthetic bounds (zeta >= 0.550, T_s <= 2.00 s, e_ss <= 0.080 s, PM_eff >= 40.0 deg, u_0 <= 6.00)?",
+          "options": [
+            "R_CTRL_1 only (R_CTRL_2 fails all five bounds)",
+            "R_CTRL_2 only",
+            "Both R_CTRL_1 and R_CTRL_2 pass"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_ts",
+            "type": "numeric",
+            "answer": 0.9411764705882353,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_ess",
+            "type": "numeric",
+            "answer": 0.0625,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_pm_eff",
+            "type": "numeric",
+            "answer": 17.62253229215061,
+            "unit": "",
+            "tolerance": 0.15,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_ess",
+            "type": "numeric",
+            "answer": 0.1015873015873016,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "reh_decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate T_s = 8/(a_p + K_p*K_P), e_ss = a_p/(K_p*K_I), and PM_eff = PM_0 - (180/pi)*w_gc*(tau_d + T_samp/2).",
+        "solution": "R_CTRL_1 clears all five bounds (T_s=0.9412 s, e_ss=0.06250 s); R_CTRL_2 fails all five.",
+        "lesson_ids": [
+          "feedback-control-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every accurate model limitation of the five algebraic screening inequalities in the project guide.",
+      "options": [
+        "Using T_s = 8/(a_p + K_p*K_P) ignores the overshoot-amplifying effect of the closed-loop PI zero at -K_I/K_P.",
+        "Using half-sample hold delay T_samp/2 becomes inaccurate when w_gc*T_samp approaches or exceeds 1 rad.",
+        "Linear u_0 = K_P ignores actuator saturation and integrator windup on larger steps.",
+        "Passing all five algebraic checks certifies physical PLC safety-interlock and clinical dosing readiness."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "feedback-control-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check every structural idealization vs. physical commissioning boundaries.",
+        "solution": "Statements 0, 1, and 2 correctly describe model idealizations; synthetic screening confers zero physical or clinical certification.",
+        "lesson_ids": [
+          "feedback-control-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-project-guide:rehearsal-r2-ts-check",
+      "type": "single_choice",
+      "prompt": "Which exact channel values confirm that R_CTRL_2 fails both settling speed (T_s <= 2.00 s) and step effort (u_0 <= 6.00)?",
+      "options": [
+        "T_s = 2.0645 s (> 2.00 s) and u_0 = 6.50 (> 6.00)",
+        "T_s = 0.9412 s and u_0 = 3.50",
+        "T_s = 1.6000 s and u_0 = 5.00",
+        "T_s = 2.0645 s and u_0 = 3.50"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute T_s = 8 / (1.60 + 0.35*6.50) and u_0 = K_P = 6.50.",
+        "solution": "8 / 3.875 = 2.0645 s > 2.00 s and u_0 = 6.50 > 6.00.",
+        "lesson_ids": [
+          "feedback-control-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-project-guide:project-scope-boundary",
+      "type": "single_choice",
+      "prompt": "What does clearing all five synthetic thresholds in assessment-specs/compensator-audit-candidates.csv establish?",
+      "options": [
+        "Only that the candidate satisfies the five simplified algebraic teaching inequalities on synthetic numbers",
+        "Physical motor bench commissioning clearance",
+        "FDA/EMA closed-loop clinical dosing approval",
+        "Aerospace flight-control qualification"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Keep conclusions strictly bounded to the synthetic mathematical screening model.",
+        "solution": "The project evaluates synthetic algebraic inequalities only and never grants hardware, clinical, or regulatory qualification.",
+        "lesson_ids": [
+          "feedback-control-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-15:synth-pi-zeta",
+      "type": "numeric",
+      "prompt": "In a cumulative loop audit, synthetic plant G_p(s) = 3.0 / (s + 2.0) is controlled by PI compensator G_c(s) = 2.0 + 12.0/s in unity negative feedback. Calculate the closed-loop damping ratio zeta. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.6666666666666666,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Form characteristic polynomial s^2 + (a_p + K_p*K_P)*s + K_p*K_I and evaluate zeta = (a_p + K_p*K_P)/(2*sqrt(K_p*K_I)).",
+        "solution": "s^2 + 8*s + 36 = 0 gives w_n = 6.00 rad/s and zeta = 8 / 12 = 0.6667.",
+        "lesson_ids": [
+          "feedback-control-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "synth-02",
+            "prompt": "An alternate cumulative loop audit uses G_p(s) = 4.0 / (s + 2.0) with G_c(s) = 2.0 + 16.0/s. Calculate the closed-loop damping ratio zeta. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.625,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (2 + 4*2)/(2*sqrt(4*16)).",
+              "solution": "s^2 + 10*s + 64 = 0 gives w_n = 8.00 rad/s and zeta = 10 / 16 = 0.6250.",
+              "lesson_ids": [
+                "feedback-control-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-15:synth-kv",
+      "type": "numeric",
+      "prompt": "For the same cumulative loop (G_p(s) = 3.0 / (s + 2.0), G_c(s) = 2.0 + 12.0/s), calculate the velocity error constant K_v in s^-1. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 18.0,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate K_v = lim_{s->0} s*G_c(s)*G_p(s) = (K_p*K_I)/a_p.",
+        "solution": "K_v = (3.0 * 12.0) / 2.0 = 18.0 s^-1.",
+        "lesson_ids": [
+          "feedback-control-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-15:synth-audit-table",
+      "type": "data_interpretation",
+      "prompt": "Chain frequency crossover, delay margin, and discrete pole mapping for G_p(s) = 3.0/(s+2.0), G_c(s) = 2.0 + 12.0/s. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "feedback-control-15-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "wgc_15",
+          "type": "numeric",
+          "prompt": "Open-loop gain crossover frequency w_gc (in rad/s) where |G_c(j*w)*G_p(j*w)| = 1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pm0_15",
+          "type": "numeric",
+          "prompt": "Delay-free Phase Margin PM_0 (in degrees) at w_gc.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tmax_15",
+          "type": "numeric",
+          "prompt": "Maximum tolerable pure transport delay tau_max (in s) before closed-loop instability.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "zmag_15",
+          "type": "numeric",
+          "prompt": "Exact discrete pole radius |z| = exp(-sigma*T_s) for the closed-loop poles (sigma = 4.0 rad/s) sampled at T_s = 0.050 s.",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "wgc_15",
+            "type": "numeric",
+            "answer": 7.442810706123354,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pm0_15",
+            "type": "numeric",
+            "answer": 66.16704540209338,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tmax_15",
+            "type": "numeric",
+            "answer": 0.15516084503304645,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "zmag_15",
+            "type": "numeric",
+            "answer": 0.8187307530779818,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Solve w^4 - 32*w^2 - 1296 = 0 for w_gc, compute PM_0 = 90 + atan(w_gc/6) - atan(w_gc/2), then tau_max = PM_0(rad)/w_gc.",
+        "solution": "w_gc = 7.4428 rad/s, PM_0 = 66.17 deg, tau_max = 0.1552 s, and |z| = 0.8187.",
+        "lesson_ids": [
+          "feedback-control-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-15:synth-limits-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate asymptotic sanity check across coupled feedback-control equations.",
+      "options": [
+        "As delay tau_d -> 0 and sample period T_samp -> 0, delay-adjusted PM_eff converges smoothly to continuous PM_0.",
+        "As T_s -> 0, the ZOH pole z = exp(-a*T_s) approaches 1 - a*T_s inside the unit circle.",
+        "Raising integral gain K_I reduces ramp steady-state error 1/K_v while simultaneously raising damping ratio zeta.",
+        "Under ZOH sampling, even a first-order plant exhibits a finite upper gain limit K_max where the pole exits z = -1."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "feedback-control-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that raising K_I increases w_n = sqrt(K_p*K_I) in the denominator of zeta, thus *lowering* zeta.",
+        "solution": "Statements 0, 1, and 3 hold; raising K_I lowers rather than raises damping ratio zeta.",
+        "lesson_ids": [
+          "feedback-control-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-15:dimensional-check-kv",
+      "type": "single_choice",
+      "prompt": "Which unit check correctly verifies the velocity error constant K_v for a position loop with angular reference in rad and ramp input rate in rad/s?",
+      "options": [
+        "K_v has units s^-1, so e_ss,ramp = (ramp slope in rad/s) / K_v yields angular error in rad",
+        "K_v is dimensionless, so e_ss,ramp = 1 / K_v is in rad/s",
+        "K_v has units s^2, matching parabolic error",
+        "K_v has units rad/s^2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check units of lim_{s->0} s * L(s) where s carries rad/s (s^-1) and L(s) is dimensionless.",
+        "solution": "K_v carries s^-1, so dividing a ramp slope (rad/s) by K_v (s^-1) yields tracking lag in rad (or s per unit slope).",
+        "lesson_ids": [
+          "feedback-control-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-15:coupled-uncertainty-hold",
+      "type": "single_choice",
+      "prompt": "When does the linear half-sample hold phase approximation Delta_phi = (180/pi)*w_gc*(T_samp/2) start losing quantitative accuracy?",
+      "options": [
+        "When w_gc * T_samp approaches or exceeds ~1 rad (slow sampling relative to loop bandwidth), requiring exact z-domain Jury/Bode analysis",
+        "Only when T_samp -> 0",
+        "Whenever K_P < 1",
+        "Only for Type 0 plants"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the phase of (1 - e^{-j*w*T_s})/(j*w*T_s) is exact at -w*T_s/2 up to the zero at w_s, but sampling aliases/warps gain when w_gc*T_s is large.",
+        "solution": "When w_gc*T_samp >= 1 rad, sampling frequency is too close to crossover for continuous + half-sample lag approximations to suffice.",
+        "lesson_ids": [
+          "feedback-control-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-16:discrim-pm-at-crossover",
+      "type": "numeric",
+      "prompt": "Model M1 has open-loop L_1(s) = (5.0/s)*exp(-s*0.140) with gain crossover w_gc = 5.00 rad/s. Calculate its Phase Margin in degrees at w_gc = 5.00 rad/s. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 49.89295434084237,
+        "unit": "",
+        "tolerance": 0.15,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 90 deg - (180/pi)*w_gc*tau_d.",
+        "solution": "PM_1 = 90.0 - (180/pi)*5.00*0.140 = 49.89 deg.",
+        "lesson_ids": [
+          "feedback-control-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "disc-02",
+            "prompt": "An alternate delay model has L_1(s) = (4.0/s)*exp(-s*0.160) with w_gc = 4.00 rad/s. Calculate its Phase Margin in degrees at w_gc = 4.00 rad/s. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 53.33070111162731,
+              "unit": "",
+              "tolerance": 0.15,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 90.0 - (180/pi)*4.00*0.160.",
+              "solution": "PM = 90.0 - 36.67 = 53.33 deg.",
+              "lesson_ids": [
+                "feedback-control-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-16:discrim-phase-separation",
+      "type": "numeric",
+      "prompt": "Model M2 replaces the delay in M1 with a first-order filter pole at p_f = 5.935 rad/s (L_2(s) = 6.538 / [s*(1 + s/5.935)]), matching PM = 49.89 deg identically at w_gc = 5.00 rad/s. Calculate the absolute phase separation |angle(L_1(j15)) - angle(L_2(j15))| in degrees at the probe frequency w = 15.0 rad/s. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 51.91218456098693,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compare angle(L_1(j15)) = -90 - (180/pi)*15*0.140 with angle(L_2(j15)) = -90 - atan(15/5.935).",
+        "solution": "angle(L_1) = -210.32 deg, angle(L_2) = -158.41 deg, separation = 51.91 deg.",
+        "lesson_ids": [
+          "feedback-control-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-16:model-identifiability-table",
+      "type": "data_interpretation",
+      "prompt": "Discriminate pure transport delay (M1) from an unmodeled first-order filter pole (M2) across crossover (5.00 rad/s) and high-frequency probe (15.0 rad/s). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "feedback-control-16-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "pf_match",
+          "type": "numeric",
+          "prompt": "Filter pole corner p_f (in rad/s) of L_2 that matches 40.11 deg lag at w_gc = 5.00 rad/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ang_m1_hi",
+          "type": "numeric",
+          "prompt": "Open-loop phase of delay model L_1 (in degrees, negative) at w = 15.0 rad/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ang_m2_hi",
+          "type": "numeric",
+          "prompt": "Open-loop phase of filter model L_2 (in degrees, negative) at w = 15.0 rad/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "probe_rule",
+          "type": "single_choice",
+          "prompt": "How does probing above w_gc break the delay-vs-filter degeneracy between M1 and M2?",
+          "options": [
+            "Delay phase drops linearly past -180 deg with flat magnitude slope, whereas filter phase saturates toward -180 deg with -20 dB/dec extra roll-off",
+            "Both models have identical phase at every frequency above w_gc",
+            "Delay magnitude drops faster than filter magnitude at w = 15 rad/s"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "pf_match",
+            "type": "numeric",
+            "answer": 5.936209160633396,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ang_m1_hi",
+            "type": "numeric",
+            "answer": -210.32113697747286,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ang_m2_hi",
+            "type": "numeric",
+            "answer": -158.40895241648593,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "probe_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use p_f = 5.00/tan(40.11 deg) and evaluate both phase curves at w = 15.0 rad/s.",
+        "solution": "p_f = 5.936 rad/s, angle(L_1(j15)) = -210.32 deg, angle(L_2(j15)) = -158.41 deg.",
+        "lesson_ids": [
+          "feedback-control-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-16:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about feedback-loop parameter identifiability.",
+      "options": [
+        "In an unexcited closed loop u = -K*y with output noise v, direct regression of y on u identifies -1/K rather than the plant G_p.",
+        "Injecting an uncorrelated external reference r(t) allows indirect plant identification via G_p(s) = T_yr(s) / T_ur(s).",
+        "Matching a single scalar step offset e_ss = 1/(1 + G_c(0)*G_p(0)*H(0)) separates forward plant gain G_p(0) from sensor gain H(0) uniquely.",
+        "Switching between two distinct stabilizing controllers K_1 != K_2 breaks fixed-controller closed-loop correlation degeneracy."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "feedback-control-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that a single loop-gain measurement only constrains the product G_c(0)*G_p(0)*H(0).",
+        "solution": "Statements 0, 1, and 3 are true; separating G_p(0) from H(0) requires comparing reference vs. load-disturbance paths.",
+        "lesson_ids": [
+          "feedback-control-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-16:closed-loop-direct-id",
+      "type": "single_choice",
+      "prompt": "A synthetic plant y = G_p*u + v operates in closed loop under u = -4.0*y with zero external reference (r = 0) and unknown disturbance v. What ratio does direct regression of y against u converge to?",
+      "options": [
+        "-0.250 (the negative inverse of the controller gain, -1/K)",
+        "+G_p (the exact plant DC gain)",
+        "+4.0 (the controller gain K)",
+        "0.000"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Substitute u = -4.0*y directly into the ratio y/u.",
+        "solution": "Because u = -4.0*y identically when r = 0, regressing y on u recovers y/u = -1/4.0 = -0.250 regardless of G_p.",
+        "lesson_ids": [
+          "feedback-control-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-16:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "If an orthogonal multi-frequency probe uniquely identifies synthetic LTI parameters (K_p, a_p, tau_d), what does that mathematical identifiability NOT establish?",
+      "options": [
+        "Physical hardware safety certification, industrial PLC interlock qualification, or clinical therapeutic administration validity",
+        "Whether tau_d and p_f can be separated in the synthetic Bode model",
+        "Whether indirect identification requires external excitation r(t)",
+        "Whether high-frequency phase drops past -180 deg under pure delay"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish mathematical model identifiability from physical, clinical, or regulatory qualification.",
+        "solution": "Mathematical identifiability applies strictly to synthetic LTI models and never confers hardware, safety, or clinical approvals.",
+        "lesson_ids": [
+          "feedback-control-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}

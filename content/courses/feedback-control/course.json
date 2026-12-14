@@ -1,0 +1,1715 @@
+{
+  "schema_version": "1.0",
+  "id": "feedback-control",
+  "title": "Feedback Control Systems",
+  "description": "Quantitative first-principles feedback control systems linking physical electromechanical and thermal plant modeling, block-diagram algebra and Mason's gain formula, second-order transient specifications, steady-state error constants and disturbance rejection, Routh-Hurwitz stability, root-locus synthesis, PID control with derivative filtering and anti-windup, lead/lag compensation, Bode gain and phase margins, Nyquist encirclements, S(s)/T(s) robustness and time-delay bounds, state-space controllability/observability, pole placement and Luenberger observers, and Zero-Order Hold/Tustin discrete control across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Electrical engineering",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Feedback Control Systems course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV step/frequency/delay virtual lab, 1 optional multi-constraint compensator audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "signals-and-systems",
+      "differential-equations",
+      "linear-algebra"
+    ],
+    "recommended_course_ids": [
+      "circuits-1"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Laplace transforms, transfer functions, and sinusoidal frequency response of linear time-invariant systems",
+      "Linear ordinary differential equations and matrix eigenvalues/eigenvectors"
+    ],
+    "statement": "Recommended sequence: Signals and Systems; Differential Equations; Linear Algebra; Electrical Circuits I (recommended). These project-planned dependencies do not establish any university admission, licensing, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "feedback-control-outcome-1",
+      "description": "Model linear time-invariant physical plants, reduce multi-loop block diagrams and signal-flow graphs via Mason's gain formula, and evaluate poles, zeros, and second-order transient performance metrics.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "feedback-control-outcome-2",
+      "description": "Quantify closed-loop steady-state tracking errors (K_p, K_v, K_a), disturbance rejection, parameter sensitivity, and Routh-Hurwitz algebraic stability boundaries.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "feedback-control-outcome-3",
+      "description": "Construct root-locus plots and synthesize classical PID controllers (with derivative filtering and anti-windup) as well as lead and lag compensators in the s-plane.",
+      "bloom": "create"
+    },
+    {
+      "id": "feedback-control-outcome-4",
+      "description": "Analyze open-loop frequency responses via Bode gain/phase margins and Nyquist encirclements, and bound closed-loop sensitivity S(s), complementary sensitivity T(s), and pure time-delay stability limits.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "feedback-control-outcome-5",
+      "description": "Formulate state-space realizations, test Kalman controllability and observability, design state-feedback pole placement and Luenberger observers, discretize loops via ZOH and Tustin, and reconcile synthetic lab traces while preserving unrecorded channels and correlated sweep provenance.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "feedback-control-outcome-6",
+      "description": "Synthesize multi-constraint compensator trade-offs across damping, settling speed, ramp tracking, phase margin, and actuator effort, and distinguish mathematical model identifiability from physical hardware commissioning or regulatory claims.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "feedback-control-1-objective-1",
+      "description": "Derive first- and second-order LTI transfer functions for electromechanical and lumped thermal plants from physical conservation laws.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "feedback-control-outcome-1"
+      ]
+    },
+    {
+      "id": "feedback-control-1-objective-2",
+      "description": "Reduce multi-loop block diagrams and compute signal-flow transfer functions using Mason's gain formula and nontouching loop cofactors.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "feedback-control-outcome-1"
+      ]
+    },
+    {
+      "id": "feedback-control-1-objective-3",
+      "description": "Distinguish buffered transfer multiplication from unbuffered inter-stage loading and linear trim assumptions.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "feedback-control-outcome-1"
+      ]
+    },
+    {
+      "id": "feedback-control-2-objective-1",
+      "description": "Compute first-order rise/settling times and canonical second-order natural frequency, damping ratio, and pole locations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "feedback-control-outcome-1"
+      ]
+    },
+    {
+      "id": "feedback-control-2-objective-2",
+      "description": "Map step performance bounds (%OS, t_p, t_s) onto s-plane damping cones and vertical settling boundaries.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "feedback-control-outcome-1"
+      ]
+    },
+    {
+      "id": "feedback-control-2-objective-3",
+      "description": "Evaluate how extra LHP poles, LHP zeros, and non-minimum-phase RHP zeros alter overshoot and initial step direction.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "feedback-control-outcome-1"
+      ]
+    },
+    {
+      "id": "feedback-control-3-objective-1",
+      "description": "Determine system type and static error constants (K_p, K_v, K_a) for unity and non-unity feedback loops.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "feedback-control-outcome-2"
+      ]
+    },
+    {
+      "id": "feedback-control-3-objective-2",
+      "description": "Apply the Internal Model Principle and upstream integrator placement to eliminate steady-state tracking and disturbance errors.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "feedback-control-outcome-2"
+      ]
+    },
+    {
+      "id": "feedback-control-3-objective-3",
+      "description": "Contrast loop sensitivity S_{G_p}^T = 1/(1 + L) against sensor calibration sensitivity S_H^T = -L/(1 + L) and verify FVT stability prerequisites.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "feedback-control-outcome-2"
+      ]
+    },
+    {
+      "id": "feedback-control-4-objective-1",
+      "description": "Construct Routh-Hurwitz arrays to count open-RHP roots and derive parametric stability intervals.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "feedback-control-outcome-2"
+      ]
+    },
+    {
+      "id": "feedback-control-4-objective-2",
+      "description": "Resolve zero-pivot (epsilon) and all-zero-row (auxiliary polynomial) Routh degeneracies to locate imaginary-axis crossings.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "feedback-control-outcome-2"
+      ]
+    },
+    {
+      "id": "feedback-control-4-objective-3",
+      "description": "Distinguish external BIBO stability of T_yr(s) from full Gang-of-Four internal stability when RHP pole-zero cancellations occur.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "feedback-control-outcome-2"
+      ]
+    },
+    {
+      "id": "feedback-control-5-objective-1",
+      "description": "Apply angle, magnitude, and real-axis segment rules to sketch positive-gain root loci.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "feedback-control-outcome-3"
+      ]
+    },
+    {
+      "id": "feedback-control-5-objective-2",
+      "description": "Calculate asymptote centroids, asymptote angles, and complex pole departure angles.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "feedback-control-outcome-3"
+      ]
+    },
+    {
+      "id": "feedback-control-5-objective-3",
+      "description": "Determine real-axis breakaway/break-in points via dK/ds = 0 and tune gain K for target damping ratios.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "feedback-control-outcome-3"
+      ]
+    },
+    {
+      "id": "feedback-control-6-objective-1",
+      "description": "Convert between parallel and series PID parameterizations and compute Ziegler-Nichols open/closed-loop baseline gains.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "feedback-control-outcome-3"
+      ]
+    },
+    {
+      "id": "feedback-control-6-objective-2",
+      "description": "Design band-limited derivative filters and two-DOF derivative-on-measurement structures to eliminate step derivative kick.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "feedback-control-outcome-3"
+      ]
+    },
+    {
+      "id": "feedback-control-6-objective-3",
+      "description": "Analyze actuator saturation windup and formulate conditional-integration and back-calculation anti-windup schemes.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "feedback-control-outcome-3"
+      ]
+    },
+    {
+      "id": "feedback-control-7-objective-1",
+      "description": "Calculate maximum phase lead phi_m, center frequency w_m = sqrt(z_c*p_c), and high-frequency noise amplification 1/alpha.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "feedback-control-outcome-3"
+      ]
+    },
+    {
+      "id": "feedback-control-7-objective-2",
+      "description": "Synthesize phase-lead compensators via s-plane angle deficiency and magnitude conditions for target complex poles.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "feedback-control-outcome-3"
+      ]
+    },
+    {
+      "id": "feedback-control-7-objective-3",
+      "description": "Design near-origin phase-lag stages to raise static error constants without degrading transient damping.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "feedback-control-outcome-3"
+      ]
+    },
+    {
+      "id": "feedback-control-8-objective-1",
+      "description": "Construct asymptotic Bode magnitude and phase curves for integrators, real poles/zeros, and underdamped quadratic factors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "feedback-control-outcome-4"
+      ]
+    },
+    {
+      "id": "feedback-control-8-objective-2",
+      "description": "Compute gain crossover w_gc, phase crossover w_pc, Gain Margin (linear and dB), Phase Margin, and resonant peak M_r.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "feedback-control-outcome-4"
+      ]
+    },
+    {
+      "id": "feedback-control-8-objective-3",
+      "description": "Relate Phase Margin and crossover slope (-20 dB/dec) to effective closed-loop damping and bandwidth trade-offs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "feedback-control-outcome-4"
+      ]
+    },
+    {
+      "id": "feedback-control-9-objective-1",
+      "description": "Apply the Nyquist encirclement formula Z = N + P to verify closed-loop stability for both stable and open-loop unstable plants.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "feedback-control-outcome-4"
+      ]
+    },
+    {
+      "id": "feedback-control-9-objective-2",
+      "description": "Construct indented Nyquist D-contours around imaginary-axis and origin poles and determine infinite-radius phase sweeps.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "feedback-control-outcome-4"
+      ]
+    },
+    {
+      "id": "feedback-control-9-objective-3",
+      "description": "Interpret conditional stability, Nyquist gain/phase margins, and sensitivity distance d_min = 1/M_s geometrically.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "feedback-control-outcome-4"
+      ]
+    },
+    {
+      "id": "feedback-control-10-objective-1",
+      "description": "Use S(s) + T(s) = 1 and sensitivity peak M_s = ||S||_infty to bound disturbance rejection, sensor noise attenuation, and guaranteed GM/PM margins.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "feedback-control-outcome-4"
+      ]
+    },
+    {
+      "id": "feedback-control-10-objective-2",
+      "description": "Evaluate multiplicative uncertainty robust stability |T(jw)|*W_m(w) < 1 and Bode sensitivity integral waterbed constraints.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "feedback-control-outcome-4"
+      ]
+    },
+    {
+      "id": "feedback-control-10-objective-3",
+      "description": "Calculate phase-margin degradation and maximum tolerable time delay tau_max = PM_0(rad)/w_gc alongside Pade approximation limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "feedback-control-outcome-4"
+      ]
+    },
+    {
+      "id": "feedback-control-11-objective-1",
+      "description": "Formulate canonical state-space realizations and relate (s*I - A)^{-1} to the matrix exponential and transfer function G(s).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "feedback-control-outcome-5"
+      ]
+    },
+    {
+      "id": "feedback-control-11-objective-2",
+      "description": "Evaluate Kalman controllability and observability matrices and PBH modal tests to determine state-space minimality.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "feedback-control-outcome-5"
+      ]
+    },
+    {
+      "id": "feedback-control-11-objective-3",
+      "description": "Identify uncontrollable or unobservable hidden modes created by pole-zero cancellations and distinguish stabilizability from controllability.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "feedback-control-outcome-5"
+      ]
+    },
+    {
+      "id": "feedback-control-12-objective-1",
+      "description": "Design full-state feedback gains K and step precompensator N_r via Ackermann's formula or coefficient matching.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "feedback-control-outcome-5"
+      ]
+    },
+    {
+      "id": "feedback-control-12-objective-2",
+      "description": "Design full-order Luenberger observer gains L to assign estimation-error eigenvalues eig(A - L*C).",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "feedback-control-outcome-5"
+      ]
+    },
+    {
+      "id": "feedback-control-12-objective-3",
+      "description": "Verify eigenvalue decoupling via the Separation Principle while accounting for noise-sensitivity trade-offs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "feedback-control-outcome-5"
+      ]
+    },
+    {
+      "id": "feedback-control-13-objective-1",
+      "description": "Recompute canonical second-order step overshoot, 2% settling time, and Type 1 ramp error across synthetic traces FC01-FC06.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "feedback-control-outcome-5"
+      ]
+    },
+    {
+      "id": "feedback-control-13-objective-2",
+      "description": "Verify delay-adjusted phase margin PM_pred against recorded channels, diagnosing FC04's unmodeled phase lag mismatch.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "feedback-control-outcome-5"
+      ]
+    },
+    {
+      "id": "feedback-control-13-objective-3",
+      "description": "Preserve blank unrecorded channels (FC05 measured_pm_deg) and non-independent correlated sweep provenance without pooling bias.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "feedback-control-outcome-5"
+      ]
+    },
+    {
+      "id": "feedback-control-14-objective-1",
+      "description": "Map continuous s-plane poles into the z-plane via z = exp(s*T_s) and derive ZOH discrete plant transfer functions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "feedback-control-outcome-5"
+      ]
+    },
+    {
+      "id": "feedback-control-14-objective-2",
+      "description": "Apply Tustin bilinear discretization with frequency pre-warping and evaluate Jury/Schur stability triangle conditions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "feedback-control-outcome-5"
+      ]
+    },
+    {
+      "id": "feedback-control-14-objective-3",
+      "description": "Quantify half-sample ZOH phase lag and anti-aliasing requirements for sampled feedback loops.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "feedback-control-outcome-5"
+      ]
+    },
+    {
+      "id": "feedback-control-project-guide-objective-1",
+      "description": "Compute closed-loop damping ratio, settling time, and ramp steady-state error across synthetic rehearsal and project candidates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "feedback-control-outcome-6"
+      ]
+    },
+    {
+      "id": "feedback-control-project-guide-objective-2",
+      "description": "Evaluate delay-plus-ZOH effective phase margin and initial step control effort jointly to isolate passing vs. failing candidates.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "feedback-control-outcome-6"
+      ]
+    },
+    {
+      "id": "feedback-control-project-guide-objective-3",
+      "description": "Distinguish five-inequality algebraic candidate screening from physical hardware commissioning, PLC safety certification, and clinical dosing claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "feedback-control-outcome-6"
+      ]
+    },
+    {
+      "id": "feedback-control-15-objective-1",
+      "description": "Chain closed-loop pole placement, steady-state error constants, crossover margins, delay bounds, and ZOH pole mapping in one consistent audit.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "feedback-control-outcome-6"
+      ]
+    },
+    {
+      "id": "feedback-control-15-objective-2",
+      "description": "Verify zero-delay, zero-sample-period, low-frequency, and high-gain asymptotic limits across coupled control equations.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "feedback-control-outcome-6"
+      ]
+    },
+    {
+      "id": "feedback-control-15-objective-3",
+      "description": "Identify coupling trade-offs and breakdown regimes where continuous half-sample approximations fail.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "feedback-control-outcome-6"
+      ]
+    },
+    {
+      "id": "feedback-control-16-objective-1",
+      "description": "Diagnose closed-loop correlation degeneracy (-1/K), DC loop-product degeneracy, and single-crossover delay-vs-filter non-uniqueness.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "feedback-control-outcome-6"
+      ]
+    },
+    {
+      "id": "feedback-control-16-objective-2",
+      "description": "Design orthogonal multi-frequency probes, external reference excitations, or controller switches that restore parameter identifiability.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "feedback-control-outcome-6"
+      ]
+    },
+    {
+      "id": "feedback-control-16-objective-3",
+      "description": "Separate mathematical LTI model identifiability from physical hardware commissioning, PLC interlock certification, or clinical dosing claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "feedback-control-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Physical plant modeling, block diagrams & Mason's gain formula",
+        "lesson_ids": [
+          "feedback-control-1"
+        ],
+        "assessment_ids": [
+          "feedback-control-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "First- & second-order transient response, dominant poles & extra zeros",
+        "lesson_ids": [
+          "feedback-control-2"
+        ],
+        "assessment_ids": [
+          "feedback-control-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Feedback architecture, system type, steady-state error & disturbance rejection",
+        "lesson_ids": [
+          "feedback-control-3"
+        ],
+        "assessment_ids": [
+          "feedback-control-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "BIBO vs. internal stability & the Routh-Hurwitz criterion",
+        "lesson_ids": [
+          "feedback-control-4"
+        ],
+        "assessment_ids": [
+          "feedback-control-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Root locus construction rules, asymptotes, breakaway points & gain tuning",
+        "lesson_ids": [
+          "feedback-control-5"
+        ],
+        "assessment_ids": [
+          "feedback-control-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "PID control architectures, derivative filtering & integrator anti-windup",
+        "lesson_ids": [
+          "feedback-control-6"
+        ],
+        "assessment_ids": [
+          "feedback-control-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Lead, lag & lead-lag compensator design in the s-plane",
+        "lesson_ids": [
+          "feedback-control-7"
+        ],
+        "assessment_ids": [
+          "feedback-control-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Frequency response, asymptotic Bode plots, gain margin & phase margin",
+        "lesson_ids": [
+          "feedback-control-8"
+        ],
+        "assessment_ids": [
+          "feedback-control-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Cauchy argument principle & the Nyquist stability criterion",
+        "lesson_ids": [
+          "feedback-control-9"
+        ],
+        "assessment_ids": [
+          "feedback-control-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Sensitivity S(s), complementary sensitivity T(s), waterbed limits & time delays",
+        "lesson_ids": [
+          "feedback-control-10"
+        ],
+        "assessment_ids": [
+          "feedback-control-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "State-space realizations, matrix exponential, controllability & observability",
+        "lesson_ids": [
+          "feedback-control-11"
+        ],
+        "assessment_ids": [
+          "feedback-control-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "State-feedback pole placement, Luenberger observers & synthetic trace virtual lab",
+        "lesson_ids": [
+          "feedback-control-12",
+          "feedback-control-13"
+        ],
+        "assessment_ids": [
+          "feedback-control-12-practice",
+          "feedback-control-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Discrete-time ZOH/Tustin control & optional multi-constraint compensator project guide",
+        "lesson_ids": [
+          "feedback-control-14",
+          "feedback-control-project-guide"
+        ],
+        "assessment_ids": [
+          "feedback-control-14-practice",
+          "feedback-control-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative quantitative synthesis & model-identifiability case analysis",
+        "lesson_ids": [
+          "feedback-control-15",
+          "feedback-control-16"
+        ],
+        "assessment_ids": [
+          "feedback-control-15-practice",
+          "feedback-control-16-practice",
+          "feedback-control-integrative-project",
+          "feedback-control-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, virtual lab, and optional project durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "feedback-control-module-1",
+      "title": "Physical Plant Modeling, Block Diagrams, and Mason's Gain Formula",
+      "source_ids": [
+        "feedback-control-ref-mit-2-004-spring-2008",
+        "feedback-control-ref-mit-2-004-spring-2008-syllabus",
+        "feedback-control-ref-libretexts-iqbal-control"
+      ],
+      "lessons": [
+        {
+          "id": "feedback-control-1",
+          "title": "Physical Plant Modeling, Block Diagrams, and Mason's Gain Formula",
+          "reading": "modules/01-physical-modeling-block-diagrams-masons-gain.md",
+          "worked_example": "A synthetic armature DC motor (J = 0.020 kg*m^2, b = 0.040 N*m*s/rad, R_a = 2.0 ohm, K_t = K_e = 0.40) exhibits effective damping b_eff = 0.120 N*m*s/rad, DC velocity gain K_m = 1.667 rad/(s*V), and mechanical time constant tau_m = 0.1667 s; in a two-loop signal-flow graph with nontouching loops L_1 = -0.50 and L_2 = -0.20, Mason's determinant equals Delta = 1.80.",
+          "objectives": [
+            "feedback-control-1-objective-1",
+            "feedback-control-1-objective-2",
+            "feedback-control-1-objective-3"
+          ],
+          "question_ids": [
+            "feedback-control-1:motor-time-constant",
+            "feedback-control-1:mason-nontouching-gain",
+            "feedback-control-1:modeling-mason-table",
+            "feedback-control-1:block-mason-select",
+            "feedback-control-1:thermal-plant-pole",
+            "feedback-control-1:nontouching-loops-def"
+          ],
+          "card_ids": [
+            "feedback-control-1-card-1",
+            "feedback-control-1-card-2",
+            "feedback-control-1-card-3",
+            "feedback-control-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback-control-module-2",
+      "title": "First- and Second-Order Transient Response, Dominant Poles, and Extra Zeros",
+      "source_ids": [
+        "feedback-control-ref-mit-2-004-spring-2008",
+        "feedback-control-ref-mit-2-004-spring-2008-calendar"
+      ],
+      "lessons": [
+        {
+          "id": "feedback-control-2",
+          "title": "First- and Second-Order Transient Response, Dominant Poles, and Extra Zeros",
+          "reading": "modules/02-first-second-order-transient-response-dominant-poles.md",
+          "worked_example": "A synthetic underdamped loop with w_n = 10.0 rad/s and zeta = 0.600 places dominant poles at -6.00 +/- j8.00 rad/s, producing peak time t_p = pi/8.00 = 0.3927 s, percent overshoot 9.48%, and 2% settling time t_s = 4/6.00 = 0.6667 s; an additional fast LHP pole at -40 rad/s (> 5*sigma) leaves dominant behavior nearly unchanged.",
+          "objectives": [
+            "feedback-control-2-objective-1",
+            "feedback-control-2-objective-2",
+            "feedback-control-2-objective-3"
+          ],
+          "question_ids": [
+            "feedback-control-2:second-order-overshoot",
+            "feedback-control-2:second-order-settling",
+            "feedback-control-2:transient-specs-table",
+            "feedback-control-2:dominant-poles-select",
+            "feedback-control-2:first-order-rise-time",
+            "feedback-control-2:complex-pole-damping"
+          ],
+          "card_ids": [
+            "feedback-control-2-card-1",
+            "feedback-control-2-card-2",
+            "feedback-control-2-card-3",
+            "feedback-control-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback-control-module-3",
+      "title": "Feedback Architecture, System Type, Steady-State Error Constants, and Disturbance Rejection",
+      "source_ids": [
+        "feedback-control-ref-mit-2-004-spring-2008-syllabus",
+        "feedback-control-ref-mit-2-004-fall-2007"
+      ],
+      "lessons": [
+        {
+          "id": "feedback-control-3",
+          "title": "Feedback Architecture, System Type, Steady-State Error Constants, and Disturbance Rejection",
+          "reading": "modules/03-steady-state-error-system-type-disturbance-rejection.md",
+          "worked_example": "A synthetic plant G_p(s) = 6.0 / [s*(s + 3.0)] under unity-feedback PI control G_c(s) = 2.0 + 4.0/s yields a Type 2 open-loop with K_a = 8.00 s^-2 (parabolic error 0.125) and zero steady-state offset to an upstream step load disturbance, whereas pure proportional gain leaves offset 1/G_c(0).",
+          "objectives": [
+            "feedback-control-3-objective-1",
+            "feedback-control-3-objective-2",
+            "feedback-control-3-objective-3"
+          ],
+          "question_ids": [
+            "feedback-control-3:ramp-steady-state-error",
+            "feedback-control-3:type0-step-error",
+            "feedback-control-3:error-constants-table",
+            "feedback-control-3:system-type-select",
+            "feedback-control-3:sensor-gain-sensitivity",
+            "feedback-control-3:type1-parabola-error"
+          ],
+          "card_ids": [
+            "feedback-control-3-card-1",
+            "feedback-control-3-card-2",
+            "feedback-control-3-card-3",
+            "feedback-control-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback-control-module-4",
+      "title": "BIBO vs. Internal Stability and the Routh-Hurwitz Criterion",
+      "source_ids": [
+        "feedback-control-ref-mit-2-004-spring-2008-syllabus",
+        "feedback-control-ref-mit-6-302-spring-2007",
+        "feedback-control-ref-libretexts-iqbal-control"
+      ],
+      "lessons": [
+        {
+          "id": "feedback-control-4",
+          "title": "BIBO vs. Internal Stability and the Routh-Hurwitz Criterion",
+          "reading": "modules/04-routh-hurwitz-stability-internal-stability.md",
+          "worked_example": "For characteristic polynomial P(s) = s^3 + 6*s^2 + 11*s + (6 + K) = 0, the Routh array yields row s^1 pivot (60 - K)/6, establishing strict open-LHP stability for -6 < K < 60; at K = 60, the all-zero s^1 row yields auxiliary polynomial 6*s^2 + 66 = 0 and sustained oscillation frequency w = sqrt(11) = 3.317 rad/s.",
+          "objectives": [
+            "feedback-control-4-objective-1",
+            "feedback-control-4-objective-2",
+            "feedback-control-4-objective-3"
+          ],
+          "question_ids": [
+            "feedback-control-4:routh-cubic-max-gain",
+            "feedback-control-4:routh-boundary-freq",
+            "feedback-control-4:routh-quartic-table",
+            "feedback-control-4:routh-special-cases-select",
+            "feedback-control-4:rhp-root-count-sign",
+            "feedback-control-4:shifted-routh-margin"
+          ],
+          "card_ids": [
+            "feedback-control-4-card-1",
+            "feedback-control-4-card-2",
+            "feedback-control-4-card-3",
+            "feedback-control-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback-control-module-5",
+      "title": "Root Locus Construction Rules, Asymptotes, Breakaway Points, and Gain Tuning",
+      "source_ids": [
+        "feedback-control-ref-mit-2-004-spring-2008-calendar",
+        "feedback-control-ref-mit-6-302-spring-2007",
+        "feedback-control-ref-libretexts-iqbal-control"
+      ],
+      "lessons": [
+        {
+          "id": "feedback-control-5",
+          "title": "Root Locus Construction Rules, Asymptotes, Breakaway Points, and Gain Tuning",
+          "reading": "modules/05-root-locus-construction-parametric-tuning.md",
+          "worked_example": "For G(s)H(s) = K / [s*(s + 2)*(s + 6)], the real-axis locus spans (-2, 0) and (-inf, -6), asymptotes radiate at 60, 180, and 300 deg from centroid sigma_a = -2.667, breakaway occurs at s_b = -0.903 (K_b = 5.049), and Routh crossings occur at +/- j*3.464 rad/s (K_crit = 96.0).",
+          "objectives": [
+            "feedback-control-5-objective-1",
+            "feedback-control-5-objective-2",
+            "feedback-control-5-objective-3"
+          ],
+          "question_ids": [
+            "feedback-control-5:root-locus-centroid",
+            "feedback-control-5:root-locus-breakaway",
+            "feedback-control-5:root-locus-metrics-table",
+            "feedback-control-5:root-locus-rules-select",
+            "feedback-control-5:departure-angle-complex-pole",
+            "feedback-control-5:gain-magnitude-condition"
+          ],
+          "card_ids": [
+            "feedback-control-5-card-1",
+            "feedback-control-5-card-2",
+            "feedback-control-5-card-3",
+            "feedback-control-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback-control-module-6",
+      "title": "PID Control Architectures, Derivative Filtering, and Integrator Anti-Windup",
+      "source_ids": [
+        "feedback-control-ref-mit-2-004-spring-2008-calendar",
+        "feedback-control-ref-mit-2-004-fall-2007",
+        "feedback-control-ref-mit-6-302-spring-2007-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "feedback-control-6",
+          "title": "PID Control Architectures, Derivative Filtering, and Integrator Anti-Windup",
+          "reading": "modules/06-pid-control-derivative-filtering-anti-windup.md",
+          "worked_example": "Converting a series PID controller (K_c = 2.0, tau_i = 0.50 s, tau_d = 0.125 s) yields parallel K_P = 2.50, K_I = 4.00 s^-1, and K_D = 0.250 s; adding derivative filter N = 10 caps high-frequency derivative gain at 25.0, while back-calculation gain 1/T_t = 4.0 s^-1 rapidly drains excess integral state during saturation.",
+          "objectives": [
+            "feedback-control-6-objective-1",
+            "feedback-control-6-objective-2",
+            "feedback-control-6-objective-3"
+          ],
+          "question_ids": [
+            "feedback-control-6:series-to-parallel-kp",
+            "feedback-control-6:derivative-filter-pole",
+            "feedback-control-6:pid-tuning-antiwindup-table",
+            "feedback-control-6:pid-architecture-select",
+            "feedback-control-6:zn-integral-time",
+            "feedback-control-6:windup-mechanism"
+          ],
+          "card_ids": [
+            "feedback-control-6-card-1",
+            "feedback-control-6-card-2",
+            "feedback-control-6-card-3",
+            "feedback-control-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback-control-module-7",
+      "title": "Lead, Lag, and Lead-Lag Compensator Design in the s-Plane",
+      "source_ids": [
+        "feedback-control-ref-mit-16-30-fall-2010",
+        "feedback-control-ref-mit-16-30-fall-2010-notes",
+        "feedback-control-ref-libretexts-iqbal-control"
+      ],
+      "lessons": [
+        {
+          "id": "feedback-control-7",
+          "title": "Lead, Lag, and Lead-Lag Compensator Design in the s-Plane",
+          "reading": "modules/07-lead-lag-compensation-s-plane-design.md",
+          "worked_example": "To place dominant poles of G_p(s) = 1/s^2 at s_d = -2 + j2, placing a lead zero at z_c = 1.0 and pole at p_c = 6.0 (alpha = 1/6, maximum phase lead 45.58 deg at w_m = 2.449 rad/s) with gain K_c = 16.0 satisfies the s-plane angle and magnitude conditions cleanly, while a lag ratio beta = 5 multiplies K_a fivefold.",
+          "objectives": [
+            "feedback-control-7-objective-1",
+            "feedback-control-7-objective-2",
+            "feedback-control-7-objective-3"
+          ],
+          "question_ids": [
+            "feedback-control-7:lead-max-phase-deg",
+            "feedback-control-7:lead-center-freq",
+            "feedback-control-7:lead-lag-design-table",
+            "feedback-control-7:lead-lag-tradeoffs-select",
+            "feedback-control-7:lag-kv-multiplier",
+            "feedback-control-7:lag-slow-tail-pole"
+          ],
+          "card_ids": [
+            "feedback-control-7-card-1",
+            "feedback-control-7-card-2",
+            "feedback-control-7-card-3",
+            "feedback-control-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback-control-module-8",
+      "title": "Frequency Response, Asymptotic Bode Plots, Gain Margin, and Phase Margin",
+      "source_ids": [
+        "feedback-control-ref-mit-2-004-spring-2008-calendar",
+        "feedback-control-ref-mit-6-302-spring-2007",
+        "feedback-control-ref-mit-6-302-spring-2007-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "feedback-control-8",
+          "title": "Frequency Response, Asymptotic Bode Plots, Gain Margin, and Phase Margin",
+          "reading": "modules/08-bode-analysis-gain-phase-margins.md",
+          "worked_example": "For synthetic L(s) = 40 / [s*(s + 2)*(s + 5)], phase crossover occurs at w_pc = sqrt(10) = 3.162 rad/s where |L(j*w_pc)| = 40/70 = 0.5714 (GM = 1.750 or 4.86 dB), and gain crossover sits at w_gc = 2.257 rad/s with PM = 17.25 deg, indicating light damping (zeta ~ 0.17) before lead compensation.",
+          "objectives": [
+            "feedback-control-8-objective-1",
+            "feedback-control-8-objective-2",
+            "feedback-control-8-objective-3"
+          ],
+          "question_ids": [
+            "feedback-control-8:bode-phase-crossover",
+            "feedback-control-8:bode-gain-margin-linear",
+            "feedback-control-8:bode-margins-table",
+            "feedback-control-8:bode-asymptotes-select",
+            "feedback-control-8:bode-db-factor",
+            "feedback-control-8:bode-slope-phase-rule"
+          ],
+          "card_ids": [
+            "feedback-control-8-card-1",
+            "feedback-control-8-card-2",
+            "feedback-control-8-card-3",
+            "feedback-control-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback-control-module-9",
+      "title": "Cauchy Argument Principle and the Nyquist Stability Criterion",
+      "source_ids": [
+        "feedback-control-ref-mit-16-30-fall-2010",
+        "feedback-control-ref-mit-16-30-fall-2010-syllabus",
+        "feedback-control-ref-mit-6-302-spring-2007"
+      ],
+      "lessons": [
+        {
+          "id": "feedback-control-9",
+          "title": "Cauchy Argument Principle and the Nyquist Stability Criterion",
+          "reading": "modules/09-nyquist-stability-criterion-encirclements.md",
+          "worked_example": "For open-loop unstable plant G_p(s) = 2.0/(s - 1.0) (P = 1) with proportional gain K > 0, L(jw) traces a counter-clockwise circle through 0 and -2*K; enclosing -1+j0 once counter-clockwise (N = -1) yields Z = N + P = 0 closed-loop RHP poles iff K > 0.50.",
+          "objectives": [
+            "feedback-control-9-objective-1",
+            "feedback-control-9-objective-2",
+            "feedback-control-9-objective-3"
+          ],
+          "question_ids": [
+            "feedback-control-9:nyquist-unstable-plant-kmin",
+            "feedback-control-9:nyquist-dmin-to-ms",
+            "feedback-control-9:nyquist-encirclement-table",
+            "feedback-control-9:nyquist-contour-select",
+            "feedback-control-9:nyquist-negative-real-pm",
+            "feedback-control-9:nyquist-detour-double-origin"
+          ],
+          "card_ids": [
+            "feedback-control-9-card-1",
+            "feedback-control-9-card-2",
+            "feedback-control-9-card-3",
+            "feedback-control-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback-control-module-10",
+      "title": "Sensitivity S(s), Complementary Sensitivity T(s), Waterbed Limits, and Time Delays",
+      "source_ids": [
+        "feedback-control-ref-mit-16-30-fall-2010",
+        "feedback-control-ref-mit-16-30-fall-2010-syllabus",
+        "feedback-control-ref-mit-6-302-spring-2007-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "feedback-control-10",
+          "title": "Sensitivity S(s), Complementary Sensitivity T(s), Waterbed Limits, and Time Delays",
+          "reading": "modules/10-sensitivity-robustness-waterbed-time-delay.md",
+          "worked_example": "A synthetic loop with minimum Nyquist distance d_min = 0.550 has sensitivity peak M_s = 1.818, guaranteeing GM >= 2.222 and PM >= 31.90 deg; with w_gc = 6.00 rad/s and PM_0 = 54.0 deg, pure transport delay tau_d = 0.050 s drops PM to 36.81 deg, and instability occurs at tau_max = 0.1571 s.",
+          "objectives": [
+            "feedback-control-10-objective-1",
+            "feedback-control-10-objective-2",
+            "feedback-control-10-objective-3"
+          ],
+          "question_ids": [
+            "feedback-control-10:max-tolerable-delay",
+            "feedback-control-10:ms-guaranteed-gm",
+            "feedback-control-10:robustness-delay-table",
+            "feedback-control-10:sensitivity-tradeoffs-select",
+            "feedback-control-10:st-noise-disturbance-split",
+            "feedback-control-10:pade-validity-bound"
+          ],
+          "card_ids": [
+            "feedback-control-10-card-1",
+            "feedback-control-10-card-2",
+            "feedback-control-10-card-3",
+            "feedback-control-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback-control-module-11",
+      "title": "State-Space Realizations, Matrix Exponential, Controllability, and Observability",
+      "source_ids": [
+        "feedback-control-ref-mit-16-30-fall-2010",
+        "feedback-control-ref-mit-16-30-fall-2010-notes",
+        "feedback-control-ref-libretexts-iqbal-control"
+      ],
+      "lessons": [
+        {
+          "id": "feedback-control-11",
+          "title": "State-Space Realizations, Matrix Exponential, Controllability, and Observability",
+          "reading": "modules/11-state-space-controllability-observability.md",
+          "worked_example": "A synthetic two-state system A = [[-2, 0], [1, 1]], B = [[1], [0]], C = [0, 1] has unstable eigenvalue +1 alongside -2, yet Kalman determinants det(C) = 1 and det(O) = -1 confirm full controllability and observability (minimal realization), whereas setting B' = [0, 1]^T hides mode -2.",
+          "objectives": [
+            "feedback-control-11-objective-1",
+            "feedback-control-11-objective-2",
+            "feedback-control-11-objective-3"
+          ],
+          "question_ids": [
+            "feedback-control-11:kalman-controllability-det",
+            "feedback-control-11:kalman-observability-det",
+            "feedback-control-11:state-space-modal-table",
+            "feedback-control-11:realization-properties-select",
+            "feedback-control-11:observable-cancellation",
+            "feedback-control-11:matrix-exp-definition"
+          ],
+          "card_ids": [
+            "feedback-control-11-card-1",
+            "feedback-control-11-card-2",
+            "feedback-control-11-card-3",
+            "feedback-control-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback-control-module-12",
+      "title": "Full-State Feedback Pole Placement and Luenberger Observers",
+      "source_ids": [
+        "feedback-control-ref-mit-16-30-fall-2010",
+        "feedback-control-ref-mit-16-30-fall-2010-notes",
+        "feedback-control-ref-libretexts-iqbal-control"
+      ],
+      "lessons": [
+        {
+          "id": "feedback-control-12",
+          "title": "Full-State Feedback Pole Placement and Luenberger Observers",
+          "reading": "modules/12-state-feedback-pole-placement-luenberger-observers.md",
+          "worked_example": "For synthetic double integrator A = [[0, 1], [0, 0]], B = [[0], [1]], C = [1, 0], state feedback K = [25, 6] with N_r = 25 places controller poles at -3 +/- j4 with unity step DC gain, while observer gain L = [24, 144]^T places estimation error poles independently at -12, -12 by the Separation Principle.",
+          "objectives": [
+            "feedback-control-12-objective-1",
+            "feedback-control-12-objective-2",
+            "feedback-control-12-objective-3"
+          ],
+          "question_ids": [
+            "feedback-control-12:state-fb-k1",
+            "feedback-control-12:observer-l2-gain",
+            "feedback-control-12:pole-placement-observer-table",
+            "feedback-control-12:state-feedback-observer-select",
+            "feedback-control-12:precompensator-nr-calc",
+            "feedback-control-12:observer-speed-rule"
+          ],
+          "card_ids": [
+            "feedback-control-12-card-1",
+            "feedback-control-12-card-2",
+            "feedback-control-12-card-3",
+            "feedback-control-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback-control-module-13",
+      "title": "Virtual Lab: Synthetic Step-Transient, Frequency-Sweep, and Delay-Margin Reconciliation",
+      "source_ids": [
+        "feedback-control-ref-mit-2-004-fall-2007",
+        "feedback-control-ref-mit-6-302-spring-2007-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "feedback-control-13",
+          "title": "Virtual Lab: Synthetic Step-Transient, Frequency-Sweep, and Delay-Margin Reconciliation",
+          "reading": "labs/loop-response-identification-lab.md",
+          "worked_example": "For trace FC01 in loop-frequency-step-traces.csv (w_n = 10.0 rad/s, zeta = 0.45, K_v = 5.00 s^-1, w_gc = 8.00 rad/s, PM_0 = 62.0 deg, tau_d = 0.025 s), canonical overshoot is 20.535%, settling time is 0.8889 s, ramp error is 0.20000 s, and delay-adjusted PM_pred = 50.54 deg, matching recorded fields identically.",
+          "objectives": [
+            "feedback-control-13-objective-1",
+            "feedback-control-13-objective-2",
+            "feedback-control-13-objective-3"
+          ],
+          "question_ids": [
+            "feedback-control-13:fc02-overshoot",
+            "feedback-control-13:fc06-delay-pm",
+            "feedback-control-13:lab-reconciliation",
+            "feedback-control-13:lab-provenance-select",
+            "feedback-control-13:fc05-blank-rule",
+            "feedback-control-13:fc01-ramp-ess-check"
+          ],
+          "card_ids": [
+            "feedback-control-13-card-1",
+            "feedback-control-13-card-2",
+            "feedback-control-13-card-3",
+            "feedback-control-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback-control-module-14",
+      "title": "Discrete-Time Control: Sampling, Zero-Order Hold, Tustin Pre-Warping, and Jury Stability",
+      "source_ids": [
+        "feedback-control-ref-mit-16-30-fall-2010-syllabus",
+        "feedback-control-ref-mit-2-171-fall-2006",
+        "feedback-control-ref-mit-2-171-fall-2006-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "feedback-control-14",
+          "title": "Discrete-Time Control: Sampling, Zero-Order Hold, Tustin Pre-Warping, and Jury Stability",
+          "reading": "modules/13-digital-control-z-plane-zoh-tustin.md",
+          "worked_example": "Sampling G_p(s) = 2.0/(s + 2.0) with ZOH at T_s = 0.10 s gives G_ZOH(z) = 0.18127/(z - 0.81873), imposing a finite upper proportional stability gain K_max = 10.033 where the pole crosses z = -1; Tustin pre-warping at w_0 = 5.0 rad/s gives K_w = 19.582 rad/s.",
+          "objectives": [
+            "feedback-control-14-objective-1",
+            "feedback-control-14-objective-2",
+            "feedback-control-14-objective-3"
+          ],
+          "question_ids": [
+            "feedback-control-14:zoh-proportional-kmax",
+            "feedback-control-14:tustin-prewarp-factor",
+            "feedback-control-14:digital-jury-table",
+            "feedback-control-14:digital-control-select",
+            "feedback-control-14:s-to-z-pole-mag",
+            "feedback-control-14:sampling-nyquist-anti-alias"
+          ],
+          "card_ids": [
+            "feedback-control-14-card-1",
+            "feedback-control-14-card-2",
+            "feedback-control-14-card-3",
+            "feedback-control-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback-control-module-15",
+      "title": "Multi-Constraint Compensator Design Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "feedback-control-ref-mit-16-30-fall-2010-syllabus",
+        "feedback-control-ref-mit-2-171-fall-2006",
+        "feedback-control-ref-mit-2-171-fall-2006-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "feedback-control-project-guide",
+          "title": "Multi-Constraint Compensator Design Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/compensator-design-audit-project-guide.md",
+          "worked_example": "For worked synthetic candidate X_CTRL (K_p = 2.00, a_p = 1.20, K_P = 3.20, K_I = 10.5, w_gc = 5.50, PM_0 = 64.0, tau_d = 0.035, T_samp = 0.020), zeta = 0.8292 (>= 0.550), T_s = 1.0526 s (<= 2.00 s), e_ss_ramp = 0.05714 s (<= 0.080 s), PM_eff = 49.82 deg (>= 40.0 deg), and u_0 = 3.20 (<= 6.00), clearing all five checks.",
+          "objectives": [
+            "feedback-control-project-guide-objective-1",
+            "feedback-control-project-guide-objective-2",
+            "feedback-control-project-guide-objective-3"
+          ],
+          "question_ids": [
+            "feedback-control-project-guide:rehearsal-r1-zeta",
+            "feedback-control-project-guide:rehearsal-r1-pm-eff",
+            "feedback-control-project-guide:rehearsal-full-reconcile",
+            "feedback-control-project-guide:rehearsal-assumptions",
+            "feedback-control-project-guide:rehearsal-r2-ts-check",
+            "feedback-control-project-guide:project-scope-boundary"
+          ],
+          "card_ids": [
+            "feedback-control-project-guide-card-1",
+            "feedback-control-project-guide-card-2",
+            "feedback-control-project-guide-card-3",
+            "feedback-control-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback-control-module-16",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Classical and State-Space Loop Audits",
+      "source_ids": [
+        "feedback-control-ref-mit-16-30-fall-2010-syllabus",
+        "feedback-control-ref-mit-16-30-fall-2010-notes"
+      ],
+      "lessons": [
+        {
+          "id": "feedback-control-15",
+          "title": "Cumulative Quantitative Synthesis: End-to-End Classical and State-Space Loop Audits",
+          "reading": "modules/14-cumulative-quantitative-synthesis.md",
+          "worked_example": "An end-to-end audit of G_p(s) = 4.0/(s + 2.0) under PI control G_c(s) = 3.0 + 10.0/s yields closed-loop poles at -4 and -10 rad/s, velocity constant K_v = 20.0 s^-1 (ramp error 0.050 s), crossover w_gc = 12.273 rad/s with PM_0 = 84.07 deg, and delay-and-hold PM_eff = 48.91 deg at tau_d = 0.040 s, T_samp = 0.020 s.",
+          "objectives": [
+            "feedback-control-15-objective-1",
+            "feedback-control-15-objective-2",
+            "feedback-control-15-objective-3"
+          ],
+          "question_ids": [
+            "feedback-control-15:synth-pi-zeta",
+            "feedback-control-15:synth-kv",
+            "feedback-control-15:synth-audit-table",
+            "feedback-control-15:synth-limits-select",
+            "feedback-control-15:dimensional-check-kv",
+            "feedback-control-15:coupled-uncertainty-hold"
+          ],
+          "card_ids": [
+            "feedback-control-15-card-1",
+            "feedback-control-15-card-2",
+            "feedback-control-15-card-3",
+            "feedback-control-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback-control-module-17",
+      "title": "Case Analysis: Model Discrimination and Parameter Identifiability in Feedback Loops",
+      "source_ids": [
+        "feedback-control-ref-mit-16-30-fall-2010-syllabus",
+        "feedback-control-ref-mit-16-30-fall-2010-notes"
+      ],
+      "lessons": [
+        {
+          "id": "feedback-control-16",
+          "title": "Case Analysis: Model Discrimination and Parameter Identifiability in Feedback Loops",
+          "reading": "modules/15-model-identifiability-case-analysis.md",
+          "worked_example": "Two competing open-loop models around 5.0/s\u2014pure delay tau_d = 0.140 s (M1) vs. filter pole p_f = 5.935 rad/s with scaled gain (M2)\u2014match PM = 49.89 deg identically at w_gc = 5.00 rad/s, yet diverge by 51.9 deg of phase at w = 15.0 rad/s (-210.3 deg vs. -158.4 deg).",
+          "objectives": [
+            "feedback-control-16-objective-1",
+            "feedback-control-16-objective-2",
+            "feedback-control-16-objective-3"
+          ],
+          "question_ids": [
+            "feedback-control-16:discrim-pm-at-crossover",
+            "feedback-control-16:discrim-phase-separation",
+            "feedback-control-16:model-identifiability-table",
+            "feedback-control-16:identifiability-select",
+            "feedback-control-16:closed-loop-direct-id",
+            "feedback-control-16:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "feedback-control-16-card-1",
+            "feedback-control-16-card-2",
+            "feedback-control-16-card-3",
+            "feedback-control-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "feedback-control-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Physical Plant Modeling, Block Diagrams, and Mason's Gain Formula practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "feedback-control-1-objective-1",
+        "feedback-control-1-objective-2",
+        "feedback-control-1-objective-3",
+        "feedback-control-outcome-1"
+      ],
+      "question_ids": [
+        "feedback-control-1:motor-time-constant",
+        "feedback-control-1:mason-nontouching-gain",
+        "feedback-control-1:modeling-mason-table",
+        "feedback-control-1:block-mason-select",
+        "feedback-control-1:thermal-plant-pole",
+        "feedback-control-1:nontouching-loops-def"
+      ],
+      "points": 9
+    },
+    {
+      "id": "feedback-control-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "First- and Second-Order Transient Response, Dominant Poles, and Extra Zeros practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "feedback-control-2-objective-1",
+        "feedback-control-2-objective-2",
+        "feedback-control-2-objective-3",
+        "feedback-control-outcome-1"
+      ],
+      "question_ids": [
+        "feedback-control-2:second-order-overshoot",
+        "feedback-control-2:second-order-settling",
+        "feedback-control-2:transient-specs-table",
+        "feedback-control-2:dominant-poles-select",
+        "feedback-control-2:first-order-rise-time",
+        "feedback-control-2:complex-pole-damping"
+      ],
+      "points": 9
+    },
+    {
+      "id": "feedback-control-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Feedback Architecture, System Type, Steady-State Error Constants, and Disturbance Rejection practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "feedback-control-3-objective-1",
+        "feedback-control-3-objective-2",
+        "feedback-control-3-objective-3",
+        "feedback-control-outcome-2"
+      ],
+      "question_ids": [
+        "feedback-control-3:ramp-steady-state-error",
+        "feedback-control-3:type0-step-error",
+        "feedback-control-3:error-constants-table",
+        "feedback-control-3:system-type-select",
+        "feedback-control-3:sensor-gain-sensitivity",
+        "feedback-control-3:type1-parabola-error"
+      ],
+      "points": 9
+    },
+    {
+      "id": "feedback-control-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "BIBO vs. Internal Stability and the Routh-Hurwitz Criterion practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "feedback-control-4-objective-1",
+        "feedback-control-4-objective-2",
+        "feedback-control-4-objective-3",
+        "feedback-control-outcome-2"
+      ],
+      "question_ids": [
+        "feedback-control-4:routh-cubic-max-gain",
+        "feedback-control-4:routh-boundary-freq",
+        "feedback-control-4:routh-quartic-table",
+        "feedback-control-4:routh-special-cases-select",
+        "feedback-control-4:rhp-root-count-sign",
+        "feedback-control-4:shifted-routh-margin"
+      ],
+      "points": 10
+    },
+    {
+      "id": "feedback-control-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Root Locus Construction Rules, Asymptotes, Breakaway Points, and Gain Tuning practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "feedback-control-5-objective-1",
+        "feedback-control-5-objective-2",
+        "feedback-control-5-objective-3",
+        "feedback-control-outcome-3"
+      ],
+      "question_ids": [
+        "feedback-control-5:root-locus-centroid",
+        "feedback-control-5:root-locus-breakaway",
+        "feedback-control-5:root-locus-metrics-table",
+        "feedback-control-5:root-locus-rules-select",
+        "feedback-control-5:departure-angle-complex-pole",
+        "feedback-control-5:gain-magnitude-condition"
+      ],
+      "points": 9
+    },
+    {
+      "id": "feedback-control-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "PID Control Architectures, Derivative Filtering, and Integrator Anti-Windup practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "feedback-control-6-objective-1",
+        "feedback-control-6-objective-2",
+        "feedback-control-6-objective-3",
+        "feedback-control-outcome-3"
+      ],
+      "question_ids": [
+        "feedback-control-6:series-to-parallel-kp",
+        "feedback-control-6:derivative-filter-pole",
+        "feedback-control-6:pid-tuning-antiwindup-table",
+        "feedback-control-6:pid-architecture-select",
+        "feedback-control-6:zn-integral-time",
+        "feedback-control-6:windup-mechanism"
+      ],
+      "points": 9
+    },
+    {
+      "id": "feedback-control-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Lead, Lag, and Lead-Lag Compensator Design in the s-Plane practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "feedback-control-7-objective-1",
+        "feedback-control-7-objective-2",
+        "feedback-control-7-objective-3",
+        "feedback-control-outcome-3"
+      ],
+      "question_ids": [
+        "feedback-control-7:lead-max-phase-deg",
+        "feedback-control-7:lead-center-freq",
+        "feedback-control-7:lead-lag-design-table",
+        "feedback-control-7:lead-lag-tradeoffs-select",
+        "feedback-control-7:lag-kv-multiplier",
+        "feedback-control-7:lag-slow-tail-pole"
+      ],
+      "points": 9
+    },
+    {
+      "id": "feedback-control-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Frequency Response, Asymptotic Bode Plots, Gain Margin, and Phase Margin practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "feedback-control-8-objective-1",
+        "feedback-control-8-objective-2",
+        "feedback-control-8-objective-3",
+        "feedback-control-outcome-4"
+      ],
+      "question_ids": [
+        "feedback-control-8:bode-phase-crossover",
+        "feedback-control-8:bode-gain-margin-linear",
+        "feedback-control-8:bode-margins-table",
+        "feedback-control-8:bode-asymptotes-select",
+        "feedback-control-8:bode-db-factor",
+        "feedback-control-8:bode-slope-phase-rule"
+      ],
+      "points": 10
+    },
+    {
+      "id": "feedback-control-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cauchy Argument Principle and the Nyquist Stability Criterion practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "feedback-control-9-objective-1",
+        "feedback-control-9-objective-2",
+        "feedback-control-9-objective-3",
+        "feedback-control-outcome-4"
+      ],
+      "question_ids": [
+        "feedback-control-9:nyquist-unstable-plant-kmin",
+        "feedback-control-9:nyquist-dmin-to-ms",
+        "feedback-control-9:nyquist-encirclement-table",
+        "feedback-control-9:nyquist-contour-select",
+        "feedback-control-9:nyquist-negative-real-pm",
+        "feedback-control-9:nyquist-detour-double-origin"
+      ],
+      "points": 10
+    },
+    {
+      "id": "feedback-control-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Sensitivity S(s), Complementary Sensitivity T(s), Waterbed Limits, and Time Delays practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "feedback-control-10-objective-1",
+        "feedback-control-10-objective-2",
+        "feedback-control-10-objective-3",
+        "feedback-control-outcome-4"
+      ],
+      "question_ids": [
+        "feedback-control-10:max-tolerable-delay",
+        "feedback-control-10:ms-guaranteed-gm",
+        "feedback-control-10:robustness-delay-table",
+        "feedback-control-10:sensitivity-tradeoffs-select",
+        "feedback-control-10:st-noise-disturbance-split",
+        "feedback-control-10:pade-validity-bound"
+      ],
+      "points": 10
+    },
+    {
+      "id": "feedback-control-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "State-Space Realizations, Matrix Exponential, Controllability, and Observability practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "feedback-control-11-objective-1",
+        "feedback-control-11-objective-2",
+        "feedback-control-11-objective-3",
+        "feedback-control-outcome-5"
+      ],
+      "question_ids": [
+        "feedback-control-11:kalman-controllability-det",
+        "feedback-control-11:kalman-observability-det",
+        "feedback-control-11:state-space-modal-table",
+        "feedback-control-11:realization-properties-select",
+        "feedback-control-11:observable-cancellation",
+        "feedback-control-11:matrix-exp-definition"
+      ],
+      "points": 10
+    },
+    {
+      "id": "feedback-control-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Full-State Feedback Pole Placement and Luenberger Observers practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "feedback-control-12-objective-1",
+        "feedback-control-12-objective-2",
+        "feedback-control-12-objective-3",
+        "feedback-control-outcome-5"
+      ],
+      "question_ids": [
+        "feedback-control-12:state-fb-k1",
+        "feedback-control-12:observer-l2-gain",
+        "feedback-control-12:pole-placement-observer-table",
+        "feedback-control-12:state-feedback-observer-select",
+        "feedback-control-12:precompensator-nr-calc",
+        "feedback-control-12:observer-speed-rule"
+      ],
+      "points": 11
+    },
+    {
+      "id": "feedback-control-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic step-transient, frequency-sweep, and delay-margin reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "feedback-control-13-objective-1",
+        "feedback-control-13-objective-2",
+        "feedback-control-13-objective-3",
+        "feedback-control-outcome-5"
+      ],
+      "question_ids": [
+        "feedback-control-13:fc02-overshoot",
+        "feedback-control-13:fc06-delay-pm",
+        "feedback-control-13:lab-reconciliation",
+        "feedback-control-13:lab-provenance-select",
+        "feedback-control-13:fc05-blank-rule",
+        "feedback-control-13:fc01-ramp-ess-check"
+      ],
+      "points": 10
+    },
+    {
+      "id": "feedback-control-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Discrete-Time Control: Sampling, Zero-Order Hold, Tustin Pre-Warping, and Jury Stability practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "feedback-control-14-objective-1",
+        "feedback-control-14-objective-2",
+        "feedback-control-14-objective-3",
+        "feedback-control-outcome-5"
+      ],
+      "question_ids": [
+        "feedback-control-14:zoh-proportional-kmax",
+        "feedback-control-14:tustin-prewarp-factor",
+        "feedback-control-14:digital-jury-table",
+        "feedback-control-14:digital-control-select",
+        "feedback-control-14:s-to-z-pole-mag",
+        "feedback-control-14:sampling-nyquist-anti-alias"
+      ],
+      "points": 10
+    },
+    {
+      "id": "feedback-control-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Multi-constraint compensator audit project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "feedback-control-project-guide-objective-1",
+        "feedback-control-project-guide-objective-2",
+        "feedback-control-project-guide-objective-3",
+        "feedback-control-outcome-6"
+      ],
+      "question_ids": [
+        "feedback-control-project-guide:rehearsal-r1-zeta",
+        "feedback-control-project-guide:rehearsal-r1-pm-eff",
+        "feedback-control-project-guide:rehearsal-full-reconcile",
+        "feedback-control-project-guide:rehearsal-assumptions",
+        "feedback-control-project-guide:rehearsal-r2-ts-check",
+        "feedback-control-project-guide:project-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "feedback-control-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Classical and State-Space Loop Audits practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "feedback-control-15-objective-1",
+        "feedback-control-15-objective-2",
+        "feedback-control-15-objective-3",
+        "feedback-control-outcome-6"
+      ],
+      "question_ids": [
+        "feedback-control-15:synth-pi-zeta",
+        "feedback-control-15:synth-kv",
+        "feedback-control-15:synth-audit-table",
+        "feedback-control-15:synth-limits-select",
+        "feedback-control-15:dimensional-check-kv",
+        "feedback-control-15:coupled-uncertainty-hold"
+      ],
+      "points": 10
+    },
+    {
+      "id": "feedback-control-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Discrimination and Parameter Identifiability in Feedback Loops practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "feedback-control-16-objective-1",
+        "feedback-control-16-objective-2",
+        "feedback-control-16-objective-3",
+        "feedback-control-outcome-6"
+      ],
+      "question_ids": [
+        "feedback-control-16:discrim-pm-at-crossover",
+        "feedback-control-16:discrim-phase-separation",
+        "feedback-control-16:model-identifiability-table",
+        "feedback-control-16:identifiability-select",
+        "feedback-control-16:closed-loop-direct-id",
+        "feedback-control-16:scope-exclusion-check"
+      ],
+      "points": 10
+    },
+    {
+      "id": "feedback-control-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Multi-constraint compensator audit project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "feedback-control-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Feedback control integrative model-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/loop-frequency-step-traces.csv",
+    "assignments/compensator-audit-rehearsal.csv",
+    "assessment-specs/compensator-audit-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations and signal-flow relations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Feedback Control Systems course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV loop-identification virtual lab, optional multi-constraint compensator audit project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All plants, frequency sweeps, step traces, time delays, state matrices, and compensator parameters are synthetic teaching models rather than experimental measurements.",
+    "Physical hardware commissioning, industrial PLC or safety-interlock certification, aerospace flight-control qualification, human or patient closed-loop drug-delivery dosing, FDA/EMA regulatory approval, and commercial controller distribution are explicitly out of scope.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "Physical hardware commissioning, industrial PLC/DCS deployment, and SIL/ISO safety-interlock certification.",
+    "Aerospace flight-control qualification, autonomous vehicle road certification, and power-grid protection relaying.",
+    "Clinical closed-loop drug-delivery systems, patient dosing calculations, clinical trials, FDA/EMA regulatory approval, and commercial distribution.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}
