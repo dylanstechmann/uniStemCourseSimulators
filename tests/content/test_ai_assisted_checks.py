@@ -428,6 +428,22 @@ BIOCHEMISTRY_NUMERIC = {
     "biochemistry-34:pka-catalytic-subunits": 2 * (25 * 400 // 4),
     "biochemistry-34:camp-steady-state": 0.90 / 1.5,
     "biochemistry-34:pde-inhibitor-steady-state": 0.90 / 0.50,
+    # 0.8.0 allostery (35), Bohr/BPG/CO2 (36), and carbohydrate structure (37)
+    "biochemistry-35:mwc-r-fraction": (1 + 4.0) ** 4 / (500.0 + (1 + 4.0) ** 4),
+    "biochemistry-35:mwc-y-saturation": (1000.0 * 0.050 * 5.0 * (1 + 0.050 * 5.0) ** 3 + 5.0 * (1 + 5.0) ** 3) / (1000.0 * (1 + 0.050 * 5.0) ** 4 + (1 + 5.0) ** 4),
+    "biochemistry-35:mwc-l-effective-inhibitor": 210.0 * (1 + 10.0 / 10.0) ** 4,
+    "biochemistry-35:knf-dimer-saturation": (1.0 + 4.0 * 1.0 ** 2) / (1 + 2 * 1.0 + 4.0 * 1.0 ** 2),
+    "biochemistry-35:knf-negative-cooperativity": (2.0 + 0.20 * 2.0 ** 2) / (1 + 2 * 2.0 + 0.20 * 2.0 ** 2),
+    "biochemistry-36:his146-protonation-shift": 1 / (1 + 10 ** (7.3 - 8.0)) - 1 / (1 + 10 ** (7.3 - 6.5)),
+    "biochemistry-36:bohr-p50-shift": 26.0 * 10 ** (-0.45 * (7.15 - 7.40)),
+    "biochemistry-36:bohr-unloading-gain": 100.0 * (100.0 ** 2.8 / (26.0 ** 2.8 + 100.0 ** 2.8) - 30.0 ** 2.8 / (32.0 ** 2.8 + 30.0 ** 2.8)),
+    "biochemistry-36:bpg-leff-scaling": 350.0 * (1 + 4.36 / 0.040),
+    "biochemistry-36:co2-bicarbonate-fraction": (2.40 - 0.18 - 0.36) / 2.40 * 100.0,
+    "biochemistry-37:aldohexose-stereoisomers": 2 ** 4,
+    "biochemistry-37:mutarotation-alpha-fraction": (55.0 - 20.0) / (120.0 - 20.0),
+    "biochemistry-37:anomer-delta-g": -2.479 * math.log(0.70 / 0.30),
+    "biochemistry-37:glycogen-nonreducing-ends": 1800 // 12 + 1,
+    "biochemistry-37:gag-negative-charge": 45 * 3,
 }
 
 

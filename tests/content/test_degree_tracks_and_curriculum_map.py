@@ -25,15 +25,15 @@ EXPECTED_TRACK_IDS = {
 
 NEW_CATALOG_ONLY_IDS = {
     "nuclear-thermal-hydraulics-materials",
-    "construction-engineering",
-    "autonomous-labs-automation",
-    "computer-architecture-embedded-systems",
 }
 
 PROMOTED_NEW_NODE_IDS = {
     "organic-chemistry-2",
     "nuclear-engineering",
     "power-systems-lab-energy",
+    "construction-engineering",
+    "autonomous-labs-automation",
+    "computer-architecture-embedded-systems",
 }
 
 REQUESTED_DISCIPLINES = (

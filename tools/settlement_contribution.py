@@ -131,6 +131,15 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         ),
     },
     # fabrication-yard (open-construction-equipment)
+    "construction-engineering": {
+        "primary_zone": "fabrication-yard",
+        "secondary_zones": ("life-support", "farm"),
+        "rationale": (
+            "Construction engineering covers structural framing, shallow foundations, cementitious "
+            "durability, modular prefabrication tolerances, rigging stability, site hydrology, and "
+            "building-envelope balances supporting fabrication-yard staging and facility envelopes."
+        ),
+    },
     "materials-engineering-fabrication": {
         "primary_zone": "fabrication-yard",
         "secondary_zones": ("robotics-bay",),
@@ -147,10 +156,29 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "rationale": "Equilibrium, conceptual load paths, stress, strain, and structural mechanics.",
     },
     # robotics-bay (humanoid-robotics)
+    "autonomous-labs-automation": {
+        "primary_zone": "robotics-bay",
+        "secondary_zones": ("bio-lab", "drone-ops"),
+        "rationale": (
+            "Automated gantry kinematics, fluid-handling robotics, fail-closed watchdog interlocks, "
+            "and open-hardware BOM/calibration models anchor robotics-bay benchtop automation while "
+            "supporting bio-lab assay workflows and drone-ops closed-loop sensing/telemetry patterns."
+        ),
+    },
     "circuits": {
         "primary_zone": "robotics-bay",
         "secondary_zones": ("drone-ops", "life-support"),
         "rationale": "Electrical circuits, power conditioning, and instrumentation for robotic actuators.",
+    },
+    "computer-architecture-embedded-systems": {
+        "primary_zone": "robotics-bay",
+        "secondary_zones": ("drone-ops", "fabrication-yard"),
+        "rationale": (
+            "Deterministic processor architectures, DMA I/O interfaces, real-time scheduling, and "
+            "fault-containment timing bounds directly anchor embedded controller infrastructure in "
+            "the robotics bay, with secondary relevance to flight/drone avionics timing and "
+            "fabrication-cell controllers."
+        ),
     },
     "robotics": {
         "primary_zone": "robotics-bay",
@@ -266,6 +294,16 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "primary_zone": "medical-research",
         "secondary_zones": ("bio-lab",),
         "rationale": "Quantitative nanomedicine, colloidal stealth, transport hindrance, synthetic metrology, and non-clinical compartmental mass-balance modeling supporting medical-research and bio-lab tracks.",
+    },
+    "regenerative-medicine": {
+        "primary_zone": "medical-research",
+        "secondary_zones": ("bio-lab", "neonatal-support-research"),
+        "rationale": (
+            "Regenerative Medicine models parenchymal tissue-repair dynamics, oxygen/vascular "
+            "transport ceilings, immune encapsulation, and organ-module functional surrogates "
+            "supporting medical-research capability with secondary alignment to bio-lab and "
+            "neonatal-support-research."
+        ),
     },
     "statistics": {
         "primary_zone": "medical-research",

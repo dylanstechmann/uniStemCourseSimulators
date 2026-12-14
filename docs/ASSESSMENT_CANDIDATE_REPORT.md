@@ -10,7 +10,8 @@ No course or candidate is activated by this command. `--check` detects report dr
 | --- | --- | --- | --- | --- | ---: |
 | agriculture-construction-habitats | 0.16.0 | partial | unreviewed | formative-only | 0 |
 | analytical-chemistry | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| biochemistry | 0.7.0 | partial | unreviewed | formative-only | 11 |
+| autonomous-labs-automation | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| biochemistry | 0.8.0 | partial | unreviewed | formative-only | 11 |
 | biomaterials | 0.6.0 | partial | unreviewed | formative-only | 0 |
 | biophysics | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | bioreactors | 0.7.1 | partial | unreviewed | formative-only | 0 |
@@ -23,6 +24,8 @@ No course or candidate is activated by this command. `--check` detects report dr
 | chemical-engineering-foundations | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | chemical-process-design-scale-up | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | circuits | 0.8.0 | partial | unreviewed | formative-only | 0 |
+| computer-architecture-embedded-systems | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| construction-engineering | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | differential-equations | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | general-chemistry-1 | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | general-chemistry-2 | 0.6.0 | partial | unreviewed | formative-only | 0 |
@@ -44,6 +47,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | physiology | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | power-systems-lab-energy | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | programming | 0.7.0 | partial | unreviewed | formative-only | 0 |
+| regenerative-medicine | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | robotics | 0.8.1 | partial | unreviewed | formative-only | 0 |
 | signals-control | 0.6.0 | partial | unreviewed | formative-only | 0 |
 | statics-materials | 0.9.0 | partial | unreviewed | formative-only | 0 |

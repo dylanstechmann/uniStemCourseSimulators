@@ -328,3 +328,46 @@ Stem Cell Biology 0.1.0 is an original AI-assisted 14-week package (16 modules/l
 - [NIH Stem Cell Basics](https://stemcells.nih.gov/info/basics/stc-basics) and [ISSCR Guidelines](https://www.isscr.org/guidelines)
 
 Theoretical human dosing, clinical cell-therapy trials, patient transplantation decisions, FDA/EMA regulatory approval, GMP cell-bank release, commercialization, and wet-lab culture recipes remain strictly excluded.
+
+## Biochemistry I (`0.8.0` deepening additions)
+
+- `biochem2-mit-705-readings`: MIT OCW 7.05 General Biochemistry Spring 2020 Readings (`https://ocw.mit.edu/courses/7-05-general-biochemistry-spring-2020/pages/readings/`, `link-only-comparator`, zero imported assets).
+- `biochem2-pdb101-hemoglobin`: RCSB PDB-101 Molecule of the Month — Hemoglobin (`https://pdb101.rcsb.org/motm/41`, `link-only-reference`, zero imported assets).
+- `biochem2-openstax-ap2e-gas-transport`: OpenStax Anatomy and Physiology 2e — Section 22.5 Transport of Gases (`https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases`, `link-only-reference`, zero imported assets).
+- `biochem2-openstax-bio2e-carbohydrates`: OpenStax Biology 2e — Section 3.2 Carbohydrates (`https://openstax.org/books/biology-2e/pages/3-2-carbohydrates`, `link-only-reference`, zero imported assets).
+
+## Regenerative Medicine
+
+Original Year 4 quantitative regenerative medicine package (`0.1.0`, partial, unreviewed, formative-only across 14 proposed weeks, 16 modules/lessons, 96 practice items, 64 retrieval cards, 1 construct-transport CSV lab, 1 optional construct-audit project guide, and 6 zero-point Case studio entries). All third-party curriculum comparators and conceptual references are strictly link-only with `imported_assets: []` and `checksum: null`:
+
+- [MIT OCW 2.787J Tissue Engineering and Organ Regeneration, Fall 2024 — syllabus](https://ocw.mit.edu/courses/2-787j-tissue-engineering-and-organ-regeneration-fall-2024/pages/syllabus/) and [calendar](https://ocw.mit.edu/courses/2-787j-tissue-engineering-and-organ-regeneration-fall-2024/pages/calendar/)
+- [MIT OCW 20.441J Biomaterials-Tissue Interactions, Fall 2009 — syllabus](https://ocw.mit.edu/courses/20-441j-biomaterials-tissue-interactions-fall-2009/pages/syllabus/)
+- [MIT OCW 3.051J Materials for Biomedical Applications, Spring 2006 — syllabus](https://ocw.mit.edu/courses/3-051j-materials-for-biomedical-applications-spring-2006/pages/syllabus/)
+- [MIT OCW 20.430J Fields, Forces, and Flows in Biological Systems, Fall 2015 — syllabus](https://ocw.mit.edu/courses/20-430j-fields-forces-and-flows-in-biological-systems-fall-2015/pages/syllabus/)
+- [NIH NIBIB Tissue Engineering and Regenerative Medicine](https://www.nibib.nih.gov/science-education/science-topics/tissue-engineering-and-regenerative-medicine)
+- [OpenStax Anatomy and Physiology 2e — Section 4.1: Types of Tissues](https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues)
+
+Theoretical human dosing, clinical trials, patient engraftment/efficacy claims, FDA/EMA/RMAT regulatory pathways, GMP release, distribution, commercialization, and wet-lab or bioprinting recipes remain strictly excluded.
+
+## Construction Engineering, Structural Systems & Site Infrastructure (`construction-engineering` 0.1.0)
+
+The partial `construction-engineering` (`0.1.0`) package provides original AI-assisted readings, quantitative derivations, worked examples, synthetic structural/site CSV datasets, 96 practice items (including 16 seeded `authored-variants-v1` items), 64 retrieval cards, and 6 zero-point Case studio entries licensed under CC BY 4.0. It registers twelve distinct link-only comparator and reference records (`constreng-mit-ocw-1-050-fall-2004-syllabus`, `constreng-mit-ocw-1-051-fall-2003-syllabus`, `constreng-mit-ocw-1-051-fall-2003-notes`, `constreng-mit-ocw-1-054-spring-2004-syllabus`, `constreng-mit-ocw-1-361-fall-2004-syllabus`, `constreng-mit-ocw-1-364-fall-2003-syllabus`, `constreng-mit-ocw-1-040-spring-2009-syllabus`, `constreng-mit-ocw-1-011-spring-2011-syllabus`, `constreng-mit-ocw-1-020-spring-2008-syllabus`, `constreng-mit-ocw-1-72-fall-2005-syllabus`, `constreng-usgs-surface-runoff`, and `constreng-nist-tn1297-uncertainty`) checked on 2026-12-14 (`imported_assets: []`, `checksum: null`). PE stamps, building-code or permit approval, OSHA regulatory compliance, contractor bidding/commercialization, operational crane/construction SOP recipes, and clinical/human-dosing claims remain strictly excluded.
+
+## Autonomous Laboratories, Liquid Handling & Closed-Loop Experimentation (`autonomous-labs-automation` 0.1.0)
+
+The partial `autonomous-labs-automation` (`0.1.0`) package was authored on 2026-12-14 as an original AI-assisted CC-BY-4.0 14-week Year 4 curriculum (17 modules/lessons, 102 practice items including 17 seeded `authored-variants-v1` items across 5 item types, 68 retrieval cards, 1 synthetic liquid-handling/schedule CSV virtual lab, 1 optional closed-loop workcell audit project guide with rehearsal and candidate CSVs, and 6 zero-point Case studio entries). Fourteen distinct link-only comparator and reference records (`autolab-mit-ocw-2-12-syllabus`, `autolab-mit-ocw-2-12-notes`, `autolab-mit-ocw-2-017j-syllabus`, `autolab-mit-ocw-16-410-syllabus`, `autolab-mit-ocw-16-842-syllabus`, `autolab-mit-ocw-20-109-syllabus`, `autolab-mit-ocw-5-310-syllabus`, `autolab-mit-ocw-2-25-syllabus`, `autolab-mit-ocw-15-053-syllabus`, `autolab-mit-ocw-6-867-syllabus`, `autolab-nist-tn1297-uncertainty`, `autolab-nist-handbook-pmc`, `autolab-openstax-uphy1-ch14`, and `autolab-scikit-learn-gp`) were verified reachable on 2026-12-14 with `imported_assets: []` and `checksum: null`. Zero third-party prose, figures, problems, or datasets were imported. Physical robot safety certification, FDA/GLP/GMP/21 CFR Part 11 regulatory approval, clinical diagnostics, human dosing, commercial procurement, and live firmware deployment remain strictly excluded.
+
+## Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces (0.1.0)
+
+Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces 0.1.0 is an original AI-assisted 14-week, 16-module quantitative Year 3 package (96 practice items with seeded `authored-variants-v1` variants, 64 retrieval cards, 1 synthetic timing/cache/bus virtual lab CSV, 1 optional real-time firmware audit project guide with rehearsal and candidate CSVs, and 6 zero-point Case studio entries). All third-party curriculum comparators and technical references are strictly link-only with `imported_assets: []` and `checksum: null`:
+
+- [MIT OCW 6.004 Computation Structures, Spring 2017 — syllabus](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/syllabus/) and [calendar](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/calendar/) (`comparch-mit-ocw-6-004-spring-2017-syllabus`, `comparch-mit-ocw-6-004-spring-2017-calendar`)
+- [MIT OCW 6.823 Computer System Architecture, Fall 2005 — syllabus](https://ocw.mit.edu/courses/6-823-computer-system-architecture-fall-2005/pages/syllabus/) and [calendar](https://ocw.mit.edu/courses/6-823-computer-system-architecture-fall-2005/pages/calendar/) (`comparch-mit-ocw-6-823-fall-2005-syllabus`, `comparch-mit-ocw-6-823-fall-2005-calendar`)
+- [MIT OCW 6.172 Performance Engineering of Software Systems, Fall 2018 — syllabus](https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/pages/syllabus/) (`comparch-mit-ocw-6-172-fall-2018-syllabus`)
+- [MIT OCW 6.033 Computer System Engineering, Spring 2018 — syllabus](https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/syllabus/) (`comparch-mit-ocw-6-033-spring-2018-syllabus`)
+- [MIT OCW 6.828 Operating System Engineering, Fall 2012 — syllabus](https://ocw.mit.edu/courses/6-828-operating-system-engineering-fall-2012/pages/syllabus/) (`comparch-mit-ocw-6-828-fall-2012-syllabus`)
+- [MIT OCW 16.36 Communication Systems Engineering, Spring 2009 — syllabus](https://ocw.mit.edu/courses/16-36-communication-systems-engineering-spring-2009/pages/syllabus/) (`comparch-mit-ocw-16-36-spring-2009-syllabus`)
+- [RISC-V Unprivileged ISA Specification](https://docs.riscv.org/reference/isa/unpriv/unpriv-index.html) (`comparch-riscv-unpriv-spec`)
+- [FreeRTOS Kernel Repository](https://github.com/FreeRTOS/FreeRTOS-Kernel) (`comparch-freertos-task-kernel-ref`)
+
+Zero external prose, figures, problems, or datasets were imported. Functional-safety certification (ISO 26262, DO-178C, IEC 61508), clinical translation, human dosing, PCB fabrication recipes, and commercialization remain out of scope.

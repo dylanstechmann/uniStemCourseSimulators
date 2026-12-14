@@ -282,3 +282,16 @@ New original 14-week, 17-module package (102 practice items, 54 retrieval cards,
 
 ### Materials Science 0.2.0
 Expands from 8 to 14 weeks by appending five core modules (`materials-science-9` through `materials-science-13`) and cumulative synthesis Assignment 1 (`materials-science-14`), reaching 12 modules, 14 lessons, 84 practice items, and 42 retrieval cards. New models cover nonsteady error-function diffusion, regular-solution thermodynamics and spinodal boundaries, semiconductor carrier statistics, dielectric/magnetic/optical properties, and Nernst/Faraday/Tafel corrosion kinetics while preserving all non-operational guardrails (no heat-treatment recipes, instrument operating procedures, or standard-specific compliance).
+
+## Wave 2 parallel track expansion (2026-12-14)
+
+Executed via disjoint git worktrees per [PARALLEL_AUTHORING_PLAN.md](PARALLEL_AUTHORING_PLAN.md), Wave 2 brings the repository to **47 authored partial packages** (with **31** remaining `catalog_only` nodes in `content/curriculum-map.json`), adding **12 new 14-week partial courses** and deepening **3 existing packages**, all remaining `partial`, `unreviewed`, and `formative-only` with strictly link-only comparators and zero clinical, licensing, or operational claims:
+
+- **Deepened existing packages (3):**
+  - `chemical-engineering-foundations` (`0.2.0`): Expanded from 8 to 14 weeks (Modules 7–12 covering nonideal VLE, shell balances and packed beds, transient heat/mass transfer, multi-reaction nonisothermal kinetics, staged separation cascades, and process dynamics/inherent-safety synthesis).
+  - `materials-engineering-fabrication` (`0.3.0`): Expanded from 9 to 14 weeks (Modules 8–12 covering solidification/shrinkage/thermal stress, polymer cure/composite laminates, subtractive surface integrity/fatigue, joining dilution/shear-lag/NDE detectability, and Weibull lot reliability/DFM synthesis).
+  - `biochemistry` (`0.8.0`): Added Lessons 35–37 (MWC/KNF allosteric models and hemoglobin T/R cooperativity, Bohr effect / 2,3-BPG / CO₂ blood transport, and carbohydrate structure/stereochemistry/polysaccharides), adding 9 objectives, 27 practice items, and 12 retrieval cards.
+- **Newly promoted 14-week partial packages (12, all `0.1.0`):**
+  - **Batch 1:** `thermodynamics` (Engineering Thermodynamics), `molecular-biology` (Molecular Biology), `organic-chemistry-2` (Organic Chemistry II), and `analytical-chemistry` (Analytical Chemistry).
+  - **Batch 2:** `nuclear-engineering` (Neutron Transport & Reactor Physics), `power-systems-lab-energy` (Electrical Power, Microgrids & Facility Energy Systems), `immunology` (Immunology), and `stem-cell-biology` (Stem Cell Biology).
+  - **Batch 3:** `regenerative-medicine` (Regenerative Medicine), `construction-engineering` (Construction Engineering, Structural Systems & Site Infrastructure), `autonomous-labs-automation` (Autonomous Laboratories, Liquid Handling & Closed-Loop Experimentation), and `computer-architecture-embedded-systems` (Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces).

@@ -192,6 +192,8 @@ def test_all_authored_courses_expose_their_existing_case_studies():
             "lab-biosafety", "biophysics", "nanomedicine",
             "thermodynamics", "molecular-biology", "organic-chemistry-2", "analytical-chemistry",
             "nuclear-engineering", "power-systems-lab-energy", "immunology", "stem-cell-biology",
+            "regenerative-medicine", "construction-engineering", "autonomous-labs-automation",
+            "computer-architecture-embedded-systems",
         )
     }
     # Physics E&M authored six milestones for its six project tasks.
