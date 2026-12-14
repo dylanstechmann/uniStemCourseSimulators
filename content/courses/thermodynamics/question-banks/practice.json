@@ -1,0 +1,4954 @@
+{
+  "schema_version": "1.0",
+  "course_id": "thermodynamics",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "thermodynamics-1:mixture-quality",
+      "type": "numeric",
+      "prompt": "In synthetic fluid SynthFluid-1 at P = 0.600 MPa (vf = 0.00110 m^3/kg, vg = 0.3157 m^3/kg), a rigid tank of volume 0.360 m^3 contains 2.00 kg of mixture. Calculate the vapor quality x. Enter the dimensionless value only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.5686586141131595,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute specific volume v = V/m, then evaluate x = (v - vf)/(vg - vf).",
+        "solution": "v = 0.360 / 2.00 = 0.1800 m^3/kg, so x = (0.1800 - 0.00110)/(0.3157 - 0.00110) = 0.5687.",
+        "lesson_ids": [
+          "thermodynamics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "tank-02",
+            "prompt": "In a separate synthetic fluid state (vf = 0.00105 m^3/kg, vg = 0.4200 m^3/kg), a rigid tank of volume 0.285 m^3 holds 3.00 kg of wet mixture. Calculate the vapor quality x (dimensionless).",
+            "solution_spec": {
+              "answer": 0.22425110395035208,
+              "unit": "",
+              "tolerance": 0.003,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Find v = V/m first, then apply the lever rule (v - vf)/(vg - vf).",
+              "solution": "v = 0.285 / 3.00 = 0.0950 m^3/kg, giving x = (0.0950 - 0.00105)/(0.4200 - 0.00105) = 0.2243.",
+              "lesson_ids": [
+                "thermodynamics-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-1:superheated-interp",
+      "type": "numeric",
+      "prompt": "For superheated SynthFluid-1 at P = 0.600 MPa, tabulated enthalpies are h(480.0 K) = 2860.0 kJ/kg and h(520.0 K) = 2948.0 kJ/kg. Use linear interpolation to estimate h at T = 505.0 K. Enter value and unit (e.g., kJ/kg).",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2915.0,
+        "unit": "kJ/kg",
+        "tolerance": 0.8,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Weight w = (505.0 - 480.0)/(520.0 - 480.0); evaluate h1 + w*(h2 - h1).",
+        "solution": "w = 25.0 / 40.0 = 0.625, so h = 2860.0 + 0.625*(88.0) = 2915.0 kJ/kg.",
+        "lesson_ids": [
+          "thermodynamics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-1:mixture-table",
+      "type": "data_interpretation",
+      "prompt": "For SynthFluid-1 at P = 0.600 MPa (vf = 0.00110 m^3/kg, vg = 0.3157 m^3/kg, hf = 670.4 kJ/kg, hfg = 2086.0 kJ/kg), evaluate a mixture with quality x = 0.400.",
+      "points": 3,
+      "objective_ids": [
+        "thermodynamics-1-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "h_mix",
+          "type": "numeric",
+          "prompt": "Mixture specific enthalpy h at x = 0.400 in kJ/kg (bare number).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "u_mix",
+          "type": "numeric",
+          "prompt": "Mixture specific internal energy u = h - Pv in kJ/kg (bare number).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "state_postulate",
+          "type": "single_choice",
+          "prompt": "Why cannot (T, P) alone uniquely fix a wet liquid-vapor mixture state?",
+          "options": [
+            "Inside the two-phase dome, T and P are coupled along T_sat(P) and are not independent.",
+            "Because quality x is always equal to the vapor volume fraction.",
+            "Because enthalpy equals internal energy inside the saturation dome."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "h_mix",
+            "type": "numeric",
+            "answer": 1504.8000000000002,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "u_mix",
+            "type": "numeric",
+            "answer": 1428.6360000000002,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "state_postulate",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute h = hf + x*hfg and v = vf + x*(vg - vf), then u = h - P*v with P in kPa.",
+        "solution": "h = 1504.80 kJ/kg, v = 0.12694 m^3/kg, Pv = 76.16 kJ/kg, u = 1428.64 kJ/kg.",
+        "lesson_ids": [
+          "thermodynamics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-1:phase-surface-rules",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about pure-substance P-v-T surfaces and phase boundaries.",
+      "options": [
+        "At fixed pressure below P_c, a state with T < T_sat(P) is compressed (subcooled) liquid.",
+        "Vapor quality x is a mass fraction and generally differs strongly from vapor volume fraction.",
+        "Linear interpolation across a phase-change saturation boundary accurately captures latent heat.",
+        "At the critical point (Tc, Pc), saturated liquid and saturated vapor properties become identical (h_fg = 0)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "thermodynamics-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check phase definitions relative to T_sat(P), mass vs. volume fraction, and critical behavior.",
+        "solution": "Subcooled liquid has T < T_sat(P); quality is mass fraction; h_fg = 0 at the critical point; linear interpolation must never cross a phase boundary.",
+        "lesson_ids": [
+          "thermodynamics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-1:compressed-liquid-approx",
+      "type": "single_choice",
+      "prompt": "When compressed-liquid tables are unavailable at moderate pressure P > P_sat(T), how is specific enthalpy h(T, P) most accurately approximated?",
+      "options": [
+        "h approx hf(T) + vf(T) * [P - P_sat(T)]",
+        "h approx hg(T) + vg(T) * [P - P_sat(T)]",
+        "h approx hf(P) evaluated at T_sat(P) without pressure adjustment",
+        "h approx 0.5 * [hf(T) + hg(T)]"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Liquid u and v depend mainly on T, while h = u + Pv adds the incompressible pressure shift.",
+        "solution": "Because liquid v_f and u_f depend weakly on pressure, h(T, P) approx h_f(T) + v_f(T)[P - P_sat(T)].",
+        "lesson_ids": [
+          "thermodynamics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-1:volume-vs-mass-quality",
+      "type": "single_choice",
+      "prompt": "A saturated mixture at low pressure has vapor quality x = 0.050 with vg / vf = 1000. Which statement holds for its vapor volume fraction alpha_g = V_g / V_total?",
+      "options": [
+        "Vapor occupies more than 98% of the tank volume despite x = 0.050.",
+        "Vapor occupies exactly 5.0% of the tank volume because x = 0.050.",
+        "Liquid occupies more than 95% of the tank volume because vf is tiny.",
+        "Volume fraction cannot exceed 0.50 when x < 0.50."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate (0.05 * 1000) / (0.95 * 1 + 0.05 * 1000).",
+        "solution": "alpha_g = (0.05 * 1000) / (0.95 + 50.0) = 50 / 50.95 = 0.9814 (> 98% vapor by volume).",
+        "lesson_ids": [
+          "thermodynamics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-2:vdw-pressure-mpa",
+      "type": "numeric",
+      "prompt": "Synthetic gas SynthGas-2 (Tc = 200.0 K, Pc = 5.00 MPa) is modeled by van der Waals EOS (a = 233.32 kPa*m^6/kmol^2, b = 0.04157 m^3/kmol) at T = 280.0 K and molar volume 0.400 m^3/kmol (Ru = 8.31446 kPa*m^3/(kmol*K)). Calculate P_vdW in MPa. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.0369537692575905,
+        "unit": "MPa",
+        "tolerance": 0.03,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate P = Ru*T/(v_bar - b) - a/v_bar^2 in kPa and divide by 1000 for MPa.",
+        "solution": "P_vdW = 8.31446*280.0/(0.400 - 0.041572) - 233.32/0.160 = 5037.0 kPa = 5.0370 MPa.",
+        "lesson_ids": [
+          "thermodynamics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "vdw-02",
+            "prompt": "A second synthetic gas (Tc = 300.0 K, Pc = 4.00 MPa) has van der Waals parameters a = 656.22 kPa*m^6/kmol^2 and b = 0.07795 m^3/kmol at T = 360.0 K and molar volume 0.500 m^3/kmol. Calculate P_vdW in MPa.",
+            "solution_spec": {
+              "answer": 4.4672424228354775,
+              "unit": "MPa",
+              "tolerance": 0.03,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": -1,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Compute Ru*T/(v_bar - b) - a/v_bar^2 and convert kPa to MPa.",
+              "solution": "P_vdW = 7094.9 - 2624.9 = 4467.2 kPa = 4.4672 MPa.",
+              "lesson_ids": [
+                "thermodynamics-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-2:compressibility-z",
+      "type": "numeric",
+      "prompt": "A synthetic gas with specific gas constant R_spec = 0.250 kJ/(kg*K) occupies v = 0.0450 m^3/kg at P = 4.50 MPa and T = 400.0 K. Calculate its compressibility factor Z. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.025,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate Z = P*v / (R_spec * T) with P in kPa (4500 kPa).",
+        "solution": "Z = (4500 * 0.0450) / (0.250 * 400.0) = 202.5 / 100.0 = 2.0250 (> 1, repulsive volume regime).",
+        "lesson_ids": [
+          "thermodynamics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-2:eos-table",
+      "type": "data_interpretation",
+      "prompt": "Using SynthGas-2 (Tc = 200.0 K, Pc = 5.00 MPa) at T = 280.0 K and v_bar = 0.400 m^3/kmol (P_vdW = 5.039 MPa), evaluate reduced temperature and compressibility.",
+      "points": 3,
+      "objective_ids": [
+        "thermodynamics-2-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "tr",
+          "type": "numeric",
+          "prompt": "Reduced temperature Tr = T / Tc (dimensionless).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "z_vdw",
+          "type": "numeric",
+          "prompt": "van der Waals compressibility factor Z = P_vdW * v_bar / (Ru * T) at T = 280.0 K, v_bar = 0.400 m^3/kmol.",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "force_regime",
+          "type": "single_choice",
+          "prompt": "Since Z_vdW < 1 at this condition, which intermolecular effect dominates?",
+          "options": [
+            "Attractive intermolecular forces pull molecules together, reducing pressure below the ideal-gas value.",
+            "Finite excluded molecular volume forces pressure above the ideal-gas value.",
+            "Molecular mass vanishes in the ideal-gas limit."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tr",
+            "type": "numeric",
+            "answer": 1.4,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "z_vdw",
+            "type": "numeric",
+            "answer": 0.8654378326189023,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "force_regime",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute Tr = T/Tc and Z = P_vdW*v_bar/(Ru*T).",
+        "solution": "Tr = 1.400, Pr = 1.007, Z_vdW = 0.8654 (< 1, attractive regime).",
+        "lesson_ids": [
+          "thermodynamics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-2:eos-bounds",
+      "type": "multiple_select",
+      "prompt": "Select every true statement regarding cubic equations of state and corresponding states.",
+      "options": [
+        "The van der Waals EOS predicts a fixed critical compressibility Z_c = 3/8 = 0.375.",
+        "Peng-Robinson EOS introduces temperature-dependent attraction alpha(Tr, omega) and lowers Z_c to 0.307.",
+        "Below Tc, all three real roots of a cubic EOS correspond to stable liquid phases.",
+        "When only (T, P) are known, pseudo-reduced specific volume v_R' = Pc*v/(R*Tc) avoids needing v_c."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "thermodynamics-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall Z_c values of vdW vs PR, and check the mechanical stability of the middle cubic root.",
+        "solution": "vdW gives Zc = 0.375, PR gives Zc = 0.307, and v_R' avoids v_c. The intermediate cubic root has (dP/dv)_T > 0 and is mechanically unstable.",
+        "lesson_ids": [
+          "thermodynamics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-2:ideal-gas-limit",
+      "type": "single_choice",
+      "prompt": "In which reduced-coordinate regime does the ideal gas equation of state generally hold to within roughly 1%?",
+      "options": [
+        "Very low reduced pressure (Pr << 1) or elevated reduced temperature (Tr >= 2 at moderate Pr)",
+        "Near the critical point (Tr approx 1, Pr approx 1)",
+        "High density where molar volume v_bar approaches covolume b",
+        "Inside the two-phase saturation dome at Pr = 0.5"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Ideal behavior occurs when intermolecular spacing is large and kinetic energy exceeds attraction.",
+        "solution": "At Pr << 1 or Tr >= 2 (moderate Pr), Z approaches 1. Near the critical point or v_bar -> b, Z departs strongly from 1.",
+        "lesson_ids": [
+          "thermodynamics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-2:acentric-factor",
+      "type": "single_choice",
+      "prompt": "What physical feature does Pitzer's acentric factor omega add to a three-parameter corresponding-states correlation?",
+      "options": [
+        "Molecular nonsphericity and polarity measured via vapor pressure departure at Tr = 0.7",
+        "Nuclear mass-defect binding energy",
+        "Irreversible shaft friction in a compressor",
+        "Heat-exchanger fouling resistance"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Simple spherical gases (Ar, Kr, Xe) have omega approx 0; elongated or polar molecules have omega > 0.",
+        "solution": "Pitzer's acentric factor omega = -log10(P_r,sat at Tr=0.7) - 1 quantifies molecular nonsphericity and polarity.",
+        "lesson_ids": [
+          "thermodynamics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-3:polytropic-work",
+      "type": "numeric",
+      "prompt": "A closed cylinder expands m = 1.20 kg of synthetic ideal gas (R_spec = 0.287 kJ/(kg*K)) quasi-equilibrially along P*V^1.25 = C from P1 = 500.0 kPa, T1 = 450.0 K to P2 = 100.0 kPa. Calculate the moving-boundary work W_b performed by the gas in kJ. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 170.61459089292296,
+        "unit": "kJ",
+        "tolerance": 0.6,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "First find T2 = T1*(P2/P1)^((n-1)/n), then W_b = m*R_spec*(T2 - T1)/(1 - n).",
+        "solution": "T2 = 450.0*(0.20)^0.20 = 326.15 K; W_b = 1.20*0.287*(326.15 - 450.0)/(1 - 1.25) = 170.61 kJ.",
+        "lesson_ids": [
+          "thermodynamics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "poly-02",
+            "prompt": "A separate closed cylinder expands m = 0.900 kg of synthetic ideal gas (R_spec = 0.287 kJ/(kg*K)) along P*V^1.30 = C from P1 = 600.0 kPa, T1 = 400.0 K to P2 = 150.0 kPa. Calculate W_b in kJ.",
+            "solution_spec": {
+              "answer": 94.29278417711318,
+              "unit": "kJ",
+              "tolerance": 0.6,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Compute T2 = T1*(P2/P1)^((n-1)/n) and W_b = m*R*(T2 - T1)/(1 - n).",
+              "solution": "T2 = 400.0*(0.25)^(0.30/1.30) = 290.48 K; W_b = 94.29 kJ.",
+              "lesson_ids": [
+                "thermodynamics-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-3:isothermal-work",
+      "type": "numeric",
+      "prompt": "A closed piston-cylinder compresses m = 0.500 kg of ideal gas (R_spec = 0.287 kJ/(kg*K)) isothermally at T = 320.0 K from P1 = 120.0 kPa to P2 = 480.0 kPa. Calculate the moving-boundary work W_b (using W > 0 out of system) in kJ. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": -63.65863706262537,
+        "unit": "kJ",
+        "tolerance": 0.4,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "For isothermal ideal gas, W_b = m*R*T*ln(V2/V1) = m*R*T*ln(P1/P2).",
+        "solution": "W_b = 0.500 * 0.287 * 320.0 * ln(120/480) = -63.66 kJ (negative indicates work into gas).",
+        "lesson_ids": [
+          "thermodynamics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-3:first-law-balance",
+      "type": "data_interpretation",
+      "prompt": "Continuing the P*V^1.25 expansion (m = 1.20 kg, cv = 0.718 kJ/(kg*K), T1 = 450.0 K, T2 = 326.15 K, W_b = +170.72 kJ), complete the closed-system First Law balance.",
+      "points": 3,
+      "objective_ids": [
+        "thermodynamics-3-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "du_kj",
+          "type": "numeric",
+          "prompt": "Internal energy change dU = m*cv*(T2 - T1) for the P*V^1.25 expansion (bare number, kJ).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "q_kj",
+          "type": "numeric",
+          "prompt": "Heat transfer Q = dU + W_b into the gas during the P*V^1.25 expansion (bare number, kJ).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "paddle_sign",
+          "type": "single_choice",
+          "prompt": "If a rigid adiabatic tank (Vb constant, Q = 0) contains a paddle wheel supplying 25 kJ of shaft stirring work, how does U change?",
+          "options": [
+            "W_shaft = -25 kJ, so dU = Q - W = +25 kJ (internal energy increases).",
+            "W_shaft = +25 kJ, so dU = -25 kJ (internal energy decreases).",
+            "dU = 0 because the tank walls are rigid."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "du_kj",
+            "type": "numeric",
+            "answer": -106.70842879888387,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "q_kj",
+            "type": "numeric",
+            "answer": 63.90616209403909,
+            "unit": "",
+            "tolerance": 0.6,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "paddle_sign",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate dU = m*cv*(T2 - T1) and Q = dU + W_b.",
+        "solution": "dU = -106.71 kJ and Q = 63.91 kJ (heat enters because n = 1.25 < k = 1.40).",
+        "lesson_ids": [
+          "thermodynamics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-3:state-vs-path",
+      "type": "multiple_select",
+      "prompt": "Select every true statement distinguishing state functions from path functions in closed systems.",
+      "options": [
+        "Internal energy U and enthalpy H are state properties whose changes depend only on end states.",
+        "Boundary work integral P dV equals physical work only along quasi-equilibrium paths with uniform pressure.",
+        "For any closed cyclic process returning to its starting state, Q_net equals W_net.",
+        "Free expansion of a gas into an evacuated chamber against zero external pressure yields W_b > 0."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "thermodynamics-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check exact vs. inexact differentials and free-expansion resistance.",
+        "solution": "U and H are state functions; quasi-equilibrium is required for integral P dV; cycles satisfy Q_net = W_net; free expansion has W_b = 0.",
+        "lesson_ids": [
+          "thermodynamics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-3:polytropic-limits",
+      "type": "single_choice",
+      "prompt": "Which polytropic exponent n corresponds to a reversible adiabatic ideal-gas process with constant specific heats?",
+      "options": [
+        "n = k = cp / cv",
+        "n = 0",
+        "n = 1",
+        "n = infinity"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall isobaric (n=0), isothermal (n=1), adiabatic reversible (n=k), isochoric (n=inf).",
+        "solution": "For reversible adiabatic ideal gas with constant specific heats, P*V^k = const so n = k = cp/cv.",
+        "lesson_ids": [
+          "thermodynamics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-3:ideal-gas-enthalpy",
+      "type": "single_choice",
+      "prompt": "Why does Mayer's relation cp - cv = R_spec hold for every ideal gas even when cp(T) and cv(T) vary with temperature?",
+      "options": [
+        "Because h(T) = u(T) + P*v = u(T) + R_spec*T, so dh/dT = du/dT + R_spec.",
+        "Because P*v is always zero for an ideal gas.",
+        "Because specific heats are constant for all gases.",
+        "Because isothermal work is zero."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Differentiate h = u + R_spec*T with respect to T.",
+        "solution": "Since Pv = R_spec*T for an ideal gas, dh/dT = du/dT + R_spec, yielding cp(T) - cv(T) = R_spec identically.",
+        "lesson_ids": [
+          "thermodynamics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-4:nozzle-exit-velocity",
+      "type": "numeric",
+      "prompt": "Synthetic steam enters a steady adiabatic nozzle at h1 = 3150.0 kJ/kg, V1 = 50.0 m/s and exits at h2 = 2900.0 kJ/kg (negligible elevation change). Calculate the exit velocity V2 in m/s. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 708.8723439378913,
+        "unit": "m/s",
+        "tolerance": 1.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Convert h1 - h2 from kJ/kg to J/kg (multiply by 1000) inside V2 = sqrt(V1^2 + 2000*(h1 - h2)).",
+        "solution": "V2 = sqrt(50.0^2 + 2000*(3150.0 - 2900.0)) = sqrt(2500 + 500000) = 708.87 m/s.",
+        "lesson_ids": [
+          "thermodynamics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "nozzle-02",
+            "prompt": "Synthetic vapor enters a steady adiabatic nozzle at h1 = 2980.0 kJ/kg, V1 = 30.0 m/s and exits at h2 = 2800.0 kJ/kg. Calculate exit velocity V2 in m/s.",
+            "solution_spec": {
+              "answer": 600.7495318350236,
+              "unit": "m/s",
+              "tolerance": 1.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1,
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Apply V2 = sqrt(V1^2 + 2000*(h1 - h2)).",
+              "solution": "V2 = sqrt(900 + 360000) = 600.75 m/s.",
+              "lesson_ids": [
+                "thermodynamics-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-4:mixing-chamber-h",
+      "type": "numeric",
+      "prompt": "An insulated steady mixing chamber combines 2.40 kg/s of synthetic vapor at hA = 2900.0 kJ/kg with 1.60 kg/s of subcooled liquid at hB = 500.0 kJ/kg at constant pressure. Calculate the mixed outlet enthalpy hC in kJ/kg. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1940.0,
+        "unit": "kJ/kg",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Use mass conservation mC = mA + mB and energy conservation mC*hC = mA*hA + mB*hB.",
+        "solution": "hC = (2.40*2900.0 + 1.60*500.0)/4.00 = 1940.0 kJ/kg.",
+        "lesson_ids": [
+          "thermodynamics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-4:sfee-devices",
+      "type": "data_interpretation",
+      "prompt": "Apply the steady-flow energy equation across nozzle area, non-adiabatic turbine power, and throttling behavior.",
+      "points": 3,
+      "objective_ids": [
+        "thermodynamics-4-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "a2_cm2",
+          "type": "numeric",
+          "prompt": "Nozzle exit area A2 = m_dot*v2/V2 in cm^2 for m_dot = 3.00 kg/s, v2 = 0.500 m^3/kg, V2 = 708.87 m/s (bare number).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "wturb_kw",
+          "type": "numeric",
+          "prompt": "Shaft power delivered by a turbine (m_dot = 4.50 kg/s, h1 = 3200.0, h2 = 2700.0 kJ/kg) with 45.0 kW casing heat loss (bare number, kW).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "throttle_ideal",
+          "type": "single_choice",
+          "prompt": "What happens to temperature when an ideal gas undergoes steady adiabatic throttling (h2 = h1)?",
+          "options": [
+            "Temperature remains unchanged (T2 = T1) because ideal-gas enthalpy depends only on T.",
+            "Temperature drops sharply because pressure drops.",
+            "Temperature rises proportionally to specific volume increase."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "a2_cm2",
+            "type": "numeric",
+            "answer": 21.160368475757945,
+            "unit": "",
+            "tolerance": 0.25,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "wturb_kw",
+            "type": "numeric",
+            "answer": 2205.0,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "throttle_ideal",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Convert m^2 to cm^2 (x 10000), and treat heat loss as Q_CV = -45.0 kW in W_CV = Q_CV + m_dot*(h1 - h2).",
+        "solution": "A2 = 21.16 cm^2; W_turb = 4.50*(500) - 45.0 = 2205.0 kW; ideal-gas throttling preserves T.",
+        "lesson_ids": [
+          "thermodynamics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-4:sfee-properties",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about steady-flow control-volume analysis.",
+      "options": [
+        "Enthalpy h = u + Pv combines internal energy and flow work required to push fluid across boundaries.",
+        "A steady adiabatic throttling valve satisfies h_out approx h_in with zero shaft work.",
+        "Incompressible pump work is approximated by w_p approx v*(P_out - P_in) when reversible and isothermal.",
+        "A nozzle requires shaft work input to accelerate a subsonic stream."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "thermodynamics-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check each device's W_CV and enthalpy definition.",
+        "solution": "Enthalpy bundles u + Pv; throttling has h_out = h_in; ideal pump work is v*dP. Nozzles are passive ducts (W_CV = 0).",
+        "lesson_ids": [
+          "thermodynamics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-4:unit-trap-ke",
+      "type": "single_choice",
+      "prompt": "When h is in kJ/kg and velocity V is in m/s, what factor converts V^2 / 2 into kJ/kg?",
+      "options": [
+        "Divide by 1000 (so V^2 / 2000)",
+        "Multiply by 1000",
+        "Use V^2 / 2 directly without scaling",
+        "Divide by 9.81"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "1 kJ/kg = 1000 J/kg = 1000 m^2/s^2.",
+        "solution": "Because 1 m^2/s^2 = 1 J/kg = 0.001 kJ/kg, kinetic energy in kJ/kg is V^2 / 2000.",
+        "lesson_ids": [
+          "thermodynamics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-4:heat-exchanger-cv",
+      "type": "single_choice",
+      "prompt": "Why is shaft work W_CV zero across the overall shell-and-tube heat-exchanger control volume?",
+      "options": [
+        "No rotating shaft or electrical power crosses the heat-exchanger boundary, and external heat loss is zero when well insulated.",
+        "Because hot and cold fluids physically mix inside the tubes.",
+        "Because enthalpy of both streams stays constant.",
+        "Because pressure drops are always zero."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Energy transfers internally from hot stream to cold stream without crossing an outer work shaft.",
+        "solution": "An insulated shell-and-tube exchanger has Q_CV = 0 and W_CV = 0 globally, equating m_h*(h_h,in - h_h,out) = m_c*(h_c,out - h_c,in).",
+        "lesson_ids": [
+          "thermodynamics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-5:carnot-efficiency",
+      "type": "numeric",
+      "prompt": "A synthetic reversible Carnot heat engine operates between a source at TH = 1000.0 K and a sink at TL = 300.0 K. Calculate its thermal efficiency eta_th,rev (dimensionless fraction). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.7,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 1 - TL / TH using absolute kelvin temperatures.",
+        "solution": "eta_th,rev = 1 - 300.0 / 1000.0 = 0.7000.",
+        "lesson_ids": [
+          "thermodynamics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "carnot-02",
+            "prompt": "A reversible Carnot heat engine operates between TH = 870.0 K and TL = 290.0 K. Calculate its thermal efficiency (dimensionless fraction).",
+            "solution_spec": {
+              "answer": 0.6666666666666667,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply 1 - TL / TH in kelvin.",
+              "solution": "eta_th,rev = 1 - 290.0 / 870.0 = 0.6667.",
+              "lesson_ids": [
+                "thermodynamics-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-5:carnot-hp-cop",
+      "type": "numeric",
+      "prompt": "A reversible Carnot heat pump maintains a synthetic chamber at TH = 315.0 K while extracting heat from a cold reservoir at TL = 270.0 K. Calculate COP_HP,rev. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 7.0,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate TH / (TH - TL) in kelvin.",
+        "solution": "COP_HP,rev = 315.0 / (315.0 - 270.0) = 315.0 / 45.0 = 7.000.",
+        "lesson_ids": [
+          "thermodynamics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-5:clausius-audit",
+      "type": "data_interpretation",
+      "prompt": "Evaluate Carnot refrigerator bounds and classify a synthetic heat-engine cycle via the Clausius inequality.",
+      "points": 3,
+      "objective_ids": [
+        "thermodynamics-5-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "cop_r",
+          "type": "numeric",
+          "prompt": "Reversible Carnot refrigerator COP_R between TL = 250.0 K and TH = 300.0 K (dimensionless).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "clausius_int",
+          "type": "numeric",
+          "prompt": "Cyclic Clausius sum (Q_H/T_H - Q_L/T_L) for a cycle receiving 600 kJ at 800 K and rejecting 420 kJ at 300 K (bare number, kJ/K).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "cycle_class",
+          "type": "single_choice",
+          "prompt": "Based on the cyclic Clausius integral above, how is this cycle classified?",
+          "options": [
+            "Internally irreversible (Clausius integral < 0).",
+            "Totally reversible (Clausius integral = 0).",
+            "Physically impossible (Clausius integral > 0)."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cop_r",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "clausius_int",
+            "type": "numeric",
+            "answer": -0.6499999999999999,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cycle_class",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use COP_R = TL/(TH - TL) and remember heat rejected leaves the cycle (negative dQ).",
+        "solution": "COP_R = 250/50 = 5.00; Clausius sum = 0.750 - 1.400 = -0.650 kJ/K < 0 (internally irreversible).",
+        "lesson_ids": [
+          "thermodynamics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-5:second-law-statements",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement of Second Law principles.",
+      "options": [
+        "No cyclic heat engine can convert 100% of heat from a single thermal reservoir into net work (Kelvin-Planck).",
+        "Heat cannot flow spontaneously from a colder body to a warmer body in a cycle with zero work input (Clausius).",
+        "A reversible refrigerator's COP_HP always equals COP_R + 1 between the same reservoirs.",
+        "Substituting Celsius temperatures into 1 - TL/TH preserves the exact Carnot efficiency."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "thermodynamics-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check Kelvin-Planck, Clausius, COP_HP - COP_R = 1, and temperature units.",
+        "solution": "Kelvin-Planck, Clausius, and COP_HP = COP_R + 1 hold universally; Carnot ratios require absolute kelvin temperatures.",
+        "lesson_ids": [
+          "thermodynamics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-5:kelvin-planck-equivalence",
+      "type": "single_choice",
+      "prompt": "Suppose a hypothetical cyclic device extracted 100 kJ from a 300 K reservoir and produced 100 kJ of work with zero heat rejection. Which Second Law consequence follows immediately?",
+      "options": [
+        "Routing that 100 kJ work into an ordinary refrigerator violates the Clausius statement by moving heat uphill with zero net external work.",
+        "It obeys the Clausius statement because energy is conserved.",
+        "It is permissible if the working fluid is an ideal gas.",
+        "Its Clausius integral is strictly negative."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Couple the Kelvin-Planck violator to a standard refrigerator.",
+        "solution": "Using the work from a 100%-efficient single-reservoir engine to drive a refrigerator yields net cold-to-hot heat transfer with zero external work.",
+        "lesson_ids": [
+          "thermodynamics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-5:impossible-engine",
+      "type": "single_choice",
+      "prompt": "An inventor claims a steady heat engine receives 500 kW at 600 K, rejects heat at 300 K, and produces 280 kW net shaft power. What does the Second Law conclude?",
+      "options": [
+        "Impossible: claimed efficiency 0.560 exceeds the Carnot ceiling 0.500.",
+        "Irreversible but physically realizable.",
+        "Totally reversible because 280 < 500.",
+        "Valid only for a Rankine cycle with superheat."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare claimed eta = W_net / Q_H against 1 - TL / TH.",
+        "solution": "eta_claimed = 280/500 = 0.560 > eta_Carnot = 1 - 300/600 = 0.500, violating the Second Law.",
+        "lesson_ids": [
+          "thermodynamics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-6:compressor-t2a",
+      "type": "numeric",
+      "prompt": "An adiabatic compressor compresses ideal air (k = 1.400) from T1 = 300.0 K, P1 = 100.0 kPa to P2 = 600.0 kPa with isentropic efficiency eta_C = 0.800. Calculate actual exit temperature T2a in K. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 550.6914153850594,
+        "unit": "K",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "Find T2s = T1*(P2/P1)^((k-1)/k), then T2a = T1 + (T2s - T1)/eta_C.",
+        "solution": "T2s = 300.0*(6.0)^0.28571 = 500.55 K; T2a = 300.0 + (500.55 - 300.0)/0.800 = 550.69 K.",
+        "lesson_ids": [
+          "thermodynamics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "comp-02",
+            "prompt": "An adiabatic compressor compresses ideal air (k = 1.400) from T1 = 310.0 K, P1 = 100.0 kPa to P2 = 500.0 kPa with eta_C = 0.850. Calculate actual exit temperature T2a in K.",
+            "solution_spec": {
+              "answer": 522.9224455501641,
+              "unit": "K",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "temperature": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute T2s = 310*(5)^(2/7) and divide (T2s - T1) by 0.850.",
+              "solution": "T2s = 490.98 K; T2a = 522.92 K.",
+              "lesson_ids": [
+                "thermodynamics-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-6:compressor-sgen",
+      "type": "numeric",
+      "prompt": "For the adiabatic compressor above (m_dot = 2.00 kg/s, cp = 1.005 kJ/(kg*K), R_spec = 0.287 kJ/(kg*K), T1 = 300.0 K, T2a = 550.56 K, P2/P1 = 6.00), calculate the entropy generation rate S_gen in kW/K. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.1923882518723048,
+        "unit": "kW/K",
+        "tolerance": 0.004,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "temperature": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate ds = cp*ln(T2a/T1) - R_spec*ln(P2/P1), then S_gen = m_dot * ds.",
+        "solution": "ds = 1.005*ln(550.69/300.0) - 0.287*ln(6.0) = 0.09619 kJ/(kg*K); S_gen = 2.00 * ds = 0.1924 kW/K.",
+        "lesson_ids": [
+          "thermodynamics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-6:entropy-tds-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate turbine isentropic efficiency, incompressible liquid cooling entropy, and Second-Law sign rules.",
+      "points": 3,
+      "objective_ids": [
+        "thermodynamics-6-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "eta_t",
+          "type": "numeric",
+          "prompt": "Isentropic efficiency of a steady adiabatic gas turbine expanding from T1 = 1100 K to T2a = 800 K when T2s = 740 K (constant cp, dimensionless).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "ds_liq",
+          "type": "numeric",
+          "prompt": "Specific entropy change ds = c*ln(T2/T1) of incompressible liquid (c = 4.18 kJ/(kg*K)) cooled from 350.0 K to 310.0 K (bare number, kJ/(kg*K)).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "neg_ds_validity",
+          "type": "single_choice",
+          "prompt": "The liquid above has ds < 0 upon cooling. Does ds < 0 violate the Second Law?",
+          "options": [
+            "No; a non-adiabatic system can lose entropy via heat rejection while total S_gen >= 0.",
+            "Yes; every thermodynamic system must always satisfy ds >= 0.",
+            "Only if pressure increases simultaneously."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "eta_t",
+            "type": "numeric",
+            "answer": 0.8333333333333334,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ds_liq",
+            "type": "numeric",
+            "answer": -0.507288382277838,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "neg_ds_validity",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "For constant cp, eta_T = (T1 - T2a)/(T1 - T2s). For liquid, ds = c*ln(T2/T1).",
+        "solution": "eta_T = 300/360 = 0.8333; ds_liq = -0.5073 kJ/(kg*K) (< 0 is valid because heat leaves to surroundings).",
+        "lesson_ids": [
+          "thermodynamics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-6:tds-entropy-facts",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about entropy and the T ds relations.",
+      "options": [
+        "T ds = du + P dv and T ds = dh - v dP relate state properties and hold for both reversible and irreversible paths.",
+        "An isentropic process (s2 = s1) is always adiabatic and internally reversible.",
+        "Every internally reversible adiabatic process is isentropic.",
+        "In a steady adiabatic single-stream turbine, exit entropy satisfies s2 >= s1."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "thermodynamics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check carefully whether an isentropic process could transfer heat while canceling internal S_gen!",
+        "solution": "T ds relations hold for all paths; reversible + adiabatic implies isentropic; adiabatic turbines have s2 >= s1. However, a process can be isentropic (ds = 0) if heat leaves (dQ < 0) to exactly offset S_gen > 0!",
+        "lesson_ids": [
+          "thermodynamics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-6:isentropic-vs-reversible",
+      "type": "single_choice",
+      "prompt": "Under what condition can a process have zero entropy change (Delta S = 0) while still being internally irreversible (S_gen > 0)?",
+      "options": [
+        "When heat leaves the system so that integral(delta Q / T_b) = -S_gen < 0.",
+        "Never; Delta S = 0 always guarantees S_gen = 0.",
+        "Only inside an isolated rigid adiabatic tank.",
+        "Only when the working fluid is incompressible."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect Delta S = integral(delta Q / T_b) + S_gen.",
+        "solution": "If negative heat transfer balances positive S_gen, Delta S = 0 even though internal irreversibility occurred.",
+        "lesson_ids": [
+          "thermodynamics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-6:turbine-vs-compressor-eff",
+      "type": "single_choice",
+      "prompt": "Why is isentropic efficiency defined as w_a / w_s for a turbine, yet w_s / w_a for a compressor?",
+      "options": [
+        "So both ratios remain <= 1: real turbines produce less work than ideal, whereas real compressors require more work than ideal.",
+        "Because enthalpy increases in a turbine and decreases in a compressor.",
+        "Because compressors have negative pressure ratios.",
+        "To make compressor efficiency exceed 1.0 when friction is present."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Irreversibilities always degrade desired performance: smaller work out, larger work in.",
+        "solution": "Turbine irreversibility lowers work output (w_a <= w_s), whereas compressor irreversibility raises work input (w_a >= w_s).",
+        "lesson_ids": [
+          "thermodynamics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-7:gouy-stodola-xdest",
+      "type": "numeric",
+      "prompt": "A synthetic steady turbine (m_dot = 3.00 kg/s, h1 = 3100.0 kJ/kg, s1 = 6.750 kJ/(kg*K), h2 = 2600.0 kJ/kg, s2 = 6.950 kJ/(kg*K)) loses 60.0 kW heat across a casing at Tb = 420.0 K into dead state T0 = 298.0 K. Calculate Gouy-Stodola exergy destruction rate X_dest in kW. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 221.3714285714287,
+        "unit": "kW",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Compute S_gen = m_dot*(s2 - s1) - (-60.0/420.0), then multiply by T0 = 298.0 K.",
+        "solution": "S_gen = 3.00*(0.200) + 0.14286 = 0.7429 kW/K; X_dest = 298.0 * S_gen = 221.37 kW.",
+        "lesson_ids": [
+          "thermodynamics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "exergy-02",
+            "prompt": "A synthetic turbine (m_dot = 2.50 kg/s, s1 = 6.850, s2 = 7.100 kJ/(kg*K)) loses 50.0 kW heat at casing boundary Tb = 400.0 K into dead state T0 = 300.0 K. Calculate X_dest in kW.",
+            "solution_spec": {
+              "answer": 225.0,
+              "unit": "kW",
+              "tolerance": 1.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate S_gen = m_dot*(s2 - s1) - Q_CV/Tb with Q_CV = -50.0 kW, then T0 * S_gen.",
+              "solution": "S_gen = 0.625 + 0.125 = 0.750 kW/K; X_dest = 300.0 * 0.750 = 225.00 kW.",
+              "lesson_ids": [
+                "thermodynamics-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-7:specific-flow-exergy-drop",
+      "type": "numeric",
+      "prompt": "For the same vapor stream (h1 = 3100.0 kJ/kg, s1 = 6.750 kJ/(kg*K), h2 = 2600.0 kJ/kg, s2 = 6.950 kJ/(kg*K), T0 = 298.0 K, negligible ke/pe), calculate the specific flow exergy decrease (psi_1 - psi_2) in kJ/kg. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 559.6,
+        "unit": "kJ/kg",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate (h1 - h2) - T0*(s1 - s2); watch the sign when s2 > s1.",
+        "solution": "psi_1 - psi_2 = 500.0 - 298.0*(-0.200) = 500.0 + 59.6 = 559.60 kJ/kg.",
+        "lesson_ids": [
+          "thermodynamics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-7:exergy-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Complete the exergy reconciliation for the non-adiabatic turbine (W_actual = 1440.0 kW, m_dot*(psi_1 - psi_2) = 1678.80 kW) and throttling diagnostic.",
+      "points": 3,
+      "objective_ids": [
+        "thermodynamics-7-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "x_loss_q",
+          "type": "numeric",
+          "prompt": "Thermal exergy rate carried out by the 60.0 kW heat loss at Tb = 420.0 K (T0 = 298.0 K, bare number, kW).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "eta_ii",
+          "type": "numeric",
+          "prompt": "Second-Law efficiency eta_II = W_actual / (m_dot*(psi_1 - psi_2)) where W_actual = 1440.0 kW (dimensionless).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "throttle_exergy",
+          "type": "single_choice",
+          "prompt": "An adiabatic throttling valve has 100% First-Law enthalpy recovery (h2 = h1). What is its Second-Law exergetic efficiency for work extraction?",
+          "options": [
+            "Zero useful work is produced while X_dest = T0 * m_dot * (s2 - s1) > 0, destroying 100% of expended flow exergy.",
+            "100% because Q = 0 and W = 0.",
+            "Equal to 1 - T0/T1 regardless of pressure drop."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "x_loss_q",
+            "type": "numeric",
+            "answer": 17.428571428571427,
+            "unit": "",
+            "tolerance": 0.25,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "eta_ii",
+            "type": "numeric",
+            "answer": 0.8577555396711937,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "throttle_exergy",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Multiply 60.0 kW by Carnot factor (1 - T0/Tb), and confirm W_actual + X_loss_Q + X_dest = dPsi_dot.",
+        "solution": "X_loss_Q = 17.43 kW; 1440.0 + 17.43 + 221.37 = 1678.80 kW; eta_II = 0.8578.",
+        "lesson_ids": [
+          "thermodynamics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-7:exergy-principles",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about exergy and irreversibility.",
+      "options": [
+        "Closed-system useful work subtracts ambient displacement P0*(V2 - V1) from boundary work.",
+        "Gouy-Stodola theorem states X_dest = T0 * S_gen >= 0.",
+        "Unlike energy, exergy is destroyed by every irreversible process and never conserved except in reversible limits.",
+        "Raising dead-state temperature T0 leaves X_dest = T0 * S_gen unchanged."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "thermodynamics-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the explicit factor T0 in Gouy-Stodola.",
+        "solution": "Useful work subtracts P0 dV, Gouy-Stodola gives X_dest = T0 * S_gen, and exergy is destroyed by irreversibility. Changing T0 directly scales X_dest.",
+        "lesson_ids": [
+          "thermodynamics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-7:negative-flow-exergy",
+      "type": "single_choice",
+      "prompt": "Can steady-flow physical exergy psi = (h - h0) - T0*(s - s0) ever be negative for a sub-ambient-pressure stream?",
+      "options": [
+        "Yes, if P < P0 at near-ambient T0, work must be supplied to compress the stream back up to P0.",
+        "No, both phi and psi are strictly positive for all states.",
+        "Only if entropy is negative.",
+        "Never, because enthalpy is always larger than T0*s."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare non-flow exergy phi >= 0 against flow exergy psi when P < P0.",
+        "solution": "A steady flowing stream at P < P0 and T = T0 requires compressor work to reach dead-state pressure P0, making psi < 0 possible.",
+        "lesson_ids": [
+          "thermodynamics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-7:heat-exchanger-eta-ii",
+      "type": "single_choice",
+      "prompt": "For a well-insulated counterflow heat exchanger transferring heat from a hot stream to a cold stream, how is Second-Law efficiency defined?",
+      "options": [
+        "Exergy gained by the cold stream divided by exergy lost by the hot stream.",
+        "Heat gained by the cold stream divided by heat lost by the hot stream (which is trivially 1).",
+        "Cold-stream outlet temperature divided by hot-stream inlet temperature.",
+        "Total entropy generation divided by hot-stream mass flow."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare useful exergy gain against supplied exergy drop.",
+        "solution": "eta_II = m_c*(psi_c,out - psi_c,in) / [m_h*(psi_h,in - psi_h,out)] = 1 - X_dest / X_supplied.",
+        "lesson_ids": [
+          "thermodynamics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-8:ofwh-extraction-y",
+      "type": "numeric",
+      "prompt": "In a synthetic ideal regenerative Rankine cycle with one open feedwater heater at P6 = 1.00 MPa, feedwater enters the OFWH at h2 = 193.00 kJ/kg and exits as saturated liquid at h3 = 762.80 kJ/kg, while extracted turbine vapor enters at h6 = 2820.0 kJ/kg. Calculate the extraction mass fraction y. Enter the dimensionless fraction only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.21690140845070421,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply energy balance y*h6 + (1 - y)*h2 = h3 => y = (h3 - h2)/(h6 - h2).",
+        "solution": "y = (762.80 - 193.00)/(2820.0 - 193.00) = 569.80 / 2627.0 = 0.2169.",
+        "lesson_ids": [
+          "thermodynamics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ofwh-02",
+            "prompt": "In another synthetic Rankine OFWH, feedwater enters at h2 = 190.80 kJ/kg, saturated liquid exits at h3 = 670.40 kJ/kg, and extracted vapor enters at h6 = 2790.0 kJ/kg. Calculate extraction fraction y (dimensionless).",
+            "solution_spec": {
+              "answer": 0.18451831332717758,
+              "unit": "",
+              "tolerance": 0.003,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Solve y = (h3 - h2)/(h6 - h2).",
+              "solution": "y = (670.40 - 190.80)/(2790.0 - 190.80) = 0.1845.",
+              "lesson_ids": [
+                "thermodynamics-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-8:actual-rankine-eta",
+      "type": "numeric",
+      "prompt": "A synthetic simple Rankine cycle has pump inlet h1 = 192.0 kJ/kg, actual pump exit h2 = 200.0 kJ/kg, turbine inlet h3 = 3350.0 kJ/kg, isentropic turbine exit h4s = 2120.0 kJ/kg, and turbine isentropic efficiency eta_T = 0.850. Calculate thermal efficiency eta_th (dimensionless fraction).",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.32936507936507936,
+        "unit": "",
+        "tolerance": 0.004,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find h4a = h3 - eta_T*(h3 - h4s), then w_net = (h3 - h4a) - (h2 - h1) and q_in = h3 - h2.",
+        "solution": "w_t = 0.850*(1230.0) = 1045.5 kJ/kg; w_p = 8.0 kJ/kg; w_net = 1037.5; q_in = 3150.0 kJ/kg; eta_th = 0.3294.",
+        "lesson_ids": [
+          "thermodynamics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-8:reheat-rankine-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate pump work, heat-input sum, and reheat Rankine efficiency.",
+      "points": 3,
+      "objective_ids": [
+        "thermodynamics-8-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "wp_ideal",
+          "type": "numeric",
+          "prompt": "Ideal pump specific work wp = v1*(P2 - P1) from 20.0 kPa to 10.0 MPa (v1 = 0.00102 m^3/kg, bare number, kJ/kg).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "eta_reheat",
+          "type": "numeric",
+          "prompt": "Ideal reheat Rankine thermal efficiency for h3 = 3400, h4 = 2950, h5 = 3420, h6 = 2280, h2 = 260 kJ/kg with wp = 10.18 kJ/kg (dimensionless).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "reheat_benefit",
+          "type": "single_choice",
+          "prompt": "What primary benefit motivates adding a reheat stage to a high-pressure Rankine cycle?",
+          "options": [
+            "Raises low-pressure turbine exit vapor quality x6 while preserving high boiler pressure.",
+            "Eliminates the condenser completely.",
+            "Converts the pump into a vapor compressor."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "wp_ideal",
+            "type": "numeric",
+            "answer": 10.1796,
+            "unit": "",
+            "tolerance": 0.15,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "eta_reheat",
+            "type": "numeric",
+            "answer": 0.4376233795013851,
+            "unit": "",
+            "tolerance": 0.004,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "reheat_benefit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Remember q_in = (h3 - h2) + (h5 - h4) and w_t = (h3 - h4) + (h5 - h6).",
+        "solution": "wp = 10.18 kJ/kg, q_in = 3610.0 kJ/kg, w_t = 1590.0 kJ/kg, eta_th = 0.4376.",
+        "lesson_ids": [
+          "thermodynamics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-8:rankine-modifications",
+      "type": "multiple_select",
+      "prompt": "Select every accurate thermodynamic effect of Rankine cycle modifications.",
+      "options": [
+        "Superheating at fixed boiler pressure increases both thermal efficiency and turbine exit vapor quality.",
+        "Lowering condenser pressure increases thermal efficiency while decreasing turbine exit vapor quality.",
+        "Adding an open feedwater heater raises average heat-addition temperature and thermal efficiency, while slightly reducing net work per kg of boiler steam.",
+        "Pumping a wet two-phase mixture in a Carnot cycle requires less work than pumping saturated liquid in a Rankine cycle."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "thermodynamics-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check exit quality trends and pump back-work ratio.",
+        "solution": "Superheat raises eta and x_exit; lower P_cond raises eta and lowers x_exit; regeneration raises T_avg,in while diverting y from LP turbine.",
+        "lesson_ids": [
+          "thermodynamics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-8:low-bwr-rankine",
+      "type": "single_choice",
+      "prompt": "Why is the back-work ratio (wp / wt) typically below 2% in a Rankine vapor power cycle?",
+      "options": [
+        "Because liquid specific volume v_f in the pump is orders of magnitude smaller than vapor specific volume in the turbine.",
+        "Because pump efficiency exceeds 100%.",
+        "Because boiler pressure equals condenser pressure.",
+        "Because steam condenses inside the turbine before expanding."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare reversible steady-flow shaft work integral v dP for liquid vs. vapor.",
+        "solution": "Since w_rev = -integral v dP, tiny liquid v_f keeps pump work minuscule relative to vapor turbine expansion.",
+        "lesson_ids": [
+          "thermodynamics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-8:ofwh-pressure",
+      "type": "single_choice",
+      "prompt": "Why does an ideal Rankine cycle with one open feedwater heater require two pumps?",
+      "options": [
+        "The OFWH mixes extracted vapor and feedwater directly at intermediate extraction pressure, requiring a second pump to lift total flow to boiler pressure.",
+        "Because an open heater cannot condense steam.",
+        "Because water cannot flow downward.",
+        "To double the condenser pressure."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Direct-contact mixing occurs at P_extract < P_boiler.",
+        "solution": "Pump 1 lifts condensate to P_extract; after direct-contact mixing to saturated liquid at P_extract, Pump 2 lifts total flow to P_boiler.",
+        "lesson_ids": [
+          "thermodynamics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-9:otto-efficiency",
+      "type": "numeric",
+      "prompt": "An ideal cold-air-standard Otto cycle (k = 1.400) has compression ratio r = 9.50. Calculate its thermal efficiency eta_th,Otto (dimensionless fraction). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.5936403684398639,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 1 - r^(1 - k).",
+        "solution": "eta_th,Otto = 1 - 9.50^(-0.400) = 0.5936.",
+        "lesson_ids": [
+          "thermodynamics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "otto-02",
+            "prompt": "An ideal cold-air-standard Otto cycle (k = 1.400) has compression ratio r = 11.0. Calculate its thermal efficiency (dimensionless fraction).",
+            "solution_spec": {
+              "answer": 0.6167846242643726,
+              "unit": "",
+              "tolerance": 0.003,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 1 - 11.0^(-0.400).",
+              "solution": "eta_th,Otto = 1 - 11.0^(-0.400) = 0.6168.",
+              "lesson_ids": [
+                "thermodynamics-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-9:diesel-efficiency",
+      "type": "numeric",
+      "prompt": "An ideal cold-air-standard Diesel cycle (k = 1.400) has compression ratio r = 18.0 and cutoff ratio rc = 2.20. Calculate its thermal efficiency eta_th,Diesel (dimensionless fraction). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.6224164862228284,
+        "unit": "",
+        "tolerance": 0.004,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply eta_Diesel = 1 - r^(1-k) * [(rc^k - 1) / (k*(rc - 1))].",
+        "solution": "Cutoff factor = (2.20^1.4 - 1)/(1.4*1.2) = 1.1997; r^(-0.4) = 0.3146; eta_Diesel = 0.6224.",
+        "lesson_ids": [
+          "thermodynamics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-9:brayton-regen-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze a cold-air-standard actual Brayton cycle (cp = 1.005 kJ/(kg*K), k = 1.400) with T1 = 300.0 K, T3 = 1400.0 K, rp = 9.00, eta_C = 0.850, eta_T = 0.880, and regenerator effectiveness 0.750.",
+      "points": 4,
+      "objective_ids": [
+        "thermodynamics-9-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "wnet",
+          "type": "numeric",
+          "prompt": "Net specific work w_net = w_t - w_c in kJ/kg (bare number).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "bwr",
+          "type": "numeric",
+          "prompt": "Back-work ratio BWR = w_c / w_t (dimensionless).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "eta_th",
+          "type": "numeric",
+          "prompt": "Regenerative thermal efficiency eta_th = w_net / q_in (dimensionless).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "regen_cond",
+          "type": "single_choice",
+          "prompt": "When does a Brayton regenerator actually decrease cycle thermal efficiency?",
+          "options": [
+            "When pressure ratio is so high that compressor exit T2a exceeds turbine exit T4a.",
+            "Whenever turbine efficiency exceeds compressor efficiency.",
+            "Whenever intercooling is paired with regeneration."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "wnet",
+            "type": "numeric",
+            "answer": 267.44381602415024,
+            "unit": "",
+            "tolerance": 1.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bwr",
+            "type": "numeric",
+            "answer": 0.536700918040817,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "eta_th",
+            "type": "numeric",
+            "answer": 0.4232605209706038,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "regen_cond",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute T2s, T2a, T4s, T4a, T5 = T2a + eps*(T4a - T2a), then wc, wt, qin.",
+        "solution": "T2a = 608.27 K, T4a = 825.61 K, T5 = 771.28 K, w_net = 267.44 kJ/kg, BWR = 0.5367, eta_th = 0.4233.",
+        "lesson_ids": [
+          "thermodynamics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-9:brayton-mod-synergy",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about Brayton and reciprocating gas-cycle modifications.",
+      "options": [
+        "At the same compression ratio r, ideal Otto efficiency exceeds ideal Diesel efficiency for every rc > 1.",
+        "Multi-stage intercooling lowers compressor work and raises w_net, while lowering eta_th unless paired with regeneration.",
+        "Maximum Brayton net work at fixed (T1, T3) occurs at rp_opt = (T3/T1)^(k/[2(k-1)]), where T2 = T4.",
+        "In a gas-turbine Brayton cycle, back-work ratio is typically below 2%."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "thermodynamics-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check BWR in gas turbines (40-60%) vs Rankine (< 2%), and intercooling without regeneration.",
+        "solution": "Otto beats Diesel at fixed r; intercooling cuts T2 (hurting eta_th without regen); max w_net occurs at T2 = T4. Gas-turbine BWR is large (40-60%).",
+        "lesson_ids": [
+          "thermodynamics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-9:diesel-vs-otto-practical",
+      "type": "single_choice",
+      "prompt": "If Otto efficiency exceeds Diesel efficiency at identical compression ratio r, why do practical Diesel cycles often achieve higher efficiency?",
+      "options": [
+        "Compressing air alone without premixed fuel avoids autoignition knock, allowing much higher compression ratios r.",
+        "Because constant-pressure heat addition generates zero entropy.",
+        "Because Diesel cycles use liquid pumps instead of gas compression.",
+        "Because cutoff ratio rc < 1 in practical engines."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare knock limits on r in spark-ignition vs. compression-ignition air compression.",
+        "solution": "Without fuel present during compression, Diesel cycles operate safely at r = 14-22 rather than r = 8-11.",
+        "lesson_ids": [
+          "thermodynamics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-9:bwr-brayton-sensitivity",
+      "type": "single_choice",
+      "prompt": "Why is an actual Brayton cycle much more sensitive to compressor and turbine isentropic efficiencies than a Rankine cycle?",
+      "options": [
+        "Because compressing gas produces a large back-work ratio (40-60%), so component losses rapidly consume net work.",
+        "Because Brayton cycles have no heat rejection step.",
+        "Because ideal air has k = 1.0.",
+        "Because turbines always produce less work than pumps."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Think about w_net = wt - wc when wc/wt approx 0.5.",
+        "solution": "With wc/wt ~ 0.5, a 10% drop in turbine or compressor efficiency cuts net work w_t - w_c by roughly 20-30%.",
+        "lesson_ids": [
+          "thermodynamics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-10:vcrc-cop",
+      "type": "numeric",
+      "prompt": "A synthetic vapor-compression refrigerator (eta_C = 0.800) operates with h1 = 250.0 kJ/kg, h2s = 286.0 kJ/kg, and condenser saturated liquid exit h3 = h4 = 102.0 kJ/kg. Calculate actual COP_R. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3.2888888888888888,
+        "unit": "",
+        "tolerance": 0.04,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute h2a = h1 + (h2s - h1)/eta_C, then COP_R = (h1 - h4)/(h2a - h1).",
+        "solution": "h2a = 250.0 + 36.0/0.800 = 295.00 kJ/kg; COP_R = (250.0 - 102.0)/(295.00 - 250.0) = 3.289.",
+        "lesson_ids": [
+          "thermodynamics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "vcrc-02",
+            "prompt": "A second synthetic VCRC (eta_C = 0.850) has h1 = 240.0 kJ/kg, h2s = 272.0 kJ/kg, and h3 = h4 = 96.0 kJ/kg. Calculate actual COP_R (dimensionless).",
+            "solution_spec": {
+              "answer": 3.825000000000002,
+              "unit": "",
+              "tolerance": 0.04,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Find h2a = 240 + (272 - 240)/0.850, then (h1 - h4)/(h2a - h1).",
+              "solution": "h2a = 277.65 kJ/kg; COP_R = 3.825.",
+              "lesson_ids": [
+                "thermodynamics-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-10:cascade-mass-ratio",
+      "type": "numeric",
+      "prompt": "In a synthetic cascade refrigeration cycle, the lower loop rejects heat from h2 = 275.0 kJ/kg to h3 = 115.0 kJ/kg inside the cascade heat exchanger, while the upper loop evaporates from h8 = 100.0 kJ/kg to h5 = 260.0 kJ/kg at flow m_dot_B = 0.250 kg/s. Calculate the upper-loop mass flow rate m_dot_A in kg/s. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.25,
+        "unit": "kg/s",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Equate heat transfer in the adiabatic cascade exchanger: m_dot_A*(h5 - h8) = m_dot_B*(h2 - h3).",
+        "solution": "m_dot_A = 0.250 * (275.0 - 115.0)/(260.0 - 100.0) = 0.2500 kg/s.",
+        "lesson_ids": [
+          "thermodynamics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-10:vcrc-absorption-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate cooling capacity, heat-pump COP, and reversible absorption thermal COP bound.",
+      "points": 4,
+      "objective_ids": [
+        "thermodynamics-10-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "ql_kw",
+          "type": "numeric",
+          "prompt": "Refrigerating capacity Q_L = m_dot*(h1 - h4) for m_dot = 0.120 kg/s, h1 = 250.0, h4 = 102.0 kJ/kg (bare number, kW).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "cop_hp",
+          "type": "numeric",
+          "prompt": "Heat-pump COP_HP corresponding to COP_R = 3.289 (dimensionless).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "cop_abs_rev",
+          "type": "numeric",
+          "prompt": "Maximum reversible absorption COP_abs between T_gen = 410 K, T0 = 305 K, TL = 255 K (dimensionless).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "valve_vs_turbine",
+          "type": "single_choice",
+          "prompt": "Why does a practical VCRC replace the Carnot expansion turbine with an isenthalpic throttling valve?",
+          "options": [
+            "Expanding mostly liquid yields tiny recoverable work that does not justify two-phase turbine complexity, even though throttling destroys exergy.",
+            "Because throttling recovers more shaft work than a turbine.",
+            "Because throttling is an isentropic reversible process."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ql_kw",
+            "type": "numeric",
+            "answer": 17.759999999999998,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cop_hp",
+            "type": "numeric",
+            "answer": 4.288888888888889,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cop_abs_rev",
+            "type": "numeric",
+            "answer": 1.3060975609756096,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "valve_vs_turbine",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use COP_HP = COP_R + 1 and COP_abs,rev = (1 - T0/T_gen)*[TL/(T0 - TL)].",
+        "solution": "Q_L = 17.76 kW, COP_HP = 4.289, COP_abs,rev = 1.3061.",
+        "lesson_ids": [
+          "thermodynamics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-10:vcrc-diagnostics",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about vapor-compression and alternative refrigeration cycles.",
+      "options": [
+        "Subcooling liquid entering the throttling valve increases refrigerating effect (h1 - h4) per kilogram.",
+        "Throttling across an expansion valve is isenthalpic (h4 = h3) and irreversible (s4 > s3).",
+        "Absorption cycles replace most mechanical compressor work with liquid pumping plus generator heat input.",
+        "Reversed Brayton gas cycles achieve higher COP than phase-change VCRC across identical narrow lifts."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "thermodynamics-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check latent vs. sensible heat capacity in gas cycles vs. VCRC.",
+        "solution": "Subcooling boosts (h1 - h4); throttling is isenthalpic and irreversible; absorption uses liquid pump + generator heat. Reversed Brayton has lower COP than VCRC over moderate spans.",
+        "lesson_ids": [
+          "thermodynamics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-10:temperature-lift-cop",
+      "type": "single_choice",
+      "prompt": "As condenser temperature rises or evaporator temperature drops (increasing temperature lift TH - TL), what happens to VCRC COP_R?",
+      "options": [
+        "COP_R decreases sharply while compressor discharge temperature and pressure ratio increase.",
+        "COP_R increases proportionally with TH - TL.",
+        "COP_R remains constant regardless of pressure ratio.",
+        "Throttling exergy destruction drops to zero."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check both Carnot TL/(TH - TL) and compressor enthalpy rise.",
+        "solution": "Larger temperature lift increases pressure ratio and compressor work while lowering refrigerating effect, cutting COP_R.",
+        "lesson_ids": [
+          "thermodynamics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-10:flash-chamber-purpose",
+      "type": "single_choice",
+      "prompt": "In a two-stage compression VCRC with a flash chamber, why is saturated vapor bled between stages?",
+      "options": [
+        "To route flashed vapor directly to the high-pressure stage rather than circulating useless vapor through the evaporator.",
+        "To eliminate the condenser entirely.",
+        "To convert liquid into superheated gas before throttling.",
+        "To prevent any pressure drop across the expansion valve."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Flashed vapor has no latent cooling capacity left if sent through the evaporator.",
+        "solution": "Routing intermediate-pressure flash vapor directly to the second-stage compressor inlet lowers low-stage mass flow and compressor work.",
+        "lesson_ids": [
+          "thermodynamics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-11:clapeyron-slope",
+      "type": "numeric",
+      "prompt": "Synthetic fluid SynthFluid-11 at T = 360.0 K has latent enthalpy h_fg = 340.0 kJ/kg, vf = 0.00120 m^3/kg, and vg = 0.3000 m^3/kg. Using the exact Clapeyron equation, calculate the saturation slope (dP/dT)_sat in kPa/K. Enter the bare number in kPa/K.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.1607913134017553,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate (dP/dT)_sat = h_fg / [T*(vg - vf)] directly in kPa/K.",
+        "solution": "(dP/dT)_sat = 340.0 / [360.0*(0.3000 - 0.00120)] = 3.1608 kPa/K.",
+        "lesson_ids": [
+          "thermodynamics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "clap-02",
+            "prompt": "Another synthetic fluid at T = 340.0 K has h_fg = 280.0 kJ/kg, vf = 0.00110 m^3/kg, and vg = 0.2500 m^3/kg. Calculate (dP/dT)_sat in kPa/K (bare number).",
+            "solution_spec": {
+              "answer": 3.3086758206697704,
+              "unit": "",
+              "tolerance": 0.03,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply h_fg / [T*(vg - vf)].",
+              "solution": "(dP/dT)_sat = 280.0 / [340.0*0.2489] = 3.3087 kPa/K.",
+              "lesson_ids": [
+                "thermodynamics-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-11:clausius-clapeyron-p2",
+      "type": "numeric",
+      "prompt": "Synthetic vapor (M = 44.0 kg/kmol, Ru = 8.31446 kJ/(kmol*K)) has P_sat = 180.0 kPa at T1 = 350.0 K and constant h_fg = 320.0 kJ/kg. Use Clausius-Clapeyron to estimate P_sat at T2 = 370.0 K in kPa. Enter the bare number in kPa.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 233.80589415399405,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute R_spec = Ru/M, then ln(P2/P1) = -(h_fg/R_spec)*(1/T2 - 1/T1).",
+        "solution": "R_spec = 0.18897 kJ/(kg*K); ln(P2/180) = 0.2615; P2 = 233.81 kPa.",
+        "lesson_ids": [
+          "thermodynamics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-11:maxwell-jt-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate a virial Joule-Thomson throttling trend and identify the Gibbs Maxwell identity.",
+      "points": 3,
+      "objective_ids": [
+        "thermodynamics-11-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "mu_jt_mk",
+          "type": "numeric",
+          "prompt": "Joule-Thomson coefficient mu_JT in mK/kPa (10^-3 K/kPa) for cp = 1.050 kJ/(kg*K), T = 320.0 K, B = -0.00120 m^3/kg, dB/dT = 1.10 × 10⁻⁵ m^3/(kg*K) (bare number).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "dt_drop",
+          "type": "numeric",
+          "prompt": "Estimated temperature change dT approx mu_JT * dP for throttling dP = -400.0 kPa in K (bare number).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "maxwell_ds_dp",
+          "type": "single_choice",
+          "prompt": "Which Maxwell relation converts isothermal entropy derivative (ds/dP)_T into measurable P-v-T data?",
+          "options": [
+            "(ds/dP)_T = -(dv/dT)_P",
+            "(ds/dP)_T = +(dT/dv)_s",
+            "(ds/dP)_T = -(dP/dT)_v"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mu_jt_mk",
+            "type": "numeric",
+            "answer": 4.495238095238094,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dt_drop",
+            "type": "numeric",
+            "answer": -1.798095238095238,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "maxwell_ds_dp",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "For v = R*T/P + B(T), T*(dv/dT)_P - v = T*dB/dT - B(T). Multiply mu_JT (K/kPa) by 1000 for mK/kPa.",
+        "solution": "mu_JT = 4.495 mK/kPa, dT = -1.798 K (cooling because mu_JT > 0), and dg = -s dT + v dP gives (ds/dP)_T = -(dv/dT)_P.",
+        "lesson_ids": [
+          "thermodynamics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-11:property-relations-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate identity among thermodynamic property relations.",
+      "options": [
+        "Maxwell relations follow from Euler exactness of du, dh, da, and dg.",
+        "For an ideal gas, mu_JT = 0 identically because (dh/dP)_T = 0.",
+        "Clapeyron's equation (dP/dT)_sat = h_fg / (T * v_fg) requires ideal-gas vapor behavior.",
+        "Departure functions integrate isothermal pressure integrals from an ideal-gas reference P -> 0 to real state (T, P)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "thermodynamics-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check which equation requires NO ideal-gas assumption: Clapeyron vs. Clausius-Clapeyron.",
+        "solution": "Maxwell relations, ideal-gas mu_JT = 0, and departure functions are exact. Clapeyron is exact without ideal-gas assumptions (only Clausius-Clapeyron assumes ideal vapor and vg >> vf).",
+        "lesson_ids": [
+          "thermodynamics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-11:inversion-curve",
+      "type": "single_choice",
+      "prompt": "What occurs when a real gas is throttled at a state where its Joule-Thomson coefficient is negative (mu_JT < 0)?",
+      "options": [
+        "The gas warms upon pressure reduction (dT > 0 because dP < 0 and mu_JT < 0).",
+        "The gas cools twice as fast as when mu_JT > 0.",
+        "Enthalpy drops to zero.",
+        "The gas becomes an ideal gas."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall dT_h = mu_JT * dP where dP = P2 - P1 < 0 during throttling.",
+        "solution": "Since throttling lowers pressure (dP < 0), mu_JT = (dT/dP)_h < 0 yields dT > 0 (throttling heating).",
+        "lesson_ids": [
+          "thermodynamics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-11:maxwell-helmholtz",
+      "type": "single_choice",
+      "prompt": "Starting from Helmholtz differential da = -s dT - P dv, which Maxwell relation follows directly?",
+      "options": [
+        "(ds/dv)_T = (dP/dT)_v",
+        "(ds/dP)_T = -(dv/dT)_P",
+        "(dT/dv)_s = -(dP/ds)_v",
+        "(dT/dP)_s = (dv/ds)_P"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply dM/dv = dN/dT to M = -s and N = -P.",
+        "solution": "Exactness of da = -s dT - P dv gives (-ds/dv)_T = (-dP/dT)_v, so (ds/dv)_T = (dP/dT)_v.",
+        "lesson_ids": [
+          "thermodynamics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-12:humidity-ratio",
+      "type": "numeric",
+      "prompt": "Synthetic moist air at total pressure P = 100.0 kPa and T = 303.15 K (Pg = 4.246 kPa) has relative humidity phi = 0.550. Calculate the humidity ratio omega in kg_v/kg_a (using molar mass ratio 0.622). Enter the dimensionless ratio only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.014872892662343717,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First compute Pv = phi * Pg, then omega = 0.622 * Pv / (P - Pv).",
+        "solution": "Pv = 0.550 * 4.246 = 2.3353 kPa; omega = 0.622 * 2.3353 / (100.0 - 2.3353) = 0.01487 kg_v/kg_a.",
+        "lesson_ids": [
+          "thermodynamics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "psychro-02",
+            "prompt": "Moist air at P = 101.325 kPa and T = 298.15 K (Pg = 3.169 kPa) has relative humidity phi = 0.700. Calculate humidity ratio omega in kg_v/kg_a (bare ratio using 0.622).",
+            "solution_spec": {
+              "answer": 0.013922192949618942,
+              "unit": "",
+              "tolerance": 0.0005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate Pv = phi*Pg, then 0.622*Pv/(P - Pv).",
+              "solution": "Pv = 2.2183 kPa; omega = 0.01392 kg_v/kg_a.",
+              "lesson_ids": [
+                "thermodynamics-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-12:apparent-molar-mass",
+      "type": "numeric",
+      "prompt": "A synthetic binary ideal-gas mixture contains 30.0 mol% gas A (MA = 44.0 kg/kmol) and 70.0 mol% gas B (MB = 28.0 kg/kmol). Calculate the apparent mixture molar mass Mm in kg/kmol. Enter the bare number in kg/kmol.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 32.8,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Mm = yA*MA + yB*MB.",
+        "solution": "Mm = 0.30*44.0 + 0.70*28.0 = 13.2 + 19.6 = 32.80 kg/kmol.",
+        "lesson_ids": [
+          "thermodynamics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-12:psychro-coil-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze steady cooling-with-dehumidification of synthetic moist air (1.50 kg_a/s from 30.0 C, w1 = 0.01488 to 12.0 C saturated) and binary mixing entropy.",
+      "points": 4,
+      "objective_ids": [
+        "thermodynamics-12-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "mdot_cond",
+          "type": "numeric",
+          "prompt": "Condensate removal rate m_dot_w in kg/s for m_dot_a = 1.50 kg_a/s cooled from w1 = 0.01488 to saturated 12.0 C (Pg = 1.402 kPa, P = 100.0 kPa, bare number).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "q_coil_kw",
+          "type": "numeric",
+          "prompt": "Heat removal rate Q_coil in kW with condensate exiting at hf = 50.4 kJ/kg (using h = 1.005*T_C + w*(2500.9 + 1.82*T_C), bare number).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "ds_mixing",
+          "type": "numeric",
+          "prompt": "Isothermal isobaric molar entropy of mixing -Ru*(0.30*ln(0.30) + 0.70*ln(0.70)) in kJ/(kmol*K) (Ru = 8.31446, bare number).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "sensible_heat_rh",
+          "type": "single_choice",
+          "prompt": "When moist air is heated at constant pressure without adding or removing water vapor, how do omega and phi change?",
+          "options": [
+            "Humidity ratio omega remains constant, while relative humidity phi decreases because Pg(T) rises.",
+            "Both omega and phi increase proportionally.",
+            "Omega drops while phi remains constant."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mdot_cond",
+            "type": "numeric",
+            "answer": 0.009042680440603752,
+            "unit": "",
+            "tolerance": 0.0004,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "q_coil_kw",
+            "type": "numeric",
+            "answer": 50.222434505949856,
+            "unit": "",
+            "tolerance": 0.6,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ds_mixing",
+            "type": "numeric",
+            "answer": 5.07900680486333,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sensible_heat_rh",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute w2 = 0.622*1.402/(100 - 1.402), then m_dot_w = m_dot_a*(w1 - w2), then enthalpy balance.",
+        "solution": "w2 = 0.00884, m_dot_w = 0.00904 kg/s, Q_coil = 50.22 kW, ds_mix = 5.079 kJ/(kmol*K).",
+        "lesson_ids": [
+          "thermodynamics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-12:mixture-psychro-rules",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about gas mixtures and psychrometrics.",
+      "options": [
+        "For an ideal-gas mixture, Dalton's additive-pressure model and Amagat's additive-volume model yield identical mole-fraction relations.",
+        "For real gases at elevated pressures, Amagat's model (Zm = sum yi*Zi at Tm, Pm) generally captures packing better than Dalton's.",
+        "Specific enthalpy of moist air is referenced per kilogram of dry air because m_dot_a stays invariant across humidification/dehumidification.",
+        "Entropy of mixing of two distinct ideal gases at constant T and P is negative."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "thermodynamics-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check Dalton vs. Amagat for real vs. ideal gases and sign of entropy of mixing.",
+        "solution": "Dalton and Amagat coincide for ideal gases; Amagat improves high-P real mixtures; h is per kg dry air; mixing distinct gases always has dS_mix > 0.",
+        "lesson_ids": [
+          "thermodynamics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-12:dew-point-def",
+      "type": "single_choice",
+      "prompt": "What defines the dew-point temperature T_dp of a moist-air mixture?",
+      "options": [
+        "The saturation temperature T_sat(P_v) corresponding to the existing vapor partial pressure P_v.",
+        "The dry-bulb temperature minus 10 K.",
+        "The temperature where relative humidity reaches zero.",
+        "The adiabatic saturation temperature plus dry-bulb temperature."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Cool isobarically at fixed P_v until phi = P_v / P_g(T) reaches 1.0.",
+        "solution": "At dew point, P_g(T_dp) = P_v, so T_dp = T_sat(P_v).",
+        "lesson_ids": [
+          "thermodynamics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-12:adiabatic-saturation-lewis",
+      "type": "single_choice",
+      "prompt": "Why does wet-bulb temperature closely approximate adiabatic saturation temperature for air-water vapor mixtures, unlike many organic solvent vapors?",
+      "options": [
+        "Because the air-water Lewis number (thermal diffusivity / mass diffusivity) is near 1.0.",
+        "Because water has zero latent heat of vaporization.",
+        "Because organic vapors cannot evaporate into air.",
+        "Because pressure drops to zero in a wet-bulb wick."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare heat-transfer vs. mass-transfer boundary layers.",
+        "solution": "Analogous heat and mass transfer (Le approx 1) makes T_wb approx T_as for air-water, whereas Le != 1 separates them for other vapors.",
+        "lesson_ids": [
+          "thermodynamics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-13:tc03-xdest",
+      "type": "numeric",
+      "prompt": "From labs/cycle-exergy-traces.csv, evaluate non-adiabatic turbine TC03 (m_dot = 3.00 kg/s, s_in = 6.650, s_out = 6.870 kJ/(kg*K), q_in = -90.0 kW at t_bound = 450.0 K, T0 = 298.0 K). Calculate the Gouy-Stodola exergy destruction rate X_dest in kW. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 256.27999999999975,
+        "unit": "kW",
+        "tolerance": 0.8,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Compute S_gen = m_dot*(s_out - s_in) - (q_in / t_bound) carefully noting q_in is negative, then multiply by T0.",
+        "solution": "S_gen = 3.00*(6.870 - 6.650) - (-90.0/450.0) = 0.660 + 0.200 = 0.860 kW/K; X_dest = 298.0*0.860 = 256.28 kW.",
+        "lesson_ids": [
+          "thermodynamics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "lab-tc06",
+            "prompt": "From labs/cycle-exergy-traces.csv, evaluate throttling valve TC06 (m_dot = 1.50 kg/s, s_in = 2.600, s_out = 2.840 kJ/(kg*K), q_in = 0.0 kW, T0 = 298.0 K). Calculate X_dest in kW.",
+            "solution_spec": {
+              "answer": 107.2799999999999,
+              "unit": "kW",
+              "tolerance": 0.6,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3
+              }
+            },
+            "feedback": {
+              "hint": "Use S_gen = m_dot*(s_out - s_in) and X_dest = T0 * S_gen.",
+              "solution": "S_gen = 1.50*(0.240) = 0.360 kW/K; X_dest = 298.0*0.360 = 107.28 kW.",
+              "lesson_ids": [
+                "thermodynamics-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-13:tc02-eta-c",
+      "type": "numeric",
+      "prompt": "From labs/cycle-exergy-traces.csv, evaluate adiabatic compressor TC02 (h_in = 300.0, h_out = 540.0, h_out_is = 504.0 kJ/kg). Calculate its isentropic efficiency eta_C (dimensionless fraction). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.85,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply eta_C = (h_out_is - h_in) / (h_out - h_in).",
+        "solution": "eta_C = (504.0 - 300.0)/(540.0 - 300.0) = 204.0/240.0 = 0.8500.",
+        "lesson_ids": [
+          "thermodynamics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile TC02, TC03, and TC04 from labs/cycle-exergy-traces.csv at dead state T0 = 298.0 K.",
+      "points": 4,
+      "objective_ids": [
+        "thermodynamics-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "tc02_xdest",
+          "type": "numeric",
+          "prompt": "Exergy destruction X_dest for TC02 in kW (bare number).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "tc03_eta_ii",
+          "type": "numeric",
+          "prompt": "Second-Law efficiency eta_II = w_shaft / dPsi_drop for TC03 (dimensionless).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "tc04_sgen",
+          "type": "numeric",
+          "prompt": "Apparent adiabatic S_gen = m_dot*(s_out - s_in) for TC04 in kW/K (bare number, include sign).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "tc04_diag",
+          "type": "single_choice",
+          "prompt": "What does the negative apparent S_gen in TC04 (while First-Law energy closes) diagnose?",
+          "options": [
+            "entropy-balance-mismatch: either unrecorded heat rejection occurred or the exit entropy/temperature record is corrupted.",
+            "A valid super-isentropic reversible turbine.",
+            "Zero exergy destruction because energy is conserved."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tc02_xdest",
+            "type": "numeric",
+            "answer": 64.36800000000005,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tc03_eta_ii",
+            "type": "numeric",
+            "answer": 0.8248405308307062,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tc04_sgen",
+            "type": "numeric",
+            "answer": -0.16000000000000014,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tc04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check signs carefully: TC04 has s_out < s_in with q_in = 0.",
+        "solution": "TC02 X_dest = 64.368 kW; TC03 eta_II = 0.8248; TC04 S_gen = -0.160 kW/K (< 0 violates adiabatic Second Law).",
+        "lesson_ids": [
+          "thermodynamics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-13:lab-bounds-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid data-integrity conclusion for labs/cycle-exergy-traces.csv.",
+      "options": [
+        "Rows TC01-TC06 are correlated synthetic scenario rows rather than independent experimental replicates.",
+        "Blank fields in TC05 must remain unrecorded unknowns rather than being replaced by zero.",
+        "TC06 shows 100% First-Law energy closure alongside nonzero exergy destruction (107.28 kW).",
+        "TC04 passes the Second Law because First-Law shaft power equals m_dot*(h_in - h_out)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "thermodynamics-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "First-Law closure alone does not guarantee Second-Law admissibility.",
+        "solution": "Correlated rows are non-independent; blank TC05 cells stay unknown; TC06 destroys exergy despite h_in = h_out; TC04 violates S_gen >= 0.",
+        "lesson_ids": [
+          "thermodynamics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-13:tc05-missing-rule",
+      "type": "single_choice",
+      "prompt": "In record TC05 (h_out and s_out blank, w_shaft = 1152.0 kW, m_dot = 2.40 kg/s, h_in = 3300.0 kJ/kg, q_in = 0.0 kW), what can and cannot be determined?",
+      "options": [
+        "First-Law balance constrains implied h_out = 2820.0 kJ/kg, yet s_out, S_gen, and X_dest remain unrecorded/unidentifiable.",
+        "Both s_out and X_dest equal zero because blank CSV cells default to zero.",
+        "Implied h_out is zero, making w_shaft inconsistent.",
+        "TC05 proves an entropy-balance violation like TC04."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Separate what the First Law determines (h_out) from what requires a second independent property (s_out).",
+        "solution": "h_out = 3300 - 1152/2.40 = 2820.0 kJ/kg from First Law, but s_out is unrecorded (never substitute zero).",
+        "lesson_ids": [
+          "thermodynamics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-13:tc01-eta-ii-check",
+      "type": "single_choice",
+      "prompt": "Why is TC01's Second-Law efficiency (0.8703) higher than its isentropic efficiency (0.8000)?",
+      "options": [
+        "Because part of the turbine aerodynamic friction loss remains as elevated exit enthalpy/temperature rather than lost to dead state, reducing the net stream exergy drop dPsi below (h_in - h_out) or raising denominator differently via T0*(s_out - s_in)? Wait: s_out > s_in means -T0*(s_in - s_out) = +T0*(s_out - s_in) > 0, so dPsi = 1378.8 kW < W_is = 1500.0 kW!",
+        "Because turbine shaft work exceeds isentropic work.",
+        "Because dead state T0 is zero kelvin.",
+        "Because TC01 receives positive heat input."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare dPsi_drop = 1378.80 kW against W_is = 2.50*(3250 - 2650) = 1500.0 kW.",
+        "solution": "Since W_a = 1200.0 kW, eta_II = 1200.0/1378.80 = 0.8703 > eta_T = 1200.0/1500.0 = 0.8000 because dPsi_drop < W_is (reheat-like partial availability retention at exit).",
+        "lesson_ids": [
+          "thermodynamics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-14:adiabatic-flame-temp",
+      "type": "numeric",
+      "prompt": "One kmol of synthetic gas SynthFuel-14 (hf0 = -84680 kJ/kmol) burns completely with stoichiometric air to 2 CO2 + 3 H2O(g) + 13.16 N2 entering at T_R = 298.15 K. Using hf0(CO2) = -393520, hf0(H2O,g) = -241820 kJ/kmol and effective product molar cp values (CO2: 54.0, H2O(g): 41.0, N2: 33.0 kJ/(kmol*K)), calculate the adiabatic flame temperature T_ad in K. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2444.344083694084,
+        "unit": "K",
+        "tolerance": 4.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute -dH_comb = H_R - H_P(298.15 K) and divide by sum(n_e * cp_e), then add 298.15 K.",
+        "solution": "dH_comb = -1427820 kJ/kmol; C_prod = 665.28 kJ/(kmol*K); T_ad = 298.15 + 2146.19 = 2444.34 K.",
+        "lesson_ids": [
+          "thermodynamics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "flame-02",
+            "prompt": "One kmol of synthetic fuel (hf0 = -90000 kJ/kmol) burns completely at 298.15 K to 1 CO2 + 2 H2O(g) + 7.52 N2 with effective product cp (54.0, 41.0, 33.0 kJ/(kmol*K)). Calculate adiabatic flame temperature T_ad in K.",
+            "solution_spec": {
+              "answer": 2347.1920658059144,
+              "unit": "K",
+              "tolerance": 4.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "temperature": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 298.15 + (-dH_comb)/sum(n_e*cp_e).",
+              "solution": "dH_comb = -787160 kJ/kmol; C_prod = 384.16; T_ad = 2347.19 K.",
+              "lesson_ids": [
+                "thermodynamics-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-14:combustion-exergy-loss",
+      "type": "numeric",
+      "prompt": "In an adiabatic steady combustor receiving reactants at S_R = 3320.0 kJ/(kmol*K) and discharging products at S_P = 4210.0 kJ/(kmol*K) with environment T0 = 298.15 K, calculate combustion exergy destruction x_dest in kJ/kmol (bare number).",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 265353.5,
+        "unit": "",
+        "tolerance": 50.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Since Q = 0, s_gen = S_P - S_R, and x_dest = T0 * s_gen.",
+        "solution": "s_gen = 4210.0 - 3320.0 = 890.0 kJ/(kmol*K); x_dest = 298.15 * 890.0 = 265353.5 kJ/kmol.",
+        "lesson_ids": [
+          "thermodynamics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-14:combustion-metrics-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate molar LHV, HHV-LHV condensation difference, and equivalence ratio for the synthetic combustion stream.",
+      "points": 4,
+      "objective_ids": [
+        "thermodynamics-14-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "lhv_mol",
+          "type": "numeric",
+          "prompt": "Molar LHV = -dH_comb for the 2 CO2 + 3 H2O(g) reaction above in kJ/kmol (bare positive number).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "hhv_lhv_gap",
+          "type": "numeric",
+          "prompt": "Molar difference (HHV - LHV) in kJ/kmol when 3.0 kmol H2O condenses with h_fg,mol = 44010 kJ/kmol (bare number).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "equiv_ratio",
+          "type": "numeric",
+          "prompt": "Equivalence ratio Phi = AF_stoich / AF_actual when AF_stoich = 17.2 and AF_actual = 21.5 (dimensionless).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "lean_rich_class",
+          "type": "single_choice",
+          "prompt": "How is a mixture with Phi = 0.800 (125% theoretical air) classified, and what happens to T_ad?",
+          "options": [
+            "Fuel-lean; excess air dilutes products and lowers T_ad below stoichiometric peak.",
+            "Fuel-rich; excess fuel raises T_ad above stoichiometric peak.",
+            "Stoichiometric with zero oxygen in exhaust."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lhv_mol",
+            "type": "numeric",
+            "answer": 1427820.0,
+            "unit": "",
+            "tolerance": 100.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "hhv_lhv_gap",
+            "type": "numeric",
+            "answer": 132030.0,
+            "unit": "",
+            "tolerance": 50.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "equiv_ratio",
+            "type": "numeric",
+            "answer": 0.7999999999999999,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "lean_rich_class",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "HHV - LHV = n_H2O * h_fg,mol; Phi = AF_stoich / AF_actual.",
+        "solution": "LHV = 1427820 kJ/kmol; HHV - LHV = 132030 kJ/kmol; Phi = 0.800 (fuel-lean).",
+        "lesson_ids": [
+          "thermodynamics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-14:reacting-thermo-rules",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about reacting-mixture thermodynamics.",
+      "options": [
+        "All stable elements in their reference state at 298.15 K, 1 atm are assigned zero enthalpy of formation.",
+        "Even an adiabatic combustor (Q = 0) destroys substantial fuel exergy due to irreversible chemical reaction.",
+        "Incomplete dissociation modeling overpredicts T_ad above ~2000 K compared with equilibrium dissociation.",
+        "Higher Heating Value (HHV) treats exhaust H2O strictly as uncondensed vapor."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "thermodynamics-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check HHV vs. LHV phase of H2O and adiabatic combustion exergy.",
+        "solution": "Reference elements have hf0 = 0; adiabatic combustion generates large entropy; omitting endothermic dissociation overpredicts T_ad. HHV assumes liquid H2O.",
+        "lesson_ids": [
+          "thermodynamics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-14:common-datum-reason",
+      "type": "single_choice",
+      "prompt": "Why must reacting-flow First Law calculations use enthalpies of formation hf0 rather than arbitrary per-species zero references?",
+      "options": [
+        "Because chemical reactions rearrange atoms between species, requiring a consistent elemental energy datum.",
+        "Because ideal gases have zero sensible enthalpy.",
+        "Because nitrogen does not carry sensible enthalpy.",
+        "To force entropy generation to equal zero."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "In non-reacting mixtures species don't transform into each other; in reacting systems they do.",
+        "solution": "Using stable elements at 298.15 K, 1 atm as hf0 = 0 ensures bond-energy changes across species conversions are properly counted.",
+        "lesson_ids": [
+          "thermodynamics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-14:adiabatic-flame-bound",
+      "type": "single_choice",
+      "prompt": "What happens to adiabatic flame temperature T_ad if reactants are preheated from 298.15 K to 600.0 K before entering the adiabatic combustor?",
+      "options": [
+        "T_ad increases because reactant sensible enthalpy raises total H_reactants available to heat products.",
+        "T_ad decreases because enthalpy of formation changes sign.",
+        "T_ad remains strictly invariant.",
+        "Products turn into solid carbon."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect H_products(T_ad) = H_reactants(T_R).",
+        "solution": "Preheating reactants increases H_reactants(T_R), forcing a higher T_ad to satisfy H_products(T_ad) = H_reactants.",
+        "lesson_ids": [
+          "thermodynamics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-project-guide:rehearsal-r1-wnet",
+      "type": "numeric",
+      "prompt": "Using assignments/cycle-design-rehearsal.csv (cp = 1.005 kJ/(kg*K), k = 1.400), compute net specific work w_net for rehearsal candidate R_CYCLE_1 in kJ/kg. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 262.5086118580076,
+        "unit": "kJ/kg",
+        "tolerance": 1.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute T2s, T2a, T4s, T4a, then w_net = cp*(T3 - T4a) - cp*(T2a - T1).",
+        "solution": "R_CYCLE_1: T2a = 583.06 K, T4a = 805.73 K, w_t = 546.99, w_c = 284.48, w_net = 262.51 kJ/kg.",
+        "lesson_ids": [
+          "thermodynamics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "rehearsal-r2-wnet",
+            "prompt": "Using assignments/cycle-design-rehearsal.csv (cp = 1.005 kJ/(kg*K), k = 1.400), compute net specific work w_net for rehearsal candidate R_CYCLE_2 in kJ/kg.",
+            "solution_spec": {
+              "answer": 177.2520413505183,
+              "unit": "kJ/kg",
+              "tolerance": 1.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Compute T2a and T4a for R_CYCLE_2 and subtract w_c from w_t.",
+              "solution": "R_CYCLE_2: T2a = 567.40 K, T4a = 976.23 K, w_net = 177.25 kJ/kg.",
+              "lesson_ids": [
+                "thermodynamics-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-project-guide:rehearsal-r1-xdest",
+      "type": "numeric",
+      "prompt": "Using assignments/cycle-design-rehearsal.csv (cp = 1.005 kJ/(kg*K), k = 1.400, T0 = 298.0 K), compute combined turbomachinery exergy destruction x_dest,tm = T0*cp*[ln(T2a/T2s) + ln(T4a/T4s)] for R_CYCLE_1 in kJ/kg. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 44.44643263831902,
+        "unit": "kJ/kg",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate T2s, T2a, T4s, T4a, sum ln(T2a/T2s) + ln(T4a/T4s), multiply by cp*T0.",
+        "solution": "R_CYCLE_1: s_gen,tm = 0.14915 kJ/(kg*K), x_dest,tm = 44.45 kJ/kg.",
+        "lesson_ids": [
+          "thermodynamics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Reconcile all rehearsal metrics across R_CYCLE_1 and R_CYCLE_2 from assignments/cycle-design-rehearsal.csv.",
+      "points": 5,
+      "objective_ids": [
+        "thermodynamics-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_bwr",
+          "type": "numeric",
+          "prompt": "R_CYCLE_1 back-work ratio BWR = w_c / w_t (dimensionless).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "r1_eta",
+          "type": "numeric",
+          "prompt": "R_CYCLE_1 regenerative thermal efficiency eta_th (dimensionless).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "r2_eta",
+          "type": "numeric",
+          "prompt": "R_CYCLE_2 regenerative thermal efficiency eta_th (dimensionless).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "r2_xdest",
+          "type": "numeric",
+          "prompt": "R_CYCLE_2 turbomachinery exergy destruction x_dest,tm in kJ/kg (bare number).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "rehearsal_decision",
+          "type": "single_choice",
+          "prompt": "Comparing against rehearsal thresholds (w_net >= 220, BWR <= 0.55, eta_th >= 0.40, T4a <= 900, x_dest,tm <= 50), which rehearsal candidate passes?",
+          "options": [
+            "Only R_CYCLE_1 passes all five thresholds; R_CYCLE_2 fails every threshold.",
+            "Both R_CYCLE_1 and R_CYCLE_2 pass all five thresholds.",
+            "Only R_CYCLE_2 passes all five thresholds."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_bwr",
+            "type": "numeric",
+            "answer": 0.520082494552918,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_eta",
+            "type": "numeric",
+            "answer": 0.4436186256069333,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_eta",
+            "type": "numeric",
+            "answer": 0.25595497788283417,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_xdest",
+            "type": "numeric",
+            "answer": 78.63738847550255,
+            "unit": "",
+            "tolerance": 0.6,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rehearsal_decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Verify T4a > T2a before applying T5 = T2a + eps*(T4a - T2a) and q_in = cp*(T3 - T5).",
+        "solution": "R_CYCLE_1: BWR=0.5201, eta=0.4436 (PASS); R_CYCLE_2: eta=0.2560, x_dest=78.64 (FAIL all 5).",
+        "lesson_ids": [
+          "thermodynamics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every simplifying idealization embedded in the project guide's cold-air-standard screening equations.",
+      "options": [
+        "Constant specific heat cp = 1.005 kJ/(kg*K) and k = 1.400 across 300-1450 K.",
+        "Zero combustor, regenerator, or duct pressure drops.",
+        "Adiabatic compressor and turbine casings with zero blade-cooling bleed flow.",
+        "Exact compressor surge-margin CFD prediction from 0D cycle points."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "thermodynamics-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check what 0D algebraic screening includes vs. what requires 3D aerodynamics.",
+        "solution": "Constant cp/k, zero pressure drops, and adiabatic zero-bleed casings are 0D idealizations; 0D models do not predict aerodynamic surge margins.",
+        "lesson_ids": [
+          "thermodynamics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-project-guide:rehearsal-regen-effect",
+      "type": "single_choice",
+      "prompt": "In the project guide model (holding T1, T3, rp, eta_C, eta_T fixed while T4a > T2a), increasing regenerator effectiveness eps_reg changes which quantity?",
+      "options": [
+        "Increases T5 and eta_th by lowering q_in, while leaving w_net and BWR unchanged.",
+        "Increases w_net and decreases BWR directly.",
+        "Lowers turbine exit temperature T4a.",
+        "Increases turbomachinery exergy destruction x_dest,tm."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check which equations contain eps_reg.",
+        "solution": "Because pressure drops are neglected in the 0D model, eps_reg lowers q_in = cp*(T3 - T5) without altering w_net, BWR, or x_dest,tm.",
+        "lesson_ids": [
+          "thermodynamics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-project-guide:rehearsal-scope-boundary",
+      "type": "structured",
+      "prompt": "Complete the structured model-boundary audit for rehearsal screening before completing Case studio milestones M1-M5.",
+      "points": 2,
+      "objective_ids": [
+        "thermodynamics-project-guide-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "missing_physics",
+          "type": "single_choice",
+          "prompt": "Which omitted physical effect most strongly alters high-temperature Brayton efficiency beyond cold-air-standard constants?",
+          "options": [
+            "Temperature-dependent cp(T) of air and combustion gases plus combustor/regenerator pressure drops.",
+            "Gravitational potential energy change between compressor inlet and exit.",
+            "Rehearsal CSV decimal formatting."
+          ],
+          "points": 1
+        },
+        {
+          "id": "non_operational",
+          "type": "single_choice",
+          "prompt": "What operational boundary applies to any candidate passing all five thresholds in cycle-design-candidates.csv?",
+          "options": [
+            "Algebraic threshold screening provides zero turbomachinery manufacturing qualification, combustor tuning, or plant operating authority.",
+            "Passing all five inequalities certifies ASME turbine startup.",
+            "Passing thresholds replaces physical compressor stall testing."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "missing_physics",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "non_operational",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "missing_physics",
+            "criterion": "Identifies variable cp(T) and pressure drops as leading omitted cycle physics.",
+            "points": 1,
+            "evidence": [
+              "variable-cp",
+              "pressure-drop"
+            ]
+          },
+          {
+            "id": "non_operational",
+            "criterion": "Enforces strict non-operational boundary separating algebraic screening from hardware qualification.",
+            "points": 1,
+            "evidence": [
+              "non-operational",
+              "screening"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Separate 0D algebraic feasibility from hardware design and plant operation.",
+        "solution": "Cold-air-standard screening omits variable cp(T) and pressure drops and carries zero hardware or plant operating authority.",
+        "lesson_ids": [
+          "thermodynamics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-15:vant-hoff-kp",
+      "type": "numeric",
+      "prompt": "A synthetic gas-phase reaction has equilibrium constant Kp(950.0 K) = 0.400 and constant standard enthalpy of reaction dH0 = +96000 kJ/kmol (Ru = 8.31446 kJ/(kmol*K)). Use the van 't Hoff equation to calculate Kp at T2 = 1150.0 K. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3.3115650000314427,
+        "unit": "",
+        "tolerance": 0.04,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate ln(Kp2/Kp1) = -(dH0/Ru)*(1/T2 - 1/T1).",
+        "solution": "ln(Kp2/0.400) = -(96000/8.31446)*(1/1150 - 1/950) = +2.1135; Kp2 = 3.312.",
+        "lesson_ids": [
+          "thermodynamics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "vh-02",
+            "prompt": "A reaction has Kp(1000.0 K) = 0.300 and constant dH0 = +110000 kJ/kmol. Calculate Kp at T2 = 1200.0 K (dimensionless).",
+            "solution_spec": {
+              "answer": 2.721058790533889,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply ln(Kp2/Kp1) = -(dH0/Ru)*(1/T2 - 1/T1).",
+              "solution": "Kp(1200 K) = 2.721.",
+              "lesson_ids": [
+                "thermodynamics-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-15:dissociation-extent",
+      "type": "numeric",
+      "prompt": "At T = 1200.0 K and P = 3.00 atm (P_ref = 1.00 atm), the dissociation A2(g) <-> 2 A(g) has Kp = 2.40. Starting from 1.00 mol pure A2, calculate the equilibrium dissociation fraction alpha. Enter the dimensionless fraction only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.408248290463863,
+        "unit": "",
+        "tolerance": 0.004,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Express mole fractions as y_A2 = (1 - alpha)/(1 + alpha), y_A = 2*alpha/(1 + alpha), so Kp = 4*alpha^2*P/(1 - alpha^2).",
+        "solution": "alpha^2 = 2.40 / (12.0 + 2.40) = 0.16667 => alpha = 0.4082.",
+        "lesson_ids": [
+          "thermodynamics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-15:equilibrium-shifts-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate pressure scaling of dissociation extent, Raoult's law VLE, and inert-gas dilution effects.",
+      "points": 3,
+      "objective_ids": [
+        "thermodynamics-15-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "alpha_6atm",
+          "type": "numeric",
+          "prompt": "Equilibrium dissociation fraction alpha if pressure doubles to 6.00 atm at fixed 1200.0 K (dimensionless).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "y_raoult",
+          "type": "numeric",
+          "prompt": "Vapor mole fraction y1 of species 1 above an ideal liquid mixture (x1 = 0.40, P1_sat = 150.0 kPa) at total pressure P = 100.0 kPa (Raoult's law).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "inert_dilution",
+          "type": "single_choice",
+          "prompt": "For A2(g) <-> 2 A(g) (delta_nu = +1), what happens to alpha when inert N2 is added at constant temperature and constant total pressure P?",
+          "options": [
+            "Equilibrium shifts right (alpha increases) because partial pressures drop while Kp(T) stays constant.",
+            "Equilibrium shifts left (alpha decreases).",
+            "alpha remains unchanged because Kp(T) depends only on T."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "alpha_6atm",
+            "type": "numeric",
+            "answer": 0.30151134457776363,
+            "unit": "",
+            "tolerance": 0.004,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "y_raoult",
+            "type": "numeric",
+            "answer": 0.6,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "inert_dilution",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Kp(T) stays fixed at constant T; inert addition at constant (T, P) raises N_total in the denominator.",
+        "solution": "At 6.00 atm, alpha drops to 0.3015; Raoult's law gives y1 = 0.600; inert at constant (T, P) raises alpha.",
+        "lesson_ids": [
+          "thermodynamics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-15:equilibrium-criteria",
+      "type": "multiple_select",
+      "prompt": "Select every true statement about phase and chemical equilibrium.",
+      "options": [
+        "At fixed T and P, spontaneous change proceeds toward minimum total Gibbs free energy G.",
+        "Multi-phase equilibrium requires equal chemical potential (and equal component fugacity) across coexisting phases.",
+        "For an exothermic reaction (dH0 < 0), raising temperature lowers Kp(T).",
+        "Adding an inert gas at constant (T, V) shifts equilibrium composition whenever delta_nu != 0."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "thermodynamics-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether partial pressures change when inert gas is added at constant volume V.",
+        "solution": "Min G, mu_i^alpha = mu_i^beta, and exothermic Kp drop with T are true. Inert addition at constant (T, V) leaves partial pressures unchanged, causing zero shift.",
+        "lesson_ids": [
+          "thermodynamics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-15:fugacity-role",
+      "type": "single_choice",
+      "prompt": "Why does phase equilibrium replace chemical potential mu_i directly with fugacity f_i in engineering models?",
+      "options": [
+        "Because mu_i diverges to -infinity as pressure or mole fraction approaches zero, whereas fugacity behaves smoothly like effective pressure.",
+        "Because fugacity has units of entropy.",
+        "Because chemical potential is undefined for ideal gases.",
+        "Because fugacity equals zero at equilibrium."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall d mu_i = Ru*T*d(ln f_i) and lim(f_i / (y_i P)) = 1 as P -> 0.",
+        "solution": "Fugacity transforms the logarithmic singularity of mu_i into a bounded pressure-like quantity f_i -> y_i P as P -> 0.",
+        "lesson_ids": [
+          "thermodynamics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-15:thermo-vs-kinetics",
+      "type": "single_choice",
+      "prompt": "If a reacting mixture has Kp(1000 K) = 1.0 × 10⁴, what does thermodynamics guarantee?",
+      "options": [
+        "That the equilibrium state strongly favors products at 1000 K, without predicting how fast equilibrium is reached.",
+        "That conversion reaches 99% within 1 millisecond.",
+        "That no catalyst can affect the path.",
+        "That dH0 must be positive."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Separate thermodynamic equilibrium limits from chemical reaction kinetics.",
+        "solution": "Equilibrium thermodynamics fixes the limiting composition at infinite time, never reaction rate or activation barriers.",
+        "lesson_ids": [
+          "thermodynamics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-16:ident-eta-m2",
+      "type": "numeric",
+      "prompt": "A steady turbine (m_dot = 4.00 kg/s, h1 = 3200.0 kJ/kg, h2s = 2680.0 kJ/kg) delivers W_a = 1620.0 kW. Under non-adiabatic Model M2 with casing heat loss Q_loss = 80.0 kW, calculate the implied aerodynamic isentropic efficiency eta_T = (h1 - h2a)/(h1 - h2s). Enter the dimensionless fraction only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.8173076923076923,
+        "unit": "",
+        "tolerance": 0.004,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First Law gives m_dot*(h1 - h2a) = W_a + Q_loss = 1700.0 kW; divide by m_dot*(h1 - h2s).",
+        "solution": "h1 - h2a = 1700.0/4.00 = 425.0 kJ/kg; h1 - h2s = 520.0 kJ/kg; eta_T(M2) = 425/520 = 0.8173.",
+        "lesson_ids": [
+          "thermodynamics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ident-02",
+            "prompt": "If the same turbine (m_dot = 4.00 kg/s, h1 = 3200.0, h2s = 2680.0 kJ/kg, W_a = 1620.0 kW) is modeled as strictly adiabatic (Model M1, Q_loss = 0), calculate its implied isentropic efficiency eta_T (dimensionless).",
+            "solution_spec": {
+              "answer": 0.7788461538461539,
+              "unit": "",
+              "tolerance": 0.004,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use m_dot*(h1 - h2a) = W_a = 1620.0 kW.",
+              "solution": "h1 - h2a = 405.0 kJ/kg; eta_T(M1) = 405/520 = 0.7788.",
+              "lesson_ids": [
+                "thermodynamics-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-16:ident-xdest-m2",
+      "type": "numeric",
+      "prompt": "For Model M2 above (m_dot = 4.00 kg/s, s1 = 6.780, s2a = 6.940 kJ/(kg*K), Q_loss = 80.0 kW at casing Tb = 420.0 K, dead state T0 = 298.0 K), calculate Gouy-Stodola exergy destruction X_dest in kW. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 247.48190476190493,
+        "unit": "kW",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Compute S_gen = m_dot*(s2a - s1) - (-Q_loss/Tb), then multiply by T0.",
+        "solution": "S_gen = 4.00*(0.160) + 80.0/420.0 = 0.8305 kW/K; X_dest = 298.0 * S_gen = 247.48 kW.",
+        "lesson_ids": [
+          "thermodynamics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-16:model-identifiability",
+      "type": "data_interpretation",
+      "prompt": "Compare Model M1 (adiabatic) and Model M2 (80 kW casing heat loss) for the synthetic turbine test (W_a = 1620.0 kW).",
+      "points": 3,
+      "objective_ids": [
+        "thermodynamics-16-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "h2a_m1",
+          "type": "numeric",
+          "prompt": "Model M1 (adiabatic) outlet enthalpy h2a in kJ/kg (bare number).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "h2a_m2",
+          "type": "numeric",
+          "prompt": "Model M2 (80 kW heat loss) outlet enthalpy h2a in kJ/kg (bare number).",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "break_degen",
+          "type": "single_choice",
+          "prompt": "Which independent measurement breaks the degeneracy between Model M1 and Model M2?",
+          "options": [
+            "Direct measurement of outlet state 2 (temperature and pressure, or quality) to determine actual h2a independently of W_a.",
+            "Re-measuring shaft torque alone with higher precision.",
+            "Changing dead-state pressure P0."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "h2a_m1",
+            "type": "numeric",
+            "answer": 2795.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "h2a_m2",
+            "type": "numeric",
+            "answer": 2775.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "break_degen",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Solve h2a = h1 - (W_a + Q_loss)/m_dot for both models.",
+        "solution": "M1 predicts h2a = 2795.0 kJ/kg (eta_T = 0.7788); M2 predicts h2a = 2775.0 kJ/kg (eta_T = 0.8173); outlet enthalpy measurement breaks degeneracy.",
+        "lesson_ids": [
+          "thermodynamics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-16:synthesis-audit-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate principle of multi-stage flowsheet auditing.",
+      "options": [
+        "Every individual component must satisfy S_gen,k >= 0 even when global cycle efficiency is below the Carnot limit.",
+        "A heat exchanger violating pinch (T_cold,out > T_hot,in in a counterflow exchanger) violates the Second Law locally.",
+        "Summed component X_dest plus effluent exergy losses must reconcile with total exergy input minus net shaft power.",
+        "Global First-Law closure proves every internal component is physically reversible."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "thermodynamics-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check local vs. global Second-Law admissibility.",
+        "solution": "Local S_gen,k >= 0, pinch admissibility, and Gouy-Stodola closure are mandatory; global First-Law closure never proves reversibility.",
+        "lesson_ids": [
+          "thermodynamics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-16:combined-cycle-tradeoff",
+      "type": "single_choice",
+      "prompt": "Why can raising Brayton pressure ratio rp sometimes lower combined Brayton-Rankine overall efficiency even while raising simple Brayton efficiency?",
+      "options": [
+        "Higher rp lowers turbine exhaust temperature T4a, reducing steam temperature and Rankine bottoming-cycle work.",
+        "Higher rp eliminates compressor work completely.",
+        "Rankine cycles cannot accept heat above 400 K.",
+        "Higher rp makes Carnot efficiency negative."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider how Brayton exhaust T4a drives the heat-recovery steam generator.",
+        "solution": "Raising rp reduces T4a, starving the Rankine bottoming loop of high-temperature heat and cutting total combined work.",
+        "lesson_ids": [
+          "thermodynamics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-16:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "What does passing all algebraic conservation and Second-Law checks in this course package establish?",
+      "options": [
+        "Internal mathematical consistency of synthetic thermodynamic models only—not plant commissioning, ASME PTC compliance, or commercial readiness.",
+        "Verified ASME performance test certification for physical steam turbines.",
+        "Approved boiler pressure-vessel operating procedures.",
+        "Qualified independent human engineering sign-off."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Maintain strict R4 non-operational boundaries.",
+        "solution": "Passing synthetic algebraic and CSV checks validates model math only and carries zero plant commissioning or regulatory authority.",
+        "lesson_ids": [
+          "thermodynamics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    }
+  ]
+}
