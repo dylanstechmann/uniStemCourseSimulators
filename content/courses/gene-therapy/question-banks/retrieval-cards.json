@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "gene-therapy",
+  "cards": [
+    {
+      "id": "gene-therapy-1-card-1",
+      "lesson_id": "gene-therapy-1",
+      "front": "AAV nominal packaging budget",
+      "back": "L_cassette = 2*L_ITR + L_prom + L_intron + L_CDS + L_WPRE + L_polyA; nominal AAV ceiling L_max ~ 4700 nt.",
+      "objective_ids": [
+        "gene-therapy-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-1-card-2",
+      "lesson_id": "gene-therapy-1",
+      "front": "Oversize packaging truncation",
+      "back": "When dL = L_cassette - L_max > 0, intact genome survival decays empirically as exp(-dL / L_trunc).",
+      "objective_ids": [
+        "gene-therapy-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-1-card-3",
+      "lesson_id": "gene-therapy-1",
+      "front": "IRES vs. 2A stoichiometry",
+      "back": "IRES (~550 bp) yields attenuated downstream initiation (alpha < 1); 2A (~60 bp) yields near-equimolar skipping (eta_skip ~ 0.9).",
+      "objective_ids": [
+        "gene-therapy-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-1-card-4",
+      "lesson_id": "gene-therapy-1",
+      "front": "Capsid capacity across platforms",
+      "back": "AAV ~4.7 kb; lentiviral RNA dimer ~8.5-9.5 kb; helper-dependent AdV >30 kb (needs stuffer above ~75% fill).",
+      "objective_ids": [
+        "gene-therapy-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-2-card-1",
+      "lesson_id": "gene-therapy-2",
+      "front": "Langmuir receptor occupancy",
+      "back": "theta = [V] / ([V] + K_D); entry flux J = k_int * R_tot * theta saturates as [V] >> K_D.",
+      "objective_ids": [
+        "gene-therapy-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-2-card-2",
+      "lesson_id": "gene-therapy-2",
+      "front": "Effective Poisson MOI",
+      "back": "lambda = MOI * eta_trans; untransduced fraction P(0) = exp(-lambda) and transduced F_trans = 1 - exp(-lambda).",
+      "objective_ids": [
+        "gene-therapy-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-2-card-3",
+      "lesson_id": "gene-therapy-2",
+      "front": "Conditional VCN among transduced cells",
+      "back": "VCN_pos = E[K | K >= 1] = lambda / (1 - exp(-lambda)) > 1 for all lambda > 0.",
+      "objective_ids": [
+        "gene-therapy-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-2-card-4",
+      "lesson_id": "gene-therapy-2",
+      "front": "Static culture diffusion time",
+      "back": "tau_diff = h^2 / (2D); doubling fluid height h quadruples diffusive settling time.",
+      "objective_ids": [
+        "gene-therapy-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-3-card-1",
+      "lesson_id": "gene-therapy-3",
+      "front": "Peak single-copy fraction",
+      "back": "In Poisson integration, P(K = 1) = lambda * exp(-lambda) attains its maximum e^-1 ~ 36.79% at lambda = 1.0.",
+      "objective_ids": [
+        "gene-therapy-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-3-card-2",
+      "lesson_id": "gene-therapy-3",
+      "front": "Negative Binomial overdispersion",
+      "back": "Var(K) = lambda + lambda^2 / r and P_NB(0) = (1 + lambda/r)^(-r) > exp(-lambda), lowering F_trans and raising VCN_pos.",
+      "objective_ids": [
+        "gene-therapy-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-3-card-3",
+      "lesson_id": "gene-therapy-3",
+      "front": "Clonal Shannon entropy & Hill D_1",
+      "back": "H = -sum(p_i ln p_i) and effective clone count D_1 = exp(H) <= M (equality for uniform clones).",
+      "objective_ids": [
+        "gene-therapy-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-3-card-4",
+      "lesson_id": "gene-therapy-3",
+      "front": "Two-sided MOI feasibility window",
+      "back": "Requiring F_trans >= 0.60 and VCN_pos <= 2.00 traps Poisson lambda inside [0.9163, 1.5936].",
+      "objective_ids": [
+        "gene-therapy-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-4-card-1",
+      "lesson_id": "gene-therapy-4",
+      "front": "Episomal mitotic dilution",
+      "back": "dE/dt = -(k_deg + mu)*E with mu = ln(2)/t_div; effective half-life t_{1/2,eff} = ln(2) / (k_deg + mu).",
+      "objective_ids": [
+        "gene-therapy-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-4-card-2",
+      "lesson_id": "gene-therapy-4",
+      "front": "Integrative template retention",
+      "back": "Integrated cassettes replicate with host S-phase chromosomes (zero mu dilution), decaying only at silencing rate k_sil.",
+      "objective_ids": [
+        "gene-therapy-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-4-card-3",
+      "lesson_id": "gene-therapy-4",
+      "front": "Quasi-steady-state protein scaling",
+      "back": "When gamma_m, gamma_p >> k_deg + mu, P(t) ~ (alpha_m * k_p / (gamma_m * gamma_p)) * E(t).",
+      "objective_ids": [
+        "gene-therapy-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-4-card-4",
+      "lesson_id": "gene-therapy-4",
+      "front": "Episomal AUC expression integral",
+      "back": "Total integrated protein-hours AUC = P_qss(0) / (k_deg + mu), inversely proportional to total template loss rate.",
+      "objective_ids": [
+        "gene-therapy-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-5-card-1",
+      "lesson_id": "gene-therapy-5",
+      "front": "Duplex hybridization free energy",
+      "back": "dG^o = dH^o - T*dS^o and K_D = exp(dG^o / RT); mismatch penalty ddG_mm shifts K_D by exp(ddG_mm / RT).",
+      "objective_ids": [
+        "gene-therapy-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-5-card-2",
+      "lesson_id": "gene-therapy-5",
+      "front": "Catalytic RISC cleavage rate",
+      "back": "In the unsaturated regime ([M] << K_m), Ago2-RISC adds pseudo-first-order decay k_cleave = k_cat * [E]_T / K_m.",
+      "objective_ids": [
+        "gene-therapy-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-5-card-3",
+      "lesson_id": "gene-therapy-5",
+      "front": "Steady-state RNAi knockdown",
+      "back": "M_ss / M_0 = gamma_m / (gamma_m + k_cleave); stable mRNAs (small gamma_m) knock down more deeply.",
+      "objective_ids": [
+        "gene-therapy-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-5-card-4",
+      "lesson_id": "gene-therapy-5",
+      "front": "Off-target seed sequestration",
+      "back": "Competing off-target transcripts inflate apparent K_m by (1 + [M_off]/K_m,off), blunting on-target cleavage.",
+      "objective_ids": [
+        "gene-therapy-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-6-card-1",
+      "lesson_id": "gene-therapy-6",
+      "front": "Ionizable lipid Henderson-Hasselbalch",
+      "back": "f_+(pH) = 1 / (1 + 10^(pH - pK_a)); pK_a ~ 6.4 stays mostly neutral at pH 7.4 and protonates at pH 5.5.",
+      "objective_ids": [
+        "gene-therapy-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-6-card-2",
+      "lesson_id": "gene-therapy-6",
+      "front": "N/P molar charge ratio",
+      "back": "N/P = n_amine / n_phosphate, with ssRNA phosphate moles n_P = m_RNA / (330 g/mol).",
+      "objective_ids": [
+        "gene-therapy-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-6-card-3",
+      "lesson_id": "gene-therapy-6",
+      "front": "Poisson LNP cargo loading",
+      "back": "For mean mu_cargo mRNA/particle, empty LNP fraction is exp(-mu_cargo) and loaded fraction is 1 - exp(-mu_cargo).",
+      "objective_ids": [
+        "gene-therapy-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-6-card-4",
+      "lesson_id": "gene-therapy-6",
+      "front": "Endosomal escape bottleneck",
+      "back": "eta_esc = k_esc / (k_esc + k_lys) and residence time tau_end = 1 / (k_esc + k_lys); k_lys typically dominates.",
+      "objective_ids": [
+        "gene-therapy-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-7-card-1",
+      "lesson_id": "gene-therapy-7",
+      "front": "Parallel PAM search scaling",
+      "back": "tau_search ~ N_PAM * tau_PAM / N_RNP scales inversely with active Cas9 RNP copy number.",
+      "objective_ids": [
+        "gene-therapy-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-7-card-2",
+      "lesson_id": "gene-therapy-7",
+      "front": "R-loop mismatch gating",
+      "back": "Seed mismatch barrier ddG_R-loop^ddagger suppresses cleavage rate by exp(-ddG_R-loop^ddagger / RT).",
+      "objective_ids": [
+        "gene-therapy-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-7-card-3",
+      "lesson_id": "gene-therapy-7",
+      "front": "DSB repair pathway competition",
+      "back": "f_HDR = k_HDR,eff / (k_NHEJ + k_MMEJ + k_HDR,eff), where k_HDR,eff = phi_S/G2 * p_donor * k_HDR,max.",
+      "objective_ids": [
+        "gene-therapy-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-7-card-4",
+      "lesson_id": "gene-therapy-7",
+      "front": "Cumulative edited alleles",
+      "back": "With irreversible cut resolution, total edited fraction at time T is 1 - exp(-k_cut * T).",
+      "objective_ids": [
+        "gene-therapy-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-8-card-1",
+      "lesson_id": "gene-therapy-8",
+      "front": "Base-editor bystander purity",
+      "back": "With independent bystander probabilities p_b across m sites, clean target editing is P_clean = p_t * (1 - p_b)^m.",
+      "objective_ids": [
+        "gene-therapy-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-8-card-2",
+      "lesson_id": "gene-therapy-8",
+      "front": "Prime-editing flap & MMR model",
+      "back": "eta_PE = eta_RT * (K_flap / (1 + K_flap)) * p_MMR; evading MMR raises p_MMR toward 1.",
+      "objective_ids": [
+        "gene-therapy-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-8-card-3",
+      "lesson_id": "gene-therapy-8",
+      "front": "CRISPRi Hill repression",
+      "back": "Y([R]) = beta_leak + alpha / (1 + ([R]/K_d)^n); basal leak bounds max fold repression at (alpha + beta_leak)/beta_leak.",
+      "objective_ids": [
+        "gene-therapy-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-8-card-4",
+      "lesson_id": "gene-therapy-8",
+      "front": "Ultrasensitive Hill exponent",
+      "back": "Increasing Hill coefficient n sharpens switching around K_d without changing asymptotic Y(0) or Y(inf).",
+      "objective_ids": [
+        "gene-therapy-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-9-card-1",
+      "lesson_id": "gene-therapy-9",
+      "front": "ddPCR Poisson inversion",
+      "back": "lambda_hat = -ln(N_neg / N_tot) copies/droplet; concentration C = lambda_hat / V_d.",
+      "objective_ids": [
+        "gene-therapy-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-9-card-2",
+      "lesson_id": "gene-therapy-9",
+      "front": "ddPCR U-shaped precision",
+      "back": "Var(lambda_hat) ~ (exp(lambda) - 1) / N_tot; precision degrades at both extreme dilution and saturation (lambda > 4).",
+      "objective_ids": [
+        "gene-therapy-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-9-card-3",
+      "lesson_id": "gene-therapy-9",
+      "front": "qPCR standard-curve efficiency",
+      "back": "E = 10^(-1/slope) - 1; 100% efficiency corresponds to slope = -1/log10(2) = -3.3219 cycles/decade.",
+      "objective_ids": [
+        "gene-therapy-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-9-card-4",
+      "lesson_id": "gene-therapy-9",
+      "front": "Naive 2^dCq efficiency bias",
+      "back": "Applying 2^dCq when true E < 1 inflates fold ratio by (2 / (1 + E))^dCq.",
+      "objective_ids": [
+        "gene-therapy-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-10-card-1",
+      "lesson_id": "gene-therapy-10",
+      "front": "AAV 60-mer capsid stoichiometry",
+      "back": "Canonical 1:1:10 VP1:VP2:VP3 ratio corresponds to ~5 VP1, 5 VP2, and 50 VP3 monomers (~3.74 MDa empty).",
+      "objective_ids": [
+        "gene-therapy-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-10-card-2",
+      "lesson_id": "gene-therapy-10",
+      "front": "Beer-Lambert UV full-capsid fraction",
+      "back": "f_full = (R_obs - R_E) / ((R_obs - R_E) + alpha*(R_F - R_obs)), avoiding naive linear overestimate when alpha > 1.",
+      "objective_ids": [
+        "gene-therapy-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-10-card-3",
+      "lesson_id": "gene-therapy-10",
+      "front": "Downstream cumulative recovery",
+      "back": "Overall genome recovery Y_tot = prod(Y_i); polishing enriches purity via (E/F)_out = (E/F)_in * (r_empty / r_full).",
+      "objective_ids": [
+        "gene-therapy-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-10-card-4",
+      "lesson_id": "gene-therapy-10",
+      "front": "Empty-capsid antigen multiplier",
+      "back": "At fixed genome dose C_vg, total capsid particles scale as C_vg / f_full.",
+      "objective_ids": [
+        "gene-therapy-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-11-card-1",
+      "lesson_id": "gene-therapy-11",
+      "front": "CpG-TLR9 Hill attenuation",
+      "back": "A_inn = C_CpG^n / (C_CpG^n + K_CpG^n); transcription scales as 1 - rho_max * A_inn.",
+      "objective_ids": [
+        "gene-therapy-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-11-card-2",
+      "lesson_id": "gene-therapy-11",
+      "front": "Langmuir NAb depletion curve",
+      "back": "Unbound vector fraction f_free(D) = D / (D + D_50), halving functional MOI at serum dilution D = D_50.",
+      "objective_ids": [
+        "gene-therapy-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-11-card-3",
+      "lesson_id": "gene-therapy-11",
+      "front": "Immune clearance half-life",
+      "back": "Cytolytic clearance dT/dt = -delta_immune * T collapses transduced cells with half-life ln(2)/delta_immune.",
+      "objective_ids": [
+        "gene-therapy-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-11-card-4",
+      "lesson_id": "gene-therapy-11",
+      "front": "Silencing vs. clearance diagnostic",
+      "back": "Promoter silencing drops transgene mRNA while preserving vector DNA; cytolytic clearance drops both together.",
+      "objective_ids": [
+        "gene-therapy-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-12-card-1",
+      "lesson_id": "gene-therapy-12",
+      "front": "Binomial NGS detection power",
+      "back": "P(X >= 1) = 1 - (1 - p_true)^n; 95% power requires n_min = ln(0.05) / ln(1 - p_true) ~ 3 / p_true.",
+      "objective_ids": [
+        "gene-therapy-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-12-card-2",
+      "lesson_id": "gene-therapy-12",
+      "front": "Rule-of-three zero-read bound",
+      "back": "Zero alt reads in n independent molecules gives 95% upper bound p_upper,95 = 1 - 0.05^(1/n) ~ 3 / n.",
+      "objective_ids": [
+        "gene-therapy-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-12-card-3",
+      "lesson_id": "gene-therapy-12",
+      "front": "UMI duplicate collapsing",
+      "back": "Independent molecules n_UMI = N_raw / c_dup; raw read counts falsely inflate two-proportion Z by sqrt(c_dup).",
+      "objective_ids": [
+        "gene-therapy-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-12-card-4",
+      "lesson_id": "gene-therapy-12",
+      "front": "Treated vs. mock Z-contrast",
+      "back": "When p_true ~ p_err, Z = (p_hat,t - p_hat,c) / sqrt(p_pool*(1-p_pool)*(1/n_t + 1/n_c)).",
+      "objective_ids": [
+        "gene-therapy-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-13-card-1",
+      "lesson_id": "gene-therapy-13",
+      "front": "Lab ddPCR vs. qPCR cross-check",
+      "back": "GT04 matches Poisson ddPCR (-ln(N_neg/N_tot)) while measured qPCR fold deviates 2.40x from (1+E)^dCq.",
+      "objective_ids": [
+        "gene-therapy-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-13-card-2",
+      "lesson_id": "gene-therapy-13",
+      "front": "Lab UV purity calculation",
+      "back": "Reconcile f_full from uv_a260 / uv_a280 using R_E = 0.600, R_F = 1.350, alpha = 1.250.",
+      "objective_ids": [
+        "gene-therapy-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-13-card-3",
+      "lesson_id": "gene-therapy-13",
+      "front": "Unrecorded NGS channel discipline",
+      "back": "GT05 has blank ngs_alt_reads (offtarget-channel-unrecorded); never impute missing channels as zero.",
+      "objective_ids": [
+        "gene-therapy-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-13-card-4",
+      "lesson_id": "gene-therapy-13",
+      "front": "Correlated sweep provenance",
+      "back": "lot-alpha-sweep (GT01-GT03) and lot-beta-sweep (GT04-GT06) share lot parameters and are non-independent.",
+      "objective_ids": [
+        "gene-therapy-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-14-card-1",
+      "lesson_id": "gene-therapy-14",
+      "front": "Coupled MOI sensitivity",
+      "back": "Changing MOI shifts F_trans and VCN_pos in the same direction, creating a bounded feasibility window.",
+      "objective_ids": [
+        "gene-therapy-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-14-card-2",
+      "lesson_id": "gene-therapy-14",
+      "front": "Decoupled regulatory compaction",
+      "back": "Replacing WPRE or poly(A) fixes f_pack > 1.0 without altering MOI, f_full, or NGS power.",
+      "objective_ids": [
+        "gene-therapy-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-14-card-3",
+      "lesson_id": "gene-therapy-14",
+      "front": "Decoupled purification & NGS levers",
+      "back": "Polishing empty rejection alters f_full only; increasing UMI depth N_reads raises P_det only.",
+      "objective_ids": [
+        "gene-therapy-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-14-card-4",
+      "lesson_id": "gene-therapy-14",
+      "front": "Multi-constraint screening logic",
+      "back": "Candidate feasibility requires satisfying packaging, transduction, VCN, purity, and NGS bounds jointly.",
+      "objective_ids": [
+        "gene-therapy-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-project-guide-card-1",
+      "lesson_id": "gene-therapy-project-guide",
+      "front": "Project packaging & MOI window",
+      "back": "Screen f_pack = L/4700 <= 1.000, F_trans >= 0.600, and VCN_pos <= 2.00 simultaneously.",
+      "objective_ids": [
+        "gene-therapy-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-project-guide-card-2",
+      "lesson_id": "gene-therapy-project-guide",
+      "front": "Project UV & NGS thresholds",
+      "back": "Require f_full >= 0.700, P_det,0.1% >= 0.950, and VAF <= 0.0020 across P_G1..P_G4.",
+      "objective_ids": [
+        "gene-therapy-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-project-guide-card-3",
+      "lesson_id": "gene-therapy-project-guide",
+      "front": "Rehearsal verification gate",
+      "back": "Confirm pipeline on R_VEC_1 (passes all) and R_VEC_2 (fails) before evaluating P_G1..P_G4.",
+      "objective_ids": [
+        "gene-therapy-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-project-guide-card-4",
+      "lesson_id": "gene-therapy-project-guide",
+      "front": "Project non-clinical scope",
+      "back": "Algebraic QC passing establishes synthetic model consistency only—never clinical, regulatory, or dosing readiness.",
+      "objective_ids": [
+        "gene-therapy-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-15-card-1",
+      "lesson_id": "gene-therapy-15",
+      "front": "End-to-end vector chain",
+      "back": "C_vg = f_full*C_tot -> lambda_eff = MOI*f_free*eta_trans -> F_trans -> Pop HDR = F_trans*f_HDR*(1-e^-k_cut*T).",
+      "objective_ids": [
+        "gene-therapy-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-15-card-2",
+      "lesson_id": "gene-therapy-15",
+      "front": "Dilute & saturation MOI limits",
+      "back": "As lambda -> 0, F_trans ~ lambda and VCN_pos -> 1; as lambda -> inf, F_trans -> 1 and VCN_pos ~ lambda.",
+      "objective_ids": [
+        "gene-therapy-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-15-card-3",
+      "lesson_id": "gene-therapy-15",
+      "front": "UV & antibody asymptotic limits",
+      "back": "R_obs -> R_E => f_full -> 0; D >> D_50 => f_free -> 1.",
+      "objective_ids": [
+        "gene-therapy-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-15-card-4",
+      "lesson_id": "gene-therapy-15",
+      "front": "Mean-field vs. Poisson nonlinearity",
+      "back": "Multiplying population averages omits nonlinear copy-number saturation across k = 0, 1, 2, ... cells.",
+      "objective_ids": [
+        "gene-therapy-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-16-card-1",
+      "lesson_id": "gene-therapy-16",
+      "front": "Bulk VCN degeneracy",
+      "back": "Identical bulk ddPCR lambda can arise from uniform Poisson cells or overdispersed multi-copy clusters.",
+      "objective_ids": [
+        "gene-therapy-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-16-card-2",
+      "lesson_id": "gene-therapy-16",
+      "front": "UV free-DNA confounding",
+      "back": "Co-eluting host DNA (R_DNA ~ 1.80) inflates A_260/A_280, mimicking higher full-capsid fraction f_full.",
+      "objective_ids": [
+        "gene-therapy-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-16-card-3",
+      "lesson_id": "gene-therapy-16",
+      "front": "qPCR slope vs. dCq confounding",
+      "back": "A larger dCq at low efficiency E can match a smaller dCq at E = 1.00 unless standard-curve slope is measured.",
+      "objective_ids": [
+        "gene-therapy-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "gene-therapy-16-card-4",
+      "lesson_id": "gene-therapy-16",
+      "front": "Orthogonal degeneracy-breaking probes",
+      "back": "Pair bulk ddPCR with F_trans or MOI titration; pair UV with nuclease treatment or AUC; track survival alongside editing.",
+      "objective_ids": [
+        "gene-therapy-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

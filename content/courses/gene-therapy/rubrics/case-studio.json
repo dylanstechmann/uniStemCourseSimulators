@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "gene-therapy",
+  "cases": [
+    {
+      "id": "gene-therapy:case",
+      "prompt": "A synthetic integrating-vector culture reports bulk ddPCR VCN = 1.50 copies/cell, and an un-nuclease-treated purified capsid aliquot measures UV A_260/A_280 = 1.200. Explain why neither scalar measurement uniquely identifies single-cell copy-number uniformity (Poisson vs Negative Binomial) or true full-capsid purity f_full, and propose two orthogonal analytical checks that break these degeneracies without making clinical or operational claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "gene-therapy-16-objective-1",
+        "gene-therapy-16-objective-2",
+        "gene-therapy-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "gene-therapy-case-criterion-1",
+          "criterion": "Explains that bulk ddPCR VCN = lambda is invariant across Poisson and overdispersed Negative Binomial distributions, requiring single-cell F_trans or MOI titration to resolve multi-copy clustering.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "gene-therapy-case-criterion-2",
+          "criterion": "Shows that trace unencapsidated host DNA inflates A_260/A_280 and proposes pre-lysis nuclease digestion or orthogonal sedimentation/mass-photometry (AUC) separation.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "gene-therapy-case-criterion-3",
+          "criterion": "Keeps conclusions bounded to synthetic mathematical model identifiability without clinical, human-dosing, wet-lab packaging, or regulatory approval claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "gene-therapy:project-m1-packaging",
+      "prompt": "Coupled vector-QC project milestone 1 (suggested week 13). Compute packaging fill ratio f_pack = L_cassette / 4700 and remaining bp headroom for candidates P_G1, P_G2, P_G3, and P_G4 in assessment-specs/vector-qc-candidates.csv and check f_pack <= 1.000 (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "gene-therapy-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I calculated f_pack = L_cassette / 4700 independently for all four project candidates without reusing rehearsal numbers.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I flagged P_G3 (5076 bp, f_pack = 1.080) as exceeding the 4700 bp capacity limit while P_G1, P_G2, and P_G4 satisfy f_pack <= 1.000.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the sharp-threshold packaging idealization neglecting sequence secondary-structure stalling.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "gene-therapy:project-m2-transduction-vcn",
+      "prompt": "Coupled vector-QC project milestone 2 (suggested week 13). Compute lambda_eff = MOI * eta_trans, transduced fraction F_trans = 1 - exp(-lambda_eff), and conditional VCN_pos = lambda_eff / F_trans for P_G1..P_G4 and check F_trans >= 0.600 and VCN_pos <= 2.00 (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "gene-therapy-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I computed lambda_eff, F_trans, and VCN_pos accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I verified that P_G1, P_G2, and P_G4 sit inside the Poisson window [0.9163, 1.5936], while P_G3 (lambda_eff = 2.340) fails VCN_pos <= 2.00 (2.589).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I documented the homogeneous Poisson susceptibility assumption.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "gene-therapy:project-m3-capsid-purity",
+      "prompt": "Coupled vector-QC project milestone 3 (suggested week 13). Compute Beer–Lambert UV full-capsid fraction f_full for P_G1..P_G4 and check margin above 0.700 (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "gene-therapy-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I applied the exact Beer–Lambert equation with alpha = 1.250 rather than naive linear interpolation.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified P_G2 (f_full = 0.5455) and P_G3 (f_full = 0.4510) as failing f_full >= 0.700, while P_G1 and P_G4 pass.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that UV A_260/A_280 deconvolution assumes zero free host-cell DNA contamination.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "gene-therapy:project-m4-ngs-selection",
+      "prompt": "Coupled vector-QC project milestone 4 (suggested week 14). Compute P_det,0.1% and off-target VAF for P_G1..P_G4, apply all thresholds jointly, and document every passing candidate and rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "gene-therapy-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed P_det,0.1% and off-target VAF accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_G1 and P_G4 as passing all checks, P_G2 as failing only full-capsid purity (0.5455 < 0.700), and P_G3 as failing packaging, VCN_pos, f_full, P_det, and VAF.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation pipeline on the separate rehearsal CSV (R_VEC_1, R_VEC_2) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "gene-therapy:project-m5-limits-scope",
+      "prompt": "Coupled vector-QC project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five screening equations, propose a non-operational analytical check for each, and separate algebraic screening from clinical translation, human dosing, viral packaging recipes, or FDA/EMA regulatory claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "gene-therapy-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., sharp bp capacity limit, Poisson homogeneity, interference-free UV A_260/A_280, zero NGS background error).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational analytical checks (e.g., single-cell F_trans flow check, nuclease digestion or AUC, UMI-collapsed mock controls).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated synthetic threshold screening from clinical trials, human dosing, GMP lot release, viral packaging recipes, and FDA/EMA approval claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}
