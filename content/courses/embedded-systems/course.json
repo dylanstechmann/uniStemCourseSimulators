@@ -1,0 +1,1703 @@
+{
+  "schema_version": "1.0",
+  "id": "embedded-systems",
+  "title": "Embedded Systems",
+  "description": "Quantitative first-principles embedded systems engineering connecting MMIO register maps and volatile semantics, PLL clock trees and timer/PWM resolution, NVIC interrupt latency and critical-section jitter, DMA bus offload and lock-free SPSC ring buffers, UART/SPI/I2C/CAN electrical and framing bounds, SAR ADC quantization and aperture jitter, fixed-point Q-format control timing, RTOS RMS/EDF/IPCP schedulability, windowed watchdogs/CRC/SECDED fault containment, low-power duty cycling, and end-to-end WCET/energy trade-offs across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Electrical and computer engineering",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Embedded Systems course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV timing/bus/ADC virtual lab, 1 optional coupled embedded-node audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "digital-electronics",
+      "programming",
+      "circuits-2"
+    ],
+    "recommended_course_ids": [],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Combinational and sequential digital logic, timing-safe finite-state machines, and binary/hexadecimal arithmetic",
+      "Imperative C-style programming, pointers, bitwise operations, and basic differential/algebraic modeling",
+      "Second-order RC/RLC circuit transients, frequency response, operational amplifiers, and impedance"
+    ],
+    "statement": "Recommended sequence: Digital Logic and Computer Interfaces; Programming and Numerical Methods; Electrical Circuits II. These project-planned dependencies do not establish any university admission, safety certification, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "embedded-systems-outcome-1",
+      "description": "Analyze microcontroller memory maps, natural alignment, volatile compiler barriers, atomic bit manipulation, PLL clock trees, and hardware timer/PWM resolution trade-offs.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "embedded-systems-outcome-2",
+      "description": "Quantify NVIC interrupt preemption latency, critical-section release jitter, DMA block offload efficiency, cache coherency maintenance, and lock-free SPSC ring-buffer invariants.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "embedded-systems-outcome-3",
+      "description": "Derive physical-layer and framing timing margins across UART asynchronous drift, SPI round-trip setup limits, I2C open-drain RC pull-up bounds, and CAN bit-timing/arbitration schedules.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "embedded-systems-outcome-4",
+      "description": "Evaluate SAR ADC quantization SNR, aperture-jitter ceilings, sample-and-hold RC settling, fixed-point Q-format scaling/guard bits, and sampled control-loop phase-margin erosion.",
+      "bloom": "apply"
+    },
+    {
+      "id": "embedded-systems-outcome-5",
+      "description": "Verify periodic RTOS task sets using Liu-Layland utilization, exact Response-Time Analysis, EDF demand bounds, Priority Inheritance/Ceiling blocking, fault-containment margins (WWDG, CRC, SECDED), and duty-cycled battery lifetimes.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "embedded-systems-outcome-6",
+      "description": "Reconcile synthetic firmware timing/bus/ADC traces and multi-constraint node feasibility models while preserving unrecorded blank channels, correlated-sweep provenance, and explicit non-certification boundaries.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "embedded-systems-1-objective-1",
+      "description": "Compute aligned MMIO aperture address ranges, 32-bit word offsets, and ABI struct padding bytes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "embedded-systems-1-objective-2",
+      "description": "Explain compiler reordering suppression via volatile versus hardware memory barriers and cache attributes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "embedded-systems-1-objective-3",
+      "description": "Apply bitfield masking and atomic BSRR writes to prevent read-modify-write concurrency hazards.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "embedded-systems-2-objective-1",
+      "description": "Compute PLL VCO, system, and timer clock frequencies from crystal references and integer dividers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "embedded-systems-2-objective-2",
+      "description": "Derive edge-aligned and center-aligned PWM frequencies, duty cycles, and bit-resolution ceilings.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "embedded-systems-2-objective-3",
+      "description": "Analyze input-capture +-1 tick quantization error and shadow-preload synchronization.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "embedded-systems-3-objective-1",
+      "description": "Evaluate NVIC stacking, tail-chaining, late-arrival cycle counts, and preemption versus sub-priority grouping.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "embedded-systems-3-objective-2",
+      "description": "Compute worst-case interrupt latency L_max and release jitter J_rel across masking and preemption terms.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "embedded-systems-3-objective-3",
+      "description": "Compare global PRIMASK critical sections against selective BASEPRI masking and NMI reentrancy limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "embedded-systems-4-objective-1",
+      "description": "Calculate DMA block-offload CPU utilization savings and ping-pong half-buffer processing deadlines.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "embedded-systems-4-objective-2",
+      "description": "Specify D-cache clean/invalidate operations and 32-byte line alignment rules for DMA RX and TX buffers.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "embedded-systems-4-objective-3",
+      "description": "Verify lock-free SPSC circular buffer index arithmetic and store-release memory barriers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "embedded-systems-5-objective-1",
+      "description": "Calculate UART framing efficiency, byte throughput, and stop-bit sample timing indices.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "embedded-systems-5-objective-2",
+      "description": "Compute actual baud rates and systematic percentage error for integer and fractional dividers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "embedded-systems-5-objective-3",
+      "description": "Evaluate worst-case cumulative oscillator drift tolerances across 8N1 and 8E1 frames.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "embedded-systems-6-objective-1",
+      "description": "Compute maximum push-pull SPI clock frequency from round-trip propagation, t_co, setup, and skew budgets.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "embedded-systems-6-objective-2",
+      "description": "Derive the valid I2C pull-up window [R_p,min, R_p,max] from V_OL/I_OL sink limits and 0.8473*R_p*C_bus rise time.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "embedded-systems-6-objective-3",
+      "description": "Compare push-pull SPI versus wired-AND I2C framing overhead and capacitive bus collapse.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "embedded-systems-7-objective-1",
+      "description": "Configure CAN time-quantum segments (Sync, Prop, PS1, PS2) and compute sample point percentages.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "embedded-systems-7-objective-2",
+      "description": "Evaluate ISO 11898 relative oscillator tolerance ceilings from SJW and phase-segment margins.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "embedded-systems-7-objective-3",
+      "description": "Determine worst-case CAN 2.0A bit-stuffed frame lengths and non-destructive arbitration blocking bounds.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "embedded-systems-8-objective-1",
+      "description": "Compute ideal ADC LSB size, quantization SNR, and Effective Number of Bits (ENOB) from SINAD.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "embedded-systems-8-objective-2",
+      "description": "Evaluate aperture-jitter SNR ceilings and sample-and-hold RC settling times for 1/2 LSB accuracy.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "embedded-systems-8-objective-3",
+      "description": "Analyze Nyquist aliasing frequencies and DAC zero-order hold sinc attenuation and group delay.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "embedded-systems-9-objective-1",
+      "description": "Convert real values to signed Qm.n representations and determine representable range and resolution.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "embedded-systems-9-objective-2",
+      "description": "Calculate MAC accumulator guard-bit growth and prevent overflow or wrap-around sign inversion.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "embedded-systems-9-objective-3",
+      "description": "Quantify digital control-loop phase-margin erosion from compute delay and ZOH sample period.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "embedded-systems-10-objective-1",
+      "description": "Evaluate processor utilization against Liu-Layland sufficient bounds and recognize harmonic or inconclusive regimes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "embedded-systems-10-objective-2",
+      "description": "Compute exact worst-case task response times via the Critical Instant fixed-point RTA recurrence.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "embedded-systems-10-objective-3",
+      "description": "Determine valid cyclic-executive major cycles (hyperperiods) and minor frame deadline bounds.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "embedded-systems-11-objective-1",
+      "description": "Compare EDF implicit-deadline utilization (U <= 1) against constrained-deadline processor demand h(L).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "embedded-systems-11-objective-2",
+      "description": "Compute single-blocking bounds B_i under Immediate Priority Ceiling Protocol and include them in RTA.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "embedded-systems-11-objective-3",
+      "description": "Distinguish Priority Inheritance chained blocking, IPCP deadlock freedom, and MSP/PSP stack isolation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "embedded-systems-12-objective-1",
+      "description": "Compute windowed watchdog refresh intervals across worst-case independent RC oscillator corners.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "embedded-systems-12-objective-2",
+      "description": "Evaluate CRC burst-error coverage, odd-weight detection via (x+1), and asymptotic residual miss rates.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "embedded-systems-12-objective-3",
+      "description": "Size Hamming SEC and SECDED ECC check-bit counts using 2^r >= k + r + 1.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "embedded-systems-13-objective-1",
+      "description": "Recompute edge-aligned PWM frequencies from timer clock, prescaler, and auto-reload counts across trace logs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "embedded-systems-13-objective-2",
+      "description": "Verify additive NVIC latency sums against logged worst-case latency and isolate timing anomalies.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "embedded-systems-13-objective-3",
+      "description": "Reconcile I2C rise times and ADC jitter SNR while preserving unrecorded blanks and correlated sweep provenance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "embedded-systems-14-objective-1",
+      "description": "Compute time-averaged duty-cycled current including wake-up charge bursts and derated battery lifetimes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "embedded-systems-14-objective-2",
+      "description": "Determine sleep-entry break-even intervals from wake energy overhead and idle-versus-sleep power savings.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "embedded-systems-14-objective-3",
+      "description": "Compare race-to-sleep static overhead reduction against quadratic V_DD^2 DVFS energy scaling.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "embedded-systems-project-guide-objective-1",
+      "description": "Verify 3-task RMS utilization and worst-case interrupt latency bounds on rehearsal and candidate embedded nodes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "embedded-systems-project-guide-objective-2",
+      "description": "Evaluate coupled I2C rise-time, ADC jitter SNR, and duty-cycled current inequalities across project candidates.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "embedded-systems-project-guide-objective-3",
+      "description": "Document simplifying model assumptions and distinguish algebraic feasibility from safety certification.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "embedded-systems-15-objective-1",
+      "description": "Synthesize end-to-end sensor-to-actuator loop latency across IRQ, bus, RTOS RTA, and PWM stages.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "embedded-systems-15-objective-2",
+      "description": "Analyze cross-domain trade-offs linking pull-up sizing, DMA bus contention, control sample rate, and power.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "embedded-systems-15-objective-3",
+      "description": "Verify dimensional consistency across electrical, timing, and energy engineering equations.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "embedded-systems-16-objective-1",
+      "description": "Identify scalar product and additive timing degeneracies in I2C rise-time and interrupt-latency measurements.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "embedded-systems-16-objective-2",
+      "description": "Propose orthogonal electrical and frequency-sweep probes to isolate R_p/C_bus, jitter, and DMA stalls.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "embedded-systems-16-objective-3",
+      "description": "Separate synthetic model identifiability from ISO 26262, DO-178C, medical regulatory, or EMC certification claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "embedded-systems-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Week 1: MMIO Memory Maps, volatile Semantics & Bitwise Control",
+        "lesson_ids": [
+          "embedded-systems-1"
+        ],
+        "assessment_ids": [
+          "embedded-systems-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Week 2: Clock Trees, PLL Synthesis & Hardware Timer/PWM Resolution",
+        "lesson_ids": [
+          "embedded-systems-2"
+        ],
+        "assessment_ids": [
+          "embedded-systems-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Week 3: NVIC Interrupt Preemption Latency, Tail-Chaining & Critical Sections",
+        "lesson_ids": [
+          "embedded-systems-3"
+        ],
+        "assessment_ids": [
+          "embedded-systems-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Week 4: DMA Transfers, Bus Contention, Cache Coherency & SPSC Ring Buffers",
+        "lesson_ids": [
+          "embedded-systems-4"
+        ],
+        "assessment_ids": [
+          "embedded-systems-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Week 5: Asynchronous UART Framing, Baud-Rate Dividers & Clock Drift",
+        "lesson_ids": [
+          "embedded-systems-5"
+        ],
+        "assessment_ids": [
+          "embedded-systems-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Week 6: Synchronous SPI Timing Margins & I2C Open-Drain Pull-Up Sizing",
+        "lesson_ids": [
+          "embedded-systems-6"
+        ],
+        "assessment_ids": [
+          "embedded-systems-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Week 7: CAN Bit Timing, Bit-Stuffing Overhead & Non-Destructive Arbitration",
+        "lesson_ids": [
+          "embedded-systems-7"
+        ],
+        "assessment_ids": [
+          "embedded-systems-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Week 8: SAR ADC Quantization, Aperture Jitter, Settling & DAC Reconstruction",
+        "lesson_ids": [
+          "embedded-systems-8"
+        ],
+        "assessment_ids": [
+          "embedded-systems-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Week 9: Fixed-Point Q-Format Arithmetic, MAC Guard Bits & Control Loop Delay",
+        "lesson_ids": [
+          "embedded-systems-9"
+        ],
+        "assessment_ids": [
+          "embedded-systems-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Week 10: RTOS Cyclic Executives, Rate Monotonic Bounds & Exact RTA",
+        "lesson_ids": [
+          "embedded-systems-10"
+        ],
+        "assessment_ids": [
+          "embedded-systems-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Week 11: EDF Schedulability, Priority Inheritance/Ceiling & Stack Sizing",
+        "lesson_ids": [
+          "embedded-systems-11"
+        ],
+        "assessment_ids": [
+          "embedded-systems-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Week 12: Fault Containment (Watchdogs, CRC, ECC) & Synthetic Firmware Trace Lab",
+        "lesson_ids": [
+          "embedded-systems-12",
+          "embedded-systems-13"
+        ],
+        "assessment_ids": [
+          "embedded-systems-12-practice",
+          "embedded-systems-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Week 13: Low-Power Duty Cycling & Coupled Embedded Node Audit Project Guide",
+        "lesson_ids": [
+          "embedded-systems-14",
+          "embedded-systems-project-guide"
+        ],
+        "assessment_ids": [
+          "embedded-systems-14-practice",
+          "embedded-systems-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Week 14: Cumulative WCET/Energy Synthesis, Model Identifiability & Case Studio",
+        "lesson_ids": [
+          "embedded-systems-15",
+          "embedded-systems-16"
+        ],
+        "assessment_ids": [
+          "embedded-systems-15-practice",
+          "embedded-systems-16-practice",
+          "embedded-systems-integrative-project",
+          "embedded-systems-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Total and weekly learner workload remain unmeasured (null); this 14-week schedule is an unreviewed formative planning structure."
+  },
+  "modules": [
+    {
+      "id": "embedded-systems-module-1",
+      "title": "Microcontroller Memory Maps, MMIO Registers, volatile Semantics & Bitwise Control",
+      "source_ids": [
+        "embedded-systems-ref-mit-ocw-6-004",
+        "embedded-systems-ref-riscv-unpriv"
+      ],
+      "lessons": [
+        {
+          "id": "embedded-systems-1",
+          "title": "Microcontroller Memory Maps, MMIO Registers, volatile Semantics & Bitwise Control",
+          "reading": "modules/01-mmio-volatile-bitfields.md",
+          "objectives": [
+            "embedded-systems-1-objective-1",
+            "embedded-systems-1-objective-2",
+            "embedded-systems-1-objective-3"
+          ],
+          "worked_example": "A synthetic 4 KiB peripheral bank at base 0x40014000 ends at 0x40014FFF. Updating bits [7:4] of CTRL (initially 0x00001A34) to 9 yields (0x00001A34 & ~0x000000F0) | (9u << 4) = 0x00001A94, while writing (1u << 11) | (1u << 19) = 0x00080800 to BSRR atomically sets pin 11 and resets pin 3 without an ISR read-modify-write race.",
+          "question_ids": [
+            "embedded-systems-1:mmio-word-offset",
+            "embedded-systems-1:struct-sizeof",
+            "embedded-systems-1:bitfield-bsrr-table",
+            "embedded-systems-1:volatile-mmio-select",
+            "embedded-systems-1:aperture-end-addr",
+            "embedded-systems-1:cache-mmio-hazard"
+          ],
+          "card_ids": [
+            "embedded-systems-1-card-1",
+            "embedded-systems-1-card-2",
+            "embedded-systems-1-card-3",
+            "embedded-systems-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embedded-systems-module-2",
+      "title": "Clock Trees, PLL Multiplication, Prescalers & Hardware Timer/PWM Resolution",
+      "source_ids": [
+        "embedded-systems-ref-mit-ocw-2-737",
+        "embedded-systems-ref-libretexts-digital"
+      ],
+      "lessons": [
+        {
+          "id": "embedded-systems-2",
+          "title": "Clock Trees, PLL Multiplication, Prescalers & Hardware Timer/PWM Resolution",
+          "reading": "modules/02-clock-trees-timers-pwm.md",
+          "objectives": [
+            "embedded-systems-2-objective-1",
+            "embedded-systems-2-objective-2",
+            "embedded-systems-2-objective-3"
+          ],
+          "worked_example": "An 8.00 MHz crystal feeding a PLL with M_div = 4, N_mul = 96, and P_div = 2 produces f_tim = 96.0 MHz. Setting PSC = 0 and ARR = 4799 delivers exact 20.0 kHz edge-aligned PWM (96e6 / 4800) with log2(4800) = 12.23 bits of duty resolution, and CCR = 1800 yields an exact 37.50% duty cycle.",
+          "question_ids": [
+            "embedded-systems-2:pll-timer-pwm-arr",
+            "embedded-systems-2:pwm-max-freq-11bit",
+            "embedded-systems-2:timer-config-table",
+            "embedded-systems-2:timer-pwm-select",
+            "embedded-systems-2:overflow-16bit",
+            "embedded-systems-2:pfd-window"
+          ],
+          "card_ids": [
+            "embedded-systems-2-card-1",
+            "embedded-systems-2-card-2",
+            "embedded-systems-2-card-3",
+            "embedded-systems-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embedded-systems-module-3",
+      "title": "Interrupt Controllers (NVIC), Preemption Latency, Tail-Chaining & Critical Sections",
+      "source_ids": [
+        "embedded-systems-ref-mit-ocw-6-004",
+        "embedded-systems-ref-freertos-kernel"
+      ],
+      "lessons": [
+        {
+          "id": "embedded-systems-3",
+          "title": "Interrupt Controllers (NVIC), Preemption Latency, Tail-Chaining & Critical Sections",
+          "reading": "modules/03-nvic-interrupt-latency-critical-sections.md",
+          "objectives": [
+            "embedded-systems-3-objective-1",
+            "embedded-systems-3-objective-2",
+            "embedded-systems-3-objective-3"
+          ],
+          "worked_example": "On a 64 MHz Cortex-M MCU, a priority-1 ISR (12 stacking cycles = 0.1875 us) with 4 bus-stall cycles, 180 cycles of priority-0 interference, and a 640-cycle PRIMASK critical section suffers L_max = (640 + 4 + 180 + 12) / 64 = 13.0625 us and jitter J_rel = 12.875 us; switching to BASEPRI >= 2 removes the 10.00 us mask.",
+          "question_ids": [
+            "embedded-systems-3:nvic-worst-latency",
+            "embedded-systems-3:nvic-release-jitter",
+            "embedded-systems-3:tail-chain-table",
+            "embedded-systems-3:nvic-critical-select",
+            "embedded-systems-3:late-arrival",
+            "embedded-systems-3:nmi-hazard"
+          ],
+          "card_ids": [
+            "embedded-systems-3-card-1",
+            "embedded-systems-3-card-2",
+            "embedded-systems-3-card-3",
+            "embedded-systems-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embedded-systems-module-4",
+      "title": "DMA Transfers, Bus Contention, Cache Coherency & Lock-Free Ring Buffers",
+      "source_ids": [
+        "embedded-systems-ref-mit-ocw-6-172",
+        "embedded-systems-ref-riscv-unpriv"
+      ],
+      "lessons": [
+        {
+          "id": "embedded-systems-4",
+          "title": "DMA Transfers, Bus Contention, Cache Coherency & Lock-Free Ring Buffers",
+          "reading": "modules/04-dma-coherency-ring-buffers.md",
+          "objectives": [
+            "embedded-systems-4-objective-1",
+            "embedded-systems-4-objective-2",
+            "embedded-systems-4-objective-3"
+          ],
+          "worked_example": "Offloading a 1.00 MSPS 16-bit ADC (0.85 us per-sample ISR = 85% CPU) onto circular ping-pong DMA with half-buffer B = 256 samples (1.70 us half-transfer ISR) cuts interrupt rate to 3906.25 Hz and CPU load to 0.664% (128x offload), leaving a 256.0 us half-buffer processing deadline across 16 aligned 32-byte cache lines.",
+          "question_ids": [
+            "embedded-systems-4:dma-offload-cpu",
+            "embedded-systems-4:ping-pong-deadline",
+            "embedded-systems-4:spsc-cache-table",
+            "embedded-systems-4:dma-spsc-select",
+            "embedded-systems-4:false-sharing-dma",
+            "embedded-systems-4:dma-bus-fraction"
+          ],
+          "card_ids": [
+            "embedded-systems-4-card-1",
+            "embedded-systems-4-card-2",
+            "embedded-systems-4-card-3",
+            "embedded-systems-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embedded-systems-module-5",
+      "title": "Asynchronous Serial Communication: UART Framing, Baud-Rate Tolerance & Clock Drift",
+      "source_ids": [
+        "embedded-systems-ref-mit-ocw-2-737",
+        "embedded-systems-ref-libretexts-digital"
+      ],
+      "lessons": [
+        {
+          "id": "embedded-systems-5",
+          "title": "Asynchronous Serial Communication: UART Framing, Baud-Rate Tolerance & Clock Drift",
+          "reading": "modules/05-uart-framing-baud-drift.md",
+          "objectives": [
+            "embedded-systems-5-objective-1",
+            "embedded-systems-5-objective-2",
+            "embedded-systems-5-objective-3"
+          ],
+          "worked_example": "Driving 115,200 bps from a 16.00 MHz RC clock (+-1.80% drift) via 16x integer divider DIV = 9 produces 111,111.1 bps (-3.549% systematic error), pushing combined 8N1 drift to 5.354% > 4.605% limit. Enabling fractional divider 8.6875 cuts systematic error to +0.080% and total drift to 1.885%.",
+          "question_ids": [
+            "embedded-systems-5:uart-divider-error",
+            "embedded-systems-5:uart-drift-ceiling",
+            "embedded-systems-5:uart-framing-table",
+            "embedded-systems-5:uart-drift-select",
+            "embedded-systems-5:uart-oversample-cost",
+            "embedded-systems-5:uart-framing-error"
+          ],
+          "card_ids": [
+            "embedded-systems-5-card-1",
+            "embedded-systems-5-card-2",
+            "embedded-systems-5-card-3",
+            "embedded-systems-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embedded-systems-module-6",
+      "title": "Synchronous & Wired-AND Buses: SPI Timing Margins and I2C Open-Drain Pull-Ups",
+      "source_ids": [
+        "embedded-systems-ref-ti-i2c-pullup",
+        "embedded-systems-ref-mit-ocw-2-737"
+      ],
+      "lessons": [
+        {
+          "id": "embedded-systems-6",
+          "title": "Synchronous & Wired-AND Buses: SPI Timing Margins and I2C Open-Drain Pull-Ups",
+          "reading": "modules/06-spi-timing-i2c-pullups.md",
+          "objectives": [
+            "embedded-systems-6-objective-1",
+            "embedded-systems-6-objective-2",
+            "embedded-systems-6-objective-3"
+          ],
+          "worked_example": "With t_prop = 1.5 ns, t_co,slave = 14.0 ns, t_su,master = 4.0 ns, and t_skew = 1.0 ns, half-cycle SPI requires T_sclk/2 >= 22.0 ns, capping SCLK at 22.73 MHz. Separately, a 3.30 V Fast-Mode I2C bus (C_bus = 150 pF, I_OL,max = 3.0 mA, V_OL = 0.40 V) constrains R_p to [966.7, 2360.4] ohms.",
+          "question_ids": [
+            "embedded-systems-6:spi-max-sclk",
+            "embedded-systems-6:i2c-rp-max",
+            "embedded-systems-6:i2c-window-table",
+            "embedded-systems-6:spi-i2c-select",
+            "embedded-systems-6:i2c-08473-origin",
+            "embedded-systems-6:spi-mode-mismatch"
+          ],
+          "card_ids": [
+            "embedded-systems-6-card-1",
+            "embedded-systems-6-card-2",
+            "embedded-systems-6-card-3",
+            "embedded-systems-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embedded-systems-module-7",
+      "title": "Real-Time Field Buses: CAN Bit Timing, Bit-Stuffing Overhead & Non-Destructive Arbitration",
+      "source_ids": [
+        "embedded-systems-ref-ti-can-intro",
+        "embedded-systems-ref-mit-ocw-6-033"
+      ],
+      "lessons": [
+        {
+          "id": "embedded-systems-7",
+          "title": "Real-Time Field Buses: CAN Bit Timing, Bit-Stuffing Overhead & Non-Destructive Arbitration",
+          "reading": "modules/07-can-bit-timing-arbitration.md",
+          "objectives": [
+            "embedded-systems-7-objective-1",
+            "embedded-systems-7-objective-2",
+            "embedded-systems-7-objective-3"
+          ],
+          "worked_example": "Partitioning a 500 kbps CAN bit (40 MHz / 5 -> t_q = 125 ns) into 16 Tq (Sync=1, Prop=4, PS1=8, PS2=3, SJW=2) places the sample point at 81.25% and caps relative oscillator drift at min(2/320, 3/410) = 0.625%; an 8-byte CAN 2.0A frame spans up to 135 bits (270.0 us) with worst-case bit stuffing.",
+          "question_ids": [
+            "embedded-systems-7:can-sample-point",
+            "embedded-systems-7:can-osc-tol",
+            "embedded-systems-7:can-stuffing-table",
+            "embedded-systems-7:can-protocol-select",
+            "embedded-systems-7:can-brp",
+            "embedded-systems-7:can-blocking-term"
+          ],
+          "card_ids": [
+            "embedded-systems-7-card-1",
+            "embedded-systems-7-card-2",
+            "embedded-systems-7-card-3",
+            "embedded-systems-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embedded-systems-module-8",
+      "title": "Mixed-Signal Front Ends: SAR ADC Quantization, Aperture Jitter, ENOB & DAC Reconstruction",
+      "source_ids": [
+        "embedded-systems-ref-adi-adc-dac",
+        "embedded-systems-ref-mit-ocw-2-737"
+      ],
+      "lessons": [
+        {
+          "id": "embedded-systems-8",
+          "title": "Mixed-Signal Front Ends: SAR ADC Quantization, Aperture Jitter, ENOB & DAC Reconstruction",
+          "reading": "modules/08-adc-quantization-aperture-jitter.md",
+          "objectives": [
+            "embedded-systems-8-objective-1",
+            "embedded-systems-8-objective-2",
+            "embedded-systems-8-objective-3"
+          ],
+          "worked_example": "A 12-bit SAR ADC (SNR_ideal = 74.01 dB) sampling a 25.0 kHz tone with t_j = 5.00 ns hits an aperture-jitter ceiling of SNR_jitter = -20*log10(2*pi*25e3*5e-9) = 62.10 dB (ENOB = 10.02 bits), while R_src = 4.5 kOhm, R_sw = 500 ohm, and C_sh = 12 pF require t_acq,min = 60.0 ns * 13*ln(2) = 540.7 ns.",
+          "question_ids": [
+            "embedded-systems-8:adc-jitter-snr",
+            "embedded-systems-8:adc-acq-settling",
+            "embedded-systems-8:adc-enob-table",
+            "embedded-systems-8:adc-mixed-select",
+            "embedded-systems-8:antialias-nyquist",
+            "embedded-systems-8:zoh-sinc-null"
+          ],
+          "card_ids": [
+            "embedded-systems-8-card-1",
+            "embedded-systems-8-card-2",
+            "embedded-systems-8-card-3",
+            "embedded-systems-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embedded-systems-module-9",
+      "title": "Fixed-Point Arithmetic, Q-Format Scaling, Saturation & Digital Control Loop Timing",
+      "source_ids": [
+        "embedded-systems-ref-mit-ocw-2-737",
+        "embedded-systems-ref-mit-ocw-6-172"
+      ],
+      "lessons": [
+        {
+          "id": "embedded-systems-9",
+          "title": "Fixed-Point Arithmetic, Q-Format Scaling, Saturation & Digital Control Loop Timing",
+          "reading": "modules/09-fixed-point-q-format-control.md",
+          "objectives": [
+            "embedded-systems-9-objective-1",
+            "embedded-systems-9-objective-2",
+            "embedded-systems-9-objective-3"
+          ],
+          "worked_example": "Signed 16-bit Q3.12 spans [-8.0, 7.999756] with step 2^-12 = 2.4414e-4 (+2.625 encodes as 10,752). A 32-tap MAC requires 5 extra guard bits (36 total bits, exceeding int32_t), and running at f_s = 10.0 kHz with T_d = 15.0 us at crossover f_c = 400 Hz costs 360 * 400 * 65 us = 9.36 deg of phase margin.",
+          "question_ids": [
+            "embedded-systems-9:q-phase-margin",
+            "embedded-systems-9:q411-encode",
+            "embedded-systems-9:q-mac-table",
+            "embedded-systems-9:q-format-select",
+            "embedded-systems-9:q-step-precision",
+            "embedded-systems-9:control-compute-delay"
+          ],
+          "card_ids": [
+            "embedded-systems-9-card-1",
+            "embedded-systems-9-card-2",
+            "embedded-systems-9-card-3",
+            "embedded-systems-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embedded-systems-module-10",
+      "title": "Real-Time Scheduling I: Cyclic Executives, Rate Monotonic (RMS) & Response-Time Analysis",
+      "source_ids": [
+        "embedded-systems-ref-freertos-kernel",
+        "embedded-systems-ref-mit-ocw-6-033"
+      ],
+      "lessons": [
+        {
+          "id": "embedded-systems-10",
+          "title": "Real-Time Scheduling I: Cyclic Executives, Rate Monotonic (RMS) & Response-Time Analysis",
+          "reading": "modules/10-rtos-rms-response-time.md",
+          "objectives": [
+            "embedded-systems-10-objective-1",
+            "embedded-systems-10-objective-2",
+            "embedded-systems-10-objective-3"
+          ],
+          "worked_example": "Three RMS tasks (0.60/2.00, 1.20/5.00, 2.60/10.00 ms) sum to U = 0.8000 > U_LL(3) = 0.7798, leaving the Liu-Layland test inconclusive. Exact fixed-point RTA iterates R_3 from 2.60 -> 5.00 -> 5.60 -> 6.80 -> 7.40 ms <= 10.0 ms, proving schedulability.",
+          "question_ids": [
+            "embedded-systems-10:rms-rta-task3",
+            "embedded-systems-10:liu-layland-4",
+            "embedded-systems-10:rms-audit-table",
+            "embedded-systems-10:rms-rta-select",
+            "embedded-systems-10:cyclic-hyperperiod",
+            "embedded-systems-10:rms-priority-rule"
+          ],
+          "card_ids": [
+            "embedded-systems-10-card-1",
+            "embedded-systems-10-card-2",
+            "embedded-systems-10-card-3",
+            "embedded-systems-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embedded-systems-module-11",
+      "title": "Real-Time Scheduling II: EDF Schedulability, Sporadic Servers & Priority Inheritance/Ceiling",
+      "source_ids": [
+        "embedded-systems-ref-freertos-kernel",
+        "embedded-systems-ref-mit-ocw-6-033"
+      ],
+      "lessons": [
+        {
+          "id": "embedded-systems-11",
+          "title": "Real-Time Scheduling II: EDF Schedulability, Sporadic Servers & Priority Inheritance/Ceiling",
+          "reading": "modules/11-rtos-edf-priority-inheritance.md",
+          "objectives": [
+            "embedded-systems-11-objective-1",
+            "embedded-systems-11-objective-2",
+            "embedded-systems-11-objective-3"
+          ],
+          "worked_example": "Under IPCP with tau_1 (4 ms, 0.80 ms, M_A), tau_2 (8 ms, 1.80 ms, M_B), and tau_3 (20 ms, 4.0 ms, locking M_A for 0.45 ms and M_B for 0.60 ms), tau_2 suffers single-blocking bound B_2 = max(0.45, 0.60) = 0.60 ms, converging to R_2 = 3.20 ms <= 8.0 ms.",
+          "question_ids": [
+            "embedded-systems-11:ipcp-rta-task2",
+            "embedded-systems-11:edf-demand-bound",
+            "embedded-systems-11:edf-stack-table",
+            "embedded-systems-11:edf-ipcp-select",
+            "embedded-systems-11:unbounded-inversion",
+            "embedded-systems-11:edf-overload"
+          ],
+          "card_ids": [
+            "embedded-systems-11-card-1",
+            "embedded-systems-11-card-2",
+            "embedded-systems-11-card-3",
+            "embedded-systems-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embedded-systems-module-12",
+      "title": "Fault Containment: Windowed Watchdogs, CRC Error Detection & Memory Parity/ECC",
+      "source_ids": [
+        "embedded-systems-ref-mit-ocw-6-033",
+        "embedded-systems-ref-libretexts-digital"
+      ],
+      "lessons": [
+        {
+          "id": "embedded-systems-12",
+          "title": "Fault Containment: Windowed Watchdogs, CRC Error Detection & Memory Parity/ECC",
+          "reading": "modules/12-watchdogs-crc-fault-containment.md",
+          "objectives": [
+            "embedded-systems-12-objective-1",
+            "embedded-systems-12-objective-2",
+            "embedded-systems-12-objective-3"
+          ],
+          "worked_example": "A 32.0 kHz +-25% independent RC windowed watchdog (N_open = 600, N_close = 2400) sets earliest kick t_open,max = 600 / 24,000 = 25.00 ms and latest deadline t_close,min = 2400 / 40,000 = 60.00 ms. Protecting a 16-bit word with SECDED ECC (2^5 >= 16 + 5 + 1) requires 5 Hamming + 1 overall parity = 6 check bits.",
+          "question_ids": [
+            "embedded-systems-12:wwdg-window-bounds",
+            "embedded-systems-12:secded-check-bits",
+            "embedded-systems-12:fault-containment-table",
+            "embedded-systems-12:fault-select",
+            "embedded-systems-12:wwdg-kick-margin",
+            "embedded-systems-12:crc-length-limit"
+          ],
+          "card_ids": [
+            "embedded-systems-12-card-1",
+            "embedded-systems-12-card-2",
+            "embedded-systems-12-card-3",
+            "embedded-systems-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embedded-systems-module-13",
+      "title": "Virtual Lab: Synthetic Firmware Timing, Bus Framing & ADC Trace Reconciliation",
+      "source_ids": [
+        "embedded-systems-ref-ti-i2c-pullup",
+        "embedded-systems-ref-adi-adc-dac"
+      ],
+      "lessons": [
+        {
+          "id": "embedded-systems-13",
+          "title": "Virtual Lab: Synthetic Firmware Timing, Bus Framing & ADC Trace Reconciliation",
+          "reading": "labs/embedded-firmware-traces-lab.md",
+          "objectives": [
+            "embedded-systems-13-objective-1",
+            "embedded-systems-13-objective-2",
+            "embedded-systems-13-objective-3"
+          ],
+          "worked_example": "Reconciling record ES01 in embedded-firmware-traces.csv confirms f_pwm = 48 MHz / (48 * 1000) = 1000.0 Hz, additive latency 1.20 + 4.50 + 8.00 = 13.70 us, I2C rise time 0.8473 * 2200 * 120 pF = 0.22369 us, and ADC jitter SNR = 70.057 dB, while ES04 reveals a +8.70 us unmodeled stall and ES05 preserves a blank ADC channel.",
+          "question_ids": [
+            "embedded-systems-13:es02-i2c-tr",
+            "embedded-systems-13:es06-jitter-snr",
+            "embedded-systems-13:lab-reconciliation",
+            "embedded-systems-13:lab-provenance-select",
+            "embedded-systems-13:es05-blank-rule",
+            "embedded-systems-13:es03-pwm-check"
+          ],
+          "card_ids": [
+            "embedded-systems-13-card-1",
+            "embedded-systems-13-card-2",
+            "embedded-systems-13-card-3",
+            "embedded-systems-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embedded-systems-module-14",
+      "title": "Low-Power Duty Cycling, Sleep State Transitions & Battery Lifetime Budgets",
+      "source_ids": [
+        "embedded-systems-ref-mit-ocw-6-004",
+        "embedded-systems-ref-mit-ocw-2-737"
+      ],
+      "lessons": [
+        {
+          "id": "embedded-systems-14",
+          "title": "Low-Power Duty Cycling, Sleep State Transitions & Battery Lifetime Budgets",
+          "reading": "modules/13-low-power-duty-cycling-energy.md",
+          "objectives": [
+            "embedded-systems-14-objective-1",
+            "embedded-systems-14-objective-2",
+            "embedded-systems-14-objective-3"
+          ],
+          "worked_example": "A 3.30 V node on a 2400 mAh cell derated to 85% (2040 mAh) waking every 10.0 s for 25 ms at 18.0 mA plus 0.050 mA*s wake burst and 4.0 uA sleep draws I_avg = 0.05399 mA (37,786 h runtime), with sleep break-even time t_be = 165 uJ / (6.60 mW - 13.2 uW) = 25.05 ms.",
+          "question_ids": [
+            "embedded-systems-14:duty-cycle-iavg",
+            "embedded-systems-14:sleep-breakeven",
+            "embedded-systems-14:battery-dvfs-table",
+            "embedded-systems-14:power-select",
+            "embedded-systems-14:esr-brownout",
+            "embedded-systems-14:static-leakage-race"
+          ],
+          "card_ids": [
+            "embedded-systems-14-card-1",
+            "embedded-systems-14-card-2",
+            "embedded-systems-14-card-3",
+            "embedded-systems-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embedded-systems-module-15",
+      "title": "Coupled Embedded Node Timing, Power & Reliability Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "embedded-systems-ref-freertos-kernel",
+        "embedded-systems-ref-ti-i2c-pullup"
+      ],
+      "lessons": [
+        {
+          "id": "embedded-systems-project-guide",
+          "title": "Coupled Embedded Node Timing, Power & Reliability Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/embedded-node-audit-project-guide.md",
+          "objectives": [
+            "embedded-systems-project-guide-objective-1",
+            "embedded-systems-project-guide-objective-2",
+            "embedded-systems-project-guide-objective-3"
+          ],
+          "worked_example": "Evaluating fictional node X_NODE across the five screening equations gives U_rms = 0.240 + 0.200 + 0.160 = 0.6000 <= 0.77976, L_max = 10.5 + 1.5 + 4.0 = 16.00 us <= 25.0 us, t_r = 231.31 ns <= 300 ns, SNR_j = 74.07 dB >= 70.0 dB, and I_avg = 0.9963 mA <= 1.50 mA.",
+          "question_ids": [
+            "embedded-systems-project-guide:rehearsal-r1-u",
+            "embedded-systems-project-guide:rehearsal-r1-tr",
+            "embedded-systems-project-guide:rehearsal-full-reconcile",
+            "embedded-systems-project-guide:rehearsal-assumptions",
+            "embedded-systems-project-guide:rehearsal-r2-snr",
+            "embedded-systems-project-guide:scope-boundary"
+          ],
+          "card_ids": [
+            "embedded-systems-project-guide-card-1",
+            "embedded-systems-project-guide-card-2",
+            "embedded-systems-project-guide-card-3",
+            "embedded-systems-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embedded-systems-module-16",
+      "title": "Cumulative Quantitative Synthesis: End-to-End WCET, Jitter & Energy Budgeting",
+      "source_ids": [
+        "embedded-systems-ref-mit-ocw-6-033",
+        "embedded-systems-ref-mit-ocw-6-172"
+      ],
+      "lessons": [
+        {
+          "id": "embedded-systems-15",
+          "title": "Cumulative Quantitative Synthesis: End-to-End WCET, Jitter & Energy Budgeting",
+          "reading": "modules/14-cumulative-wcet-jitter-synthesis.md",
+          "objectives": [
+            "embedded-systems-15-objective-1",
+            "embedded-systems-15-objective-2",
+            "embedded-systems-15-objective-3"
+          ],
+          "worked_example": "For a coupled 3.30 V telemetry loop with I2C t_r = 237.24 ns, sensor+bus acquisition 138.0 us, 2-task RMS response R_2 = 1850 us (including 150 us IPCP blocking), and 1000 Hz shadow-preloaded PWM (1000 us), end-to-end worst-case sensor-to-actuator latency sums to 2988 us (2.988 ms).",
+          "question_ids": [
+            "embedded-systems-15:synth-r2-rta",
+            "embedded-systems-15:synth-end-to-end",
+            "embedded-systems-15:synth-audit-table",
+            "embedded-systems-15:synth-tradeoffs-select",
+            "embedded-systems-15:dim-check",
+            "embedded-systems-15:coupled-margin"
+          ],
+          "card_ids": [
+            "embedded-systems-15-card-1",
+            "embedded-systems-15-card-2",
+            "embedded-systems-15-card-3",
+            "embedded-systems-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embedded-systems-module-17",
+      "title": "Case Analysis: Timing Degeneracy, Missing-Channel Risks & Model Identifiability",
+      "source_ids": [
+        "embedded-systems-ref-ti-i2c-pullup",
+        "embedded-systems-ref-adi-adc-dac"
+      ],
+      "lessons": [
+        {
+          "id": "embedded-systems-16",
+          "title": "Case Analysis: Timing Degeneracy, Missing-Channel Risks & Model Identifiability",
+          "reading": "modules/15-timing-identifiability-case-analysis.md",
+          "objectives": [
+            "embedded-systems-16-objective-1",
+            "embedded-systems-16-objective-2",
+            "embedded-systems-16-objective-3"
+          ],
+          "worked_example": "Nodes N_A (3.00 kOhm, 100 pF) and N_B (1.00 kOhm, 300 pF) both give t_r = 254.19 ns, hiding a 3x difference in static driver sink current (0.967 mA vs 2.900 mA at V_OL = 0.40 V); likewise, sweeping f_in 10x drops jitter SNR by 20 dB to isolate clock jitter from flat noise.",
+          "question_ids": [
+            "embedded-systems-16:ident-i2c-tr",
+            "embedded-systems-16:ident-iol-delta",
+            "embedded-systems-16:model-identifiability-table",
+            "embedded-systems-16:identifiability-select",
+            "embedded-systems-16:jitter-sweep-slope",
+            "embedded-systems-16:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "embedded-systems-16-card-1",
+            "embedded-systems-16-card-2",
+            "embedded-systems-16-card-3",
+            "embedded-systems-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "embedded-systems-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "MMIO Registers, volatile Semantics & Bitwise Control practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "embedded-systems-1-objective-1",
+        "embedded-systems-1-objective-2",
+        "embedded-systems-1-objective-3",
+        "embedded-systems-outcome-1"
+      ],
+      "question_ids": [
+        "embedded-systems-1:mmio-word-offset",
+        "embedded-systems-1:struct-sizeof",
+        "embedded-systems-1:bitfield-bsrr-table",
+        "embedded-systems-1:volatile-mmio-select",
+        "embedded-systems-1:aperture-end-addr",
+        "embedded-systems-1:cache-mmio-hazard"
+      ],
+      "points": 9
+    },
+    {
+      "id": "embedded-systems-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Clock Trees, Prescalers & Hardware Timer/PWM Resolution practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "embedded-systems-2-objective-1",
+        "embedded-systems-2-objective-2",
+        "embedded-systems-2-objective-3",
+        "embedded-systems-outcome-1"
+      ],
+      "question_ids": [
+        "embedded-systems-2:pll-timer-pwm-arr",
+        "embedded-systems-2:pwm-max-freq-11bit",
+        "embedded-systems-2:timer-config-table",
+        "embedded-systems-2:timer-pwm-select",
+        "embedded-systems-2:overflow-16bit",
+        "embedded-systems-2:pfd-window"
+      ],
+      "points": 10
+    },
+    {
+      "id": "embedded-systems-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "NVIC Preemption Latency, Tail-Chaining & Critical Sections practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "embedded-systems-3-objective-1",
+        "embedded-systems-3-objective-2",
+        "embedded-systems-3-objective-3",
+        "embedded-systems-outcome-2"
+      ],
+      "question_ids": [
+        "embedded-systems-3:nvic-worst-latency",
+        "embedded-systems-3:nvic-release-jitter",
+        "embedded-systems-3:tail-chain-table",
+        "embedded-systems-3:nvic-critical-select",
+        "embedded-systems-3:late-arrival",
+        "embedded-systems-3:nmi-hazard"
+      ],
+      "points": 9
+    },
+    {
+      "id": "embedded-systems-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "DMA Offload, Cache Coherency & Lock-Free Ring Buffers practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "embedded-systems-4-objective-1",
+        "embedded-systems-4-objective-2",
+        "embedded-systems-4-objective-3",
+        "embedded-systems-outcome-2"
+      ],
+      "question_ids": [
+        "embedded-systems-4:dma-offload-cpu",
+        "embedded-systems-4:ping-pong-deadline",
+        "embedded-systems-4:spsc-cache-table",
+        "embedded-systems-4:dma-spsc-select",
+        "embedded-systems-4:false-sharing-dma",
+        "embedded-systems-4:dma-bus-fraction"
+      ],
+      "points": 10
+    },
+    {
+      "id": "embedded-systems-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "UART Framing, Baud-Rate Tolerance & Clock Drift practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "embedded-systems-5-objective-1",
+        "embedded-systems-5-objective-2",
+        "embedded-systems-5-objective-3",
+        "embedded-systems-outcome-3"
+      ],
+      "question_ids": [
+        "embedded-systems-5:uart-divider-error",
+        "embedded-systems-5:uart-drift-ceiling",
+        "embedded-systems-5:uart-framing-table",
+        "embedded-systems-5:uart-drift-select",
+        "embedded-systems-5:uart-oversample-cost",
+        "embedded-systems-5:uart-framing-error"
+      ],
+      "points": 10
+    },
+    {
+      "id": "embedded-systems-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "SPI Timing Margins & I2C Open-Drain Pull-Ups practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "embedded-systems-6-objective-1",
+        "embedded-systems-6-objective-2",
+        "embedded-systems-6-objective-3",
+        "embedded-systems-outcome-3"
+      ],
+      "question_ids": [
+        "embedded-systems-6:spi-max-sclk",
+        "embedded-systems-6:i2c-rp-max",
+        "embedded-systems-6:i2c-window-table",
+        "embedded-systems-6:spi-i2c-select",
+        "embedded-systems-6:i2c-08473-origin",
+        "embedded-systems-6:spi-mode-mismatch"
+      ],
+      "points": 10
+    },
+    {
+      "id": "embedded-systems-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "CAN Bit Timing, Bit-Stuffing & Arbitration practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "embedded-systems-7-objective-1",
+        "embedded-systems-7-objective-2",
+        "embedded-systems-7-objective-3",
+        "embedded-systems-outcome-3"
+      ],
+      "question_ids": [
+        "embedded-systems-7:can-sample-point",
+        "embedded-systems-7:can-osc-tol",
+        "embedded-systems-7:can-stuffing-table",
+        "embedded-systems-7:can-protocol-select",
+        "embedded-systems-7:can-brp",
+        "embedded-systems-7:can-blocking-term"
+      ],
+      "points": 10
+    },
+    {
+      "id": "embedded-systems-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "SAR ADC Quantization, Aperture Jitter & DAC Reconstruction practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "embedded-systems-8-objective-1",
+        "embedded-systems-8-objective-2",
+        "embedded-systems-8-objective-3",
+        "embedded-systems-outcome-4"
+      ],
+      "question_ids": [
+        "embedded-systems-8:adc-jitter-snr",
+        "embedded-systems-8:adc-acq-settling",
+        "embedded-systems-8:adc-enob-table",
+        "embedded-systems-8:adc-mixed-select",
+        "embedded-systems-8:antialias-nyquist",
+        "embedded-systems-8:zoh-sinc-null"
+      ],
+      "points": 10
+    },
+    {
+      "id": "embedded-systems-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fixed-Point Q-Format Scaling & Digital Control Timing practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "embedded-systems-9-objective-1",
+        "embedded-systems-9-objective-2",
+        "embedded-systems-9-objective-3",
+        "embedded-systems-outcome-4"
+      ],
+      "question_ids": [
+        "embedded-systems-9:q-phase-margin",
+        "embedded-systems-9:q411-encode",
+        "embedded-systems-9:q-mac-table",
+        "embedded-systems-9:q-format-select",
+        "embedded-systems-9:q-step-precision",
+        "embedded-systems-9:control-compute-delay"
+      ],
+      "points": 10
+    },
+    {
+      "id": "embedded-systems-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cyclic Executives, RMS & Response-Time Analysis practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "embedded-systems-10-objective-1",
+        "embedded-systems-10-objective-2",
+        "embedded-systems-10-objective-3",
+        "embedded-systems-outcome-5"
+      ],
+      "question_ids": [
+        "embedded-systems-10:rms-rta-task3",
+        "embedded-systems-10:liu-layland-4",
+        "embedded-systems-10:rms-audit-table",
+        "embedded-systems-10:rms-rta-select",
+        "embedded-systems-10:cyclic-hyperperiod",
+        "embedded-systems-10:rms-priority-rule"
+      ],
+      "points": 10
+    },
+    {
+      "id": "embedded-systems-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "EDF Schedulability & Priority Inheritance/Ceiling practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "embedded-systems-11-objective-1",
+        "embedded-systems-11-objective-2",
+        "embedded-systems-11-objective-3",
+        "embedded-systems-outcome-5"
+      ],
+      "question_ids": [
+        "embedded-systems-11:ipcp-rta-task2",
+        "embedded-systems-11:edf-demand-bound",
+        "embedded-systems-11:edf-stack-table",
+        "embedded-systems-11:edf-ipcp-select",
+        "embedded-systems-11:unbounded-inversion",
+        "embedded-systems-11:edf-overload"
+      ],
+      "points": 10
+    },
+    {
+      "id": "embedded-systems-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Windowed Watchdogs, CRC & Memory ECC practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "embedded-systems-12-objective-1",
+        "embedded-systems-12-objective-2",
+        "embedded-systems-12-objective-3",
+        "embedded-systems-outcome-5"
+      ],
+      "question_ids": [
+        "embedded-systems-12:wwdg-window-bounds",
+        "embedded-systems-12:secded-check-bits",
+        "embedded-systems-12:fault-containment-table",
+        "embedded-systems-12:fault-select",
+        "embedded-systems-12:wwdg-kick-margin",
+        "embedded-systems-12:crc-length-limit"
+      ],
+      "points": 10
+    },
+    {
+      "id": "embedded-systems-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic firmware timing, bus framing, and ADC trace reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "embedded-systems-13-objective-1",
+        "embedded-systems-13-objective-2",
+        "embedded-systems-13-objective-3",
+        "embedded-systems-outcome-6"
+      ],
+      "question_ids": [
+        "embedded-systems-13:es02-i2c-tr",
+        "embedded-systems-13:es06-jitter-snr",
+        "embedded-systems-13:lab-reconciliation",
+        "embedded-systems-13:lab-provenance-select",
+        "embedded-systems-13:es05-blank-rule",
+        "embedded-systems-13:es03-pwm-check"
+      ],
+      "points": 10
+    },
+    {
+      "id": "embedded-systems-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Low-Power Duty Cycling & Battery Lifetime Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "embedded-systems-14-objective-1",
+        "embedded-systems-14-objective-2",
+        "embedded-systems-14-objective-3",
+        "embedded-systems-outcome-5"
+      ],
+      "question_ids": [
+        "embedded-systems-14:duty-cycle-iavg",
+        "embedded-systems-14:sleep-breakeven",
+        "embedded-systems-14:battery-dvfs-table",
+        "embedded-systems-14:power-select",
+        "embedded-systems-14:esr-brownout",
+        "embedded-systems-14:static-leakage-race"
+      ],
+      "points": 10
+    },
+    {
+      "id": "embedded-systems-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Coupled embedded node project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "embedded-systems-project-guide-objective-1",
+        "embedded-systems-project-guide-objective-2",
+        "embedded-systems-project-guide-objective-3",
+        "embedded-systems-outcome-6"
+      ],
+      "question_ids": [
+        "embedded-systems-project-guide:rehearsal-r1-u",
+        "embedded-systems-project-guide:rehearsal-r1-tr",
+        "embedded-systems-project-guide:rehearsal-full-reconcile",
+        "embedded-systems-project-guide:rehearsal-assumptions",
+        "embedded-systems-project-guide:rehearsal-r2-snr",
+        "embedded-systems-project-guide:scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "embedded-systems-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: WCET, Jitter & Energy Budgeting practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "embedded-systems-15-objective-1",
+        "embedded-systems-15-objective-2",
+        "embedded-systems-15-objective-3",
+        "embedded-systems-outcome-6"
+      ],
+      "question_ids": [
+        "embedded-systems-15:synth-r2-rta",
+        "embedded-systems-15:synth-end-to-end",
+        "embedded-systems-15:synth-audit-table",
+        "embedded-systems-15:synth-tradeoffs-select",
+        "embedded-systems-15:dim-check",
+        "embedded-systems-15:coupled-margin"
+      ],
+      "points": 10
+    },
+    {
+      "id": "embedded-systems-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Timing Degeneracy & Model Identifiability practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "embedded-systems-16-objective-1",
+        "embedded-systems-16-objective-2",
+        "embedded-systems-16-objective-3",
+        "embedded-systems-outcome-6"
+      ],
+      "question_ids": [
+        "embedded-systems-16:ident-i2c-tr",
+        "embedded-systems-16:ident-iol-delta",
+        "embedded-systems-16:model-identifiability-table",
+        "embedded-systems-16:identifiability-select",
+        "embedded-systems-16:jitter-sweep-slope",
+        "embedded-systems-16:scope-exclusion-check"
+      ],
+      "points": 10
+    },
+    {
+      "id": "embedded-systems-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Coupled embedded node audit project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "embedded-systems-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Embedded systems integrative timing-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/embedded-firmware-traces.csv",
+    "assignments/embedded-node-rehearsal.csv",
+    "assessment-specs/embedded-node-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Embedded Systems course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV firmware trace virtual lab, optional coupled embedded-node project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All peripheral maps, clock trees, latency traces, I2C/SPI/CAN bus parameters, ADC noise models, and battery budgets are synthetic teaching models rather than physical silicon characterization.",
+    "Functional-safety certification (ISO 26262 ASIL, DO-178C, IEC 61508, IEC 62304), clinical medical device FDA/EMA regulatory approval, human patient dosing or stimulation, live mains or high-voltage switching procedures, EMC compliance testing, and commercial product deployment are explicitly out of scope.",
+    "Advanced microarchitectural pipelining, multi-level cache hierarchies, and virtual-memory paging are addressed in computer-architecture-embedded-systems.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "Functional-safety certification standards (ISO 26262 ASIL, DO-178C, IEC 61508, IEC 62304) and safety-case approval.",
+    "Clinical or medical device FDA/EMA regulatory pathways, human patient dosing, and biological stimulation protocols.",
+    "Live mains or high-voltage power switching procedures, EMC/FCC compliance testing, and commercial hardware deployment.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}

@@ -1,0 +1,4981 @@
+{
+  "schema_version": "1.0",
+  "course_id": "embedded-systems",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "embedded-systems-1:mmio-word-offset",
+      "type": "numeric",
+      "prompt": "A synthetic 32-bit peripheral register bank starts at base address 0x40010000 and places consecutive 32-bit registers at indices n = 0, 1, ..., 15. Calculate the decimal byte offset from the base address to register index n = 11. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 44,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Each 32-bit word occupies 4 bytes.",
+        "solution": "Byte offset = 11 * 4 = 44 bytes (0x2C).",
+        "lesson_ids": [
+          "embedded-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "off-02",
+            "prompt": "An alternate synthetic 32-bit peripheral register bank starts at base address 0x40020000 and places consecutive 32-bit registers at 4-byte strides. Calculate the decimal byte offset to register index n = 19. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 76,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply register index 19 by 4 bytes.",
+              "solution": "Byte offset = 19 * 4 = 76 bytes (0x4C).",
+              "lesson_ids": [
+                "embedded-systems-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-1:struct-sizeof",
+      "type": "numeric",
+      "prompt": "Under standard 32-bit ARM EABI natural alignment (no __packed attribute), compute sizeof(struct) in bytes for `{ uint8_t flag; uint32_t ctrl; uint16_t presc; uint8_t stat; }`. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 12,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Align ctrl to 4 bytes (3 pad bytes after flag), place presc (2B) and stat (1B) after ctrl, and pad total size to a multiple of 4.",
+        "solution": "Offsets: flag@0 (1B+3B pad), ctrl@4 (4B), presc@8 (2B), stat@10 (1B+1B pad) -> 12 bytes.",
+        "lesson_ids": [
+          "embedded-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-1:bitfield-bsrr-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic 32-bit control register CTRL initially holds decimal 6708 (0x00001A34). Firmware clears bits [7:4] and writes 12 (0b1100) into bits [7:4]. Separately, a 32-bit GPIO BSRR sets pin 6 (lower 16 bits) and resets pin 2 (upper 16 bits at bit 16+2). Enter numeric results in decimal.",
+      "points": 3,
+      "objective_ids": [
+        "embedded-systems-1-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "ctrl_dec",
+          "type": "numeric",
+          "prompt": "New decimal value of CTRL after updating bits [7:4] to 12.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bsrr_dec",
+          "type": "numeric",
+          "prompt": "Decimal 32-bit value written to BSRR to set pin 6 and reset pin 2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rmw_choice",
+          "type": "single_choice",
+          "prompt": "Why does writing BSRR avoid the ISR race present in `ODR |= (1 << 6)`?",
+          "options": [
+            "BSRR is write-only and updates only pins with 1-bits in a single atomic bus write without reading ODR.",
+            "BSRR automatically disables all NVIC interrupts during every write.",
+            "BSRR places a D-cache flush instruction before every store."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ctrl_dec",
+            "type": "numeric",
+            "answer": 6852,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bsrr_dec",
+            "type": "numeric",
+            "answer": 262208,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rmw_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "CTRL = (0x1A34 & ~0xF0) | (12 << 4) = 0x1AC4 = 6852; BSRR = 2^6 + 2^18 = 262208.",
+        "solution": "CTRL becomes 6852, BSRR becomes 262208, and BSRR avoids read-modify-write races because zero bits are hardware no-ops.",
+        "lesson_ids": [
+          "embedded-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-1:volatile-mmio-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about C `volatile` semantics and MMIO register access.",
+      "options": [
+        "`volatile` prevents the compiler from caching an MMIO read in a CPU register across loop iterations.",
+        "`volatile` prevents the compiler from eliminating repeated writes to the same MMIO address.",
+        "Declaring an MMIO pointer `volatile` automatically inserts hardware DMB/DSB memory barriers on weakly ordered buses.",
+        "Unaligned 32-bit accesses to strict peripheral bridges can trigger hardware bus faults even when `volatile` is used."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish compiler optimization rules (`volatile`) from CPU/bus hardware memory barriers and alignment.",
+        "solution": "Statements 0, 1, and 3 hold; `volatile` does not emit hardware memory-barrier instructions.",
+        "lesson_ids": [
+          "embedded-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-1:aperture-end-addr",
+      "type": "single_choice",
+      "prompt": "A 2 KiB (2048-byte) peripheral window is mapped starting at base address 0x40018000. What is the hexadecimal address of the last valid byte in this window?",
+      "options": [
+        "0x400187FF",
+        "0x40018800",
+        "0x40018FFF",
+        "0x400183FF"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "2048 in hex is 0x800; subtract 1 for the inclusive last byte.",
+        "solution": "0x40018000 + 0x800 - 1 = 0x400187FF.",
+        "lesson_ids": [
+          "embedded-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-1:cache-mmio-hazard",
+      "type": "single_choice",
+      "prompt": "Why does mapping an MMIO peripheral window as write-back cacheable normal memory break hardware register polling even with `volatile`?",
+      "options": [
+        "The CPU reads stale cached copies and buffers writes in D-cache lines instead of issuing live bus transactions to peripheral logic.",
+        "Write-back caches force every peripheral register to become read-only.",
+        "The compiler ignores `volatile` whenever cache memory is enabled.",
+        "Write-back caches double the bus clock frequency above peripheral limits."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "`volatile` stops compiler elimination, not hardware D-cache hits.",
+        "solution": "With write-back caching enabled on MMIO, loads hit D-cache lines rather than sampling live peripheral pins.",
+        "lesson_ids": [
+          "embedded-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-2:pll-timer-pwm-arr",
+      "type": "numeric",
+      "prompt": "A synthetic microcontroller feeds a 12.0 MHz crystal into a PLL with M_div = 4, N_mul = 64, and P_div = 2 (D_bus = 1, K_apb = 1). Using prescaler PSC = 0, compute the required (ARR + 1) period count to generate exact 25.0 kHz edge-aligned PWM. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3840.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First find f_sys = 12 * (64 / 4) / 2 MHz, then divide by 25 kHz.",
+        "solution": "f_tim = 96.0 MHz; ARR + 1 = 96e6 / 25e3 = 3840.",
+        "lesson_ids": [
+          "embedded-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "arr-02",
+            "prompt": "An alternate synthetic microcontroller feeds an 8.0 MHz crystal into a PLL with M_div = 2, N_mul = 40, and P_div = 2 (D_bus = 1, K_apb = 1). Using PSC = 0, compute (ARR + 1) for exact 20.0 kHz edge-aligned PWM. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 4000.0,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute f_tim = 8 * (40/2) / 2 = 80 MHz, then divide by 20 kHz.",
+              "solution": "f_tim = 80.0 MHz; ARR + 1 = 80e6 / 20e3 = 4000.",
+              "lesson_ids": [
+                "embedded-systems-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-2:pwm-max-freq-11bit",
+      "type": "numeric",
+      "prompt": "A timer clocked at f_tim = 64.0 MHz with PSC = 0 must provide at least 11-bit duty-cycle resolution (N_steps >= 2048) in edge-aligned PWM mode. Calculate the maximum attainable PWM frequency in kHz. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 31.25,
+        "unit": "kHz",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Divide f_tim by 2^11 = 2048.",
+        "solution": "f_pwm,max = 64,000 kHz / 2048 = 31.25 kHz.",
+        "lesson_ids": [
+          "embedded-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-2:timer-config-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic timer clocked at f_tim = 48.0 MHz uses PSC = 5 (divide by 6) and ARR = 999 in edge-aligned PWM mode, with CCR = 325. Enter numeric fields as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "embedded-systems-2-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "f_cnt_khz",
+          "type": "numeric",
+          "prompt": "Counter tick frequency f_cnt in kHz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "f_pwm_khz",
+          "type": "numeric",
+          "prompt": "Edge-aligned PWM frequency in kHz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "duty_pct",
+          "type": "numeric",
+          "prompt": "PWM duty cycle percentage (0 to 100).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "center_effect",
+          "type": "single_choice",
+          "prompt": "If the same ARR = 999 and PSC = 5 switch to center-aligned (up/down) PWM, what happens to PWM frequency?",
+          "options": [
+            "PWM frequency halves from 8.0 kHz to 4.004 kHz (period 2 * ARR = 1998 ticks).",
+            "PWM frequency doubles to 16.0 kHz.",
+            "PWM frequency stays unchanged while duty cycle doubles."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "f_cnt_khz",
+            "type": "numeric",
+            "answer": 8000.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "f_pwm_khz",
+            "type": "numeric",
+            "answer": 8.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "duty_pct",
+            "type": "numeric",
+            "answer": 32.5,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "center_effect",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "f_cnt = 48 MHz / 6 = 8000 kHz; f_pwm = 8000 / 1000 = 8 kHz; duty = 325/1000 = 32.5%.",
+        "solution": "f_cnt = 8000 kHz, f_pwm = 8 kHz, duty = 32.5%, and center-aligned mode doubles the period to 2*ARR ticks.",
+        "lesson_ids": [
+          "embedded-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-2:timer-pwm-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about PLL clock trees, timer PWM resolution, and input capture.",
+      "options": [
+        "At fixed timer clock f_tim, increasing edge-aligned PWM frequency strictly reduces maximum duty-cycle bit resolution.",
+        "Enabling shadow preload buffering on ARR and CCR prevents missed compare matches across mid-cycle updates.",
+        "Input capture period measurements suffer up to +-1 timer tick of quantization uncertainty per edge difference.",
+        "Increasing prescaler PSC reduces quantization error when measuring high-frequency input pulses."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Larger PSC lengthens each timer tick, increasing period quantization error.",
+        "solution": "Statements 0, 1, and 2 hold; increasing PSC widens the tick period and worsens timing resolution.",
+        "lesson_ids": [
+          "embedded-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-2:overflow-16bit",
+      "type": "single_choice",
+      "prompt": "With f_tim = 72.0 MHz and PSC = 0, what is the maximum continuous period a 16-bit up-counter (ARR <= 65535) can time before overflowing?",
+      "options": [
+        "910.2 us",
+        "65.5 ms",
+        "455.1 us",
+        "1.82 ms"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Max counts = 65536; divide by 72 MHz.",
+        "solution": "65536 / 72e6 s = 910.22 us.",
+        "lesson_ids": [
+          "embedded-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-2:pfd-window",
+      "type": "single_choice",
+      "prompt": "Why does a microcontroller PLL divide f_ref by M_div before the Phase-Frequency Detector (PFD)?",
+      "options": [
+        "To place the PFD comparison frequency inside the PLL loop filter's stable design window and control VCO step granularity.",
+        "To convert a square-wave crystal clock into a DC analog reference.",
+        "To bypass the need for any bus prescaler downstream of the CPU.",
+        "To eliminate all thermal drift from an internal RC oscillator."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "M_div scales f_ref into the PFD operating window (typically 1-2 MHz).",
+        "solution": "M_div sets the PFD reference frequency inside its lock-loop bandwidth and sets frequency step resolution.",
+        "lesson_ids": [
+          "embedded-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-3:nvic-worst-latency",
+      "type": "numeric",
+      "prompt": "A synthetic 80.0 MHz Cortex-M MCU triggers a priority-1 control ISR (12 cycles stacking). Worst-case foreground PRIMASK masking is 480 cycles, uninterruptible bus stall is 6 cycles, and a priority-0 fault ISR runs at most 160 cycles (including entry/exit) once in the window. Compute worst-case latency L_max in microseconds. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 8.225,
+        "unit": "\u03bcs",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Sum all four cycle terms and divide by 80.0 cycles/us.",
+        "solution": "L_max = (480 + 6 + 160 + 12) / 80.0 = 658 / 80.0 = 8.225 us.",
+        "lesson_ids": [
+          "embedded-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "lat-02",
+            "prompt": "An alternate 64.0 MHz Cortex-M MCU triggers a priority-1 ISR (12 cycles stacking) with 384 cycles of PRIMASK masking, 4 cycles bus stall, and 112 cycles of priority-0 ISR interference. Compute worst-case latency L_max in microseconds. Enter value and unit.",
+            "solution_spec": {
+              "answer": 8.0,
+              "unit": "\u03bcs",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Sum 384 + 4 + 112 + 12 cycles and divide by 64.0 MHz.",
+              "solution": "L_max = 512 / 64.0 = 8.000 us.",
+              "lesson_ids": [
+                "embedded-systems-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-3:nvic-release-jitter",
+      "type": "numeric",
+      "prompt": "For the 80.0 MHz system above (L_max = 8.225 us, best-case stacking L_min = 12 / 80.0 us), calculate the interrupt release jitter J_rel in microseconds if PRIMASK masking is replaced by BASEPRI >= 2 (removing the 480-cycle mask). Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.075,
+        "unit": "\u03bcs",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "With PRIMASK removed, L_max drops to (6 + 160 + 12)/80 us and J_rel = L_max - L_min.",
+        "solution": "J_rel = (6 + 160) / 80.0 = 166 / 80.0 = 2.075 us.",
+        "lesson_ids": [
+          "embedded-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-3:tail-chain-table",
+      "type": "data_interpretation",
+      "prompt": "Two equal-preemption-priority ISRs (12-cycle stack, 12-cycle unstack, 6-cycle tail-chain) execute back-to-back on a 50.0 MHz MCU, with ISR_A body = 90 cycles and ISR_B body = 70 cycles. Enter numeric fields as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "embedded-systems-3-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "total_cycles",
+          "type": "numeric",
+          "prompt": "Total cycles from ISR_A trigger to ISR_B return using NVIC tail-chaining.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "saved_cycles",
+          "type": "numeric",
+          "prompt": "Cycles saved by tail-chaining compared to unstacking then re-stacking.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tie_rule",
+          "type": "single_choice",
+          "prompt": "If ISR_A (preemption 2, sub-priority 1) is running when ISR_B (preemption 2, sub-priority 0) becomes pending, what happens?",
+          "options": [
+            "ISR_B waits until ISR_A finishes and then tail-chains, because sub-priority never triggers preemption.",
+            "ISR_B immediately preempts ISR_A mid-execution.",
+            "ISR_B is silently discarded by the NVIC."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "total_cycles",
+            "type": "numeric",
+            "answer": 190,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "saved_cycles",
+            "type": "numeric",
+            "answer": 18,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tie_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Total = 12 + 90 + 6 + 70 + 12 = 190 cycles; saving = 24 - 6 = 18 cycles.",
+        "solution": "Tail-chaining takes 190 cycles total (saving 18 cycles), and sub-priority only resolves simultaneous pending ties.",
+        "lesson_ids": [
+          "embedded-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-3:nvic-critical-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about NVIC priorities and critical sections.",
+      "options": [
+        "Numerically lower preemption priority values represent higher hardware urgency on ARM Cortex-M NVIC.",
+        "Sub-priority determines execution order among simultaneously pending interrupts of identical preemption level without causing nesting.",
+        "Using BASEPRI to mask only low-priority RTOS threads protects hard real-time peripheral ISRs from software critical-section jitter.",
+        "Raising an ISR's sub-priority allows it to preempt an active ISR of the same preemption group."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Sub-priority never causes nested preemption.",
+        "solution": "Statements 0, 1, and 2 hold; sub-priority never preempts an active handler in the same preemption group.",
+        "lesson_ids": [
+          "embedded-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-3:late-arrival",
+      "type": "single_choice",
+      "prompt": "What does NVIC 'late arrival' accomplish if a higher-priority IRQ asserts while hardware is mid-way through stacking for a lower-priority IRQ?",
+      "options": [
+        "Completes the ongoing 8-word stacking once and redirects the vector fetch directly to the higher-priority ISR.",
+        "Aborts stacking, resets the stack pointer, and restarts stacking from scratch.",
+        "Forces the higher-priority IRQ to wait until the lower-priority ISR finishes completely.",
+        "Disables interrupts globally until software clears the pending register."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Both ISRs need the exact same exception stack frame pushed.",
+        "solution": "Late arrival reuses the in-flight stacking phase and fetches the higher-priority vector immediately.",
+        "lesson_ids": [
+          "embedded-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-3:nmi-hazard",
+      "type": "single_choice",
+      "prompt": "Why is routing a periodic control loop to a Non-Maskable Interrupt (NMI) to avoid PRIMASK jitter generally discouraged for shared data structures?",
+      "options": [
+        "Because software cannot mask NMI during critical sections, shared main-loop or RTOS structures cannot be locked against NMI without lock-free protocols.",
+        "Because NMI executes at half the system clock frequency.",
+        "Because NMI cannot read MMIO peripheral registers.",
+        "Because NMI automatically clears all DMA control registers on entry."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "An un-maskable interrupt breaks critical-section exclusion.",
+        "solution": "NMI cannot be blocked by PRIMASK or BASEPRI, breaking standard mutex/interrupt-disable critical sections.",
+        "lesson_ids": [
+          "embedded-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-4:dma-offload-cpu",
+      "type": "numeric",
+      "prompt": "A synthetic 500 kSPS 16-bit ADC streams to SRAM. A per-sample CPU ISR would take 1.20 us, whereas circular ping-pong DMA with half-buffer size B = 250 samples fires an ISR taking 2.40 us per half-transfer. Compute the DMA CPU utilization percentage (%). Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.48,
+        "unit": "%",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Block ISR rate = 500,000 / 250 = 2000 Hz; multiply by 2.40 us and convert to percent.",
+        "solution": "U_dma = (500,000 / 250) * 2.40e-6 * 100% = 0.480%.",
+        "lesson_ids": [
+          "embedded-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "dma-02",
+            "prompt": "An alternate 400 kSPS 16-bit ADC uses circular ping-pong DMA with half-buffer size B = 200 samples and a 3.00 us half-transfer ISR. Compute the DMA CPU utilization percentage (%). Enter value and unit.",
+            "solution_spec": {
+              "answer": 0.6,
+              "unit": "%",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Block rate = 400,000 / 200 = 2000 Hz; multiply by 3.00 us.",
+              "solution": "U_dma = 2000 * 3.00e-6 * 100% = 0.600%.",
+              "lesson_ids": [
+                "embedded-systems-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-4:ping-pong-deadline",
+      "type": "numeric",
+      "prompt": "For a 500 kSPS ADC feeding a circular double buffer with half-buffer size B = 250 samples, calculate the maximum time in microseconds available to process one half-buffer before DMA overwrites it. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 500.0,
+        "unit": "\u03bcs",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Divide B = 250 samples by 500,000 samples/s.",
+        "solution": "T_half = 250 / 500,000 s = 500.0 us.",
+        "lesson_ids": [
+          "embedded-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-4:spsc-cache-table",
+      "type": "data_interpretation",
+      "prompt": "A lock-free SPSC ring buffer has power-of-2 size N = 64 slots (`mask = 63`). Currently `head = 5` and `tail = 54` (using `(head - tail) & 63` occupancy with one slot reserved for full/empty distinction). Separately, a 32-byte-line D-cache MCU prepares a 512-byte DMA RX buffer. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "embedded-systems-4-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "spsc_used",
+          "type": "numeric",
+          "prompt": "Number of occupied items currently in the SPSC ring buffer.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "spsc_free",
+          "type": "numeric",
+          "prompt": "Remaining writable slots before hitting the `(head + 1) & 63 == tail` full condition.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cache_lines",
+          "type": "numeric",
+          "prompt": "Number of 32-byte D-cache lines spanned by the aligned 512-byte DMA RX buffer.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rx_cache_op",
+          "type": "single_choice",
+          "prompt": "Before the CPU reads freshly DMA-written RX data from SRAM, which D-cache operation is required?",
+          "options": [
+            "Invalidate D-cache lines over the RX buffer address range so the CPU fetches fresh SRAM bytes.",
+            "Clean (flush) D-cache lines so stale CPU cache overwrites the DMA data in SRAM.",
+            "Disable the MMIO peripheral clock permanently."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "spsc_used",
+            "type": "numeric",
+            "answer": 15,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "spsc_free",
+            "type": "numeric",
+            "answer": 48,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cache_lines",
+            "type": "numeric",
+            "answer": 16.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rx_cache_op",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "used = (5 - 54) & 63 = 15; free = 63 - 15 = 48; 512 / 32 = 16 lines.",
+        "solution": "15 used slots, 48 writable slots remain, 16 cache lines, and RX buffers require D-cache invalidation before CPU read.",
+        "lesson_ids": [
+          "embedded-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-4:dma-spsc-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding DMA transfers, D-cache coherency, and lock-free SPSC buffers.",
+      "options": [
+        "Placing DMA buffers in a separate SRAM bank from the CPU stack reduces AHB bus-matrix contention stalls.",
+        "Before launching a memory-to-peripheral DMA TX transfer from a write-back D-cache, software must clean the TX buffer lines to SRAM.",
+        "A store-release memory barrier (`__DMB()`) before updating `head` prevents the consumer from reading stale payload bytes after seeing the new `head`.",
+        "The lock-free SPSC ring invariant remains safe without locks even when two independent ISRs push into the same `head`."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "SPSC strictly requires a single producer and a single consumer.",
+        "solution": "Statements 0, 1, and 2 hold; two concurrent producers racing on `head` violate SPSC safety.",
+        "lesson_ids": [
+          "embedded-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-4:false-sharing-dma",
+      "type": "single_choice",
+      "prompt": "Why must a DMA RX buffer on a 32-byte cache-line MCU be both 32-byte aligned and a multiple of 32 bytes in size?",
+      "options": [
+        "So invalidating the RX buffer's cache lines cannot accidentally discard dirty neighboring variables sharing the same cache line.",
+        "Because DMA hardware controllers cannot address non-multiple-of-32 SRAM addresses.",
+        "Because C `uint16_t` arrays require 32-byte alignment under ARM EABI.",
+        "To double the effective ADC sampling rate."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Cache invalidation operates on whole 32-byte cache lines.",
+        "solution": "Aligning and sizing to 32-byte cache-line boundaries prevents invalidation from wiping adjacent dirty variables.",
+        "lesson_ids": [
+          "embedded-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-4:dma-bus-fraction",
+      "type": "single_choice",
+      "prompt": "If an SRAM bank sustains 160 MB/s and two active DMA streams write 24 MB/s and 16 MB/s into that bank, what fraction of SRAM bandwidth do the DMA streams consume?",
+      "options": [
+        "25.0%",
+        "15.0%",
+        "40.0%",
+        "10.0%"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Sum DMA rates (40 MB/s) and divide by 160 MB/s.",
+        "solution": "(24 + 16) / 160 = 40 / 160 = 25.0%.",
+        "lesson_ids": [
+          "embedded-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-5:uart-divider-error",
+      "type": "numeric",
+      "prompt": "A synthetic 24.0 MHz peripheral clock drives an integer-only 16x-oversampling UART targeting 115,200 bps (`f_actual = f_pclk / (16 * DIV)` using nearest integer DIV). Compute the magnitude of the systematic baud-rate error in percent (%). Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.1602564102564151,
+        "unit": "%",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "24e6 / (16 * 115200) = 13.0208 -> integer DIV = 13.",
+        "solution": "DIV = 13 gives 115,384.6 bps, an error magnitude of 0.1603%.",
+        "lesson_ids": [
+          "embedded-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "uart-02",
+            "prompt": "An alternate 16.0 MHz peripheral clock drives an integer-only 16x-oversampling UART targeting 115,200 bps (using nearest integer DIV = 9). Compute the magnitude of the systematic baud-rate error in percent (%). Enter value and unit.",
+            "solution_spec": {
+              "answer": 3.549382716049384,
+              "unit": "%",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "16e6 / (16 * 9) = 111,111.1 bps.",
+              "solution": "Error magnitude = |111,111.1 - 115,200| / 115,200 = 3.549%.",
+              "lesson_ids": [
+                "embedded-systems-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-5:uart-drift-ceiling",
+      "type": "numeric",
+      "prompt": "Using `8E1` framing (1 start, 8 data, 1 parity, 1 stop; stop-bit sample center at N_last = 10.5) with 16x oversampling, calculate the theoretical maximum combined TX+RX relative clock mismatch in percent (%) from `(0.5 - 1/16) / N_last * 100`. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 4.166666666666666,
+        "unit": "%",
+        "tolerance": 0.03,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate (0.4375 / 10.5) * 100%.",
+        "solution": "delta_tot,max = 0.4375 / 10.5 = 4.167%.",
+        "lesson_ids": [
+          "embedded-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-5:uart-framing-table",
+      "type": "data_interpretation",
+      "prompt": "A 921,600 bps UART link uses `8N2` framing (1 start, 8 data, 0 parity, 2 stop bits) to stream telemetry packets. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "embedded-systems-5-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "goodput_pct",
+          "type": "numeric",
+          "prompt": "Payload framing efficiency (data bits / frame bits) in percent (%).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "byte_rate",
+          "type": "numeric",
+          "prompt": "Maximum continuous payload byte rate in bytes/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "frame_us",
+          "type": "numeric",
+          "prompt": "Duration of one 11-bit frame in microseconds.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "drift_cause",
+          "type": "single_choice",
+          "prompt": "Why does a UART receiver tolerate less total clock mismatch on `8E1` than on `8N1`?",
+          "options": [
+            "The parity bit shifts the stop-bit sample instant from 9.5 to 10.5 bit times, giving drift one extra bit period to accumulate.",
+            "Parity bits double the oversampling divider automatically.",
+            "8E1 eliminates the start bit falling edge."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "goodput_pct",
+            "type": "numeric",
+            "answer": 72.72727272727273,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "byte_rate",
+            "type": "numeric",
+            "answer": 83781.81818181818,
+            "unit": "",
+            "tolerance": 10.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "frame_us",
+            "type": "numeric",
+            "answer": 11.93576388888889,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "drift_cause",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "8N2 has 1 + 8 + 0 + 2 = 11 bits/frame; efficiency = 8/11 = 72.73%.",
+        "solution": "72.73% efficiency, 83,781.8 B/s, 11.936 us/frame, and extra frame bits lengthen cumulative drift before stop-bit sampling.",
+        "lesson_ids": [
+          "embedded-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-5:uart-drift-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding asynchronous UART timing and oscillators.",
+      "options": [
+        "A UART receiver re-synchronizes its sample timer on the falling edge of every start bit.",
+        "Transmitting 0x00 or 0xFF provides zero mid-frame data edges, testing worst-case clock drift through the stop bit.",
+        "Internal RC oscillators with +-2.5% drift over temperature can exceed safe combined mismatch on 8N1 links unless calibrated.",
+        "Switching from 16x to 8x oversampling increases the theoretical maximum clock drift tolerance."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "8x oversampling doubles start-edge quantization error from 1/16 to 1/8 bit, shrinking drift margin.",
+        "solution": "Statements 0, 1, and 2 hold; 8x oversampling shrinks margin from (0.5 - 1/16)/9.5 to (0.5 - 1/8)/9.5.",
+        "lesson_ids": [
+          "embedded-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-5:uart-oversample-cost",
+      "type": "single_choice",
+      "prompt": "If an MCU UART requires 16x oversampling (minimum divider = 1) on a 48.0 MHz peripheral clock, what is the maximum achievable nominal baud rate?",
+      "options": [
+        "3.00 Mbps",
+        "6.00 Mbps",
+        "48.0 Mbps",
+        "1.50 Mbps"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Divide 48 MHz by 16.",
+        "solution": "48.0 MHz / 16 = 3.00 Mbps.",
+        "lesson_ids": [
+          "embedded-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-5:uart-framing-error",
+      "type": "single_choice",
+      "prompt": "Which symptom occurs when the transmitter runs +5.5% faster than the receiver on continuous 8N1 `0x00` bytes?",
+      "options": [
+        "The receiver's stop-bit strobe slides past the stop bit into the next idle/start region, flagging a framing error.",
+        "Parity flips automatically to even parity.",
+        "The baud rate doubles to match the transmitter.",
+        "The DMA controller reverses byte order."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "5.5% exceeds the ~4.6% stop-bit drift limit.",
+        "solution": "Sampling a `0` during the expected stop-bit window triggers a hardware framing error.",
+        "lesson_ids": [
+          "embedded-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-6:spi-max-sclk",
+      "type": "numeric",
+      "prompt": "A synthetic half-cycle-capture SPI interface has one-way trace delay t_prop = 1.80 ns, slave clock-to-output t_co,slave = 16.0 ns, master setup t_su,master = 4.20 ns, and clock skew t_skew = 1.00 ns (`T_sclk/2 >= 2*t_prop + t_co + t_su + t_skew`). Calculate the maximum SCLK frequency in MHz. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 20.161290322580644,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum 2(1.80) + 16.0 + 4.20 + 1.00 = 24.80 ns for T_sclk/2, double to T_sclk, then invert.",
+        "solution": "T_sclk,min = 2 * 24.80 = 49.60 ns, giving f_sclk,max = 20.161 MHz.",
+        "lesson_ids": [
+          "embedded-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "spi-02",
+            "prompt": "An alternate half-cycle SPI interface has t_prop = 1.25 ns, t_co,slave = 12.0 ns, t_su,master = 3.50 ns, and t_skew = 1.00 ns. Calculate the maximum SCLK frequency in MHz. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 26.31578947368421,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "T_sclk/2 = 2(1.25) + 12.0 + 3.50 + 1.00 = 19.0 ns.",
+              "solution": "T_sclk,min = 38.0 ns, giving f_sclk,max = 26.316 MHz.",
+              "lesson_ids": [
+                "embedded-systems-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-6:i2c-rp-max",
+      "type": "numeric",
+      "prompt": "A 3.30 V Fast-Mode I2C bus (t_r,max = 300 ns) has total lumped capacitance C_bus = 180 pF. Using t_r = 0.8473 * R_p * C_bus, calculate the maximum allowed pull-up resistance R_p,max in ohms. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1967.032534718124,
+        "unit": "\u03a9",
+        "tolerance": 2.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "R_p,max = 300e-9 / (0.8473 * 180e-12).",
+        "solution": "R_p,max = 1967.0 ohms.",
+        "lesson_ids": [
+          "embedded-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-6:i2c-window-table",
+      "type": "data_interpretation",
+      "prompt": "A 3.30 V I2C Fast-Mode bus has C_bus = 180 pF, V_OL,max = 0.40 V, I_OL,max = 3.00 mA, and uses a standard pull-up resistor R_p = 1500 ohms. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "embedded-systems-6-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "rp_min_ohm",
+          "type": "numeric",
+          "prompt": "Minimum allowed pull-up R_p,min in ohms set by I_OL,max = 3.00 mA.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tr_ns",
+          "type": "numeric",
+          "prompt": "Resulting 0.3*V_DD to 0.7*V_DD rise time t_r in nanoseconds for R_p = 1500 ohms.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "iol_ma",
+          "type": "numeric",
+          "prompt": "Driver sink current I_OL in mA when pulling to V_OL = 0.40 V against R_p = 1500 ohms.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "c_over_limit",
+          "type": "single_choice",
+          "prompt": "What happens to the valid [R_p,min, R_p,max] window if long wiring pushes C_bus to 450 pF?",
+          "options": [
+            "R_p,max drops to 786.8 ohms < R_p,min (966.7 ohms), leaving no passive resistor that meets both specs.",
+            "R_p,min doubles while R_p,max also doubles.",
+            "Both bounds become independent of C_bus."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rp_min_ohm",
+            "type": "numeric",
+            "answer": 966.6666666666666,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tr_ns",
+            "type": "numeric",
+            "answer": 228.771,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "iol_ma",
+            "type": "numeric",
+            "answer": 1.9333333333333333,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "c_over_limit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "R_p,min = 2.90 / 0.003 = 966.7 ohms; t_r = 0.8473 * 1500 * 0.180 = 228.77 ns; I_OL = 2.90 / 1.5 = 1.933 mA.",
+        "solution": "R_p,min = 966.7 ohms, t_r = 228.77 ns, I_OL = 1.933 mA; at 450 pF, R_p,max < R_p,min closes the passive window.",
+        "lesson_ids": [
+          "embedded-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-6:spi-i2c-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement comparing SPI and I2C physical interfaces.",
+      "options": [
+        "SPI uses active push-pull drivers, enabling much higher clock rates than open-drain I2C.",
+        "Every I2C 8-bit data byte requires 9 SCL clocks because of the mandatory ACK/NACK bit.",
+        "Lowering I2C pull-up R_p speeds up rising edges while increasing static LOW-state sink current.",
+        "Because SPI has no open-drain pull-up, its MISO path is immune to PCB trace propagation delay."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Round-trip 2*t_prop explicitly limits SPI SCLK frequency.",
+        "solution": "Statements 0, 1, and 2 hold; SPI MISO still pays 2*t_prop round-trip delay.",
+        "lesson_ids": [
+          "embedded-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-6:i2c-08473-origin",
+      "type": "single_choice",
+      "prompt": "Where does the constant 0.8473 in the I2C rise-time equation t_r = 0.8473 * R_p * C_bus originate?",
+      "options": [
+        "From ln(0.7 / 0.3) = ln(7/3), the RC exponential time constants needed to charge from 0.3*V_DD to 0.7*V_DD.",
+        "From ln(0.9 / 0.1) = 2.197 divided by 2.6.",
+        "From the duty cycle of a 400 kHz square wave.",
+        "From pi / sqrt(14) for a transmission-line stub."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check exp(-t/(Rp*C)) going from 0.7*V_DD remaining to 0.3*V_DD remaining.",
+        "solution": "Charging from 30% to 70% of V_DD takes ln((1 - 0.3)/(1 - 0.7)) = ln(7/3) = 0.84730 time constants.",
+        "lesson_ids": [
+          "embedded-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-6:spi-mode-mismatch",
+      "type": "single_choice",
+      "prompt": "If an SPI master is configured for CPOL = 0, CPHA = 0 while the slave expects CPOL = 0, CPHA = 1, what error occurs?",
+      "options": [
+        "Master and slave launch and sample on opposite SCLK edges, shifting received bits by half a clock and violating setup/hold.",
+        "The bus converts to open-drain wired-AND signaling.",
+        "CS_n stays permanently asserted after the first byte.",
+        "SCLK frequency automatically halves."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "CPHA selects first-edge vs second-edge capture.",
+        "solution": "Mismatched CPHA aligns launch and sample on the same edge, causing bit slips and setup/hold failures.",
+        "lesson_ids": [
+          "embedded-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-7:can-sample-point",
+      "type": "numeric",
+      "prompt": "A synthetic 500 kbps CAN bit is partitioned into N_tq = 16 time quanta with Sync_Seg = 1, Prop_Seg = 5, PS1 = 8, and PS2 = 2. Calculate the sample point percentage (%). Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 87.5,
+        "unit": "%",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sample point sits after Sync_Seg + Prop_Seg + PS1.",
+        "solution": "SP = (1 + 5 + 8) / 16 * 100% = 87.50%.",
+        "lesson_ids": [
+          "embedded-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "can-02",
+            "prompt": "An alternate 250 kbps CAN bit uses N_tq = 20 time quanta with Sync_Seg = 1, Prop_Seg = 6, PS1 = 9, and PS2 = 4. Calculate the sample point percentage (%). Enter value and unit.",
+            "solution_spec": {
+              "answer": 80.0,
+              "unit": "%",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide (1 + 6 + 9) by 20.",
+              "solution": "SP = 16 / 20 * 100% = 80.00%.",
+              "lesson_ids": [
+                "embedded-systems-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-7:can-osc-tol",
+      "type": "numeric",
+      "prompt": "For the N_tq = 16 CAN configuration (Sync=1, Prop=5, PS1=8, PS2=2) with SJW = 2, compute the governing maximum relative oscillator tolerance (df / f_0) in percent (%) using min(SJW/(20*N_tq), min(PS1,PS2)/(2*(13*N_tq - PS2))). Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.48543689320388345,
+        "unit": "%",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 2 / (20*16) and 2 / (2*(13*16 - 2)), then take the smaller.",
+        "solution": "PS-bound = 2/412 = 0.4854% < SJW-bound = 2/320 = 0.6250%, so 0.4854% governs.",
+        "lesson_ids": [
+          "embedded-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-7:can-stuffing-table",
+      "type": "data_interpretation",
+      "prompt": "A 1.00 Mbps CAN 2.0A (11-bit ID) bus transmits 8-byte data frames (34 stuffed header/CRC bits + 8*D payload bits + 13 unstuffed trailer bits). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "embedded-systems-7-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "tq_ns",
+          "type": "numeric",
+          "prompt": "Duration of 1 time quantum t_q in nanoseconds when N_tq = 10 at 1.00 Mbps.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "max_bits",
+          "type": "numeric",
+          "prompt": "Exact worst-case total bit length L_max(8) = 47 + 8*8 + floor((34 + 64 - 1)/4).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "frame_us",
+          "type": "numeric",
+          "prompt": "Worst-case 8-byte frame duration in microseconds at 1.00 Mbps.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "arb_winner",
+          "type": "single_choice",
+          "prompt": "If Node A transmits ID 0x120 and Node B simultaneously starts transmitting ID 0x124, what occurs?",
+          "options": [
+            "Node B detects dominant 0 against its recessive 1 at the differing ID bit, yields cleanly without error, and retries after Node A finishes.",
+            "Both frames collide and require exponential random backoff.",
+            "Node B wins because higher numeric IDs have higher priority."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tq_ns",
+            "type": "numeric",
+            "answer": 100.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "max_bits",
+            "type": "numeric",
+            "answer": 135,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "frame_us",
+            "type": "numeric",
+            "answer": 135.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "arb_winner",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "At 1 Mbps, T_bit = 1 us -> t_q = 100 ns; L_max(8) = 47 + 64 + 24 = 135 bits = 135 us.",
+        "solution": "t_q = 100 ns, L_max(8) = 135 bits (135 us), and lowest numeric ID 0x120 wins non-destructive arbitration.",
+        "lesson_ids": [
+          "embedded-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-7:can-protocol-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about CAN 2.0A bit timing and arbitration.",
+      "options": [
+        "Bit stuffing inserts one complementary bit after five consecutive identical bits across SOF through CRC.",
+        "Prop_Seg must exceed twice the one-way bus plus transceiver propagation delay so arbitration echoes settle before sampling.",
+        "Lower numeric CAN identifiers win wired-AND arbitration over higher numeric identifiers.",
+        "Because CAN uses bit stuffing, an uncalibrated +-2% RC oscillator easily satisfies 500 kbps CAN tolerance limits."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "CAN oscillator tolerances are typically <= 0.5% to 0.8%, far tighter than +-2% RC oscillators.",
+        "solution": "Statements 0, 1, and 2 hold; +-2% RC drift violates CAN oscillator bounds.",
+        "lesson_ids": [
+          "embedded-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-7:can-brp",
+      "type": "single_choice",
+      "prompt": "A 40.0 MHz CAN peripheral clock must produce 500 kbps with N_tq = 16 time quanta per bit. What integer divider (BRP + 1) is required?",
+      "options": [
+        "5",
+        "4",
+        "8",
+        "10"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute 40e6 / (500e3 * 16).",
+        "solution": "40,000,000 / (500,000 * 16) = 5.",
+        "lesson_ids": [
+          "embedded-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-7:can-blocking-term",
+      "type": "single_choice",
+      "prompt": "Why does even the highest-priority CAN message (ID 0x000) suffer up to one maximum-length frame of queuing blocking B_m?",
+      "options": [
+        "CAN arbitration occurs only at Start-of-Frame, so an already-transmitting lower-priority frame completes before 0x000 can contend.",
+        "CAN receivers ignore ID 0x000 during odd seconds.",
+        "Bit stuffing pauses ID 0x000 after every byte.",
+        "Lower-priority nodes can abort higher-priority frames mid-payload."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Non-destructive arbitration does not preempt an in-flight frame mid-transmission.",
+        "solution": "If a lower-priority frame started just before ID 0x000 queued, 0x000 must wait for the bus to become idle.",
+        "lesson_ids": [
+          "embedded-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-8:adc-jitter-snr",
+      "type": "numeric",
+      "prompt": "A synthetic SAR ADC samples an f_in = 15.0 kHz full-scale sinusoid using a clock with RMS aperture jitter t_j = 6.00 ns. Calculate the aperture-jitter SNR ceiling in dB (`-20 * log10(2*pi*f_in*t_j)`). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 64.9515524440512,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 2 * pi * 15000 * 6e-9, take log10, and multiply by -20.",
+        "solution": "2*pi*15e3*6e-9 = 5.6549e-4; SNR_j = -20*log10(5.6549e-4) = 64.951 dB.",
+        "lesson_ids": [
+          "embedded-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "adc-02",
+            "prompt": "An alternate SAR ADC samples an f_in = 20.0 kHz full-scale sinusoid with RMS aperture jitter t_j = 4.00 ns. Calculate the aperture-jitter SNR ceiling in dB. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 65.97460289299883,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute -20*log10(2*pi*20e3*4e-9).",
+              "solution": "2*pi*20e3*4e-9 = 5.0265e-4; SNR_j = 65.975 dB.",
+              "lesson_ids": [
+                "embedded-systems-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-8:adc-acq-settling",
+      "type": "numeric",
+      "prompt": "A 12-bit SAR ADC has internal switch resistance R_sw = 400 ohms, sampling capacitor C_sh = 15.0 pF, and external sensor source resistance R_src = 2800 ohms. Calculate the minimum acquisition window t_acq,min in nanoseconds to settle a full-scale step within 1/2 LSB (`(N+1)*ln(2)*tau`). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 432.52384066940584,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "tau = (2800 + 400) * 15 pF = 48.0 ns; multiply by 13 * ln(2) = 9.011.",
+        "solution": "t_acq,min = 48.0 * 13 * ln(2) = 432.5 ns.",
+        "lesson_ids": [
+          "embedded-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-8:adc-enob-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic 14-bit ADC with V_ref = 4.096 V measures a test tone yielding SINAD = 75.5 dB, and drives a reconstruction DAC updating at f_s = 100.0 kHz. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "embedded-systems-8-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "lsb_mv",
+          "type": "numeric",
+          "prompt": "1 LSB voltage step in millivolts (mV).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "snr_ideal",
+          "type": "numeric",
+          "prompt": "Ideal 14-bit quantization SNR (6.0206*14 + 1.761) in dB.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "enob",
+          "type": "numeric",
+          "prompt": "Effective Number of Bits (ENOB) from SINAD = 75.5 dB.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dac_droop",
+          "type": "single_choice",
+          "prompt": "For a DAC updated at f_s = 100 kHz, what is the zero-order hold group delay?",
+          "options": [
+            "T_s / 2 = 5.0 us.",
+            "2 * T_s = 20.0 us.",
+            "Zero delay because ZOH holds each sample instantaneously."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lsb_mv",
+            "type": "numeric",
+            "answer": 0.25,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "snr_ideal",
+            "type": "numeric",
+            "answer": 86.04939999999999,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "enob",
+            "type": "numeric",
+            "answer": 12.247782613028603,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dac_droop",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "LSB = 4096 / 16384 = 0.250 mV; SNR_ideal = 86.05 dB; ENOB = (75.5 - 1.761)/6.0206 = 12.25 bits.",
+        "solution": "LSB = 0.250 mV, SNR_ideal = 86.05 dB, ENOB = 12.25 bits, and ZOH adds T_s/2 = 5.0 us group delay.",
+        "lesson_ids": [
+          "embedded-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-8:adc-mixed-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about SAR ADC noise and front-end conditioning.",
+      "options": [
+        "Aperture jitter SNR degrades by 20 dB for every 10x increase in input signal frequency f_in.",
+        "Insufficient acquisition time t_acq causes residual voltage from the previous MUX channel to bleed into the next channel.",
+        "Adding an extra bit of ideal ADC resolution raises ideal quantization SNR by ~6.02 dB.",
+        "Increasing N from 12 to 16 bits improves aperture-jitter SNR even if clock jitter t_j stays unchanged."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Aperture-jitter SNR depends solely on f_in and t_j, not bit count N.",
+        "solution": "Statements 0, 1, and 2 hold; bit count N does not improve jitter-limited SNR.",
+        "lesson_ids": [
+          "embedded-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-8:antialias-nyquist",
+      "type": "single_choice",
+      "prompt": "A 100 kSPS ADC samples a clean 22 kHz tone alongside an unattenuated 85 kHz interference tone. Where does the 85 kHz interferer alias in the first Nyquist zone [0, 50 kHz]?",
+      "options": [
+        "15 kHz",
+        "35 kHz",
+        "22 kHz",
+        "5 kHz"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute |f_s - f_alias| = |100 - 85| kHz.",
+        "solution": "|100 - 85| = 15 kHz.",
+        "lesson_ids": [
+          "embedded-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-8:zoh-sinc-null",
+      "type": "single_choice",
+      "prompt": "Where does the first spectral null of a Zero-Order Hold (ZOH) DAC reconstruction filter occur for update rate f_s = 50 kHz?",
+      "options": [
+        "50 kHz",
+        "25 kHz",
+        "100 kHz",
+        "12.5 kHz"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "sinc(f * T_s) vanishes at integer multiples of 1 / T_s = f_s.",
+        "solution": "The ZOH sinc envelope hits its first zero at f = f_s = 50 kHz.",
+        "lesson_ids": [
+          "embedded-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-9:q-phase-margin",
+      "type": "numeric",
+      "prompt": "A synthetic fixed-point digital controller runs at f_s = 5.00 kHz (T_s = 200 us) with compute-to-PWM delay T_d = 25.0 us and open-loop crossover f_c = 350 Hz. Calculate the phase-margin loss in degrees due to `T_d + T_s/2`. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 15.75,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 360 * 350 * (25e-6 + 100e-6).",
+        "solution": "Delta_phi = 360 * 350 * 125e-6 = 15.75 deg.",
+        "lesson_ids": [
+          "embedded-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "An alternate fixed-point controller runs at f_s = 4.00 kHz (T_s = 250 us) with compute delay T_d = 20.0 us and crossover f_c = 250 Hz. Calculate the phase-margin loss in degrees. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 13.05,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 360 * 250 * (20e-6 + 125e-6).",
+              "solution": "Delta_phi = 360 * 250 * 145e-6 = 13.05 deg.",
+              "lesson_ids": [
+                "embedded-systems-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-9:q411-encode",
+      "type": "numeric",
+      "prompt": "Convert the real value x = -3.375 into its signed 16-bit Q4.11 (`1 sign + 4 integer + 11 fractional bits`, scale 2^11 = 2048) two's-complement integer representation (as a signed integer). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": -6912,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply -3.375 by 2^11 = 2048.",
+        "solution": "-3.375 * 2048 = -6912.",
+        "lesson_ids": [
+          "embedded-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-9:q-mac-table",
+      "type": "data_interpretation",
+      "prompt": "A 16-bit Q2.13 format (`m = 2, n = 13`) feeds a 128-tap FIR MAC accumulator. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "embedded-systems-9-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "q_max",
+          "type": "numeric",
+          "prompt": "Maximum positive representable value in signed Q2.13 (`4 - 2^-13`).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "guard_bits",
+          "type": "numeric",
+          "prompt": "Minimum extra integer guard bits (`ceil(log2(128))`) needed to prevent overflow in a 128-tap full-scale MAC.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "acc_bits",
+          "type": "numeric",
+          "prompt": "Total minimum accumulator bit width: product width (32 bits for Q5.26) plus 7 guard bits (39 bits). Enter total bits (39).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sat_reason",
+          "type": "single_choice",
+          "prompt": "Why must (-1.0) * (-1.0) in Q15 use saturating rather than wrap-around arithmetic?",
+          "options": [
+            "+1.0 exceeds Q15 max (+1 - 2^-15), so wrap-around flips +32768 into -32768 (-1.0), inverting control polarity.",
+            "Because Q15 cannot represent negative numbers.",
+            "Because right-shifting by 15 multiplies by two."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "q_max",
+            "type": "numeric",
+            "answer": 3.9998779296875,
+            "unit": "",
+            "tolerance": 1e-05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "guard_bits",
+            "type": "numeric",
+            "answer": 7,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "acc_bits",
+            "type": "numeric",
+            "answer": 39,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sat_reason",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "4 - 2^-13 = 3.999878; log2(128) = 7 guard bits; 1 + 5 + 26 + 7 = 39 bits.",
+        "solution": "Q2.13 max = 3.999878, 7 guard bits, 39 accumulator bits, and Q15 (-1)*(-1) wraps to -1 without saturation.",
+        "lesson_ids": [
+          "embedded-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-9:q-format-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about signed Qm.n fixed-point DSP arithmetic.",
+      "options": [
+        "In signed Qm.n, quantization step size is 2^-n regardless of integer bit count m.",
+        "Multiplying two Q15 numbers requires shifting the 32-bit intermediate product right by 15 bits to return to Q15.",
+        "Adding 2^(n-1) before arithmetic right-shift by n implements round-to-nearest instead of truncation bias.",
+        "A 32-bit int32_t accumulator can never overflow when summing 64 full-scale Q15 * Q15 products."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "64 full-scale Q1.30 products can reach 64, needing 38 bits (> 32 bits).",
+        "solution": "Statements 0, 1, and 2 hold; 64 full-scale Q15*Q15 products require 38 accumulator bits.",
+        "lesson_ids": [
+          "embedded-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-9:q-step-precision",
+      "type": "single_choice",
+      "prompt": "What is the numerical resolution (1 LSB) of signed 16-bit Q1.14 format?",
+      "options": [
+        "6.104e-5",
+        "3.052e-5",
+        "1.221e-4",
+        "2.441e-4"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate 2^-14 = 1 / 16384.",
+        "solution": "2^-14 = 6.1035e-5.",
+        "lesson_ids": [
+          "embedded-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-9:control-compute-delay",
+      "type": "single_choice",
+      "prompt": "Doubling the sample rate f_s from 2 kHz to 4 kHz while keeping compute latency T_d = 40 us fixed reduces effective delay T_eff = T_d + T_s/2 from what to what?",
+      "options": [
+        "From 290 us to 165 us",
+        "From 500 us to 250 us",
+        "From 250 us to 125 us",
+        "From 540 us to 290 us"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "T_s drops from 500 us to 250 us; add 40 us to T_s/2.",
+        "solution": "At 2 kHz: 40 + 250 = 290 us; at 4 kHz: 40 + 125 = 165 us.",
+        "lesson_ids": [
+          "embedded-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-10:rms-rta-task3",
+      "type": "numeric",
+      "prompt": "Three independent RMS tasks (D_i = T_i, zero blocking) have (C_1, T_1) = (0.80, 2.50) ms, (C_2, T_2) = (1.00, 4.00) ms, and (C_3, T_3) = (2.40, 10.00) ms. Run fixed-point Response-Time Analysis to compute the exact worst-case response time R_3 in milliseconds. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 6.800000000000001,
+        "unit": "ms",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Iterate R_3^(k+1) = 2.40 + ceil(R_3/2.50)*0.80 + ceil(R_3/4.00)*1.00 from R_3^(0) = 2.40 ms.",
+        "solution": "2.40 -> 4.20 -> 6.00 -> 6.80 -> 7.80 -> 8.60 -> 8.60 ms (converged <= 10.0 ms).",
+        "lesson_ids": [
+          "embedded-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "rta-02",
+            "prompt": "An alternate 3-task RMS set has (C_1, T_1) = (0.50, 2.00) ms, (C_2, T_2) = (1.20, 5.00) ms, and (C_3, T_3) = (2.60, 10.00) ms. Compute exact worst-case response time R_3 in milliseconds. Enter value and unit.",
+            "solution_spec": {
+              "answer": 7.0,
+              "unit": "ms",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Iterate from R_3^(0) = 2.60 ms.",
+              "solution": "2.60 -> 4.80 -> 5.30 -> 6.50 -> 7.00 -> 7.00 ms.",
+              "lesson_ids": [
+                "embedded-systems-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-10:liu-layland-4",
+      "type": "numeric",
+      "prompt": "Calculate the Liu-Layland sufficient utilization bound U_LL(4) = 4 * (2^(1/4) - 1) for n = 4 independent implicit-deadline RMS tasks. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.7568284600108841,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 4 * (2^0.25 - 1).",
+        "solution": "U_LL(4) = 0.75683.",
+        "lesson_ids": [
+          "embedded-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-10:rms-audit-table",
+      "type": "data_interpretation",
+      "prompt": "Consider the 3-task RMS workload (0.80/2.50, 1.00/4.00, 2.40/10.00) ms from above. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "embedded-systems-10-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "u_tot",
+          "type": "numeric",
+          "prompt": "Total CPU utilization U = sum(C_i / T_i).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "u_ll3",
+          "type": "numeric",
+          "prompt": "Liu-Layland bound U_LL(3) = 3 * (2^(1/3) - 1).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_ms",
+          "type": "numeric",
+          "prompt": "Exact RTA response time R_2 of task 2 in milliseconds.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ll_verdict",
+          "type": "single_choice",
+          "prompt": "Because U = 0.810 > U_LL(3) = 0.7798 yet R_3 = 8.60 ms <= 10.0 ms, what does Liu-Layland tell us?",
+          "options": [
+            "Liu-Layland is sufficient but not necessary; exceeding U_LL(3) is inconclusive and requires exact RTA.",
+            "Liu-Layland proves task 3 always misses its deadline.",
+            "The task set must be shifted to EDF to run at 81% utilization."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "u_tot",
+            "type": "numeric",
+            "answer": 0.81,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "u_ll3",
+            "type": "numeric",
+            "answer": 0.7797631496846196,
+            "unit": "",
+            "tolerance": 0.001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_ms",
+            "type": "numeric",
+            "answer": 1.8,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ll_verdict",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "U = 0.32 + 0.25 + 0.24 = 0.810; R_2 = 1.0 + 0.8 = 1.80 ms.",
+        "solution": "U = 0.810, U_LL(3) = 0.7798, R_2 = 1.80 ms, and Liu-Layland is strictly sufficient rather than necessary.",
+        "lesson_ids": [
+          "embedded-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-10:rms-rta-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about cyclic executives, RMS, and Response-Time Analysis.",
+      "options": [
+        "If all task periods are exact integer multiples of shorter periods (harmonic), RMS achieves 100% utilization.",
+        "The Critical Instant Theorem states that worst-case response time occurs when a task is released simultaneously with all higher-priority tasks.",
+        "Exact RTA detects deadline misses when R_i exceeds D_i even when D_i < T_i.",
+        "A valid cyclic-executive minor frame F can be arbitrarily larger than all task deadlines as long as it divides the hyperperiod."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Minor frames must satisfy 2F - gcd(F, T_i) <= D_i.",
+        "solution": "Statements 0, 1, and 2 hold; oversized minor frames violate task deadlines.",
+        "lesson_ids": [
+          "embedded-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-10:cyclic-hyperperiod",
+      "type": "single_choice",
+      "prompt": "For periodic tasks with periods 12 ms, 20 ms, and 30 ms, what is the major cycle (hyperperiod) H = lcm(12, 20, 30) in milliseconds?",
+      "options": [
+        "60 ms",
+        "120 ms",
+        "30 ms",
+        "600 ms"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Find the least common multiple of 12, 20, and 30.",
+        "solution": "lcm(12, 20, 30) = 60 ms.",
+        "lesson_ids": [
+          "embedded-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-10:rms-priority-rule",
+      "type": "single_choice",
+      "prompt": "Under Rate Monotonic priority assignment with implicit deadlines (D_i = T_i), which task receives the highest fixed priority?",
+      "options": [
+        "The task with the shortest period T_i.",
+        "The task with the largest execution time C_i.",
+        "The task with the largest utilization C_i / T_i.",
+        "The task with the longest period T_i."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Rate Monotonic orders priority monotonically with invocation rate (1 / T_i).",
+        "solution": "Shortest period T_i has the highest frequency and receives the highest priority.",
+        "lesson_ids": [
+          "embedded-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-11:ipcp-rta-task2",
+      "type": "numeric",
+      "prompt": "Under Immediate Priority Ceiling Protocol (IPCP), task 1 (T_1=5.0 ms, C_1=1.0 ms) locks mutex M_A; task 2 (T_2=10.0 ms, C_2=2.2 ms) locks M_B; task 3 (T_3=25.0 ms, C_3=4.5 ms) locks M_A for 0.55 ms and separately M_B for 0.75 ms. Compute task 2's worst-case response time R_2 in milliseconds (`R_2 = C_2 + B_2 + ceil(R_2/T_1)*C_1`). Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.95,
+        "unit": "ms",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "B_2 = max(0.55, 0.75) = 0.75 ms because ceil(M_A) = P_1 >= P_2 and ceil(M_B) = P_2 >= P_2.",
+        "solution": "B_2 = 0.75 ms -> R_2^(0) = 2.95 -> 2.95 + 1.0 = 3.95 -> 3.95 ms <= 10.0 ms.",
+        "lesson_ids": [
+          "embedded-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ipcp-02",
+            "prompt": "An alternate IPCP set has task 1 (T_1=4.0 ms, C_1=0.80 ms) locking M_A, task 2 (T_2=8.0 ms, C_2=1.80 ms) locking M_B, and task 3 (T_3=20.0 ms, C_3=4.0 ms) locking M_A for 0.45 ms and M_B for 0.60 ms. Compute task 2's worst-case response time R_2 in milliseconds. Enter value and unit.",
+            "solution_spec": {
+              "answer": 3.2,
+              "unit": "ms",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "B_2 = 0.60 ms; iterate R_2 from 1.80 + 0.60 = 2.40 ms.",
+              "solution": "2.40 -> 3.20 -> 3.20 ms.",
+              "lesson_ids": [
+                "embedded-systems-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-11:edf-demand-bound",
+      "type": "numeric",
+      "prompt": "Two sporadic tasks share a CPU under EDF with constrained deadlines: tau_1 has (C_1 = 2.0 ms, D_1 = 4.0 ms, T_1 = 6.0 ms) and tau_2 has (C_2 = 3.0 ms, D_2 = 7.0 ms, T_2 = 10.0 ms). Evaluate the processor demand h(L) in milliseconds at L = 10.0 ms (`sum max(0, floor((L-D_i)/T_i)+1)*C_i`). Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 7.0,
+        "unit": "ms",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Count jobs of tau_1 with deadline <= 10 (t=4, 10 -> 2 jobs) and tau_2 (t=7 -> 1 job).",
+        "solution": "h(10) = 2*(2.0) + 1*(3.0) = 7.0 ms <= 10.0 ms.",
+        "lesson_ids": [
+          "embedded-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-11:edf-stack-table",
+      "type": "data_interpretation",
+      "prompt": "Compare three implicit-deadline tasks (0.35 + 0.30 + 0.25 = 0.90 total utilization, non-harmonic periods) and check Cortex-M stack sizing where a task has call depth 768 B, task context frame 200 B (with FPU), and 3 nested ISRs use 256 B each on the separate Main Stack (MSP). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "embedded-systems-11-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "edf_margin",
+          "type": "numeric",
+          "prompt": "Remaining CPU utilization headroom (1.00 - U) under EDF.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "psp_bytes",
+          "type": "numeric",
+          "prompt": "Required private Process Stack (PSP) bytes for this task (call depth + context frame).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "msp_bytes",
+          "type": "numeric",
+          "prompt": "Required shared Main Stack (MSP) bytes for the 3 nested ISRs.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pip_vs_ipcp",
+          "type": "single_choice",
+          "prompt": "Which statement distinguishes Priority Inheritance Protocol (PIP) from Immediate Priority Ceiling Protocol (IPCP)?",
+          "options": [
+            "IPCP caps blocking to at most one critical section and prevents deadlock, whereas PIP allows chained blocking and deadlock.",
+            "PIP caps blocking to zero cycles while IPCP permits unbounded priority inversion.",
+            "Neither protocol can bound medium-priority preemption."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "edf_margin",
+            "type": "numeric",
+            "answer": 0.09999999999999998,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "psp_bytes",
+            "type": "numeric",
+            "answer": 968,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "msp_bytes",
+            "type": "numeric",
+            "answer": 768,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pip_vs_ipcp",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "EDF headroom = 0.10; PSP = 768 + 200 = 968 B (ISRs use MSP = 768 B).",
+        "solution": "0.10 EDF margin, 968 B PSP, 768 B MSP, and IPCP prevents chained blocking and deadlock.",
+        "lesson_ids": [
+          "embedded-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-11:edf-ipcp-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about EDF scheduling and real-time mutex protocols.",
+      "options": [
+        "For implicit-deadline (D_i = T_i) zero-blocking tasks, EDF is schedulable iff total utilization U <= 1.",
+        "Under Priority Inheritance, a high-priority task needing two distinct mutexes held by two lower-priority tasks can suffer chained blocking.",
+        "Under IPCP, a task acquiring a mutex immediately elevates its active priority to the mutex's ceiling.",
+        "With constrained deadlines D_i < T_i, U <= 1 remains sufficient for EDF schedulability."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Constrained deadlines D_i < T_i require checking processor demand h(L) <= L, not just U <= 1.",
+        "solution": "Statements 0, 1, and 2 hold; D_i < T_i can miss deadlines even when U < 1.",
+        "lesson_ids": [
+          "embedded-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-11:unbounded-inversion",
+      "type": "single_choice",
+      "prompt": "What causes 'unbounded priority inversion' when a high-priority task tau_H shares a standard binary semaphore with a low-priority task tau_L?",
+      "options": [
+        "Medium-priority tasks tau_M preempt tau_L while tau_L holds the semaphore, delaying tau_H indefinitely.",
+        "tau_H lowers its own static priority to zero upon blocking.",
+        "The hardware timer stops incrementing while a semaphore is locked.",
+        "tau_L executes faster than tau_H and releases the semaphore early."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Medium-priority work preempts the lock holder without touching the lock.",
+        "solution": "Without priority inheritance or ceiling, unrelated tau_M tasks preempt tau_L and starve tau_H.",
+        "lesson_ids": [
+          "embedded-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-11:edf-overload",
+      "type": "single_choice",
+      "prompt": "Why do many safety-oriented embedded controllers prefer fixed-priority RMS over dynamic EDF when transient CPU overloads are possible?",
+      "options": [
+        "RMS degrades predictably by shedding only the lowest-priority tasks, whereas EDF can suffer a domino effect across arbitrary tasks.",
+        "RMS supports higher utilization than EDF for arbitrary non-harmonic task sets.",
+        "EDF cannot execute on single-core microcontrollers.",
+        "RMS eliminates the need for context switching."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare deterministic priority shedding under overload.",
+        "solution": "Fixed priorities isolate high-priority tasks during overload; EDF's dynamic deadlines cause cascading misses.",
+        "lesson_ids": [
+          "embedded-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-12:wwdg-window-bounds",
+      "type": "numeric",
+      "prompt": "A synthetic windowed watchdog is clocked by an independent RC oscillator at nominal f_nom = 40.0 kHz with +-25% tolerance (f_min = 30.0 kHz, f_max = 50.0 kHz). The window opens after N_open = 900 ticks and resets after N_close = 3000 ticks. Calculate the earliest safe kick time (t_open,max = N_open / f_min) in milliseconds. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 30.0,
+        "unit": "ms",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "At the slowest clock corner (30.0 kHz), the open threshold takes longest to pass: 900 / 30000 s.",
+        "solution": "t_open,max = 900 / 30,000 = 30.00 ms.",
+        "lesson_ids": [
+          "embedded-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "wwdg-02",
+            "prompt": "An alternate windowed watchdog has nominal f_nom = 32.0 kHz with +-25% tolerance (f_min = 24.0 kHz) and opens after N_open = 720 ticks. Calculate the earliest safe kick time t_open,max in milliseconds. Enter value and unit.",
+            "solution_spec": {
+              "answer": 30.0,
+              "unit": "ms",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 720 / 24,000 s in ms.",
+              "solution": "t_open,max = 720 / 24,000 = 30.00 ms.",
+              "lesson_ids": [
+                "embedded-systems-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-12:secded-check-bits",
+      "type": "numeric",
+      "prompt": "Calculate the total number of SECDED ECC check bits (Hamming SEC bits r satisfying 2^r >= k + r + 1, plus 1 overall parity bit) required to protect a k = 32-bit SRAM data word. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 7,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find smallest r with 2^r >= 32 + r + 1 (r=6 gives 64 >= 39), then add 1 overall parity bit.",
+        "solution": "6 Hamming bits + 1 overall parity bit = 7 ECC bits (39-bit total stored word).",
+        "lesson_ids": [
+          "embedded-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-12:fault-containment-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate the 40.0 kHz +-25% windowed watchdog (N_open = 900, N_close = 3000) alongside a CRC-16 generator polynomial G(x) of degree r = 16 divisible by (x + 1). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "embedded-systems-12-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "t_close_min_ms",
+          "type": "numeric",
+          "prompt": "Latest safe kick deadline t_close,min = N_close / f_max in milliseconds.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "crc_burst_bits",
+          "type": "numeric",
+          "prompt": "Maximum consecutive burst-error length (in bits) 100% detected by any degree-16 CRC.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "crc_rand_prob",
+          "type": "numeric",
+          "prompt": "Asymptotic residual undetected error probability 2^-16 for random corrupted frames (scientific notation allowed).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "osc_choice",
+          "type": "single_choice",
+          "prompt": "Why must an independent watchdog use its own RC oscillator rather than the main HSE crystal PLL?",
+          "options": [
+            "If the main crystal halts or fails to start, a PLL-clocked watchdog stops counting and never resets the MCU.",
+            "Because RC oscillators have zero frequency drift over temperature.",
+            "Because PLL clocks cannot drive down-counters."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "t_close_min_ms",
+            "type": "numeric",
+            "answer": 60.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "crc_burst_bits",
+            "type": "numeric",
+            "answer": 16,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "crc_rand_prob",
+            "type": "numeric",
+            "answer": 1.52587890625e-05,
+            "unit": "",
+            "tolerance": 1e-07,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "osc_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "t_close,min = 3000/50000 = 60.0 ms; CRC-16 detects all bursts <= 16 bits; 2^-16 = 1.5259e-5.",
+        "solution": "t_close,min = 60.0 ms, 16-bit burst detection, 2^-16 = 1.5259e-5 random miss rate, and independent RC clock avoids common-mode crystal stall.",
+        "lesson_ids": [
+          "embedded-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-12:fault-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about watchdogs, CRCs, and memory ECC.",
+      "options": [
+        "A windowed watchdog catches both hung infinite loops (late/missing kicks) and runaway fast loops (too-early kicks).",
+        "Any CRC generator polynomial divisible by (x + 1) detects 100% of odd-weight bit-error patterns.",
+        "SECDED ECC has minimum Hamming distance d_min = 4, correcting all 1-bit errors and detecting all 2-bit errors.",
+        "Single-bit memory parity (d_min = 2) can both detect and correct any 1-bit SRAM flip."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "d_min = 2 detects 1-bit errors but cannot locate or correct them.",
+        "solution": "Statements 0, 1, and 2 hold; single-bit parity only detects odd errors without correction.",
+        "lesson_ids": [
+          "embedded-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-12:wwdg-kick-margin",
+      "type": "single_choice",
+      "prompt": "If a windowed watchdog requires kicks strictly inside (30.0 ms, 60.0 ms) across oscillator tolerances, which firmware kick interval T_kick +- jitter is valid?",
+      "options": [
+        "45.0 ms +- 5.0 ms",
+        "28.0 ms +- 4.0 ms",
+        "58.0 ms +- 5.0 ms",
+        "15.0 ms +- 1.0 ms"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Both T_kick - jitter > 30.0 ms and T_kick + jitter < 60.0 ms must hold.",
+        "solution": "[40.0, 50.0] ms fits cleanly inside (30.0, 60.0) ms.",
+        "lesson_ids": [
+          "embedded-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-12:crc-length-limit",
+      "type": "single_choice",
+      "prompt": "What happens to a CRC polynomial's minimum Hamming distance d_min if applied to frames far longer than its rated block length?",
+      "options": [
+        "d_min drops (for example from 4 down to 3 or 2), allowing specific multi-bit error patterns to go undetected.",
+        "d_min grows proportionally with payload length.",
+        "Burst error detection increases beyond r bits.",
+        "The CRC automatically corrects 1-bit errors in hardware."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "CRC Hamming distance depends on block length.",
+        "solution": "Stretching payload length beyond a polynomial's collision threshold reduces d_min.",
+        "lesson_ids": [
+          "embedded-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-13:es02-i2c-tr",
+      "type": "numeric",
+      "prompt": "From labs/embedded-firmware-traces.csv, evaluate the predicted I2C rise time `t_r = 0.8473 * R_p * C_bus` in nanoseconds for record ES02 (`i2c_rp_ohm`, `i2c_cbus_pf`). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 251.6481,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use ES02: R_p = 2700 ohm, C_bus = 110 pF; multiply 0.8473 * 2700 * 110 * 1e-3.",
+        "solution": "t_r(ES02) = 0.8473 * 2700 * 110e-3 = 251.65 ns (0.25165 us).",
+        "lesson_ids": [
+          "embedded-systems-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "es06-tr",
+            "prompt": "From labs/embedded-firmware-traces.csv, evaluate the predicted I2C rise time `t_r = 0.8473 * R_p * C_bus` in nanoseconds for record ES06 (`i2c_rp_ohm`, `i2c_cbus_pf`). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 190.6425,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use ES06: R_p = 1500 ohm, C_bus = 150 pF.",
+              "solution": "t_r(ES06) = 0.8473 * 1500 * 150e-3 = 190.64 ns.",
+              "lesson_ids": [
+                "embedded-systems-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-13:es06-jitter-snr",
+      "type": "numeric",
+      "prompt": "From labs/embedded-firmware-traces.csv, compute the predicted SAR ADC aperture-jitter SNR in dB (`-20 * log10(2*pi*f_in*t_j)`) for record ES06. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 72.91035261749195,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use ES06: f_in = 12000 Hz, t_j = 3.00e-9 s.",
+        "solution": "2*pi*12000*3e-9 = 2.2619e-4; SNR_j(ES06) = 72.910 dB.",
+        "lesson_ids": [
+          "embedded-systems-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile records ES04 and ES05 in labs/embedded-firmware-traces.csv using the governing equations. Enter numeric fields as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "embedded-systems-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "es04_lpred",
+          "type": "numeric",
+          "prompt": "Predicted additive latency L_pred = t_isr_stack + t_isr_exec + t_crit_max (in us) for ES04.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "es04_excess",
+          "type": "numeric",
+          "prompt": "Unexplained latency excess (measured_worst_latency_us - L_pred) in us for ES04.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "es05_snr_pred",
+          "type": "numeric",
+          "prompt": "Predicted ADC jitter SNR (in dB) for ES05 even though measured_jitter_snr_db is unrecorded.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "es04_diag",
+          "type": "single_choice",
+          "prompt": "What diagnostic conclusion follows from ES04's +8.70 us latency excess?",
+          "options": [
+            "An unmodeled preemption or DMA bus stall occurred beyond the single-level additive latency model.",
+            "ES04's PWM divider PSC was misconfigured.",
+            "ES04's blank ADC channel caused the latency jump."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "es04_lpred",
+            "type": "numeric",
+            "answer": 15.7,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "es04_excess",
+            "type": "numeric",
+            "answer": 8.7,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "es05_snr_pred",
+            "type": "numeric",
+            "answer": 76.43217779860558,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "es04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "ES04 L_pred = 1.50 + 5.20 + 9.00 = 15.70 us vs measured 24.40 us (+8.70 us); ES05 SNR_pred = 76.432 dB.",
+        "solution": "ES04 shows +8.70 us excess beyond additive latency, and ES05 predicts 76.432 dB while leaving the unrecorded CSV cell blank.",
+        "lesson_ids": [
+          "embedded-systems-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-13:lab-provenance-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about dataset integrity in labs/embedded-firmware-traces.csv.",
+      "options": [
+        "ES05's blank `measured_jitter_snr_db` cell represents an unrecorded channel and must never be replaced with 0.0.",
+        "Records ES01-ES03 (`hse-crystal-sweep`) share common clock and stack parameters and are not independent statistical replicates.",
+        "Every record in the lab CSV is labeled `synthetic-original` rather than physical silicon measurements.",
+        "Because ES01 and ES04 both produce 2000 Hz PWM or 1-2 kHz signals, their oscillator sweeps can be pooled as independent samples."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Correlated parameter sweeps share hardware baselines.",
+        "solution": "Statements 0, 1, and 2 hold; sweep records are correlated, not independent draws.",
+        "lesson_ids": [
+          "embedded-systems-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-13:es05-blank-rule",
+      "type": "single_choice",
+      "prompt": "Why would substituting `0` into ES05's blank `measured_jitter_snr_db` cell corrupt downstream engineering audits?",
+      "options": [
+        "0 dB implies RMS jitter noise equals full-scale signal power, falsely indicating catastrophic clock failure rather than missing telemetry.",
+        "0 dB indicates infinite ADC resolution.",
+        "CSV parsers cannot read floating-point zeros.",
+        "0 dB automatically changes ES05's run_family to hse-crystal-sweep."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Missing data and zero SNR have completely different meanings.",
+        "solution": "0 dB corresponds to 1:1 signal-to-noise ratio, not an unrecorded measurement.",
+        "lesson_ids": [
+          "embedded-systems-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-13:es03-pwm-check",
+      "type": "single_choice",
+      "prompt": "Verify the edge-aligned PWM frequency of record ES03 in labs/embedded-firmware-traces.csv (`f_clk = 48 MHz, prescaler = 12, arr_counts = 800`):",
+      "options": [
+        "5000 Hz",
+        "4000 Hz",
+        "2500 Hz",
+        "8000 Hz"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Divide 48,000,000 by (12 * 800).",
+        "solution": "48,000,000 / 9600 = 5000 Hz.",
+        "lesson_ids": [
+          "embedded-systems-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-14:duty-cycle-iavg",
+      "type": "numeric",
+      "prompt": "A synthetic node wakes every T_cycle = 12.0 s for t_act = 40.0 ms at I_act = 20.0 mA, incurs a wake burst Q_wake = 0.060 mA*s over t_wake = 4.0 ms, and sleeps for the remaining 11.956 s at I_sleep = 5.00 uA (0.00500 mA). Calculate the time-averaged current I_avg in milliamps (mA). Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.07664833333333335,
+        "unit": "mA",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "I_avg = (20.0*0.040 + 0.060 + 0.005*11.956) / 12.0.",
+        "solution": "I_avg = (0.800 + 0.060 + 0.05978) / 12.0 = 0.07665 mA.",
+        "lesson_ids": [
+          "embedded-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "pwr-02",
+            "prompt": "An alternate node wakes every T_cycle = 10.0 s for t_act = 25.0 ms at I_act = 18.0 mA, with Q_wake = 0.050 mA*s over t_wake = 5.0 ms and I_sleep = 4.00 uA (0.00400 mA) for 9.970 s. Calculate I_avg in mA. Enter value and unit.",
+            "solution_spec": {
+              "answer": 0.053988,
+              "unit": "mA",
+              "tolerance": 0.002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "current": 1
+              }
+            },
+            "feedback": {
+              "hint": "Sum active, wake, and sleep charge over 10.0 s.",
+              "solution": "I_avg = (0.450 + 0.050 + 0.03988) / 10.0 = 0.05399 mA.",
+              "lesson_ids": [
+                "embedded-systems-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-14:sleep-breakeven",
+      "type": "numeric",
+      "prompt": "Transitioning a 3.0 V MCU into and out of deep sleep costs E_wake = 180 uJ. Light-idle power is P_idle = 4.50 mW and deep-sleep power is P_sleep = 15.0 uW (0.015 mW). Compute the minimum idle gap break-even time t_be in milliseconds (`E_wake / (P_idle - P_sleep)`). Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 40.133779264214056,
+        "unit": "ms",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Divide 180e-6 J by (0.0045 - 0.000015) W and convert to ms.",
+        "solution": "t_be = 180e-6 / 0.004485 = 40.13 ms.",
+        "lesson_ids": [
+          "embedded-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-14:battery-dvfs-table",
+      "type": "data_interpretation",
+      "prompt": "A 3.0 V battery node packs a 1500 mAh cell derated to 80% usable capacity (1200 mAh), drawing I_avg = 0.07665 mA. Separately, a CPU workload running at 1.8 V, 48 MHz finishes in 10 ms at dynamic power 9.0 mW; DVFS reduces voltage to 1.2 V at 24 MHz (same effective capacitance, active time doubles to 20 ms). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "embedded-systems-14-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "life_days",
+          "type": "numeric",
+          "prompt": "Estimated battery lifetime in days (`usable_mAh / I_avg / 24`).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "edyn_orig_uj",
+          "type": "numeric",
+          "prompt": "Original dynamic energy consumed in microjoules (9.0 mW * 10 ms).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "edyn_dvfs_uj",
+          "type": "numeric",
+          "prompt": "DVFS dynamic energy consumed in microjoules (`90 uJ * (1.2 / 1.8)^2`).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "race_vs_dvfs",
+          "type": "single_choice",
+          "prompt": "When is 'race-to-sleep' (running faster at fixed V_DD) better than slowing f_clk at fixed V_DD?",
+          "options": [
+            "When lowering f_clk does not lower V_DD, running faster minimizes the duration of static leakage/peripheral overhead.",
+            "Running faster at fixed V_DD reduces C*V^2 dynamic energy per instruction by 50%.",
+            "Race-to-sleep works only when deep-sleep current exceeds active current."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "life_days",
+            "type": "numeric",
+            "answer": 652.3299049772771,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "edyn_orig_uj",
+            "type": "numeric",
+            "answer": 90.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "edyn_dvfs_uj",
+            "type": "numeric",
+            "answer": 40.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "race_vs_dvfs",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Life = 1200 / 0.07665 / 24 = 652.3 days; E_dyn scales as V^2 -> 90 * (4/9) = 40.0 uJ.",
+        "solution": "652.3 days runtime, 90 uJ -> 40 uJ under DVFS, and race-to-sleep wins when V_DD cannot scale down.",
+        "lesson_ids": [
+          "embedded-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-14:power-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about embedded low-power duty cycling and DVFS.",
+      "options": [
+        "At fixed supply voltage V_DD, dynamic CMOS energy per fixed instruction count is approximately independent of clock frequency.",
+        "Entering deep sleep for an idle interval shorter than t_be wastes more energy on wake-up overhead than it saves.",
+        "Lowering V_DD via DVFS cuts dynamic switching energy per cycle quadratically as V_DD^2.",
+        "When deep-sleep current is 1 uA, wake-up current spikes have zero effect on short-period battery life."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Short wake intervals amplify Q_wake / T_cycle.",
+        "solution": "Statements 0, 1, and 2 hold; frequent wakes make Q_wake dominant.",
+        "lesson_ids": [
+          "embedded-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-14:esr-brownout",
+      "type": "single_choice",
+      "prompt": "Why can a cold primary lithium battery with high internal ESR trip brown-out reset during a 30 mA radio TX burst even when remaining capacity is 70%?",
+      "options": [
+        "I_tx * R_esr voltage droop pulls V_DD below the MCU brown-out threshold during the current spike.",
+        "High ESR increases the sleep duty cycle automatically.",
+        "Cold temperatures double CPU clock frequency.",
+        "Brown-out detectors only monitor deep-sleep current."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Account for terminal voltage sag V_term = V_ocv - I * R_esr.",
+        "solution": "Pulsed current across cold cell ESR drops terminal voltage below BOR cutoff.",
+        "lesson_ids": [
+          "embedded-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-14:static-leakage-race",
+      "type": "single_choice",
+      "prompt": "A microcontroller executes 240,000 cycles of fixed work at V_DD = 3.3 V with dynamic energy 120 uJ and fixed static active overhead 3.0 mA. How much static active charge is saved by running at 48 MHz (5.0 ms) instead of 24 MHz (10.0 ms)?",
+      "options": [
+        "15.0 uC",
+        "30.0 uC",
+        "5.0 uC",
+        "60.0 uC"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Charge = 3.0 mA * (10.0 - 5.0) ms.",
+        "solution": "3.0 mA * 5.0 ms = 15.0 uC saved.",
+        "lesson_ids": [
+          "embedded-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-project-guide:rehearsal-r1-u",
+      "type": "numeric",
+      "prompt": "From assignments/embedded-node-rehearsal.csv, compute the 3-task RMS CPU utilization U_rms = sum(C_i / T_i) for rehearsal candidate R_NODE_1. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.64,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "250/1000 + 600/2500 + 1200/8000.",
+        "solution": "U_rms(R_NODE_1) = 0.250 + 0.240 + 0.150 = 0.6400.",
+        "lesson_ids": [
+          "embedded-systems-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "r2-u",
+            "prompt": "From assignments/embedded-node-rehearsal.csv, compute the 3-task RMS CPU utilization U_rms = sum(C_i / T_i) for rehearsal candidate R_NODE_2. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 1.0250000000000001,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "400/1000 + 1000/2500 + 1800/8000.",
+              "solution": "U_rms(R_NODE_2) = 0.400 + 0.400 + 0.225 = 1.0250.",
+              "lesson_ids": [
+                "embedded-systems-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-project-guide:rehearsal-r1-tr",
+      "type": "numeric",
+      "prompt": "From assignments/embedded-node-rehearsal.csv, compute the I2C Fast-Mode rise time t_r = 0.8473 * R_p * C_bus in nanoseconds for R_NODE_1. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 223.68720000000002,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "0.8473 * 2200 * 120e-3.",
+        "solution": "t_r(R_NODE_1) = 223.69 ns <= 300.0 ns.",
+        "lesson_ids": [
+          "embedded-systems-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Evaluate the remaining coupled metrics for R_NODE_1 and R_NODE_2 in assignments/embedded-node-rehearsal.csv. Enter numeric responses as bare numbers.",
+      "points": 5,
+      "objective_ids": [
+        "embedded-systems-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_lmax",
+          "type": "numeric",
+          "prompt": "Worst-case interrupt latency L_max in us for R_NODE_1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_snr",
+          "type": "numeric",
+          "prompt": "SAR ADC aperture-jitter SNR in dB for R_NODE_1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_iavg",
+          "type": "numeric",
+          "prompt": "Duty-cycled average current I_avg in mA for R_NODE_1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_iavg",
+          "type": "numeric",
+          "prompt": "Duty-cycled average current I_avg in mA for R_NODE_2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "reh_decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate passes all five screening thresholds (U<=0.77976, L<=25 us, t_r<=300 ns, SNR>=70 dB, I_avg<=1.50 mA)?",
+          "options": [
+            "R_NODE_1 passes all five thresholds, whereas R_NODE_2 fails all five.",
+            "Both R_NODE_1 and R_NODE_2 pass all five thresholds.",
+            "R_NODE_2 passes all five while R_NODE_1 fails I_avg."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_lmax",
+            "type": "numeric",
+            "answer": 17.5,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_snr",
+            "type": "numeric",
+            "answer": 73.93340306643958,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_iavg",
+            "type": "numeric",
+            "answer": 1.0752,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_iavg",
+            "type": "numeric",
+            "answer": 2.9800000000000004,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "reh_decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "R_NODE_1: L=17.50 us, SNR=73.93 dB, I_avg=1.0752 mA; R_NODE_2: I_avg=2.9800 mA.",
+        "solution": "R_NODE_1 passes every threshold; R_NODE_2 violates all five bounds.",
+        "lesson_ids": [
+          "embedded-systems-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every valid idealization or scope boundary noted in the Embedded Node Audit Project Guide.",
+      "options": [
+        "Liu-Layland utilization ignores mutex blocking B_i and RTOS context-switch overhead.",
+        "L_max = t_crit + t_stack + t_dma_stall assumes additive non-overlapping hardware stalls.",
+        "Lumped C_bus ignores transmission-line reflections and static V_OL sink verification.",
+        "Passing all five algebraic thresholds establishes ISO 26262 ASIL-D certification."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Algebraic screening never establishes functional safety certification.",
+        "solution": "Statements 0, 1, and 2 hold; safety certification requires independent standards compliance.",
+        "lesson_ids": [
+          "embedded-systems-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-project-guide:rehearsal-r2-snr",
+      "type": "single_choice",
+      "prompt": "What is the SAR ADC aperture-jitter SNR (in dB) of R_NODE_2 (`f_in = 10000 Hz`, `adc_jitter_s = 1.0e-8 s`)?",
+      "options": [
+        "64.04 dB",
+        "73.93 dB",
+        "70.06 dB",
+        "80.00 dB"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate -20*log10(2*pi*10000*1e-8).",
+        "solution": "-20*log10(6.2832e-4) = 64.036 dB < 70.0 dB.",
+        "lesson_ids": [
+          "embedded-systems-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-project-guide:scope-boundary",
+      "type": "single_choice",
+      "prompt": "Why does the project guide separate rehearsal verification (`R_NODE_1`, `R_NODE_2`) from candidate screening (`P_E1..P_E4`)?",
+      "options": [
+        "To verify every formula and unit conversion on known reference rows before screening unseen project candidates.",
+        "Because R_NODE_1 uses a completely different set of five equations.",
+        "To certify R_NODE_1 for medical patient dosing.",
+        "Because CSV files cannot hold more than two rows."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Rehearsal checks pipeline correctness independently before evaluating candidates.",
+        "solution": "Verifying formulas on rehearsal rows catches unit or formula bugs before screening P_E1..P_E4.",
+        "lesson_ids": [
+          "embedded-systems-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-15:synth-r2-rta",
+      "type": "numeric",
+      "prompt": "A coupled controller schedules tau_1 (C_1 = 0.25 ms, T_1 = 1.00 ms) and tau_2 (C_2 = 0.90 ms, T_2 = 2.50 ms) with IPCP blocking B_2 = 0.20 ms. Compute exact worst-case response time R_2 in milliseconds. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.6,
+        "unit": "ms",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "R_2^(0) = 0.90 + 0.20 = 1.10 ms; iterate R_2 = 1.10 + ceil(R_2 / 1.00)*0.25.",
+        "solution": "1.10 -> 1.10 + 2(0.25) = 1.60 -> 1.10 + 2(0.25) = 1.60 ms.",
+        "lesson_ids": [
+          "embedded-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "synth-r2-02",
+            "prompt": "An alternate coupled controller schedules tau_1 (C_1 = 0.30 ms, T_1 = 1.00 ms) and tau_2 (C_2 = 1.10 ms, T_2 = 2.50 ms) with IPCP blocking B_2 = 0.15 ms. Compute exact R_2 in milliseconds. Enter value and unit.",
+            "solution_spec": {
+              "answer": 1.85,
+              "unit": "ms",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "R_2^(0) = 1.25 ms; iterate.",
+              "solution": "1.25 -> 1.25 + 2(0.30) = 1.85 -> 1.85 ms.",
+              "lesson_ids": [
+                "embedded-systems-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-15:synth-end-to-end",
+      "type": "numeric",
+      "prompt": "If the above controller has hardware IRQ + I2C bus acquisition latency 160 us (`0.160 ms`), task response time R_2 = 1.60 ms, and an 800 Hz shadow-preloaded PWM stage (`T_pwm = 1.25 ms`), compute total worst-case sensor-to-PWM loop latency in milliseconds. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.01,
+        "unit": "ms",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Sum 0.160 + 1.60 + 1.25 ms.",
+        "solution": "T_loop,wc = 0.160 + 1.60 + 1.25 = 3.010 ms.",
+        "lesson_ids": [
+          "embedded-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-15:synth-audit-table",
+      "type": "data_interpretation",
+      "prompt": "Audit a coupled 3.30 V node running I2C (R_p = 1800 ohm, C_bus = 150 pF, V_OL = 0.40 V), 12-bit SAR ADC (f_in = 8.0 kHz, t_j = 5.0 ns), and 20% derated 1000 mAh battery (800 mAh usable) at I_avg = 0.250 mA. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "embedded-systems-15-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "tr_ns",
+          "type": "numeric",
+          "prompt": "I2C rise time t_r in nanoseconds.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "iol_ma",
+          "type": "numeric",
+          "prompt": "I2C driver sink current I_OL in mA.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "snr_db",
+          "type": "numeric",
+          "prompt": "ADC aperture-jitter SNR in dB.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "life_h",
+          "type": "numeric",
+          "prompt": "Expected battery runtime in hours.",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tr_ns",
+            "type": "numeric",
+            "answer": 228.77100000000002,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "iol_ma",
+            "type": "numeric",
+            "answer": 1.611111111111111,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "snr_db",
+            "type": "numeric",
+            "answer": 71.99520280627846,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "life_h",
+            "type": "numeric",
+            "answer": 3200.0,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "t_r = 228.77 ns; I_OL = 1.611 mA; SNR_j = 72.00 dB; life = 3200 h.",
+        "solution": "All four coupled values verify cleanly: 228.77 ns, 1.611 mA, 72.00 dB, and 3200 h.",
+        "lesson_ids": [
+          "embedded-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-15:synth-tradeoffs-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate cross-domain coupling statement in embedded node design.",
+      "options": [
+        "Decreasing I2C pull-up R_p shortens rise time t_r but increases static LOW-state power dissipation.",
+        "Offloading ADC captures to DMA reduces CPU utilization while potentially introducing DMA SRAM contention into interrupt latency.",
+        "Slowing the digital control loop sample rate T_s lowers CPU utilization at the cost of increased phase-margin erosion.",
+        "Increasing system clock frequency at fixed V_DD always reduces peak active current draw."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Higher clock frequency raises dynamic power P_dyn ~ C*V^2*f and active current.",
+        "solution": "Statements 0, 1, and 2 hold; raising f_sys increases instantaneous active current.",
+        "lesson_ids": [
+          "embedded-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-15:dim-check",
+      "type": "single_choice",
+      "prompt": "Check dimensional consistency of the I2C pull-up equation t_r = 0.8473 * R_p * C_bus: what is the SI unit of (ohm * farad)?",
+      "options": [
+        "seconds (s)",
+        "volts (V)",
+        "hertz (Hz)",
+        "amperes (A)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Ohm = V/A and Farad = C/V = A*s/V.",
+        "solution": "(V/A) * (A*s/V) = s.",
+        "lesson_ids": [
+          "embedded-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-15:coupled-margin",
+      "type": "single_choice",
+      "prompt": "If an active firmware loop reduces T_cycle from 200 ms to 100 ms while keeping t_act = 5.0 ms, I_act = 20 mA, and I_sleep = 0.10 mA fixed, what happens to average current?",
+      "options": [
+        "Duty cycle doubles from 2.5% to 5.0%, raising I_avg from 0.5975 mA to 1.095 mA.",
+        "I_avg halves because sleep time is halved.",
+        "I_avg remains unchanged.",
+        "I_sleep doubles while active contribution stays constant."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Halving T_cycle at fixed t_act doubles d_act.",
+        "solution": "d_act increases from 0.025 to 0.050, increasing I_avg from 0.5975 mA to 1.095 mA.",
+        "lesson_ids": [
+          "embedded-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-16:ident-i2c-tr",
+      "type": "numeric",
+      "prompt": "Two synthetic I2C designs (N_A: R_p = 3000 ohm, C_bus = 100 pF; N_B: R_p = 1000 ohm, C_bus = 300 pF) share the exact same rise time t_r = 0.8473 * R_p * C_bus. Compute this shared rise time t_r in nanoseconds. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 254.19000000000003,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "0.8473 * 3000 * 100e-3.",
+        "solution": "Both designs yield t_r = 254.19 ns.",
+        "lesson_ids": [
+          "embedded-systems-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ident-02",
+            "prompt": "Two alternate synthetic I2C designs (R_p = 2500 ohm, C_bus = 120 pF and R_p = 1500 ohm, C_bus = 200 pF) share the same R_p * C_bus product. Compute their shared rise time t_r in nanoseconds. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 254.19,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "0.8473 * 2500 * 120e-3.",
+              "solution": "Both designs yield t_r = 254.19 ns.",
+              "lesson_ids": [
+                "embedded-systems-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-16:ident-iol-delta",
+      "type": "numeric",
+      "prompt": "At V_DD = 3.30 V and V_OL = 0.40 V, compute the difference in driver sink current (I_OL,B - I_OL,A) in milliamps (mA) between N_B (R_p = 1000 ohm) and N_A (R_p = 3000 ohm). Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.9333333333333331,
+        "unit": "mA",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "I_OL,B = 2.90/1.0 = 2.90 mA; I_OL,A = 2.90/3.0 = 0.967 mA.",
+        "solution": "Delta I_OL = 2.900 - 0.967 = 1.933 mA.",
+        "lesson_ids": [
+          "embedded-systems-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-16:model-identifiability-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze orthogonal diagnostic probes across two degenerate scalar observations: I2C N_A vs N_B (V_DD = 3.30 V, V_OL = 0.40 V) and an ADC tested at f_in = 5.0 kHz vs f_in = 50.0 kHz with t_j = 5.0 ns. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "embedded-systems-16-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "iol_a",
+          "type": "numeric",
+          "prompt": "Static sink current I_OL,A in mA for N_A (R_p = 3000 ohm).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "iol_b",
+          "type": "numeric",
+          "prompt": "Static sink current I_OL,B in mA for N_B (R_p = 1000 ohm).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "snr_drop_db",
+          "type": "numeric",
+          "prompt": "Expected drop in aperture-jitter SNR (in dB) when increasing f_in 10x from 5 kHz to 50 kHz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pin_probe",
+          "type": "single_choice",
+          "prompt": "Which orthogonal test breaks the degeneracy in L_max = t_crit + t_stack + t_dma_stall?",
+          "options": [
+            "Switching PRIMASK to BASEPRI >= 2 while relocating DMA buffers to a dedicated SRAM bank isolates software masking from DMA contention.",
+            "Measuring only the average PWM frequency on an oscilloscope.",
+            "Setting t_crit = 0 in the spreadsheet without changing firmware."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "iol_a",
+            "type": "numeric",
+            "answer": 0.9666666666666667,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "iol_b",
+            "type": "numeric",
+            "answer": 2.9,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "snr_drop_db",
+            "type": "numeric",
+            "answer": 20.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pin_probe",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "I_OL,A = 0.967 mA, I_OL,B = 2.900 mA, 10x frequency shift drops SNR_j by 20.0 dB.",
+        "solution": "0.967 mA vs 2.900 mA separates R_p/C_bus, 20.0 dB drop isolates jitter, and BASEPRI vs SRAM2 separates latency sources.",
+        "lesson_ids": [
+          "embedded-systems-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-16:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about timing model identifiability and scope limits.",
+      "options": [
+        "Observing a single scalar rise time t_r constrains only the product R_p * C_bus, not R_p and C_bus independently.",
+        "Sweeping ADC input tone frequency f_in distinguishes clock aperture jitter (-20 dB/decade) from flat thermal/quantization noise.",
+        "Checking five algebraic inequalities on synthetic CSV rows provides no ISO 26262, DO-178C, or medical regulatory clearance.",
+        "If an ADC achieves 72 dB SINAD at 5 kHz, it is guaranteed to achieve 72 dB SINAD at 500 kHz regardless of clock jitter."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Higher f_in amplifies aperture jitter noise by 20 dB/decade.",
+        "solution": "Statements 0, 1, and 2 hold; raising f_in from 5 kHz to 500 kHz drops jitter SNR by 40 dB.",
+        "lesson_ids": [
+          "embedded-systems-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-16:jitter-sweep-slope",
+      "type": "single_choice",
+      "prompt": "If increasing an ADC input sine frequency from 10 kHz to 40 kHz leaves measured SINAD unchanged within 0.2 dB, what can be concluded?",
+      "options": [
+        "Static quantization/thermal/distortion noise dominates over clock aperture jitter in this frequency band.",
+        "Clock aperture jitter is infinite.",
+        "The ADC sampling capacitor C_sh is open-circuited.",
+        "Quantization step size scales proportionally with f_in."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Jitter noise scales with f_in; flat SINAD indicates a frequency-independent floor.",
+        "solution": "Flat SINAD across a 4x frequency sweep shows static noise, not aperture jitter, dominates.",
+        "lesson_ids": [
+          "embedded-systems-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-16:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "Which claim is explicitly outside the scope of this Embedded Systems course package?",
+      "options": [
+        "Functional-safety certification (ISO 26262 / DO-178C / IEC 62304), clinical medical approval, and live high-voltage switching procedures.",
+        "Computing Rate Monotonic exact Response-Time Analysis on synthetic task parameters.",
+        "Sizing I2C pull-up resistors from V_OL, I_OL, and lumped bus capacitance.",
+        "Evaluating SECDED Hamming check-bit counts for 32-bit SRAM words."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Review the explicit scope exclusions in syllabus.md and scope-crosswalk.md.",
+        "solution": "Safety certification, medical regulatory approval, and live mains/high-voltage switching are strictly excluded.",
+        "lesson_ids": [
+          "embedded-systems-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}
