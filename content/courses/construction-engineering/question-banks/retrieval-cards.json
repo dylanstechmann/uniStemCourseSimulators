@@ -1,0 +1,648 @@
+{
+  "schema_version": "1.0",
+  "course_id": "construction-engineering",
+  "cards": [
+    {
+      "id": "construction-engineering-1-card-1",
+      "lesson_id": "construction-engineering-1",
+      "front": "Tributary line load on a rectangular bay beam",
+      "back": "w = q * s_trib [kN/m], giving simply supported midspan moment M_max = w L^2 / 8.",
+      "objective_ids": [
+        "construction-engineering-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-1-card-2",
+      "lesson_id": "construction-engineering-1",
+      "front": "Equivalent lateral seismic base shear",
+      "back": "V_b = C_s * W_eff, distributing horizontal inertial demand by story height h_i.",
+      "objective_ids": [
+        "construction-engineering-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-1-card-3",
+      "lesson_id": "construction-engineering-1",
+      "front": "Why uplift checks factor dead load by 0.9 D",
+      "back": "Gravity dead weight opposes wind uplift; reducing it guards against overestimating stabilizing ballast.",
+      "objective_ids": [
+        "construction-engineering-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-1-card-4",
+      "lesson_id": "construction-engineering-1",
+      "front": "Capacity-to-demand (CDR) vs. demand-to-capacity (DCR)",
+      "back": "CDR = phi*R_n / R_u >= 1.0 and DCR = R_u / (phi*R_n) <= 1.0 for idealized adequacy.",
+      "objective_ids": [
+        "construction-engineering-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-2-card-1",
+      "lesson_id": "construction-engineering-2",
+      "front": "Terzaghi effective vertical stress",
+      "back": "sigma'_v = sigma_v - u; below a static water table, effective stress grows at buoyant rate gamma' = gamma_sat - gamma_w.",
+      "objective_ids": [
+        "construction-engineering-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-2-card-2",
+      "lesson_id": "construction-engineering-2",
+      "front": "Terzaghi general bearing capacity",
+      "back": "q_ult = c'*Nc*sc + q_bar*Nq + 0.5*gamma'*B*Ngamma*sgamma; groundwater lowers q_bar and gamma'.",
+      "objective_ids": [
+        "construction-engineering-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-2-card-3",
+      "lesson_id": "construction-engineering-2",
+      "front": "Middle-third kern eccentricity limit",
+      "back": "Full base compression requires e = M/P <= B/6, giving q_max,min = (P/(BL))*(1 +/- 6e/B).",
+      "objective_ids": [
+        "construction-engineering-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-2-card-4",
+      "lesson_id": "construction-engineering-2",
+      "front": "Lift-off peak pressure when B/6 < e < B/2",
+      "back": "Soil cannot carry tension, shrinking compressed contact width to 3*(B/2 - e) and amplifying q_max = 2P/(3L*(B/2 - e)).",
+      "objective_ids": [
+        "construction-engineering-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-3-card-1",
+      "lesson_id": "construction-engineering-3",
+      "front": "Normally consolidated 1D settlement",
+      "back": "Sc = (Cc * H0 / (1 + e0)) * log10((sigma0' + dsigma') / sigma0'), using base-10 logarithm.",
+      "objective_ids": [
+        "construction-engineering-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-3-card-2",
+      "lesson_id": "construction-engineering-3",
+      "front": "Overconsolidated two-branch settlement",
+      "back": "Follow slope Cr up to preconsolidation pressure sigma'_p, then slope Cc above sigma'_p.",
+      "objective_ids": [
+        "construction-engineering-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-3-card-3",
+      "lesson_id": "construction-engineering-3",
+      "front": "Terzaghi consolidation time scaling",
+      "back": "t = Tv * H_dr^2 / c_v (Tv = 0.197 at U=50%, 0.848 at U=90%); halving drainage faces quadruples t.",
+      "objective_ids": [
+        "construction-engineering-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-3-card-4",
+      "lesson_id": "construction-engineering-3",
+      "front": "Infinite-slope parallel seepage penalty",
+      "back": "Steady parallel seepage reduces cohesionless FS_dry = tan(phi')/tan(beta) by buoyant ratio gamma'/gamma_sat (~0.5).",
+      "objective_ids": [
+        "construction-engineering-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-4-card-1",
+      "lesson_id": "construction-engineering-4",
+      "front": "Whitney rectangular stress block depth a",
+      "back": "a = (A_s * f_y) / (0.85 * f'_c * b) assuming tension steel yields (epsilon_t >= epsilon_y).",
+      "objective_ids": [
+        "construction-engineering-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-4-card-2",
+      "lesson_id": "construction-engineering-4",
+      "front": "Nominal flexural capacity M_n",
+      "back": "M_n = A_s * f_y * (d - a/2), converted from N*mm to kN*m via 10^-6.",
+      "objective_ids": [
+        "construction-engineering-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-4-card-3",
+      "lesson_id": "construction-engineering-4",
+      "front": "Balanced steel ratio rho_b",
+      "back": "rho_b = 0.85 * beta1 * (f'_c / f_y) * (0.003 / (0.003 + f_y / E_s)); stay well below rho_b for ductile yielding.",
+      "objective_ids": [
+        "construction-engineering-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-4-card-4",
+      "lesson_id": "construction-engineering-4",
+      "front": "Truss-analogy shear capacity V_n",
+      "back": "V_n = V_c + V_s with V_c = 0.17*sqrt(f'_c)*b_w*d and V_s = A_v * f_yt * d / s (s <= d/2).",
+      "objective_ids": [
+        "construction-engineering-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-5-card-1",
+      "lesson_id": "construction-engineering-5",
+      "front": "Elastic vs. inelastic column buckling threshold",
+      "back": "KL/r <= 4.71*sqrt(E/Fy) uses inelastic F_cr = (0.658^(Fy/Fe))*Fy; larger slenderness uses elastic 0.877*Fe.",
+      "objective_ids": [
+        "construction-engineering-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-5-card-2",
+      "lesson_id": "construction-engineering-5",
+      "front": "Why higher-Fy steel fails to help slender columns",
+      "back": "In the elastic regime, F_cr depends solely on E and KL/r, not yield stress F_y.",
+      "objective_ids": [
+        "construction-engineering-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-5-card-3",
+      "lesson_id": "construction-engineering-5",
+      "front": "Lateral-torsional buckling (LTB) control",
+      "back": "Bracing the compression flange cuts unbraced length L_b and boosts flexural buckling capacity without heavier steel.",
+      "objective_ids": [
+        "construction-engineering-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-5-card-4",
+      "lesson_id": "construction-engineering-5",
+      "front": "Competing bolted connection limit states",
+      "back": "Connection capacity per bolt is min(n_s*F_nv*A_b, 1.2*l_c*t*F_u, 2.4*d_b*t*F_u), plus net-section plate fracture.",
+      "objective_ids": [
+        "construction-engineering-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-6-card-1",
+      "lesson_id": "construction-engineering-6",
+      "front": "Powers gel-space ratio X",
+      "back": "X = 0.68*alpha / (0.32*alpha + w/c); higher w/c leaves capillary porosity that degrades strength and raises permeability.",
+      "objective_ids": [
+        "construction-engineering-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-6-card-2",
+      "lesson_id": "construction-engineering-6",
+      "front": "Abrams water-to-cement strength law",
+      "back": "f'_c = A / B^(w/c), reflecting exponential porosity-strength decay as excess water dilutes paste.",
+      "objective_ids": [
+        "construction-engineering-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-6-card-3",
+      "lesson_id": "construction-engineering-6",
+      "front": "Adiabatic rise & restrained shrinkage stress",
+      "back": "dT_ad = m_c*H_hyd*alpha / (rho*c_p); external restraint turns cooling into tension sigma_res = K_R*E_eff*alpha_T*dT.",
+      "objective_ids": [
+        "construction-engineering-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-6-card-4",
+      "lesson_id": "construction-engineering-6",
+      "front": "Fickian cover-depth scaling",
+      "back": "x_d = K_d*sqrt(t) gives t_crit = (c_cov / K_d)^2, provided shrinkage cracks do not bypass cover.",
+      "objective_ids": [
+        "construction-engineering-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-7-card-1",
+      "lesson_id": "construction-engineering-7",
+      "front": "Dry-soil conservation across earthwork states",
+      "back": "V_B * gamma_d,B = V_L * gamma_d,L = V_C * gamma_d,C; never mix bank, loose, and compacted m^3 directly.",
+      "objective_ids": [
+        "construction-engineering-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-7-card-2",
+      "lesson_id": "construction-engineering-7",
+      "front": "Swell and shrinkage conversion factors",
+      "back": "V_L = V_B*(1 + Sw) and V_C = V_B*(1 - Sh), so required bank cut for fill is V_C / (1 - Sh).",
+      "objective_ids": [
+        "construction-engineering-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-7-card-3",
+      "lesson_id": "construction-engineering-7",
+      "front": "Cumulative mass-haul ordinate M_k",
+      "back": "M_k = sum(V_cut - V_fill,bank); rising = cut, falling = fill, M_a = M_b = balanced loop, M_n < 0 = borrow.",
+      "objective_ids": [
+        "construction-engineering-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-7-card-4",
+      "lesson_id": "construction-engineering-7",
+      "front": "Overhaul moment & haul productivity",
+      "back": "OH = V_OH*(d_bar - d_free); hourly bank rate Q_B = (60*eta*V_truck,L / T_cyc) / (1 + Sw).",
+      "objective_ids": [
+        "construction-engineering-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-8-card-1",
+      "lesson_id": "construction-engineering-8",
+      "front": "Metric Rational peak runoff",
+      "back": "Q_p = (C_bar * i_mm/h * A_ha) / 360 [m^3/s], valid only for peak flow over uniform storm duration >= t_c.",
+      "objective_ids": [
+        "construction-engineering-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-8-card-2",
+      "lesson_id": "construction-engineering-8",
+      "front": "SCS Curve Number storage & runoff",
+      "back": "S = 25,400/CN - 254 mm; Q_run = (P - 0.2S)^2 / (P + 0.8S) when P > 0.2S, else 0.",
+      "objective_ids": [
+        "construction-engineering-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-8-card-3",
+      "lesson_id": "construction-engineering-8",
+      "front": "Manning uniform open-channel flow",
+      "back": "V = (1/n) * R_h^(2/3) * S_0^(1/2) with hydraulic radius R_h = A_w / P_w.",
+      "objective_ids": [
+        "construction-engineering-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-8-card-4",
+      "lesson_id": "construction-engineering-8",
+      "front": "Detention volume routing balance",
+      "back": "dV_store = integral(Q_in - Q_out) dt when post-development peak inflow exceeds downstream release.",
+      "objective_ids": [
+        "construction-engineering-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-9-card-1",
+      "lesson_id": "construction-engineering-9",
+      "front": "Parallel-path effective transmittance U_eff",
+      "back": "U_eff = (1 - f_bridge)*U_cav + f_bridge*U_stud; parallel paths average U = 1/R, never R directly.",
+      "objective_ids": [
+        "construction-engineering-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-9-card-2",
+      "lesson_id": "construction-engineering-9",
+      "front": "Series interface temperature drop",
+      "back": "T_m = T_i - (R_{i->m}/R_tot)*(T_i - T_o); condensation occurs if local vapor pressure e_v > e_s(T_m).",
+      "objective_ids": [
+        "construction-engineering-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-9-card-3",
+      "lesson_id": "construction-engineering-9",
+      "front": "Continuous exterior thermal break benefit",
+      "back": "Exterior insulation adds resistance in series to both cavity and stud paths while warming sheathing above dew point.",
+      "objective_ids": [
+        "construction-engineering-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-9-card-4",
+      "lesson_id": "construction-engineering-9",
+      "front": "ACH sensible ventilation load",
+      "back": "Q_vent = rho_a * c_p,a * (ACH * V_room / 3600) * (T_i - T_o), with rho_a * c_p,a ~ 1206 J/(m^3*K).",
+      "objective_ids": [
+        "construction-engineering-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-10-card-1",
+      "lesson_id": "construction-engineering-10",
+      "front": "Worst-case vs. RSS tolerance stack",
+      "back": "Delta_WC = sum(|Delta_i|); independent zero-mean scatter uses Delta_RSS = sqrt(sum(Delta_i^2)); systematic bias adds linearly.",
+      "objective_ids": [
+        "construction-engineering-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-10-card-2",
+      "lesson_id": "construction-engineering-10",
+      "front": "Two-leg bridle sling amplification",
+      "back": "T_sling = W_dyn / (2*sin(theta)); at theta = 30 deg each leg carries 100% of W_dyn plus inward compression W_dyn/(2*tan(theta)).",
+      "objective_ids": [
+        "construction-engineering-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-10-card-3",
+      "lesson_id": "construction-engineering-10",
+      "front": "Spreader beam mechanical advantage",
+      "back": "Keeps rigging slings vertical/steep above pick lugs without needing excessive vertical hook headroom.",
+      "objective_ids": [
+        "construction-engineering-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-10-card-4",
+      "lesson_id": "construction-engineering-10",
+      "front": "Crane tipping stability margin",
+      "back": "FS_tip = M_stab / (W_dyn*r_boom + W_boom*r_b), decaying roughly as 1/r_boom at long outreach.",
+      "objective_ids": [
+        "construction-engineering-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-11-card-1",
+      "lesson_id": "construction-engineering-11",
+      "front": "CPM forward & backward pass",
+      "back": "ES_j = max(EF_pred), EF = ES + d; LF_i = min(LS_succ), LS = LF - d.",
+      "objective_ids": [
+        "construction-engineering-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-11-card-2",
+      "lesson_id": "construction-engineering-11",
+      "front": "Total float (TF) vs. free float (FF)",
+      "back": "TF = LS - ES (project delay slack); FF = min(ES_succ) - EF (successor start slack), with 0 <= FF <= TF.",
+      "objective_ids": [
+        "construction-engineering-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-11-card-3",
+      "lesson_id": "construction-engineering-11",
+      "front": "Minimum-cost linear crashing",
+      "back": "Crash Slope s = (C_crash - C_norm)/(d_norm - d_crash); crash cheapest critical activity (or one per tied parallel critical path).",
+      "objective_ids": [
+        "construction-engineering-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-11-card-4",
+      "lesson_id": "construction-engineering-11",
+      "front": "CPM vs. resource bottlenecks",
+      "back": "Standard CPM ignores shared crane/crew limits across parallel paths unless resource-linked.",
+      "objective_ids": [
+        "construction-engineering-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-12-card-1",
+      "lesson_id": "construction-engineering-12",
+      "front": "Darcy-Weisbach D^-5 head-loss sensitivity",
+      "back": "h_f = f*(L/D)*(V^2/2g) ~ Q^2 / D^5; small diameter increases slash pipe friction steeply.",
+      "objective_ids": [
+        "construction-engineering-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-12-card-2",
+      "lesson_id": "construction-engineering-12",
+      "front": "Single-phase vs. three-phase feeder drop",
+      "back": "dV_1phi = 2*I*L*R'; dV_3phi = sqrt(3)*I*L*(R'*cos(phi) + X'*sin(phi)).",
+      "objective_ids": [
+        "construction-engineering-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-12-card-3",
+      "lesson_id": "construction-engineering-12",
+      "front": "EVM variances and indices",
+      "back": "CV = EV - AC, SV = EV - PV, CPI = EV/AC, SPI = EV/PV; never compare AC vs PV alone.",
+      "objective_ids": [
+        "construction-engineering-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-12-card-4",
+      "lesson_id": "construction-engineering-12",
+      "front": "Typical Estimate at Completion (EAC)",
+      "back": "EAC = BAC / CPI projects final cost assuming current cost efficiency persists.",
+      "objective_ids": [
+        "construction-engineering-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-13-card-1",
+      "lesson_id": "construction-engineering-13",
+      "front": "Lab footing reconciliation check",
+      "back": "Compare reported_qmax_kpa against (P/B^2)*(1 + 6e/B); discrepancies like CE04 (+75 kPa) flag unmodeled moment or data error.",
+      "objective_ids": [
+        "construction-engineering-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-13-card-2",
+      "lesson_id": "construction-engineering-13",
+      "front": "Lab Whitney flexural verification",
+      "back": "Recompute a = As*fy/(0.85*fc*b) and Mn = As*fy*(d - a/2)*10^-6 across each trace row.",
+      "objective_ids": [
+        "construction-engineering-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-13-card-3",
+      "lesson_id": "construction-engineering-13",
+      "front": "Missing-channel rule in CE05",
+      "back": "Blank cells mean unrecorded unknown; never impute zero into Rational runoff ledgers.",
+      "objective_ids": [
+        "construction-engineering-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-13-card-4",
+      "lesson_id": "construction-engineering-13",
+      "front": "Sweep-family independence boundary",
+      "back": "Correlated synthetic sweep rows (footing-sweep, beam-hydrology-sweep) are not independent statistical replicates.",
+      "objective_ids": [
+        "construction-engineering-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-14-card-1",
+      "lesson_id": "construction-engineering-14",
+      "front": "Mass coupling across facility subsystems",
+      "back": "Dead weight D simultaneously governs beam Mu, footing q_act, clay settlement Sc, and crane tipping M_OT.",
+      "objective_ids": [
+        "construction-engineering-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-14-card-2",
+      "lesson_id": "construction-engineering-14",
+      "front": "Continuous exterior thermal-break leverage",
+      "back": "Adding dR_ext improves U'_eff = (1-f)/(R_cav+dR_ext) + f/(R_stud+dR_ext) nonlinearly by blocking stud short-circuits.",
+      "objective_ids": [
+        "construction-engineering-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-14-card-3",
+      "lesson_id": "construction-engineering-14",
+      "front": "Footprint compaction trade-off",
+      "back": "Multi-story stacking reduces impervious roof runoff Q_p and envelope area A_env, while concentrating loads onto footings.",
+      "objective_ids": [
+        "construction-engineering-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-14-card-4",
+      "lesson_id": "construction-engineering-14",
+      "front": "Subsystem optimization warning",
+      "back": "Minimizing one subsystem metric (e.g., thermal UA or runoff) without checking bearing/settlement can violate facility limits.",
+      "objective_ids": [
+        "construction-engineering-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-project-guide-card-1",
+      "lesson_id": "construction-engineering-project-guide",
+      "front": "Project flexural DCR screen",
+      "back": "DCR_flex = M_u / (0.90*M_n) <= 0.90 (0.85 rehearsal), checking tension-steel yielding.",
+      "objective_ids": [
+        "construction-engineering-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-project-guide-card-2",
+      "lesson_id": "construction-engineering-project-guide",
+      "front": "Project bearing & settlement screens",
+      "back": "FS_bear = q_ult / (P_serv/B^2) >= 2.80 and Sc <= 30.0 mm (base-10 log, normally consolidated).",
+      "objective_ids": [
+        "construction-engineering-project-guide-objective-1",
+        "construction-engineering-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-project-guide-card-3",
+      "lesson_id": "construction-engineering-project-guide",
+      "front": "Project envelope & runoff screens",
+      "back": "U_eff = (1-f)*U_cav + f*U_stud <= 0.350 W/(m^2*K) and eta_Q = Q_p / Q_cap <= 0.85.",
+      "objective_ids": [
+        "construction-engineering-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-project-guide-card-4",
+      "lesson_id": "construction-engineering-project-guide",
+      "front": "Screening vs. regulatory boundary",
+      "back": "Satisfying five synthetic inequalities grants zero PE stamp, municipal permit, or construction authorization.",
+      "objective_ids": [
+        "construction-engineering-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-15-card-1",
+      "lesson_id": "construction-engineering-15",
+      "front": "Load-moment degeneracy on a footing",
+      "back": "Single-edge q_max confounds P and M; opposite-edge q_min recovers P = (B^2/2)*(q_max+q_min) and M = (B^3/12)*(q_max-q_min).",
+      "objective_ids": [
+        "construction-engineering-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-15-card-2",
+      "lesson_id": "construction-engineering-15",
+      "front": "Drainage-diffusivity degeneracy",
+      "back": "t_50 = 0.197*H_dr^2 / c_v identifies only H_dr^2 / c_v; single vs double drainage causes a 4x c_v ambiguity.",
+      "objective_ids": [
+        "construction-engineering-15-objective-1",
+        "construction-engineering-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-15-card-3",
+      "lesson_id": "construction-engineering-15",
+      "front": "Stiffness vs. strength separation",
+      "back": "Service deflection reflects elastic EI, whereas ultimate flexural capacity Mn depends on yield steel A_s*f_y.",
+      "objective_ids": [
+        "construction-engineering-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "construction-engineering-15-card-4",
+      "lesson_id": "construction-engineering-15",
+      "front": "Identifiability vs. forensic certification",
+      "back": "Resolving algebraic degeneracies in synthetic equations confers no forensic legal authority or PE sign-off.",
+      "objective_ids": [
+        "construction-engineering-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

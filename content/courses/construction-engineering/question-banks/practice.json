@@ -1,0 +1,4514 @@
+{
+  "schema_version": "1.0",
+  "course_id": "construction-engineering",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "construction-engineering-1:factored-moment",
+      "type": "numeric",
+      "prompt": "A synthetic simply supported roof beam spans L = 8.00 m with unfactored dead line load w_D = 10.5 kN/m and live line load w_L = 6.00 kN/m. Calculate the governing factored midspan moment M_u under U_2 = 1.2 D + 1.6 L in kN*m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 177.60000000000002,
+        "unit": "kN*m",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute w_u = 1.2*w_D + 1.6*w_L first, then M_u = w_u * L^2 / 8.",
+        "solution": "w_u = 1.2(10.5) + 1.6(6.00) = 22.20 kN/m; M_u = 22.20*(8.00^2)/8 = 177.6 kN*m.",
+        "lesson_ids": [
+          "construction-engineering-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic simply supported floor joist spans L = 6.00 m with unfactored dead line load w_D = 12.0 kN/m and live line load w_L = 7.50 kN/m. Calculate the governing factored midspan moment M_u under U_2 = 1.2 D + 1.6 L in kN*m. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 118.8,
+              "unit": "kN*m",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate w_u = 1.2*12.0 + 1.6*7.50, then multiply by L^2 / 8.",
+              "solution": "w_u = 14.4 + 12.0 = 26.4 kN/m; M_u = 26.4*(6.00^2)/8 = 118.8 kN*m.",
+              "lesson_ids": [
+                "construction-engineering-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-1:seismic-base-shear",
+      "type": "numeric",
+      "prompt": "A synthetic modular laboratory structure has effective seismic weight W_eff = 1800 kN and dimensionless seismic response coefficient C_s = 0.140. Calculate the equivalent lateral base shear V_b in kN. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 252.00000000000003,
+        "unit": "kN",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Multiply effective seismic weight by C_s: V_b = C_s * W_eff.",
+        "solution": "V_b = 0.140 * 1800 = 252.0 kN.",
+        "lesson_ids": [
+          "construction-engineering-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-1:load-path-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic roof bay (span L = 6.00 m, tributary spacing s_trib = 3.00 m) supports unfactored dead pressure q_D = 3.60 kN/m^2 and live pressure q_L = 2.40 kN/m^2 on a beam with factored flexural capacity phi*M_n = 135.0 kN*m. Enter numeric values as bare numbers in the requested units.",
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-1-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "trib_w",
+          "type": "numeric",
+          "prompt": "Unfactored dead line load w_D on one interior beam in kN/m.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dcr",
+          "type": "numeric",
+          "prompt": "Factored demand-to-capacity ratio DCR = M_u / (phi*M_n) (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "uplift",
+          "type": "single_choice",
+          "prompt": "Why does uplift combination U_5 = 0.9 D + 1.0 W use 0.9 on dead load instead of 1.2?",
+          "options": [
+            "Dead load resists wind uplift, so a reduced 0.9 factor guards against overestimating stabilizing gravity ballast.",
+            "Dead load increases suction pressure during high-wind events.",
+            "Wind suction converts permanent dead mass into lateral seismic shear."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "trib_w",
+            "type": "numeric",
+            "answer": 10.8,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dcr",
+            "type": "numeric",
+            "answer": 0.8160000000000002,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "uplift",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Multiply pressures by s_trib = 3.00 m to get w_D and w_L, compute M_u under 1.2D + 1.6L, then divide by 135.0 kN*m.",
+        "solution": "w_D = 10.80 kN/m, w_L = 7.20 kN/m, w_u = 24.48 kN/m, M_u = 110.16 kN*m, DCR = 110.16/135.0 = 0.816.",
+        "lesson_ids": [
+          "construction-engineering-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-1:load-path-select",
+      "type": "multiple_select",
+      "prompt": "Select every statement that holds accurately for first-principles structural load paths and factored demand combinations.",
+      "options": [
+        "In tributary-area partitioning, doubling beam spacing s_trib at fixed surface pressure doubles the line load w carried by an interior beam.",
+        "In overturning or uplift checks, dead load acts as stabilizing ballast and therefore carries a load factor below 1.0 (0.9 D).",
+        "A demand-to-capacity ratio DCR = 1.15 means the member retains 15% unused reserve capacity.",
+        "Lateral diaphragm shears generate overturning moments M_OT = sum(F_i * h_i) that modify foundation edge pressures."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the definition of DCR = R_u / (phi*R_n) and the physical role of dead ballast in uplift.",
+        "solution": "Line load scales linearly with s_trib, 0.9D prevents unconservative ballast estimates, and lateral diaphragm height creates overturning; DCR = 1.15 indicates 15% overstress, not reserve.",
+        "lesson_ids": [
+          "construction-engineering-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-1:uplift-reversal",
+      "type": "single_choice",
+      "prompt": "A light modular roof panel has unfactored dead line load w_D = 5.00 kN/m and upward wind suction w_W = -7.50 kN/m. Under U_5 = 0.9 D + 1.0 W, what is the net factored line load?",
+      "options": [
+        "-3.00 kN/m (net upward suction requiring tie-down anchorage)",
+        "+12.0 kN/m (net downward gravity)",
+        "-1.50 kN/m (net upward suction)",
+        "0.00 kN/m (exact wind balance)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate 0.9*(5.00) + 1.0*(-7.50) carefully keeping the negative sign for uplift.",
+        "solution": "U_5 = 4.50 - 7.50 = -3.00 kN/m, indicating net uplift.",
+        "lesson_ids": [
+          "construction-engineering-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-1:cdr-meaning",
+      "type": "single_choice",
+      "prompt": "If a synthetic girder has factored flexural demand M_u = 160.0 kN*m and factored resistance phi*M_n = 200.0 kN*m, its capacity-to-demand ratio (CDR) and demand-to-capacity ratio (DCR) are:",
+      "options": [
+        "CDR = 1.25 and DCR = 0.80",
+        "CDR = 0.80 and DCR = 1.25",
+        "CDR = 40.0 and DCR = 0.20",
+        "CDR = 1.00 and DCR = 0.25"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "CDR = (phi*M_n) / M_u and DCR = M_u / (phi*M_n).",
+        "solution": "CDR = 200/160 = 1.25 and DCR = 160/200 = 0.80.",
+        "lesson_ids": [
+          "construction-engineering-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-2:effective-stress",
+      "type": "numeric",
+      "prompt": "A synthetic soil profile has total unit weight 18.0 kN/m^3 above a static water table at 3.00 m depth and saturated unit weight 20.0 kN/m^3 below it (water unit weight 9.81 kN/m^3). Calculate the vertical effective stress sigma'_v at 5.00 m depth in kPa (enter bare number only).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 74.38,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute total stress sigma_v = 3.0*18.0 + 2.0*20.0 and subtract pore pressure u = 2.0*9.81.",
+        "solution": "sigma_v = 54.0 + 40.0 = 94.0 kPa; u = 19.62 kPa; sigma'_v = 74.38 kPa.",
+        "lesson_ids": [
+          "construction-engineering-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic soil profile has total unit weight 18.0 kN/m^3 above a static water table at 2.00 m depth and saturated unit weight 20.0 kN/m^3 below it (water unit weight 9.81 kN/m^3). Calculate the vertical effective stress sigma'_v at 5.00 m depth in kPa (enter bare number only).",
+            "solution_spec": {
+              "answer": 66.57,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Integrate 2.0 m above the water table and 3.0 m below using buoyant weight (20.0 - 9.81).",
+              "solution": "sigma'_v = 2.0(18.0) + 3.0(10.19) = 36.0 + 30.57 = 66.57 kPa.",
+              "lesson_ids": [
+                "construction-engineering-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-2:terzaghi-qult",
+      "type": "numeric",
+      "prompt": "A synthetic square footing (B = 2.50 m, D_f = 1.20 m) rests in dry soil (gamma = 18.5 kN/m^3, c' = 12.0 kPa) with Terzaghi factors N_c = 25.1, N_q = 12.7, N_gamma = 9.7 and shape factors s_c = 1.3, s_gamma = 0.8. Calculate ultimate gross bearing capacity q_ult in kPa (enter bare number only).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 852.95,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum c'*N_c*s_c + (gamma*D_f)*N_q + 0.5*gamma*B*N_gamma*s_gamma.",
+        "solution": "391.56 + 281.94 + 179.45 = 852.95 kPa.",
+        "lesson_ids": [
+          "construction-engineering-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-2:footing-eccentricity",
+      "type": "data_interpretation",
+      "prompt": "A synthetic square footing (B = L = 2.50 m) carries concentric vertical load P = 600.0 kN and uniaxial moment M = 180.0 kN*m. Enter numeric responses as bare numbers in the requested units.",
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-2-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "ecc",
+          "type": "numeric",
+          "prompt": "Footing eccentricity e = M / P in meters (m).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "qmax",
+          "type": "numeric",
+          "prompt": "Peak edge contact pressure q_max in kPa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "kern",
+          "type": "single_choice",
+          "prompt": "Does the resultant lie within the middle-third kern (no base lift-off)?",
+          "options": [
+            "Yes, because e = 0.300 m <= B/6 = 0.417 m, so q_min > 0 across the full base.",
+            "No, because e exceeds B/12 and induces soil tension.",
+            "No, because square footings lose contact whenever M > 0."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ecc",
+            "type": "numeric",
+            "answer": 0.3,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "qmax",
+            "type": "numeric",
+            "answer": 165.12,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "kern",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute e = M/P, compare against B/6, and evaluate (P/B^2)*(1 + 6e/B).",
+        "solution": "e = 0.300 m <= 0.4167 m; q_max = 96.0*(1 + 0.72) = 165.1 kPa.",
+        "lesson_ids": [
+          "construction-engineering-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-2:geotech-bearing-select",
+      "type": "multiple_select",
+      "prompt": "Select every statement that holds accurately for Terzaghi effective stress and shallow-footing bearing capacity.",
+      "options": [
+        "Rising groundwater to the footing base replaces total unit weight gamma with buoyant unit weight gamma' in the self-weight friction term.",
+        "In undrained saturated clay (phi_u = 0, N_gamma = 0), ultimate bearing capacity depends strongly on cohesion c_u and negligibly on footing width B.",
+        "Beyond eccentricity e > B/6, linear elastic soil pressure predicts negative tension unless contact length shrinks to 3*(B/2 - e).",
+        "Pore water pressure carries static shear stresses equally with soil mineral grains."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that water cannot sustain static shear stress and check how groundwater changes gamma' and B sensitivity.",
+        "solution": "Water carries zero static shear; rising groundwater reduces gamma to gamma', undrained phi=0 gives N_gamma=0, and e > B/6 causes base lift-off.",
+        "lesson_ids": [
+          "construction-engineering-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-2:overturning-vs-bearing",
+      "type": "single_choice",
+      "prompt": "A retaining footing satisfies overturning stability FS_OT = M_R / M_O = 2.40, yet its peak toe pressure q_max exceeds q_allow. Which conclusion is valid?",
+      "options": [
+        "The footing fails the bearing pressure limit even though overturning equilibrium passes; both checks are independent.",
+        "Passing FS_OT >= 2.0 automatically guarantees q_max <= q_allow.",
+        "Overturning stability is governed exclusively by cohesion c'.",
+        "Eccentricity e must equal zero whenever FS_OT > 2.0."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare global moment equilibrium (FS_OT) against local edge soil stress (q_max).",
+        "solution": "FS_OT and bearing pressure are distinct failure modes; a heavy footing with modest resisting moment can still overstress soil at the toe.",
+        "lesson_ids": [
+          "construction-engineering-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-2:kern-boundary",
+      "type": "single_choice",
+      "prompt": "What is the exact maximum uniaxial eccentricity e_max for which a rectangular footing of width B maintains compression across its entire base under linear pressure theory?",
+      "options": [
+        "B / 6",
+        "B / 2",
+        "B / 3",
+        "B / 12"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Set q_min = (P/(BL))*(1 - 6e/B) = 0.",
+        "solution": "Setting 1 - 6e/B = 0 gives e = B/6 (the middle-third kern limit).",
+        "lesson_ids": [
+          "construction-engineering-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-3:two-branch-consolidation",
+      "type": "numeric",
+      "prompt": "A synthetic 4000 mm clay layer (e_0 = 0.90, C_r = 0.045, C_c = 0.36) sits at initial effective stress 90.0 kPa with preconsolidation pressure 135.0 kPa. A surface load adds 90.0 kPa (final stress 180.0 kPa). Calculate total 1D primary consolidation settlement S_c in mm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 111.37274070840763,
+        "unit": "mm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Use C_r from 90 to 135 kPa and C_c from 135 to 180 kPa with base-10 logarithms.",
+        "solution": "S_1 = 94.737*log10(1.5) = 16.68 mm; S_2 = 757.895*log10(4/3) = 94.69 mm; total S_c = 111.4 mm.",
+        "lesson_ids": [
+          "construction-engineering-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic 3800 mm clay layer (e_0 = 0.90, C_r = 0.045, C_c = 0.36) sits at initial effective stress 90.0 kPa with preconsolidation pressure 135.0 kPa. A surface load adds 90.0 kPa (final stress 180.0 kPa). Calculate total 1D primary consolidation settlement S_c in mm. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 105.80410367298725,
+              "unit": "mm",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Scale both recompression (C_r) and virgin (C_c) terms proportionally to H_0 = 3800 mm.",
+              "solution": "S_c = 111.37 * (3800/4000) = 105.8 mm.",
+              "lesson_ids": [
+                "construction-engineering-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-3:consolidation-t90",
+      "type": "numeric",
+      "prompt": "A synthetic 4.00 m thick doubly drained clay stratum (sand above and below, H_dr = 2.00 m) has consolidation coefficient c_v = 2.40 m^2/yr. Using T_v = 0.848 for 90% consolidation, calculate the time t_90 in years (enter bare number only).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.4133333333333333,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use t = T_v * H_dr^2 / c_v with H_dr = H_0 / 2.",
+        "solution": "t_90 = 0.848 * (2.00^2) / 2.40 = 1.413 yr.",
+        "lesson_ids": [
+          "construction-engineering-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-3:slope-seepage-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic cohesionless cut slope (c' = 0, phi' = 32.0 deg, slope angle beta = 22.0 deg) has saturated unit weight gamma_sat = 19.62 kN/m^3 (water 9.81 kN/m^3). Evaluate dry versus steady parallel-seepage stability. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-3-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "fs_dry",
+          "type": "numeric",
+          "prompt": "Dry infinite-slope factor of safety FS_dry (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fs_seep",
+          "type": "numeric",
+          "prompt": "Steady parallel-seepage factor of safety FS_seep (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "stability",
+          "type": "single_choice",
+          "prompt": "How does full parallel surface seepage affect this cohesionless slope?",
+          "options": [
+            "It cuts effective normal stress by gamma'/gamma_sat, dropping FS from 1.55 to 0.77 (< 1.0 unstable).",
+            "It doubles shear resistance by adding capillary suction.",
+            "It changes FS only if clay thickness exceeds 10 m."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "fs_dry",
+            "type": "numeric",
+            "answer": 1.5466059180135374,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fs_seep",
+            "type": "numeric",
+            "answer": 0.7733029590067687,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "stability",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate tan(32)/tan(22), then multiply by gamma'/gamma_sat = 9.81/19.62.",
+        "solution": "FS_dry = 0.6249/0.4040 = 1.547; FS_seep = 0.500*1.547 = 0.7734.",
+        "lesson_ids": [
+          "construction-engineering-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-3:consolidation-slope-select",
+      "type": "multiple_select",
+      "prompt": "Select every statement that holds accurately for 1D primary consolidation and infinite-slope mechanics.",
+      "options": [
+        "Changing a clay layer from doubly drained to singly drained doubles H_dr and therefore quadruples consolidation time t for the same U.",
+        "Confusing C_c with C_r in a lightly loaded overconsolidated clay staying below sigma'_p overpredicts settlement substantially.",
+        "1D consolidation models assume zero lateral soil strain and vertical-only pore-pressure diffusion.",
+        "Base-e natural logarithms and base-10 logarithms give identical settlement values in Terzaghi's Cc equation."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check H_dr^2 scaling in T_v and log_10 convention in C_c.",
+        "solution": "t scales as H_dr^2 (4x for single drainage), C_c >> C_r, and 1D theory assumes zero lateral strain; C_c is defined in log_10 (not ln).",
+        "lesson_ids": [
+          "construction-engineering-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-3:drainage-path-rule",
+      "type": "single_choice",
+      "prompt": "A 6.00 m clay layer rests directly on impermeable unfractured granite bedrock and is capped by a free-draining sand blanket. What is the maximum vertical drainage path H_dr?",
+      "options": [
+        "6.00 m",
+        "3.00 m",
+        "1.50 m",
+        "12.0 m"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Water can escape only upward through the top sand blanket.",
+        "solution": "Singly drained clay has H_dr = H_0 = 6.00 m.",
+        "lesson_ids": [
+          "construction-engineering-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-3:seepage-ratio",
+      "type": "single_choice",
+      "prompt": "For an infinite dry cohesionless slope (c' = 0), increasing slope angle beta above friction angle phi' causes FS_dry = tan(phi') / tan(beta) to:",
+      "options": [
+        "Drop below 1.0 regardless of failure-plane depth z",
+        "Increase linearly with depth z",
+        "Remain unaffected unless pore pressure is negative",
+        "Equal gamma_sat / gamma'"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Notice depth z cancels out when c' = 0 and u = 0.",
+        "solution": "Dry cohesionless FS = tan(phi')/tan(beta) is independent of z and drops below 1.0 whenever beta > phi'.",
+        "lesson_ids": [
+          "construction-engineering-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-4:whitney-mn",
+      "type": "numeric",
+      "prompt": "A synthetic rectangular reinforced concrete beam has b = 300 mm, effective depth d = 520 mm, tension steel A_s = 1500 mm^2, f'_c = 35.0 MPa, and f_y = 420.0 MPa. Using the Whitney rectangular stress block, calculate nominal flexural capacity M_n in kN*m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 305.36470588235295,
+        "unit": "kN*m",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute a = (A_s*f_y)/(0.85*f'_c*b), then M_n = A_s*f_y*(d - a/2)*10^-6.",
+        "solution": "a = 70.59 mm; M_n = 1500*420*(520 - 35.29)*10^-6 = 305.4 kN*m.",
+        "lesson_ids": [
+          "construction-engineering-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic rectangular reinforced concrete beam has b = 300 mm, effective depth d = 520 mm, tension steel A_s = 1200 mm^2, f'_c = 35.0 MPa, and f_y = 420.0 MPa. Using the Whitney rectangular stress block, calculate nominal flexural capacity M_n in kN*m. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 247.84941176470585,
+              "unit": "kN*m",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Recompute stress-block depth a for A_s = 1200 mm^2 before evaluating M_n.",
+              "solution": "a = 56.47 mm; M_n = 1200*420*(520 - 28.24)*10^-6 = 247.8 kN*m.",
+              "lesson_ids": [
+                "construction-engineering-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-4:rc-shear-vn",
+      "type": "numeric",
+      "prompt": "For a synthetic beam web (b_w = 300 mm, d = 520 mm, f'_c = 35.0 MPa) with two-leg stirrups (A_v = 142 mm^2, f_yt = 420 MPa) spaced at s = 200 mm, calculate total nominal shear capacity V_n = V_c + V_s (using V_c = 0.17*sqrt(f'_c)*b_w*d) in kN. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 311.9584358478018,
+        "unit": "kN",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Convert N to kN by multiplying by 10^-3 for both V_c and V_s = A_v*f_yt*d/s.",
+        "solution": "V_c = 156.9 kN; V_s = 155.1 kN; V_n = 312.0 kN.",
+        "lesson_ids": [
+          "construction-engineering-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-4:rc-ductility-table",
+      "type": "data_interpretation",
+      "prompt": "Continue analyzing the synthetic beam (b = 300 mm, d = 520 mm, A_s = 1500 mm^2, f'_c = 35.0 MPa with beta_1 = 0.80, f_y = 420.0 MPa, E_s = 200,000 MPa, epsilon_cu = 0.003). Enter numeric values as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-4-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "eps_t",
+          "type": "numeric",
+          "prompt": "Tension-steel strain epsilon_t at crushing (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rho_b",
+          "type": "numeric",
+          "prompt": "Balanced reinforcement ratio rho_b (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ductile",
+          "type": "single_choice",
+          "prompt": "Which ductility classification applies to this section?",
+          "options": [
+            "Under-reinforced and tension-controlled (epsilon_t = 0.0147 >> 0.005), ensuring steel yields prior to crushing.",
+            "Over-reinforced compression-controlled failure because c > d/2.",
+            "Balanced brittle collapse because rho > rho_b."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "eps_t",
+            "type": "numeric",
+            "answer": 0.014679999999999999,
+            "unit": "",
+            "tolerance": 0.0005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rho_b",
+            "type": "numeric",
+            "answer": 0.03333333333333334,
+            "unit": "",
+            "tolerance": 0.001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ductile",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute c = a / beta_1 = 70.59 / 0.80 = 88.24 mm, then epsilon_t = 0.003*(d/c - 1).",
+        "solution": "c = 88.24 mm gives epsilon_t = 0.01468 and rho_b = 0.03333 (actual rho = 0.00962).",
+        "lesson_ids": [
+          "construction-engineering-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-4:rc-flexure-select",
+      "type": "multiple_select",
+      "prompt": "Select every statement that holds accurately for Whitney flexural and shear equilibrium in reinforced concrete.",
+      "options": [
+        "In an under-reinforced beam, tension steel reaches yield f_y before extreme-fiber concrete hits crushing strain 0.003.",
+        "Over-reinforcing beyond rho_b produces brittle concrete compression failure with small warning deflections.",
+        "Halving stirrup spacing s doubles the steel truss shear contribution V_s within web-crushing limits.",
+        "Doubling concrete compressive strength f'_c doubles V_c linearly."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the square-root dependence of V_c on f'_c.",
+        "solution": "V_c scales as sqrt(f'_c), not linearly; the first three statements accurately describe flexural ductility and stirrup spacing.",
+        "lesson_ids": [
+          "construction-engineering-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-4:stirrup-spacing-cap",
+      "type": "single_choice",
+      "prompt": "Why do truss-analogy shear models cap vertical stirrup spacing s <= d/2 even when V_s seems adequate?",
+      "options": [
+        "To ensure any idealized 45-degree diagonal shear crack intersects at least one stirrup",
+        "To eliminate flexural compression in the top concrete flange",
+        "To reduce concrete density below 1800 kg/m^3",
+        "To force neutral axis depth c to exceed d"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Visualize a 45-degree crack spanning vertical height d.",
+        "solution": "A 45-degree crack has horizontal projection d, so spacing s <= d/2 guarantees crack-stirrup intersection.",
+        "lesson_ids": [
+          "construction-engineering-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-4:overreinforced-trap",
+      "type": "single_choice",
+      "prompt": "If an engineer doubles tension steel A_s in a beam that is already over-reinforced (rho > rho_b), what happens to nominal flexural capacity M_n?",
+      "options": [
+        "M_n rises only modestly while failure remains sudden brittle concrete crushing",
+        "M_n doubles proportionally because steel always yields at f_y",
+        "M_n drops to zero due to neutral-axis inversion",
+        "Tensile steel strain epsilon_t exceeds 0.010"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check whether f_s can still equal f_y when c grows large.",
+        "solution": "Past rho_b, steel strain falls below yield (f_s < f_y), capping gains and causing brittle compression crushing.",
+        "lesson_ids": [
+          "construction-engineering-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-5:column-pn",
+      "type": "numeric",
+      "prompt": "A synthetic wide-flange steel column (A_g = 5800 mm^2, r_min = 52.0 mm, E = 200,000 MPa, F_y = 345.0 MPa) has effective length KL = 4680 mm (KL/r = 90.0 <= 113.4). Using the inelastic transition F_cr = (0.658^(F_y/F_e))*F_y, calculate nominal axial capacity P_n in kN. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1106.3884290546202,
+        "unit": "kN",
+        "tolerance": 2.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute F_e = pi^2*E/(KL/r)^2, evaluate F_cr, and multiply by A_g * 10^-3.",
+        "solution": "F_e = 243.7 MPa, F_cr = 190.8 MPa, P_n = 190.8*5800*10^-3 = 1106 kN.",
+        "lesson_ids": [
+          "construction-engineering-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic wide-flange steel column (A_g = 5800 mm^2, r_min = 52.0 mm, E = 200,000 MPa, F_y = 345.0 MPa) has effective length KL = 6500 mm (KL/r = 125.0 > 113.4). Using the elastic buckling branch F_cr = 0.877*F_e, calculate nominal axial capacity P_n in kN. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 642.5949407562384,
+              "unit": "kN",
+              "tolerance": 2.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate elastic Euler stress F_e = pi^2*200,000 / 125^2, then P_n = 0.877*F_e*A_g*10^-3.",
+              "solution": "F_e = 126.3 MPa, F_cr = 110.8 MPa, P_n = 642.6 kN.",
+              "lesson_ids": [
+                "construction-engineering-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-5:bolt-tearout",
+      "type": "numeric",
+      "prompt": "A 10.0 mm gusset plate (F_u = 450.0 MPa) is fastened in double shear by one 20.0 mm bolt (F_nv = 372.0 MPa) with clear edge distance l_c = 25.0 mm. Calculate the governing nominal capacity per bolt min(R_shear, R_tearout, R_bearing) in kN. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 135.0,
+        "unit": "kN",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate double shear 2*F_nv*A_b, tearout 1.2*l_c*t*F_u, and bearing 2.4*d_b*t*F_u, then take the minimum.",
+        "solution": "Shear = 233.7 kN, tearout = 135.0 kN, bearing = 216.0 kN -> 135.0 kN governs.",
+        "lesson_ids": [
+          "construction-engineering-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-5:slender-column-table",
+      "type": "data_interpretation",
+      "prompt": "A slender synthetic steel strut has KL/r = 150.0, E = 200,000 MPa, and F_y = 250.0 MPa (transition limit 133.2). Enter numeric responses as bare numbers in MPa.",
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-5-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "fe_mpa",
+          "type": "numeric",
+          "prompt": "Elastic Euler stress F_e at KL/r = 150 in MPa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fcr_mpa",
+          "type": "numeric",
+          "prompt": "Nominal critical buckling stress F_cr = 0.877*F_e in MPa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "upgrade",
+          "type": "single_choice",
+          "prompt": "Why does upgrading steel yield strength from 250 MPa to 450 MPa at KL/r = 150 leave P_n unchanged?",
+          "options": [
+            "At KL/r = 150, buckling is purely elastic and governed by stiffness E and slenderness KL/r, not F_y.",
+            "Higher F_y lowers Young's modulus E proportionally.",
+            "Residual rolling stresses vanish only at F_y = 250 MPa."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "fe_mpa",
+            "type": "numeric",
+            "answer": 87.72981689857207,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fcr_mpa",
+            "type": "numeric",
+            "answer": 76.93904942004771,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "upgrade",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute F_e = pi^2*E / 150^2 and F_cr = 0.877*F_e.",
+        "solution": "F_e = 87.73 MPa and F_cr = 76.94 MPa, completely independent of F_y.",
+        "lesson_ids": [
+          "construction-engineering-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-5:ltb-connection-select",
+      "type": "multiple_select",
+      "prompt": "Select every statement that holds accurately for lateral-torsional buckling (LTB) and bolted framing connections.",
+      "options": [
+        "Adding a midspan lateral brace to a slender open-section beam halves unbraced compression-flange length L_b and raises LTB resistance.",
+        "Timber columns with lower elastic modulus E ~ 12,000 MPa transition into elastic buckling at shorter spans than steel columns.",
+        "Switching a bolt from single shear to double shear increases connection capacity only if plate bearing/tearout does not already govern.",
+        "In elastic Euler buckling, doubling effective length factor K halves the critical load P_e."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the exponent on KL in Euler's denominator.",
+        "solution": "Euler load scales as 1/(KL)^2, so doubling K reduces P_e to one-fourth (not half); the other three statements are accurate.",
+        "lesson_ids": [
+          "construction-engineering-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-5:ltb-mechanism",
+      "type": "single_choice",
+      "prompt": "What physical mechanism triggers lateral-torsional buckling (LTB) in an unbraced steel I-beam under strong-axis bending?",
+      "options": [
+        "The compressed top flange buckles sideways while twisting the web because it lacks lateral restraint",
+        "The tension bottom flange yields uniformly in pure shear",
+        "The column base anchor bolts slip vertically",
+        "Concrete deck shrinkage crushes the neutral axis"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider which flange is in compression under positive bending.",
+        "solution": "The compression flange acts like a slender column embedded along the beam web and kicks out sideways + twists without lateral bracing.",
+        "lesson_ids": [
+          "construction-engineering-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-5:k-factor-ratio",
+      "type": "single_choice",
+      "prompt": "Fixing cross-section and column length L, switching end conditions from pinned-pinned (K = 1.0) to fixed-free flagpole cantilever (K = 2.0) multiplies elastic Euler load P_e by:",
+      "options": [
+        "0.25 (one-fourth)",
+        "0.50 (one-half)",
+        "2.0",
+        "4.0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "P_e is proportional to 1 / (KL)^2.",
+        "solution": "(1/2.0)^2 = 0.25.",
+        "lesson_ids": [
+          "construction-engineering-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-6:gel-space-ratio",
+      "type": "numeric",
+      "prompt": "A synthetic cement paste with water-to-cement ratio w/c = 0.44 reaches hydration degree alpha = 0.80. Using Powers' volumetric formula X = 0.68*alpha / (0.32*alpha + w/c), calculate the gel-space ratio X (enter bare dimensionless number).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.781609195402299,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate numerator 0.68*0.80 and denominator 0.32*0.80 + 0.44.",
+        "solution": "X = 0.544 / (0.256 + 0.44) = 0.544 / 0.696 = 0.7816.",
+        "lesson_ids": [
+          "construction-engineering-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic cement paste with excess mixing water w/c = 0.56 reaches hydration degree alpha = 0.80. Using Powers' volumetric formula X = 0.68*alpha / (0.32*alpha + w/c), calculate the gel-space ratio X (enter bare dimensionless number).",
+            "solution_spec": {
+              "answer": 0.6666666666666666,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Notice how raising w/c increases the denominator capillary-space term.",
+              "solution": "X = 0.544 / (0.256 + 0.56) = 0.544 / 0.816 = 0.6667.",
+              "lesson_ids": [
+                "construction-engineering-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-6:adiabatic-rise",
+      "type": "numeric",
+      "prompt": "A synthetic concrete mix uses m_c = 380 kg/m^3 of cement with hydration enthalpy H_hyd = 400 kJ/kg, degree of hydration alpha = 0.80, concrete density 2400 kg/m^3, and specific heat c_p = 0.90 kJ/(kg*K). Calculate the adiabatic temperature rise dT_ad in K. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 56.2962962962963,
+        "unit": "K",
+        "tolerance": 0.3,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute dT_ad = (m_c * H_hyd * alpha) / (rho_conc * c_p).",
+        "solution": "dT_ad = 121,600 / 2160 = 56.30 K.",
+        "lesson_ids": [
+          "construction-engineering-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-6:hydration-durability-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate synthetic concrete mix SynthMix-6 (Abrams A = 95.0 MPa, B = 8.0, w/c = 0.44; restraint K_R = 0.50, E_eff = 18,000 MPa, alpha_T = 1.0 \u00d7 10\u207b\u2075 K\u207b\u00b9, cooling dT = 25.0 K). Enter numeric responses as bare numbers in MPa.",
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-6-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "fc_mpa",
+          "type": "numeric",
+          "prompt": "Abrams compressive strength f'_c = 95.0 / 8.0^(0.44) in MPa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sig_res",
+          "type": "numeric",
+          "prompt": "Restrained thermal tensile stress sigma_res = K_R * E_eff * alpha_T * dT in MPa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cover_scale",
+          "type": "single_choice",
+          "prompt": "Under Fickian ingress x_d = K_d * sqrt(t), increasing clear concrete cover from 30 mm to 60 mm changes initiation time t_crit by:",
+          "options": [
+            "A factor of 4.0 (quadrupling t_crit, provided cover remains uncracked)",
+            "A factor of 2.0 (doubling t_crit)",
+            "A factor of 1.414 (square root of 2)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "fc_mpa",
+            "type": "numeric",
+            "answer": 38.05081918550705,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sig_res",
+            "type": "numeric",
+            "answer": 2.2500000000000004,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cover_scale",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate 95.0 / (8.0^0.44) and 0.50*18,000*10^-5*25.0.",
+        "solution": "f'_c = 38.05 MPa; sigma_res = 2.25 MPa; Fickian t_crit scales with cover^2 (4x).",
+        "lesson_ids": [
+          "construction-engineering-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-6:hydration-select",
+      "type": "multiple_select",
+      "prompt": "Select every statement that holds accurately for cementitious hydration, porosity scaling, and durability cover.",
+      "options": [
+        "Adding extra mixing water beyond stoichiometric hydration needs creates interconnected capillary pores and lowers Abrams strength exponentially.",
+        "If restrained thermal or drying shrinkage cracks the cover concrete, Fickian diffusion protection collapses locally along the crack path.",
+        "At fixed hydration alpha, increasing gel-space ratio X reduces capillary porosity and raises strength.",
+        "Lower w/c always guarantees zero thermal temperature rise in thick structural pours."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how cement mass m_c and hydration enthalpy H_hyd drive adiabatic temperature rise.",
+        "solution": "Low w/c mixes often use higher cement content m_c, increasing adiabatic heat release; the first three statements hold accurately.",
+        "lesson_ids": [
+          "construction-engineering-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-6:stoichiometric-wc",
+      "type": "single_choice",
+      "prompt": "Why does complete Portland cement hydration require w/c ~ 0.42 in a sealed paste even though chemical reaction binds only w/c ~ 0.23?",
+      "options": [
+        "Gel pores inside C-S-H hydration products hold roughly 0.19 mass fraction of physically adsorbed gel water unavailable for reaction",
+        "Aggregate absorption consumes exactly 0.19 mass fraction of cement",
+        "Air entrainment doubles hydration enthalpy",
+        "Steel reinforcement reacts stoichiometrically with mixing water"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish chemically bound water from physically bound C-S-H gel-pore water.",
+        "solution": "Complete hydration requires ~0.23 chemical water plus ~0.19 gel-pore water (~0.42 total) in a sealed system.",
+        "lesson_ids": [
+          "construction-engineering-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-6:cover-squared",
+      "type": "single_choice",
+      "prompt": "For synthetic carbonation front coefficient K_d = 6.0 mm/yr^(1/2), how long does the front take to reach steel at clear cover 45.0 mm?",
+      "options": [
+        "56.25 yr",
+        "7.50 yr",
+        "25.0 yr",
+        "112.5 yr"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve t_crit = (c_cov / K_d)^2.",
+        "solution": "(45.0 / 6.0)^2 = 7.5^2 = 56.25 yr.",
+        "lesson_ids": [
+          "construction-engineering-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-7:bank-from-compacted",
+      "type": "numeric",
+      "prompt": "A synthetic embankment requires V_C = 2200 cm^3 of compacted fill at dry unit weight 18.7 kN/m^3 excavated from borrow soil with in-situ bank dry unit weight 17.0 kN/m^3. Calculate the required bank excavation volume V_B in bm^3 (enter bare number only).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2419.9999999999995,
+        "unit": "",
+        "tolerance": 2.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Conserve dry solid weight: V_B * gamma_d,B = V_C * gamma_d,C.",
+        "solution": "V_B = 2200 * (18.7 / 17.0) = 2420 bm^3.",
+        "lesson_ids": [
+          "construction-engineering-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic embankment requires V_C = 2500 cm^3 of compacted fill at dry unit weight 18.7 kN/m^3 excavated from borrow soil with in-situ bank dry unit weight 17.0 kN/m^3. Calculate the required bank excavation volume V_B in bm^3 (enter bare number only).",
+            "solution_spec": {
+              "answer": 2749.9999999999995,
+              "unit": "",
+              "tolerance": 2.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply V_B = V_C * (gamma_d,C / gamma_d,B).",
+              "solution": "V_B = 2500 * (18.7 / 17.0) = 2750 bm^3.",
+              "lesson_ids": [
+                "construction-engineering-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-7:overhaul-moment",
+      "type": "numeric",
+      "prompt": "Across a balanced mass-haul loop, 1400 bm^3 of cut earth is moved an average haul distance of 520 m where free-haul distance is 150 m. Calculate the overhaul moment in bm^3*km (enter bare number only).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 518.0,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply volume by overhaul distance (d_bar - d_free) in km.",
+        "solution": "1400 * (0.520 - 0.150) = 1400 * 0.370 = 518.0 bm^3*km.",
+        "lesson_ids": [
+          "construction-engineering-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-7:mass-haul-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate synthetic earthwork hauling in soil with gamma_d,B = 17.0 kN/m^3 and gamma_d,L = 13.6 kN/m^3 (1 + S_w = 1.250). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-7-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "loose_vol",
+          "type": "numeric",
+          "prompt": "Loose trucked volume of 1500 bm^3 bank borrow (gamma_d,B=17.0, gamma_d,L=13.6 kN/m^3) in lm^3.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "qb_rate",
+          "type": "numeric",
+          "prompt": "Hourly bank production Q_B for one 15.0 lm^3 truck on a 12.0 min cycle at eta = 0.80 in bm^3/h.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ordinate",
+          "type": "single_choice",
+          "prompt": "In a cumulative mass-haul curve M_k = sum(V_cut - V_fill,bank), a falling segment means:",
+          "options": [
+            "Net embankment fill demand exceeds local cut over that alignment interval.",
+            "Soil is swelling from loose to compacted density.",
+            "Overhaul moment is zero across the entire project."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "loose_vol",
+            "type": "numeric",
+            "answer": 1875.0,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "qb_rate",
+            "type": "numeric",
+            "answer": 48.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ordinate",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Convert bank to loose via 1.250 and loose truck rate Q_L = (60*eta/T_cyc)*V_truck,L back to bank via / 1.250.",
+        "solution": "Loose import = 1500*1.25 = 1875 lm^3; Q_L = 60 lm^3/h -> Q_B = 48.0 bm^3/h.",
+        "lesson_ids": [
+          "construction-engineering-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-7:earthwork-select",
+      "type": "multiple_select",
+      "prompt": "Select every statement that holds accurately for bank-loose-compacted earthwork accounting.",
+      "options": [
+        "Dry solid weight W_s = gamma_d * V stays conserved across undisturbed bank, loose bucket, and compacted fill states.",
+        "Every compacted embankment demand must be divided by (1 - S_h) to convert onto the bank-volume mass-haul ledger.",
+        "At the end of an alignment, a positive terminal mass-haul ordinate M_n > 0 indicates net excess cut requiring off-site waste.",
+        "Loose truck volume can be subtracted directly from compacted fill volume without density conversion."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify why loose and compacted volumes have different dry densities.",
+        "solution": "Subtracting loose from compacted volumes directly violates mass conservation; the first three statements are exact accounting identities.",
+        "lesson_ids": [
+          "construction-engineering-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-7:balance-loop-meaning",
+      "type": "single_choice",
+      "prompt": "On a mass-haul diagram, what holds between two stations x_a and x_b where the cumulative ordinate satisfies M(x_a) = M(x_b)?",
+      "options": [
+        "Total cut bank volume equals total equivalent-bank fill volume internally between x_a and x_b",
+        "All haul distances between x_a and x_b exceed the free-haul limit",
+        "Soil shrinkage factor S_h equals zero across the loop",
+        "Truck payload mass exceeds volumetric capacity"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall M_b - M_a = sum_{a..b}(V_cut - V_fill,B).",
+        "solution": "Zero change in M means cut and equivalent-bank fill balance exactly inside that loop.",
+        "lesson_ids": [
+          "construction-engineering-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-7:shrinkage-error",
+      "type": "single_choice",
+      "prompt": "If an excavator removes 1000 bm^3 of soil (gamma_d,B = 16.0 kN/m^3) and compacts it to gamma_d,C = 20.0 kN/m^3, what compacted embankment volume V_C results?",
+      "options": [
+        "800 cm^3",
+        "1250 cm^3",
+        "1000 cm^3",
+        "640 cm^3"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "V_C = V_B * (gamma_d,B / gamma_d,C).",
+        "solution": "1000 * (16.0 / 20.0) = 800 cm^3.",
+        "lesson_ids": [
+          "construction-engineering-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-8:rational-qp",
+      "type": "numeric",
+      "prompt": "A synthetic 3.00 ha catchment consists of 1.80 ha impervious surface (C_1 = 0.90) and 1.20 ha turf (C_2 = 0.35). Under uniform storm intensity i = 72.0 mm/h, calculate the composite Rational peak discharge Q_p in m^3/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.408,
+        "unit": "m^3/s",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 3,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute area-weighted C_bar, then Q_p = C_bar * i_mm_h * A_ha / 360.",
+        "solution": "C_bar = 0.680; Q_p = 0.680*72.0*3.00/360 = 0.408 m^3/s.",
+        "lesson_ids": [
+          "construction-engineering-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic 3.00 ha catchment consists of 1.80 ha impervious surface (C_1 = 0.90) and 1.20 ha turf (C_2 = 0.35). Under a heavier storm intensity i = 90.0 mm/h, calculate the composite Rational peak discharge Q_p in m^3/s. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.51,
+              "unit": "m^3/s",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 3,
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Use the same C_bar = 0.680 and scale linearly with i = 90.0 mm/h.",
+              "solution": "Q_p = 0.680*90.0*3.00/360 = 0.510 m^3/s.",
+              "lesson_ids": [
+                "construction-engineering-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-8:scs-runoff-depth",
+      "type": "numeric",
+      "prompt": "A synthetic site has SCS curve number CN = 80. For a storm producing total rainfall P = 90.0 mm, calculate the direct runoff depth Q_run in mm (with I_a = 0.2 S). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 42.43813920454545,
+        "unit": "mm",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "First compute S = 25,400/CN - 254 mm, then Q_run = (P - 0.2*S)^2 / (P + 0.8*S).",
+        "solution": "S = 63.50 mm, I_a = 12.70 mm, Q_run = 77.30^2 / 140.8 = 42.44 mm.",
+        "lesson_ids": [
+          "construction-engineering-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-8:manning-swale-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic trapezoidal drainage swale has bottom width b = 1.00 m, flow depth y = 0.40 m, 2H:1V side slopes (z = 2.0), longitudinal slope S_0 = 0.010, and Manning roughness n = 0.030. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-8-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "rh_m",
+          "type": "numeric",
+          "prompt": "Hydraulic radius R_h = A_w / P_w in meters (m).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "qcap",
+          "type": "numeric",
+          "prompt": "Manning open-channel discharge capacity Q_cap in m^3/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "detention",
+          "type": "single_choice",
+          "prompt": "If peak inflow exceeds Q_cap for duration dt, detention volume dV_store is estimated by:",
+          "options": [
+            "Integrating (Q_in - Q_out) over time, which is finite only when inflow exceeds outflow release.",
+            "Multiplying Rational Q_p by Manning's roughness n.",
+            "Setting SCS potential storage S equal to hydraulic radius R_h."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rh_m",
+            "type": "numeric",
+            "answer": 0.25817052501812676,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "qcap",
+            "type": "numeric",
+            "answer": 0.973081046826051,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "detention",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute A_w = (b + z*y)*y, P_w = b + 2*y*sqrt(1 + z^2), R_h = A_w/P_w, then V = (1/n)*R_h^(2/3)*S_0^(1/2).",
+        "solution": "A_w = 0.720 m^2, P_w = 2.789 m, R_h = 0.2582 m, V = 1.352 m/s, Q_cap = 0.973 m^3/s.",
+        "lesson_ids": [
+          "construction-engineering-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-8:hydrology-select",
+      "type": "multiple_select",
+      "prompt": "Select every statement that holds accurately for Rational runoff, SCS retention, and Manning open-channel flow.",
+      "options": [
+        "The Rational method provides a peak discharge Q_p without generating a full storm volume hydrograph.",
+        "In SCS retention, when total storm rainfall P <= 0.2*S, direct runoff depth Q_run equals zero.",
+        "In Manning's equation, doubling roughness n at fixed geometry and slope cuts flow velocity in half.",
+        "Halving channel bed slope S_0 halves Manning velocity linearly."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the exponent on slope S_0 in Manning's equation.",
+        "solution": "Manning velocity scales as S_0^(1/2), so halving slope reduces velocity by 1/sqrt(2) = 0.707, not 0.5.",
+        "lesson_ids": [
+          "construction-engineering-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-8:rational-360-factor",
+      "type": "single_choice",
+      "prompt": "Why does the metric Rational formula Q_p = (C * i_mm/h * A_ha) / 360 divide by 360?",
+      "options": [
+        "Unit conversion: 1 ha = 10,000 m^2, 1 mm = 10^-3 m, and 1 h = 3600 s give 10,000 * 10^-3 / 3600 = 1/360",
+        "Empirical adjustment for 360-day hydrological years",
+        "Circular culvert friction correction for 360 degrees",
+        "Standard SCS curve number S offset"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Convert (mm/h)*ha directly to m^3/s.",
+        "solution": "10,000 m^2 * 0.001 m / 3600 s = 10 / 3600 = 1 / 360 m^3/s.",
+        "lesson_ids": [
+          "construction-engineering-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-8:scs-cn100",
+      "type": "single_choice",
+      "prompt": "If an idealized paved roof has SCS curve number CN = 100, what are potential maximum retention S and direct runoff Q_run for rainfall P = 45.0 mm?",
+      "options": [
+        "S = 0 mm and Q_run = 45.0 mm",
+        "S = 254 mm and Q_run = 0 mm",
+        "S = 45.0 mm and Q_run = 22.5 mm",
+        "S = 100 mm and Q_run = 9.0 mm"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Substitute CN = 100 into S = 25,400/CN - 254.",
+        "solution": "S = 254 - 254 = 0, so Q_run = P^2 / P = P = 45.0 mm.",
+        "lesson_ids": [
+          "construction-engineering-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-9:parallel-ueff",
+      "type": "numeric",
+      "prompt": "A synthetic wall assembly has cavity path resistance R_cav = 4.435 m^2*K/W across 85% area and stud-bridge path resistance R_stud = 1.435 m^2*K/W across f_bridge = 0.15 area. Calculate the parallel-path effective transmittance U_eff in W/(m^2*K). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.29618688842710617,
+        "unit": "W/(m^2*K)",
+        "tolerance": 0.003,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "time": -3,
+          "temperature": -1
+        }
+      },
+      "feedback": {
+        "hint": "Invert each path resistance (U = 1/R) and take the area-weighted average (1 - f)*U_cav + f*U_stud.",
+        "solution": "U_cav = 0.2255, U_stud = 0.6969 -> U_eff = 0.85(0.2255) + 0.15(0.6969) = 0.2962 W/(m^2*K).",
+        "lesson_ids": [
+          "construction-engineering-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic wall assembly has cavity path resistance R_cav = 4.435 m^2*K/W across 80% area and stud-bridge path resistance R_stud = 1.435 m^2*K/W across f_bridge = 0.20 area. Calculate the parallel-path effective transmittance U_eff in W/(m^2*K). Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.31975613684305626,
+              "unit": "W/(m^2*K)",
+              "tolerance": 0.003,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "mass": 1,
+                "time": -3,
+                "temperature": -1
+              }
+            },
+            "feedback": {
+              "hint": "Weight U_cav = 0.2255 by 0.80 and U_stud = 0.6969 by 0.20.",
+              "solution": "U_eff = 0.80(0.2255) + 0.20(0.6969) = 0.3198 W/(m^2*K).",
+              "lesson_ids": [
+                "construction-engineering-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-9:ach-vent-load",
+      "type": "numeric",
+      "prompt": "A synthetic 300.0 m^3 laboratory room operates at 0.50 air changes per hour (ACH) between indoor 21.0 C and outdoor -9.0 C (dT = 30.0 K, volumetric air heat capacity rho*c_p = 1206 J/(m^3*K)). Calculate steady sensible ventilation heat loss Q_vent in W. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1507.5,
+        "unit": "W",
+        "tolerance": 5.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Compute volumetric flow rate V_dot = ACH * V_room / 3600 in m^3/s, then multiply by rho*c_p*dT.",
+        "solution": "V_dot = 150 / 3600 = 0.04167 m^3/s; Q_vent = 1206 * 0.04167 * 30.0 = 1507.5 W.",
+        "lesson_ids": [
+          "construction-engineering-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-9:dewpoint-plane-table",
+      "type": "data_interpretation",
+      "prompt": "In the cavity wall path (T_i = 21.0 C, RH_i = 50%, T_o = -9.0 C, R_tot = 4.435 m^2*K/W), cumulative indoor-to-sheathing resistance is R_{i->s} = 4.195 m^2*K/W. Enter numeric values as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-9-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "t_plane",
+          "type": "numeric",
+          "prompt": "Sheathing inner-face temperature T_s in degrees C.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ev_kpa",
+          "type": "numeric",
+          "prompt": "Indoor vapor pressure e_v = 0.50 * e_s(21.0 C) in kPa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cond_risk",
+          "type": "single_choice",
+          "prompt": "At T_s = -7.38 C, e_s(-7.38 C) = 0.343 kPa. What happens if indoor air reaches the sheathing plane?",
+          "options": [
+            "Interstitial condensation occurs because vapor pressure 1.24 kPa exceeds saturation 0.343 kPa (T_s < T_dp).",
+            "No condensation occurs because exterior air is colder than indoor air.",
+            "Conductive R-value drops to zero automatically."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "t_plane",
+            "type": "numeric",
+            "answer": -7.376550169109361,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ev_kpa",
+            "type": "numeric",
+            "answer": 1.2435026986360327,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cond_risk",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute T_s = T_i - (R_{i->s}/R_tot)*(T_i - T_o) and e_s(21) = 0.6108*exp(17.27*21/258.3).",
+        "solution": "T_s = -7.38 C; e_s(21) = 2.486 kPa so e_v = 1.243 kPa >> e_s(-7.38) = 0.343 kPa.",
+        "lesson_ids": [
+          "construction-engineering-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-9:envelope-select",
+      "type": "multiple_select",
+      "prompt": "Select every statement that holds accurately for building-envelope thermal resistance, thermal bridging, and moisture planes.",
+      "options": [
+        "Adding continuous exterior insulation increases R-value on both cavity and stud paths simultaneously and warms the sheathing plane.",
+        "In series conduction, the temperature drop across each material layer is directly proportional to that layer's thermal resistance R_k.",
+        "Tightening a building envelope lowers conductive loss, making uncontrolled ACH air infiltration a larger share of total heat demand.",
+        "Effective U_eff is computed by averaging R-values directly rather than area-weighting U = 1/R conductances."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember parallel paths add conductances (U), whereas series layers add resistances (R).",
+        "solution": "Averaging R-values directly underestimates heat loss through low-R thermal bridges; parallel paths add U = 1/R.",
+        "lesson_ids": [
+          "construction-engineering-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-9:steel-stud-bridge",
+      "type": "single_choice",
+      "prompt": "Why do uninsulated cold-formed steel studs (k ~ 50 W/(m*K)) penalize cavity wall U_eff much more severely than timber studs (k ~ 0.14 W/(m*K)) at the same f_bridge = 0.10?",
+      "options": [
+        "Steel conductivity exceeds mineral wool by >1300x, making the parallel stud U_stud term dominate even at 10% area fraction",
+        "Steel absorbs latent vapor pressure directly",
+        "Timber studs double interior surface film resistance R_si",
+        "Steel studs reduce ventilation ACH to zero"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare U_stud = 1 / R_stud for steel vs. timber.",
+        "solution": "Because steel conducts >1300x faster than cavity wool, 10% area can carry >50% of total wall heat flow unless broken by exterior continuous insulation.",
+        "lesson_ids": [
+          "construction-engineering-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-9:warm-side-retarder",
+      "type": "single_choice",
+      "prompt": "In a cold winter climate where T_i > T_o, placing exterior continuous insulation outside structural sheathing helps prevent interstitial condensation by:",
+      "options": [
+        "Raising the sheathing interface temperature T_s closer to T_i and above the indoor dew point T_dp",
+        "Lowering indoor saturation vapor pressure e_s(T_i)",
+        "Increasing wall ACH infiltration",
+        "Eliminating surface film resistances R_si and R_so"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check T_m = T_i - (R_{i->m}/R_tot)*(T_i - T_o) when exterior resistance grows.",
+        "solution": "Adding exterior resistance keeps R_{i->s}/R_tot smaller, keeping the sheathing warm above T_dp.",
+        "lesson_ids": [
+          "construction-engineering-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-10:rss-tolerance",
+      "type": "numeric",
+      "prompt": "A synthetic modular facade run combines three independent +/- 3.0 mm panels, one +/- 4.0 mm seal joint, and one +/- 2.0 mm anchor offset. Calculate the statistical root-sum-square (RSS) stack bound in mm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 6.855654600401044,
+        "unit": "mm",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Square each tolerance, sum them, and take the square root: sqrt(3*3^2 + 4^2 + 2^2).",
+        "solution": "sqrt(27 + 16 + 4) = sqrt(47) = 6.856 mm.",
+        "lesson_ids": [
+          "construction-engineering-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic modular facade run combines four independent +/- 3.0 mm panels, one +/- 4.0 mm seal joint, and one +/- 2.0 mm anchor offset. Calculate the statistical root-sum-square (RSS) stack bound in mm. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 7.483314773547883,
+              "unit": "mm",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate sqrt(4*3^2 + 4^2 + 2^2).",
+              "solution": "sqrt(36 + 16 + 4) = sqrt(56) = 7.483 mm.",
+              "lesson_ids": [
+                "construction-engineering-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-10:sling-tension",
+      "type": "numeric",
+      "prompt": "A prefabricated module of weight W = 120.0 kN (dynamic hoist factor a_dyn = 0.15, so W_dyn = 138.0 kN) is lifted symmetrically by a 2-leg bridle with sling length L_s = 5.00 m and vertical rise H_s = 3.00 m above pick points. Calculate tension T_sling in each leg in kN. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 115.0,
+        "unit": "kN",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Use sin(theta) = H_s / L_s = 0.600 and T_sling = W_dyn / (2*sin(theta)).",
+        "solution": "T_sling = 138.0 / (2*0.600) = 115.0 kN.",
+        "lesson_ids": [
+          "construction-engineering-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-10:rigging-crane-table",
+      "type": "data_interpretation",
+      "prompt": "For the 138.0 kN dynamic module lift above (L_s = 5.00 m, H_s = 3.00 m, cos(theta) = 0.800), a crane with stabilizing moment M_stab = 4200 kN*m and boom moment 80.0*7.50 = 600 kN*m lifts at boom radius r_boom = 16.0 m. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-10-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "f_comp",
+          "type": "numeric",
+          "prompt": "Horizontal inward compression on module roof frame F_comp in kN.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fs_tip",
+          "type": "numeric",
+          "prompt": "Crane tipping stability safety factor FS_tip = M_stab / M_OT (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bias_rule",
+          "type": "single_choice",
+          "prompt": "If a foundation slab also has a systematic +4.0 mm shrinkage bias across the bay, how does it combine with Delta_RSS = 6.86 mm?",
+          "options": [
+            "Systematic bias adds linearly outside the square root (4.0 + 6.86 = 10.86 mm), not under the RSS radical.",
+            "Systematic bias is squared inside the RSS radical.",
+            "Systematic bias cancels out in modular assemblies."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "f_comp",
+            "type": "numeric",
+            "answer": 92.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fs_tip",
+            "type": "numeric",
+            "answer": 1.4957264957264957,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bias_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute F_comp = T_sling*cos(theta) and M_OT = 138*16 + 600.",
+        "solution": "F_comp = 115.0*0.800 = 92.0 kN; M_OT = 2808 kN*m -> FS_tip = 4200/2808 = 1.496.",
+        "lesson_ids": [
+          "construction-engineering-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-10:prefab-rigging-select",
+      "type": "multiple_select",
+      "prompt": "Select every statement that holds accurately for prefabrication tolerance stacks, rigging geometry, and crane tipping.",
+      "options": [
+        "Lowering bridle sling angle theta from 60 deg to 30 deg raises each sling leg tension from 0.577*W_dyn to 1.000*W_dyn.",
+        "Using a spreader beam keeps sling angles steep without requiring extra vertical crane hook height.",
+        "At large boom radii, crane capacity is typically limited by tipping overturning moment (~ 1/r_boom) rather than boom steel compression.",
+        "RSS statistical tolerance addition remains valid when all components share a common unidirectional thermal-expansion bias."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the zero-mean independence assumption required for RSS variance addition.",
+        "solution": "Shared unidirectional bias violates RSS independence and adds linearly; the first three statements hold.",
+        "lesson_ids": [
+          "construction-engineering-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-10:sling-30deg",
+      "type": "single_choice",
+      "prompt": "At what symmetric two-leg bridle angle theta above horizontal does tension in EACH sling leg equal 100% of the total lifted dynamic weight W_dyn?",
+      "options": [
+        "30.0 deg",
+        "45.0 deg",
+        "60.0 deg",
+        "15.0 deg"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Set T_sling = W_dyn / (2*sin(theta)) = W_dyn.",
+        "solution": "2*sin(theta) = 1 gives sin(theta) = 0.50 -> theta = 30.0 deg.",
+        "lesson_ids": [
+          "construction-engineering-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-10:wc-vs-rss",
+      "type": "single_choice",
+      "prompt": "For five independent zero-mean dimensional tolerances of +/- 4.0 mm each, what is the ratio Delta_WC / Delta_RSS?",
+      "options": [
+        "sqrt(5) = 2.236",
+        "5.0",
+        "2.50",
+        "1.414"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute 5*4 / sqrt(5*4^2).",
+        "solution": "n*Delta / (sqrt(n)*Delta) = sqrt(n) = sqrt(5) = 2.236.",
+        "lesson_ids": [
+          "construction-engineering-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-11:cpm-total-float",
+      "type": "numeric",
+      "prompt": "In a synthetic 6-activity AON schedule (A=4 d -> B=6 d -> D=5 d -> E=3 d -> F=2 d, and parallel A=4 d -> C=4 d -> E=3 d -> F=2 d), calculate the total float TF_C of activity C in days (enter bare number only).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 7.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute ES_C = EF_A = 4, EF_C = 8, and backward pass LF_C = LS_E = 15, LS_C = 11.",
+        "solution": "TF_C = LS_C - ES_C = 11 - 4 = 7.0 days.",
+        "lesson_ids": [
+          "construction-engineering-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a synthetic 6-activity AON schedule (A=4 d -> B=6 d -> D=5 d -> E=3 d -> F=2 d, and parallel A=4 d -> C=6 d -> E=3 d -> F=2 d), calculate the total float TF_C of activity C in days (enter bare number only).",
+            "solution_spec": {
+              "answer": 5.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "With C increased to 6 days, EF_C = 10 while LS_E remains 15.",
+              "solution": "TF_C = LF_C - EF_C = 15 - 10 = 5.0 days.",
+              "lesson_ids": [
+                "construction-engineering-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-11:cpm-crash-cost",
+      "type": "numeric",
+      "prompt": "For the network above (critical path A-B-D-E-F = 20 days; parallel branch A-C-E-F = 13 days), crash slopes are s_A = 120, s_B = 90 (max 2 d), s_C = 70 (max 1 d), s_D = 150, s_E = 200 units/day. Calculate the minimum added direct cost to shorten project duration to 18 days (enter bare number only).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 180.0,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Only critical activities affect total duration; crash the cheapest critical activity B by 2 days.",
+        "solution": "Crashing B (90/day) by 2 days cuts T_proj from 20 to 18 days for 2*90 = 180 cost units.",
+        "lesson_ids": [
+          "construction-engineering-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-11:float-distinction-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic network starts at Day 0 with two parallel branches merging at finish: Branch 1 is X (5 d) followed by Y (4 d); Branch 2 is Z (12 d). Enter numeric responses as bare numbers in days.",
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-11-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "tf_x",
+          "type": "numeric",
+          "prompt": "Total float TF_X of activity X (d=5, followed by Y=4, parallel to critical Z=12) in days.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ff_x",
+          "type": "numeric",
+          "prompt": "Free float FF_X of activity X before delaying Y's earliest start ES_Y in days.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "shared_float",
+          "type": "single_choice",
+          "prompt": "What happens if activity X slips by 3 days?",
+          "options": [
+            "Project completion stays 12 days, but Y loses all float and becomes newly critical (TF_Y = 0).",
+            "Project completion extends immediately to 15 days.",
+            "Activity Y gains 3 extra days of free float."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tf_x",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ff_x",
+            "type": "numeric",
+            "answer": 0.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "shared_float",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute ES/EF and LS/LF for X and Y; FF_X = ES_Y - EF_X.",
+        "solution": "ES_X=0, EF_X=5, ES_Y=5, EF_Y=9, LF_Y=12, LS_Y=8, LF_X=8, LS_X=3 -> TF_X = 3, FF_X = 0.",
+        "lesson_ids": [
+          "construction-engineering-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-11:cpm-select",
+      "type": "multiple_select",
+      "prompt": "Select every statement that holds accurately for CPM network scheduling and time-cost crashing.",
+      "options": [
+        "An activity on the critical path always has zero total float (TF = 0) and zero free float (FF = 0).",
+        "When two parallel paths tie in duration, shortening the project further requires crashing both parallel critical branches simultaneously.",
+        "Free float FF_i can never exceed total float TF_i.",
+        "Standard deterministic CPM automatically enforces single-crane resource limits across parallel branches."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember why resource-constrained critical-chain scheduling extends basic CPM.",
+        "solution": "Basic CPM assumes unlimited resources across parallel paths; the first three statements are exact CPM theorems.",
+        "lesson_ids": [
+          "construction-engineering-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-11:backward-pass-rule",
+      "type": "single_choice",
+      "prompt": "During a CPM backward pass at a node i that feeds three immediate successors k = 1, 2, 3, how is latest finish LF_i calculated?",
+      "options": [
+        "min(LS_1, LS_2, LS_3)",
+        "max(LS_1, LS_2, LS_3)",
+        "min(ES_1, ES_2, ES_3)",
+        "sum(LS_1, LS_2, LS_3) / 3"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Node i must finish early enough not to delay ANY successor.",
+        "solution": "LF_i = min_{k in S(i)} LS_k.",
+        "lesson_ids": [
+          "construction-engineering-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-11:parallel-crash-trap",
+      "type": "single_choice",
+      "prompt": "After crashing one critical activity, two parallel paths now both have TF = 0 (each 15 days). Path 1's cheapest remaining activity costs 100/day and Path 2's costs 140/day. What is the minimum cost to gain 1 more day (14 days)?",
+      "options": [
+        "240 units/day (crash both paths simultaneously)",
+        "100 units/day",
+        "140 units/day",
+        "120 units/day"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Shortening only Path 1 leaves Path 2 at 15 days.",
+        "solution": "Both parallel critical paths must be shortened by 1 day, costing 100 + 140 = 240 units.",
+        "lesson_ids": [
+          "construction-engineering-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-12:darcy-headloss",
+      "type": "numeric",
+      "prompt": "A synthetic 240.0 m pressurized water line (diameter D = 0.100 m, Darcy friction factor f = 0.020) carries steady flow at velocity V = 2.00 m/s (g = 9.81 m/s^2). Calculate Darcy-Weisbach friction head loss h_f in meters. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 9.785932721712538,
+        "unit": "m",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Apply h_f = f * (L/D) * (V^2 / (2g)).",
+        "solution": "h_f = 0.020 * 2400 * (4.00 / 19.62) = 9.786 m.",
+        "lesson_ids": [
+          "construction-engineering-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "At the same volumetric flow rate Q as above (2.00 m/s in D = 0.100 m), increasing pipe diameter to D = 0.125 m lowers velocity to V = 1.280 m/s at fixed f = 0.020 over L = 240.0 m (g = 9.81 m/s^2). Calculate the new Darcy-Weisbach head loss h_f in meters. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 3.2066544342507655,
+              "unit": "m",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Notice how increasing D by 25% cuts h_f roughly by (0.100/0.125)^5 = 0.328.",
+              "solution": "h_f = 0.020 * (240/0.125) * (1.280^2 / 19.62) = 3.206 m.",
+              "lesson_ids": [
+                "construction-engineering-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-12:feeder-vdrop",
+      "type": "numeric",
+      "prompt": "A synthetic single-phase two-wire site feeder of one-way length L = 120.0 m carries I = 40.0 A through conductors with effective resistance R'_eff = 0.00080 ohm/m. Calculate the round-trip voltage drop dV in volts. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 7.680000000000001,
+        "unit": "V",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Use dV_1phi = 2 * I * L * R'_eff (round-trip length 2L).",
+        "solution": "dV = 2 * 40.0 * 120.0 * 0.00080 = 7.68 V.",
+        "lesson_ids": [
+          "construction-engineering-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-12:evm-table",
+      "type": "data_interpretation",
+      "prompt": "Month-3 synthetic Earned Value records show BAC = 600,000, PV = 250,000, EV = 200,000, and AC = 250,000 cost units. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-12-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "cpi",
+          "type": "numeric",
+          "prompt": "Cost Performance Index CPI = EV / AC (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "eac",
+          "type": "numeric",
+          "prompt": "Typical Estimate at Completion EAC = BAC / CPI in cost units.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "evm_trap",
+          "type": "single_choice",
+          "prompt": "Why was comparing AC = 250,000 against PV = 250,000 misleading without EV?",
+          "options": [
+            "Spending equals planned cash flow only because work fell behind schedule (SPI = 0.80) while running over budget per unit output (CPI = 0.80).",
+            "AC = PV proves the project is both on budget and on schedule.",
+            "EV is always equal to BAC minus AC."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cpi",
+            "type": "numeric",
+            "answer": 0.8,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "eac",
+            "type": "numeric",
+            "answer": 750000.0,
+            "unit": "",
+            "tolerance": 1000.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "evm_trap",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute CPI = EV/AC and EAC = BAC/CPI.",
+        "solution": "CPI = 0.800, SPI = 0.800, CV = -50,000, SV = -50,000, EAC = 750,000.",
+        "lesson_ids": [
+          "construction-engineering-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-12:utilities-evm-select",
+      "type": "multiple_select",
+      "prompt": "Select every statement that holds accurately for pipe hydraulics, electrical feeder drop, and EVM tracking.",
+      "options": [
+        "At fixed volumetric flow Q, Darcy-Weisbach friction head loss scales inversely with the fifth power of pipe diameter (h_f ~ D^-5).",
+        "Single-phase feeder voltage drop uses round-trip length 2*L, whereas balanced three-phase line-to-line drop uses sqrt(3)*L.",
+        "Aggregate SPI >= 1.0 can still mask a delayed critical path if non-critical tasks are completed ahead of schedule.",
+        "In Hazen-Williams sizing, higher smoothness coefficient C_HW produces larger friction head loss."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the exponent on C_HW (-1.852) in Hazen-Williams.",
+        "solution": "Smoother pipe (higher C_HW) lowers head loss; the first three statements are exact.",
+        "lesson_ids": [
+          "construction-engineering-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-12:three-phase-drop",
+      "type": "single_choice",
+      "prompt": "A balanced three-phase feeder (L = 100.0 m, I = 50.0 A, R' = 0.00050 ohm/m, X' = 0.00010 ohm/m, cos(phi) = 0.80, sin(phi) = 0.60) experiences line-to-line voltage drop sqrt(3)*I*L*(R'*cos(phi) + X'*sin(phi)) equal to:",
+      "options": [
+        "3.98 V",
+        "2.30 V",
+        "4.60 V",
+        "7.97 V"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate R'*0.80 + X'*0.60 = 0.00046 ohm/m, then multiply by sqrt(3)*50*100.",
+        "solution": "1.73205 * 50 * 100 * 0.00046 = 3.984 V.",
+        "lesson_ids": [
+          "construction-engineering-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-12:evm-sv-sign",
+      "type": "single_choice",
+      "prompt": "If Earned Value tracking reports EV = 120,000, PV = 150,000, and AC = 110,000 cost units, what is the project status?",
+      "options": [
+        "Behind schedule (SV = -30,000, SPI = 0.80) and under budget per completed work (CV = +10,000, CPI = 1.091)",
+        "Ahead of schedule and over budget",
+        "On schedule because AC < PV",
+        "Under budget with zero schedule variance"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate SV = EV - PV and CV = EV - AC.",
+        "solution": "SV = -30,000 (behind schedule); CV = +10,000 (under budget for the work actually earned).",
+        "lesson_ids": [
+          "construction-engineering-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-13:ce02-qmax",
+      "type": "numeric",
+      "prompt": "Using structural-site-traces.csv record CE02 (B = 2.5 m, P = 450.0 kN, M = 67.5 kN*m), recompute the theoretical peak edge bearing pressure q_max in kPa (enter bare number only).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 97.91999999999999,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute e = M/P, then q_max = (P/B^2)*(1 + 6e/B).",
+        "solution": "e = 0.150 m; q_max = (450/6.25)*(1 + 0.90/2.5) = 72*(1.36) = 97.92 kPa.",
+        "lesson_ids": [
+          "construction-engineering-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Using structural-site-traces.csv record CE06 (B = 2.5 m, P = 500.0 kN, M = 50.0 kN*m), recompute the theoretical peak edge bearing pressure q_max in kPa (enter bare number only).",
+            "solution_spec": {
+              "answer": 99.2,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate e = 50.0/500.0 = 0.100 m and q_max = (500/6.25)*(1 + 0.60/2.5).",
+              "solution": "q_max = 80.0*(1.24) = 99.20 kPa.",
+              "lesson_ids": [
+                "construction-engineering-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-13:ce03-beam-mn",
+      "type": "numeric",
+      "prompt": "Using structural-site-traces.csv record CE03 (b = 350 mm, d = 600 mm, A_s = 2000 mm^2, f'_c = 35.0 MPa, f_y = 420.0 MPa), calculate Whitney nominal flexural capacity M_n in kN*m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 470.1176470588235,
+        "unit": "kN*m",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute a = A_s*f_y / (0.85*f'_c*b), then M_n = A_s*f_y*(d - a/2)*10^-6.",
+        "solution": "a = 80.67 mm; M_n = 2000*420*(600 - 40.34)*10^-6 = 470.1 kN*m.",
+        "lesson_ids": [
+          "construction-engineering-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile records CE04 and CE06 from structural-site-traces.csv. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "construction-engineering-13-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "ce04_qmax",
+          "type": "numeric",
+          "prompt": "Uniaxial calculated q_max for record CE04 in kPa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ce04_qp",
+          "type": "numeric",
+          "prompt": "Rational peak discharge Q_p for record CE04 in m^3/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ce06_mn",
+          "type": "numeric",
+          "prompt": "Whitney nominal capacity M_n for record CE06 in kN*m.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ce04_diag",
+          "type": "single_choice",
+          "prompt": "Why is CE04 flagged as capacity-demand-mismatch?",
+          "options": [
+            "Reported q_max = 195.0 kPa exceeds uniaxial planar equilibrium 120.0 kPa by +75 kPa, pointing to unmodeled biaxial moment or input error.",
+            "Record CE04 has blank runoff channels.",
+            "Beam CE04 fails tension-steel yield equilibrium."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ce04_qmax",
+            "type": "numeric",
+            "answer": 120.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ce04_qp",
+            "type": "numeric",
+            "answer": 0.4,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ce06_mn",
+            "type": "numeric",
+            "answer": 393.3423529411764,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ce04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute CE04 q_max = (360/4)*(1 + 6*(40/360)/2) = 120.0 kPa and Q_p = 0.80*90*2.00/360; compute CE06 Whitney M_n.",
+        "solution": "CE04: q_max = 120.0 kPa vs reported 195.0 kPa, Q_p = 0.400 m^3/s; CE06: a = 79.41 mm, M_n = 393.3 kN*m.",
+        "lesson_ids": [
+          "construction-engineering-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-13:lab-bounds-select",
+      "type": "multiple_select",
+      "prompt": "Select every statement that holds accurately for structural-site-traces.csv reconciliation.",
+      "options": [
+        "Rows within footing-sweep (CE01-CE03) and beam-hydrology-sweep (CE04-CE06) are correlated synthetic traces, not independent field samples.",
+        "Blank runoff_coeff_c and measured_peak_q_m3_s in CE05 represent unrecorded data and must never be imputed as zero.",
+        "In CE01, CE02, CE03, and CE06, reported_qmax_kpa matches uniaxial planar eccentricity equilibrium.",
+        "All parameters in structural-site-traces.csv come from certified municipal field borings."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify data_status = synthetic-original and how missing values behave.",
+        "solution": "Every row is synthetic-original; CE05 blanks are unrecorded unknowns, and CE01-CE03/CE06 reconcile cleanly.",
+        "lesson_ids": [
+          "construction-engineering-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-13:ce05-missing-rule",
+      "type": "single_choice",
+      "prompt": "In structural-site-traces.csv record CE05 (evidence_status = hydrology-channel-unrecorded), runoff_coeff_c and measured_peak_q_m3_s are blank. How should a site-average runoff calculation treat CE05?",
+      "options": [
+        "Exclude CE05 from runoff averages and flag its catchment flow as unrecorded rather than substituting zero",
+        "Substitute C = 0.0 and Q_p = 0.0 m^3/s",
+        "Copy CE04's C = 0.80 directly into CE05",
+        "Delete CE05's footing and beam records as well"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Blank cells mean unknown, never zero.",
+        "solution": "Replacing blanks with 0 falsely drags mean runoff down and hides missing hydrology measurements.",
+        "lesson_ids": [
+          "construction-engineering-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-13:ce02-fs-bear",
+      "type": "single_choice",
+      "prompt": "For record CE02 (q_max = 97.92 kPa, bearing_q_ult_kpa = 480.0 kPa), what is the footing bearing factor of safety FS_bear = q_ult / q_max?",
+      "options": [
+        "4.902",
+        "2.450",
+        "0.204",
+        "3.250"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Divide 480.0 by 97.92.",
+        "solution": "480.0 / 97.92 = 4.902.",
+        "lesson_ids": [
+          "construction-engineering-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-14:coupled-pad-widen",
+      "type": "numeric",
+      "prompt": "In synthetic two-story Layout-S2, each pad carries P = 450.0 kN on soil with q_ult = 300.0 kPa. When pad width is widened from B = 2.00 m to B = 2.25 m, calculate the new concentric bearing factor of safety FS_bear (enter bare dimensionless number).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3.375,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute q_act = P / B^2, then FS_bear = q_ult / q_act.",
+        "solution": "q_act = 450.0 / 5.0625 = 88.89 kPa; FS_bear = 300.0 / 88.89 = 3.375.",
+        "lesson_ids": [
+          "construction-engineering-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In synthetic two-story Layout-S2, each pad carries P = 450.0 kN on soil with q_ult = 300.0 kPa. When pad width is widened to B = 2.50 m, calculate the new concentric bearing factor of safety FS_bear (enter bare dimensionless number).",
+            "solution_spec": {
+              "answer": 4.166666666666667,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate q_act = 450.0 / 6.25 = 72.0 kPa, then 300.0 / 72.0.",
+              "solution": "q_act = 72.0 kPa; FS_bear = 300.0 / 72.0 = 4.167.",
+              "lesson_ids": [
+                "construction-engineering-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-14:ext-thermal-break",
+      "type": "numeric",
+      "prompt": "A synthetic framed wall (85% cavity R_cav = 4.00 m^2*K/W, 15% stud bridge R_stud = 1.00 m^2*K/W) adds continuous exterior rigid insulation dR_ext = 1.00 m^2*K/W across the full face. Calculate the improved effective transmittance U'_eff in W/(m^2*K). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.245,
+        "unit": "W/(m^2*K)",
+        "tolerance": 0.003,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "time": -3,
+          "temperature": -1
+        }
+      },
+      "feedback": {
+        "hint": "Add dR_ext = 1.00 to both R_cav and R_stud before inverting and area-weighting.",
+        "solution": "U'_eff = 0.85/5.00 + 0.15/2.00 = 0.170 + 0.075 = 0.245 W/(m^2*K).",
+        "lesson_ids": [
+          "construction-engineering-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-14:coupled-layout-table",
+      "type": "data_interpretation",
+      "prompt": "Compare synthetic 600 m^2 modular layouts Layout-S1 (1 story, 600 m^2 roof) and Layout-S2 (2 stories, 300 m^2 roof, A_env = 790 m^2). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-14-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "qp_s1",
+          "type": "numeric",
+          "prompt": "Single-story Layout-S1 (600 m^2 = 0.060 ha) roof runoff Q_p at C = 0.90, i = 72.0 mm/h in m^3/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "qcond_s2",
+          "type": "numeric",
+          "prompt": "Two-story Layout-S2 (A_env = 790 m^2, U_eff = 0.28 W/(m^2*K)) conductive loss at dT = 25.0 K in W.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tradeoff",
+          "type": "single_choice",
+          "prompt": "How does consolidating 600 m^2 from 1 story to 2 stories trade off site subsystems?",
+          "options": [
+            "It cuts roof runoff by 50% and trims envelope heat loss, while concentrating column loads onto footings.",
+            "It eliminates consolidation settlement completely.",
+            "It doubles impervious roof runoff Q_p."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "qp_s1",
+            "type": "numeric",
+            "answer": 0.0108,
+            "unit": "",
+            "tolerance": 0.0005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "qcond_s2",
+            "type": "numeric",
+            "answer": 5530.0,
+            "unit": "",
+            "tolerance": 20.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tradeoff",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate Q_p = 0.90*72*0.060/360 and Q_cond = U_eff*A_env*dT.",
+        "solution": "Q_p(S1) = 0.0108 m^3/s; Q_cond(S2) = 5530 W; compacting footprint cuts runoff/UA while concentrating pad loads.",
+        "lesson_ids": [
+          "construction-engineering-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-14:tradeoff-select",
+      "type": "multiple_select",
+      "prompt": "Select every statement that holds accurately for multi-constraint modular facility trade-offs.",
+      "options": [
+        "Thickening concrete slabs increases dead load D, driving up flexural M_u, footing bearing q_act, and crane pick weight W_dyn.",
+        "Adding continuous exterior insulation dR_ext improves both cavity and stud-bridge thermal paths in series.",
+        "Fewer, larger volumetric modules reduce field tolerance-stack joints while requiring heavier crane picks at target boom radii.",
+        "Spreading a building horizontally always reduces total site stormwater peak runoff."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check what happens to impervious roof area A_roof when a building spreads horizontally.",
+        "solution": "Spreading horizontally increases roof area and stormwater runoff; the first three statements accurately capture coupled sensitivities.",
+        "lesson_ids": [
+          "construction-engineering-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-14:ext-insul-leverage",
+      "type": "single_choice",
+      "prompt": "Before adding dR_ext = 1.00 m^2*K/W above, U_eff = 0.85/4.00 + 0.15/1.00 = 0.3625 W/(m^2*K). Why did adding just R = 1.00 continuously reduce U_eff by 32.4% (to 0.245)?",
+      "options": [
+        "Continuous exterior insulation breaks the low-resistance stud bridge path directly (doubling stud R from 1.0 to 2.0)",
+        "It increases indoor air volumetric heat capacity",
+        "It doubles stud spacing f_bridge",
+        "It lowers wind speed on the roof"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare the fractional change in R_stud vs. R_cav.",
+        "solution": "Adding 1.00 doubles R_stud (1.0 -> 2.0), slashing the high-conductance stud short-circuit.",
+        "lesson_ids": [
+          "construction-engineering-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-14:detention-vs-swale",
+      "type": "single_choice",
+      "prompt": "When roof expansion pushes peak runoff Q_p above downstream swale capacity Q_cap (eta_Q > 1), which two engineering responses restore hydraulic feasibility?",
+      "options": [
+        "Enlarge swale conveyance area/slope (Manning Q_cap) or provide on-site detention storage dV = (Q_in - Q_out)*dt",
+        "Raise structural steel yield strength F_y",
+        "Decrease concrete cover over rebar",
+        "Replace RSS tolerance stacks with worst-case stacks"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Look at the two sides of eta_Q = Q_p / Q_cap.",
+        "solution": "Either raise conveyance Q_cap via Manning geometry or attenuate peak Q_in via detention volume.",
+        "lesson_ids": [
+          "construction-engineering-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-project-guide:rehearsal-dcr",
+      "type": "numeric",
+      "prompt": "Using modular-facility-rehearsal.csv candidate R_MOD_1 (w_u = 24.0 kN/m, L = 6.0 m, b = 300 mm, d = 450 mm, A_s = 1000 mm^2, f'_c = 30.0 MPa, f_y = 420.0 MPa), calculate flexural demand-to-capacity ratio DCR_flex = M_u / (0.90*M_n) (enter bare dimensionless number).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.6761683791846205,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute M_u = w_u*L^2/8 = 108.0 kN*m, Whitney a = 54.90 mm, M_n = 177.5 kN*m, then M_u / (0.90*M_n).",
+        "solution": "DCR_flex = 108.0 / (0.90*177.47) = 0.6762.",
+        "lesson_ids": [
+          "construction-engineering-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Using modular-facility-rehearsal.csv candidate R_MOD_2 (w_u = 36.0 kN/m, L = 6.0 m, b = 300 mm, d = 420 mm, A_s = 1000 mm^2, f'_c = 28.0 MPa, f_y = 420.0 MPa), calculate flexural demand-to-capacity ratio DCR_flex = M_u / (0.90*M_n) (enter bare dimensionless number).",
+            "solution_spec": {
+              "answer": 1.0972461273666094,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute M_u = 36.0*36/8 = 162.0 kN*m, Whitney a = 58.82 mm, M_n = 164.05 kN*m.",
+              "solution": "DCR_flex = 162.0 / (0.90*164.05) = 1.0972.",
+              "lesson_ids": [
+                "construction-engineering-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-project-guide:rehearsal-settlement",
+      "type": "numeric",
+      "prompt": "Using modular-facility-rehearsal.csv candidate R_MOD_2 (H_0 = 2400 mm, e_0 = 0.80, C_c = 0.30, sigma'_v0 = 80.0 kPa, dsigma'_v = 25.0 kPa), calculate 1D primary consolidation settlement S_c in mm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 47.23972483119779,
+        "unit": "mm",
+        "tolerance": 0.3,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate (C_c*H_0/(1 + e_0)) * log10((80 + 25)/80).",
+        "solution": "400.0 * log10(1.3125) = 400.0 * 0.1181 = 47.24 mm.",
+        "lesson_ids": [
+          "construction-engineering-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Reconcile both rehearsal candidates R_MOD_1 and R_MOD_2 in modular-facility-rehearsal.csv across the five coupled constraints. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "construction-engineering-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_fs",
+          "type": "numeric",
+          "prompt": "Bearing factor of safety FS_bear for R_MOD_1 (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_ueff",
+          "type": "numeric",
+          "prompt": "Parallel-path effective U_eff for R_MOD_1 in W/(m^2*K).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_etaq",
+          "type": "numeric",
+          "prompt": "Rational runoff utilization eta_Q = Q_p / Q_cap for R_MOD_2 (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Under the rehearsal limits (DCR<=0.85, FS>=3.00, Sc<=25.0 mm, U_eff<=0.300, eta_Q<=0.80), which rehearsal candidate passes all five?",
+          "options": [
+            "Only R_MOD_1 passes all five; R_MOD_2 fails all five criteria.",
+            "Both R_MOD_1 and R_MOD_2 pass all five.",
+            "Only R_MOD_2 passes all five."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_fs",
+            "type": "numeric",
+            "answer": 4.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_ueff",
+            "type": "numeric",
+            "answer": 0.274,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_etaq",
+            "type": "numeric",
+            "answer": 0.9722222222222222,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate q_act = P/B^2, U_eff = (1-f)*U_cav + f*U_stud, and Q_p = C*i*A/360.",
+        "solution": "R_MOD_1: FS=4.000, U_eff=0.274; R_MOD_2: Q_p=0.350 m^3/s, eta_Q=0.9722 (> 0.80).",
+        "lesson_ids": [
+          "construction-engineering-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every simplifying assumption embedded in the five algebraic screening equations of the project guide.",
+      "options": [
+        "Footing bearing uses concentric vertical load only, neglecting overturning moments and rising groundwater.",
+        "1D consolidation uses a single normally consolidated C_c branch, ignoring preconsolidation OCR > 1.",
+        "Thermal transmittance uses 1D parallel-path weighting, ignoring 2D/3D steel fastener bridging.",
+        "Passing all five algebraic checks establishes municipal building permit approval automatically."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall the non-licensing boundary of synthetic screening inequalities.",
+        "solution": "Algebraic screening never grants permits or PE approval; the first three items list genuine idealizations.",
+        "lesson_ids": [
+          "construction-engineering-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-project-guide:rehearsal-r1-etaq",
+      "type": "single_choice",
+      "prompt": "What is the Rational runoff conveyance utilization eta_Q = Q_p / Q_cap for rehearsal candidate R_MOD_1 (C = 0.60, i = 60.0 mm/h, A = 1.80 ha, Q_cap = 0.300 m^3/s)?",
+      "options": [
+        "0.600",
+        "0.972",
+        "0.180",
+        "1.667"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute Q_p = 0.60*60*1.80/360 = 0.180 m^3/s, then divide by 0.300.",
+        "solution": "eta_Q = 0.180 / 0.300 = 0.600.",
+        "lesson_ids": [
+          "construction-engineering-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-project-guide:rehearsal-scope-boundary",
+      "type": "single_choice",
+      "prompt": "Which statement accurately states the scope boundary of modular-facility-candidates.csv?",
+      "options": [
+        "Passing the five synthetic inequalities confirms algebraic screening consistency only and grants no PE stamp, permit, or construction readiness.",
+        "Passing candidates P_F1 and P_F4 are automatically certified under national building codes.",
+        "Rehearsal values from R_MOD_1 should be substituted wherever candidate rows lack a field.",
+        "Candidates passing bearing safety require no geotechnical site exploration."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Keep synthetic model screening strictly separate from licensing or construction clearance.",
+        "solution": "The project candidates are unreviewed synthetic teaching models with zero regulatory authority.",
+        "lesson_ids": [
+          "construction-engineering-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-15:discrim-qmin",
+      "type": "numeric",
+      "prompt": "A synthetic 2.50 m square footing carries eccentric load P = 562.5 kN and moment M = 140.625 kN*m, producing peak edge pressure q_max = 144.0 kPa. Calculate the opposite-edge contact pressure q_min in kPa (enter bare number only).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 36.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute e = M/P = 0.250 m, then q_min = (P/B^2)*(1 - 6e/B).",
+        "solution": "q_avg = 90.0 kPa, 6e/B = 0.60 -> q_min = 90.0*(0.40) = 36.0 kPa.",
+        "lesson_ids": [
+          "construction-engineering-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic 2.50 m square footing carries eccentric load P = 625.0 kN and moment M = 125.0 kN*m. Calculate the opposite-edge contact pressure q_min in kPa (enter bare number only).",
+            "solution_spec": {
+              "answer": 51.99999999999999,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute e = 125/625 = 0.200 m, then q_min = 100.0*(1 - 6*0.200/2.50).",
+              "solution": "q_min = 100.0*(1 - 0.48) = 52.0 kPa.",
+              "lesson_ids": [
+                "construction-engineering-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-15:discrim-cv-ratio",
+      "type": "numeric",
+      "prompt": "Two 4.00 m thick clay layers reach 50% consolidation at identical t_50 = 0.394 yr. Layer 1 is doubly drained (H_dr = 2.00 m) and Layer 2 is singly drained (H_dr = 4.00 m). Calculate the ratio c_v,2 / c_v,1 of their inferred consolidation coefficients (enter bare dimensionless number).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "At fixed t_50 = 0.197*H_dr^2/c_v, c_v scales as H_dr^2.",
+        "solution": "(4.00 / 2.00)^2 = 4.00.",
+        "lesson_ids": [
+          "construction-engineering-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-15:model-identifiability",
+      "type": "data_interpretation",
+      "prompt": "Use opposite-edge pressure inversion on a B = 2.50 m square footing reading q_max = 144.0 kPa and q_min = 36.0 kPa, and break the consolidation drainage ambiguity. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-15-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "p_rec",
+          "type": "numeric",
+          "prompt": "Recovered vertical load P = (B^2 / 2)*(q_max + q_min) in kN.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "m_rec",
+          "type": "numeric",
+          "prompt": "Recovered uniaxial moment M = (B^3 / 12)*(q_max - q_min) in kN*m.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ident",
+          "type": "single_choice",
+          "prompt": "Which orthogonal diagnostic breaks the 4x c_v ambiguity in t_50 = 0.394 yr?",
+          "options": [
+            "Measuring pore-pressure gradient at the bottom clay boundary to test whether drainage exits one face or both faces.",
+            "Measuring only surface settlement at t = 10 yr.",
+            "Averaging q_max and q_min at the footing."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "p_rec",
+            "type": "numeric",
+            "answer": 562.5,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "m_rec",
+            "type": "numeric",
+            "answer": 140.625,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ident",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Note q_avg = (q_max + q_min)/2 gives P/B^2, and (q_max - q_min) recovers 12M/B^3.",
+        "solution": "P = 562.5 kN, M = 140.625 kN*m; boundary piezometer profile distinguishes single vs double drainage.",
+        "lesson_ids": [
+          "construction-engineering-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-15:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every statement that holds accurately for inverse model identifiability in construction engineering.",
+      "options": [
+        "Single-edge footing pressure q_max cannot separate concentric vertical load P from eccentric overturning moment M.",
+        "Settlement-time curve t_50 constrains only the ratio H_dr^2 / c_v, leaving drainage boundary conditions and c_v confounded.",
+        "Single-increment end-of-consolidation settlement S_c cannot separate recompression C_r and virgin C_c when sigma'_p is unknown.",
+        "Matching a single measured settlement value proves the assumed soil profile is unique."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish forward calculation uniqueness from inverse parameter identifiability.",
+        "solution": "One scalar observation cannot identify two or more confounded parameters; orthogonal data are required.",
+        "lesson_ids": [
+          "construction-engineering-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-15:deflection-vs-strength",
+      "type": "single_choice",
+      "prompt": "A modular roof beam shows small midspan elastic deflection under service load. Why does elastic deflection fail to identify ultimate flexural strength M_n?",
+      "options": [
+        "Service deflection scales with elastic stiffness E*I, whereas M_n depends on steel yield force A_s*f_y and lever arm (d - a/2)",
+        "Deflection equals zero whenever steel yields",
+        "Elastic modulus E determines balanced steel ratio rho_b directly without f_y",
+        "Deflection measures soil pore pressure directly"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare the parameters entering delta = 5wL^4/(384EI) versus M_n = A_s*f_y*(d - a/2).",
+        "solution": "Stiffness E*I governs service deflection, whereas yield strength f_y and steel area A_s govern ultimate moment capacity.",
+        "lesson_ids": [
+          "construction-engineering-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-15:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "Which boundary applies to the synthetic case analyses in this course?",
+      "options": [
+        "They address synthetic mathematical model identifiability only and provide no forensic legal conclusion, PE seal, or permit approval.",
+        "They serve as court-ready forensic engineering reports.",
+        "They replace physical material coring and geotechnical borings.",
+        "They certify OSHA excavation safety compliance."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check the explicit R4 and structural-licensing boundaries.",
+        "solution": "All cases are synthetic educational exercises without legal, regulatory, or PE standing.",
+        "lesson_ids": [
+          "construction-engineering-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}
