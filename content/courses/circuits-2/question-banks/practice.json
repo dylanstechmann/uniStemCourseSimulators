@@ -1,0 +1,5066 @@
+{
+  "schema_version": "1.0",
+  "course_id": "circuits-2",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "circuits-2-1:thevenin-mag",
+      "type": "numeric",
+      "prompt": "A synthetic AC source V_s = 30.0<0 deg V drives series impedance Z_s = 4.00 + j3.00 Ohm into an open-circuited shunt branch Z_p = 8.00 - j6.00 Ohm. Calculate the Thevenin open-circuit voltage magnitude |V_Th| across Z_p. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 24.253562503633297,
+        "unit": "V",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Apply complex voltage division V_Th = V_s * Z_p / (Z_s + Z_p) before taking the magnitude.",
+        "solution": "Z_s + Z_p = 12 - j3 Ohm (mag 12.3693 Ohm), |Z_p| = 10.0 Ohm, so |V_Th| = 30.0 * 10.0 / 12.3693 = 24.2536 V.",
+        "lesson_ids": [
+          "circuits-2-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "vth-02",
+            "prompt": "An alternate synthetic AC source V_s = 50.0<0 deg V drives series impedance Z_s = 6.00 + j8.00 Ohm into an open-circuited shunt branch Z_p = 12.0 - j9.00 Ohm. Calculate |V_Th| across Z_p. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 41.60251471689218,
+              "unit": "V",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Compute |V_s * Z_p / (Z_s + Z_p)|.",
+              "solution": "|Z_s + Z_p| = |18 - j1| = 18.0278 Ohm and |Z_p| = 15.0 Ohm, giving |V_Th| = 41.6025 V.",
+              "lesson_ids": [
+                "circuits-2-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-1:parallel-zeq",
+      "type": "numeric",
+      "prompt": "A resistor R = 25.0 Ohm, inductor L = 20.0 mH, and capacitor C = 50.0 uF are connected in parallel at angular frequency w = 1000 rad/s. Calculate the equivalent input impedance magnitude |Z_eq|. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 25.0,
+        "unit": "\u03a9",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "Sum admittances Y = 1/R + 1/(jwL) + jwC, then invert |Z_eq| = 1/|Y|.",
+        "solution": "Y = 0.040 - j0.050 + j0.050 = 0.040 S, so |Z_eq| = 1 / 0.040 = 25.0000 Ohm.",
+        "lesson_ids": [
+          "circuits-2-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-1:phasor-node-table",
+      "type": "data_interpretation",
+      "prompt": "Two series impedances Z_1 = 3.00 + j4.00 Ohm and Z_2 = 6.00 - j8.00 Ohm are driven by a sinusoidal source V_s = 25.0<0 deg V. Enter numeric values as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "circuits-2-1-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "z_tot_mag",
+          "type": "numeric",
+          "prompt": "Magnitude of total series impedance |Z_1 + Z_2| in Ohm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "i_mag",
+          "type": "numeric",
+          "prompt": "Steady-state current magnitude |I| in A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "branch_nature",
+          "type": "single_choice",
+          "prompt": "What is the reactive character of the combined series impedance?",
+          "options": [
+            "Net capacitive (current leads source voltage)",
+            "Net inductive (current lags source voltage)",
+            "Purely resistive (zero net reactance)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "z_tot_mag",
+            "type": "numeric",
+            "answer": 9.848857801796104,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "i_mag",
+            "type": "numeric",
+            "answer": 2.5383654128340476,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "branch_nature",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Add real and imaginary parts: Z_tot = (3+6) + j(4-8) = 9 - j4 Ohm.",
+        "solution": "|Z_tot| = sqrt(9^2 + (-4)^2) = 9.8489 Ohm, |I| = 25/9.8489 = 2.5384 A, and negative reactance (-4 Ohm) is net capacitive.",
+        "lesson_ids": [
+          "circuits-2-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-1:ac-superposition-rule",
+      "type": "single_choice",
+      "prompt": "A linear RLC circuit is excited simultaneously by a 60 Hz voltage source and a 180 Hz current source. How must superposition be applied?",
+      "options": [
+        "Solve two separate phasor networks at 60 Hz and 180 Hz, convert each to time domain, and then sum the real waveforms.",
+        "Add the 60 Hz and 180 Hz phasors directly as complex numbers using impedance evaluated at 120 Hz.",
+        "Evaluate all reactive impedances at 60 Hz only and scale the 180 Hz source by a factor of three.",
+        "Short-circuit both capacitors at 180 Hz because higher frequencies are purely resistive."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Phasor addition is defined only at a single shared angular frequency w.",
+        "solution": "Because Z(jw) depends on frequency, 60 Hz and 180 Hz subproblems must be solved separately and summed in the time domain.",
+        "lesson_ids": [
+          "circuits-2-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-1:susceptance-sign",
+      "type": "single_choice",
+      "prompt": "An inductive branch has series impedance Z = 6.0 + j8.0 Ohm. What are its parallel-equivalent conductance G and susceptance B in Y = G + jB?",
+      "options": [
+        "G = 0.060 S and B = -0.080 S",
+        "G = 0.167 S and B = +0.125 S",
+        "G = 0.060 S and B = +0.080 S",
+        "G = 0.080 S and B = -0.060 S"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Rationalize 1 / (R + jX) = (R - jX) / (R^2 + X^2).",
+        "solution": "Y = (6 - j8) / (36 + 64) = 0.060 - j0.080 S; inductive reactance yields negative susceptance.",
+        "lesson_ids": [
+          "circuits-2-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-1:phasor-laws-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about sinusoidal steady-state phasor analysis.",
+      "options": [
+        "Differentiating a sinusoidal waveform in time corresponds to multiplying its phasor by jw.",
+        "Kirchhoff's current and voltage laws apply directly to complex phasors at a common frequency.",
+        "To find Z_Th in a circuit containing a dependent source, deactivate independent sources and apply a test source at the port.",
+        "Two phasors at 50 Hz and 60 Hz can be added directly in rectangular form before multiplying by e^(j*55*2*pi*t)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-2-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check time-derivative mapping, KCL/KVL linearity, dependent-source Thevenin tests, and multi-frequency rules.",
+        "solution": "Statements 0, 1, and 2 are exact; phasors at distinct frequencies cannot be added directly.",
+        "lesson_ids": [
+          "circuits-2-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-2:shunt-pfc-uf",
+      "type": "numeric",
+      "prompt": "A synthetic 240 V_rms, 60.0 Hz bus supplies 4000 W to a lagging inductive load at power factor 0.800. Calculate the shunt capacitance in microfarads (uF) needed to raise the power factor to 0.960 lagging. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 84.4282587775293,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Q_C = P * (tan(theta_1) - tan(theta_2)) and divide by w * V_rms^2, then convert F to uF.",
+        "solution": "tan(acos(0.800))=0.750, tan(acos(0.960))=0.29167; Q_C = 4000*(0.75 - 0.29167) = 1833.3 var, so C = 84.428 uF.",
+        "lesson_ids": [
+          "circuits-2-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "pfc-02",
+            "prompt": "An alternate synthetic 120 V_rms, 60.0 Hz bus supplies 2400 W at lagging power factor 0.750. Calculate the shunt capacitance in microfarads (uF) required to raise the power factor to 0.950 lagging. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 244.58268442864346,
+              "unit": "",
+              "tolerance": 0.4,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate C = P*(tan(theta_1) - tan(theta_2)) / (w * V_rms^2) in uF.",
+              "solution": "Q_C = 2400*(0.8819 - 0.3287) = 1327.8 var, yielding C = 244.583 uF.",
+              "lesson_ids": [
+                "circuits-2-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-2:max-power-conjugate",
+      "type": "numeric",
+      "prompt": "A sinusoidal source has RMS Thevenin voltage 100 V_rms and Thevenin impedance Z_Th = 8.00 + j6.00 Ohm. Calculate the maximum average power P_max transferred to an unconstrained conjugate-matched load Z_L = Z_Th*. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 312.5,
+        "unit": "W",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "At conjugate match Z_L = R_Th - jX_Th, reactances cancel and P_max = V_Th_rms^2 / (4 * R_Th).",
+        "solution": "P_max = 100^2 / (4 * 8.00) = 312.50 W.",
+        "lesson_ids": [
+          "circuits-2-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-2:complex-power-table",
+      "type": "data_interpretation",
+      "prompt": "A 208 V_rms bus feeds two parallel loads: Load A draws P_A = 3000 W at pf = 0.60 lagging, and Load B draws P_B = 1800 W at unity pf. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "circuits-2-2-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "q_tot",
+          "type": "numeric",
+          "prompt": "Total bus reactive power Q_tot in var.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "s_tot",
+          "type": "numeric",
+          "prompt": "Total apparent power |S_tot| in VA.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pf_comp",
+          "type": "numeric",
+          "prompt": "Composite lagging power factor P_tot / |S_tot|.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cap_effect",
+          "type": "single_choice",
+          "prompt": "Adding a lossless shunt capacitor across the 208 V_rms bus changes which quantities?",
+          "options": [
+            "Reduces net Q_tot and line current while leaving load P_tot unchanged",
+            "Halves load real power P_tot while increasing Q_tot",
+            "Changes load voltage to leading without affecting reactive power"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "q_tot",
+            "type": "numeric",
+            "answer": 4000.0000000000005,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "s_tot",
+            "type": "numeric",
+            "answer": 6248.199740725324,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pf_comp",
+            "type": "numeric",
+            "answer": 0.7682212795973759,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cap_effect",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Sum P and Q separately (P_tot = 4800 W, Q_tot = 3000 * tan(acos(0.60)) = 4000 var).",
+        "solution": "Q_tot = 4000.0 var, |S_tot| = sqrt(4800^2 + 4000^2) = 6248.20 VA, pf = 0.7682.",
+        "lesson_ids": [
+          "circuits-2-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-2:reactive-sign",
+      "type": "single_choice",
+      "prompt": "Under the passive sign convention, a load has complex power S = 1200 - j900 VA. What is its power factor and reactive behavior?",
+      "options": [
+        "pf = 0.800 leading (capacitive load supplying reactive power)",
+        "pf = 0.800 lagging (inductive load absorbing reactive power)",
+        "pf = 0.600 leading (inductive load)",
+        "pf = 0.750 lagging (resistive-inductive load)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "|S| = sqrt(1200^2 + 900^2) = 1500 VA, and Q < 0 indicates current leads voltage.",
+        "solution": "pf = 1200 / 1500 = 0.800, and negative Q = -900 var corresponds to a leading (capacitive) load.",
+        "lesson_ids": [
+          "circuits-2-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-2:magnitude-match",
+      "type": "single_choice",
+      "prompt": "A source with Z_Th = 6.00 + j8.00 Ohm drives a purely resistive variable load R_L (X_L = 0 constrained). Which value of R_L maximizes average power delivered to R_L?",
+      "options": [
+        "R_L = |Z_Th| = 10.0 Ohm",
+        "R_L = R_Th = 6.00 Ohm",
+        "R_L = X_Th = 8.00 Ohm",
+        "R_L = R_Th + X_Th = 14.0 Ohm"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "When X_L is fixed at zero rather than set to -X_Th, set dP/dR_L = 0.",
+        "solution": "For purely resistive R_L, maximum power occurs when R_L = sqrt(R_Th^2 + X_Th^2) = |Z_Th| = 10.0 Ohm.",
+        "lesson_ids": [
+          "circuits-2-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-2:ac-power-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid statement regarding AC steady-state complex power.",
+      "options": [
+        "Total complex power S_tot equals the complex sum of S_k = P_k + jQ_k across all branches.",
+        "Apparent power magnitudes |S_k| generally do NOT add algebraically unless all branches have identical phase angles.",
+        "Instantaneous AC power p(t) oscillates at twice the line frequency (2w) around average power P.",
+        "Increasing a load's lagging power factor from 0.70 to 0.95 at fixed P and V_rms increases line current magnitude."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-2-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check complex power conservation vs. apparent power triangle inequality and I = P/(V*pf).",
+        "solution": "Statements 0, 1, and 2 are true; raising power factor at constant P and V_rms decreases line current.",
+        "lesson_ids": [
+          "circuits-2-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-3:delta-to-y-line-current",
+      "type": "numeric",
+      "prompt": "A balanced 208 V_rms (line-to-line), abc-sequence source feeds a balanced Delta-connected load with leg impedance Z_Delta = 18.0 + j24.0 Ohm over lossless lines. Calculate the RMS line current magnitude I_L. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 12.008885599144216,
+        "unit": "A",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "Convert Z_Y = Z_Delta / 3, then divide phase voltage V_L / sqrt(3) by |Z_Y|.",
+        "solution": "Z_Y = 6.0 + j8.0 Ohm (|Z_Y| = 10.0 Ohm); V_phi = 208/sqrt(3) = 120.09 V, so I_L = 120.09 / 10.0 = 12.0089 A.",
+        "lesson_ids": [
+          "circuits-2-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "i3ph-02",
+            "prompt": "An alternate balanced 480 V_rms (line-to-line) source feeds a balanced Delta load with leg impedance Z_Delta = 24.0 + j18.0 Ohm over lossless lines. Calculate the RMS line current magnitude I_L. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 27.71281292110204,
+              "unit": "A",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "current": 1
+              }
+            },
+            "feedback": {
+              "hint": "Convert Z_Y = Z_Delta / 3 and evaluate (V_L / sqrt(3)) / |Z_Y|.",
+              "solution": "Z_Y = 8.0 + j6.0 Ohm (|Z_Y| = 10.0 Ohm); I_L = (480/sqrt(3)) / 10.0 = 27.7128 A.",
+              "lesson_ids": [
+                "circuits-2-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-3:three-phase-active-power",
+      "type": "numeric",
+      "prompt": "A balanced Y-connected load with per-phase impedance Z_Y = 12.0 + j9.0 Ohm is connected directly to a balanced 480 V_rms (line-to-line) three-phase bus. Calculate total three-phase active power P_3phi absorbed by the load. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 12288.0,
+        "unit": "W",
+        "tolerance": 5.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate P_3phi = 3 * I_phi^2 * R_phi = V_L^2 * R_phi / (R_phi^2 + X_phi^2).",
+        "solution": "P_3phi = 480^2 * 12.0 / (12^2 + 9^2) = 12288.00 W.",
+        "lesson_ids": [
+          "circuits-2-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-3:two-wattmeter-table",
+      "type": "data_interpretation",
+      "prompt": "Two wattmeters connected across lines a-c and c-b (common potential b) on a balanced three-phase abc load read W_1 = 4200 W and W_2 = 1400 W. Enter numeric values as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "circuits-2-3-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "p_tot",
+          "type": "numeric",
+          "prompt": "Total three-phase active power P_3phi in W.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "q_tot",
+          "type": "numeric",
+          "prompt": "Total three-phase reactive power Q_3phi in var.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pf_val",
+          "type": "numeric",
+          "prompt": "Balanced load lagging power factor cos(theta).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "w2_negative_cond",
+          "type": "single_choice",
+          "prompt": "When does wattmeter W_2 reverse sign (W_2 < 0) on a balanced lagging inductive load?",
+          "options": [
+            "When load impedance angle theta > 60 deg (pf < 0.50 lagging)",
+            "Whenever the load is Y-connected instead of Delta-connected",
+            "Only when the load is purely resistive (theta = 0 deg)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "p_tot",
+            "type": "numeric",
+            "answer": 5600.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "q_tot",
+            "type": "numeric",
+            "answer": 4849.742261192856,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pf_val",
+            "type": "numeric",
+            "answer": 0.7559289460184545,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "w2_negative_cond",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use P = W1 + W2, Q = sqrt(3)*(W1 - W2), and pf = P / sqrt(P^2 + Q^2).",
+        "solution": "P = 5600.0 W, Q = 4849.74 var, pf = 0.7559; W2 = V_L*I_L*cos(theta + 30 deg) < 0 for theta > 60 deg.",
+        "lesson_ids": [
+          "circuits-2-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-3:abc-line-phase",
+      "type": "single_choice",
+      "prompt": "In a balanced positive-sequence (abc) Y-connected source with phase voltage V_an = 120<0 deg V_rms, what is the line-to-line phasor voltage V_ab?",
+      "options": [
+        "207.8<+30 deg V_rms",
+        "207.8<-30 deg V_rms",
+        "120.0<+30 deg V_rms",
+        "207.8<-90 deg V_rms"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate V_ab = V_an - V_bn with V_bn = 120<-120 deg.",
+        "solution": "1 - 1<-120 deg = 1.5 + j*sqrt(3)/2 = sqrt(3)<+30 deg, giving 120*sqrt(3)<+30 deg = 207.8<+30 deg V_rms.",
+        "lesson_ids": [
+          "circuits-2-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-3:neutral-current-zero",
+      "type": "single_choice",
+      "prompt": "Why is total instantaneous power p_3phi(t) in a balanced sinusoidal three-phase system strictly constant in time?",
+      "options": [
+        "The three 2w oscillatory power components have equal amplitude and 120 deg phase spacing, summing identically to zero.",
+        "Line-to-line voltages contain no AC time variation in the abc sequence.",
+        "Inductive and capacitive reactances always cancel in every three-phase Y load.",
+        "The neutral conductor carries double-frequency reactive current back to the source."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Sum cos(2wt), cos(2wt - 240 deg), and cos(2wt + 240 deg).",
+        "solution": "Three equal-amplitude phasors separated by 120 deg sum to zero, canceling the 2w pulsation completely.",
+        "lesson_ids": [
+          "circuits-2-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-3:three-phase-select",
+      "type": "multiple_select",
+      "prompt": "Select every true statement about balanced three-phase Y and Delta circuits.",
+      "options": [
+        "Converting a balanced Delta load Z_Delta to an equivalent Y load gives Z_Y = Z_Delta / 3.",
+        "In a balanced Y-Y circuit with equal line impedances, neutral-to-neutral voltage V_Nn is zero and neutral current I_n is zero.",
+        "In a balanced Delta load, line current magnitude I_L equals sqrt(3) times phase leg current magnitude I_phi.",
+        "Converting a balanced Y load to Delta divides each impedance by 3 (Z_Delta = Z_Y / 3)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-2-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check Y-Delta scaling direction and balanced neutral symmetry.",
+        "solution": "Statements 0, 1, and 2 hold; converting Y to Delta multiplies impedance by 3 (Z_Delta = 3 Z_Y).",
+        "lesson_ids": [
+          "circuits-2-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-4:series-aiding-opposing",
+      "type": "numeric",
+      "prompt": "Two magnetically coupled coils have L_1 = 40.0 mH, L_2 = 90.0 mH, and coupling coefficient k = 0.500. Calculate the inductance difference (L_aiding - L_opposing) in millihenries (mH). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 120.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute M = k*sqrt(L_1*L_2), then L_aiding - L_opposing = (L_1+L_2+2M) - (L_1+L_2-2M) = 4M.",
+        "solution": "M = 0.500*sqrt(40*90) = 30.00 mH, so L_aid - L_opp = 4M = 120.00 mH.",
+        "lesson_ids": [
+          "circuits-2-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "maid-02",
+            "prompt": "Two alternate coupled coils have L_1 = 25.0 mH, L_2 = 64.0 mH, and k = 0.625. Calculate (L_aiding - L_opposing) in millihenries (mH). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 100.0,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 4 * k * sqrt(L_1 * L_2).",
+              "solution": "M = 0.625*40.0 = 25.00 mH, giving 4M = 100.00 mH.",
+              "lesson_ids": [
+                "circuits-2-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-4:linear-tx-zin",
+      "type": "numeric",
+      "prompt": "An air-core linear transformer (L_1 = 20.0 mH, L_2 = 45.0 mH, k = 0.600, R_1 = 4.00 Ohm, R_2 = 6.00 Ohm) feeds load R_L = 10.0 Ohm at w = 500 rad/s. Calculate primary input impedance magnitude |Z_in|. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 9.507380916897317,
+        "unit": "\u03a9",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute Z_in = (R_1 + jwL_1) + (wM)^2 / (R_2 + R_L + jwL_2).",
+        "solution": "M = 18.0 mH, wM = 9.0 Ohm, Z_ref = 81/(16 + j22.5) = 1.700 - j2.391 Ohm, Z_in = 5.700 + j7.609 Ohm, |Z_in| = 9.5074 Ohm.",
+        "lesson_ids": [
+          "circuits-2-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-4:coupled-energy-table",
+      "type": "data_interpretation",
+      "prompt": "Two coupled coils (L_1 = 20.0 mH, L_2 = 80.0 mH, k = 0.500) carry i_1 = 4.00 A entering the dotted terminal of coil 1 and i_2 = 2.00 A leaving the dotted terminal of coil 2. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "circuits-2-4-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "m_mh",
+          "type": "numeric",
+          "prompt": "Mutual inductance M in mH.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "w_aiding_mj",
+          "type": "numeric",
+          "prompt": "Hypothetical stored energy in mJ if both currents entered dotted terminals.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "w_opposing_mj",
+          "type": "numeric",
+          "prompt": "Actual stored energy in mJ (i_1 entering dot, i_2 leaving dot).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dot_flip_zin",
+          "type": "single_choice",
+          "prompt": "In a linear transformer, what happens to primary input impedance Z_in if the secondary dot is moved to the opposite terminal?",
+          "options": [
+            "Z_in remains unchanged because Z_ref depends on (wM)^2, though I_2 shifts by 180 deg",
+            "Re(Z_in) becomes negative",
+            "Reflected reactance reverses sign from capacitive to inductive"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "m_mh",
+            "type": "numeric",
+            "answer": 20.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "w_aiding_mj",
+            "type": "numeric",
+            "answer": 480.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "w_opposing_mj",
+            "type": "numeric",
+            "answer": 160.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dot_flip_zin",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute W = 0.5*L1*i1^2 + 0.5*L2*i2^2 +/- M*i1*i2.",
+        "solution": "M = 20.0 mH, W_aid = 480.0 mJ, W_actual = 160.0 mJ; Z_ref = (wM)^2 / (Z_2 + Z_L) is invariant to dot sign.",
+        "lesson_ids": [
+          "circuits-2-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-4:coupling-bound",
+      "type": "single_choice",
+      "prompt": "Why must the mutual coupling coefficient k = M / sqrt(L_1 * L_2) satisfy k <= 1 for any passive pair of coupled coils?",
+      "options": [
+        "Passivity requires stored magnetic energy W = 0.5*L_1*i_1^2 + 0.5*L_2*i_2^2 - M*i_1*i_2 >= 0 for all currents i_1, i_2.",
+        "Faraday's law forbids magnetic flux from crossing air gaps.",
+        "Inductor voltage cannot exceed source voltage in steady state.",
+        "Because L_1 + L_2 - 2M must always exceed L_1 + L_2."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Complete the square on the quadratic energy form W(i_1, i_2).",
+        "solution": "Positive semidefiniteness of W requires L_1*L_2 - M^2 >= 0, hence k = M/sqrt(L_1*L_2) <= 1.",
+        "lesson_ids": [
+          "circuits-2-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-4:reflected-reactance-sign",
+      "type": "single_choice",
+      "prompt": "In a linear transformer, if the secondary loop impedance (Z_2 + Z_L) is net inductive (positive imaginary part), what is the reactive sign of the reflected impedance Z_ref seen by the primary?",
+      "options": [
+        "Negative (capacitive reactance reflected into the primary)",
+        "Positive (inductive reactance reflected into the primary)",
+        "Purely real (zero reflected reactance)",
+        "Infinite impedance regardless of frequency"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Invert (R_s + jX_s) in the denominator of (wM)^2 / (R_s + jX_s).",
+        "solution": "Since (wM)^2 is positive real and 1/(R + jX) = (R - jX)/(R^2 + X^2), an inductive secondary reflects capacitive reactance.",
+        "lesson_ids": [
+          "circuits-2-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-4:mutual-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about magnetically coupled inductors and T-equivalent models.",
+      "options": [
+        "When both i_1 and i_2 enter their respective dotted terminals, the induced mutual voltage terms carry +M.",
+        "In a three-terminal T-equivalent with matching dots at the input/output tops, the shunt stem is L_c = +M.",
+        "An opposing T-equivalent (dots on opposite ends) can require a negative mathematical branch element L_a or L_c while remaining passive overall.",
+        "Series-opposing coils always yield larger total inductance than series-aiding coils."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-2-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check dot sign rules and T-equivalent parameters L_a = L_1 - M, L_b = L_2 - M, L_c = M (or opposite).",
+        "solution": "Statements 0, 1, and 2 are accurate; series aiding (L1 + L2 + 2M) exceeds series opposing (L1 + L2 - 2M).",
+        "lesson_ids": [
+          "circuits-2-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-5:matching-turns-ratio",
+      "type": "numeric",
+      "prompt": "A sinusoidal source with internal resistance R_s = 180 Ohm feeds an ideal transformer connected to a resistive load R_L = 5.00 Ohm. Calculate the turns ratio n = N_2 / N_1 required for maximum average power transfer. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.16666666666666666,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Set reflected resistance R_L / n^2 equal to R_s and solve for n = sqrt(R_L / R_s).",
+        "solution": "n = sqrt(5.00 / 180) = sqrt(1/36) = 0.1667.",
+        "lesson_ids": [
+          "circuits-2-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "nmatch-02",
+            "prompt": "An alternate source with R_s = 200 Ohm feeds an ideal transformer connected to R_L = 8.00 Ohm. Calculate the matching turns ratio n = N_2 / N_1. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.2,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Solve n = sqrt(R_L / R_s).",
+              "solution": "n = sqrt(8.00 / 200) = sqrt(0.04) = 0.2000.",
+              "lesson_ids": [
+                "circuits-2-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-5:ideal-tx-load-power",
+      "type": "numeric",
+      "prompt": "A 120 V_rms source with series resistance R_s = 40.0 Ohm drives an ideal transformer (n = N_2/N_1 = 0.500) terminated in R_L = 10.0 Ohm. Calculate the average power P_L delivered to R_L. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 90.0,
+        "unit": "W",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Reflect R_L to the primary as R_ref = R_L / n^2, find I_1, and compute I_1^2 * R_ref.",
+        "solution": "R_ref = 10.0 / 0.25 = 40.0 Ohm (matched!), I_1 = 120/80 = 1.50 A, P_L = 1.50^2 * 40.0 = 90.00 W.",
+        "lesson_ids": [
+          "circuits-2-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-5:multiwinding-tx-table",
+      "type": "data_interpretation",
+      "prompt": "An ideal three-winding transformer has primary N_1 = 400 turns driven at V_1 = 120 V_rms, secondary N_2 = 200 turns across R_2 = 25.0 Ohm, and tertiary N_3 = 100 turns across R_3 = 10.0 Ohm. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "circuits-2-5-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "v2_rms",
+          "type": "numeric",
+          "prompt": "Secondary RMS voltage V_2 in V.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r_ref_total",
+          "type": "numeric",
+          "prompt": "Equivalent total primary-referred resistance R_ref_tot in Ohm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "i1_rms",
+          "type": "numeric",
+          "prompt": "Primary RMS current I_1 in A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dc_blocking",
+          "type": "single_choice",
+          "prompt": "What happens if a steady DC voltage V_dc is applied to the primary of an ideal transformer?",
+          "options": [
+            "Zero steady-state secondary voltage is induced because dPhi/dt = 0",
+            "Secondary DC voltage scales as n * V_dc indefinitely",
+            "Primary current stays strictly zero for any finite load"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "v2_rms",
+            "type": "numeric",
+            "answer": 60.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r_ref_total",
+            "type": "numeric",
+            "answer": 61.53846153846153,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "i1_rms",
+            "type": "numeric",
+            "answer": 1.9500000000000002,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dc_blocking",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use V_k = (N_k/N_1)*V_1 and sum powers P_1 = V_1^2/R_ref = V_2^2/R_2 + V_3^2/R_3.",
+        "solution": "V_2 = 60.0 V, R_ref_tot = 61.54 Ohm, I_1 = 1.950 A; ideal transformers block steady DC.",
+        "lesson_ids": [
+          "circuits-2-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-5:dot-polarity-ratio",
+      "type": "single_choice",
+      "prompt": "On an ideal transformer with N_2 / N_1 = n, voltage v_1 has its + terminal at the dot, voltage v_2 has its + terminal at the UNDOTTED terminal, and both i_1 and i_2 enter the dotted terminals. Which relation holds?",
+      "options": [
+        "v_2 = -n * v_1 and i_2 = -(1/n) * i_1",
+        "v_2 = +n * v_1 and i_2 = -(1/n) * i_1",
+        "v_2 = -n * v_1 and i_2 = +(1/n) * i_1",
+        "v_2 = +(1/n) * v_1 and i_2 = -n * i_1"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check both the voltage reference relative to the dots and MMF cancellation N1*i1 + N2*i2 = 0.",
+        "solution": "Opposite + mark at port 2 flips voltage sign (v_2 = -n*v_1), while both currents entering dots gives N1*i1 + N2*i2 = 0 -> i2 = -(1/n)*i1.",
+        "lesson_ids": [
+          "circuits-2-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-5:autotransformer-kva",
+      "type": "single_choice",
+      "prompt": "Compared to an isolated two-winding transformer of identical core and copper ratings, why does an autotransformer achieve higher throughput kVA?",
+      "options": [
+        "Part of the load power transfers directly by electrical conduction without being magnetically transformed through the core.",
+        "Its coupling coefficient drops below k = 0.5 to reduce core losses.",
+        "Autotransformers provide superior high-voltage galvanic isolation between source and load.",
+        "It multiplies frequency by the turns ratio n."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall that an autotransformer connects primary and secondary windings electrically in series.",
+        "solution": "Load power splits into conducted power plus magnetically transformed power, increasing kVA throughput at the cost of losing galvanic isolation.",
+        "lesson_ids": [
+          "circuits-2-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-5:ideal-tx-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid property of an ideal transformer (k = 1, L_1, L_2 -> infinity).",
+      "options": [
+        "Instantaneous net power absorbed by the ideal transformer is zero: v_1*i_1 + v_2*i_2 = 0.",
+        "Reflecting secondary impedance Z_L to the primary scales by (N_1/N_2)^2 = 1/n^2 without changing impedance phase angle.",
+        "Because 1/n^2 > 0, ideal transformers can match resistive source/load magnitudes but cannot synthesize conjugate reactive cancellation.",
+        "Reflecting a source impedance Z_s from primary to secondary divides it by n^2 (Z_s / n^2)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-2-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check power conservation, primary-to-secondary vs. secondary-to-primary reflection direction.",
+        "solution": "Statements 0, 1, and 2 hold; reflecting primary impedance Z_s to the secondary multiplies by n^2 (n^2 * Z_s).",
+        "lesson_ids": [
+          "circuits-2-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-6:parallel-rlc-wd",
+      "type": "numeric",
+      "prompt": "A source-free parallel RLC circuit has R = 250 Ohm, L = 10.0 mH, and C = 1.00 uF. Calculate the damped oscillation angular frequency w_d. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 9797.958971132712,
+        "unit": "rad/s",
+        "tolerance": 5.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute w_0 = 1/sqrt(LC), alpha = 1/(2RC), and w_d = sqrt(w_0^2 - alpha^2).",
+        "solution": "w_0 = 10,000 rad/s, alpha = 2000 s^-1, so w_d = sqrt(10000^2 - 2000^2) = 9797.96 rad/s.",
+        "lesson_ids": [
+          "circuits-2-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "wd-02",
+            "prompt": "An alternate source-free parallel RLC circuit has R = 500 Ohm, L = 20.0 mH, and C = 0.500 uF. Calculate the damped oscillation frequency w_d. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 9797.958971132712,
+              "unit": "rad/s",
+              "tolerance": 5.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate sqrt(1/(LC) - (1/(2RC))^2).",
+              "solution": "w_0 = 10,000 rad/s, alpha = 2000 s^-1, yielding w_d = 9797.96 rad/s.",
+              "lesson_ids": [
+                "circuits-2-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-6:series-rlc-crit-r",
+      "type": "numeric",
+      "prompt": "A series RLC circuit has L = 40.0 mH and C = 10.0 uF. Calculate the resistance R_crit required for critical damping (zeta = 1). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 126.49110640673517,
+        "unit": "\u03a9",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "For series RLC, alpha = R/(2L) = w_0 = 1/sqrt(LC), so R_crit = 2*sqrt(L/C).",
+        "solution": "R_crit = 2 * sqrt(0.040 / 1.0e-5) = 2 * 63.2456 = 126.49 Ohm.",
+        "lesson_ids": [
+          "circuits-2-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-6:rlc-step-table",
+      "type": "data_interpretation",
+      "prompt": "A parallel RLC circuit (R = 125 Ohm, L = 20.0 mH, C = 2.00 uF) is released from rest with v_C(0-) = 10.0 V, i_L(0-) = 0 A, and zero external source for t >= 0. Enter numeric values as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "circuits-2-6-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "w0_rads",
+          "type": "numeric",
+          "prompt": "Undamped natural frequency w_0 in rad/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "zeta",
+          "type": "numeric",
+          "prompt": "Dimensionless damping ratio zeta = alpha / w_0.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dvdt_0",
+          "type": "numeric",
+          "prompt": "Initial voltage slope dv_C(0+)/dt in V/s (include sign).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "duality_regime",
+          "type": "single_choice",
+          "prompt": "Which damping regime holds here, and what happens if R is doubled to 250 Ohm?",
+          "options": [
+            "Underdamped (zeta < 1); doubling R halves alpha and reduces damping further",
+            "Overdamped (zeta > 1); doubling R increases damping",
+            "Critically damped; doubling R keeps zeta = 1"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "w0_rads",
+            "type": "numeric",
+            "answer": 5000.0,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "zeta",
+            "type": "numeric",
+            "answer": 0.4,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dvdt_0",
+            "type": "numeric",
+            "answer": -40000.0,
+            "unit": "",
+            "tolerance": 100.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "duality_regime",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use w0 = 1/sqrt(LC), alpha = 1/(2RC), and KCL at t=0+: i_C(0+) = -v_C(0+)/R - i_L(0+).",
+        "solution": "w0 = 5000.0 rad/s, alpha = 2000.0 s^-1, zeta = 0.400, dv/dt = -40000.0 V/s; larger parallel R reduces damping.",
+        "lesson_ids": [
+          "circuits-2-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-6:continuity-rule",
+      "type": "single_choice",
+      "prompt": "During a finite switching event at t = 0 (with no impulsive current or voltage loops), which state variables must remain continuous from t = 0- to t = 0+?",
+      "options": [
+        "Inductor current i_L and capacitor voltage v_C",
+        "Inductor voltage v_L and capacitor current i_C",
+        "Resistor current i_R and derivative dv_C/dt",
+        "Only the forced steady-state amplitude"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Finite v_L implies continuous i_L, and finite i_C implies continuous v_C.",
+        "solution": "State continuity requires i_L(0+) = i_L(0-) and v_C(0+) = v_C(0-), whereas v_L and i_C can jump instantaneously.",
+        "lesson_ids": [
+          "circuits-2-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-6:crit-damped-form",
+      "type": "single_choice",
+      "prompt": "Which natural time-domain form corresponds to a critically damped second-order circuit (alpha = w_0)?",
+      "options": [
+        "x_n(t) = (A_1 + A_2 * t) * e^(-alpha * t)",
+        "x_n(t) = A_1 * e^(+alpha * t) + A_2 * e^(-alpha * t)",
+        "x_n(t) = e^(-alpha * t) * (B_1 * cos(w_0 * t) + B_2 * sin(w_0 * t))",
+        "x_n(t) = A_1 * cos(alpha * t)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "A repeated real root s_1 = s_2 = -alpha introduces a linear factor t multiplying e^(-alpha*t).",
+        "solution": "Repeated characteristic root s = -alpha yields (A_1 + A_2 * t) * e^(-alpha * t).",
+        "lesson_ids": [
+          "circuits-2-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-6:rlc-transient-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about second-order RLC transients.",
+      "options": [
+        "For a step-driven RLC circuit, initial conditions must be matched to the complete response x(t) = x_forced(inf) + x_natural(t), not x_natural(t) alone.",
+        "In a series RLC circuit, increasing R increases damping ratio zeta = (R/2)*sqrt(C/L).",
+        "In a parallel RLC circuit, increasing R decreases damping ratio zeta = (1/(2R))*sqrt(L/C).",
+        "Underdamped oscillations decay faster when alpha decreases toward zero."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-2-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check complete-response constant matching, series/parallel R duality, and envelope e^(-alpha*t).",
+        "solution": "Statements 0, 1, and 2 are exact; smaller alpha produces slower envelope decay.",
+        "lesson_ids": [
+          "circuits-2-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-7:laplace-ic-current",
+      "type": "numeric",
+      "prompt": "A series loop (R = 10.0 Ohm, L = 1.00 H, C = 0.0400 F) with initial conditions i_L(0-) = 2.00 A and v_C(0-) = 6.00 V is driven by v_s(t) = 24.0 u(t) V. Calculate the loop current i(t) at t = 0.100 s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.6982858471953735,
+        "unit": "A",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "Solve (s + 10 + 25/s)*I(s) = 24/s + 2 - 6/s -> I(s) = (2s + 18)/(s+5)^2 and invert.",
+        "solution": "I(s) = 2/(s+5) + 8/(s+5)^2 gives i(t) = (2 + 8t)e^(-5t), so i(0.100) = 2.80*e^(-0.5) = 1.6983 A.",
+        "lesson_ids": [
+          "circuits-2-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "lic-02",
+            "prompt": "An alternate series loop (R = 12.0 Ohm, L = 1.00 H, C = 1/36 F) with i_L(0-) = 3.00 A and v_C(0-) = 6.00 V is driven by v_s(t) = 30.0 u(t) V. Calculate i(t) at t = 0.150 s. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 1.5856216729883368,
+              "unit": "A",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "current": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute I(s) = (3s + 24)/(s + 6)^2 = 3/(s+6) + 6/(s+6)^2 and evaluate at t = 0.150 s.",
+              "solution": "i(t) = (3 + 6t)e^(-6t), giving i(0.150) = 3.90*e^(-0.9) = 1.5856 A.",
+              "lesson_ids": [
+                "circuits-2-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-7:laplace-fvt-limit",
+      "type": "numeric",
+      "prompt": "A stable circuit node voltage has Laplace transform V_o(s) = 12.0*(s + 5.0) / (s*(s^2 + 6.0*s + 20.0)). Calculate the steady-state value v_o(infinity) using the Final Value Theorem. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3.0,
+        "unit": "V",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Check that all poles of s*V_o(s) lie in the open LHP, then evaluate lim_{s->0} s*V_o(s).",
+        "solution": "Poles of s^2 + 6s + 20 are at -3 +/- j*sqrt(11) (open LHP), so v_o(inf) = 12*5/20 = 3.0000 V.",
+        "lesson_ids": [
+          "circuits-2-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-7:laplace-models-table",
+      "type": "data_interpretation",
+      "prompt": "A pre-charged capacitor C = 2.00 mF has v_C(0-) = 15.0 V and an inductor L = 50.0 mH carries i_L(0-) = 4.00 A. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "circuits-2-7-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "vc_thev_v",
+          "type": "numeric",
+          "prompt": "Series Thevenin capacitor IC source numerator v_C(0-) in V (for v_C(0-)/s).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "vl_thev_mvs",
+          "type": "numeric",
+          "prompt": "Series Thevenin inductor impulse source magnitude L*i_L(0-) in mV*s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ic_norton_mas",
+          "type": "numeric",
+          "prompt": "Parallel Norton capacitor impulse source magnitude C*v_C(0-) in mA*s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fvt_invalid",
+          "type": "single_choice",
+          "prompt": "For which Laplace transform does the Final Value Theorem produce a FALSE finite answer?",
+          "options": [
+            "F(s) = 5 / (s^2 + 9) (undamped jw-axis poles at +/-j3)",
+            "F(s) = 10 / (s*(s + 4)) (pole at origin + LHP pole)",
+            "F(s) = (s + 2) / ((s + 1)*(s + 3)) (strictly LHP poles)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "vc_thev_v",
+            "type": "numeric",
+            "answer": 15.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "vl_thev_mvs",
+            "type": "numeric",
+            "answer": 200.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ic_norton_mas",
+            "type": "numeric",
+            "answer": 30.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fvt_invalid",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Recall V_L(s) = sL*I(s) - L*i_L(0-) and I_C(s) = sC*V(s) - C*v_C(0-).",
+        "solution": "L*i_L(0-) = 50 mH * 4 A = 200 mV*s; C*v_C(0-) = 2 mF * 15 V = 30 mA*s; FVT fails for oscillatory jw poles +/-j3.",
+        "lesson_ids": [
+          "circuits-2-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-7:ivt-strict-proper",
+      "type": "single_choice",
+      "prompt": "When evaluating y(0+) = lim_{s->infinity} s*Y(s) with the Initial Value Theorem, what condition must Y(s) satisfy?",
+      "options": [
+        "Y(s) must be strictly proper (numerator degree strictly less than denominator degree, i.e., no delta(t) impulses at t = 0).",
+        "All poles of Y(s) must lie on the imaginary axis.",
+        "Y(s) must contain a double pole at the origin s^2.",
+        "Numerator degree must strictly exceed denominator degree."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "If deg(N) >= deg(D), long division yields a constant or polynomial representing delta(t) and derivatives at t = 0.",
+        "solution": "IVT applies directly only to the strictly proper part of Y(s) without impulses at t = 0.",
+        "lesson_ids": [
+          "circuits-2-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-7:repeated-pole-inverse",
+      "type": "single_choice",
+      "prompt": "What is the causal inverse Laplace transform of Y(s) = 12 / (s + 3)^3?",
+      "options": [
+        "6 * t^2 * e^(-3t) * u(t)",
+        "12 * t^2 * e^(-3t) * u(t)",
+        "4 * t^3 * e^(-3t) * u(t)",
+        "6 * t * e^(-3t) * u(t)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall L{t^n * e^(-a*t)} = n! / (s + a)^(n+1).",
+        "solution": "For n = 2, 2!/(s+3)^3 <-> t^2*e^(-3t), so 12/(s+3)^3 = 6 * [2!/(s+3)^3] <-> 6*t^2*e^(-3t)*u(t).",
+        "lesson_ids": [
+          "circuits-2-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-7:laplace-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about unilateral Laplace circuit analysis.",
+      "options": [
+        "The lower integration limit 0- captures impulsive switching currents/voltages occurring at t = 0.",
+        "An inductor with initial current i_L(0-) can be modeled as impedance sL in series with an opposing voltage source L*i_L(0-).",
+        "A capacitor with initial voltage v_C(0-) can be modeled as impedance 1/(sC) in parallel with current source C*v_C(0-).",
+        "Applying lim_{s->0} s*F(s) to F(s) = s / (s^2 + 1) correctly predicts the long-time behavior of cos(t)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-2-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check 0- integration limit, Thevenin/Norton IC models, and FVT jw-axis failure.",
+        "solution": "Statements 0, 1, and 2 are accurate; cos(t) has poles on the jw axis so lim_{s->0} s*F(s) = 0 is invalid.",
+        "lesson_ids": [
+          "circuits-2-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-8:tf-dc-gain",
+      "type": "numeric",
+      "prompt": "A zero-state voltage transfer function is H(s) = 120*(s + 5.0) / (s^2 + 10.0*s + 50.0). Calculate the DC gain H(0). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 12.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate H(s) at s = 0.",
+        "solution": "H(0) = (120 * 5.0) / 50.0 = 12.00.",
+        "lesson_ids": [
+          "circuits-2-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "dcg-02",
+            "prompt": "An alternate zero-state transfer function is H(s) = 80.0*(s + 6.0) / (s^2 + 12.0*s + 40.0). Calculate the DC gain H(0). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 12.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Substitute s = 0 into H(s).",
+              "solution": "H(0) = (80 * 6) / 40 = 12.00.",
+              "lesson_ids": [
+                "circuits-2-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-8:routh-gain-limit",
+      "type": "numeric",
+      "prompt": "An active feedback circuit has characteristic polynomial D(s) = s^3 + 6.0*s^2 + 12.0*s + K = 0 with K > 0. Using the Routh-Hurwitz criterion, calculate the maximum gain K_max above which right-half-plane poles appear. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 72.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "For cubic s^3 + a_2*s^2 + a_1*s + a_0, stability requires a_2*a_1 > a_0.",
+        "solution": "K_max = 6.0 * 12.0 = 72.0; at K = 72, poles cross the jw axis at +/-j*sqrt(12).",
+        "lesson_ids": [
+          "circuits-2-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-8:tf-pole-zero-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze the rational transfer function H(s) = 100*(s + 10.0) / (s^2 + 8.0*s + 100.0). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "circuits-2-8-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "sigma_pole",
+          "type": "numeric",
+          "prompt": "Real part Re{p} of the complex poles in s^-1 (include sign).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "wd_pole",
+          "type": "numeric",
+          "prompt": "Positive imaginary part |Im{p}| of the complex poles in rad/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "z_zero",
+          "type": "numeric",
+          "prompt": "Real location of the transmission zero z_1 in rad/s (include sign).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "stability_class",
+          "type": "single_choice",
+          "prompt": "Which stability classification applies to H(s)?",
+          "options": [
+            "Strictly BIBO stable (all poles strictly in open LHP)",
+            "Marginally stable (poles on jw axis)",
+            "Unstable (pole in open RHP)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "sigma_pole",
+            "type": "numeric",
+            "answer": -4.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "wd_pole",
+            "type": "numeric",
+            "answer": 9.16515138991168,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "z_zero",
+            "type": "numeric",
+            "answer": -10.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "stability_class",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Solve s^2 + 8s + 100 = 0 and s + 10 = 0.",
+        "solution": "Poles = -4.0 +/- j9.1652 rad/s (open LHP -> BIBO stable); zero at z_1 = -10.0 rad/s.",
+        "lesson_ids": [
+          "circuits-2-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-8:lossless-lc-bibo",
+      "type": "single_choice",
+      "prompt": "A lossless LC tank has transfer function H(s) = 1 / (s^2 + 100). Is this network BIBO stable?",
+      "options": [
+        "No; simple poles on the jw axis at +/-j10 produce an unbounded output when driven by bounded input cos(10t).",
+        "Yes; because there are no poles in the open right-half plane, all bounded inputs yield bounded outputs.",
+        "Yes; because the DC gain H(0) = 0.01 is finite.",
+        "No; because its numerator has degree zero."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "BIBO stability requires integral_0^inf |h(t)| dt < inf (strict open LHP poles).",
+        "solution": "Driving H(s) = 1/(s^2 + 100) with cos(10t) excites resonance, producing an unbounded growing ramp t*sin(10t).",
+        "lesson_ids": [
+          "circuits-2-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-8:pole-zero-cancel",
+      "type": "single_choice",
+      "prompt": "Suppose an active network has an unstable internal mode at s = +2 that is algebraically canceled by a factor (s - 2) in the numerator of H(s) = Y(s)/X(s). What is the physical consequence?",
+      "options": [
+        "The input-output transfer function appears stable, yet nonzero initial conditions or perturbations still excite the unstable internal e^(+2t) mode.",
+        "The circuit becomes strictly BIBO and internally stable because the pole vanished from H(s).",
+        "The DC gain becomes infinite.",
+        "All impulse-response energy disappears identically for every node."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Pole-zero cancellations remove a mode from one input-output channel without removing it from the physical state matrix.",
+        "solution": "RHP pole-zero cancellation causes hidden internal instability despite an apparently stable reduced H(s).",
+        "lesson_ids": [
+          "circuits-2-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-8:tf-stability-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about network transfer functions and stability.",
+      "options": [
+        "A network transfer function H(s) = Y(s)/X(s) is strictly defined with all initial stored energies equal to zero.",
+        "In the time domain, zero-state response equals the convolution of impulse response h(t) = L^-1{H(s)} with input x(t).",
+        "For a rational polynomial D(s), missing or opposite-sign coefficients immediately guarantee the network is NOT strictly Hurwitz/LHP stable.",
+        "Adding a zero at s = -20 shifts the natural pole decay rates of the circuit."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-2-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check zero-state definition, convolution theorem, Routh necessary sign condition, and zero vs. pole roles.",
+        "solution": "Statements 0, 1, and 2 hold; zeros alter residues and phase/amplitude weights, never natural pole decay rates.",
+        "lesson_ids": [
+          "circuits-2-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-9:bode-exact-mag-db",
+      "type": "numeric",
+      "prompt": "Consider H(s) = 20.0*(1 + s/100) / ((1 + s/10.0)*(1 + s/1000)). Calculate the exact Bode magnitude |H(j100)|_dB in decibels (dB) at w = 100 rad/s. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 8.944472394266583,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute |H(j100)| = 20*sqrt(2) / (sqrt(101)*sqrt(1.01)) and take 20*log10(|H|).",
+        "solution": "|H(j100)| = 2.8004, so 20*log10(2.8004) = 8.944 dB (compared to +6.02 dB straight-line asymptote).",
+        "lesson_ids": [
+          "circuits-2-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "bdb-02",
+            "prompt": "Consider H(s) = 50.0*(1 + s/200) / ((1 + s/20.0)*(1 + s/2000)). Calculate exact |H(j200)|_dB in dB at w = 200 rad/s. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 16.903272567707337,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 20*log10(50*sqrt(2) / (sqrt(101)*sqrt(1.01))).",
+              "solution": "|H(j200)| = 7.001, yielding 16.903 dB.",
+              "lesson_ids": [
+                "circuits-2-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-9:bode-quad-peak-db",
+      "type": "numeric",
+      "prompt": "A unity-DC-gain second-order low-pass filter has H(s) = 1 / (1 + 2*(0.20)*(s/1000) + (s/1000)^2). Calculate its exact resonant peak magnitude M_r in decibels (dB). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 8.136087843045068,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate M_r = 1 / (2*zeta*sqrt(1 - zeta^2)) for zeta = 0.20 and convert to dB.",
+        "solution": "M_r = 1 / (0.40 * sqrt(0.96)) = 2.5516, which is 8.136 dB.",
+        "lesson_ids": [
+          "circuits-2-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-9:bode-asymptote-table",
+      "type": "data_interpretation",
+      "prompt": "Inspect H(s) = 40.0*(1 + s/500) / (s*(1 + s/50.0)) on a Bode plot. Enter numeric values as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "circuits-2-9-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "mag_w1_db",
+          "type": "numeric",
+          "prompt": "Asymptotic magnitude at w = 1.0 rad/s in dB.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "corner_w50_exact_db",
+          "type": "numeric",
+          "prompt": "Exact magnitude |H(j50)|_dB at w = 50.0 rad/s in dB.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "phase_w50_deg",
+          "type": "numeric",
+          "prompt": "Exact phase angle H(j50) in degrees (include minus sign).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rhp_zero_effect",
+          "type": "single_choice",
+          "prompt": "Replacing (1 + s/500) with an RHP zero (1 - s/500) changes which Bode curves?",
+          "options": [
+            "Leaves Bode magnitude identical at all frequencies while adding negative phase lag",
+            "Changes the high-frequency magnitude slope from 0 dB/dec to -40 dB/dec",
+            "Shifts the corner frequency from 500 rad/s to 50 rad/s"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mag_w1_db",
+            "type": "numeric",
+            "answer": 32.04119982655925,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "corner_w50_exact_db",
+            "type": "numeric",
+            "answer": -4.905286478974515,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "phase_w50_deg",
+            "type": "numeric",
+            "answer": -129.28940686250036,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rhp_zero_effect",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "At w = 1, 40/(j1) gives 20*log10(40); at w = 50, account for the pole at 0, pole at 50, and zero at 500.",
+        "solution": "|H(j1)|_asym = 32.04 dB, |H(j50)|_exact = -4.91 dB, phase = -129.29 deg; RHP zeros preserve magnitude while adding phase lag.",
+        "lesson_ids": [
+          "circuits-2-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-9:corner-error-3db",
+      "type": "single_choice",
+      "prompt": "For an isolated simple LHP pole factor 1 / (1 + jw/w_c), what is the exact error between the exact Bode magnitude and the straight-line asymptote at the corner frequency w = w_c?",
+      "options": [
+        "-3.01 dB (exact curve lies 3.01 dB below the 0 dB corner)",
+        "+3.01 dB (exact curve lies 3.01 dB above the corner)",
+        "-6.02 dB",
+        "-0.97 dB"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute 20*log10(1 / sqrt(1 + 1^2)).",
+        "solution": "20*log10(1/sqrt(2)) = -3.0103 dB.",
+        "lesson_ids": [
+          "circuits-2-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-9:phase-slope-dec",
+      "type": "single_choice",
+      "prompt": "In a straight-line Bode phase approximation for a single LHP zero (1 + jw/w_z), over what frequency decade interval and slope does the phase transition?",
+      "options": [
+        "+45 deg/decade from 0.1*w_z to 10*w_z (total +90 deg shift)",
+        "-45 deg/decade from 0.1*w_z to 10*w_z (total -90 deg shift)",
+        "+90 deg/decade from 0.5*w_z to 2*w_z",
+        "+20 deg/decade from 0.01*w_z to 100*w_z"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "An LHP zero contributes 0 deg below 0.1*w_z, +45 deg at w_z, and +90 deg above 10*w_z.",
+        "solution": "Over the two decades [0.1*w_z, 10*w_z], phase rises linearly by +90 deg at +45 deg/dec.",
+        "lesson_ids": [
+          "circuits-2-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-9:bode-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid statement about Bode magnitude and phase plots.",
+      "options": [
+        "A quadratic LHP pole pair with damping ratio zeta = 0.25 exhibits +6.02 dB gain over its asymptote at w = w_n.",
+        "A resonant peak exists (M_r > 1) in a standard second-order low-pass stage only when zeta < 1/sqrt(2) = 0.7071.",
+        "Bode magnitude is plotted in decibels against log10(w) so cascaded poles and zeros add linearly.",
+        "An RHP zero (1 - s/w_z) causes +90 deg of phase lead just like an LHP zero."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-2-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check -20*log10(2*0.25), w_r = w_n*sqrt(1 - 2*zeta^2), and RHP zero phase sign.",
+        "solution": "Statements 0, 1, and 2 are valid; an RHP zero contributes -atan(w/w_z) phase lag.",
+        "lesson_ids": [
+          "circuits-2-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-10:series-res-bw-hz",
+      "type": "numeric",
+      "prompt": "A series RLC bandpass network has R = 10.0 Ohm, L = 20.0 mH, and C = 2.00 uF. Calculate its exact -3 dB bandwidth in Hertz (Hz). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 79.57747154594766,
+        "unit": "Hz",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "For series RLC, BW_rad = w_0 / Q = R / L, so B_Hz = R / (2 * pi * L).",
+        "solution": "B_Hz = 10.0 / (2 * pi * 0.020) = 79.577 Hz.",
+        "lesson_ids": [
+          "circuits-2-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "bw-02",
+            "prompt": "An alternate series RLC network has R = 15.0 Ohm, L = 25.0 mH, and C = 1.00 uF. Calculate its -3 dB bandwidth in Hertz (Hz). Enter the value and unit.",
+            "solution_spec": {
+              "answer": 95.4929658551372,
+              "unit": "Hz",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Compute R / (2 * pi * L).",
+              "solution": "B_Hz = 15.0 / (2 * pi * 0.025) = 95.493 Hz.",
+              "lesson_ids": [
+                "circuits-2-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-10:coil-rp-conversion",
+      "type": "numeric",
+      "prompt": "A capacitor C = 100 pF is connected in parallel with an inductor of L = 25.0 uH having series winding resistance R_s = 2.00 Ohm. Using high-Q tank conversion at w_0 = 1/sqrt(LC), calculate the equivalent parallel damping resistance R_p. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 125002.0,
+        "unit": "\u03a9",
+        "tolerance": 50.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute Q_coil = w_0 * L / R_s, then R_p = R_s * (1 + Q_coil^2).",
+        "solution": "w_0 = 2.0e7 rad/s, Q_coil = 250.0, so R_p = 2.00 * (1 + 62500) = 125002.0 Ohm.",
+        "lesson_ids": [
+          "circuits-2-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-10:resonance-exact-table",
+      "type": "data_interpretation",
+      "prompt": "A series RLC circuit (R = 5.00 Ohm, L = 10.0 mH, C = 1.00 uF) is driven by V_s = 10.0 V_rms at variable frequency. Enter numeric values as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "circuits-2-10-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "q_series",
+          "type": "numeric",
+          "prompt": "Series quality factor Q_s at resonance.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "vc_mag_v",
+          "type": "numeric",
+          "prompt": "RMS capacitor voltage |V_C| at resonance in V.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "w1_rads",
+          "type": "numeric",
+          "prompt": "Exact lower half-power frequency w_1 in rad/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "w0_symmetry",
+          "type": "single_choice",
+          "prompt": "How is resonant frequency w_0 related to exact half-power frequencies w_1 and w_2 for any Q > 0?",
+          "options": [
+            "Geometric mean w_0 = sqrt(w_1 * w_2)",
+            "Arithmetic mean only: w_0 = (w_1 + w_2)/2 holds identically for all Q",
+            "Harmonic mean w_0 = 2*w_1*w_2/(w_1 + w_2)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "q_series",
+            "type": "numeric",
+            "answer": 20.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "vc_mag_v",
+            "type": "numeric",
+            "answer": 200.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "w1_rads",
+            "type": "numeric",
+            "answer": 9753.12451187128,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "w0_symmetry",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute Q_s = (1/R)*sqrt(L/C), |V_C| = Q_s * V_s, and w_1 = w_0*(sqrt(1 + 1/(4Q^2)) - 1/(2Q)).",
+        "solution": "w_0 = 10,000 rad/s, Q_s = 20.0, |V_C| = 200.0 V, w_1 = 9753.12 rad/s; w_1*w_2 = w_0^2 exactly.",
+        "lesson_ids": [
+          "circuits-2-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-10:series-vs-parallel-q",
+      "type": "single_choice",
+      "prompt": "How does quality factor Q depend on resistance R in a parallel RLC tank vs. a series RLC circuit?",
+      "options": [
+        "Q_parallel = R_p * sqrt(C/L) grows linearly with R_p, whereas Q_series = (1/R) * sqrt(L/C) decreases inversely with R.",
+        "Both Q_parallel and Q_series increase linearly with R.",
+        "Both Q_parallel and Q_series decrease inversely with R.",
+        "Q is independent of R in parallel RLC circuits."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall that larger shunt R_p dissipates less power (V^2/R_p) while larger series R dissipates more (I^2*R).",
+        "solution": "Series and parallel RLC are exact duals: Q_series = (1/R)*sqrt(L/C) and Q_parallel = R*sqrt(C/L).",
+        "lesson_ids": [
+          "circuits-2-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-10:resonant-phase",
+      "type": "single_choice",
+      "prompt": "At the exact resonant frequency w_0 = 1/sqrt(LC) of an ideal series or parallel RLC network, what is true about the driving-point impedance phase and stored energy?",
+      "options": [
+        "Input impedance is purely real (zero phase), and peak magnetic energy in L equals peak electric energy in C.",
+        "Current leads voltage by 45 deg and impedance reaches zero in parallel resonance.",
+        "Input impedance is purely imaginary (+j*w_0*L).",
+        "Bandwidth doubles compared to off-resonance operation."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "At resonance, inductive and capacitive reactances (or susceptances) cancel identically.",
+        "solution": "Resonance yields unity power factor (zero impedance phase) with equal average magnetic and electric energy storage.",
+        "lesson_ids": [
+          "circuits-2-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-10:resonance-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding resonance and practical tank circuits.",
+      "options": [
+        "At series resonance, inductor and capacitor voltages are equal in magnitude (Q * V_s) and 180 deg out of phase.",
+        "At parallel resonance, inductor and capacitor currents are Q * I_s and cancel externally.",
+        "Adding an external load resistor R_L across a high-Q parallel tank lowers loaded Q to (R_p || R_L)/(w_0 * L) and widens bandwidth.",
+        "Higher quality factor Q always widens the -3 dB passband BW = f_0 / Q."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-2-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check resonant magnification, parallel loading, and BW = f_0 / Q.",
+        "solution": "Statements 0, 1, and 2 hold; higher Q narrows bandwidth (BW = f_0 / Q).",
+        "lesson_ids": [
+          "circuits-2-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-11:sallen-key-f0",
+      "type": "numeric",
+      "prompt": "An equal-component Sallen-Key second-order low-pass filter uses R = 10.0 kOhm, C = 15.915 nF, and op-amp gain K = 1.586. Calculate its corner frequency f_0. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1000.0310593270208,
+        "unit": "Hz",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate f_0 = 1 / (2 * pi * R * C).",
+        "solution": "f_0 = 1 / (2 * pi * 10000 * 15.915e-9) = 1000.03 Hz.",
+        "lesson_ids": [
+          "circuits-2-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "skf0-02",
+            "prompt": "An alternate equal-component Sallen-Key low-pass filter uses R = 5.00 kOhm, C = 10.0 nF, and K = 1.586. Calculate its corner frequency f_0. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 3183.098861837907,
+              "unit": "Hz",
+              "tolerance": 5.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 1 / (2 * pi * R * C).",
+              "solution": "f_0 = 1 / (2 * pi * 5000 * 1e-8) = 3183.10 Hz.",
+              "lesson_ids": [
+                "circuits-2-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-11:butterworth-order-att",
+      "type": "numeric",
+      "prompt": "A unity-DC-gain second-order (n = 2) Butterworth low-pass filter has cutoff f_c = 1000 Hz. Calculate its linear magnitude |H(j*4000 Hz)| at f = 4000 Hz. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.06237828615518053,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use |H(jf)| = 1 / sqrt(1 + (f/f_c)^(2n)) with n = 2 and f/f_c = 4.",
+        "solution": "|H(j4000)| = 1 / sqrt(1 + 4^4) = 1 / sqrt(257) = 0.06238.",
+        "lesson_ids": [
+          "circuits-2-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-11:scaling-sallenkey-table",
+      "type": "data_interpretation",
+      "prompt": "A normalized 1 rad/s, 1 Ohm second-order Butterworth prototype (L = 1.4142 H, C = 0.7071 F) is scaled by impedance factor k_m = 2000 and frequency factor k_f = 5000; separately, an equal-component Sallen-Key stage targets Q = 2.00. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "circuits-2-11-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "l_prime_h",
+          "type": "numeric",
+          "prompt": "Scaled inductance L' in Henry (H).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "c_prime_nf",
+          "type": "numeric",
+          "prompt": "Scaled capacitance C' in nanofarads (nF).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sk_k_for_q2",
+          "type": "numeric",
+          "prompt": "Required Sallen-Key non-inverting DC gain K = 3 - 1/Q for Q = 2.00.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rc_pole_limit",
+          "type": "single_choice",
+          "prompt": "Why can a passive cascade of resistors and capacitors NEVER realize second-order Butterworth poles (Q = 0.7071)?",
+          "options": [
+            "Passive RC networks have purely real negative poles restricted to Q <= 0.50",
+            "Passive RC networks always have RHP poles",
+            "Passive RC filters have gain greater than unity at DC"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "l_prime_h",
+            "type": "numeric",
+            "answer": 0.5656854240000001,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "c_prime_nf",
+            "type": "numeric",
+            "answer": 70.710678,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sk_k_for_q2",
+            "type": "numeric",
+            "answer": 2.5,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rc_pole_limit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply L' = (k_m/k_f)*L, C' = C/(k_m*k_f), and Q_SK = 1/(3 - K).",
+        "solution": "L' = 0.5657 H, C' = 70.71 nF, K = 2.50; passive RC poles lie on the negative real axis (Q <= 0.5).",
+        "lesson_ids": [
+          "circuits-2-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-11:sk-oscillation-k",
+      "type": "single_choice",
+      "prompt": "In an equal-component Sallen-Key low-pass filter (Q = 1 / (3 - K)), at what non-inverting op-amp gain K do the poles cross the jw axis into oscillation?",
+      "options": [
+        "K = 3.00",
+        "K = 1.586",
+        "K = 1.00",
+        "K = 2.00"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Set the damping coefficient (3 - K) to zero.",
+        "solution": "When K = 3.00, damping vanishes (zeta = 0, Q -> infinity), placing poles on the jw axis; K > 3 puts poles in the RHP.",
+        "lesson_ids": [
+          "circuits-2-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-11:butterworth-poles-circle",
+      "type": "single_choice",
+      "prompt": "Where do the poles of a normalized n-th order Butterworth low-pass filter of cutoff w_c lie in the s-plane?",
+      "options": [
+        "Equally spaced on the left-half semicircle of radius |s| = w_c with angular spacing pi/n",
+        "All clustered at the repeated real pole s = -w_c",
+        "On an ellipse with major axis w_c and minor axis w_c / n",
+        "Alternating between the open LHP and open RHP"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve 1 + (-s^2 / w_c^2)^n = 0 and retain left-half-plane roots.",
+        "solution": "Butterworth poles sit symmetrically on the left semicircle |s| = w_c separated by pi/n radians.",
+        "lesson_ids": [
+          "circuits-2-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-11:filters-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid statement about filter scaling, Butterworth response, and Sallen-Key stages.",
+      "options": [
+        "Impedance scaling R' = k_m*R, L' = k_m*L, C' = C/k_m leaves corner frequency w_c = 1/sqrt(LC) invariant.",
+        "At w = w_c, every n-th order unity-DC-gain Butterworth low-pass filter has magnitude 1/sqrt(2) (-3.01 dB).",
+        "For a unity-gain (K = 1) Sallen-Key stage, tuning Q > 0.5 requires unequal capacitors C_1 / C_2 = 4*Q^2 (when R_1 = R_2).",
+        "Equal-component Sallen-Key filters are insensitive to resistor tolerances even at Q = 50."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-2-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check scaling invariance, Butterworth -3 dB definition, unity-gain Sallen-Key, and 1/(3-K) sensitivity.",
+        "solution": "Statements 0, 1, and 2 hold; equal-component Sallen-Key sensitivity explodes as K -> 3 (high Q).",
+        "lesson_ids": [
+          "circuits-2-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-12:t-network-abcd-b",
+      "type": "numeric",
+      "prompt": "A resistive T-network has series left arm R_a = 10.0 Ohm, series right arm R_b = 20.0 Ohm, and shunt stem R_c = 30.0 Ohm. Calculate its transmission parameter B = det[Z] / z_21. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 36.666666666666664,
+        "unit": "\u03a9",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "Form [Z] = [[Ra+Rc, Rc], [Rc, Rb+Rc]] = [[40, 30], [30, 50]] and compute (z11*z22 - z12*z21)/z21.",
+        "solution": "det[Z] = 40*50 - 30^2 = 1100 Ohm^2, so B = 1100 / 30 = 36.6667 Ohm.",
+        "lesson_ids": [
+          "circuits-2-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "abcdb-02",
+            "prompt": "An alternate resistive T-network has R_a = 15.0 Ohm, R_b = 25.0 Ohm, and shunt stem R_c = 20.0 Ohm. Calculate transmission parameter B. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 58.75,
+              "unit": "\u03a9",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -2
+              }
+            },
+            "feedback": {
+              "hint": "Form [Z] = [[35, 20], [20, 45]] and divide det[Z] by z_21 = 20.",
+              "solution": "det[Z] = 35*45 - 400 = 1175 Ohm^2, giving B = 1175 / 20 = 58.7500 Ohm.",
+              "lesson_ids": [
+                "circuits-2-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-12:terminated-zin",
+      "type": "numeric",
+      "prompt": "A linear two-port has transmission parameters A = 2.00, B = 30.0 Ohm, C = 0.0500 S, and D = 1.25. When port 2 is terminated in R_L = 40.0 Ohm, calculate the port-1 input impedance Z_in. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 33.84615384615385,
+        "unit": "\u03a9",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate Z_in = (A*R_L + B) / (C*R_L + D).",
+        "solution": "Z_in = (2.00*40.0 + 30.0) / (0.0500*40.0 + 1.25) = 110.0 / 3.25 = 33.8462 Ohm.",
+        "lesson_ids": [
+          "circuits-2-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-12:twoport-conversion-table",
+      "type": "data_interpretation",
+      "prompt": "A symmetrical Pi-network consists of series top resistor R_s = 40.0 Ohm between port 1 and port 2, and two identical shunt resistors R_p = 60.0 Ohm at port 1 and port 2. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "circuits-2-12-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "y11_s",
+          "type": "numeric",
+          "prompt": "Short-circuit input admittance y_11 in S.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "y12_s",
+          "type": "numeric",
+          "prompt": "Short-circuit reverse transfer admittance y_12 in S (include sign).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "z11_ohm",
+          "type": "numeric",
+          "prompt": "Open-circuit input impedance z_11 = y_22 / det[Y] in Ohm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "reciprocity_test",
+          "type": "single_choice",
+          "prompt": "Which parameter identities confirm both reciprocity and symmetry for this Pi-network?",
+          "options": [
+            "y_12 = y_21, y_11 = y_22, and AD - BC = 1",
+            "z_12 = -z_21 and AD - BC = 0",
+            "h_12 = +h_21 and A = -D"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "y11_s",
+            "type": "numeric",
+            "answer": 0.04166666666666667,
+            "unit": "",
+            "tolerance": 0.0005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "y12_s",
+            "type": "numeric",
+            "answer": -0.025,
+            "unit": "",
+            "tolerance": 0.0005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "z11_ohm",
+            "type": "numeric",
+            "answer": 37.5,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "reciprocity_test",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "For a Pi-network, y_11 = 1/R_p + 1/R_s, y_12 = -1/R_s, and [Z] = [Y]^-1.",
+        "solution": "y_11 = 0.04167 S, y_12 = -0.02500 S, det[Y] = 1.111111e-03 S^2 -> z_11 = 37.500 Ohm.",
+        "lesson_ids": [
+          "circuits-2-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-12:ideal-tx-z-absence",
+      "type": "single_choice",
+      "prompt": "Which two-port representation exists cleanly for an ideal transformer (N_2/N_1 = n) while its [Z] and [Y] matrices fail to exist?",
+      "options": [
+        "[ABCD] = [[1/n, 0], [0, n]] and hybrid [h] exist, while [Z] and [Y] do not.",
+        "[Z] and [Y] exist, while [ABCD] does not.",
+        "Only [Y] exists because port voltages are decoupled.",
+        "None of the four two-port matrices exist for an ideal transformer."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Opening port 2 sets I_2 = 0 -> I_1 = 0, so V_1 and V_2 are constrained without determining z_11 = V_1/I_1.",
+        "solution": "Ideal transformers lock V_1 = V_2/n and I_1 = n*I_2', giving [ABCD] = [[1/n, 0], [0, n]] and [h] while [Z] and [Y] are undefined.",
+        "lesson_ids": [
+          "circuits-2-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-12:cascade-order",
+      "type": "single_choice",
+      "prompt": "Two two-port networks P and Q are cascaded with P at the input (port 1) and Q at the output (port 2). What is the overall transmission matrix [ABCD]_tot?",
+      "options": [
+        "[ABCD]_P * [ABCD]_Q (matrix product in left-to-right signal order)",
+        "[ABCD]_Q * [ABCD]_P",
+        "[ABCD]_P + [ABCD]_Q",
+        "[Z]_P * [Z]_Q"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Express [V_1; I_1] = [ABCD]_P [V_mid; I_mid] and [V_mid; I_mid] = [ABCD]_Q [V_2; I_2'].",
+        "solution": "Substituting the intermediate port variables multiplies [ABCD]_P on the left of [ABCD]_Q.",
+        "lesson_ids": [
+          "circuits-2-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-12:twoport-select",
+      "type": "multiple_select",
+      "prompt": "Select every true statement about two-port networks and interconnections.",
+      "options": [
+        "In the [ABCD] convention, output current I_2' leaves port 2 so cascaded matrices multiply cleanly.",
+        "For any passive reciprocal RLC two-port, z_12 = z_21, y_12 = y_21, h_12 = -h_21, and AD - BC = 1.",
+        "Connecting two valid two-ports in parallel-parallel sums their [Y] matrices provided the Brune port-condition holds.",
+        "Connecting two two-ports in cascade always adds their [Z] matrices ([Z]_a + [Z]_b)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-2-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check ABCD current sign, reciprocity identities, and series vs. parallel vs. cascade rules.",
+        "solution": "Statements 0, 1, and 2 are true; series-series adds [Z], while cascade multiplies [ABCD].",
+        "lesson_ids": [
+          "circuits-2-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-13:ck02-p3phi",
+      "type": "numeric",
+      "prompt": "Using labs/circuits-2-bench-traces.csv, recompute the predicted balanced three-phase active power P_3phi,pred for record CK02. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1730.56,
+        "unit": "W",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate P_3phi = V_L^2 * R_phi / (R_phi^2 + X_phi^2) for CK02.",
+        "solution": "CK02: 208^2 * 16.0 / (16^2 + 12^2) = 1730.56 W.",
+        "lesson_ids": [
+          "circuits-2-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ck03-p3phi",
+            "prompt": "Using labs/circuits-2-bench-traces.csv, recompute predicted three-phase active power P_3phi,pred for record CK03. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 2163.2,
+              "unit": "W",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate V_L^2 * R_phi / (R_phi^2 + X_phi^2) for CK03.",
+              "solution": "CK03: 208^2 * 20.0 / 20^2 = 2163.20 W.",
+              "lesson_ids": [
+                "circuits-2-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-13:ck06-q",
+      "type": "numeric",
+      "prompt": "Using labs/circuits-2-bench-traces.csv, recompute the predicted series RLC quality factor Q_pred for record CK06. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 20.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Q_pred = (1/R_s) * sqrt(L_s / C_s) converting mH to H and uF to F.",
+        "solution": "CK06: (1/2.0)*sqrt(0.016 / 1.0e-5) = 0.5 * 40.0 = 20.00.",
+        "lesson_ids": [
+          "circuits-2-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile records CK04 and CK05 in labs/circuits-2-bench-traces.csv against the lab governing equations. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "circuits-2-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "ck04_q_pred",
+          "type": "numeric",
+          "prompt": "Predicted CK04 quality factor Q_pred from nominal R_s, L_s, C_s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ck04_r_extra",
+          "type": "numeric",
+          "prompt": "Inferred unmodeled series ESR (R_eff - R_s) in Ohm explaining CK04 measured Q = 4.000.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ck05_bode_pred",
+          "type": "numeric",
+          "prompt": "Predicted CK05 Bode gain G_dB,pred in dB at f = 4000 Hz (include minus sign).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ck04_diag",
+          "type": "single_choice",
+          "prompt": "Which diagnosis explains CK04's mismatch between Q_pred = 10.0 and measured Q = 4.000?",
+          "options": [
+            "6.00 Ohm of unmodeled parasitic coil/source series resistance lowers Q from 10.0 to 4.00",
+            "Three-phase voltage V_L was mis-entered as 208 V",
+            "The Bode probe frequency exceeded the Nyquist limit"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ck04_q_pred",
+            "type": "numeric",
+            "answer": 10.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ck04_r_extra",
+            "type": "numeric",
+            "answer": 6.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ck05_bode_pred",
+            "type": "numeric",
+            "answer": -6.989700043360188,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ck04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute Q_pred = (1/4)*sqrt(0.016/1e-5), R_eff = sqrt(L/C)/Q_meas, and -10*log10(1 + (4000/2000)^2).",
+        "solution": "CK04 Q_pred = 10.00, R_eff = 10.0 Ohm -> R_extra = 6.00 Ohm; CK05 G_dB,pred = -6.9897 dB.",
+        "lesson_ids": [
+          "circuits-2-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-13:ck05-missing-rule",
+      "type": "single_choice",
+      "prompt": "In labs/circuits-2-bench-traces.csv, record CK05 has a blank measured_bode_gain_db cell and evidence_status = bode-channel-unrecorded. How must analysts treat this cell?",
+      "options": [
+        "Preserve it as explicitly unrecorded/missing; never substitute 0 dB (which falsely asserts unity passband gain).",
+        "Replace the blank cell with 0.0 dB so spreadsheet averages work.",
+        "Copy CK04's -3.0103 dB value into CK05.",
+        "Delete the entire CK05 row including its valid three-phase and Q measurements."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "In decibels, 0 dB denotes unity gain (|H|=1), not missing data.",
+        "solution": "Blank cells denote missing observations and must never be coerced to 0 dB.",
+        "lesson_ids": [
+          "circuits-2-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-13:sweep-independence",
+      "type": "single_choice",
+      "prompt": "Why cannot rows CK01, CK02, and CK03 (y-delta-sweep) be treated as three independent random samples of series RLC resonance?",
+      "options": [
+        "They share identical nominal tank parameters (R_s = 5 Ohm, L_s = 10 mH, C_s = 10 uF) and represent a structured parameter sweep.",
+        "Because all three rows have different line-to-line voltages.",
+        "Because synthetic CSV files never satisfy Kirchhoff's laws.",
+        "Because CK03 has zero reactance X_phi = 0."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect the run_family column and repeated tank/cutoff values across CK01..CK03.",
+        "solution": "Rows within a correlated sweep vary one subsystem while holding others fixed, violating statistical independence.",
+        "lesson_ids": [
+          "circuits-2-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-13:lab-provenance-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid analytical conclusion from labs/circuits-2-bench-traces.csv.",
+      "options": [
+        "All records in the CSV carry data_status = synthetic-original and provide no physical oscilloscope calibration.",
+        "CK01, CK02, CK03, and CK06 satisfy all three governing equations within rounding precision.",
+        "CK04 matches P_3phi and Bode dB predictions while failing tank Q reconciliation due to extra series damping.",
+        "CK05's blank Bode entry proves the filter had infinite attenuation at 4000 Hz."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-2-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check synthetic-original status, CK01..CK06 equation checks, and CK05 blank rule.",
+        "solution": "Statements 0, 1, and 2 hold; CK05's blank entry means unrecorded, not infinite attenuation.",
+        "lesson_ids": [
+          "circuits-2-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-14:harmonic-avg-power",
+      "type": "numeric",
+      "prompt": "A periodic voltage v(t) = 10.0 + 12.0*cos(w_0*t) + 4.00*cos(3*w_0*t) V drives a series RL load with R = 4.00 Ohm and w_0*L = 3.00 Ohm. Calculate the total average power absorbed by the load. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 36.8498969072165,
+        "unit": "W",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Compute I_dc = V_dc/R, I_1 = V_1/|Z(jw_0)|, I_3 = V_3/|Z(j3w_0)|, and sum I_dc^2*R + 0.5*(I_1^2 + I_3^2)*R.",
+        "solution": "I_dc=2.5 A (25 W), I_1=2.4 A (11.52 W), I_3=0.4061 A (0.330 W), giving P_avg = 36.850 W.",
+        "lesson_ids": [
+          "circuits-2-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "fpwr-02",
+            "prompt": "An alternate periodic voltage v(t) = 8.00 + 10.0*cos(w_0*t) + 6.00*cos(3*w_0*t) V drives R = 4.00 Ohm, w_0*L = 3.00 Ohm. Calculate total average power P_avg. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 24.742268041237114,
+              "unit": "W",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3
+              }
+            },
+            "feedback": {
+              "hint": "Sum DC, fundamental, and third-harmonic average powers via Parseval's theorem.",
+              "solution": "P_dc=16.0 W, P_1=8.00 W, P_3=0.7423 W, totaling P_avg = 24.742 W.",
+              "lesson_ids": [
+                "circuits-2-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-14:true-pf-thd",
+      "type": "numeric",
+      "prompt": "A purely sinusoidal voltage feeds a nonlinear rectifier load drawing fundamental displacement power factor cos(theta_1) = 0.900 and current THD_I = 0.400 (40%). Calculate the true power factor PF_true. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.8356290217967333,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply PF_true = cos(theta_1) / sqrt(1 + THD_I^2).",
+        "solution": "PF_true = 0.900 / sqrt(1 + 0.16) = 0.8356.",
+        "lesson_ids": [
+          "circuits-2-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-14:fourier-harmonics-table",
+      "type": "data_interpretation",
+      "prompt": "A zero-DC periodic current has peak harmonic amplitudes I_1 = 10.0 A, I_3 = 3.00 A, and I_5 = 1.60 A flowing through R = 5.00 Ohm. Enter numeric values as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "circuits-2-14-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "i_rms_a",
+          "type": "numeric",
+          "prompt": "Total RMS current I_rms in A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "thd_pct",
+          "type": "numeric",
+          "prompt": "Current Total Harmonic Distortion THD_I in percent (%).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_avg_w",
+          "type": "numeric",
+          "prompt": "Total average power dissipated in R in W.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "halfwave_sym",
+          "type": "single_choice",
+          "prompt": "Which symmetry guarantees zero DC offset and zero even harmonics (n = 2, 4, 6, ...)?",
+          "options": [
+            "Half-wave symmetry: x(t + T/2) = -x(t)",
+            "Even symmetry: x(-t) = x(t)",
+            "Purely positive DC-shifted symmetry"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "i_rms_a",
+            "type": "numeric",
+            "answer": 7.468600939935136,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "thd_pct",
+            "type": "numeric",
+            "answer": 34.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_avg_w",
+            "type": "numeric",
+            "answer": 278.9,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "halfwave_sym",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate I_rms = sqrt((I1^2 + I3^2 + I5^2)/2), THD% = 100*sqrt(I3^2 + I5^2)/I1, and P = I_rms^2 * R.",
+        "solution": "I_rms = 7.4686 A, THD = 34.00%, P = 278.90 W; half-wave symmetry eliminates DC and all even harmonics.",
+        "lesson_ids": [
+          "circuits-2-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-14:odd-sym-coeff",
+      "type": "single_choice",
+      "prompt": "If a periodic waveform x(t) exhibits odd symmetry x(-t) = -x(t), which Fourier coefficients must vanish identically?",
+      "options": [
+        "DC term a_0 = 0 and all cosine coefficients a_n = 0 (leaving sine terms b_n only)",
+        "All sine coefficients b_n = 0 (leaving a_0 and a_n only)",
+        "All odd harmonics n = 1, 3, 5, ...",
+        "Only the fundamental component n = 1"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Integrating an odd function over symmetric period [-T/2, T/2] gives zero.",
+        "solution": "An odd function x(t) multiplied by even cos(n*w_0*t) or 1 is odd, so a_0 = 0 and all a_n = 0.",
+        "lesson_ids": [
+          "circuits-2-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-14:parseval-cross-term",
+      "type": "single_choice",
+      "prompt": "When computing average power P = (1/T) integral_0^T v(t)i(t) dt for nonsinusoidal periodic waveforms, why do products like V_1*cos(w_0*t) * I_3*cos(3*w_0*t) contribute zero average power?",
+      "options": [
+        "Distinct integer harmonics m*w_0 and n*w_0 (m != n) are strictly orthogonal over one full period T.",
+        "Because inductors always block odd harmonics.",
+        "Because the third harmonic carries negative RMS amplitude.",
+        "Only when R = 0 Ohm."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Integrate cos(m*w_0*t)*cos(n*w_0*t) over [0, T] for m != n.",
+        "solution": "Harmonic orthogonality ensures only matching frequencies (m = n) produce nonzero average power.",
+        "lesson_ids": [
+          "circuits-2-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-14:fourier-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid statement about Fourier series and periodic steady-state circuits.",
+      "options": [
+        "Under purely sinusoidal source voltage, harmonic currents at n >= 2 contribute to RMS current I_rms without delivering net average power.",
+        "Each harmonic phasor Y_n = H(jnw_0)*X_n can be solved independently in a linear time-invariant circuit.",
+        "Even symmetry x(-t) = x(t) eliminates all sine coefficients b_n = 0.",
+        "True power factor equals cos(theta_1) * sqrt(1 + THD_I^2) > cos(theta_1)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-2-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check distortion factor 1 / sqrt(1 + THD^2) <= 1 and harmonic superposition.",
+        "solution": "Statements 0, 1, and 2 hold; harmonic distortion *divides* displacement PF by sqrt(1 + THD^2), lowering true PF.",
+        "lesson_ids": [
+          "circuits-2-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-project-guide:rehearsal-r1-p3phi",
+      "type": "numeric",
+      "prompt": "Using assignments/filter-power-network-rehearsal.csv, compute balanced three-phase active power P_3phi for rehearsal candidate R_NET_1. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2307.4133333333334,
+        "unit": "W",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate P_3phi = V_L^2 * R_phi / (R_phi^2 + X_phi^2) for R_NET_1.",
+        "solution": "R_NET_1: 208^2 * 12 / (12^2 + 9^2) = 2307.41 W (>= 2000 W).",
+        "lesson_ids": [
+          "circuits-2-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "r2-p3phi",
+            "prompt": "Using assignments/filter-power-network-rehearsal.csv, compute balanced three-phase active power P_3phi for rehearsal candidate R_NET_2. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 1055.219512195122,
+              "unit": "W",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate V_L^2 * R_phi / (R_phi^2 + X_phi^2) for R_NET_2.",
+              "solution": "R_NET_2: 208^2 * 25 / (25^2 + 20^2) = 1055.22 W (< 2000 W).",
+              "lesson_ids": [
+                "circuits-2-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-project-guide:rehearsal-r1-g10k",
+      "type": "numeric",
+      "prompt": "Using assignments/filter-power-network-rehearsal.csv, compute the normalized Sallen-Key stopband magnitude G_10k = |H_norm(j*10,000 Hz)| for R_NET_1. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.02532236714378008,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Q_SK = 1/(3-K), f_0 = 1/(2*pi*R_SK*C_SK), u = 10000/f_0, and 1/sqrt((1-u^2)^2 + (u/Q_SK)^2).",
+        "solution": "R_NET_1: Q_SK=0.7072, f_0=1591.55 Hz, G_10k = 0.02532 (<= 0.0500).",
+        "lesson_ids": [
+          "circuits-2-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Reconcile all coupled screening metrics for R_NET_1 and R_NET_2 in assignments/filter-power-network-rehearsal.csv. Enter numeric responses as bare numbers.",
+      "points": 5,
+      "objective_ids": [
+        "circuits-2-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_eta",
+          "type": "numeric",
+          "prompt": "R_NET_1 transformer transfer efficiency eta_tx.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_qsk",
+          "type": "numeric",
+          "prompt": "R_NET_2 Sallen-Key quality factor Q_SK.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_thd3",
+          "type": "numeric",
+          "prompt": "R_NET_1 filtered third-harmonic distortion ratio THD_3.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_g10k",
+          "type": "numeric",
+          "prompt": "R_NET_2 normalized stopband gain G_10k at 10.0 kHz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate clears all five synthetic project thresholds?",
+          "options": [
+            "R_NET_1 passes all five checks; R_NET_2 fails all five checks",
+            "Both R_NET_1 and R_NET_2 pass all five checks",
+            "R_NET_2 passes all five checks; R_NET_1 fails THD_3"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_eta",
+            "type": "numeric",
+            "answer": 0.8888888888888888,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_qsk",
+            "type": "numeric",
+            "answer": 4.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_thd3",
+            "type": "numeric",
+            "answer": 0.026235319651247077,
+            "unit": "",
+            "tolerance": 0.0005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_g10k",
+            "type": "numeric",
+            "answer": 0.18679208313319287,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Follow Equations 1-5 in assignments/filter-power-network-project-guide.md.",
+        "solution": "R_NET_1 eta=0.8889, THD_3=0.02624 (passes all 5); R_NET_2 Q_SK=4.000, G_10k=0.1868 (fails all 5).",
+        "lesson_ids": [
+          "circuits-2-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-project-guide:rehearsal-r2-eta",
+      "type": "single_choice",
+      "prompt": "What is the transformer transfer efficiency eta_tx of R_NET_2, and why does it fail the >= 0.800 threshold?",
+      "options": [
+        "eta_tx = 0.6154 because R_ref = 8.0 / 1.0^2 = 8.0 Ohm is too close to R_src = 5.0 Ohm.",
+        "eta_tx = 0.8889, so R_NET_2 passes the transformer check.",
+        "eta_tx = 0.3846 because turns ratio n = 1.0 multiplies source resistance.",
+        "eta_tx = 0.9231 due to ideal zero-loss winding reflection."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute R_ref = 8.0 / 1.0^2 = 8.0 Ohm and eta_tx = 8.0 / (5.0 + 8.0).",
+        "solution": "R_NET_2 has eta_tx = 8 / 13 = 0.6154 < 0.800.",
+        "lesson_ids": [
+          "circuits-2-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-project-guide:rehearsal-assumptions",
+      "type": "single_choice",
+      "prompt": "Which simplifying assumption is embedded in the project equation eta_tx = R_ref / (R_src + R_ref)?",
+      "options": [
+        "An ideal transformer (k = 1, infinite magnetizing inductance, zero winding copper/core losses).",
+        "Finite magnetizing shunt reactance jwL_m carrying half the load current.",
+        "Nonlinear ferromagnetic B-H saturation inside the transformer core.",
+        "Unbalanced neutral-shift three-phase line impedance."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Ideal impedance reflection omits core loss, leakage inductance, and magnetizing current.",
+        "solution": "The reflection formula R_ref = R_L / n^2 relies strictly on ideal lossless transformer coupling.",
+        "lesson_ids": [
+          "circuits-2-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-project-guide:project-scope-boundary",
+      "type": "multiple_select",
+      "prompt": "Select every accurate boundary statement regarding the optional coupled AC-power & active-filter project.",
+      "options": [
+        "Clearing all five synthetic screening inequalities does not establish NEC/IEEE electrical licensing or utility-grid relay compliance.",
+        "The five project milestones in Case studio are formative self-checks worth zero points with nothing submitted or graded.",
+        "Clinical medical-device safety testing (FDA / IEC 60601 patient leakage limits) lies strictly outside this synthetic project.",
+        "Passing P_C1 and P_C4 on the synthetic CSV certifies physical PCB layout EMC compliance without testing."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-2-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify formative-only policy and non-operational/non-clinical scope boundaries.",
+        "solution": "Statements 0, 1, and 2 accurately bound the ungraded synthetic project; algebraic CSV checks never certify physical EMC or clinical safety.",
+        "lesson_ids": [
+          "circuits-2-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-15:synth-p3phi",
+      "type": "numeric",
+      "prompt": "In a cumulative AC subsystem audit, a balanced 208 V_rms Y-source feeds a balanced Y-load Z_Y = 16.0 + j12.0 Ohm. Calculate total three-phase active power P_3phi. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1730.56,
+        "unit": "W",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Compute V_L^2 * R_phi / (R_phi^2 + X_phi^2).",
+        "solution": "P_3phi = 208^2 * 16 / 400 = 1730.56 W.",
+        "lesson_ids": [
+          "circuits-2-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "synp-02",
+            "prompt": "In an alternate audit, a balanced 240 V_rms Y-source feeds a balanced Y-load Z_Y = 12.0 + j16.0 Ohm. Calculate total three-phase active power P_3phi. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 1728.0,
+              "unit": "W",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3
+              }
+            },
+            "feedback": {
+              "hint": "Compute V_L^2 * R_phi / (R_phi^2 + X_phi^2).",
+              "solution": "P_3phi = 240^2 * 12 / 400 = 1728.00 W.",
+              "lesson_ids": [
+                "circuits-2-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-15:synth-sk-atten",
+      "type": "numeric",
+      "prompt": "A normalized second-order low-pass filter has f_0 = 2000 Hz and Q = 1.00. Calculate its normalized magnitude |H_norm(j*6000 Hz)| at f = 6000 Hz. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.11704114719613057,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Set u = 6000 / 2000 = 3.00 and evaluate 1 / sqrt((1 - u^2)^2 + (u/Q)^2).",
+        "solution": "|H_norm| = 1 / sqrt(64 + 9) = 1 / sqrt(73) = 0.11704.",
+        "lesson_ids": [
+          "circuits-2-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-15:synth-audit-table",
+      "type": "data_interpretation",
+      "prompt": "Complete the remaining channels of the cumulative subsystem audit: (a) 208 V_rms Y-load Z_Y = 16 + j12 Ohm; (b) ideal transformer n = 0.400, R_src = 5.00 Ohm, R_L = 2.00 Ohm; (c) periodic current I_1 = 10.0 A, I_3 = 1.50 A, I_5 = 0.80 A. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "circuits-2-15-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "q3phi_var",
+          "type": "numeric",
+          "prompt": "Balanced three-phase reactive power Q_3phi in var.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "eta_tx",
+          "type": "numeric",
+          "prompt": "Transformer transfer efficiency eta_tx = R_ref / (R_src + R_ref).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "thd_pct",
+          "type": "numeric",
+          "prompt": "Current Total Harmonic Distortion THD_I in percent (%).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "asymptote_check",
+          "type": "single_choice",
+          "prompt": "Which asymptotic check holds for any passive RLC low-pass voltage transfer function H(s)?",
+          "options": [
+            "As w -> 0, inductors short and capacitors open; as w -> infinity, |H(jw)| -> 0",
+            "As w -> 0, capacitors short and inductors open",
+            "At w -> infinity, passive RLCM circuits violate passivity (P < 0)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "q3phi_var",
+            "type": "numeric",
+            "answer": 1297.92,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "eta_tx",
+            "type": "numeric",
+            "answer": 0.7142857142857142,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "thd_pct",
+            "type": "numeric",
+            "answer": 17.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "asymptote_check",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute Q_3phi = V_L^2*X/(R^2+X^2), R_ref = 2/0.16 = 12.5 Ohm, and THD% = 100*sqrt(1.5^2+0.8^2)/10.",
+        "solution": "Q_3phi = 1297.92 var, eta_tx = 0.7143, THD = 17.00%; at DC L shorts and C opens.",
+        "lesson_ids": [
+          "circuits-2-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-15:dc-highfreq-limit",
+      "type": "single_choice",
+      "prompt": "When checking a newly derived rational transfer function H(s) = V_out(s)/V_in(s) for a passive RLC network, what does setting s = 0 test?",
+      "options": [
+        "The DC steady-state limit where every ideal inductor is a short circuit and every ideal capacitor is an open circuit.",
+        "The infinite-frequency limit where inductors act as open circuits.",
+        "The exact resonant peak magnitude at w = w_0.",
+        "The Routh-Hurwitz oscillation gain limit."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare Z_L = sL and Z_C = 1/(sC) as s -> 0.",
+        "solution": "At s = 0, Z_L -> 0 (short) and Z_C -> infinity (open), providing an immediate sanity check on H(0).",
+        "lesson_ids": [
+          "circuits-2-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-15:reciprocity-active",
+      "type": "single_choice",
+      "prompt": "Which class of linear circuits breaks two-port reciprocity (z_12 != z_21 and AD - BC != 1) and can cross into RHP instability?",
+      "options": [
+        "Active op-amp / dependent-source circuits (such as a Sallen-Key filter with K >= 3)",
+        "Symmetric resistive T-networks",
+        "Linear air-core transformers with k < 1",
+        "Passive RLC ladder filters"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Reciprocity holds unconditionally for passive RLCM networks without dependent sources.",
+        "solution": "Dependent sources and op-amp feedback stages are non-reciprocal and can introduce RHP poles.",
+        "lesson_ids": [
+          "circuits-2-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-15:synth-limits-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid cross-domain conservation or consistency principle.",
+      "options": [
+        "Total average power in a passive linear network equals the sum of I_n,rms^2 * R across all orthogonal Fourier harmonics.",
+        "If coupling coefficient k -> 0 in a linear transformer, reflected impedance vanishes and primary/secondary circuits decouple.",
+        "All poles of a strictly passive dissipative RLC network lie in the open left-half s-plane.",
+        "State continuity allows capacitor voltage v_C(t) to jump arbitrarily at t = 0 without impulsive current."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-2-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check Parseval orthogonality, k -> 0 limit, passivity stability, and i_C = C*dv_C/dt.",
+        "solution": "Statements 0, 1, and 2 hold; jumping v_C requires an infinite Dirac current impulse.",
+        "lesson_ids": [
+          "circuits-2-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-16:discrim-m1-zmag",
+      "type": "numeric",
+      "prompt": "Series RLC model M_1 has R = 10.0 Ohm, L_1 = 10.0 mH, and C_1 = 1.00 uF (resonant at w_0 = 10,000 rad/s). Calculate its off-resonance impedance magnitude |Z_1(j*12,500)| at w = 12,500 rad/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 46.09772228646444,
+        "unit": "\u03a9",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute X_1 = w*L_1 - 1/(w*C_1) at w = 12,500 rad/s, then sqrt(R^2 + X_1^2).",
+        "solution": "X_1 = 125.0 - 80.0 = +45.0 Ohm, so |Z_1| = sqrt(10^2 + 45^2) = 46.098 Ohm.",
+        "lesson_ids": [
+          "circuits-2-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "m1z-02",
+            "prompt": "An alternate series RLC model M_1' has R = 12.0 Ohm, L = 10.0 mH, and C = 1.00 uF. Calculate |Z(j*12,500)| at w = 12,500 rad/s. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 46.57252408878007,
+              "unit": "\u03a9",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -2
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate sqrt(12.0^2 + (125.0 - 80.0)^2).",
+              "solution": "|Z| = sqrt(144 + 2025) = 46.573 Ohm.",
+              "lesson_ids": [
+                "circuits-2-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-16:discrim-delta-z",
+      "type": "numeric",
+      "prompt": "Competing model M_2 (R = 10.0 Ohm, L_2 = 40.0 mH, C_2 = 0.250 uF) shares identical resonance Z(j*10,000) = 10.0 + j0 Ohm with M_1 (L_1 = 10.0 mH, C_1 = 1.00 uF). Calculate the impedance separation ||Z_2| - |Z_1|| at w = 12,500 rad/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 134.17984148673503,
+        "unit": "\u03a9",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute |Z_2(j*12,500)| = sqrt(10^2 + (500 - 320)^2) and subtract |Z_1(j*12,500)|.",
+        "solution": "|Z_2| = 180.278 Ohm and |Z_1| = 46.098 Ohm, separating by 134.18 Ohm.",
+        "lesson_ids": [
+          "circuits-2-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-16:model-identifiability-table",
+      "type": "data_interpretation",
+      "prompt": "Compare candidate series RLC models M_1 (R=10 Ohm, L=10 mH, C=1.0 uF) and M_2 (R=10 Ohm, L=40 mH, C=0.25 uF). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "circuits-2-16-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "m2_z_offres",
+          "type": "numeric",
+          "prompt": "Off-resonance impedance magnitude |Z_2(j*12,500)| in Ohm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "q_ratio",
+          "type": "numeric",
+          "prompt": "Quality factor ratio Q_2 / Q_1 between M_2 and M_1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "orthogonal_probe",
+          "type": "single_choice",
+          "prompt": "Why does measuring only w_0 = 10,000 rad/s and |Z(jw_0)| = 10 Ohm fail to identify L and C individually?",
+          "options": [
+            "Infinite (L, C) pairs satisfy L*C = 1/w_0^2; an off-resonance or bandwidth probe is needed to fix L/C",
+            "Because R depends exponentially on frequency",
+            "Because phasor impedance is undefined at resonance"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "m2_z_offres",
+            "type": "numeric",
+            "answer": 180.27756377319946,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "q_ratio",
+            "type": "numeric",
+            "answer": 4.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "orthogonal_probe",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate |Z_2| = sqrt(10^2 + 180^2) and Q = (1/R)*sqrt(L/C).",
+        "solution": "|Z_2| = 180.278 Ohm, Q_2/Q_1 = 40.0/10.0 = 4.0; off-resonance sweep breaks the LC product degeneracy.",
+        "lesson_ids": [
+          "circuits-2-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-16:rhp-zero-phase",
+      "type": "single_choice",
+      "prompt": "Two black-box networks have identical Bode magnitude |H(jw)| across all frequencies, yet one contains an LHP zero (1 + s/500) and the other contains an RHP zero (1 - s/500). Which measurement separates them cleanly?",
+      "options": [
+        "Bode phase response angle H(jw) (or initial step-response undershoot direction)",
+        "Repeating the steady-state magnitude sweep with twice the input amplitude",
+        "Measuring DC gain H(0) alone",
+        "Measuring only the -3 dB magnitude bandwidth"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare angle(1 + jw/500) = +atan(w/500) vs. angle(1 - jw/500) = -atan(w/500).",
+        "solution": "Magnitude sweeps are blind to RHP vs. LHP zero reflection across the jw axis; phase measurements separate +90 deg lead from -90 deg lag.",
+        "lesson_ids": [
+          "circuits-2-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-16:dot-polarity-zin",
+      "type": "single_choice",
+      "prompt": "Why can a primary-port impedance measurement Z_in(jw) alone NEVER determine whether the secondary dot on a linear transformer is at the top or bottom terminal?",
+      "options": [
+        "Primary reflected impedance (wM)^2 / (Z_2 + Z_L) depends only on M^2, canceling any sign flip of M.",
+        "Because ideal transformers have zero mutual inductance.",
+        "Because secondary current is identically zero whenever Z_L is finite.",
+        "Because Z_in depends only on R_1."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect the sign sensitivity of Z_ref = (wM)^2 / (Z_2 + Z_L).",
+        "solution": "Reversing the secondary dot flips M -> -M, leaving M^2 unchanged in Z_in while inverting open-circuit secondary voltage V_2/V_1.",
+        "lesson_ids": [
+          "circuits-2-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-16:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid statement about circuit parameter identifiability and scope limits.",
+      "options": [
+        "Off-resonance impedance or -3 dB bandwidth measurements break the w_0 = 1/sqrt(LC) product degeneracy.",
+        "Measuring open-circuit transfer voltage ratio V_2/V_1 resolves transformer dot polarity that primary Z_in cannot see.",
+        "Structural LTI identifiability establishes algebraic uniqueness of mathematical parameters, not physical hardware calibration or regulatory approval.",
+        "Any single-frequency measurement (z_11, z_12, z_22) uniquely identifies arbitrary multi-node internal topologies across all frequencies."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-2-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check orthogonal probes and scope boundaries vs. single-frequency black-box equivalence.",
+        "solution": "Statements 0, 1, and 2 hold; at a single frequency, distinct multi-node circuits can produce identical 3-parameter two-port matrices.",
+        "lesson_ids": [
+          "circuits-2-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic electrical circuits multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}
