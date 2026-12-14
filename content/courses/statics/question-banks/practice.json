@@ -1,0 +1,5130 @@
+{
+  "schema_version": "1.0",
+  "course_id": "statics",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "statics-1:3d-resultant-mag",
+      "type": "numeric",
+      "prompt": "A synthetic guy cable pulls along position vector r = (3.00 i - 4.00 j + 12.00 k) m with tension 650 N, while a second actuator applies F2 = (120 i + 200 j - 100 k) N at the same bracket. Calculate the magnitude of the resultant force in N. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 568.242905807015,
+        "unit": "N",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Normalize r to unit vector u = r/|r|, multiply by 650 N, add F2 component-wise, and compute |R|.",
+        "solution": "u = (3,-4,12)/13 gives F1 = (150, -200, 600) N; R = (270, 0, 500) N, so |R| = 568.2429 N.",
+        "lesson_ids": [
+          "statics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "vec-02",
+            "prompt": "In an alternate bracket load case, the same guy cable along r = (3.00 i - 4.00 j + 12.00 k) m carries tension 520 N alongside F2 = (80 i + 160 j - 180 k) N. Calculate the magnitude of the resultant force in N. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 360.5551275463989,
+              "unit": "N",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Scale unit vector (3, -4, 12)/13 by 520 N, sum with F2, and take the Euclidean norm.",
+              "solution": "F1 = (120, -160, 480) N; R = (200, 0, 300) N, giving |R| = 360.5551 N.",
+              "lesson_ids": [
+                "statics-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statics-1:axis-projection",
+      "type": "numeric",
+      "prompt": "Force F = (400 i - 300 j + 500 k) N acts at a structural node. A rigid strut runs from point A(1.0, 2.0, 0.0) m to B(5.0, 5.0, 12.0) m. Calculate the scalar projection of F along the directed axis A to B in N. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 515.3846153846154,
+        "unit": "N",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Form displacement vector AB = B - A, divide by |AB|, and take the dot product F . u_AB.",
+        "solution": "AB = (4, 3, 12) m with |AB| = 13 m; F_AB = (1600 - 900 + 6000)/13 = 515.3846 N.",
+        "lesson_ids": [
+          "statics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-1:direction-cosines-table",
+      "type": "data_interpretation",
+      "prompt": "A 3D force vector has Cartesian components Fx = 240 N, Fy = -320 N, and Fz = 600 N. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "statics-1-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "mag_n",
+          "type": "numeric",
+          "prompt": "Resultant force magnitude |F| in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cos_alpha",
+          "type": "numeric",
+          "prompt": "Direction cosine cos(alpha) = Fx / |F| (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cos_gamma",
+          "type": "numeric",
+          "prompt": "Direction cosine cos(gamma) = Fz / |F| (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "quadrant_check",
+          "type": "single_choice",
+          "prompt": "Which identity must all three direction cosines satisfy?",
+          "options": [
+            "cos^2(alpha) + cos^2(beta) + cos^2(gamma) = 1",
+            "cos(alpha) + cos(beta) + cos(gamma) = 1",
+            "cos^2(alpha) + cos^2(beta) - cos^2(gamma) = 0"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mag_n",
+            "type": "numeric",
+            "answer": 721.1102550927978,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cos_alpha",
+            "type": "numeric",
+            "answer": 0.3328201177351375,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cos_gamma",
+            "type": "numeric",
+            "answer": 0.8320502943378437,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "quadrant_check",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute |F| = sqrt(Fx^2 + Fy^2 + Fz^2), then divide each component by |F|.",
+        "solution": "|F| = 721.11 N, cos(alpha) = 0.3328, cos(gamma) = 0.8321.",
+        "lesson_ids": [
+          "statics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-1:vector-laws-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid statement regarding 3D engineering force vectors and projections.",
+      "options": [
+        "Any force directed along line AB equals |F| * (r_B - r_A) / |r_B - r_A|.",
+        "The sum of the squares of the three coordinate direction cosines equals unity for every nonzero 3D vector.",
+        "The orthogonal component perpendicular to unit axis u has magnitude sqrt(|F|^2 - (F . u)^2).",
+        "Two coordinate angles alpha = 40 deg and beta = 40 deg can form a valid 3D unit vector with real angle gamma."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statics-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether cos^2(40 deg) + cos^2(40 deg) exceeds 1.",
+        "solution": "Statements 0, 1, and 2 hold; cos^2(40)+cos^2(40) = 1.174 > 1.",
+        "lesson_ids": [
+          "statics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-1:dot-product-orthogonality",
+      "type": "single_choice",
+      "prompt": "If F . u_AB = 0 for a nonzero force F and unit vector u_AB, what is the geometric relationship between F and line AB?",
+      "options": [
+        "F is perpendicular to line AB, so its scalar projection along AB vanishes.",
+        "F is parallel to line AB with zero transverse component.",
+        "F must be the zero vector regardless of angle.",
+        "F makes a 45-degree angle with line AB."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall F . u_AB = |F| cos(theta).",
+        "solution": "Zero dot product of nonzero vectors implies orthogonality.",
+        "lesson_ids": [
+          "statics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-1:transverse-component",
+      "type": "single_choice",
+      "prompt": "A 100 N force has a 60 N scalar projection along axis u. What is the magnitude of its vector component perpendicular to u?",
+      "options": [
+        "80 N",
+        "40 N",
+        "160 N",
+        "50 N"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply Pythagoras: F^2 = F_parallel^2 + F_perp^2.",
+        "solution": "F_perp = sqrt(100^2 - 60^2) = 80 N.",
+        "lesson_ids": [
+          "statics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-2:cable-tension-2d",
+      "type": "numeric",
+      "prompt": "A 900 N synthetic instrumentation pod hangs in static equilibrium from a ring supported by cable AB angled 30.0 deg above the negative x-axis and cable AC angled 60.0 deg above the positive x-axis. Calculate the tension in cable AC in N. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 779.4228634059947,
+        "unit": "N",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Solve sum(Fx) = 0 and sum(Fy) = 0 simultaneously, or project along the perpendicular cable direction.",
+        "solution": "Since 30 deg + 60 deg = 90 deg, T_AC = W * sin(60 deg) = 779.42 N.",
+        "lesson_ids": [
+          "statics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "eq-02",
+            "prompt": "In an alternate rigging test, the same cable geometry (AB at 30.0 deg above -x, AC at 60.0 deg above +x) supports a 1200 N pod. Calculate the tension in cable AC in N. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 1039.2304845413264,
+              "unit": "N",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Use T_AC = W * sin(60 deg) from the orthogonal cable balance.",
+              "solution": "T_AC = 1200 * sin(60 deg) = 1039.23 N.",
+              "lesson_ids": [
+                "statics-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statics-2:spring-elongation",
+      "type": "numeric",
+      "prompt": "A small ring in equilibrium supports a 600 N downward load and is restrained by a horizontal linear spring (stiffness k = 1500 N/m) pulling left and a cable rising to the right along a 3-horizontal to 4-vertical slope. Calculate the spring elongation in m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.3,
+        "unit": "m",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Find cable tension from vertical equilibrium, resolve its horizontal component for spring force, and divide by k.",
+        "solution": "T_cable*(4/5) = 600 -> T_cable = 750 N; F_s = 750*(3/5) = 450 N; delta = 450/1500 = 0.300 m.",
+        "lesson_ids": [
+          "statics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-2:3d-tripod-table",
+      "type": "data_interpretation",
+      "prompt": "A suspended weight W = 2400 N hangs from node D(0, 0, 0) m supported by three concurrent cables attached to anchors A(3, 0, 4) m, B(-1.5, 2.598076, 4) m, and C(-1.5, -2.598076, 4) m (symmetric 120-deg plan spacing, z = +4 m above D). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "statics-2-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "cable_len",
+          "type": "numeric",
+          "prompt": "Length of each symmetric cable from D to A, B, or C in m.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tz_each",
+          "type": "numeric",
+          "prompt": "Vertical component Tz carried by each symmetric cable in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tension_each",
+          "type": "numeric",
+          "prompt": "Tension magnitude in each symmetric cable in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sym_rule",
+          "type": "single_choice",
+          "prompt": "Why are all three cable tensions equal in this geometry?",
+          "options": [
+            "Symmetric 120-deg horizontal projections and equal elevation angle enforce T_A = T_B = T_C under pure vertical loading.",
+            "Three cables always carry equal tension regardless of anchor coordinates.",
+            "Horizontal force equilibrium is automatically redundant in 3D particles."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cable_len",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tz_each",
+            "type": "numeric",
+            "answer": 800.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tension_each",
+            "type": "numeric",
+            "answer": 1000.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sym_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute |DA| = sqrt(3^2 + 0^2 + 4^2), share W equally across the three symmetric z-components, and scale by |DA|/z.",
+        "solution": "Each cable has length 5.0 m, carries Tz = 2400/3 = 800 N, and has tension T = 800 * (5/4) = 1000 N.",
+        "lesson_ids": [
+          "statics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-2:fbd-particle-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate principle when constructing and solving particle free-body diagrams.",
+      "options": [
+        "Isolating the concurrent joint removes internal constraints and replaces cut cables with tensile force vectors directed away from the joint.",
+        "In 3D concurrent particle equilibrium, three independent scalar force equations (sum Fx = 0, sum Fy = 0, sum Fz = 0) can solve at most three unknown scalar magnitudes.",
+        "A frictionless pulley redirects a continuous light cable without changing tension magnitude across the pulley.",
+        "Compressive slack cables can sustain negative tension when drawn pulling away from a pin."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statics-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether flexible cables can carry compression.",
+        "solution": "Statements 0, 1, and 2 hold; ideal cables carry tension only (T >= 0).",
+        "lesson_ids": [
+          "statics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-2:pulley-equilibrium",
+      "type": "single_choice",
+      "prompt": "A continuous light rope passes over a smooth frictionless pulley and lifts a 400 N load vertically. Neglecting rope mass, what is the tension on the opposite side of the pulley?",
+      "options": [
+        "400 N",
+        "200 N",
+        "800 N",
+        "Depends on the pulley radius"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Sum moments about the frictionless pulley axle.",
+        "solution": "Zero bearing friction enforces equal cable tensions on both sides, T = 400 N.",
+        "lesson_ids": [
+          "statics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-2:3d-unknown-limit",
+      "type": "single_choice",
+      "prompt": "How many independent scalar equilibrium equations govern a single 3D concurrent particle system?",
+      "options": [
+        "3 (sum Fx = 0, sum Fy = 0, sum Fz = 0)",
+        "6 (three forces and three moments)",
+        "2 (sum Fx = 0, sum Fy = 0)",
+        "4 (three forces and one axial torque)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Concurrent lines of action pass through one point, making moment equations trivial.",
+        "solution": "Concurrent forces satisfy moment balance identically, leaving 3 scalar force equations.",
+        "lesson_ids": [
+          "statics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-3:3d-moment-mag",
+      "type": "numeric",
+      "prompt": "A force F = (100 i + 200 j + 300 k) N acts through point P located by position vector r = (2.0 i + 1.0 j - 2.0 k) m from origin O. Calculate the magnitude of the moment vector M_O = r x F in N*m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1104.536101718726,
+        "unit": "N*m",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute the determinant r x F and take its Euclidean magnitude.",
+        "solution": "M_O = (700 i - 800 j + 300 k) N*m, giving |M_O| = 1104.5361 N*m.",
+        "lesson_ids": [
+          "statics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "mom-02",
+            "prompt": "In an alternate actuator check, F = (150 i + 100 j - 50 k) N acts at r = (1.0 i - 2.0 j + 2.0 k) m from O. Calculate |M_O| in N*m. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 540.8326913195984,
+              "unit": "N*m",
+              "tolerance": 1.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate r x F component-by-component and compute sqrt(Mx^2 + My^2 + Mz^2).",
+              "solution": "M_O = (-100 i + 350 j + 400 k) N*m, giving |M_O| = 540.8327 N*m.",
+              "lesson_ids": [
+                "statics-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statics-3:axis-moment-scalar",
+      "type": "numeric",
+      "prompt": "Using the same force F = (100 i + 200 j + 300 k) N at r = (2.0 i + 1.0 j - 2.0 k) m (so M_O = 700 i - 800 j + 300 k N*m), calculate the signed scalar moment about a shaft axis directed along unit vector u = (2/3) i + (2/3) j - (1/3) k in N*m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": -166.66666666666663,
+        "unit": "N*m",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Take the scalar triple product M_u = u . (r x F).",
+        "solution": "M_u = (2*700 + 2*(-800) - 1*300)/3 = -166.6667 N*m.",
+        "lesson_ids": [
+          "statics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-3:varignon-lever-table",
+      "type": "data_interpretation",
+      "prompt": "An angled bracket force of magnitude 500 N acts at point P(x = 0.60 m, y = 0.40 m) relative to pivot O, directed 36.8699 deg above the +x axis (3-4-5 triangle: Fx = 400 N, Fy = 300 N). Evaluate the Varignon moment decomposition (counterclockwise positive). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "statics-3-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "m_fx",
+          "type": "numeric",
+          "prompt": "Signed moment contribution about O from Fx alone (N*m).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "m_fy",
+          "type": "numeric",
+          "prompt": "Signed moment contribution about O from Fy alone (N*m).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "m_net",
+          "type": "numeric",
+          "prompt": "Total signed moment M_O = x*Fy - y*Fx (N*m).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "varignon_sign",
+          "type": "single_choice",
+          "prompt": "What does Varignon's theorem guarantee for this force?",
+          "options": [
+            "The sum of moments of the orthogonal components equals the moment of the resultant force about O.",
+            "Only the larger component contributes to the moment about O.",
+            "Moment depends on where along its line of action the force is applied."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "m_fx",
+            "type": "numeric",
+            "answer": -160.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "m_fy",
+            "type": "numeric",
+            "answer": 180.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "m_net",
+            "type": "numeric",
+            "answer": 20.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "varignon_sign",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use right-hand-rule signs: Fx at +y creates -y*Fx, while Fy at +x creates +x*Fy.",
+        "solution": "M(Fx) = -160 N*m, M(Fy) = +180 N*m, M_net = +20 N*m.",
+        "lesson_ids": [
+          "statics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-3:moment-properties-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about moments of a force in statics.",
+      "options": [
+        "By the principle of transmissibility, sliding a force vector along its own line of action leaves M_O = r x F unchanged.",
+        "The moment about an arbitrary axis passing through point A depends only on the unit vector u along the axis and any position vector r from A to the line of action.",
+        "If the line of action of F intersects axis a, the scalar moment M_a is strictly zero.",
+        "Because cross products commute (r x F = F x r), reversing operand order preserves the right-hand-rule direction."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statics-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall r x F = -(F x r).",
+        "solution": "Statements 0, 1, and 2 hold; cross product is anti-commutative.",
+        "lesson_ids": [
+          "statics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-3:zero-axis-moment",
+      "type": "single_choice",
+      "prompt": "Under what condition does a nonzero force F produce zero moment about a given line axis a?",
+      "options": [
+        "F is either parallel to axis a or its line of action intersects axis a.",
+        "F has equal x, y, and z components.",
+        "The position vector r from the origin is perpendicular to F.",
+        "F passes through the centroid of the body only."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check when u_a . (r x F) = 0.",
+        "solution": "Scalar triple product vanishes when F || u_a or F intersects axis a.",
+        "lesson_ids": [
+          "statics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-3:couple-vs-force-moment",
+      "type": "single_choice",
+      "prompt": "Why is a pure couple moment C called a free vector in rigid-body statics?",
+      "options": [
+        "Its net force is zero, so its moment r_1 x F + r_2 x (-F) = (r_1 - r_2) x F is identical about every reference point in space.",
+        "It can accelerate a rigid body linearly without rotation.",
+        "Its magnitude changes inversely with distance from the origin.",
+        "It only exists in two-dimensional planar trusses."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute the moment of two equal-opposite parallel forces about two different points.",
+        "solution": "Because the offset delta r cancels out, a pure couple exerts the exact same moment vector about any point.",
+        "lesson_ids": [
+          "statics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-4:trapezoid-centroid",
+      "type": "numeric",
+      "prompt": "A synthetic 6.00 m beam supports a linearly varying trapezoidal load rising from w(0) = 2.00 kN/m at the left end (x = 0) to w(6) = 8.00 kN/m at the right end (x = 6.00 m). Calculate the distance x_bar from the left end to the resultant force's line of action in m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3.6,
+        "unit": "m",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Split the trapezoid into a 2.00 kN/m rectangle (centroid at L/2) and a 6.00 kN/m triangle (centroid at 2L/3).",
+        "solution": "x_bar = (36 + 72)/30 = 3.600 m.",
+        "lesson_ids": [
+          "statics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "dist-02",
+            "prompt": "In a second load profile over the same 6.00 m span, w(0) = 3.00 kN/m rises linearly to w(6) = 9.00 kN/m. Calculate x_bar from the left end in m. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 3.5,
+              "unit": "m",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Combine the 3.00 kN/m rectangle and 6.00 kN/m triangle resultants by taking moments about x = 0.",
+              "solution": "x_bar = 126/36 = 3.500 m.",
+              "lesson_ids": [
+                "statics-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statics-4:wrench-pitch",
+      "type": "numeric",
+      "prompt": "A general 3D force-couple system at the origin has resultant force R = (300 i + 400 k) N and resultant moment M_O = (150 i + 400 j + 200 k) N*m. Calculate the wrench pitch p = (R . M_O) / |R|^2 in m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.5,
+        "unit": "m",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Project M_O onto R to isolate the invariant parallel couple M_parallel = p * R.",
+        "solution": "p = 125,000 / 250,000 = 0.500 m.",
+        "lesson_ids": [
+          "statics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-4:force-couple-table",
+      "type": "data_interpretation",
+      "prompt": "Three vertical forces act along a horizontal rigid bar lying on the x-axis: F1 = -40 N at x = 1.0 m, F2 = +100 N at x = 3.0 m, and F3 = -20 N at x = 6.0 m (upward +y positive). Reduce the system to an equivalent force-couple at O (x = 0) and a single equivalent force. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "statics-4-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "ry_n",
+          "type": "numeric",
+          "prompt": "Equivalent vertical resultant force R_y at O in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mo_nm",
+          "type": "numeric",
+          "prompt": "Equivalent couple moment M_O (counterclockwise +z) in N*m.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "x_eq_m",
+          "type": "numeric",
+          "prompt": "Location x_eq where a single force R_y produces the same moment M_O in m.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "reduction_type",
+          "type": "single_choice",
+          "prompt": "Why can this parallel system reduce to a single force without a residual couple?",
+          "options": [
+            "Because R_y is nonzero and M_O is perpendicular to R_y (planar system), shifting R_y to x_eq eliminates M.",
+            "Every 3D force-couple system always reduces to a single force with zero couple.",
+            "The algebraic sum of forces equals zero."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ry_n",
+            "type": "numeric",
+            "answer": 40.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mo_nm",
+            "type": "numeric",
+            "answer": 140.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "x_eq_m",
+            "type": "numeric",
+            "answer": 3.5,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "reduction_type",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Sum forces for R_y, sum x_i * F_i for M_O, and solve x_eq = M_O / R_y.",
+        "solution": "R_y = 40 N, M_O = +140 N*m, x_eq = 3.50 m.",
+        "lesson_ids": [
+          "statics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-4:equivalent-systems-select",
+      "type": "multiple_select",
+      "prompt": "Select every invariant property shared by two statically equivalent external force-couple systems acting on a rigid body.",
+      "options": [
+        "They produce the exact same resultant force vector R = sum F_i.",
+        "They produce the exact same resultant moment vector M_P about any chosen reference point P.",
+        "They have the same scalar invariant R . M_P.",
+        "They always produce identical internal bending stresses inside a deformable beam."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statics-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "External static equivalence governs rigid-body support reactions, not local internal contact stresses.",
+        "solution": "Statements 0, 1, and 2 define rigid-body static equivalence.",
+        "lesson_ids": [
+          "statics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-4:wrench-condition",
+      "type": "single_choice",
+      "prompt": "When does a 3D force-couple system (R != 0, M_O != 0) reduce to a single force without a parallel couple?",
+      "options": [
+        "When R . M_O = 0 (R and M_O are orthogonal).",
+        "When R and M_O are parallel.",
+        "Only when |R| = |M_O|.",
+        "Never in three dimensions."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check when M_parallel = (R . M_O / |R|^2) R vanishes.",
+        "solution": "M_parallel = 0 iff R . M_O = 0.",
+        "lesson_ids": [
+          "statics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-4:parabolic-load",
+      "type": "single_choice",
+      "prompt": "A beam of span L = 3.0 m carries a symmetric parabolic load w(x) = w0 * (4x/L)*(1 - x/L) with peak w0 = 6.0 kN/m at midspan. What is the total resultant load R = (2/3) * w0 * L?",
+      "options": [
+        "12.0 kN",
+        "18.0 kN",
+        "9.0 kN",
+        "6.0 kN"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Use R = (2/3)*w0*L.",
+        "solution": "R = (2/3)*6.0*3.0 = 12.0 kN.",
+        "lesson_ids": [
+          "statics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-5:overhang-roller-reaction",
+      "type": "numeric",
+      "prompt": "A horizontal 6.00 m beam rests on a pin support at A (x = 0) and a roller support at B (x = 4.00 m), leaving a 2.00 m right overhang to C (x = 6.00 m). A uniform downward load w = 3.00 kN/m acts across AB (0 to 4.00 m) and a downward point load P = 8.00 kN acts at tip C. Calculate the upward roller reaction By in kN. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 18.0,
+        "unit": "kN",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Take moments about pin A: By*(4.00) = (w*4.00)*(2.00) + P*(6.00).",
+        "solution": "By = 72/4 = 18.00 kN.",
+        "lesson_ids": [
+          "statics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "beam-02",
+            "prompt": "In a heavier overhang load case on the same beam (pin at x = 0, roller at x = 4.00 m, tip at x = 6.00 m), w = 4.00 kN/m acts across AB and P = 10.0 kN acts at tip C. Calculate By in kN. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 23.0,
+              "unit": "kN",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Sum moments about A: 4.00*By = (4.00*4.00)*2.00 + 10.0*6.00.",
+              "solution": "By = 92/4 = 23.00 kN.",
+              "lesson_ids": [
+                "statics-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statics-5:bellcrank-link-force",
+      "type": "numeric",
+      "prompt": "An L-shaped rigid bellcrank is pinned at corner O. Its horizontal arm extends 0.40 m to the right and carries a 300 N downward load at the tip; its vertical arm rises 0.25 m above O and is held by a horizontal two-force link at the top. Calculate the horizontal link force magnitude in N. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 480.0,
+        "unit": "N",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Sum moments about pin O: F_link * 0.25 = 300 * 0.40.",
+        "solution": "F_link = 480.0 N.",
+        "lesson_ids": [
+          "statics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-5:cantilever-support-table",
+      "type": "data_interpretation",
+      "prompt": "A 4.00 m horizontal cantilever beam is fixed in a rigid wall at A (x = 0) and free at B (x = 4.00 m). It carries an angled tip force at B with components Bx = +300 N (pulling right) and By = -500 N (downward), plus a clockwise external couple M_ext = 200 N*m applied at midspan. Determine the wall reactions at A (Ax positive right, Ay positive up, Ma positive counterclockwise). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "statics-5-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "ax_n",
+          "type": "numeric",
+          "prompt": "Horizontal wall reaction Ax in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ay_n",
+          "type": "numeric",
+          "prompt": "Vertical wall reaction Ay in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ma_nm",
+          "type": "numeric",
+          "prompt": "Wall reaction couple Ma in N*m (counterclockwise positive).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "support_count",
+          "type": "single_choice",
+          "prompt": "How many independent scalar reactions does a 2D fixed wall support supply?",
+          "options": [
+            "Three (Ax, Ay, and reaction couple Ma)",
+            "Two (Ax and Ay only)",
+            "One (normal reaction perpendicular to the wall)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ax_n",
+            "type": "numeric",
+            "answer": -300.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ay_n",
+            "type": "numeric",
+            "answer": 500.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ma_nm",
+            "type": "numeric",
+            "answer": 2200.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "support_count",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply sum Fx = 0, sum Fy = 0, and sum M_A = Ma - 500*(4.00) - 200 = 0.",
+        "solution": "Ax = -300 N, Ay = +500 N, Ma = +2200 N*m.",
+        "lesson_ids": [
+          "statics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-5:determinacy-constraints-select",
+      "type": "multiple_select",
+      "prompt": "Select every true statement about 2D rigid-body support constraints and static determinacy.",
+      "options": [
+        "A 2D rigid body supported exclusively by three parallel rollers is improperly constrained against horizontal translation.",
+        "A 2D rigid body supported by three non-parallel links whose lines of action all intersect at one common point is improperly constrained against rotation about that point.",
+        "Two-force members loaded solely at two frictionless end pins carry an axial resultant directed strictly along the line joining those pins.",
+        "Having three unknown reaction components always guarantees static stability regardless of support geometry."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statics-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check concurrent and parallel support degeneracies.",
+        "solution": "Statements 0, 1, and 2 hold; 3 unknowns still fail if parallel or concurrent.",
+        "lesson_ids": [
+          "statics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-5:two-force-member-rule",
+      "type": "single_choice",
+      "prompt": "A curved link pinned at endpoints A and B carries no external loads or couples anywhere between A and B. What is the line of action of the pin forces at A and B?",
+      "options": [
+        "Collinear along the straight line connecting pin A to pin B, with equal magnitude and opposite sense.",
+        "Tangent to the curved centerline at pin A and pin B.",
+        "Strictly horizontal regardless of pin positions.",
+        "Indeterminate without knowing the link's cross-sectional modulus."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Sum moments about A (and B) for the isolated link.",
+        "solution": "Moment balance about A forces the line of action at B through A regardless of member curvature.",
+        "lesson_ids": [
+          "statics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-5:statical-indeterminacy",
+      "type": "single_choice",
+      "prompt": "A horizontal 2D beam is supported by a fixed wall at the left end and an additional roller at the right end. How is this system classified under rigid-body statics?",
+      "options": [
+        "Statically indeterminate to the first degree (4 reaction unknowns vs. 3 equilibrium equations).",
+        "Statically determinate because all reactions are orthogonal.",
+        "Unstable because the wall prevents rotation.",
+        "Improperly constrained with zero vertical equilibrium."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Count unknown reactions (3 at wall + 1 at roller) vs. 3 planar equilibrium equations.",
+        "solution": "Four unknowns exceed three equilibrium equations by 1.",
+        "lesson_ids": [
+          "statics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-6:3d-fixed-moment-mag",
+      "type": "numeric",
+      "prompt": "A 3D structural bracket is cantilevered from a fixed wall at origin O(0, 0, 0) and terminates at B(1.50, 2.00, 0.00) m, where a vertical load F = -400 k N acts. Calculate the magnitude of the wall reaction moment |M_O| in N*m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1000.0,
+        "unit": "N*m",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Balance moments about O: M_O + r_OB x F = 0.",
+        "solution": "|M_O| = sqrt(800^2 + 600^2) = 1000.0 N*m.",
+        "lesson_ids": [
+          "statics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "3d-02",
+            "prompt": "In an alternate bracket load case, tip B lies at (2.40, 1.80, 0.00) m and carries F = -500 k N. Calculate |M_O| at the fixed wall O in N*m. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 1500.0,
+              "unit": "N*m",
+              "tolerance": 1.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate |r_OB x F| = |F| * sqrt(x_B^2 + y_B^2).",
+              "solution": "|M_O| = 1500.0 N*m.",
+              "lesson_ids": [
+                "statics-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statics-6:hinged-plate-cable",
+      "type": "numeric",
+      "prompt": "A horizontal rigid plate is supported by aligned frictionless hinges along the x-axis at A(0, 0, 0) and B(4.0, 0, 0) m, and held level by a vertical cable at D(0, 4.0, 0) m. A downward vertical load of 600 N acts at E(3.0, 2.0, 0) m. Calculate the vertical cable tension T_D in N. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 300.0,
+        "unit": "N",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Sum moments about the hinge line (x-axis) so all hinge reactions drop out.",
+        "solution": "T_D = (600*2.0)/4.0 = 300.0 N.",
+        "lesson_ids": [
+          "statics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-6:shaft-bearings-table",
+      "type": "data_interpretation",
+      "prompt": "A horizontal 2.00 m shaft along the y-axis is supported by radial journal bearings at A(0, 0, 0) and B(0, 2.00, 0) m (which transmit no moments and no y-thrust). A downward load Fz = -800 N acts at (0, 0.50, 0) m, and a side load Fx = +400 N acts at (0, 1.50, 0) m. Find the scalar bearing reactions at A and B. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "statics-6-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "az_n",
+          "type": "numeric",
+          "prompt": "Vertical bearing reaction Az at A in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bz_n",
+          "type": "numeric",
+          "prompt": "Vertical bearing reaction Bz at B in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bx_n",
+          "type": "numeric",
+          "prompt": "Horizontal bearing reaction Bx at B in N (signed along +x).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bearing_check",
+          "type": "single_choice",
+          "prompt": "Why can two aligned journal bearings resolve transverse loads without axial thrust?",
+          "options": [
+            "All applied loads have zero y-component and zero axial torque about the y-axis, leaving 4 active equations for (Ax, Az, Bx, Bz).",
+            "Journal bearings automatically carry infinite axial thrust along the shaft.",
+            "Two journal bearings provide 6 independent reaction forces."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "az_n",
+            "type": "numeric",
+            "answer": 600.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bz_n",
+            "type": "numeric",
+            "answer": 200.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bx_n",
+            "type": "numeric",
+            "answer": -300.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bearing_check",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Take sum M_x = 0 about A for Bz, sum F_z = 0 for Az, and sum M_z = 0 about A for Bx.",
+        "solution": "Az = +600 N, Bz = +200 N, Bx = -300 N.",
+        "lesson_ids": [
+          "statics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-6:3d-constraints-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about 3D rigid-body supports and improper constraints.",
+      "options": [
+        "A 3D ball-and-socket joint supplies 3 orthogonal force reactions (Rx, Ry, Rz) and zero moment reactions.",
+        "If all support reaction lines of action in 3D intersect a single common axis, the body can rotate freely about that axis and is improperly constrained.",
+        "In 3D static equilibrium, there are 6 independent scalar equations (three force sums and three moment sums).",
+        "A single short link can simultaneously supply 3 independent reaction forces in 3D."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statics-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Count constraints on a ball-and-socket vs. a uniaxial link.",
+        "solution": "Statements 0, 1, and 2 hold; a two-force link supplies only 1 axial reaction component.",
+        "lesson_ids": [
+          "statics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-6:aligned-hinges-practice",
+      "type": "single_choice",
+      "prompt": "When two collinear door hinges are properly aligned along a single axis and no axial load is applied, why are their moment couples usually neglected in elementary statics?",
+      "options": [
+        "Their transverse force pairs at separation d generate the resisting moments directly without requiring hinge bending couples.",
+        "Hinges can never transmit forces perpendicular to the pin.",
+        "Collinear hinges supply 12 independent equations.",
+        "Frictionless hinges transmit full torque about the hinge axis."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider how separated transverse reactions form a force couple.",
+        "solution": "Separated radial forces provide pitch/yaw moment resistance naturally.",
+        "lesson_ids": [
+          "statics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-6:3d-parallel-forces-improper",
+      "type": "single_choice",
+      "prompt": "A 3D rigid plate is supported only by vertical cables attached at four corners. Which external disturbance leaves it improperly constrained?",
+      "options": [
+        "Any horizontal force component or torque about a vertical axis.",
+        "A downward vertical point load inside the convex hull of the cables.",
+        "A pure vertical uniform distributed gravity load.",
+        "Increasing cable pretension equally in all four corners."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check which directions lack restoring reactions when all supports are parallel vertical cables.",
+        "solution": "Parallel vertical supports supply zero horizontal force reaction and zero z-axis torque resistance.",
+        "lesson_ids": [
+          "statics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-7:truss-joint-diagonal",
+      "type": "numeric",
+      "prompt": "A symmetric planar truss spans 8.00 m from pin A(0, 0) to roller B(8.00, 0), with bottom mid-node C(4.00, 0) and apex D(4.00, 3.00) m. A single 60.0 kN downward vertical load acts at C. Calculate the magnitude of the compressive force in inclined member AD in kN. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 50.0,
+        "unit": "kN",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Find support reaction Ay by symmetry, then apply sum Fy = 0 at pin A using the 3-4-5 slope of AD.",
+        "solution": "|F_AD| = 30.0*(5/3) = 50.00 kN.",
+        "lesson_ids": [
+          "statics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "truss-02",
+            "prompt": "In an alternate load case on the same 8.00 m span by 3.00 m tall truss, a 90.0 kN downward load acts at C(4.00, 0). Calculate the compressive force magnitude in member AD in kN. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 75.0,
+              "unit": "kN",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Use Ay = P/2 and vertical equilibrium at pin A.",
+              "solution": "|F_AD| = 45.0*(5/3) = 75.00 kN.",
+              "lesson_ids": [
+                "statics-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statics-7:truss-section-chord",
+      "type": "numeric",
+      "prompt": "A 12.0 m planar truss has three 4.00 m bays and height 3.00 m: bottom nodes A(0,0), B(4,0), C(8,0), D(12,0) and top nodes E(4,3), F(8,3) m, with diagonal EC connecting E to C. Pin at A and roller at D support a 90.0 kN downward load at B(4,0). Using a section cut through members EF, EC, and BC, calculate the compressive force magnitude in top chord EF in kN. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 40.0,
+        "unit": "kN",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Solve Ay = 60.0 kN globally, cut through EF, EC, BC, and sum moments about joint C on the left segment.",
+        "solution": "|F_EF| = 40.00 kN.",
+        "lesson_ids": [
+          "statics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-7:truss-section-table",
+      "type": "data_interpretation",
+      "prompt": "For the same 12.0 m, 3.00 m-tall truss (pin A(0,0), roller D(12,0), 90.0 kN downward at B(4,0), so Ay = 60.0 kN and Dy = 30.0 kN), evaluate the remaining members cut by the middle-bay section (EF, EC, BC). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "statics-7-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "f_ec_kn",
+          "type": "numeric",
+          "prompt": "Magnitude of axial force in diagonal EC in kN.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "f_bc_kn",
+          "type": "numeric",
+          "prompt": "Magnitude of tensile force in bottom chord BC in kN.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ec_sense",
+          "type": "single_choice",
+          "prompt": "Is diagonal EC in tension or compression?",
+          "options": [
+            "Tension (pulling down-right from E toward C to balance downward net shear on the left segment)",
+            "Compression (pushing up-left from C toward E)",
+            "Zero-force member"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "f_ec_kn",
+            "type": "numeric",
+            "answer": 50.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "f_bc_kn",
+            "type": "numeric",
+            "answer": 80.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ec_sense",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Sum vertical forces on the left cut segment for F_EC, then sum moments about E for F_BC.",
+        "solution": "F_EC = 50.0 kN tension; F_BC = 80.0 kN tension.",
+        "lesson_ids": [
+          "statics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-7:zero-force-rules-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid zero-force member rule for ideal pin-jointed planar trusses.",
+      "options": [
+        "If only two non-collinear members meet at an unloaded pin joint with no support reaction, both members carry zero force.",
+        "If three members meet at an unloaded joint where two are collinear and the third is non-collinear, the non-collinear member is a zero-force member.",
+        "Zero-force members provide no primary static load path for that specific load case, though they may stabilize buckling or alternate load cases.",
+        "Any diagonal member meeting a vertical support roller is automatically a zero-force member."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statics-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check joint force balance at unloaded 2-member and 3-member pins.",
+        "solution": "Statements 0, 1, and 2 are exact static zero-force rules.",
+        "lesson_ids": [
+          "statics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-7:determinacy-2d-truss",
+      "type": "single_choice",
+      "prompt": "A planar pin-jointed truss has j = 6 joints and r = 3 independent external support reactions. How many truss bars b are needed for internal and external static determinacy?",
+      "options": [
+        "9 bars (since b + r = 2j gives b + 3 = 12)",
+        "12 bars (since b = 2j)",
+        "6 bars (since b = j)",
+        "15 bars (since b + r = 3j)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply b + r = 2j.",
+        "solution": "b = 2(6) - 3 = 9 bars.",
+        "lesson_ids": [
+          "statics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-7:truss-idealizations",
+      "type": "single_choice",
+      "prompt": "Which assumption allows every member of an ideal planar truss to be modeled as a two-force axial bar?",
+      "options": [
+        "All members are connected by frictionless pins and all external loads are applied exclusively at the joints.",
+        "Every member has an identical circular cross section.",
+        "External distributed loads act along the midspan of the top chord.",
+        "All joints are welded rigid moment-resisting frames."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall what makes a truss bar a two-force member.",
+        "solution": "Frictionless pins and nodal-only loading eliminate transverse shear and bending moments.",
+        "lesson_ids": [
+          "statics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-8:space-tripod-force",
+      "type": "numeric",
+      "prompt": "A 3D space-truss tripod has apex D(0, 0, 4.00) m supported by three 5.00 m struts anchored to base ball-and-socket pins A(3.00, 0, 0), B(-1.50, 2.598, 0), and C(-1.50, -2.598, 0) m. A load F = (450 i - 1200 k) N acts at D. Calculate the magnitude of the compressive force in strut AD in N. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1000.0,
+        "unit": "N",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Use y-symmetry (F_BD = F_CD), then solve sum Fx = 0 and sum Fz = 0 at apex D.",
+        "solution": "|F_AD| = 1000.0 N (compression).",
+        "lesson_ids": [
+          "statics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "space-02",
+            "prompt": "In a second load case on the same tripod, F = (300 i - 1200 k) N acts at apex D. Calculate the compressive force magnitude in strut AD in N. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 833.3333333333334,
+              "unit": "N",
+              "tolerance": 1.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Solve sum Fx = 300 + 0.6*(T_A - T_B) = 0 and sum Fz = -1200 - 0.8*(T_A + 2*T_B) = 0.",
+              "solution": "|F_AD| = 833.33 N.",
+              "lesson_ids": [
+                "statics-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statics-8:space-truss-bars",
+      "type": "numeric",
+      "prompt": "A statically determinate 3D space truss has j = 8 ball-and-socket joints and r = 6 independent external support reactions. Calculate the required number of truss bars b. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "statics-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 18,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply the 3D space truss determinacy equation b + r = 3j.",
+        "solution": "b = 3(8) - 6 = 18 bars.",
+        "lesson_ids": [
+          "statics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-8:space-tripod-table",
+      "type": "data_interpretation",
+      "prompt": "Continue analyzing the same 3D space tripod (apex D(0, 0, 4.00) m, 5.00 m struts to A, B, C, applied load F = (450 i - 1200 k) N so strut AD carries 1000 N compression). Evaluate struts BD and CD and base reaction components. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "statics-8-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "fbd_mag",
+          "type": "numeric",
+          "prompt": "Compressive force magnitude in strut BD in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "az_react",
+          "type": "numeric",
+          "prompt": "Vertical upward reaction Az exerted by foundation on strut AD at anchor A in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bz_react",
+          "type": "numeric",
+          "prompt": "Vertical upward reaction Bz exerted by foundation on strut BD at anchor B in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "spatial_zero",
+          "type": "single_choice",
+          "prompt": "Which condition identifies a zero-force bar at an unloaded 3D space-truss joint?",
+          "options": [
+            "If all bars at an unloaded joint except one lie in a common plane, the single out-of-plane bar carries zero force.",
+            "Any vertical strut in a 3D truss carries zero force.",
+            "Three coplanar struts at an unloaded joint can never have zero force."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "fbd_mag",
+            "type": "numeric",
+            "answer": 250.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "az_react",
+            "type": "numeric",
+            "answer": 800.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bz_react",
+            "type": "numeric",
+            "answer": 200.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "spatial_zero",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Resolve T_B = -250 N into vertical component |T_B|*(4/5), and sum normal to the plane of coplanar struts.",
+        "solution": "F_BD = 250 N compression, Az = 800 N, Bz = 200 N.",
+        "lesson_ids": [
+          "statics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-8:space-truss-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate principle regarding 3D space trusses and compound trusses.",
+      "options": [
+        "Satisfying b + r = 3j is necessary but not sufficient for static stability if bars are coplanar or reactions are concurrent/parallel.",
+        "Removing a critical diagonal from a rigid 3D bay while adding an extra redundant bar in an adjacent bay preserves determinacy without local instability.",
+        "Compound trusses formed by joining two simple trusses via three non-parallel, non-concurrent connecting links remain statically determinate.",
+        "A space truss joint always provides 6 scalar equilibrium equations."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statics-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how many equations apply at a 3D ball-and-socket truss joint.",
+        "solution": "Statements 0 and 2 hold; swapping a diagonal creates local instability, and a truss pin provides 3 equations.",
+        "lesson_ids": [
+          "statics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-8:tetrahedron-base",
+      "type": "single_choice",
+      "prompt": "What is the fundamental stable building block of a simple 3D space truss (analogous to the triangle in 2D)?",
+      "options": [
+        "A 6-bar, 4-joint tetrahedron, expanded by adding 3 non-coplanar bars per new joint.",
+        "A 4-bar, 4-joint planar square.",
+        "An 8-bar, 8-joint cube without diagonal bracing.",
+        "A 3-bar open triangle."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check b + 6 = 3j for j = 4.",
+        "solution": "A tetrahedron has j = 4 joints and b = 6 bars (with r = 6 reactions, 6 + 6 = 12 = 3*4).",
+        "lesson_ids": [
+          "statics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-8:coplanar-collapse",
+      "type": "single_choice",
+      "prompt": "A space truss satisfies b + r = 3j, yet six of its base joints are supported solely by six vertical roller reactions parallel to the z-axis. Why is it geometrically unstable?",
+      "options": [
+        "Six parallel vertical reactions cannot resist horizontal forces in the xy-plane or torque about the z-axis.",
+        "Vertical rollers always exert friction forces along x and y.",
+        "A space truss requires r = 12 reactions to resist gravity.",
+        "The tetrahedron rule forbids vertical reactions."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Test external equilibrium against an arbitrary horizontal load Fx.",
+        "solution": "Having 6 reaction unknowns fails external stability if all 6 lines are parallel.",
+        "lesson_ids": [
+          "statics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-9:a-frame-tie-tension",
+      "type": "numeric",
+      "prompt": "A symmetric A-frame rests on a pin at A(0, 0) and a roller at E(4.00, 0) m. Multi-force legs AC and EC meet at hinge C(2.00, 3.00) m, where a 1200 N downward load acts. A horizontal two-force tie bar BD connects the midpoints B(1.00, 1.50) and D(3.00, 1.50) m. Calculate the tension in tie bar BD in N. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 800.0,
+        "unit": "N",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Find Ey = Ay = 600 N by symmetry, isolate leg AC, and sum moments about apex C.",
+        "solution": "T_BD = 1200/1.50 = 800.0 N.",
+        "lesson_ids": [
+          "statics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "frame-02",
+            "prompt": "In a heavier load test on the same A-frame, an 1800 N downward load acts at apex C(2.00, 3.00) m. Calculate the tension in tie bar BD in N. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 1200.0,
+              "unit": "N",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Take Ay = 900 N and sum moments about C on leg AC.",
+              "solution": "T_BD = (900*2.00)/1.50 = 1200.0 N.",
+              "lesson_ids": [
+                "statics-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statics-9:pliers-mechanical-advantage",
+      "type": "numeric",
+      "prompt": "Hand pliers apply opposing perpendicular grip forces of 80.0 N on each handle at 0.180 m from the central pivot pin. The flat jaws clamp a synthetic block at 0.030 m from the pivot pin. Calculate the clamping force exerted on the block in N. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 479.99999999999994,
+        "unit": "N",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Isolate one lever arm and sum moments about the central pivot pin.",
+        "solution": "F_jaw = 80.0*(0.180/0.030) = 480.0 N.",
+        "lesson_ids": [
+          "statics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-9:a-frame-pin-table",
+      "type": "data_interpretation",
+      "prompt": "Using the same symmetric A-frame (pin A(0, 0), roller E(4.00, 0), hinge C(2.00, 3.00), horizontal tie BD at y = 1.50 m with T_BD = 800 N, and 1200 N downward load applied directly to pin C), evaluate the internal pin force acting on leg AC at C. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "statics-9-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "cx_mag",
+          "type": "numeric",
+          "prompt": "Magnitude of horizontal pin force |Cx| on leg AC at C in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cy_mag",
+          "type": "numeric",
+          "prompt": "Magnitude of vertical force |Cy| transferred to leg AC at C in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "c_res",
+          "type": "numeric",
+          "prompt": "Resultant pin force magnitude sqrt(Cx^2 + Cy^2) on leg AC at C in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "action_reaction",
+          "type": "single_choice",
+          "prompt": "How must the force of leg AC on pin C relate to the force of pin C on leg AC?",
+          "options": [
+            "Equal in magnitude and opposite in direction by Newton's third law.",
+            "Same magnitude and same direction on both bodies.",
+            "Zero whenever the frame is externally symmetric."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cx_mag",
+            "type": "numeric",
+            "answer": 800.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cy_mag",
+            "type": "numeric",
+            "answer": 600.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "c_res",
+            "type": "numeric",
+            "answer": 1000.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "action_reaction",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply sum Fx = 0 and sum Fy = 0 on leg AC using Ay = 600 N and T_BD = 800 N.",
+        "solution": "|Cx| = 800 N, |Cy| = 600 N, |F_C| = 1000 N.",
+        "lesson_ids": [
+          "statics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-9:frames-machines-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid principle when analyzing statically determinate frames and machines.",
+      "options": [
+        "Frames and machines contain at least one multi-force member subject to bending and shear, not pure axial loading.",
+        "When dismembering an internal pin shared by two members, the unknown force components (Cx, Cy) must be drawn with opposite senses on the two members.",
+        "If an external load is applied directly on an internal hinge pin, it is easiest to assign that load to the pin itself or consistently to one chosen member.",
+        "Every member of a rigid frame must be a two-force member."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statics-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish trusses from multi-force frames/machines.",
+        "solution": "Statements 0, 1, and 2 hold; frames/machines include multi-force members.",
+        "lesson_ids": [
+          "statics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-9:machine-vs-frame",
+      "type": "single_choice",
+      "prompt": "What distinguishes a machine from a stationary frame in rigid-body statics?",
+      "options": [
+        "A machine contains moving parts designed to transmit and amplify input forces to an output load, whereas a frame is rigidly supported to remain stationary.",
+        "A machine violates Newton's third law at internal pins.",
+        "A frame has no multi-force members.",
+        "Machines cannot be analyzed using free-body diagrams."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare stationary structural frames with force-multiplying mechanisms.",
+        "solution": "Both use dismemberment and equilibrium equations, but machines convert input force into amplified output force.",
+        "lesson_ids": [
+          "statics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-9:compound-pin-rule",
+      "type": "single_choice",
+      "prompt": "In a pair of tongs where a 100 N grip force acts at radius r_in = 200 mm and the jaws act at r_out = 50 mm, what is the ideal mechanical advantage (F_out / F_in)?",
+      "options": [
+        "4.0",
+        "0.25",
+        "2.0",
+        "10.0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Take the lever-arm ratio r_in / r_out.",
+        "solution": "MA = 200 mm / 50 mm = 4.0.",
+        "lesson_ids": [
+          "statics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-10:beam-max-moment",
+      "type": "numeric",
+      "prompt": "A simply supported 8.00 m beam (pin A at x = 0, roller B at x = 8.00 m) carries a downward uniform distributed load w = 6.00 kN/m across the entire span and a downward point load P = 12.0 kN at x = 2.00 m. Calculate the maximum positive bending moment M_max in kN*m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 60.75,
+        "unit": "kN*m",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Find Ay = 33.0 kN, locate where shear V(x) crosses zero, and integrate V(x) to that peak.",
+        "solution": "M_max = 54.0 + 0.5*(9.0)*(1.50) = 60.75 kN*m.",
+        "lesson_ids": [
+          "statics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "bm-02",
+            "prompt": "On the same 8.00 m simply supported span, w = 8.00 kN/m acts across the full span with P = 16.0 kN downward at x = 2.00 m. Calculate M_max in kN*m. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 81.0,
+              "unit": "kN*m",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Compute Ay = 44.0 kN, locate V(x) = 0 at x = 3.50 m, and integrate the shear diagram.",
+              "solution": "M_max = 72.0 + 0.5*(12.0)*(1.50) = 81.00 kN*m.",
+              "lesson_ids": [
+                "statics-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statics-10:cantilever-triangular-moment",
+      "type": "numeric",
+      "prompt": "A 5.00 m cantilever beam is fixed at the wall (x = 0) and free at x = 5.00 m. It carries a downward distributed load rising linearly from w(0) = 0 at the wall to w(5) = 12.0 kN/m at the free tip. Calculate the magnitude of the internal bending moment at the wall in kN*m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 100.0,
+        "unit": "kN*m",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Find total triangular load (0.5*w0*L) and multiply by its centroid distance (2L/3) from the wall.",
+        "solution": "|M_wall| = 100.0 kN*m.",
+        "lesson_ids": [
+          "statics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-10:shear-moment-audit-table",
+      "type": "data_interpretation",
+      "prompt": "Inspect the same 8.00 m beam (pin A at x = 0, roller B at x = 8.00 m, downward UDL w = 6.00 kN/m, downward point load P = 12.0 kN at x = 2.00 m; Ay = 33.0 kN, By = 27.0 kN). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "statics-10-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "v_2_left",
+          "type": "numeric",
+          "prompt": "Internal shear force V(2.00-) immediately left of P in kN.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "v_2_right",
+          "type": "numeric",
+          "prompt": "Internal shear force V(2.00+) immediately right of P in kN.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "x_zero_v",
+          "type": "numeric",
+          "prompt": "Coordinate x where shear V(x) = 0 in m.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "couple_jump",
+          "type": "single_choice",
+          "prompt": "If an external clockwise couple M0 acted at x = 5.00 m, what jump would appear in M(x)?",
+          "options": [
+            "M(x) jumps upward by +M0 at x = 5.00 m under the standard sagging-positive sign convention.",
+            "V(x) jumps downward by M0 while M(x) stays continuous.",
+            "Both V(x) and M(x) remain continuous across a concentrated couple."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "v_2_left",
+            "type": "numeric",
+            "answer": 21.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "v_2_right",
+            "type": "numeric",
+            "answer": 9.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "x_zero_v",
+            "type": "numeric",
+            "answer": 3.5,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "couple_jump",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use dV/dx = -w and delta V = -P across a downward point load.",
+        "solution": "V(2-) = 21 kN, V(2+) = 9 kN, x = 3.50 m; clockwise couple jumps M upward by +M0.",
+        "lesson_ids": [
+          "statics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-10:differential-relations-select",
+      "type": "multiple_select",
+      "prompt": "Select every exact differential and integral relation for beams carrying downward distributed load w(x).",
+      "options": [
+        "dV/dx = -w(x) along any unloaded-by-point-force segment.",
+        "dM/dx = V(x) away from concentrated external couples.",
+        "Change in bending moment delta M between x1 and x2 equals the area under the shear diagram V(x) dx.",
+        "Maximum bending moment can occur only where V(x) reaches its maximum magnitude."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statics-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember dM/dx = V(x) implies stationary extrema where V(x) = 0 or jumps sign.",
+        "solution": "Statements 0, 1, and 2 hold.",
+        "lesson_ids": [
+          "statics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-10:internal-sign-convention",
+      "type": "single_choice",
+      "prompt": "Under the standard beam sign convention, what defines a positive internal bending moment M > 0?",
+      "options": [
+        "Bending that bends the beam concave upward (compression on top fibers, tension on bottom fibers).",
+        "Bending that produces tension on top fibers everywhere.",
+        "Any clockwise couple acting on the right face of a left cut segment.",
+        "Pure axial tension without curvature."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Think sagging curvature.",
+        "solution": "Positive bending moment produces sagging (concave upward) curvature.",
+        "lesson_ids": [
+          "statics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-10:shear-jump-rule",
+      "type": "single_choice",
+      "prompt": "Moving left to right across a beam, what happens to the shear diagram V(x) at an upward concentrated support reaction R = +45 kN?",
+      "options": [
+        "V(x) jumps upward by +45 kN.",
+        "V(x) jumps downward by -45 kN.",
+        "M(x) jumps upward by +45 kN*m.",
+        "V(x) slope jumps by +45 kN/m."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Balance vertical forces on a small slice around the support.",
+        "solution": "An upward force pushes V(x) upward by +R left to right.",
+        "lesson_ids": [
+          "statics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-11:slip-vs-tip-threshold",
+      "type": "numeric",
+      "prompt": "A uniform 500 N rectangular cabinet (width 0.80 m, center of gravity 0.40 m from either edge) rests on a flat floor with static friction coefficient mu_s = 0.35. A horizontal push P is applied at height h = 1.25 m above the floor. Calculate the minimum push force P in N required to initiate motion (either slipping or tipping). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 160.0,
+        "unit": "N",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute both P_slip = mu_s * W and P_tip = W * (b/2) / h, and take the smaller threshold.",
+        "solution": "P_slip = 175 N; P_tip = 160 N -> tipping governs at 160.0 N.",
+        "lesson_ids": [
+          "statics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "fric-02",
+            "prompt": "If the horizontal push P on the same 500 N, 0.80 m-wide cabinet (mu_s = 0.35) is lowered to height h = 0.80 m, calculate the minimum push force P in N required to initiate motion. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 175.0,
+              "unit": "N",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Compare P_slip = 175 N against P_tip = 500*0.40/0.80 = 250 N.",
+              "solution": "P_slip = 175 N < P_tip = 250 N -> slipping governs at 175.0 N.",
+              "lesson_ids": [
+                "statics-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statics-11:capstan-belt-tension",
+      "type": "numeric",
+      "prompt": "A flat synthetic belt wraps 270 deg (1.50 * pi rad) around a fixed cylindrical capstan drum with static friction coefficient mu_s = 0.28. If the slack-side tension is T1 = 200 N, calculate the tight-side tension T2 at impending slip in N. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 748.2867656603615,
+        "unit": "N",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Apply the Euler-Eytelwein belt friction formula T2 = T1 * exp(mu_s * beta) with beta in radians.",
+        "solution": "T2 = 748.29 N.",
+        "lesson_ids": [
+          "statics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-11:wedge-belt-table",
+      "type": "data_interpretation",
+      "prompt": "A 1000 N block restrained by a smooth (frictionless) vertical guide wall is lifted by driving a massless 10.0-deg wedge along a horizontal floor. Static friction is mu_s = 0.22 on both the inclined wedge-block interface and the horizontal floor (friction angle phi_s = atan(0.22)). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "statics-11-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "phi_deg",
+          "type": "numeric",
+          "prompt": "Static friction angle phi_s = atan(0.22) in degrees.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_drive",
+          "type": "numeric",
+          "prompt": "Horizontal force P_drive required to drive the wedge inward and lift the block in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_retract",
+          "type": "numeric",
+          "prompt": "Horizontal pull force P_retract required to pull the self-locked wedge back out in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "self_lock",
+          "type": "single_choice",
+          "prompt": "Why does this wedge remain self-locked when P_drive is removed?",
+          "options": [
+            "Because theta = 10.0 deg < 2*phi_s = 24.8 deg, positive outward pull P_retract is needed to retract it.",
+            "Because the vertical guide wall has friction mu_s = 0.22.",
+            "Because tan(10 deg) exceeds 0.22."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "phi_deg",
+            "type": "numeric",
+            "answer": 12.407418527400745,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_drive",
+            "type": "numeric",
+            "answer": 632.3217391232806,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_retract",
+            "type": "numeric",
+            "answer": 262.04212392133843,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "self_lock",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply P_drive = W*[tan(theta + phi_s) + mu_s] and P_retract = W*[tan(phi_s - theta) + mu_s].",
+        "solution": "phi_s = 12.41 deg, P_drive = 632.32 N, P_retract = 262.04 N.",
+        "lesson_ids": [
+          "statics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-11:coulomb-friction-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate principle of Coulomb dry friction.",
+      "options": [
+        "In static equilibrium without impending slip, friction f satisfies |f| <= mu_s * N and must be solved from equilibrium, not set equal to mu_s * N.",
+        "Kinetic friction f_k = mu_k * N opposes relative sliding velocity and typically has mu_k < mu_s.",
+        "In capstan belt friction, T2 / T1 grows exponentially with the wrap angle beta in radians, independent of drum radius.",
+        "Tipping of a rigid block occurs when the normal force resultant shifts beyond the edge of the base, requiring N to act at the pivot corner with f = mu_s * N always."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statics-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Pure tipping without slip leaves friction at the corner below mu_s * N.",
+        "solution": "Statements 0, 1, and 2 hold.",
+        "lesson_ids": [
+          "statics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-11:self-locking-wedge",
+      "type": "single_choice",
+      "prompt": "Under what angle relation does a symmetric or single-faced wedge self-lock (remain in place when the driving force is removed)?",
+      "options": [
+        "The wedge angle theta is smaller than 2*phi_s (where phi_s = atan(mu_s)), so friction forces hold the wedge against backward ejection.",
+        "The wedge angle theta exceeds 45 degrees regardless of friction.",
+        "Normal force on the incline becomes zero.",
+        "Static friction coefficient mu_s is less than 0.01."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check sign reversal of friction when pull-out impends.",
+        "solution": "When theta <= 2*phi_s, retraction requires positive pull.",
+        "lesson_ids": [
+          "statics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-11:wrap-angle-units",
+      "type": "single_choice",
+      "prompt": "When applying T2 = T1 * exp(mu_s * beta) to a belt making two full turns around a bollard, what value must be substituted for beta?",
+      "options": [
+        "4*pi radians (12.566 rad)",
+        "720",
+        "2*pi radians",
+        "360"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "1 full turn = 2*pi rad.",
+        "solution": "2 turns = 4*pi rad.",
+        "lesson_ids": [
+          "statics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-12:t-section-centroid",
+      "type": "numeric",
+      "prompt": "A symmetric T-shaped cross section consists of a vertical web (20.0 mm wide by 100.0 mm tall, base at y = 0) topped by a horizontal flange (120.0 mm wide by 20.0 mm tall, spanning y = 100.0 to 120.0 mm). Calculate the centroid height y_bar above the base in mm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 82.72727272727273,
+        "unit": "mm",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute y_bar = (A1*y1 + A2*y2) / (A1 + A2).",
+        "solution": "y_bar = 364,000 / 4400 = 82.727 mm.",
+        "lesson_ids": [
+          "statics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "cent-02",
+            "prompt": "If the top horizontal flange is widened to 160.0 mm (20.0 mm tall, spanning y = 100.0 to 120.0 mm) over the same 20.0 mm by 100.0 mm web, calculate y_bar above the base in mm. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 86.92307692307692,
+              "unit": "mm",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Update A2 = 3200 mm^2 at y2 = 110 mm.",
+              "solution": "y_bar = 452,000 / 5200 = 86.923 mm.",
+              "lesson_ids": [
+                "statics-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statics-12:pappus-torus-volume",
+      "type": "numeric",
+      "prompt": "A circular cross section of radius r = 0.200 m has its centroid at radial distance R = 0.500 m from a non-intersecting coplanar axis. Using the Pappus-Guldinus theorem, calculate the volume generated by a full 2*pi revolution in m^3. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.39478417604357435,
+        "unit": "m^3",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 3
+        }
+      },
+      "feedback": {
+        "hint": "Multiply area pi*r^2 by centroid path circumference 2*pi*R.",
+        "solution": "V = 0.3948 m^3.",
+        "lesson_ids": [
+          "statics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-12:hydrostatic-gate-table",
+      "type": "data_interpretation",
+      "prompt": "A vertical rectangular sluice gate (width b = 2.00 m, height h = 3.00 m) holds freshwater (rho = 1000 kg/m^3, g = 9.81 m/s^2) whose free surface sits flush with the top edge of the gate (y = 0 at surface, y = 3.00 m at bottom hinge). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "statics-12-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "f_res_kn",
+          "type": "numeric",
+          "prompt": "Total hydrostatic force F_R on the gate in kN.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "y_cp_m",
+          "type": "numeric",
+          "prompt": "Depth of the center of pressure y_cp below the water surface in m.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "hinge_moment_knm",
+          "type": "numeric",
+          "prompt": "Hydrostatic moment about the top edge (y = 0) in kN*m.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pressure_shape",
+          "type": "single_choice",
+          "prompt": "Why does the center of pressure lie below the geometric centroid (1.50 m)?",
+          "options": [
+            "Linearly increasing hydrostatic pressure p = rho*g*y forms a triangular pressure prism whose centroid lies at 2h/3.",
+            "Water density doubles near the bottom hinge.",
+            "Atmospheric pressure acts only on the lower half of the gate."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "f_res_kn",
+            "type": "numeric",
+            "answer": 88.29,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "y_cp_m",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "hinge_moment_knm",
+            "type": "numeric",
+            "answer": 176.58,
+            "unit": "",
+            "tolerance": 0.4,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pressure_shape",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute F_R = (rho*g*h/2)*(b*h) at y_cp = 2h/3.",
+        "solution": "F_R = 88.290 kN at y_cp = 2.00 m.",
+        "lesson_ids": [
+          "statics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-12:centroids-pappus-select",
+      "type": "multiple_select",
+      "prompt": "Select every true statement about centroids, centers of gravity, and Pappus-Guldinus theorems.",
+      "options": [
+        "For a homogeneous body of uniform density and constant gravity, the center of mass and geometric centroid coincide.",
+        "Composite cutouts (holes) are treated as negative area or negative volume contributions in centroid summation.",
+        "Pappus-Guldinus theorems require that the generating curve or area does not cross the axis of revolution.",
+        "The first moment integral integral(y dA) about the centroidal x-axis is always positive."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statics-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "The first moment of area about any centroidal axis is zero.",
+        "solution": "Statements 0, 1, and 2 hold.",
+        "lesson_ids": [
+          "statics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-12:parabolic-spandrel-centroid",
+      "type": "single_choice",
+      "prompt": "What is the centroid x_bar of the parabolic area bounded by y = h*(x/b)^2, y = 0, and x = b (a spandrel of area A = b*h/3)?",
+      "options": [
+        "x_bar = (3/4)*b",
+        "x_bar = (2/3)*b",
+        "x_bar = (1/2)*b",
+        "x_bar = (3/5)*b"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Integrate x*y dx / integral(y dx).",
+        "solution": "x_bar = (b^4/4)/(b^3/3) = (3/4)*b.",
+        "lesson_ids": [
+          "statics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-12:pappus-surface-area",
+      "type": "single_choice",
+      "prompt": "A straight line segment of length L = 0.50 m lies parallel to the y-axis at radius x_bar = 0.20 m. Revolving it 2*pi radians about the y-axis generates a cylinder of what surface area?",
+      "options": [
+        "0.20*pi m^2 (approx 0.6283 m^2)",
+        "0.10*pi m^2",
+        "0.04*pi m^2",
+        "0.40*pi m^2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Use A = theta * x_bar * L.",
+        "solution": "A = 2*pi * 0.20 * 0.50 = 0.20*pi m^2.",
+        "lesson_ids": [
+          "statics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-13:st02-diagonal-force",
+      "type": "numeric",
+      "prompt": "From labs/equilibrium-friction-traces.csv, evaluate trace ST02 (Synthetic-Rig-A2): truss_span_m = 8.00 m, truss_height_m = 4.00 m, applied_midspan_load_kn = 64.00 kN. Recompute the predicted end-diagonal axial force F_diag = P / (2 * sin(theta)) in kN. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 45.254833995939045,
+        "unit": "kN",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute sin(theta) = h / sqrt((L/2)^2 + h^2), then F_diag = P / (2*sin(theta)).",
+        "solution": "F_diag = 45.2548 kN.",
+        "lesson_ids": [
+          "statics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "st03-diag",
+            "prompt": "From labs/equilibrium-friction-traces.csv, evaluate trace ST03 (Synthetic-Rig-A3): truss_span_m = 8.00 m, truss_height_m = 2.40 m, applied_midspan_load_kn = 72.00 kN. Recompute F_diag in kN. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 69.97142273814362,
+              "unit": "kN",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Compute sin(theta) = 2.40 / sqrt(4.00^2 + 2.40^2) and divide P/2 by sin(theta).",
+              "solution": "F_diag = 69.9714 kN.",
+              "lesson_ids": [
+                "statics-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statics-13:st06-capstan-t2",
+      "type": "numeric",
+      "prompt": "From labs/equilibrium-friction-traces.csv, evaluate trace ST06 (Synthetic-Rig-B3): capstan_t1_kn = 4.00 kN, capstan_mu_s = 0.350, capstan_wrap_rad = 3.926991 rad (1.25*pi). Recompute the predicted tight-side impending slip tension T2 in kN. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 15.811558308787559,
+        "unit": "kN",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate T2 = T1 * exp(mu_s * beta).",
+        "solution": "T2 = 15.8116 kN.",
+        "lesson_ids": [
+          "statics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile traces ST03, ST04, and ST05 in labs/equilibrium-friction-traces.csv against the governing statics models. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "statics-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "st03_mmax",
+          "type": "numeric",
+          "prompt": "Predicted beam peak bending moment M_max = w0 * L_b^2 / 8 for ST03 in kN*m.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "st04_t2_pred",
+          "type": "numeric",
+          "prompt": "Predicted capstan tight-side tension T2_pred = T1*exp(mu_s*beta) for ST04 in kN.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "st04_ratio",
+          "type": "numeric",
+          "prompt": "Ratio of measured_t2_kn to predicted T2_pred for ST04 (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "st04_diag",
+          "type": "single_choice",
+          "prompt": "What physical hypothesis best explains the ST04 capstan discrepancy?",
+          "options": [
+            "Degraded or contaminated friction interface reducing effective mu_s well below 0.250 (premature slip at 60% of predicted T2).",
+            "Wrap angle beta was accidentally doubled in the experiment.",
+            "Missing data should be replaced by zero tension."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "st03_mmax",
+            "type": "numeric",
+            "answer": 31.5,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "st04_t2_pred",
+            "type": "numeric",
+            "answer": 6.5798407220450175,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "st04_ratio",
+            "type": "numeric",
+            "answer": 0.599999326240984,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "st04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare measured_t2_kn in ST04 (3.9479 kN) against T1*exp(mu_s*beta).",
+        "solution": "ST03 M_max = 31.50 kN*m; ST04 T2_pred = 6.5798 kN.",
+        "lesson_ids": [
+          "statics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-13:lab-provenance-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate data-provenance and modeling rule for labs/equilibrium-friction-traces.csv.",
+      "options": [
+        "Records ST01-ST03 belong to truss-sweep with identical capstan and span parameters, so they are correlated sweep points rather than independent statistical replicates.",
+        "Records ST04-ST06 belong to friction-sweep with identical truss and beam parameters, so beam moments across ST04-ST06 cannot be treated as independent observations.",
+        "The blank measured_t2_kn field in ST05 indicates an unrecorded capstan channel, never zero tension.",
+        "Replacing ST05's blank entry with 0.0 kN preserves physical validity because T2 = 0 corresponds to zero friction."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statics-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Even at mu_s = 0, T2 equals T1 = 3.00 kN, never 0.",
+        "solution": "Statements 0, 1, and 2 hold.",
+        "lesson_ids": [
+          "statics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-13:st05-missing-rule",
+      "type": "single_choice",
+      "prompt": "In trace ST05 of labs/equilibrium-friction-traces.csv, measured_t2_kn is blank and evidence_status is capstan-channel-unrecorded. How should this cell be handled?",
+      "options": [
+        "Keep the channel flagged as unrecorded/missing rather than substituting zero or imputing a synthetic reading.",
+        "Substitute 0.00 kN so regression scripts execute without nulls.",
+        "Delete the valid truss and beam measurements from ST05.",
+        "Assume mu_s = 0 for ST05."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish missing telemetry from zero force.",
+        "solution": "Blank cells indicate unrecorded instrumentation channels.",
+        "lesson_ids": [
+          "statics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-13:truss-sweep-sensitivity",
+      "type": "single_choice",
+      "prompt": "Comparing ST01 (height 3.00 m, span 8.00 m) and ST03 (height 2.40 m, span 8.00 m), why does shallower truss depth amplify diagonal axial force per unit load?",
+      "options": [
+        "Decreasing sin(theta) reduces the vertical component fraction per unit axial force, requiring larger F_diag = P / (2*sin(theta)).",
+        "Shorter vertical members increase the support reaction Ay above P/2.",
+        "Shallow angles make the diagonal a zero-force member.",
+        "Capstan friction absorbs part of the midspan vertical load."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect F_diag = P / (2*sin(theta)).",
+        "solution": "Vertical support equilibrium requires F_diag*sin(theta) = P/2.",
+        "lesson_ids": [
+          "statics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-14:parallel-axis-t-ix",
+      "type": "numeric",
+      "prompt": "A T-section has a vertical web (width 2.00 cm, height 10.0 cm, y = 0 to 10.0 cm) and top horizontal flange (width 12.0 cm, height 2.00 cm, y = 10.0 to 12.0 cm), placing its centroid at y_bar = 8.2727 cm. Using the parallel-axis theorem, calculate the centroidal area moment of inertia I_x_bar in cm^4. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 567.3939393939394,
+        "unit": "cm^4",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 4
+        }
+      },
+      "feedback": {
+        "hint": "Sum (b*h^3/12 + A*d_y^2) for both the web and flange relative to y_bar.",
+        "solution": "I_x_bar = 567.39 cm^4.",
+        "lesson_ids": [
+          "statics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "moi-02",
+            "prompt": "With the flange widened to 16.0 cm (height 2.00 cm, y = 10.0 to 12.0 cm) over the same 2.00 cm by 10.0 cm web (y_bar = 8.6923 cm), calculate the centroidal I_x_bar in cm^4. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 620.4102564102564,
+              "unit": "cm^4",
+              "tolerance": 1.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 4
+              }
+            },
+            "feedback": {
+              "hint": "Update flange area to 32.0 cm^2 and centroid offset to (11.0 - 8.6923) cm.",
+              "solution": "I_x_bar = 620.41 cm^4.",
+              "lesson_ids": [
+                "statics-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statics-14:virtual-work-k-crit",
+      "type": "numeric",
+      "prompt": "A uniform rigid bar of weight W = 40.0 N and length L = 1.20 m is hinged vertically upright at its bottom pin O (theta = 0 vertical). A horizontal spring of stiffness k is attached at height h = 0.80 m above O (unstretched at theta = 0). Using d^2V/dtheta^2 > 0 at theta = 0, calculate the minimum critical spring stiffness k_crit in N/m required for stability. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 37.49999999999999,
+        "unit": "N/m",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Set V''(0) = k*h^2 - W*(L/2) = 0.",
+        "solution": "k_crit = 37.50 N/m.",
+        "lesson_ids": [
+          "statics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-14:inertia-gyration-table",
+      "type": "data_interpretation",
+      "prompt": "A rectangular hollow box section has outer width B = 10.0 cm, outer height H = 20.0 cm, and centered inner rectangular cutout b = 6.0 cm wide by h = 14.0 cm tall. Evaluate its centroidal x-axis properties. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "statics-14-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "area_cm2",
+          "type": "numeric",
+          "prompt": "Net cross-sectional area A in cm^2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ix_cm4",
+          "type": "numeric",
+          "prompt": "Net centroidal moment of inertia I_x in cm^4.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "kx_cm",
+          "type": "numeric",
+          "prompt": "Radius of gyration r_x = sqrt(I_x / A) in cm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "parallel_rule",
+          "type": "single_choice",
+          "prompt": "Can you apply I = I_1 + A*d^2 directly from an arbitrary axis 1 to another non-centroidal axis 2?",
+          "options": [
+            "No; the parallel-axis theorem holds only when one of the two parallel axes passes through the area centroid.",
+            "Yes; any two parallel axes satisfy I_2 = I_1 + A*d^2.",
+            "Only when the section is circular."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "area_cm2",
+            "type": "numeric",
+            "answer": 116.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ix_cm4",
+            "type": "numeric",
+            "answer": 5294.666666666667,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "kx_cm",
+            "type": "numeric",
+            "answer": 6.756010521078216,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "parallel_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Subtract the inner rectangle's area and b*h^3/12 from the outer rectangle.",
+        "solution": "A = 116.0 cm^2, I_x = 5294.67 cm^4, r_x = 6.756 cm.",
+        "lesson_ids": [
+          "statics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-14:inertia-virtual-work-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid statement regarding area moments of inertia and virtual work.",
+      "options": [
+        "The parallel-axis theorem I = I_bar + A*d^2 implies that the centroidal moment of inertia I_bar is the minimum among all parallel axes.",
+        "By the perpendicular-axis theorem for a planar lamina, polar moment J_O = I_x + I_y.",
+        "Conservative equilibrium requires dV/dq = 0, and local stability requires d^2V/dq^2 > 0.",
+        "The product of inertia I_xy is always strictly positive for every coordinate orientation."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statics-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "I_xy vanishes along any axis of symmetry and can be negative.",
+        "solution": "Statements 0, 1, and 2 hold.",
+        "lesson_ids": [
+          "statics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-14:product-inertia-symmetry",
+      "type": "single_choice",
+      "prompt": "If an area possesses at least one axis of geometric symmetry (say the y-axis), what is its centroidal product of inertia I_xy?",
+      "options": [
+        "Zero (making the symmetry axis and its orthogonal centroidal axis principal axes of inertia).",
+        "Equal to I_x + I_y.",
+        "Equal to A * x_bar * y_bar > 0.",
+        "Equal to (I_x - I_y)/2."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Integrate x*y dA across symmetric (+x) and (-x) pairs.",
+        "solution": "Odd cancellation across a symmetry axis makes I_xy = 0.",
+        "lesson_ids": [
+          "statics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-14:virtual-work-reactions",
+      "type": "single_choice",
+      "prompt": "Why do ideal frictionless hinge reactions and inextensible link forces vanish from the virtual work equation delta U = 0?",
+      "options": [
+        "Their virtual displacements perpendicular to constraint surfaces or along fixed-length links are zero.",
+        "Internal reactions are always numerically equal to zero.",
+        "Virtual displacements violate geometric compatibility.",
+        "Gravity cancels all constraint forces."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate F_reaction . delta r for workless ideal constraints.",
+        "solution": "Workless constraints do zero virtual work.",
+        "lesson_ids": [
+          "statics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-project-guide:rehearsal-r1-reaction",
+      "type": "numeric",
+      "prompt": "Rehearsal open practice: Using assignments/truss-frame-rig-rehearsal.csv for candidate R_RIG_1, compute the gantry end vertical support reaction R_A = (w0 * L + P) / 2 in kN. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 75.0,
+        "unit": "kN",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Substitute span_m = 8.0, udl_kn_m = 10.0, and point_load_kn = 70.0.",
+        "solution": "R_A = 75.00 kN.",
+        "lesson_ids": [
+          "statics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "r2-reaction",
+            "prompt": "Rehearsal open practice: Using assignments/truss-frame-rig-rehearsal.csv for candidate R_RIG_2, compute R_A = (w0 * L + P) / 2 in kN. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 130.0,
+              "unit": "kN",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Substitute span_m = 10.0, udl_kn_m = 14.0, and point_load_kn = 120.0.",
+              "solution": "R_A = 130.00 kN.",
+              "lesson_ids": [
+                "statics-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statics-project-guide:rehearsal-r1-moment",
+      "type": "numeric",
+      "prompt": "Rehearsal open practice: For candidate R_RIG_1 in assignments/truss-frame-rig-rehearsal.csv, compute the peak midspan bending moment M_max = w0*L^2/8 + P*L/4 in kN*m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 220.0,
+        "unit": "kN*m",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Combine UDL midspan moment w0*L^2/8 with point-load midspan moment P*L/4.",
+        "solution": "M_max = 220.00 kN*m.",
+        "lesson_ids": [
+          "statics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Rehearsal open practice: Complete the five-metric screening audit across R_RIG_1 and R_RIG_2 from assignments/truss-frame-rig-rehearsal.csv (thresholds: R_A <= 120 kN, M_max <= 260 kN*m, F_brace <= 110 kN, eta_slip <= 0.850, SF_OT >= 1.500). Enter numeric responses as bare numbers.",
+      "points": 5,
+      "objective_ids": [
+        "statics-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_fbrace",
+          "type": "numeric",
+          "prompt": "R_RIG_1 inclined brace axial force F_brace = V_b / sin(theta) in kN.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_eta",
+          "type": "numeric",
+          "prompt": "R_RIG_1 friction-brake slip utilization eta_slip = F_d / (mu_s * N_s).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_sf",
+          "type": "numeric",
+          "prompt": "R_RIG_2 overturning stability factor SF_OT = (W_g * b) / (F_o * h_o).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_eta",
+          "type": "numeric",
+          "prompt": "R_RIG_2 friction-brake slip utilization eta_slip.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate satisfies all five synthetic screening inequalities?",
+          "options": [
+            "R_RIG_1 passes all five checks; R_RIG_2 fails all five checks.",
+            "R_RIG_2 passes all five checks; R_RIG_1 fails eta_slip.",
+            "Both R_RIG_1 and R_RIG_2 pass all five checks."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_fbrace",
+            "type": "numeric",
+            "answer": 84.8528137423857,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_eta",
+            "type": "numeric",
+            "answer": 0.75,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_sf",
+            "type": "numeric",
+            "answer": 1.12,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_eta",
+            "type": "numeric",
+            "answer": 0.95,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate F_brace, eta_slip, and SF_OT carefully for both rows.",
+        "solution": "R_RIG_1 passes all five; R_RIG_2 fails all five.",
+        "lesson_ids": [
+          "statics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every simplifying idealization embedded in the five algebraic screening equations of the Gantry-Truss & Friction-Brake Rig project.",
+      "options": [
+        "The gantry beam is treated as simply supported without support settlement or rotational frame stiffness.",
+        "Friction-brake slip assumes uniform dry Coulomb coefficient mu_s without dynamic vibration or thermal fade.",
+        "Overturning check assumes a rigid foundation toe without soil bearing deformation or uplift flex.",
+        "Passing all five inequalities automatically satisfies PE structural certification and municipal building-code approval."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statics-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Algebraic screening provides no PE certification or construction approval.",
+        "solution": "Statements 0, 1, and 2 hold.",
+        "lesson_ids": [
+          "statics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-project-guide:rehearsal-r2-fbrace",
+      "type": "single_choice",
+      "prompt": "For rehearsal candidate R_RIG_2 (truss_angle_deg = 30.0 deg, brace_vertical_kn = 75.0 kN), what is the inclined brace axial force F_brace?",
+      "options": [
+        "150.0 kN (exceeding the 110.0 kN threshold)",
+        "37.5 kN",
+        "86.6 kN",
+        "75.0 kN"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Divide 75.0 kN by sin(30 deg).",
+        "solution": "F_brace = 75.0 / 0.50 = 150.0 kN.",
+        "lesson_ids": [
+          "statics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-project-guide:project-scope-boundary",
+      "type": "single_choice",
+      "prompt": "Which statement accurately states the engineering and legal scope boundary of the Gantry-Truss & Friction-Brake Rig project?",
+      "options": [
+        "It is an unreviewed, formative-only synthetic equilibrium exercise that provides no PE structural certification, building-code compliance, or construction approval.",
+        "Candidates passing all five thresholds are pre-approved for commercial crane fabrication.",
+        "The five equations replace ASME/AISC/ACI structural design codes and finite-element stress checks.",
+        "Static equilibrium alone predicts elastic beam deflection and fatigue life."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check the course limitations and scope-boundary disclosures.",
+        "solution": "Equilibrium screening is strictly educational.",
+        "lesson_ids": [
+          "statics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-15:synth-pin-resultant",
+      "type": "numeric",
+      "prompt": "A 6.00 m rigid boom is pinned at A(0, 0) and inclined along a 4-horizontal to 3-vertical slope to tip B(4.80, 3.60) m, where a 2400 N downward load hangs. A horizontal tie cable attaches at C(3.20, 2.40) m and pulls horizontally left to a wall anchor at D(0, 2.40) m. Calculate the resultant pin reaction magnitude |R_A| at A in N. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5366.563145999496,
+        "unit": "N",
+        "tolerance": 2.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Sum moments about A to find T_CD = 4800 N, then compute sqrt(Ax^2 + Ay^2).",
+        "solution": "|R_A| = 5366.56 N.",
+        "lesson_ids": [
+          "statics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "synth-02",
+            "prompt": "With the tip load increased to 3000 N on the same 6.00 m boom and horizontal cable geometry, calculate |R_A| at pin A in N. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 6708.203932499369,
+              "unit": "N",
+              "tolerance": 2.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Scale T_CD = 6000 N and Ay = 3000 N proportionally.",
+              "solution": "|R_A| = 6708.20 N.",
+              "lesson_ids": [
+                "statics-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statics-15:synth-slip-factor",
+      "type": "numeric",
+      "prompt": "The horizontal cable (tension 4800 N) anchors to a concrete ballast block of weight 10,000 N resting on a flat surface with mu_s = 0.55. Calculate the dimensionless static friction safety factor SF_slip = (mu_s * N) / T_CD. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "statics-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.1458333333333333,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide 0.55 * 10,000 N by 4800 N.",
+        "solution": "SF_slip = 1.1458.",
+        "lesson_ids": [
+          "statics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-15:synth-audit-table",
+      "type": "data_interpretation",
+      "prompt": "Perform an integrated conservation and internal-action audit on the same boom (length 6.00 m, tip B(4.80, 3.60), cable at C(3.20, 2.40) carrying T = 4800 N left, tip load W = 2400 N down, pin reactions Ax = 4800 N right, Ay = 2400 N up). Resolve axial compression and bending moment just left of C (4.00 m from A) along the boom axis (cos = 0.80, sin = 0.60). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "statics-15-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "t_cable_n",
+          "type": "numeric",
+          "prompt": "Horizontal tie cable tension T_CD in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "axial_ac_n",
+          "type": "numeric",
+          "prompt": "Internal axial compressive force magnitude in boom segment AC (from Ax=4800, Ay=2400) in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "moment_c_nm",
+          "type": "numeric",
+          "prompt": "Internal bending moment magnitude at cable attachment C (due to tip load W over lever 1.60 m) in N*m.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dim_check",
+          "type": "single_choice",
+          "prompt": "Why must every term in sum M_A = 0 share dimensions [M * L^2 * T^-2]?",
+          "options": [
+            "Dimensional homogeneity requires force times lever arm (N*m) for every moment contribution.",
+            "Lever arms are dimensionless ratios.",
+            "Cross products cancel mass dimensions."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "t_cable_n",
+            "type": "numeric",
+            "answer": 4800.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "axial_ac_n",
+            "type": "numeric",
+            "answer": 5280.0,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "moment_c_nm",
+            "type": "numeric",
+            "answer": 3840.0,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dim_check",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Project (Ax, Ay) onto unit vector u_AB = (0.8, 0.6) and evaluate overhang moment 2400*(4.80 - 3.20).",
+        "solution": "T_CD = 4800 N, P_AC = 5280 N, M_C = 3840 N*m.",
+        "lesson_ids": [
+          "statics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-15:synth-limits-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid multi-subsystem equilibrium and conservation check in Engineering Statics.",
+      "options": [
+        "Checking overall system equilibrium after solving internal member pins provides an independent verification of reaction arithmetic.",
+        "Dimensional homogeneity checks catch missing lever arms or degree-vs-radian errors before numerical evaluation.",
+        "Friction safety margins must verify both sliding resistance (mu_s * N >= F_horiz) and overturning resistance (W * b >= F_horiz * h).",
+        "Rigid-body equilibrium equations alone uniquely solve axial stress and elastic deflection in statically indeterminate trusses."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statics-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Elastic constitutive laws are needed for indeterminate deformation.",
+        "solution": "Statements 0, 1, and 2 hold.",
+        "lesson_ids": [
+          "statics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-15:dimensional-check",
+      "type": "single_choice",
+      "prompt": "Which expression has inconsistent dimensions when evaluating the stability of an anchored retaining rig?",
+      "options": [
+        "SF_OT = (W_g * b) / F_o (omits overturning lever height h_o, yielding units of length m instead of dimensionless ratio)",
+        "eta_slip = F_d / (mu_s * N_s)",
+        "M_max = w0 * L^2 / 8 + P * L / 4",
+        "I_x = b * h^3 / 12 + A * d^2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check numerator [N*m] divided by denominator [N].",
+        "solution": "Omitting h_o leaves units of meters instead of a dimensionless ratio.",
+        "lesson_ids": [
+          "statics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-15:coupled-sensitivity",
+      "type": "single_choice",
+      "prompt": "In the boom-and-ballast rig, if the cable attachment C is moved halfway closer to pin A (from 4.00 m to 2.00 m along the boom), how does T_CD change?",
+      "options": [
+        "T_CD doubles from 4800 N to 9600 N, sharply reducing the ballast sliding safety factor.",
+        "T_CD halves to 2400 N.",
+        "T_CD remains 4800 N.",
+        "Tip vertical load drops by half."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect moment arm 2.40 m -> 1.20 m.",
+        "solution": "Halving the moment arm doubles T_CD.",
+        "lesson_ids": [
+          "statics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-16:discrim-c1-moment",
+      "type": "numeric",
+      "prompt": "Two symmetric load models on a 6.00 m simply supported beam both yield identical external support reactions R_A = R_B = 30.0 kN: Model C1 applies a uniform load w0 = 10.0 kN/m, while Model C2 applies a symmetric tent (triangular) load rising from 0 at both ends to w_peak = 20.0 kN/m at midspan. Calculate the midspan bending moment M_C1(3.00 m) in kN*m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 45.0,
+        "unit": "kN*m",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Apply M_max = w0 * L^2 / 8 for the uniform load C1.",
+        "solution": "M_C1 = 45.0 kN*m.",
+        "lesson_ids": [
+          "statics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ident-02",
+            "prompt": "If both symmetric load models are scaled so R_A = R_B = 36.0 kN (Model C1: uniform w0 = 12.0 kN/m; Model C2: tent peak 24.0 kN/m at midspan over the 6.00 m span), calculate M_C1(3.00 m) in kN*m. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 54.0,
+              "unit": "kN*m",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate w0 * L^2 / 8 with w0 = 12.0 kN/m.",
+              "solution": "M_C1 = 54.0 kN*m.",
+              "lesson_ids": [
+                "statics-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statics-16:discrim-delta-moment",
+      "type": "numeric",
+      "prompt": "For the same 6.00 m beam (R_A = R_B = 30.0 kN, C1 uniform 10.0 kN/m vs. C2 tent peaking at 20.0 kN/m at midspan), calculate the absolute midspan bending-moment separation |M_C2(3.00 m) - M_C1(3.00 m)| in kN*m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 15.0,
+        "unit": "kN*m",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute M_C2(3.00 m) = 30.0*3.00 - 30.0*1.00 = 60.0 kN*m, then subtract 45.0 kN*m.",
+        "solution": "|60.0 - 45.0| = 15.0 kN*m.",
+        "lesson_ids": [
+          "statics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-16:model-identifiability-table",
+      "type": "data_interpretation",
+      "prompt": "Quantify how external reaction observations fail to identify load distribution shape or non-impending friction forces in synthetic statics models. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "statics-16-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "mc2_mid",
+          "type": "numeric",
+          "prompt": "Midspan bending moment M_C2(3.00 m) for the tent load (w_peak = 20.0 kN/m on 6.00 m span) in kN*m.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pct_diff",
+          "type": "numeric",
+          "prompt": "Percent increase of M_C2 over M_C1 at midspan (%).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "f_static_max",
+          "type": "numeric",
+          "prompt": "Maximum possible static friction force (mu_s*N) for a 500 N block on a flat surface (mu_s = 0.40) pulled by F_horiz = 90 N, in N.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "probe_choice",
+          "type": "single_choice",
+          "prompt": "Which measurement breaks the degeneracy between uniform load C1 and tent load C2 when R_A and R_B are identical?",
+          "options": [
+            "An internal bending-moment (or midspan curvature/strain) observation at x = 3.00 m, which separates 60.0 kN*m from 45.0 kN*m.",
+            "Re-weighing reaction R_A at x = 0.",
+            "Multiplying R_A + R_B to verify total vertical force."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mc2_mid",
+            "type": "numeric",
+            "answer": 60.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pct_diff",
+            "type": "numeric",
+            "answer": 33.333333333333336,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "f_static_max",
+            "type": "numeric",
+            "answer": 200.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "probe_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare M_C2 = 60.0 kN*m vs M_C1 = 45.0 kN*m, and recall f_max = 200 N.",
+        "solution": "M_C2 = 60.0 kN*m (+33.33%), f_max = 200 N.",
+        "lesson_ids": [
+          "statics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-16:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about model identifiability and non-uniqueness in Engineering Statics.",
+      "options": [
+        "Two distinct symmetric load distributions with equal total force produce identical external support reactions on a simply supported beam.",
+        "Below impending slip, static friction f = F_applied is independent of mu_s, so measuring stationary equilibrium cannot identify mu_s.",
+        "In a rigid four-legged table on a flat rigid floor, individual leg normal forces are statically indeterminate without leg/floor compliance.",
+        "Static equilibrium alone determines the exact friction force between a resting block and floor even if multiple contact patches share the tangential load."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statics-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Sharing tangential friction across multiple contact patches is statically indeterminate.",
+        "solution": "Statements 0, 1, and 2 hold.",
+        "lesson_ids": [
+          "statics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-16:friction-identifiability",
+      "type": "single_choice",
+      "prompt": "A 400 N block sits stationary on a level table while a horizontal 60 N pull is applied. Can an observer determine the static friction coefficient mu_s from this stationary test alone?",
+      "options": [
+        "No; equilibrium only proves f = 60 N and bounds mu_s >= 60/400 = 0.15 without identifying mu_s.",
+        "Yes; mu_s equals exactly 60/400 = 0.15.",
+        "Yes; static friction always equals mu_s * N.",
+        "No; normal force N cannot be determined from vertical equilibrium."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Remember |f| <= mu_s * N is an inequality until slip impends.",
+        "solution": "Equilibrium only gives a lower bound mu_s >= 0.15.",
+        "lesson_ids": [
+          "statics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-16:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "Which boundary strictly separates this Engineering Statics package from licensed structural engineering practice?",
+      "options": [
+        "Equilibrium calculations and synthetic screening models here are unreviewed educational tools\u2014not PE certification, building-code compliance, or construction approval.",
+        "Completing this package qualifies a learner to stamp residential beam drawings.",
+        "Statics equations replace material yield testing and seismic building codes.",
+        "Three equilibrium equations ensure safety against buckling and fatigue."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statics-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check course limitations.",
+        "solution": "Statics establishes rigid-body equilibrium only; codes and PE licensure lie outside.",
+        "lesson_ids": [
+          "statics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}
