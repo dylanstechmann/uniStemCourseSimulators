@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "construction-engineering",
+  "cases": [
+    {
+      "id": "construction-engineering:case",
+      "prompt": "A synthetic square footing (B = 2.50 m) records a single peak edge pressure q_max = 144.0 kPa, while a 4.00 m clay stratum below reaches 50% primary consolidation at t_50 = 0.394 yr. Explain why neither observation uniquely identifies the underlying physical state (load-moment partitioning vs. drainage-path/diffusivity coupling) and propose two orthogonal measurements that break each degeneracy without claiming PE certification or field testing protocols.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "construction-engineering-15-objective-1",
+        "construction-engineering-15-objective-2",
+        "construction-engineering-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "construction-engineering-case-criterion-1",
+          "criterion": "Shows that single-edge q_max leaves vertical load P and overturning moment M = P*e confounded, and uses opposite-edge pressure q_min to decouple P and M.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "construction-engineering-case-criterion-2",
+          "criterion": "Demonstrates that t_50 constrains only the ratio H_dr^2 / c_v (4x ambiguity between single and double drainage) and identifies pore-pressure profile or boundary drainage checks.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "construction-engineering-case-criterion-3",
+          "criterion": "Keeps conclusions bounded to synthetic mathematical identifiability without PE stamps, building permits, or operational field procedures.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "construction-engineering:project-m1-flexure",
+      "prompt": "Modular facility audit milestone 1 (suggested week 13). Compute Whitney stress-block depth a, nominal flexural capacity Mn, factored moment demand Mu, and DCR_flex = Mu / (0.90 Mn) for candidates P_F1 through P_F4 in assessment-specs/modular-facility-candidates.csv (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "construction-engineering-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed stress-block depth a = As*fy / (0.85*fc*b) and nominal capacity Mn in kN*m for all four candidates without reusing rehearsal values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified which candidates satisfy the flexural threshold DCR_flex <= 0.90 and flagged P_F3 as exceeding 1.0.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I verified tension-steel yielding assumptions behind the Whitney rectangular stress block.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "construction-engineering:project-m2-bearing",
+      "prompt": "Modular facility audit milestone 2 (suggested week 13). Compute concentric footing contact pressure q_act = P_serv / B^2 and bearing safety factor FS_bear = q_ult / q_act for P_F1..P_F4, and explain why shrinking B from 2.40 m to 2.00 m causes P_F2 to fail bearing (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "construction-engineering-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I calculated q_act and FS_bear accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I explained the inverse-square B^-2 scaling that drops P_F2 to FS_bear = 2.500 below the 2.80 screening limit.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted that uniaxial eccentricity and groundwater fluctuations are neglected in the concentric screening metric.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "construction-engineering:project-m3-settlement",
+      "prompt": "Modular facility audit milestone 3 (suggested week 13). Compute 1D primary consolidation settlement Sc for P_F1..P_F4 using base-10 logarithms and check each against the 30.0 mm serviceability limit (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "construction-engineering-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I evaluated Cc*H0/(1 + e0) and log10((sigma0 + dsigma)/sigma0) using base-10 (not natural) logarithms.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I checked every candidate against Sc <= 30.0 mm and identified P_F3 as failing severely.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I explicitly noted the normally consolidated (OCR = 1) assumption in the single-branch formula.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "construction-engineering:project-m4-envelope-hydrology",
+      "prompt": "Modular facility audit milestone 4 (suggested week 14). Compute parallel-path thermal transmittance U_eff and Rational runoff utilization eta_Q for P_F1..P_F4, apply all five project limits jointly, and name every passing candidate and every rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "construction-engineering-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I evaluated U_eff = (1 - f_bridge)*U_cav + f_bridge*U_stud and Qp = C*i*A/360 for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_F1 and P_F4 as passing all five thresholds, P_F2 as failing only FS_bear = 2.500, and P_F3 as failing all five limits.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my spreadsheet formulas on the separate rehearsal pair R_MOD_1 and R_MOD_2 first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "construction-engineering:project-m5-limits-scope",
+      "prompt": "Modular facility audit milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an orthogonal diagnostic check for each without issuing construction SOPs, and separate algebraic screening from PE stamping, permitting, or field execution (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "construction-engineering-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., uniaxial concentric footing, OCR = 1 clay, parallel-path 1D conduction, uniform storm intensity).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I named non-operational physical or modeling checks that could test those assumptions.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I kept synthetic candidate screening strictly separate from PE certification, municipal code permits, OSHA compliance, or field execution.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}
