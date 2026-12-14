@@ -8,7 +8,7 @@ A single scalar measurement on a power bus often admits multiple physically dist
 
 Consider two canonical degeneracies in facility power systems:
 1. **Voltage-drop ($R\text{--}X$ vs. $P\text{--}Q$) degeneracy:** Under the linearized voltage-drop law $\Delta V / V_{\text{LL}} \approx (PR + QX)/V_{\text{LL}}^2$, measuring only terminal voltage sag $\Delta V$ at a single operating point $(P, Q)$ leaves resistance $R$ and reactance $X$ confounded along a straight line $P R + Q X = \text{const}$. Two feeders with identical voltage drop—one high-$R$/low-$X$ (undersized cable) and one low-$R$/high-$X$ (long inductive tie)—exhibit markedly different $I^2 R$ ohmic losses ($P_{\text{loss}} \propto R$) and respond differently to shunt capacitor compensation ($Q \to 0$).
-2. **True power-factor ($	ext{DPF}$ vs. $\text{THD}_I$) degeneracy:** Because $\text{PF}_{\text{true}} = \text{DPF} / \sqrt{1 + \text{THD}_I^2}$, a single meter reading $\text{PF}_{\text{true}} = 0.850$ cannot distinguish a linear inductive motor load ($\text{DPF} = 0.850, \text{THD}_I = 0$) from a near-unity rectifier load ($\text{DPF} = 0.980, \text{THD}_I = 57.4\%$). Adding shunt capacitors helps the first case and worsens harmonic resonance in the second.
+2. **True power-factor ($\text{DPF}$ vs. $\text{THD}_I$) degeneracy:** Because $\text{PF}_{\text{true}} = \text{DPF} / \sqrt{1 + \text{THD}_I^2}$, a single meter reading $\text{PF}_{\text{true}} = 0.850$ cannot distinguish a linear inductive motor load ($\text{DPF} = 0.850, \text{THD}_I = 0$) from a near-unity rectifier load ($\text{DPF} = 0.980, \text{THD}_I = 57.4\%$). Adding shunt capacitors helps the first case and worsens harmonic resonance in the second.
 
 ## 2. Orthogonal Perturbations That Break Model Degeneracy
 

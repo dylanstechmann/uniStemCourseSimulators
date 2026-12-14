@@ -477,7 +477,8 @@ def test_analytical_chemistry_choice_and_structured_items_grade():
             assert not grade(item, AttemptRequest(response=bad)).correct, qid
         elif item["type"] == "multiple_select":
             ans = [int(i) for i in item["solution_spec"]["answer"]]
-            wrong = [i for i in range(len(item["options"])) if i not in ans] or [ans[0]]
+            assert 1 <= len(ans) < len(item["options"]), qid
+            wrong = [i for i in range(len(item["options"])) if i not in ans]
             assert grade(item, AttemptRequest(response=ans)).correct, qid
             assert not grade(item, AttemptRequest(response=wrong)).correct, qid
         elif item["type"] == "structured":

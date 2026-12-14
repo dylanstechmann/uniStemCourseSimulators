@@ -514,6 +514,33 @@ def test_thermodynamics_structured_item_grades():
     assert not grade(item, AttemptRequest(response={"missing_physics": "1", "non_operational": "0"})).correct
 
 
+def test_thermodynamics_choice_items_and_completeness():
+    assert set(expected_numeric_map()) == {
+        qid for qid, item in BANK.items() if item["type"] == "numeric"
+    }
+    assert set(expected_variant_map()) == {
+        (qid, v["id"])
+        for qid, item in BANK.items()
+        if item["type"] == "numeric"
+        for v in item.get("randomization", {}).get("variants", [])
+    }
+    assert set(expected_di_map()) == {
+        qid for qid, item in BANK.items() if item["type"] == "data_interpretation"
+    }
+    for qid, item in BANK.items():
+        if item["type"] == "single_choice":
+            ans = item["solution_spec"]["answer"]
+            assert grade(item, AttemptRequest(response=ans)).correct, qid
+            wrong = (ans + 1) % len(item["options"])
+            assert not grade(item, AttemptRequest(response=wrong)).correct, qid
+        elif item["type"] == "multiple_select":
+            ans = item["solution_spec"]["answer"]
+            assert 1 <= len(ans) < len(item["options"]), qid
+            assert grade(item, AttemptRequest(response=ans)).correct, qid
+            wrong = [i for i in range(len(item["options"])) if i not in ans]
+            assert not grade(item, AttemptRequest(response=wrong)).correct, qid
+
+
 def test_thermodynamics_csv_traces_rehearsal_and_project_candidates():
     traces = load_csv("labs/cycle-exergy-traces.csv")
     assert len(traces) == 6

@@ -18,7 +18,7 @@ High-quality crystalline cells typically achieve $\text{FF} \approx 0.75\text{â€
 
 ## 2. ThÃ©venin Battery Equivalent, Discharge Efficiency, and C-Rate Bounds
 
-For energy-budget and steady-state microgrid sizing, an electrochemical battery pack at a given state of charge ($	ext{SoC}$) is modeled by an open-circuit voltage source $V_{\text{oc}}(\text{SoC})$ in series with lumped internal resistance $R_{\text{int}}$ (combining ohmic electrolyte/tab resistance and linearized polarization):
+For energy-budget and steady-state microgrid sizing, an electrochemical battery pack at a given state of charge ($\text{SoC}$) is modeled by an open-circuit voltage source $V_{\text{oc}}(\text{SoC})$ in series with lumped internal resistance $R_{\text{int}}$ (combining ohmic electrolyte/tab resistance and linearized polarization):
 
 $$V_t = V_{\text{oc}} - I R_{\text{int}} \quad (\text{discharge } I > 0), \qquad V_t = V_{\text{oc}} + |I| R_{\text{int}} \quad (\text{charge}).$$
 
@@ -26,7 +26,7 @@ Instantaneous electrochemical-to-terminal **discharge efficiency** is the ratio 
 
 $$\eta_{\text{dis}} = \frac{V_t}{V_{\text{oc}}} = 1 - \frac{I R_{\text{int}}}{V_{\text{oc}}}, \qquad P_{\text{loss,int}} = I^2 R_{\text{int}}.$$
 
-Because internal joule heating scales quadratically with current, high-rate operation degrades both efficiency and usable capacity. Current rate is normalized by nameplate capacity $Q_{\text{nom}}$ (in $\text{Ah}$) as **C-rate**: $C_{\text{rate}} = I / Q_{\text{nom}}$ in $\text{h}^{-1}$ (so $0.5\text{C}$ discharges nominal capacity in $2.0\text{ h}$). Bounding depth-of-discharge ($	ext{DoD}$) below $100\%$ (e.g., $\text{DoD}_{\max} = 0.80$) limits electrode strain and lithium plating, trading usable energy per cycle ($E_{\text{usable}} = E_{\text{nom}} \cdot \text{DoD}_{\max} \cdot \eta_{\text{dis}}$) for extended cycle life.
+Because internal joule heating scales quadratically with current, high-rate operation degrades both efficiency and usable capacity. Current rate is normalized by nameplate capacity $Q_{\text{nom}}$ (in $\text{Ah}$) as **C-rate**: $C_{\text{rate}} = I / Q_{\text{nom}}$ in $\text{h}^{-1}$ (so $0.5\text{C}$ discharges nominal capacity in $2.0\text{ h}$). Bounding depth-of-discharge ($\text{DoD}$) below $100\%$ (e.g., $\text{DoD}_{\max} = 0.80$) limits electrode strain and lithium plating, trading usable energy per cycle ($E_{\text{usable}} = E_{\text{nom}} \cdot \text{DoD}_{\max} \cdot \eta_{\text{dis}}$) for extended cycle life.
 
 ## 3. Worked Example: PV Derating and Storage Discharge (`SynthPVBatt-8`)
 

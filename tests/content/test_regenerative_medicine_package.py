@@ -422,10 +422,12 @@ def test_regenerative_medicine_choice_items_grade():
         if item["type"] in {"single_choice", "multiple_select"}:
             ans = item["solution_spec"]["answer"]
             assert grade(item, AttemptRequest(response=ans)).correct, item["id"]
+            if item["type"] == "multiple_select":
+                assert 1 <= len(ans) < len(item["options"]), item["id"]
             wrong = (
                 (ans + 1) % len(item["options"])
                 if item["type"] == "single_choice"
-                else ([i for i in range(len(item["options"])) if i not in ans][:1] or ans[:-1])
+                else [i for i in range(len(item["options"])) if i not in ans][:1]
             )
             assert not grade(item, AttemptRequest(response=wrong)).correct, item["id"]
 

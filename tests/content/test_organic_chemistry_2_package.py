@@ -422,6 +422,22 @@ def test_organic_chemistry_2_data_interpretation_items_recompute_and_grade(
     first_fid = next(iter(response))
     bad = "1" if response[first_fid] == "0" else "9.99e8"
     assert not grade(item, AttemptRequest(response={**response, first_fid: bad})).correct
+    if qid == "organic-chemistry-2-4:hammett-extract-di":
+        assert "m-chlorobenzene" not in item["prompt"].lower()
+        k_val = float(expected_fields["k_pno2"])
+        assert not grade(item, AttemptRequest(response={**response, "k_pno2": f"{k_val * 0.5:.12g}"})).correct
+        assert not grade(item, AttemptRequest(response={**response, "k_pno2": f"{k_val * 2.0:.12g}"})).correct
+
+
+def test_organic_chemistry_2_enolate_variant_solution_precision():
+    v1 = next(
+        v
+        for v in BANK["organic-chemistry-2-9:enolate-kdep"]["randomization"]["variants"]
+        if v["id"] == "organic-chemistry-2-9:enolate-kdep-v1"
+    )
+    sol = v1["feedback"]["solution"]
+    assert "= 0.0" not in sol
+    assert "1.0 × 10⁻⁹" in sol
 
 
 def test_organic_chemistry_2_choice_and_structured_items_grade_cleanly():

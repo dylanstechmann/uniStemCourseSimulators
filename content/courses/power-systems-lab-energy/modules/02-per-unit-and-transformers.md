@@ -4,7 +4,7 @@
 
 ## 1. The Per-Unit System and Base Change Law
 
-Multi-voltage power networks link generators, step-up transformers, medium-voltage feeders, and low-voltage utilization buses. Carrying explicit transformer turns ratios $a = N_1/N_2$ across every bus quickly clutters network equations. Per-unit ($	ext{pu}$) normalization divides each electrical variable by a chosen local base value so ideal transformers disappear from single-line equivalent circuits and phase-versus-line factors ($\sqrt{3}$) vanish from three-phase algebra.
+Multi-voltage power networks link generators, step-up transformers, medium-voltage feeders, and low-voltage utilization buses. Carrying explicit transformer turns ratios $a = N_1/N_2$ across every bus quickly clutters network equations. Per-unit ($\text{pu}$) normalization divides each electrical variable by a chosen local base value so ideal transformers disappear from single-line equivalent circuits and phase-versus-line factors ($\sqrt{3}$) vanish from three-phase algebra.
 
 In a three-phase system, two independent base quantities are stipulated across the network: a global three-phase apparent power base $S_{b,3\phi}$ (commonly $10\text{ MVA}$ or $100\text{ MVA}$) and a nominal line-to-line voltage base $V_{b,\text{LL}}$ in each voltage zone, linked across ideal transformers by their turns ratio. Derived current and impedance bases follow automatically:
 

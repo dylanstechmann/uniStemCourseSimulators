@@ -24,7 +24,7 @@ Typically $H \approx 2\text{–}6\text{ s}$ for synchronous turbo-generators, me
 
 $$\frac{2 H}{\omega_s} \frac{d^2 \delta}{dt^2} = P_m - P_e(\delta) \quad [\text{pu}].$$
 
-Immediately following a fault that drops electrical power from $P_m$ to $P_{e,\text{fault}}$, the rotor experiences initial angular acceleration $\alpha_0 = \frac{\omega_s}{2H}(P_m - P_{e,\text{fault}})$ in $\text{rad/s}^2$. Notice that replacing synchronous generators with inertia-less grid-following inverters lowers aggregate system $H$, increasing the initial rate of change of frequency ($	ext{RoCoF} \propto \Delta P / (2H)$) after a disturbance.
+Immediately following a fault that drops electrical power from $P_m$ to $P_{e,\text{fault}}$, the rotor experiences initial angular acceleration $\alpha_0 = \frac{\omega_s}{2H}(P_m - P_{e,\text{fault}})$ in $\text{rad/s}^2$. Notice that replacing synchronous generators with inertia-less grid-following inverters lowers aggregate system $H$, increasing the initial rate of change of frequency ($\text{RoCoF} \propto \Delta P / (2H)$) after a disturbance.
 
 ## 3. Equal-Area Criterion (EAC) for Transient Stability
 

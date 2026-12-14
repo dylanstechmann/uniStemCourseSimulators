@@ -3960,7 +3960,7 @@
         "Oxygen penetration ceiling L_max = 124.9 μm < 220 μm.",
         "Day-28 net modulus E_net(28) = 20.6 kPa < 45 kPa.",
         "Bioreactor wall shear tau_w = 1.524 Pa > 1.20 Pa.",
-        "Morphogen receptor occupancy theta = 0.385 < 0.55."
+        "Bioreactor wall shear tau_w falls below the 0.10 Pa minimum perfusion floor."
       ],
       "points": 2,
       "objective_ids": [
@@ -3970,14 +3970,13 @@
         "answer": [
           0,
           1,
-          2,
-          3
+          2
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       },
       "feedback": {
-        "hint": "Check all five metrics computed for RC_BETA against the rehearsal thresholds.",
-        "solution": "RC_BETA fails all five rehearsal criteria simultaneously (including lambda_VEGF = 106.1 μm < 160 μm).",
+        "hint": "Compare RC_BETA's computed metrics (including which side of the 0.10–1.20 Pa shear window it breaches) against the rehearsal thresholds.",
+        "solution": "RC_BETA violates L_max (< 220 μm), E_net(28) (< 45 kPa), and the upper shear ceiling tau_w = 1.524 Pa > 1.20 Pa (as well as lambda_VEGF = 106.1 μm < 160 μm and theta = 0.385 < 0.55); it does not fall below the 0.10 Pa minimum shear floor.",
         "lesson_ids": [
           "regenerative-medicine-project-guide"
         ],
