@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "nuclear-thermal-hydraulics-materials",
+  "cards": [
+    {
+      "id": "nuclear-thermal-hydraulics-materials-1-card-1",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-1",
+      "front": "Square-pitch interior subchannel D_h",
+      "back": "A_f = P^2 - pi*D^2/4, P_w = pi*D, and D_h = (4*P^2 - pi*D^2)/(pi*D).",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-1-card-2",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-1",
+      "front": "Single-phase channel pressure drop",
+      "back": "dp_tot = (f*(L/D_h) + sum K)*G^2/(2*rho) + rho*g*L.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-1-card-3",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-1",
+      "front": "McAdams turbulent friction scaling",
+      "back": "f = 0.184 * Re^(-0.20) implies dp_fric scales as G^1.8 while spacer drag scales as G^2.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-1-card-4",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-1",
+      "front": "Limitation of scalar D_h in tight bundles",
+      "back": "Low P/D creates azimuthal shear defects and gap eddies requiring Rehme-type bundle multipliers.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-2-card-1",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-2",
+      "front": "Flow quality vs. equilibrium quality",
+      "back": "x = m_dot_g / m_dot_tot in [0,1]; x_e = (h - h_f)/h_fg can be < 0 (subcooled) or > 1 (superheated).",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-2-card-2",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-2",
+      "front": "Slip void-quality relation",
+      "back": "alpha = 1 / [1 + ((1-x)/x)*(rho_g/rho_f)*S], where S = v_g / v_f.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-2-card-3",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-2",
+      "front": "Zuber-Findlay drift-flux formula",
+      "back": "<alpha> = <j_g> / (C_0 * <j> + V_gj), capturing profile covariance C_0 and local drift V_gj.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-2-card-4",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-2",
+      "front": "HEM overprediction when S > 1",
+      "back": "Setting S = 1 yields higher void fraction than separated upward flow where vapor outruns liquid (S > 1).",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-3-card-1",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-3",
+      "front": "HEM acceleration pressure drop",
+      "back": "dp_acc,HEM = G^2 * (x_out - x_in) * (1/rho_g - 1/rho_f).",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-3-card-2",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-3",
+      "front": "Turbulent-turbulent Martinelli X_tt",
+      "back": "X_tt^2 = ((1-x)/x)^1.8 * (rho_g/rho_f) * (mu_f/mu_g)^0.20; phi_f^2 = 1 + 20/X_tt + 1/X_tt^2.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-3-card-3",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-3",
+      "front": "Void-weighted gravitational density",
+      "back": "rho_bar = alpha*rho_g + (1-alpha)*rho_f, larger than HEM rho_m when S > 1.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-3-card-4",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-3",
+      "front": "Ledinegg static excursion criterion",
+      "back": "Occurs when channel demand slope d(dp)/dG is steeper (more negative) than pump/plenum supply slope.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-4-card-1",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-4",
+      "front": "Dittus-Boelter liquid convection",
+      "back": "h_1phi = 0.023*(k_f/D_h)*Re_f^0.8*Pr_f^0.4 for turbulent single-phase heating.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-4-card-2",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-4",
+      "front": "Thom nucleate boiling superheat",
+      "back": "dT_sat = 22.65*(q''/1e6)^0.5 * exp(-P_MPa / 8.70) [K], pinning T_w close to T_sat.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-4-card-3",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-4",
+      "front": "Chen boiling superposition",
+      "back": "h_tp = F(X_tt)*h_c + S(Re_tp)*h_nb, combining forced convection and suppressed nucleate boiling.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-4-card-4",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-4",
+      "front": "ONB vs. OSV",
+      "back": "ONB initiates wall cavity nucleation (T_b < T_sat); OSV marks net bubble detachment where macroscopic alpha climbs.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-5-card-1",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-5",
+      "front": "Local DNBR definition",
+      "back": "DNBR(z) = q''_CHF(z) / q''(z); MDNBR = min_z DNBR(z) along the heated channel.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-5-card-2",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-5",
+      "front": "Downstream MDNBR shift",
+      "back": "Because dq''/dz = 0 at cosine midplane while dx_e/dz > 0 lowers q''_CHF, MDNBR occurs at z > 0.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-5-card-3",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-5",
+      "front": "DNB vs. annular dryout",
+      "back": "DNB: bubble-blanketing crisis at low quality and high q''. Dryout: liquid-film exhaustion at high quality.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-5-card-4",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-5",
+      "front": "Hot-channel factors F_Q^E and F_DeltaH",
+      "back": "Multiply nominal local heat flux and enthalpy rise respectively when screening conservative thermal margins.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-6-card-1",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-6",
+      "front": "Two-subchannel turbulent mixing ODE",
+      "back": "m_dot_1 * dh_1/dz = q'_1 - W'_12*(h_1 - h_2), reducing hot-channel peaking.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-6-card-2",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-6",
+      "front": "Natural circulation 1/3 scaling",
+      "back": "m_dot = [2*rho_0^2*beta*g*Q_dec*dz_th / (c_p*R_loop)]^(1/3), so dT_loop ~ Q_dec^(2/3).",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-6-card-3",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-6",
+      "front": "Buoyancy driving pressure head",
+      "back": "dp_buoy = rho_0 * beta * g * dT_loop * dz_th balanced against R_loop * m_dot^2 / (2*rho_0).",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-6-card-4",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-6",
+      "front": "Subcooled flashing risk at low P",
+      "back": "Low-pressure natural-circulation loops can experience boiling geysering in tall risers.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-7-card-1",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-7",
+      "front": "Two-layer fast-neutron removal",
+      "back": "phi_f = phi_f0 * exp(-(Sigma_R1*t_1 + Sigma_R2*t_2)), valid when downstream hydrogen moderates scattered neutrons.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-7-card-2",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-7",
+      "front": "Uniform-slab capture-gamma flux",
+      "back": "phi_gamma,cap = (S_gamma * B_cap / mu)*(1 - exp(-mu*t)), saturating at S_gamma*B_cap/mu for thick slabs.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-7-card-3",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-7",
+      "front": "Boron-10 capture-gamma suppression",
+      "back": "10B(n,alpha)7Li suppresses 2.223 MeV 1H(n,gamma) secondary photons in hydrogenous shields.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-7-card-4",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-7",
+      "front": "Broder/Kalos layer ordering",
+      "back": "High-Z outside low-Z yields lower effective buildup and attenuates inner capture gammas better than the reverse.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-8-card-1",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-8",
+      "front": "Burnup-corrected activation activity",
+      "back": "A(t_irr) = (lambda_a*R_0/lambda_eff)*(1 - exp(-lambda_eff*t_irr)), where lambda_eff = lambda_a + sigma_a2*phi.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-8-card-2",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-8",
+      "front": "Post-shutdown activation decay",
+      "back": "With phi = 0, A(t_irr + t_c) = A(t_irr)*exp(-lambda_a*t_c) and P_act = sum A_k * E_bar_k.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-8-card-3",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-8",
+      "front": "Daughter burnup saturation cap",
+      "back": "When sigma_a2*phi >> lambda_a, saturation activity becomes flux-independent: lambda_a*N_0*sigma_act/sigma_a2.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-8-card-4",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-8",
+      "front": "Multi-timescale shutdown inventory",
+      "back": "Short-lived Mn-56 dominates early hours; trace Co-60 dominates multi-year structural gamma emission.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-9-card-1",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-9",
+      "front": "Arc-dpa cascade survival xi",
+      "back": "xi(T_d) = (1 - c_arc)/(2*T_d/E_d)^b_arc + c_arc accounts for picosecond thermal-spike recombination.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-9-card-2",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-9",
+      "front": "Exact steady vacancy concentration",
+      "back": "C_v = (k_i^2*D_i/(2*K_iv))*(sqrt(1 + eta) - 1), where eta = 4*K_iv*K_0/(D_i*D_v*k_i^2*k_v^2).",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-9-card-3",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-9",
+      "front": "Sink vs. recombination scaling",
+      "back": "Sink-dominated (eta << 1): C_v ~ K_0. Recombination-dominated (eta >> 1): C_v ~ sqrt(K_0).",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-9-card-4",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-9",
+      "front": "Dislocation + cavity sink strength",
+      "back": "k_v^2 = Z_v*rho_d + 4*pi*r_c*N_c sums line and spherical sink strengths.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-10-card-1",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-10",
+      "front": "Dislocation bias & void swelling",
+      "back": "Z_i > Z_v creates net vacancy flux to voids inside 0.30-0.55 T_m; dV/V_0 = max(0, S_0*(dpa - dpa_0)).",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-10-card-2",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-10",
+      "front": "Irradiation creep law",
+      "back": "eps_irr = B_0*sigma_eq*dpa + D_0*sigma_eq*(dV/V_0), active well below thermal climb temperatures.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-10-card-3",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-10",
+      "front": "Dispersed-barrier hardening",
+      "back": "d_sigma_y = alpha_b*M*mu_s*b*sqrt(N_d*d_d) shifts BCC steel DBTT upward via d_DBTT = C_DBTT*d_sigma_y.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-10-card-4",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-10",
+      "front": "FCC vs. BCC swelling resistance",
+      "back": "Ferritic-martensitic BCC alloys display longer dpa_0 and lower steady slope S_0 than austenitic FCC alloys.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-11-card-1",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-11",
+      "front": "Parabolic Arrhenius steam oxidation",
+      "back": "delta_ox^2 = K_delta,0 * exp(-Q_ox/(R*T)) * t; metal consumed = delta_ox / R_PB (R_PB = 1.56).",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-11-card-2",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-11",
+      "front": "Equivalent Cladding Reacted (ECR)",
+      "back": "ECR = (delta_metal_consumed / t_clad) * 100%, quantifying load-bearing metal wall loss.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-11-card-3",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-11",
+      "front": "Hydrogen TSS & hydride excess",
+      "back": "C_TSS(T) = C_0*exp(-Q_H/(R*T)); excess (C_H - C_TSS) precipitates as brittle ZrH_1.66.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-11-card-4",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-11",
+      "front": "Radial vs. circumferential hydrides",
+      "back": "Cooling under high hoop tensile stress reorients hydrides radially, creating cleavage paths normal to hoop load.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-12-card-1",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-12",
+      "front": "Kirchhoff conductivity integral",
+      "back": "int_{T_s}^{T_cl} k_f(T) dT = q'/(4*pi), independent of pellet radius R_f.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-12-card-2",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-12",
+      "front": "Phonon conductivity inverse T_cl",
+      "back": "T_cl = [(A + B*T_s)*exp(B*q'/(4*pi*f_p)) - A] / B with f_p = (1 - p)/(1 + 1.5*p).",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-12-card-3",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-12",
+      "front": "Short-time Booth fission-gas release",
+      "back": "f_FGR = 4*sqrt(tau/pi) - 1.5*tau for tau = D_eff*t/a_gr^2 <= 0.1.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-12-card-4",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-12",
+      "front": "FGR positive thermal feedback",
+      "back": "Xe/Kr dilution of He gap -> lower h_g -> higher T_s and T_cl -> faster Arrhenius gas release.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-13-card-1",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-13",
+      "front": "Blank CSV channel rule",
+      "back": "Blank cells (e.g., THM05 recorded_ox_um) represent missing data, never physical zero.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-13-card-2",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-13",
+      "front": "Correlated sweep provenance",
+      "back": "coolant-sweep rows share fixed flux/dpa and cannot be counted as independent materials replicates.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-13-card-3",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-13",
+      "front": "DNBR channel audit",
+      "back": "Compare recorded_dnbr against q_chf / q_flux; THM04 shows 2.240 vs. 1.4000 mismatch.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-13-card-4",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-13",
+      "front": "Lab swelling & oxide checks",
+      "back": "dpa = sigma_d*phi_fast*3.1536e7*t_yr; delta_ox = sqrt(k_p * t_h).",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-14-card-1",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-14",
+      "front": "Shared power lever q'_peak",
+      "back": "Higher q'_peak simultaneously degrades MDNBR and raises T_cl exponentially.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-14-card-2",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-14",
+      "front": "Decoupled shield & elevation levers",
+      "back": "Shield thickness t_2 and sink elevation dz_th fix T_n and dT_nc independently of core MDNBR and T_cl.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-14-card-3",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-14",
+      "front": "Porosity penalty on T_cl",
+      "back": "Higher porosity p reduces f_p, amplifying B*q'/(4*pi*f_p) inside the Kirchhoff exponential.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-14-card-4",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-14",
+      "front": "Six-constraint screening suite",
+      "back": "Screens alpha_exit, MDNBR, dT_nc, T_n, T_cl, and void swelling % jointly on synthetic concepts.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-project-guide-card-1",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-project-guide",
+      "front": "Rehearsal verification rule",
+      "back": "Test all 6 screening formulas on R_THM_1 (pass) and R_THM_2 (fail) before evaluating P_THM1..4.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-project-guide-card-2",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-project-guide",
+      "front": "P_THM1..P_THM4 candidate screening",
+      "back": "P_THM1 and P_THM4 pass all 6 checks; P_THM2 fails only MDNBR (1.250 < 1.40); P_THM3 fails all 6.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-project-guide-card-3",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-project-guide",
+      "front": "Project model idealizations",
+      "back": "Constant slip S, single-phase Boussinesq R_loop, scalar Sigma_R, phonon-only k_f, and linear swelling.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-project-guide-card-4",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-project-guide",
+      "front": "Non-operational project boundary",
+      "back": "Algebraic threshold satisfaction provides zero NRC licensing, scram procedure, or biological exposure claim.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-15-card-1",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-15",
+      "front": "Four asymptotic sanity limits",
+      "back": "x->1 => alpha->1; dz_th->0 => dT_nc->inf; p->0 => f_p->1; t_1,t_2->0 => T_n->1.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-15-card-2",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-15",
+      "front": "Natural-circulation dimensional check",
+      "back": "[Q_dec^2 * R_loop / (rho_0^2 * beta * g * c_p^2 * dz_th)] has units K^3.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-15-card-3",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-15",
+      "front": "Nonlinear T_s amplification in T_cl",
+      "back": "Because k_f decreases with T, raising T_s scales T_cl by exp(B*q'/(4*pi*f_p)) > 1.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-15-card-4",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-15",
+      "front": "End-to-end conservation audit",
+      "back": "Chain alpha -> dp_acc -> Thom T_w -> dT_nc -> T_n -> T_cl -> ECR with explicit unit checks.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-16-card-1",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-16",
+      "front": "Drift-flux (C_0, V_gj) identifiability",
+      "back": "Plot j_g / alpha = C_0*j + V_gj across multiple total fluxes j to separate slope C_0 from intercept V_gj.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-16-card-2",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-16",
+      "front": "Swelling (S_0, dpa_0) degeneracy",
+      "back": "Single-dose dV/V_0 leaves (S_0, dpa_0) non-unique; multi-dose sampling above dpa_0 separates slope and incubation.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-16-card-3",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-16",
+      "front": "Fuel (h_g, f_p) confounding",
+      "back": "Single-q' T_cl confounds gap drop (T_s) and fuel integral (f_p); varying q' and coolant T separates them.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-16-card-4",
+      "lesson_id": "nuclear-thermal-hydraulics-materials-16",
+      "front": "Identifiability vs. licensing boundary",
+      "back": "Mathematical identifiability does not establish NRC licensing, operational control recipes, enrichment, or biological exposure.",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}
