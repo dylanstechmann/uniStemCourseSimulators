@@ -3,11 +3,11 @@
   "id": "biochemistry",
   "legacy_code": "BIOC 301",
   "title": "Biochemistry I: Proteins, Enzymes & Metabolism",
-  "description": "A mechanistic and quantitative introduction to proteins,enzymes and central metabolism,extended by dedicated membrane,transport,signal-transduction,translation and photosynthetic carbon/energy foundations.",
+  "description": "A mechanistic and quantitative introduction to proteins, enzymes and central metabolism, extended by dedicated allosteric/Bohr/CO2-transport, carbohydrate-structure, membrane, transport, signal-transduction, translation and photosynthetic carbon/energy foundations.",
   "domain": "Biochemistry",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "license": "MIT OR CC-BY-4.0",
   "content_origin": {
     "kind": "legacy-prototype",
@@ -16,7 +16,8 @@
     "migration_version": "1.0",
     "modifications": [
       "Linked the first four lesson pairs to outcomes 1–4. Reassociated the preserved ligand-occupancy and pool-versus-flux questions with their binding and flux objectives, and added direct practice for protein structure levels and regulatory layers. Existing numeric prompts and keys remain unchanged. The course remains partial, unreviewed and formative-only.",
-      "Added two original readings with formative practice: membrane lipids, bilayer organization and membrane proteins (week 8), and receptors, G-protein switches and second messengers (week 12). MIT OCW 7.05 Spring 2020 and University of Guelph BIOC*3560 Winter 2023 are link-only scope comparators recorded in a new scope crosswalk; no source text, figure or problem is imported."
+      "Added two original readings with formative practice: membrane lipids, bilayer organization and membrane proteins (week 8), and receptors, G-protein switches and second messengers (week 12). MIT OCW 7.05 Spring 2020 and University of Guelph BIOC*3560 Winter 2023 are link-only scope comparators recorded in a new scope crosswalk; no source text, figure or problem is imported.",
+      "Added three original quantitative readings closing the primary scope-crosswalk gaps: allosteric models and hemoglobin T/R cooperativity (week 4), the Bohr effect, 2,3-BPG and CO2 transport (week 4), and carbohydrate structure, stereochemistry and polysaccharides (week 9), with 9 objectives, 27 practice items and 12 retrieval cards. MIT OCW 7.05, RCSB PDB-101, OpenStax A&P 2e 22.5 and OpenStax Biology 2e 3.2 are link-only references; no source text, figure or problem is imported."
     ]
   },
   "prerequisites": {
@@ -916,6 +917,87 @@
         "biochemistry-outcome-1",
         "biochemistry-outcome-4"
       ]
+    },
+    {
+      "id": "biochemistry-35-objective-1",
+      "description": "Compute MWC fractional saturation Y_bar and active R-state fraction R_bar from L, c and alpha, and contrast concerted allostery with sequential KNF Adair coupling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biochemistry-outcome-1",
+        "biochemistry-outcome-4"
+      ]
+    },
+    {
+      "id": "biochemistry-35-objective-2",
+      "description": "Relate the structural T-to-R transition of hemoglobin—iron spin and heme planarity, proximal His F8 shift, and intersubunit salt bridges—to cooperative oxygen binding.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biochemistry-outcome-1"
+      ]
+    },
+    {
+      "id": "biochemistry-35-objective-3",
+      "description": "Distinguish homotropic and heterotropic allosteric effectors and predict how K-type and V-type effectors shift apparent L, K_0.5 and Vmax.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biochemistry-outcome-1",
+        "biochemistry-outcome-2",
+        "biochemistry-outcome-4"
+      ]
+    },
+    {
+      "id": "biochemistry-36-objective-1",
+      "description": "Quantify the Bohr effect by computing how pH changes the protonation of T-state stabilizing groups (such as His146 beta), the Bohr coefficient, P_50 and O_2 unloading.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biochemistry-outcome-1",
+        "biochemistry-outcome-4"
+      ]
+    },
+    {
+      "id": "biochemistry-36-objective-2",
+      "description": "Model 2,3-bisphosphoglycerate (2,3-BPG) as a T-state-selective heterotropic effector that shifts the apparent allosteric constant L_eff and oxygen unloading without altering intrinsic R/T site affinities.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biochemistry-outcome-1",
+        "biochemistry-outcome-4"
+      ]
+    },
+    {
+      "id": "biochemistry-36-objective-3",
+      "description": "Partition blood CO_2 transport across dissolved CO_2, N-terminal carbaminohemoglobin and carbonic-anhydrase-catalyzed bicarbonate with the Hamburger chloride shift.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biochemistry-outcome-3",
+        "biochemistry-outcome-4"
+      ]
+    },
+    {
+      "id": "biochemistry-37-objective-1",
+      "description": "Classify monosaccharides by carbonyl group, carbon count, D/L configuration and epimer relationships, and compute alpha/beta-anomer equilibrium fractions and free-energy differences from mutarotation data.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biochemistry-outcome-1",
+        "biochemistry-outcome-3"
+      ]
+    },
+    {
+      "id": "biochemistry-37-objective-2",
+      "description": "Interpret glycosidic-bond stereochemistry and regioselectivity in disaccharides (maltose, lactose, sucrose) and distinguish reducing from non-reducing sugars.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biochemistry-outcome-1",
+        "biochemistry-outcome-3"
+      ]
+    },
+    {
+      "id": "biochemistry-37-objective-3",
+      "description": "Relate polysaccharide linkage geometry and branching frequency (cellulose, chitin, amylose, amylopectin, glycogen) to hydrogen-bonding networks and non-reducing-end density, and compute glycosaminoglycan fixed-charge density.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biochemistry-outcome-1",
+        "biochemistry-outcome-3"
+      ]
     }
   ],
   "duration": {
@@ -960,15 +1042,19 @@
       },
       {
         "week": 4,
-        "title": "Protein binding and purification: selectivity, depletion and activity evidence",
+        "title": "Protein binding, allosteric hemoglobin models, Bohr/BPG/CO2 transport, and purification",
         "lesson_ids": [
           "biochemistry-7",
+          "biochemistry-35",
+          "biochemistry-36",
           "biochemistry-protein-purification",
           "biochemistry-lab-02",
           "biochemistry-hw2"
         ],
         "assessment_ids": [
           "biochemistry-7-practice",
+          "biochemistry-35-practice",
+          "biochemistry-36-practice",
           "biochemistry-protein-purification-practice",
           "biochemistry-week4-purification-lab",
           "biochemistry-hw2-practice"
@@ -1033,13 +1119,15 @@
       },
       {
         "week": 9,
-        "title": "Central carbon metabolism: the citric acid cycle and bioenergetics",
+        "title": "Carbohydrate structure, central carbon metabolism, the citric acid cycle and bioenergetics",
         "lesson_ids": [
+          "biochemistry-37",
           "biochemistry-3",
           "biochemistry-tca-cycle",
           "biochemistry-hw5"
         ],
         "assessment_ids": [
+          "biochemistry-37-practice",
           "biochemistry-3-practice",
           "biochemistry-tca-cycle-practice",
           "biochemistry-hw5-practice"
@@ -2757,6 +2845,121 @@
           ]
         }
       ]
+    },
+    {
+      "id": "biochemistry-module-35",
+      "title": "Allosteric enzyme models and hemoglobin T/R cooperativity",
+      "source_ids": [
+        "biochem2-mit-705-readings",
+        "biochem2-pdb101-hemoglobin"
+      ],
+      "lessons": [
+        {
+          "id": "biochemistry-35",
+          "title": "Allosteric enzyme models and hemoglobin T/R cooperativity",
+          "reading": "modules/35-allosteric-models-and-hemoglobin-cooperativity.md",
+          "objectives": [
+            "biochemistry-35-objective-1",
+            "biochemistry-35-objective-2",
+            "biochemistry-35-objective-3"
+          ],
+          "worked_example": "For a synthetic MWC tetramer (n = 4, L = 1000, c = 0.020, K_R = 2.0 mmHg) at P = 10.0 mmHg (α = 5.0), (1 + α)^4 = 1296 and L(1 + cα)^4 = 1464.1, giving R_bar = 0.470 and Y_bar = 0.440. A synthetic 2-site KNF dimer with K_a = 1.0 µM⁻¹, [L] = 1.0 µM, and σ = 0.25 gives Y_bar = 1.25/3.25 = 0.385.",
+          "question_ids": [
+            "biochemistry-35:mwc-r-fraction",
+            "biochemistry-35:mwc-y-saturation",
+            "biochemistry-35:mwc-l-effective-inhibitor",
+            "biochemistry-35:knf-dimer-saturation",
+            "biochemistry-35:knf-negative-cooperativity",
+            "biochemistry-35:tr-transition-structure",
+            "biochemistry-35:k-versus-v-type-effectors",
+            "biochemistry-35:mwc-vs-knf-comparison",
+            "biochemistry-35:allostery-claims"
+          ],
+          "card_ids": [
+            "biochemistry-35-card-1",
+            "biochemistry-35-card-2",
+            "biochemistry-35-card-3",
+            "biochemistry-35-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biochemistry-module-36",
+      "title": "The Bohr effect, 2,3-BPG allostery and carbon dioxide transport",
+      "source_ids": [
+        "biochem2-mit-705-readings",
+        "biochem2-pdb101-hemoglobin",
+        "biochem2-openstax-ap2e-gas-transport"
+      ],
+      "lessons": [
+        {
+          "id": "biochemistry-36",
+          "title": "The Bohr effect, 2,3-BPG allostery and carbon dioxide transport",
+          "reading": "modules/36-bohr-effect-bpg-and-co2-transport.md",
+          "objectives": [
+            "biochemistry-36-objective-1",
+            "biochemistry-36-objective-2",
+            "biochemistry-36-objective-3"
+          ],
+          "worked_example": "With Bohr coefficient Φ_B = −0.48 and P₅₀ = 26.0 mmHg at pH 7.40, dropping pH to 7.20 shifts P₅₀ to 32.43 mmHg and raises Hill (n = 2.8) unloading between 100 and 30 mmHg from 37.87% to 53.19%. With L₀ = 250 and K_BPG,T = 0.050 mM, 4.95 mM 2,3-BPG gives L_eff = 25,000. Across a 2.00 mmol/L CO₂ rise (0.14 dissolved, 0.26 carbamino, 1.60 HCO₃⁻), exporting 75% of HCO₃⁻ via Band 3 imports 1.20 mmol/L Cl⁻.",
+          "question_ids": [
+            "biochemistry-36:his146-protonation-shift",
+            "biochemistry-36:bohr-p50-shift",
+            "biochemistry-36:bohr-unloading-gain",
+            "biochemistry-36:bpg-leff-scaling",
+            "biochemistry-36:co2-bicarbonate-fraction",
+            "biochemistry-36:bpg-hbf-structural-basis",
+            "biochemistry-36:chloride-shift-mechanism",
+            "biochemistry-36:bohr-and-haldane-ledger",
+            "biochemistry-36:co2-bohr-claims"
+          ],
+          "card_ids": [
+            "biochemistry-36-card-1",
+            "biochemistry-36-card-2",
+            "biochemistry-36-card-3",
+            "biochemistry-36-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biochemistry-module-37",
+      "title": "Carbohydrate structure, stereochemistry and polysaccharides",
+      "source_ids": [
+        "biochem2-mit-705-readings",
+        "biochem2-openstax-bio2e-carbohydrates"
+      ],
+      "lessons": [
+        {
+          "id": "biochemistry-37",
+          "title": "Carbohydrate structure, stereochemistry and polysaccharides",
+          "reading": "modules/37-carbohydrate-structure-stereochemistry-and-polysaccharides.md",
+          "objectives": [
+            "biochemistry-37-objective-1",
+            "biochemistry-37-objective-2",
+            "biochemistry-37-objective-3"
+          ],
+          "worked_example": "With specific rotations +112.2° (α), +18.7° (β), and +52.7° (equilibrium), mutarotation gives f_α = 0.364, f_β = 0.636, K_eq = 1.750, and ΔG°(α→β) = −1.387 kJ/mol at 25 °C. A 1,200-residue glycogen model with 100 α(1→6) branch points exposes 101 non-reducing ends and 1 reducing end; 30 disaccharides each carrying 2 anionic groups hold 60 elementary negative charges.",
+          "question_ids": [
+            "biochemistry-37:aldohexose-stereoisomers",
+            "biochemistry-37:mutarotation-alpha-fraction",
+            "biochemistry-37:anomer-delta-g",
+            "biochemistry-37:glycogen-nonreducing-ends",
+            "biochemistry-37:gag-negative-charge",
+            "biochemistry-37:reducing-sugar-classification",
+            "biochemistry-37:cellulose-vs-amylose-geometry",
+            "biochemistry-37:anomeric-equilibrium-and-epimers",
+            "biochemistry-37:carbohydrate-claims"
+          ],
+          "card_ids": [
+            "biochemistry-37-card-1",
+            "biochemistry-37-card-2",
+            "biochemistry-37-card-3",
+            "biochemistry-37-card-4"
+          ]
+        }
+      ]
     }
   ],
   "assessments": [
@@ -3985,6 +4188,89 @@
         "biochemistry-34:signaling-claims"
       ],
       "points": 14
+    },
+    {
+      "id": "biochemistry-35-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Allosteric enzyme models and hemoglobin T/R cooperativity (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "biochemistry-35-objective-1",
+        "biochemistry-35-objective-2",
+        "biochemistry-35-objective-3",
+        "biochemistry-outcome-1",
+        "biochemistry-outcome-2",
+        "biochemistry-outcome-4"
+      ],
+      "question_ids": [
+        "biochemistry-35:mwc-r-fraction",
+        "biochemistry-35:mwc-y-saturation",
+        "biochemistry-35:mwc-l-effective-inhibitor",
+        "biochemistry-35:knf-dimer-saturation",
+        "biochemistry-35:knf-negative-cooperativity",
+        "biochemistry-35:tr-transition-structure",
+        "biochemistry-35:k-versus-v-type-effectors",
+        "biochemistry-35:mwc-vs-knf-comparison",
+        "biochemistry-35:allostery-claims"
+      ],
+      "points": 11
+    },
+    {
+      "id": "biochemistry-36-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "The Bohr effect, 2,3-BPG allostery and carbon dioxide transport (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "biochemistry-36-objective-1",
+        "biochemistry-36-objective-2",
+        "biochemistry-36-objective-3",
+        "biochemistry-outcome-1",
+        "biochemistry-outcome-3",
+        "biochemistry-outcome-4"
+      ],
+      "question_ids": [
+        "biochemistry-36:his146-protonation-shift",
+        "biochemistry-36:bohr-p50-shift",
+        "biochemistry-36:bohr-unloading-gain",
+        "biochemistry-36:bpg-leff-scaling",
+        "biochemistry-36:co2-bicarbonate-fraction",
+        "biochemistry-36:bpg-hbf-structural-basis",
+        "biochemistry-36:chloride-shift-mechanism",
+        "biochemistry-36:bohr-and-haldane-ledger",
+        "biochemistry-36:co2-bohr-claims"
+      ],
+      "points": 11
+    },
+    {
+      "id": "biochemistry-37-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Carbohydrate structure, stereochemistry and polysaccharides (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "biochemistry-37-objective-1",
+        "biochemistry-37-objective-2",
+        "biochemistry-37-objective-3",
+        "biochemistry-outcome-1",
+        "biochemistry-outcome-3"
+      ],
+      "question_ids": [
+        "biochemistry-37:aldohexose-stereoisomers",
+        "biochemistry-37:mutarotation-alpha-fraction",
+        "biochemistry-37:anomer-delta-g",
+        "biochemistry-37:glycogen-nonreducing-ends",
+        "biochemistry-37:gag-negative-charge",
+        "biochemistry-37:reducing-sugar-classification",
+        "biochemistry-37:cellulose-vs-amylose-geometry",
+        "biochemistry-37:anomeric-equilibrium-and-epimers",
+        "biochemistry-37:carbohydrate-claims"
+      ],
+      "points": 11
     }
   ],
   "grading_policy": {
@@ -4503,6 +4789,11 @@
       "version": "0.7.0",
       "date": "2026-10-29",
       "summary": "Added a scope crosswalk against MIT OCW 7.05 Spring 2020 and University of Guelph BIOC*3560 Winter 2023, and two original readings on the strands both teach and the package lacked: membrane lipids, bilayer organization and membrane proteins (week 8), and receptors, G-protein switches and second messengers (week 12). Six objectives, 25 practice items and eight cards. All model numbers are synthetic; package remains partial, unreviewed and formative-only."
+    },
+    {
+      "version": "0.8.0",
+      "date": "2026-12-14",
+      "summary": "Closed the three primary scope-crosswalk gaps with three original quantitative lessons: allosteric models and hemoglobin T/R cooperativity (week 4), the Bohr effect, 2,3-BPG allostery and CO2 transport (week 4), and carbohydrate structure, stereochemistry and polysaccharides (week 9). Added 9 lesson objectives, 27 formative practice items (including 15 numeric and 3 data-interpretation items) and 12 retrieval cards with newly registered link-only references. Preserved all existing 45 lesson slots, prior history (0.1.0..0.7.0) and inactive candidates; package remains partial, unreviewed and formative-only."
     }
   ],
   "limitations": [
@@ -4518,10 +4809,11 @@
     "The protein-state project is optional and ungraded. Its five milestones are Case studio self-checks whose private drafts are never submitted or scored; the rehearsal practice checks a separate synthetic condition C, and no software check evaluates a learner's condition A or B analysis or written interpretation. Milestone weeks are planning suggestions, not measured workload or deadlines.",
     "Transport,translation and photosynthetic counts use explicitly stipulated cycle/sign,coupling,overhead,selection and loss assumptions. They do not establish real flux,biochemical error rates,quantum efficiencies or a complete whole-cell energy budget. Existing inactive candidates,private keys and prerequisite readings are unchanged;new bridge reports are public ungraded practice.",
     "Of the 217 numerical answers, 57 require units, 102 check significant figures and 0 check dimensions. New continuous normalized fields request three significant figures;exact nucleotide,bond,electron,photon,residue,molecule and event counts have no precision penalty. Full reports,proofs,code and experiments are not automatically evaluated.",
-    "Membrane and signalling counts use a stipulated packing-parameter guide, a stipulated three-level hydropathy scale and a stipulated saturating transducer law with first-order GTP and cAMP removal. They give no transition temperatures, diffusion coefficients, binding constants or rates for real lipids, proteins or receptors, and say nothing about any drug, dose or treatment."
+    "Membrane and signalling counts use a stipulated packing-parameter guide, a stipulated three-level hydropathy scale and a stipulated saturating transducer law with first-order GTP and cAMP removal. They give no transition temperatures, diffusion coefficients, binding constants or rates for real lipids, proteins or receptors, and say nothing about any drug, dose or treatment.",
+    "Allosteric MWC/KNF, Bohr/2,3-BPG/CO2-transport, and carbohydrate/GAG counts use synthetic parameters and idealized two-state or pairwise-coupling models. They omit tertiary-quaternary sub-states, Gibbs-Donnan blood-gas corrections, and polysaccharide polydispersity, and make no human dosing, clinical, diagnostic, or nutritional claims."
   ],
   "intentionally_omitted": [
     "No grading policy or summative assessment is approved, and a physical laboratory sequence is not authored. Open homework, review and project practice is ungraded; the eight answer-free homework candidates, two exam candidates and the human-scored project candidate remain inactive drafts, each with a private unreviewed key or scoring draft held outside the public package. The original lessons extend a partial package.",
-    "Photosystem light harvesting and electron transport, photophosphorylation, Calvin–Benson CO₂ assimilation, membrane transport mechanisms and translation were deferred from the original animal-cell-focused sequence and now have bounded companions; MIT OCW 7.05 Spring 2020 includes these topics. Nucleic-acid structure (7.05 session 16) and cyclin-dependent kinases (Guelph Part B) are taught in Cell Biology rather than here. The Bohr-effect mechanism and CO₂ transport (7.05 session 7; Guelph Part A), allosteric enzyme models, proteolytic activation (Guelph Part B) and carbohydrate structure beyond glycogen remain gaps recorded in the scope crosswalk."
+    "Photosystem light harvesting and electron transport, photophosphorylation, Calvin–Benson CO₂ assimilation, membrane transport mechanisms, translation, membrane organization, signal transduction, allosteric models/hemoglobin T-R cooperativity, the Bohr effect/2,3-BPG/CO₂ transport, and carbohydrate structure/polysaccharides now have dedicated bounded readings. Nucleic-acid structure (7.05 session 16) and cyclin-dependent kinases (Guelph Part B) are taught in Cell Biology rather than here. Proteolytic activation of enzymes (zymogens, Guelph Part B), ion-channel gating mechanisms (7.05 session 13; Guelph Part F), and reading a primary research article within this package (Guelph Sections 5.2–5.3) remain recorded gaps in the scope crosswalk."
   ]
 }

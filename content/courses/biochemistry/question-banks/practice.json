@@ -15048,6 +15048,1003 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "biochemistry-35:mwc-r-fraction",
+      "type": "numeric",
+      "prompt": "A synthetic concerted MWC tetramer (n = 4) has allosteric constant L = 500 and exclusive R-state binding (c = 0). At normalized ligand concentration α = [L]/K_R = 4.0, what is the active R-state fraction R_bar? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-35-objective-1"
+      ],
+      "feedback": {
+        "hint": "With c = 0, R_bar = (1 + α)^4 / [L + (1 + α)^4].",
+        "solution": "With α = 4.0, (1 + α)^4 = 5^4 = 625, so R_bar = 625 / (500 + 625) = 625 / 1125 = 0.556.",
+        "lesson_ids": [
+          "biochemistry-35"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.5555555555555556,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "biochemistry-35:mwc-y-saturation",
+      "type": "numeric",
+      "prompt": "A synthetic concerted MWC tetramer (n = 4) has L = 1000, non-exclusive ratio c = K_R/K_T = 0.050, and K_R = 4.0 mM. What is the fractional saturation Y_bar at [L] = 20.0 mM? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-35-objective-1"
+      ],
+      "feedback": {
+        "hint": "Compute α = [L]/K_R = 5.0 and cα = 0.25, then evaluate Y_bar = [Lcα(1 + cα)^3 + α(1 + α)^3] / [L(1 + cα)^4 + (1 + α)^4].",
+        "solution": "With α = 5.0 and cα = 0.25, the numerator is 250(1.25)^3 + 5.0(6)^3 = 488.28 + 1080 = 1568.28 and the denominator is 1000(1.25)^4 + 6^4 = 2441.41 + 1296 = 3737.41, giving Y_bar = 0.420.",
+        "lesson_ids": [
+          "biochemistry-35"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.41961754893517395,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "biochemistry-35:mwc-l-effective-inhibitor",
+      "type": "numeric",
+      "prompt": "A synthetic MWC enzyme has intrinsic allosteric constant L₀ = 210 and binds a T-state-exclusive heterotropic inhibitor I at m = 4 identical independent sites with K_I = 10.0 µM. What is the apparent allosteric constant L_eff at [I] = 10.0 µM? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-35-objective-3"
+      ],
+      "feedback": {
+        "hint": "A T-exclusive inhibitor at m sites multiplies L₀ by (1 + [I]/K_I)^m.",
+        "solution": "L_eff = 210 × (1 + 10.0/10.0)^4 = 210 × 16 = 3360.",
+        "lesson_ids": [
+          "biochemistry-35"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 3360.0,
+        "unit": "",
+        "tolerance": 20.0,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "biochemistry-35:knf-dimer-saturation",
+      "type": "numeric",
+      "prompt": "A synthetic 2-site KNF dimer has intrinsic association constant K_a = 0.50 µM⁻¹ and positive subunit interaction factor σ = 4.0. What is the fractional saturation Y_bar at [L] = 2.0 µM? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-35-objective-1"
+      ],
+      "feedback": {
+        "hint": "Let x = K_a[L] and use Y_bar = (x + σx²) / (1 + 2x + σx²).",
+        "solution": "Here x = 0.50 × 2.0 = 1.0, so Y_bar = (1.0 + 4.0) / (1 + 2.0 + 4.0) = 5/7 = 0.714.",
+        "lesson_ids": [
+          "biochemistry-35"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.7142857142857143,
+        "unit": "",
+        "tolerance": 0.004,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "biochemistry-35:knf-negative-cooperativity",
+      "type": "numeric",
+      "prompt": "A synthetic 2-site enzyme displays negative cooperativity in a KNF dimer model with K_a = 2.0 µM⁻¹ and σ = 0.20. What is the fractional saturation Y_bar at [L] = 1.0 µM? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-35-objective-1"
+      ],
+      "feedback": {
+        "hint": "Evaluate x = K_a[L] = 2.0 and substitute into Y_bar = (x + σx²) / (1 + 2x + σx²).",
+        "solution": "With x = 2.0 and σ = 0.20, Y_bar = (2.0 + 0.20 × 4.0) / (1 + 4.0 + 0.20 × 4.0) = 2.8 / 5.8 = 0.483.",
+        "lesson_ids": [
+          "biochemistry-35"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.48275862068965514,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "biochemistry-35:tr-transition-structure",
+      "type": "single_choice",
+      "prompt": "Which structural sequence best links O₂ binding at a deoxyhemoglobin heme to the cooperative T-to-R quaternary transition?",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-35-objective-2"
+      ],
+      "feedback": {
+        "hint": "Follow the mechanical lever from iron spin/radius through His F8 to the α₁β₂ interface.",
+        "solution": "O₂ binding converts five-coordinate high-spin Fe²⁺ to six-coordinate low-spin Fe²⁺, pulling the iron into the porphyrin plane, dragging His F8 and the F-helix, rupturing T-state salt bridges, and rotating the αβ dimers into the R conformation.",
+        "lesson_ids": [
+          "biochemistry-35"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "options": [
+        "High-spin Fe²⁺ becomes low-spin, moves into the porphyrin plane, pulls proximal His F8 and the F-helix, breaks intersubunit salt bridges, and triggers ~15° dimer-dimer rotation.",
+        "Low-spin Fe³⁺ leaves the porphyrin plane toward the distal histidine, forming new α₁β₂ salt bridges that lock the tetramer in R.",
+        "O₂ binds directly to proximal His F8, displacing the heme ring so the β subunits dissociate into monomers.",
+        "O₂ protonates C-terminal residues first, causing the F-helix to shorten without changing Fe²⁺ spin state."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "biochemistry-35:k-versus-v-type-effectors",
+      "type": "single_choice",
+      "prompt": "In a concerted MWC enzyme where T and R have equal substrate affinity (K_R = K_T) but unequal catalytic turnover (k_cat,R ≫ k_cat,T), how does a T-stabilizing heterotropic inhibitor alter the initial-velocity saturation curve?",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-35-objective-3"
+      ],
+      "feedback": {
+        "hint": "When c = K_R/K_T = 1, substrate cannot shift the T ⇌ R equilibrium; effectors control R_bar and thus apparent Vmax.",
+        "solution": "With K_R = K_T (c = 1), substrate binding does not alter R_bar, so the curve stays hyperbolic with fixed K_0.5. A T-stabilizing effector lowers R_bar and therefore decreases apparent Vmax (V-type allostery).",
+        "lesson_ids": [
+          "biochemistry-35"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "options": [
+        "It lowers apparent Vmax while leaving K_0.5 unchanged and keeping the substrate curve hyperbolic (a V-type response).",
+        "It raises K_0.5 and makes the substrate curve strongly sigmoidal while leaving Vmax unchanged at saturating substrate (a K-type response).",
+        "It converts the enzyme into a monomeric Michaelis–Menten catalyst with higher k_cat,T.",
+        "It raises both K_0.5 and Vmax proportionally so catalytic efficiency stays constant."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "biochemistry-35:mwc-vs-knf-comparison",
+      "type": "data_interpretation",
+      "prompt": "A synthetic tetrameric protein (n = 4) is modeled under exclusive MWC binding (c = 0, L = 256) at α = [L]/K_R = 3.0, and a separate homogeneous oligomer exhibits an empirical Hill coefficient n_H = 0.65. Report continuous numeric responses as bare numbers to three significant figures and choose the best model discrimination.",
+      "points": 2,
+      "objective_ids": [
+        "biochemistry-35-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "r_state_exclusive",
+          "type": "numeric",
+          "prompt": "Active R-state fraction R_bar for the exclusive MWC tetramer at α = 3.0.",
+          "unit": "",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "model_discrimination",
+          "type": "single_choice",
+          "prompt": "What does observing Hill n_H = 0.65 < 1 in a homogeneous oligomer imply about MWC versus KNF?",
+          "options": [
+            "It rules out a pure single-equilibrium MWC model and is consistent with sequential KNF negative coupling (σ < 1).",
+            "It proves the oligomer obeys exclusive MWC binding with a very large L.",
+            "It shows that all four sites switch together in a concerted T-to-R jump.",
+            "It requires c = 0 and four identical non-interacting sites."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r_state_exclusive",
+            "type": "numeric",
+            "answer": 0.5,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "model_discrimination",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate (1 + α)^4 / [L + (1 + α)^4] and check which model can yield n_H < 1.",
+        "solution": "At α = 3.0, (1 + 3)^4 = 256, so R_bar = 256 / (256 + 256) = 0.500. A single-equilibrium MWC protein always has n_H ≥ 1; n_H = 0.65 indicates negative cooperativity (KNF σ < 1) or heterogeneous sites.",
+        "lesson_ids": [
+          "biochemistry-35"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biochemistry-35:allostery-claims",
+      "type": "multiple_select",
+      "prompt": "Which statements about MWC, KNF, and hemoglobin T/R cooperativity are correct? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "biochemistry-35-objective-1",
+        "biochemistry-35-objective-2",
+        "biochemistry-35-objective-3"
+      ],
+      "feedback": {
+        "hint": "Check symmetry vs hybrid states, R_bar vs Y_bar, myoglobin's monomeric structure, and heme spin changes.",
+        "solution": "MWC excludes hybrids, KNF allows hybrids and σ < 1 negative cooperativity, and monomeric myoglobin lacks a quaternary T/R interface. In contrast, R_bar > Y_bar for c = 0 at finite α, and O₂ converts Fe²⁺ to low-spin and breaks T-state salt bridges.",
+        "lesson_ids": [
+          "biochemistry-35"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "options": [
+        "The concerted MWC model forbids hybrid oligomers such as T₂R₂ because all subunits change quaternary state together.",
+        "With exclusive R-state binding (c = 0) at finite ligand, R_bar equals Y_bar identically at every concentration.",
+        "The sequential KNF model permits mixed hybrid intermediates and can account for negative cooperativity (σ < 1).",
+        "Isolated myoglobin cannot display hemoglobin-like quaternary cooperativity because it lacks intersubunit salt bridges and a second dimer.",
+        "In hemoglobin, O₂ binding stabilizes the five-coordinate high-spin state of Fe²⁺ and strengthens T-state salt bridges."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "biochemistry-36:his146-protonation-shift",
+      "type": "numeric",
+      "prompt": "In a synthetic Bohr-group model, His146β has pK_a = 8.0 in the T state and pK_a = 6.5 in the R state. At pH 7.3, what is the difference in protonated fraction f_T − f_R per β chain? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-36-objective-1"
+      ],
+      "feedback": {
+        "hint": "Use f_BH+ = 1 / (1 + 10^(pH − pK_a)) for both states and subtract.",
+        "solution": "At pH 7.3, f_T = 1/(1 + 10^(−0.7)) = 0.8337 and f_R = 1/(1 + 10^(0.8)) = 0.1368, so f_T − f_R = 0.697.",
+        "lesson_ids": [
+          "biochemistry-36"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.6968555805802281,
+        "unit": "",
+        "tolerance": 0.004,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "biochemistry-36:bohr-p50-shift",
+      "type": "numeric",
+      "prompt": "A synthetic hemoglobin model has Bohr coefficient Φ_B = Δlog₁₀(P₅₀)/ΔpH = −0.45 and P₅₀ = 26.0 mmHg at pH 7.40. What is P₅₀ (in mmHg) at pH 7.15? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-36-objective-1"
+      ],
+      "feedback": {
+        "hint": "Use P₅₀(new) = P₅₀(old) × 10^(Φ_B × ΔpH) with ΔpH = −0.25.",
+        "solution": "Δlog₁₀(P₅₀) = (−0.45)(−0.25) = +0.1125, so P₅₀ = 26.0 × 10^(0.1125) = 33.7 mmHg.",
+        "lesson_ids": [
+          "biochemistry-36"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 33.68785413544251,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "biochemistry-36:bohr-unloading-gain",
+      "type": "numeric",
+      "prompt": "Using the Hill equation (n = 2.8), a synthetic carrier loads in the lungs at P = 100 mmHg (pH 7.40, P₅₀ = 26.0 mmHg) and unloads in active tissue at P = 30.0 mmHg where acidification shifts P₅₀ to 32.0 mmHg. What percentage of total capacity is unloaded between lungs and tissue? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-36-objective-1"
+      ],
+      "feedback": {
+        "hint": "Compute 100 × [Y(100, P₅₀ = 26.0) − Y(30.0, P₅₀ = 32.0)].",
+        "solution": "Y_lung = 100^2.8/(26.0^2.8 + 100^2.8) = 97.76%, and Y_tissue = 30.0^2.8/(32.0^2.8 + 30.0^2.8) = 45.49%, giving 52.3% unloaded.",
+        "lesson_ids": [
+          "biochemistry-36"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 52.25615338555586,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "biochemistry-36:bpg-leff-scaling",
+      "type": "numeric",
+      "prompt": "A synthetic MWC hemoglobin model has intrinsic L₀ = 350 without 2,3-BPG, and one 2,3-BPG molecule binds exclusively to the central cavity of the T state with K_BPG,T = 0.040 mM. What is the apparent allosteric constant L_eff at [2,3-BPG] = 4.36 mM? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-36-objective-2"
+      ],
+      "feedback": {
+        "hint": "With 1:1 BPG stoichiometry in T, L_eff = L₀(1 + [BPG]/K_BPG,T).",
+        "solution": "L_eff = 350 × (1 + 4.36 / 0.040) = 350 × 110 = 38500.",
+        "lesson_ids": [
+          "biochemistry-36"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 38500.0,
+        "unit": "",
+        "tolerance": 200.0,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "biochemistry-36:co2-bicarbonate-fraction",
+      "type": "numeric",
+      "prompt": "Across a synthetic tissue capillary bed, total blood CO₂ rises by 2.40 mmol/L, comprising 0.18 mmol/L physically dissolved CO₂, 0.36 mmol/L carbaminohemoglobin, and the remainder as HCO₃⁻. What percentage of the added CO₂ is transported as HCO₃⁻? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-36-objective-3"
+      ],
+      "feedback": {
+        "hint": "Subtract dissolved and carbamino CO₂ from 2.40 mmol/L, divide by 2.40, and multiply by 100.",
+        "solution": "Bicarbonate accounts for 2.40 − 0.18 − 0.36 = 1.86 mmol/L, which is 1.86 / 2.40 × 100 = 77.5%.",
+        "lesson_ids": [
+          "biochemistry-36"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 77.5,
+        "unit": "",
+        "tolerance": 0.4,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "biochemistry-36:bpg-hbf-structural-basis",
+      "type": "single_choice",
+      "prompt": "Why does fetal hemoglobin (HbF, α₂γ₂) exhibit higher O₂ affinity than adult hemoglobin (HbA, α₂β₂) when both are assayed with physiological 2,3-BPG?",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-36-objective-2"
+      ],
+      "feedback": {
+        "hint": "Compare the central-cavity residues in β versus γ subunits that coordinate anionic 2,3-BPG.",
+        "solution": "Substituting Ser143γ for His143β removes two positive charges from the central cavity, weakening 2,3-BPG affinity, lowering L_eff, and left-shifting HbF relative to HbA in the presence of 2,3-BPG.",
+        "lesson_ids": [
+          "biochemistry-36"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "options": [
+        "Replacing positively charged His143β with neutral Ser143γ weakens 2,3-BPG binding in the central cavity, reducing T-state stabilization (lower L_eff).",
+        "The γ subunit lacks proximal His F8, locking its heme iron permanently in the low-spin R state.",
+        "2,3-BPG binds exclusively to the R state of HbF and acts as an allosteric activator.",
+        "HbF forms covalent carbamates at every lysine side chain, preventing T-state salt bridges."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "biochemistry-36:chloride-shift-mechanism",
+      "type": "single_choice",
+      "prompt": "What is the primary mechanistic role of the Hamburger chloride shift (Band 3 / AE1) in erythrocytes passing through metabolically active tissues?",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-36-objective-3"
+      ],
+      "feedback": {
+        "hint": "Track which anion leaves and which enters the erythrocyte in tissues while keeping net charge transfer zero.",
+        "solution": "Band 3 performs electroneutral 1:1 HCO₃⁻ efflux / Cl⁻ influx in tissue capillaries, removing HCO₃⁻ product from the red cell so carbonic anhydrase continues converting CO₂ into bicarbonate.",
+        "lesson_ids": [
+          "biochemistry-36"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "options": [
+        "It exports carbonic-anhydrase-generated HCO₃⁻ into plasma in electroneutral 1:1 exchange for Cl⁻ entering the red cell, sustaining CO₂ hydration without building membrane charge.",
+        "It pumps Cl⁻ out of the red cell via ATP hydrolysis to force dissolved CO₂ out of hemoglobin.",
+        "It imports HCO₃⁻ from plasma into the red cell so carbonic anhydrase can synthesize 2,3-BPG.",
+        "It transports protonated His146β across the plasma membrane to buffer interstitial fluid."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "biochemistry-36:bohr-and-haldane-ledger",
+      "type": "data_interpretation",
+      "prompt": "In a synthetic capillary blood-gas ledger, erythrocyte carbonic anhydrase generates 1.80 mmol/L of new HCO₃⁻, of which 80.0% is exported to plasma via 1:1 Band 3 exchange. Report the stoichiometric Cl⁻ imported into erythrocytes in mmol/L (bare number to three significant figures) and identify the matching Haldane coupling statement.",
+      "points": 2,
+      "objective_ids": [
+        "biochemistry-36-objective-1",
+        "biochemistry-36-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "chloride_imported",
+          "type": "numeric",
+          "prompt": "Concentration of Cl⁻ imported into erythrocytes per liter of blood (mmol/L).",
+          "unit": "mmol/L",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "haldane_interpretation",
+          "type": "single_choice",
+          "prompt": "How does O₂ unloading in tissues couple to H⁺ buffering and CO₂ uptake (the Haldane effect)?",
+          "options": [
+            "Shifting R → T raises the pK_a of Bohr groups such as His146β and favors N-terminal carbamate salt bridges, increasing hemoglobin's capacity to absorb H⁺ and CO₂.",
+            "Shifting R → T lowers the pK_a of His146β, releasing H⁺ to drive carbonic anhydrase backward toward dissolved CO₂.",
+            "O₂ unloading blocks Band 3 exchange so all CO₂ remains trapped as neutral carbonic acid.",
+            "Deoxyhemoglobin hydrolyzes 2,3-BPG to generate bicarbonate directly inside the heme pocket."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "chloride_imported",
+            "type": "numeric",
+            "answer": 1.4400000000000002,
+            "unit": "mmol/L",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "haldane_interpretation",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Exporting 80.0% of 1.80 mmol/L HCO₃⁻ at 1:1 stoichiometry imports an equal molar concentration of Cl⁻.",
+        "solution": "Cl⁻ imported = 0.800 × 1.80 = 1.44 mmol/L. By Haldane/Bohr reciprocity, O₂ unloading (R → T) raises Bohr-group pK_a values and promotes carbamate salt bridges, helping buffer H⁺ from carbonic anhydrase and carry CO₂.",
+        "lesson_ids": [
+          "biochemistry-36"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biochemistry-36:co2-bohr-claims",
+      "type": "multiple_select",
+      "prompt": "Which statements about the Bohr effect, 2,3-BPG, and CO₂ transport are correct? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "biochemistry-36-objective-1",
+        "biochemistry-36-objective-2",
+        "biochemistry-36-objective-3"
+      ],
+      "feedback": {
+        "hint": "Check BPG's binding pocket, the nucleophile for carbamate formation, the sign of Φ_B, and where carbonic anhydrase acts.",
+        "solution": "2,3-BPG stabilizes T in the central cavity, carbamates form at N-terminal α-amino groups, and Φ_B < 0 links lower pH to higher P₅₀. Conversely, in the lungs O₂ binding drives R formation and reverses the chloride shift (HCO₃⁻ enters, Cl⁻ exits), and carbonic anhydrase is an ATP-independent zinc enzyme inside erythrocytes.",
+        "lesson_ids": [
+          "biochemistry-36"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "options": [
+        "2,3-BPG binds selectively in the positively charged central cavity between the β subunits of T-state hemoglobin, raising L_eff.",
+        "Carbaminohemoglobin forms primarily at unprotonated N-terminal α-amino groups (R-NH₂ + CO₂ ⇌ R-NH-COO⁻ + H⁺) rather than side-chain carboxylates.",
+        "A negative Bohr coefficient (Φ_B < 0) means that lowering tissue pH shifts P₅₀ rightward and increases O₂ unloading.",
+        "In pulmonary capillaries, O₂ binding stabilizes the T state so erythrocytes import Cl⁻ and release HCO₃⁻ into plasma.",
+        "Carbonic anhydrase is located in plasma rather than erythrocytes and requires ATP hydrolysis to hydrate CO₂."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "biochemistry-37:aldohexose-stereoisomers",
+      "type": "numeric",
+      "prompt": "An open-chain aldohexose has 4 internal chiral carbons (C2 through C5). How many total open-chain stereoisomers (including both D and L configurations) exist for an aldohexose? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-37-objective-1"
+      ],
+      "feedback": {
+        "hint": "Each independent chiral center doubles the number of stereoisomers: 2^n.",
+        "solution": "With n = 4 chiral carbons, an open-chain aldohexose has 2^4 = 16 stereoisomers (8 D-sugars and 8 L-sugars).",
+        "lesson_ids": [
+          "biochemistry-37"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 16,
+        "unit": "",
+        "tolerance": 0.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "biochemistry-37:mutarotation-alpha-fraction",
+      "type": "numeric",
+      "prompt": "In a synthetic aqueous mutarotation experiment, pure α-anomer has specific rotation +120.0°, pure β-anomer has +20.0°, and the equilibrated mixture reads +55.0°. Neglecting open-chain trace species, what is the equilibrium mole fraction of the α-anomer? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-37-objective-1"
+      ],
+      "feedback": {
+        "hint": "Solve f_α [α]_α + (1 − f_α)[α]_β = [α]_eq for f_α.",
+        "solution": "f_α = (55.0 − 20.0) / (120.0 − 20.0) = 35.0 / 100.0 = 0.350.",
+        "lesson_ids": [
+          "biochemistry-37"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.35,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "biochemistry-37:anomer-delta-g",
+      "type": "numeric",
+      "prompt": "At 25 °C (RT = 2.479 kJ/mol), a synthetic pyranose equilibrates to 30.0% α-anomer and 70.0% β-anomer. What is ΔG° (in kJ/mol) for the conversion α-anomer → β-anomer? Include units (kJ/mol) and report to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-37-objective-1"
+      ],
+      "feedback": {
+        "hint": "Compute K_eq = [β]/[α] = 0.70/0.30, then evaluate ΔG° = −RT ln(K_eq).",
+        "solution": "K_eq = 7/3 = 2.333, so ΔG° = −2.479 × ln(7/3) = −2.10 kJ/mol.",
+        "lesson_ids": [
+          "biochemistry-37"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": -2.100451395899878,
+        "unit": "kJ/mol",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "biochemistry-37:glycogen-nonreducing-ends",
+      "type": "numeric",
+      "prompt": "A synthetic glycogen-like particle contains 1,800 glucosyl residues, 1 reducing end, and an average α(1→6) branch frequency of 1 branch per 12 residues (150 branch points). How many non-reducing ends does this particle expose? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-37-objective-3"
+      ],
+      "feedback": {
+        "hint": "A linear chain starts with 1 non-reducing end, and each α(1→6) branch adds 1 more.",
+        "solution": "With B = 150 branch points and 1 reducing end, the number of non-reducing ends is B + 1 = 151.",
+        "lesson_ids": [
+          "biochemistry-37"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 151,
+        "unit": "",
+        "tolerance": 0.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "biochemistry-37:gag-negative-charge",
+      "type": "numeric",
+      "prompt": "A synthetic glycosaminoglycan chain has 45 identical repeating disaccharide units, each carrying one deprotonated uronic-acid carboxylate (−COO⁻) and two sulfate ester groups (−OSO₃⁻) at pH 7.4. What is the magnitude of total negative charge (number of elementary negative charges) on one chain? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-37-objective-3"
+      ],
+      "feedback": {
+        "hint": "Count the anionic groups per disaccharide and multiply by 45.",
+        "solution": "Each disaccharide carries 1 + 2 = 3 negative charges, so 45 disaccharides carry 45 × 3 = 135 elementary negative charges.",
+        "lesson_ids": [
+          "biochemistry-37"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 135,
+        "unit": "",
+        "tolerance": 0.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "biochemistry-37:reducing-sugar-classification",
+      "type": "single_choice",
+      "prompt": "Which common disaccharide is a non-reducing sugar, and what structural feature makes it non-reducing?",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-37-objective-2"
+      ],
+      "feedback": {
+        "hint": "A reducing sugar requires at least one free anomeric hemiacetal or hemiketal.",
+        "solution": "In sucrose, glucose C1 and fructose C2 are both tied up in the α(1↔2β) linkage, leaving no free hemiacetal or hemiketal. Maltose, lactose, and cellobiose each retain one free C1 hemiacetal and are reducing sugars.",
+        "lesson_ids": [
+          "biochemistry-37"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "options": [
+        "Sucrose: its α(1↔2β) glycosidic bond joins both anomeric carbons (glucose C1 and fructose C2), locking both rings as acetals/ketals so neither can open.",
+        "Maltose: its α(1→4) linkage uses C4 of the second glucose, locking both rings against ring opening.",
+        "Lactose: galactose is a C4 epimer of glucose, preventing mutarotation at the glucose C1 hemiacetal.",
+        "Cellobiose: β(1→4) linkages prevent any free hemiacetal from forming at either end of the dimer."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "biochemistry-37:cellulose-vs-amylose-geometry",
+      "type": "single_choice",
+      "prompt": "Why does β(1→4)-linked cellulose pack into rigid, water-insoluble microfibrils whereas α(1→4)-linked amylose adopts a curved helical conformation?",
+      "points": 1,
+      "objective_ids": [
+        "biochemistry-37-objective-3"
+      ],
+      "feedback": {
+        "hint": "Compare the relative orientation of adjacent pyranose rings in β(1→4) versus α(1→4) glycosidic bonds.",
+        "solution": "The equatorial β(1→4) linkage flips each glucose 180°, generating straight chains stabilized by intrachain O3-H···O5′ and interchain hydrogen bonds; α(1→4) bonds create a consistent turn that coils into a helix.",
+        "lesson_ids": [
+          "biochemistry-37"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "options": [
+        "In cellulose, the β(1→4) geometry rotates each successive glucopyranose 180° relative to its neighbor, forming straight ribbons with extensive intrachain and interchain hydrogen bonding.",
+        "Cellulose contains frequent α(1→6) branches that cross-link adjacent chains covalently.",
+        "Amylose lacks C2 and C3 hydroxyls, preventing hydrogen bonds between neighboring residues.",
+        "In cellulose, every ring adopts a furanose five-membered conformation that stacks flat."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "biochemistry-37:anomeric-equilibrium-and-epimers",
+      "type": "data_interpretation",
+      "prompt": "A synthetic D-aldohexose equilibrates in water to an α-anomer mole fraction f_α = 0.250 (with negligible open-chain species), and a separate comparison contrasts α- versus β-D-glucopyranose in the ⁴C₁ chair. Report the anomeric equilibrium constant K_eq = [β]/[α] as a bare number to three significant figures and select the structural explanation.",
+      "points": 2,
+      "objective_ids": [
+        "biochemistry-37-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "keq_beta_over_alpha",
+          "type": "numeric",
+          "prompt": "Equilibrium constant K_eq = [β]/[α] when f_α = 0.250.",
+          "unit": "",
+          "points": 1,
+          "significant_figures": 3
+        },
+        {
+          "id": "chair_stability_interpretation",
+          "type": "single_choice",
+          "prompt": "Why does β-D-glucopyranose predominate over α-D-glucopyranose at equilibrium in water?",
+          "options": [
+            "In the ⁴C₁ chair of β-D-glucopyranose, all five non-hydrogen ring substituents (including the anomeric C1-OH) sit equatorial, minimizing 1,3-diaxial steric clashes.",
+            "In β-D-glucopyranose, the anomeric C1-OH sits axial and trans to C2-OH, eliminating all equatorial substituents.",
+            "Only β-D-glucopyranose can undergo ring opening during mutarotation.",
+            "D-glucose is levorotatory, which forces the β-anomer to have fewer chiral centers."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "keq_beta_over_alpha",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "chair_stability_interpretation",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "With f_α = 0.250, f_β = 0.750; divide f_β by f_α and inspect axial vs equatorial positions in ⁴C₁ D-glucose.",
+        "solution": "K_eq = 0.750 / 0.250 = 3.00. In ⁴C₁ β-D-glucopyranose, C1-OH through C5-CH₂OH are all equatorial, avoiding 1,3-diaxial repulsion.",
+        "lesson_ids": [
+          "biochemistry-37"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biochemistry-37:carbohydrate-claims",
+      "type": "multiple_select",
+      "prompt": "Which statements about carbohydrate stereochemistry and polysaccharides are correct? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "biochemistry-37-objective-1",
+        "biochemistry-37-objective-2",
+        "biochemistry-37-objective-3"
+      ],
+      "feedback": {
+        "hint": "Check D/L vs optical sign, C4 epimer identity, chitin monomer/linkage, reducing vs non-reducing end counts, and ketohexose chiral carbons.",
+        "solution": "D/L depends on the highest-numbered chiral center, D-galactose is the C4 epimer of D-glucose, and chitin is β(1→4) poly-GlcNAc. In contrast, glycogen has 1 reducing end and B + 1 non-reducing ends, and a 2-ketohexose has 3 chiral carbons (8 stereoisomers).",
+        "lesson_ids": [
+          "biochemistry-37"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biochemistry practice developed with substantial AI assistance; no external problem, external proof, problem or dataset imported."
+        ]
+      },
+      "options": [
+        "D versus L assignment depends on the configuration of the highest-numbered chiral carbon (C5 in hexoses), not the sign of optical rotation.",
+        "D-glucose and D-galactose are C4 epimers because they differ in configuration at carbon 4 only.",
+        "Chitin is a β(1→4)-linked polymer of N-acetyl-D-glucosamine that shares extended ribbon packing with cellulose.",
+        "A branched glycogen particle with 100 α(1→6) branch points has 101 reducing ends and 1 non-reducing end.",
+        "An open-chain 2-ketohexose such as D-fructose has 4 internal chiral carbons and 16 open-chain stereoisomers."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
     }
   ]
 }
