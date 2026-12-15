@@ -1,0 +1,1712 @@
+{
+  "schema_version": "1.0",
+  "id": "developmental-biology",
+  "title": "Developmental Biology",
+  "description": "Quantitative first-principles developmental biology linking fertilization ionic blocks and cortical calcium waves, cleavage doubling and MZT titration, morphogen synthesis-diffusion-decay and French-flag precision, Turing reaction-diffusion patterning, cooperative Hill gap-gene sharpening, gastrulation convergent extension and EMT bistability, Spemann organizer BMP shuttling, Notch-Delta lateral inhibition, somitogenesis clock-and-wavefront scaling, Hox collinearity, limb-bud ZPA/AER feedback, Murray's law branching, epimorphic blastema regeneration, cis-regulatory evo-devo, and clonal lineage tracing across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Life sciences",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Developmental Biology course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV morphogen/somite/lineage virtual lab, 1 optional coupled patterning project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "cell-biology",
+      "molecular-biology"
+    ],
+    "recommended_course_ids": [
+      "genetics"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Eukaryotic cell architecture, cytoskeletal mechanics, and cell-cycle regulation",
+      "Gene transcription, RNA processing, and signaling pathway kinetics",
+      "Introductory differential equations and Mendelian/molecular genetics (recommended)"
+    ],
+    "statement": "Recommended sequence: Foundations of Cell and Molecular Biology; Molecular Biology; Genetics & Genomics (recommended). These project-planned dependencies do not establish any university's admission or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "developmental-biology-outcome-1",
+      "description": "Quantify fertilization membrane-depolarization blocks, cortical calcium wave propagation, cleavage-cycle doubling kinetics, and maternal-to-zygotic transition (MZT) nucleocytoplasmic titration thresholds.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "developmental-biology-outcome-2",
+      "description": "Formulate steady-state synthesis-diffusion-decay (SDD) morphogen gradients, French-flag positional thresholds, Hill-regulated gap-gene boundary sharpening, and two-component Turing reaction-diffusion instability bounds.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "developmental-biology-outcome-3",
+      "description": "Model gastrulation convergent extension, E-cadherin/Snail epithelial-to-mesenchymal transition (EMT) switching, Spemann organizer BMP inhibition, and lateral Notch-Delta neurogenic salt-and-pepper bifurcation.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "developmental-biology-outcome-4",
+      "description": "Analyze somitogenesis clock-and-wavefront segmentation scaling, Hox collinear chromatin opening, limb-bud ZPA Sonic hedgehog (Shh) and AER FGF feedback, and branching morphogenesis Laplacian/Murray scaling.",
+      "bloom": "apply"
+    },
+    {
+      "id": "developmental-biology-outcome-5",
+      "description": "Reconcile synthetic morphogen-gradient decay, somitogenesis oscillation-wavefront, and clonal lineage-barcode traces while preserving blank unrecorded channels and correlated sweep provenance.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "developmental-biology-outcome-6",
+      "description": "Synthesize coupled developmental patterning, EMT-migration, branching, epimorphic blastema regeneration, cis-regulatory evo-devo, and lineage-tracing constraints across synthetic models under strict non-clinical, non-dosing, and non-regulatory boundaries.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "developmental-biology-1-objective-1",
+      "description": "Calculate Nernst sodium depolarization shifts and fast electrical polyspermy block potentials.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-1"
+      ]
+    },
+    {
+      "id": "developmental-biology-1-objective-2",
+      "description": "Determine Fisher-Kolmogorov cortical Ca2+ wave speeds and semicircular transit times across oocytes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-1"
+      ]
+    },
+    {
+      "id": "developmental-biology-1-objective-3",
+      "description": "Solve exponential cleavage doubling and MZT nucleocytoplasmic titration cycles for diploid vs. haploid zygotes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-1"
+      ]
+    },
+    {
+      "id": "developmental-biology-2-objective-1",
+      "description": "Calculate steady-state SDD characteristic decay length lambda = sqrt(D/k) and French-flag boundary coordinates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "developmental-biology-2-objective-2",
+      "description": "Evaluate positional boundary error sigma_x = lambda * CV_C and compare reach versus precision.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "developmental-biology-2-objective-3",
+      "description": "Contrast exponential SDD amplitude shifts against self-enhanced power-law buffering and expander-repressor size scaling.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "developmental-biology-3-objective-1",
+      "description": "Verify homogeneous reaction stability (trace < 0, det > 0) and the diffusion-driven Turing instability inequality.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "developmental-biology-3-objective-2",
+      "description": "Calculate fastest-growing spatial wavenumber q_peak and critical Turing wavelength Lambda_T.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "developmental-biology-3-objective-3",
+      "description": "Analyze Schnakenberg activator-inhibitor steady states and domain-size mode-cutoff thresholds.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "developmental-biology-4-objective-1",
+      "description": "Compute cooperative Hill enhancer boundary position x_1/2, slope n/(4*lambda), and transition width 4*lambda/n.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "developmental-biology-4-objective-2",
+      "description": "Evaluate mutual-repression toggle nullcline strength rho = alpha / (gamma * K) for gap-gene bistability.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "developmental-biology-4-objective-3",
+      "description": "Distinguish pure maternal exponential decoding shifts from canalized gap-network compensation and L-scaling.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "developmental-biology-5-objective-1",
+      "description": "Calculate area- and volume-conserving convergent extension widths and logarithmic Hencky strains.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "developmental-biology-5-objective-2",
+      "description": "Determine epithelial invagination curvature R_curve from apical vs. basal cell widths and explain DAH sorting.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "developmental-biology-5-objective-3",
+      "description": "Analyze Snail-ZEB-miR-200 hysteretic EMT switching and E-cadherin repression fold-changes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "developmental-biology-6-objective-1",
+      "description": "Solve mass-action Chordin/Noggin-BMP binding quadratics for free signaling ligand [B]_free.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "developmental-biology-6-objective-2",
+      "description": "Determine minimum antagonist concentration C_tot* required to suppress free BMP below neural thresholds.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "developmental-biology-6-objective-3",
+      "description": "Explain facilitated Chordin-Tolloid BMP shuttling and half-embryo dorsal-ventral proportion scaling.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "developmental-biology-7-objective-1",
+      "description": "Compute trans-activation and repression derivatives to evaluate two-cell Notch-Delta loop gain G.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "developmental-biology-7-objective-2",
+      "description": "Apply the hexagonal-lattice alternating eigenvalue (-1/2) bifurcation threshold G > 2.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "developmental-biology-7-objective-3",
+      "description": "Explain how intracellular cis-inhibition sharpens sender/receiver separation and prevents neurogenic hyperplasia.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "developmental-biology-8-objective-1",
+      "description": "Calculate somite anteroposterior length S = v_wf * T_clk and segment counts across developmental windows.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "developmental-biology-8-objective-2",
+      "description": "Evaluate delayed negative-feedback Hes oscillator periods from intron-splicing and translation delays.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "developmental-biology-8-objective-3",
+      "description": "Quantify 3'-to-5' Hox chromatin opening lag times and distinguish kinematic phase waves from cell migration.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "developmental-biology-9-objective-1",
+      "description": "Calculate cumulative ZPA Shh dosage-time spatial reach I_Shh = C_0 * t_exp * exp(-x / lambda_Shh).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "developmental-biology-9-objective-2",
+      "description": "Analyze the reciprocal ZPA Shh-Gremlin1-AER FGF positive feedback loop and its proliferative termination.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "developmental-biology-9-objective-3",
+      "description": "Determine autopod digit-ray counts from distal handplate width W_auto and BMP-Sox9-Wnt Turing wavelength.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "developmental-biology-10-objective-1",
+      "description": "Apply Murray's cubic law r_0^3 = r_1^3 + r_2^3 to symmetric and asymmetric vascular/airway bifurcations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "developmental-biology-10-objective-2",
+      "description": "Compute cumulative cross-sectional area expansion 2^(g/3) and verify constant wall shear stress across orders.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "developmental-biology-10-objective-3",
+      "description": "Explain FGF10-FGFR2b-Sprouty2 tip clefting and Mullins-Sekerka Laplacian branching instabilities.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "developmental-biology-11-objective-1",
+      "description": "Compute nerve-trophic effective proliferation rates r_eff across intact, partial, and denervated blastemas.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "developmental-biology-11-objective-2",
+      "description": "Solve logistic blastema regrowth trajectories for regeneration milestone times t_f.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "developmental-biology-11-objective-3",
+      "description": "Explain distal transformation, intercalary coordinate averaging, and proportional planarian Wnt/Notum scaling.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "developmental-biology-12-objective-1",
+      "description": "Quantify pleiotropic survival penalties W = (1 - s)^N_t explaining cis-regulatory evo-devo bias.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "developmental-biology-12-objective-2",
+      "description": "Compute independent and noise-correlated shadow-enhancer joint failure probabilities.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "developmental-biology-12-objective-3",
+      "description": "Determine allometric scaling exponents b from Y = a * X^b and interpret heterochronic shifts.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "developmental-biology-13-objective-1",
+      "description": "Recompute SDD decay length and French-flag boundary coordinates across synthetic traces DB01-DB06.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-5"
+      ]
+    },
+    {
+      "id": "developmental-biology-13-objective-2",
+      "description": "Verify clock-and-wavefront somite predictions S_pred = v_wf * T_clk and diagnose DB04 mismatch.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-5"
+      ]
+    },
+    {
+      "id": "developmental-biology-13-objective-3",
+      "description": "Reconcile clonal barcode collision risks while preserving blank unrecorded DB05 cells and correlated sweeps.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-5"
+      ]
+    },
+    {
+      "id": "developmental-biology-14-objective-1",
+      "description": "Compute Poisson monoclonal labeling yield and polyclonal contamination fractions in sparse clonal induction.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "developmental-biology-14-objective-2",
+      "description": "Calculate birthday-paradox barcode collision probabilities P_coll and size library diversity M.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "developmental-biology-14-objective-3",
+      "description": "Analyze antagonistic couplings across SDD reach/precision, Turing ratio, somite size, and clonal sampling.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "developmental-biology-project-guide-objective-1",
+      "description": "Evaluate coupled SDD reach, boundary precision, somite length, Turing ratio, and barcode collision across candidates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "developmental-biology-project-guide-objective-2",
+      "description": "Reconcile rehearsal pairs R_DEV_1 and R_DEV_2 against all five synthetic thresholds before screening P_D1..P_D4.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "developmental-biology-project-guide-objective-3",
+      "description": "Document five-equation model idealizations, orthogonal verification probes, and non-clinical scope exclusions.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "developmental-biology-15-objective-1",
+      "description": "Evaluate cross-scale timescale separation between morphogen clearance, diffusion, and tissue growth.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "developmental-biology-15-objective-2",
+      "description": "Verify dimensional consistency, conservation laws, and asymptotic limits across developmental equations.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "developmental-biology-15-objective-3",
+      "description": "Propagate thermal or kinetic parameter perturbations across cleavage, SDD, somite, and branching modules.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "developmental-biology-16-objective-1",
+      "description": "Identify scalar observation degeneracies in steady-state (D, k), amplitude-vs-lambda, and v_wf*T_clk products.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "developmental-biology-16-objective-2",
+      "description": "Design orthogonal transient FRAP, domain-width, and budding-frequency perturbations to break confounding.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "developmental-biology-16-objective-3",
+      "description": "Keep model-identifiability conclusions strictly bounded away from clinical diagnostics or human intervention.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "developmental-biology-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Fertilization Ionic Blocks, Ca2+ Waves, Cleavage & MZT",
+        "lesson_ids": [
+          "developmental-biology-1"
+        ],
+        "assessment_ids": [
+          "developmental-biology-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Morphogen SDD Gradients & French-Flag Precision",
+        "lesson_ids": [
+          "developmental-biology-2"
+        ],
+        "assessment_ids": [
+          "developmental-biology-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Turing Reaction-Diffusion Patterning & Wavelength",
+        "lesson_ids": [
+          "developmental-biology-3"
+        ],
+        "assessment_ids": [
+          "developmental-biology-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Anterior-Posterior Axis, Hill Enhancers & Gap Mutual Repression",
+        "lesson_ids": [
+          "developmental-biology-4"
+        ],
+        "assessment_ids": [
+          "developmental-biology-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Gastrulation Mechanics, Convergent Extension & EMT Bistability",
+        "lesson_ids": [
+          "developmental-biology-5"
+        ],
+        "assessment_ids": [
+          "developmental-biology-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Spemann Organizer, BMP Shuttling & Neural Induction",
+        "lesson_ids": [
+          "developmental-biology-6"
+        ],
+        "assessment_ids": [
+          "developmental-biology-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Lateral Inhibition & Notch-Delta Neurogenic Patterning",
+        "lesson_ids": [
+          "developmental-biology-7"
+        ],
+        "assessment_ids": [
+          "developmental-biology-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Somitogenesis Clock-and-Wavefront & Hox Collinearity",
+        "lesson_ids": [
+          "developmental-biology-8"
+        ],
+        "assessment_ids": [
+          "developmental-biology-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Limb-Bud ZPA Shh, AER FGF Feedback & Digit Spacing",
+        "lesson_ids": [
+          "developmental-biology-9"
+        ],
+        "assessment_ids": [
+          "developmental-biology-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Branching Morphogenesis & Murray's Law Vascular Scaling",
+        "lesson_ids": [
+          "developmental-biology-10"
+        ],
+        "assessment_ids": [
+          "developmental-biology-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Epimorphic Regeneration, Blastema Growth & Positional Memory",
+        "lesson_ids": [
+          "developmental-biology-11"
+        ],
+        "assessment_ids": [
+          "developmental-biology-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Cis-Regulatory Evo-Devo & Morphogenesis Virtual Lab",
+        "lesson_ids": [
+          "developmental-biology-12",
+          "developmental-biology-13"
+        ],
+        "assessment_ids": [
+          "developmental-biology-12-practice",
+          "developmental-biology-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Clonal Lineage Tracing, Coupled Constraints & Project Guide",
+        "lesson_ids": [
+          "developmental-biology-14",
+          "developmental-biology-project-guide"
+        ],
+        "assessment_ids": [
+          "developmental-biology-14-practice",
+          "developmental-biology-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative Synthesis, Model Identifiability & Integrative Self-Checks",
+        "lesson_ids": [
+          "developmental-biology-15",
+          "developmental-biology-16"
+        ],
+        "assessment_ids": [
+          "developmental-biology-15-practice",
+          "developmental-biology-16-practice",
+          "developmental-biology-integrative-project",
+          "developmental-biology-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Workload remains unmeasured (null) in this partial, unreviewed formative package; no semester credit or equivalency is claimed."
+  },
+  "modules": [
+    {
+      "id": "developmental-biology-module-1",
+      "title": "Fertilization Ionic Blocks, Cortical Calcium Waves, Cleavage Scaling, and MZT Titration",
+      "source_ids": [
+        "developmental-biology-ref-mit-7-22-landing",
+        "developmental-biology-ref-mit-7-22-syllabus",
+        "developmental-biology-ref-gilbert-toc",
+        "developmental-biology-ref-openstax-43-6"
+      ],
+      "lessons": [
+        {
+          "id": "developmental-biology-1",
+          "title": "Fertilization Ionic Blocks, Cortical Calcium Waves, Cleavage Scaling, and MZT Titration",
+          "reading": "modules/01-fertilization-cleavage-mzt-kinetics.md",
+          "objectives": [
+            "developmental-biology-1-objective-1",
+            "developmental-biology-1-objective-2",
+            "developmental-biology-1-objective-3"
+          ],
+          "worked_example": "A synthetic 400-um oocyte with buffered Ca2+ diffusivity 25.0 um^2/s and release rate 0.640 s^-1 propagates a cortical wave at 2*sqrt(16.0) = 8.00 um/s, crossing a 628.3-um arc in 78.5 s while diploid N/C titration hits R* = 0.064 at cycle n* = 12.",
+          "question_ids": [
+            "developmental-biology-1:ca-wave-speed",
+            "developmental-biology-1:mzt-cycle-number",
+            "developmental-biology-1:fertilization-mzt-table",
+            "developmental-biology-1:cleavage-blocks-select",
+            "developmental-biology-1:nernst-fast-block",
+            "developmental-biology-1:blastomere-volume-ratio"
+          ],
+          "card_ids": [
+            "developmental-biology-1-card-1",
+            "developmental-biology-1-card-2",
+            "developmental-biology-1-card-3",
+            "developmental-biology-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developmental-biology-module-2",
+      "title": "Morphogen Synthesis-Diffusion-Decay, Scaling Laws, and French-Flag Positional Precision",
+      "source_ids": [
+        "developmental-biology-ref-mit-7-22-readings",
+        "developmental-biology-ref-gilbert-toc"
+      ],
+      "lessons": [
+        {
+          "id": "developmental-biology-2",
+          "title": "Morphogen Synthesis-Diffusion-Decay, Scaling Laws, and French-Flag Positional Precision",
+          "reading": "modules/02-morphogen-gradients-sdd-french-flag.md",
+          "objectives": [
+            "developmental-biology-2-objective-1",
+            "developmental-biology-2-objective-2",
+            "developmental-biology-2-objective-3"
+          ],
+          "worked_example": "For synthetic gradient SynthWing-2A (D = 12.0 um^2/s, k = 0.0030 s^-1, C_0 = 120.0 nM, theta = 15.0 nM, CV_C = 0.080), decay length lambda = 63.25 um places x_theta at 131.52 um with boundary blur sigma_x = 5.06 um; doubling C_0 shifts x_theta by +43.84 um.",
+          "question_ids": [
+            "developmental-biology-2:sdd-boundary-um",
+            "developmental-biology-2:boundary-precision-um",
+            "developmental-biology-2:sdd-powerlaw-table",
+            "developmental-biology-2:morphogen-scaling-select",
+            "developmental-biology-2:reflecting-boundary-condition",
+            "developmental-biology-2:precision-steepness-tradeoff"
+          ],
+          "card_ids": [
+            "developmental-biology-2-card-1",
+            "developmental-biology-2-card-2",
+            "developmental-biology-2-card-3",
+            "developmental-biology-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developmental-biology-module-3",
+      "title": "Turing Reaction-Diffusion Patterning, Activator-Inhibitor Instabilities, and Pattern Wavelength",
+      "source_ids": [
+        "developmental-biology-ref-mit-7-22-readings",
+        "developmental-biology-ref-gilbert-toc"
+      ],
+      "lessons": [
+        {
+          "id": "developmental-biology-3",
+          "title": "Turing Reaction-Diffusion Patterning, Activator-Inhibitor Instabilities, and Pattern Wavelength",
+          "reading": "modules/03-turing-reaction-diffusion-patterning.md",
+          "objectives": [
+            "developmental-biology-3-objective-1",
+            "developmental-biology-3-objective-2",
+            "developmental-biology-3-objective-3"
+          ],
+          "worked_example": "In dermal Turing system SynthPlacode-3A (f_u = 0.400, f_v = -0.900, g_u = 0.800, g_v = -0.600 h^-1; D_u = 5.00, D_v = 80.0 um^2/h), homogeneous stability holds (trace = -0.200, det = 0.480), D_v*f_u + D_u*g_v = 29.0 > 27.71 triggers instability, and Lambda_peak = 33.00 um.",
+          "question_ids": [
+            "developmental-biology-3:turing-wavelength-um",
+            "developmental-biology-3:dispersion-lhs",
+            "developmental-biology-3:schnakenberg-table",
+            "developmental-biology-3:turing-conditions-select",
+            "developmental-biology-3:turing-domain-minimum",
+            "developmental-biology-3:effective-diffusivity-ratio"
+          ],
+          "card_ids": [
+            "developmental-biology-3-card-1",
+            "developmental-biology-3-card-2",
+            "developmental-biology-3-card-3",
+            "developmental-biology-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developmental-biology-module-4",
+      "title": "Anterior-Posterior Axis Specification, Cooperative Hill Enhancers, and Gap-Gene Mutual Repression",
+      "source_ids": [
+        "developmental-biology-ref-mit-7-22-syllabus",
+        "developmental-biology-ref-gilbert-toc",
+        "developmental-biology-ref-openstax-16-4"
+      ],
+      "lessons": [
+        {
+          "id": "developmental-biology-4",
+          "title": "Anterior-Posterior Axis Specification, Cooperative Hill Enhancers, and Gap-Gene Mutual Repression",
+          "reading": "modules/04-bicoid-gap-genes-maternal-gradients.md",
+          "objectives": [
+            "developmental-biology-4-objective-1",
+            "developmental-biology-4-objective-2",
+            "developmental-biology-4-objective-3"
+          ],
+          "worked_example": "With anterior decay length lambda = 96.0 um, M_0 = 100.0 nM, and K = 12.5 nM, x_1/2 sits at 199.63 um; Hill cooperativity n = 6 yields slope 0.01563 um^-1 and transition width 64.0 um (8 nuclei), while symmetric repression gain rho = 4.0 > 2.0 secures bistable borders.",
+          "question_ids": [
+            "developmental-biology-4:hill-boundary-um",
+            "developmental-biology-4:transition-width-um",
+            "developmental-biology-4:gap-enhancer-table",
+            "developmental-biology-4:ap-canalization-select",
+            "developmental-biology-4:gap-nullcline-basin",
+            "developmental-biology-4:bicoid-dose-shift"
+          ],
+          "card_ids": [
+            "developmental-biology-4-card-1",
+            "developmental-biology-4-card-2",
+            "developmental-biology-4-card-3",
+            "developmental-biology-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developmental-biology-module-5",
+      "title": "Gastrulation Mechanics, Convergent Extension, Differential Adhesion, and EMT Bistability",
+      "source_ids": [
+        "developmental-biology-ref-mit-7-22-syllabus",
+        "developmental-biology-ref-gilbert-toc",
+        "developmental-biology-ref-openstax-43-6"
+      ],
+      "lessons": [
+        {
+          "id": "developmental-biology-5",
+          "title": "Gastrulation Mechanics, Convergent Extension, Differential Adhesion, and EMT Bistability",
+          "reading": "modules/05-gastrulation-mechanics-emt-switching.md",
+          "objectives": [
+            "developmental-biology-5-objective-1",
+            "developmental-biology-5-objective-2",
+            "developmental-biology-5-objective-3"
+          ],
+          "worked_example": "Elongating an incompressible mesodermal sheet from 200.0 by 450.0 um to L_f = 500.0 um narrows width to 180.0 um (strain +0.916), while apical constriction from 8.00 to 2.00 um in 24.0-um tall cells curves the plate to R_curve = 20.0 um.",
+          "question_ids": [
+            "developmental-biology-5:convergent-extension-width",
+            "developmental-biology-5:apical-wedge-radius",
+            "developmental-biology-5:gastrulation-emt-table",
+            "developmental-biology-5:gastrulation-mechanics-select",
+            "developmental-biology-5:volume-conservation-3d",
+            "developmental-biology-5:emt-cadherins"
+          ],
+          "card_ids": [
+            "developmental-biology-5-card-1",
+            "developmental-biology-5-card-2",
+            "developmental-biology-5-card-3",
+            "developmental-biology-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developmental-biology-module-6",
+      "title": "Dorsal-Ventral Polarity, Spemann Organizer BMP Shuttling, and Neural Induction",
+      "source_ids": [
+        "developmental-biology-ref-mit-7-22-readings",
+        "developmental-biology-ref-gilbert-toc",
+        "developmental-biology-ref-openstax-43-7"
+      ],
+      "lessons": [
+        {
+          "id": "developmental-biology-6",
+          "title": "Dorsal-Ventral Polarity, Spemann Organizer BMP Shuttling, and Neural Induction",
+          "reading": "modules/06-spemann-organizer-bmp-neural-induction.md",
+          "objectives": [
+            "developmental-biology-6-objective-1",
+            "developmental-biology-6-objective-2",
+            "developmental-biology-6-objective-3"
+          ],
+          "worked_example": "At B_tot = 24.0 nM, C_tot = 22.0 nM, and K_d = 2.00 nM, quadratic binding gives [BC] = 17.07 nM and [B]_free = 6.93 nM (above a 4.00-nM neural cutoff), whereas C_tot* = 30.0 nM pushes [B]_free down to 4.00 nM.",
+          "question_ids": [
+            "developmental-biology-6:free-bmp-nm",
+            "developmental-biology-6:chordin-neural-threshold",
+            "developmental-biology-6:organizer-sequestration-table",
+            "developmental-biology-6:organizer-neural-select",
+            "developmental-biology-6:default-neural-experiment",
+            "developmental-biology-6:half-embryo-scaling"
+          ],
+          "card_ids": [
+            "developmental-biology-6-card-1",
+            "developmental-biology-6-card-2",
+            "developmental-biology-6-card-3",
+            "developmental-biology-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developmental-biology-module-7",
+      "title": "Lateral Inhibition and Notch-Delta Fine-Grained Neurogenic Patterning",
+      "source_ids": [
+        "developmental-biology-ref-mit-7-22-readings",
+        "developmental-biology-ref-mit-7-016-syllabus",
+        "developmental-biology-ref-gilbert-toc"
+      ],
+      "lessons": [
+        {
+          "id": "developmental-biology-7",
+          "title": "Lateral Inhibition and Notch-Delta Fine-Grained Neurogenic Patterning",
+          "reading": "modules/07-lateral-inhibition-notch-delta-neurogenesis.md",
+          "objectives": [
+            "developmental-biology-7-objective-1",
+            "developmental-biology-7-objective-2",
+            "developmental-biology-7-objective-3"
+          ],
+          "worked_example": "In two-cell Collier pair SynthNotch-7A (K_D = 0.400, K_N = 0.250, D* = 0.500, N* = 0.6098), slopes f'(D*) = 0.9518 and |g'(N*)| = 0.4041 yield loop gain G = 0.3846 < 1, remaining uniform until higher cooperativity drives G past 1 (or 2 on a hex lattice).",
+          "question_ids": [
+            "developmental-biology-7:notch-loop-gain",
+            "developmental-biology-7:hex-lattice-threshold",
+            "developmental-biology-7:notch-lattice-table",
+            "developmental-biology-7:notch-delta-select",
+            "developmental-biology-7:notch-loss-phenotype",
+            "developmental-biology-7:mutual-inhibition-positive-loop"
+          ],
+          "card_ids": [
+            "developmental-biology-7-card-1",
+            "developmental-biology-7-card-2",
+            "developmental-biology-7-card-3",
+            "developmental-biology-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developmental-biology-module-8",
+      "title": "Somitogenesis Clock-and-Wavefront Segmentation and Hox Collinear Chromatin Opening",
+      "source_ids": [
+        "developmental-biology-ref-mit-7-22-syllabus",
+        "developmental-biology-ref-gilbert-toc",
+        "developmental-biology-ref-openstax-43-7"
+      ],
+      "lessons": [
+        {
+          "id": "developmental-biology-8",
+          "title": "Somitogenesis Clock-and-Wavefront Segmentation and Hox Collinear Chromatin Opening",
+          "reading": "modules/08-somitogenesis-clock-wavefront-hox.md",
+          "objectives": [
+            "developmental-biology-8-objective-1",
+            "developmental-biology-8-objective-2",
+            "developmental-biology-8-objective-3"
+          ],
+          "worked_example": "With wavefront speed 2.40 um/min and Hes delays yielding T_clk = 90.0 min, somites measure S = 216.0 um; deleting an intron to shorten T_clk to 72.0 min shrinks somites by 20% to 172.8 um while producing 25% more segments.",
+          "question_ids": [
+            "developmental-biology-8:somite-length-um",
+            "developmental-biology-8:hes-delay-period",
+            "developmental-biology-8:somite-hox-table",
+            "developmental-biology-8:somitogenesis-hox-select",
+            "developmental-biology-8:remove-introns-hes7",
+            "developmental-biology-8:ra-fgf-antagonism"
+          ],
+          "card_ids": [
+            "developmental-biology-8-card-1",
+            "developmental-biology-8-card-2",
+            "developmental-biology-8-card-3",
+            "developmental-biology-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developmental-biology-module-9",
+      "title": "Tetrapod Limb-Bud Patterning: ZPA Shh Gradients, AER FGF Feedback, and Digit Spacing",
+      "source_ids": [
+        "developmental-biology-ref-mit-7-22-assignments",
+        "developmental-biology-ref-gilbert-toc",
+        "developmental-biology-ref-openstax-43-7"
+      ],
+      "lessons": [
+        {
+          "id": "developmental-biology-9",
+          "title": "Tetrapod Limb-Bud Patterning: ZPA Shh Gradients, AER FGF Feedback, and Digit Spacing",
+          "reading": "modules/09-limb-bud-zpa-aer-patterning.md",
+          "objectives": [
+            "developmental-biology-9-objective-1",
+            "developmental-biology-9-objective-2",
+            "developmental-biology-9-objective-3"
+          ],
+          "worked_example": "For ZPA amplitude C_0 = 80.0 nM, lambda_Shh = 120.0 um, and digit IV threshold I_IV = 300.0 nM*h, 12.0 h exposure reaches 139.58 um, whereas halving t_exp to 6.0 h shifts reach inward by 83.18 um; a 900-um autopod at Lambda = 180 um forms 5 digits.",
+          "question_ids": [
+            "developmental-biology-9:shh-dosage-reach",
+            "developmental-biology-9:digit-ray-count",
+            "developmental-biology-9:limb-zpa-aer-table",
+            "developmental-biology-9:limb-axes-select",
+            "developmental-biology-9:polydactyly-turing",
+            "developmental-biology-9:shh-gremlin-termination"
+          ],
+          "card_ids": [
+            "developmental-biology-9-card-1",
+            "developmental-biology-9-card-2",
+            "developmental-biology-9-card-3",
+            "developmental-biology-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developmental-biology-module-10",
+      "title": "Branching Morphogenesis, Tip-Splitting Mechanics, and Murray's Law Vascular Scaling",
+      "source_ids": [
+        "developmental-biology-ref-mit-7-22-readings",
+        "developmental-biology-ref-gilbert-toc"
+      ],
+      "lessons": [
+        {
+          "id": "developmental-biology-10",
+          "title": "Branching Morphogenesis, Tip-Splitting Mechanics, and Murray's Law Vascular Scaling",
+          "reading": "modules/10-branching-morphogenesis-epithelial-tubulogenesis.md",
+          "objectives": [
+            "developmental-biology-10-objective-1",
+            "developmental-biology-10-objective-2",
+            "developmental-biology-10-objective-3"
+          ],
+          "worked_example": "A 100.0-um trunk splitting symmetrically via Murray's law yields daughters r_1 = 79.37 um with 1.26x combined area expansion; after 6 generations (64 tips), radius reaches 25.0 um and total cross-section quadruples.",
+          "question_ids": [
+            "developmental-biology-10:murray-symmetric-radius",
+            "developmental-biology-10:murray-asymmetric-radius",
+            "developmental-biology-10:branching-murray-table",
+            "developmental-biology-10:branching-morphogenesis-select",
+            "developmental-biology-10:sprouty-loss-lung",
+            "developmental-biology-10:murray-cost-tradeoff"
+          ],
+          "card_ids": [
+            "developmental-biology-10-card-1",
+            "developmental-biology-10-card-2",
+            "developmental-biology-10-card-3",
+            "developmental-biology-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developmental-biology-module-11",
+      "title": "Epimorphic Regeneration, Blastema Proliferation Kinetics, and Positional Memory Scaling",
+      "source_ids": [
+        "developmental-biology-ref-mit-7-22-readings",
+        "developmental-biology-ref-gilbert-toc"
+      ],
+      "lessons": [
+        {
+          "id": "developmental-biology-11",
+          "title": "Epimorphic Regeneration, Blastema Proliferation Kinetics, and Positional Memory Scaling",
+          "reading": "modules/11-epimorphic-regeneration-blastema-scaling.md",
+          "objectives": [
+            "developmental-biology-11-objective-1",
+            "developmental-biology-11-objective-2",
+            "developmental-biology-11-objective-3"
+          ],
+          "worked_example": "Rebuilding a 40.0-mm^3 segment from V_0 = 2.00 mm^3 at r_eff = 0.240 d^-1 reaches 80% volume in 18.04 d; reducing trophic innervation from eta = 1.00 to 0.625 (eta_c = 0.250) halves r_eff to 0.120 d^-1 and doubles regrowth time to 36.09 d.",
+          "question_ids": [
+            "developmental-biology-11:blastema-effective-rate",
+            "developmental-biology-11:blastema-90pct-days",
+            "developmental-biology-11:regeneration-scaling-table",
+            "developmental-biology-11:regeneration-modes-select",
+            "developmental-biology-11:denervation-bifurcation",
+            "developmental-biology-11:morphallaxis-vs-epimorphosis"
+          ],
+          "card_ids": [
+            "developmental-biology-11-card-1",
+            "developmental-biology-11-card-2",
+            "developmental-biology-11-card-3",
+            "developmental-biology-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developmental-biology-module-12",
+      "title": "Cis-Regulatory Modules, Enhancer Pleiotropy, Shadow Buffering, and Evo-Devo Scaling",
+      "source_ids": [
+        "developmental-biology-ref-mit-7-28x-landing",
+        "developmental-biology-ref-gilbert-toc",
+        "developmental-biology-ref-openstax-16-4"
+      ],
+      "lessons": [
+        {
+          "id": "developmental-biology-12",
+          "title": "Cis-Regulatory Modules, Enhancer Pleiotropy, Shadow Buffering, and Evo-Devo Scaling",
+          "reading": "modules/12-cis-regulatory-evo-devo-modularity.md",
+          "objectives": [
+            "developmental-biology-12-objective-1",
+            "developmental-biology-12-objective-2",
+            "developmental-biology-12-objective-3"
+          ],
+          "worked_example": "With p_1 = 0.150 and p_2 = 0.120, independent shadow enhancers fail at 1.80%, whereas upstream noise correlation rho = 0.250 raises failure to 4.70%; appendage scaling from (10, 2) mm to (40, 16) mm yields positive allometry b = 1.50.",
+          "question_ids": [
+            "developmental-biology-12:shadow-enhancer-corr",
+            "developmental-biology-12:allometric-exponent",
+            "developmental-biology-12:crm-evo-devo-table",
+            "developmental-biology-12:evo-devo-select",
+            "developmental-biology-12:heterochrony-neoteny",
+            "developmental-biology-12:boltzmann-cooperativity"
+          ],
+          "card_ids": [
+            "developmental-biology-12-card-1",
+            "developmental-biology-12-card-2",
+            "developmental-biology-12-card-3",
+            "developmental-biology-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developmental-biology-module-13",
+      "title": "Virtual Lab: Synthetic Morphogen Gradients, Clock-and-Wavefront Somite Traces, and Clonal Barcodes",
+      "source_ids": [
+        "developmental-biology-ref-mit-7-22-assignments",
+        "developmental-biology-ref-gilbert-toc"
+      ],
+      "lessons": [
+        {
+          "id": "developmental-biology-13",
+          "title": "Virtual Lab: Synthetic Morphogen Gradients, Clock-and-Wavefront Somite Traces, and Clonal Barcodes",
+          "reading": "labs/morphogenesis-lineage-traces-lab.md",
+          "objectives": [
+            "developmental-biology-13-objective-1",
+            "developmental-biology-13-objective-2",
+            "developmental-biology-13-objective-3"
+          ],
+          "worked_example": "In DB01 (D = 16.0 um^2/s, k = 0.0040 s^-1, C_0 = 80.0 nM, theta = 10.0 nM), x_pred = 131.52 um and S_pred = 216.0 um match the trace; DB04 shows a +75-um somite mismatch, and DB05 preserves a blank unrecorded boundary channel.",
+          "question_ids": [
+            "developmental-biology-13:db02-boundary-um",
+            "developmental-biology-13:db04-somite-pred-um",
+            "developmental-biology-13:lab-reconciliation",
+            "developmental-biology-13:lab-provenance-select",
+            "developmental-biology-13:db05-missing-rule",
+            "developmental-biology-13:db05-collision-check"
+          ],
+          "card_ids": [
+            "developmental-biology-13-card-1",
+            "developmental-biology-13-card-2",
+            "developmental-biology-13-card-3",
+            "developmental-biology-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developmental-biology-module-14",
+      "title": "Clonal Lineage Tracing, Brainbow Combinatorial Diversity, and Coupled Patterning Constraints",
+      "source_ids": [
+        "developmental-biology-ref-mit-7-22-assignments",
+        "developmental-biology-ref-mit-7-016-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "developmental-biology-14",
+          "title": "Clonal Lineage Tracing, Brainbow Combinatorial Diversity, and Coupled Patterning Constraints",
+          "reading": "modules/13-clonal-lineage-tracing-coupled-patterning.md",
+          "objectives": [
+            "developmental-biology-14-objective-1",
+            "developmental-biology-14-objective-2",
+            "developmental-biology-14-objective-3"
+          ],
+          "worked_example": "At sparse Poisson rate mu = 0.200, 18.13% of fields are labeled and 9.67% of labeled fields are polyclonal; tagging k_c = 80 clones with P_coll <= 0.020 requires at least 156,414 unique barcodes.",
+          "question_ids": [
+            "developmental-biology-14:barcode-collision-prob",
+            "developmental-biology-14:poisson-polyclonal-frac",
+            "developmental-biology-14:coupled-clonal-table",
+            "developmental-biology-14:coupled-trace-select",
+            "developmental-biology-14:shannon-clonal-entropy",
+            "developmental-biology-14:decoupled-somite-lever"
+          ],
+          "card_ids": [
+            "developmental-biology-14-card-1",
+            "developmental-biology-14-card-2",
+            "developmental-biology-14-card-3",
+            "developmental-biology-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developmental-biology-module-15",
+      "title": "Coupled Embryonic Patterning & Lineage Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "developmental-biology-ref-mit-7-22-assignments",
+        "developmental-biology-ref-gilbert-toc"
+      ],
+      "lessons": [
+        {
+          "id": "developmental-biology-project-guide",
+          "title": "Coupled Embryonic Patterning & Lineage Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/patterning-audit-project-guide.md",
+          "objectives": [
+            "developmental-biology-project-guide-objective-1",
+            "developmental-biology-project-guide-objective-2",
+            "developmental-biology-project-guide-objective-3"
+          ],
+          "worked_example": "For separate synthetic candidate X_DEV (D = 14.4, k = 0.0040, C_0 = 96, theta = 12, CV_C = 0.075, v_wf = 2.10, T_clk = 90, D_u = 3.0, D_v = 45.0, k_c = 55, M = 100000), all five bounds pass: x_theta = 124.77 um, sigma_x = 4.50 um, S = 189.0 um, R_D = 15.0, P_coll = 0.01474.",
+          "question_ids": [
+            "developmental-biology-project-guide:rehearsal-r1-xtheta",
+            "developmental-biology-project-guide:rehearsal-r1-sigmax",
+            "developmental-biology-project-guide:rehearsal-full-reconcile",
+            "developmental-biology-project-guide:rehearsal-assumptions",
+            "developmental-biology-project-guide:rehearsal-r2-pcoll",
+            "developmental-biology-project-guide:project-scope-boundary"
+          ],
+          "card_ids": [
+            "developmental-biology-project-guide-card-1",
+            "developmental-biology-project-guide-card-2",
+            "developmental-biology-project-guide-card-3",
+            "developmental-biology-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developmental-biology-module-16",
+      "title": "Cumulative Quantitative Synthesis: Multi-Scale Conservation and Scaling Limits in Embryonic Patterning",
+      "source_ids": [
+        "developmental-biology-ref-mit-7-22-landing",
+        "developmental-biology-ref-mit-7-22-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "developmental-biology-15",
+          "title": "Cumulative Quantitative Synthesis: Multi-Scale Conservation and Scaling Limits in Embryonic Patterning",
+          "reading": "modules/14-cumulative-quantitative-synthesis.md",
+          "objectives": [
+            "developmental-biology-15-objective-1",
+            "developmental-biology-15-objective-2",
+            "developmental-biology-15-objective-3"
+          ],
+          "worked_example": "Composite embryo SynthSynth-14A achieves n* = 12.0 MZT cycles, SDD reach 138.16 um with 3.00 um blur, somite size 178.5 um, Murray daughter radius 63.50 um, and 1.46% barcode collision simultaneously.",
+          "question_ids": [
+            "developmental-biology-15:synth-xtheta-um",
+            "developmental-biology-15:synth-mzt-clock-min",
+            "developmental-biology-15:synth-audit-table",
+            "developmental-biology-15:synth-limits-select",
+            "developmental-biology-15:dimensional-check",
+            "developmental-biology-15:thermal-somite-compensation"
+          ],
+          "card_ids": [
+            "developmental-biology-15-card-1",
+            "developmental-biology-15-card-2",
+            "developmental-biology-15-card-3",
+            "developmental-biology-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developmental-biology-module-17",
+      "title": "Case Analysis: Distinguishing SDD Gradients, Turing Wavelengths, and Clock-Wavefront Degeneracies",
+      "source_ids": [
+        "developmental-biology-ref-mit-7-22-assignments",
+        "developmental-biology-ref-gilbert-toc"
+      ],
+      "lessons": [
+        {
+          "id": "developmental-biology-16",
+          "title": "Case Analysis: Distinguishing SDD Gradients, Turing Wavelengths, and Clock-Wavefront Degeneracies",
+          "reading": "modules/15-model-identifiability-case-analysis.md",
+          "objectives": [
+            "developmental-biology-16-objective-1",
+            "developmental-biology-16-objective-2",
+            "developmental-biology-16-objective-3"
+          ],
+          "worked_example": "Model-M1 (D = 40.0, k = 0.0090) and Model-M2 (D = 10.0, k = 0.00225) match lambda = 66.67 um and x_theta = 138.63 um identically, yet a 20-um FRAP spot separates tau_1 = 2.50 s from tau_2 = 10.00 s by fourfold.",
+          "question_ids": [
+            "developmental-biology-16:discrim-sdd-xtheta",
+            "developmental-biology-16:discrim-frap-ratio",
+            "developmental-biology-16:model-identifiability-table",
+            "developmental-biology-16:identifiability-select",
+            "developmental-biology-16:amplitude-vs-lambda-test",
+            "developmental-biology-16:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "developmental-biology-16-card-1",
+            "developmental-biology-16-card-2",
+            "developmental-biology-16-card-3",
+            "developmental-biology-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "developmental-biology-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fertilization Ionic Blocks, Cortical Calcium Waves, Cleavage Scaling & MZT Titration practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "developmental-biology-1-objective-1",
+        "developmental-biology-1-objective-2",
+        "developmental-biology-1-objective-3",
+        "developmental-biology-outcome-1"
+      ],
+      "question_ids": [
+        "developmental-biology-1:ca-wave-speed",
+        "developmental-biology-1:mzt-cycle-number",
+        "developmental-biology-1:fertilization-mzt-table",
+        "developmental-biology-1:cleavage-blocks-select",
+        "developmental-biology-1:nernst-fast-block",
+        "developmental-biology-1:blastomere-volume-ratio"
+      ],
+      "points": 9
+    },
+    {
+      "id": "developmental-biology-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Morphogen Synthesis-Diffusion-Decay, Scaling Laws & French-Flag Positional Precision practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "developmental-biology-2-objective-1",
+        "developmental-biology-2-objective-2",
+        "developmental-biology-2-objective-3",
+        "developmental-biology-outcome-2"
+      ],
+      "question_ids": [
+        "developmental-biology-2:sdd-boundary-um",
+        "developmental-biology-2:boundary-precision-um",
+        "developmental-biology-2:sdd-powerlaw-table",
+        "developmental-biology-2:morphogen-scaling-select",
+        "developmental-biology-2:reflecting-boundary-condition",
+        "developmental-biology-2:precision-steepness-tradeoff"
+      ],
+      "points": 10
+    },
+    {
+      "id": "developmental-biology-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Turing Reaction-Diffusion Patterning & Activator-Inhibitor Wavelength practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "developmental-biology-3-objective-1",
+        "developmental-biology-3-objective-2",
+        "developmental-biology-3-objective-3",
+        "developmental-biology-outcome-2"
+      ],
+      "question_ids": [
+        "developmental-biology-3:turing-wavelength-um",
+        "developmental-biology-3:dispersion-lhs",
+        "developmental-biology-3:schnakenberg-table",
+        "developmental-biology-3:turing-conditions-select",
+        "developmental-biology-3:turing-domain-minimum",
+        "developmental-biology-3:effective-diffusivity-ratio"
+      ],
+      "points": 10
+    },
+    {
+      "id": "developmental-biology-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Anterior-Posterior Axis Specification, Cooperative Hill Enhancers & Gap-Gene Repression practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "developmental-biology-4-objective-1",
+        "developmental-biology-4-objective-2",
+        "developmental-biology-4-objective-3",
+        "developmental-biology-outcome-2"
+      ],
+      "question_ids": [
+        "developmental-biology-4:hill-boundary-um",
+        "developmental-biology-4:transition-width-um",
+        "developmental-biology-4:gap-enhancer-table",
+        "developmental-biology-4:ap-canalization-select",
+        "developmental-biology-4:gap-nullcline-basin",
+        "developmental-biology-4:bicoid-dose-shift"
+      ],
+      "points": 10
+    },
+    {
+      "id": "developmental-biology-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Gastrulation Mechanics, Convergent Extension, Differential Adhesion & EMT Bistability practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "developmental-biology-5-objective-1",
+        "developmental-biology-5-objective-2",
+        "developmental-biology-5-objective-3",
+        "developmental-biology-outcome-3"
+      ],
+      "question_ids": [
+        "developmental-biology-5:convergent-extension-width",
+        "developmental-biology-5:apical-wedge-radius",
+        "developmental-biology-5:gastrulation-emt-table",
+        "developmental-biology-5:gastrulation-mechanics-select",
+        "developmental-biology-5:volume-conservation-3d",
+        "developmental-biology-5:emt-cadherins"
+      ],
+      "points": 10
+    },
+    {
+      "id": "developmental-biology-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Dorsal-Ventral Polarity, Spemann Organizer BMP Shuttling & Neural Induction practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "developmental-biology-6-objective-1",
+        "developmental-biology-6-objective-2",
+        "developmental-biology-6-objective-3",
+        "developmental-biology-outcome-3"
+      ],
+      "question_ids": [
+        "developmental-biology-6:free-bmp-nm",
+        "developmental-biology-6:chordin-neural-threshold",
+        "developmental-biology-6:organizer-sequestration-table",
+        "developmental-biology-6:organizer-neural-select",
+        "developmental-biology-6:default-neural-experiment",
+        "developmental-biology-6:half-embryo-scaling"
+      ],
+      "points": 9
+    },
+    {
+      "id": "developmental-biology-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Lateral Inhibition & Notch-Delta Fine-Grained Neurogenic Patterning practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "developmental-biology-7-objective-1",
+        "developmental-biology-7-objective-2",
+        "developmental-biology-7-objective-3",
+        "developmental-biology-outcome-3"
+      ],
+      "question_ids": [
+        "developmental-biology-7:notch-loop-gain",
+        "developmental-biology-7:hex-lattice-threshold",
+        "developmental-biology-7:notch-lattice-table",
+        "developmental-biology-7:notch-delta-select",
+        "developmental-biology-7:notch-loss-phenotype",
+        "developmental-biology-7:mutual-inhibition-positive-loop"
+      ],
+      "points": 10
+    },
+    {
+      "id": "developmental-biology-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Somitogenesis Clock-and-Wavefront Segmentation & Hox Collinear Chromatin Opening practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "developmental-biology-8-objective-1",
+        "developmental-biology-8-objective-2",
+        "developmental-biology-8-objective-3",
+        "developmental-biology-outcome-4"
+      ],
+      "question_ids": [
+        "developmental-biology-8:somite-length-um",
+        "developmental-biology-8:hes-delay-period",
+        "developmental-biology-8:somite-hox-table",
+        "developmental-biology-8:somitogenesis-hox-select",
+        "developmental-biology-8:remove-introns-hes7",
+        "developmental-biology-8:ra-fgf-antagonism"
+      ],
+      "points": 10
+    },
+    {
+      "id": "developmental-biology-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Tetrapod Limb-Bud Patterning: ZPA Shh Gradients, AER FGF Feedback & Digit Spacing practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "developmental-biology-9-objective-1",
+        "developmental-biology-9-objective-2",
+        "developmental-biology-9-objective-3",
+        "developmental-biology-outcome-4"
+      ],
+      "question_ids": [
+        "developmental-biology-9:shh-dosage-reach",
+        "developmental-biology-9:digit-ray-count",
+        "developmental-biology-9:limb-zpa-aer-table",
+        "developmental-biology-9:limb-axes-select",
+        "developmental-biology-9:polydactyly-turing",
+        "developmental-biology-9:shh-gremlin-termination"
+      ],
+      "points": 10
+    },
+    {
+      "id": "developmental-biology-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Branching Morphogenesis, Tip-Splitting Mechanics & Murray's Law Vascular Scaling practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "developmental-biology-10-objective-1",
+        "developmental-biology-10-objective-2",
+        "developmental-biology-10-objective-3",
+        "developmental-biology-outcome-4"
+      ],
+      "question_ids": [
+        "developmental-biology-10:murray-symmetric-radius",
+        "developmental-biology-10:murray-asymmetric-radius",
+        "developmental-biology-10:branching-murray-table",
+        "developmental-biology-10:branching-morphogenesis-select",
+        "developmental-biology-10:sprouty-loss-lung",
+        "developmental-biology-10:murray-cost-tradeoff"
+      ],
+      "points": 10
+    },
+    {
+      "id": "developmental-biology-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Epimorphic Regeneration, Blastema Proliferation Kinetics & Positional Memory practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "developmental-biology-11-objective-1",
+        "developmental-biology-11-objective-2",
+        "developmental-biology-11-objective-3",
+        "developmental-biology-outcome-6"
+      ],
+      "question_ids": [
+        "developmental-biology-11:blastema-effective-rate",
+        "developmental-biology-11:blastema-90pct-days",
+        "developmental-biology-11:regeneration-scaling-table",
+        "developmental-biology-11:regeneration-modes-select",
+        "developmental-biology-11:denervation-bifurcation",
+        "developmental-biology-11:morphallaxis-vs-epimorphosis"
+      ],
+      "points": 10
+    },
+    {
+      "id": "developmental-biology-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cis-Regulatory Modules, Enhancer Pleiotropy, Shadow Buffering & Evo-Devo Scaling practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "developmental-biology-12-objective-1",
+        "developmental-biology-12-objective-2",
+        "developmental-biology-12-objective-3",
+        "developmental-biology-outcome-6"
+      ],
+      "question_ids": [
+        "developmental-biology-12:shadow-enhancer-corr",
+        "developmental-biology-12:allometric-exponent",
+        "developmental-biology-12:crm-evo-devo-table",
+        "developmental-biology-12:evo-devo-select",
+        "developmental-biology-12:heterochrony-neoteny",
+        "developmental-biology-12:boltzmann-cooperativity"
+      ],
+      "points": 10
+    },
+    {
+      "id": "developmental-biology-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic morphogen gradients, somite traces, and clonal barcodes (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "developmental-biology-13-objective-1",
+        "developmental-biology-13-objective-2",
+        "developmental-biology-13-objective-3",
+        "developmental-biology-outcome-5"
+      ],
+      "question_ids": [
+        "developmental-biology-13:db02-boundary-um",
+        "developmental-biology-13:db04-somite-pred-um",
+        "developmental-biology-13:lab-reconciliation",
+        "developmental-biology-13:lab-provenance-select",
+        "developmental-biology-13:db05-missing-rule",
+        "developmental-biology-13:db05-collision-check"
+      ],
+      "points": 10
+    },
+    {
+      "id": "developmental-biology-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Clonal Lineage Tracing, Brainbow Combinatorial Diversity & Coupled Patterning practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "developmental-biology-14-objective-1",
+        "developmental-biology-14-objective-2",
+        "developmental-biology-14-objective-3",
+        "developmental-biology-outcome-6"
+      ],
+      "question_ids": [
+        "developmental-biology-14:barcode-collision-prob",
+        "developmental-biology-14:poisson-polyclonal-frac",
+        "developmental-biology-14:coupled-clonal-table",
+        "developmental-biology-14:coupled-trace-select",
+        "developmental-biology-14:shannon-clonal-entropy",
+        "developmental-biology-14:decoupled-somite-lever"
+      ],
+      "points": 9
+    },
+    {
+      "id": "developmental-biology-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Coupled embryonic patterning project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "developmental-biology-project-guide-objective-1",
+        "developmental-biology-project-guide-objective-2",
+        "developmental-biology-project-guide-objective-3",
+        "developmental-biology-outcome-6"
+      ],
+      "question_ids": [
+        "developmental-biology-project-guide:rehearsal-r1-xtheta",
+        "developmental-biology-project-guide:rehearsal-r1-sigmax",
+        "developmental-biology-project-guide:rehearsal-full-reconcile",
+        "developmental-biology-project-guide:rehearsal-assumptions",
+        "developmental-biology-project-guide:rehearsal-r2-pcoll",
+        "developmental-biology-project-guide:project-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "developmental-biology-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: Multi-Scale Conservation & Scaling Limits practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "developmental-biology-15-objective-1",
+        "developmental-biology-15-objective-2",
+        "developmental-biology-15-objective-3",
+        "developmental-biology-outcome-6"
+      ],
+      "question_ids": [
+        "developmental-biology-15:synth-xtheta-um",
+        "developmental-biology-15:synth-mzt-clock-min",
+        "developmental-biology-15:synth-audit-table",
+        "developmental-biology-15:synth-limits-select",
+        "developmental-biology-15:dimensional-check",
+        "developmental-biology-15:thermal-somite-compensation"
+      ],
+      "points": 10
+    },
+    {
+      "id": "developmental-biology-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Distinguishing SDD Gradients, Turing Wavelengths & Clock-Wavefront Degeneracies practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "developmental-biology-16-objective-1",
+        "developmental-biology-16-objective-2",
+        "developmental-biology-16-objective-3",
+        "developmental-biology-outcome-6"
+      ],
+      "question_ids": [
+        "developmental-biology-16:discrim-sdd-xtheta",
+        "developmental-biology-16:discrim-frap-ratio",
+        "developmental-biology-16:model-identifiability-table",
+        "developmental-biology-16:identifiability-select",
+        "developmental-biology-16:amplitude-vs-lambda-test",
+        "developmental-biology-16:scope-exclusion-check"
+      ],
+      "points": 10
+    },
+    {
+      "id": "developmental-biology-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Coupled embryonic patterning & lineage audit milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "developmental-biology-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Developmental biology model-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/morphogenesis-lineage-traces.csv",
+    "assignments/patterning-audit-rehearsal.csv",
+    "assessment-specs/patterning-audit-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Developmental Biology course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV morphogenesis/lineage virtual lab, optional coupled embryonic patterning project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All embryos, morphogen gradients, somite clock speeds, branching geometries, blastema rates, and lineage counts are synthetic teaching models rather than experimental measurements.",
+    "Clinical translation protocols, human clinical trials, FDA/EMA regulatory approval pathways, commercialization, human patient dosing calculations, reproductive IVF procedures, and wet-lab embryo-manipulation recipes are strictly out of scope.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "Clinical translation protocols, clinical trials, and FDA/EMA regulatory approval pathways.",
+    "Commercialization, clinical reproductive/IVF procedures, and human patient dosing calculations.",
+    "Wet-lab embryo microinjection, microsurgery, staining, and culture recipes.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}
