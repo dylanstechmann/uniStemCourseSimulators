@@ -1,0 +1,1706 @@
+{
+  "schema_version": "1.0",
+  "id": "mechanics-of-materials",
+  "title": "Mechanics of Materials",
+  "description": "Quantitative first-principles deformable-body mechanics linking axial stress-strain and thermal-indeterminate compatibility, shaft torsion and thin-wall shear flow, Euler-Bernoulli flexure and Jourawski transverse shear, composite and asymmetric bending, pressure vessels and combined loading, Mohr's circle stress/strain and rosettes, beam deflection and Castigliano strain energy, Euler/secant column buckling, and Tresca/von Mises/Coulomb-Mohr/Goodman failure criteria across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Mechanical engineering",
+  "level": "Year 2",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Mechanics of Materials course package across 14 proposed weeks (17 modules/lessons, 102 practice items with seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV strain-rosette and column-buckling virtual lab, 1 optional combined shaft-beam-vessel project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "statics"
+    ],
+    "recommended_course_ids": [
+      "materials-science"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Rigid-body free-body equilibrium, internal force/moment resultants, and vector statics",
+      "Single-variable calculus integration and introductory crystalline/alloy elasticity concepts"
+    ],
+    "statement": "Required prerequisite: Statics; recommended companion: Materials Science. These project-planned dependencies do not establish any university admission, licensing, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "mechanics-of-materials-outcome-1",
+      "description": "Compute axial normal stress, Hookean and thermal strains, Poisson volumetric effects, statically indeterminate bar forces, and elastic torsion shear stress and twist.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "mechanics-of-materials-outcome-2",
+      "description": "Construct beam shear-force and bending-moment diagrams, centroidal second moments of area, Euler-Bernoulli flexure, Jourawski transverse shear flow, composite transformed sections, and asymmetric bending stresses.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "mechanics-of-materials-outcome-3",
+      "description": "Evaluate thin-walled cylindrical and spherical pressure vessels, combined multi-axial point stress states, Mohr's circle stress and strain transformations, and 0/45/90 or delta rosette reductions.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "mechanics-of-materials-outcome-4",
+      "description": "Solve Euler-Bernoulli beam deflections via integration, superposition, Macaulay singularity functions, and Castigliano's strain-energy theorem, and evaluate Euler and secant column buckling loads.",
+      "bloom": "apply"
+    },
+    {
+      "id": "mechanics-of-materials-outcome-5",
+      "description": "Reconcile synthetic strain-rosette and buckling laboratory traces while preserving unrecorded channels and diagnosing boundary-compliance discrepancies.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "mechanics-of-materials-outcome-6",
+      "description": "Apply Tresca, von Mises, Coulomb-Mohr, and Goodman/Miner failure criteria across coupled hollow-shaft beam-vessel sizing and diagnose model-parameter identifiability limits.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "mechanics-of-materials-1-objective-1",
+      "description": "Compute engineering axial stress, normal strain, and longitudinal elongation in prismatic bars under uniaxial tension or compression.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-1"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-1-objective-2",
+      "description": "Determine transverse Poisson contraction and triaxial volumetric strain using generalized isotropic Hooke's law.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-1"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-1-objective-3",
+      "description": "Relate Young's modulus E, shear modulus G, bulk modulus K, and Poisson's ratio nu across isotropic elastic limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-1"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-2-objective-1",
+      "description": "Integrate non-uniform axial internal force, cross-sectional area, and elastic modulus along segmented or tapered members.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-1"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-2-objective-2",
+      "description": "Solve statically indeterminate axial bars and parallel composite assemblies using equilibrium plus displacement compatibility.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-1"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-2-objective-3",
+      "description": "Quantify thermal expansion, restrained thermal stresses, and piecewise gap-closure onset in constrained bars.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-1"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-3-objective-1",
+      "description": "Calculate torsional shear stress distributions and polar moments of inertia in solid and hollow circular shafts.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-1"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-3-objective-2",
+      "description": "Evaluate angular twist along stepped or statically indeterminate shafts coupled to angular velocity and power output.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-1"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-3-objective-3",
+      "description": "Apply Bredt's thin-walled closed-cell torsion formula q = T/(2*A_m) to single-cell structural tubes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-1"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-4-objective-1",
+      "description": "Derive internal shear V(x) and bending moment M(x) functions across point loads, distributed loads, and concentrated couples.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-2"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-4-objective-2",
+      "description": "Compute composite section centroids and centroidal second moments of area using Steiner's parallel-axis theorem.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-2"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-4-objective-3",
+      "description": "Calculate Euler-Bernoulli normal flexure stress and elastic section modulus across symmetric and T-shaped cross sections.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-2"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-5-objective-1",
+      "description": "Evaluate Jourawski transverse shear stress tau = V*Q/(I*t) across rectangular, circular, and flanged sections.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-2"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-5-objective-2",
+      "description": "Determine shear flow q = V*Q/I and longitudinal fastener or weld pitch spacing in built-up box and flange beams.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-2"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-5-objective-3",
+      "description": "Locate the shear center of thin-walled open sections such as C-channels to prevent coupled twisting.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-2"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-6-objective-1",
+      "description": "Analyze composite multi-material beams via transformed-section modular ratios n = E_2/E_1 and stress rescaling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-2"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-6-objective-2",
+      "description": "Resolve skewed bending moments about orthogonal principal centroidal axes to find maximum fiber stress and neutral-axis inclination.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-2"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-6-objective-3",
+      "description": "Superpose eccentric axial loads and biaxial moments to map extreme stresses and off-center neutral lines.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-2"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-7-objective-1",
+      "description": "Compute membrane hoop and longitudinal stresses in thin-walled cylindrical and spherical pressure vessels for r_m/t >= 10.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-7-objective-2",
+      "description": "Combine axial, bending, torsional, transverse-shear, and pressure-induced stresses at critical cross-sectional surface points.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-7-objective-3",
+      "description": "Evaluate outer-wall radial boundary stresses and verify thin-wall plane-stress validity bounds.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-8-objective-1",
+      "description": "Transform plane-stress components across arbitrary oriented material planes using equilibrium and trigonometric equations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-8-objective-2",
+      "description": "Construct Mohr's circle to extract principal stresses, principal orientations, and in-plane maximum shear stress.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-8-objective-3",
+      "description": "Distinguish in-plane maximum shear stress from absolute 3D maximum shear stress when sigma_3 = 0.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-9-objective-1",
+      "description": "Apply plane-strain transformation laws and construct Mohr's circle of strain with tensorial shear coordinate gamma/2.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-9-objective-2",
+      "description": "Reduce 0/45/90 rectangular and 0/60/120 equiangular delta strain-rosette readings to full in-plane strain tensors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-9-objective-3",
+      "description": "Convert principal surface strains to principal stresses via plane-stress Hooke's law while noting non-zero eps_z.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-10-objective-1",
+      "description": "Integrate Euler-Bernoulli curvature equations v''(x) = M(x)/(EI) with kinematic and force boundary conditions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-4"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-10-objective-2",
+      "description": "Superpose standard beam deflection and slope tables across combined point loads and distributed loads.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-4"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-10-objective-3",
+      "description": "Formulate single-domain beam deflections across step discontinuities using Macaulay singularity functions.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-4"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-11-objective-1",
+      "description": "Compute axial, bending, torsional, and Timoshenko transverse-shear elastic strain energies across structural members.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-4"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-11-objective-2",
+      "description": "Apply Castigliano's second theorem and fictitious dummy loads to determine deflections and slopes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-4"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-11-objective-3",
+      "description": "Solve statically indeterminate propped cantilevers and fixed-fixed beams via strain-energy compatibility.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-4"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-12-objective-1",
+      "description": "Derive Euler critical buckling loads P_cr = pi^2*E*I/(K*L)^2 across pinned, clamped, free, and braced boundary cases.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-4"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-12-objective-2",
+      "description": "Evaluate effective slenderness ratio KL/r and separate slender elastic buckling from short-column yielding.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-4"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-12-objective-3",
+      "description": "Quantify amplified compressive extreme-fiber stress in imperfectly loaded columns via the nonlinear secant formula.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-4"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-13-objective-1",
+      "description": "Reconcile recorded Euler buckling loads across diverse column cross sections and end-fixity K factors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-5"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-13-objective-2",
+      "description": "Reduce tabular 0/45/90 rosette traces into engineering shear strain and principal stresses via plane-stress Hooke's law.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-5"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-13-objective-3",
+      "description": "Diagnose missing gauge channels and grip-compliance knockdowns without interpolating or overwriting raw records.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-5"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-14-objective-1",
+      "description": "Compute Tresca maximum shear and von Mises distortion-energy equivalent stresses and ductile yield safety factors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-14-objective-2",
+      "description": "Evaluate brittle fracture safety envelopes using Rankine and asymmetric Quadrant-IV Coulomb-Mohr criteria.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-14-objective-3",
+      "description": "Apply modified Goodman, Soderberg, and Palmgren-Miner cumulative damage relations to cyclic stress histories.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-project-guide-objective-1",
+      "description": "Couple combined axial, bending, torsional, and thin-walled internal-pressure stresses into outer-fiber yield safety factors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-project-guide-objective-2",
+      "description": "Verify coupled geometry, angular twist stiffness, and Euler buckling gates across deterministic rehearsal designs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-project-guide-objective-3",
+      "description": "Articulate multi-constraint engineering trade-offs while distinguishing formative sizing from code stamping.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-15-objective-1",
+      "description": "Verify multi-mode yield, twist, thin-wall, and Euler buckling budgets across coupled structural candidates.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-15-objective-2",
+      "description": "Identify dominant stiffness vs strength bottlenecks and trace dimensional consistency across SI stress units.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-15-objective-3",
+      "description": "Propagate geometric wall-thickness tolerances across hoop, polar-moment, and buckling margin sensitivities.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-16-objective-1",
+      "description": "Invert torque-twist and strain-rosette measurements to recover identifiable structural loads and stiffnesses.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-16-objective-2",
+      "description": "Diagnose boundary-fixity vs flexural-rigidity and axial-vs-bending algebraic degeneracies using orthogonal sensor placement.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-16-objective-3",
+      "description": "Separate mathematical parameter identifiability in synthetic mechanics models from code-stamped certification claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mechanics-of-materials-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Axial stress, linear elasticity & Poisson effect",
+        "lesson_ids": [
+          "mechanics-of-materials-1"
+        ],
+        "assessment_ids": [
+          "mechanics-of-materials-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Axial deformation, thermal stress & indeterminate bars",
+        "lesson_ids": [
+          "mechanics-of-materials-2"
+        ],
+        "assessment_ids": [
+          "mechanics-of-materials-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Torsion of circular shafts, power & thin-walled tubes",
+        "lesson_ids": [
+          "mechanics-of-materials-3"
+        ],
+        "assessment_ids": [
+          "mechanics-of-materials-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Shear-moment diagrams, centroids & Euler-Bernoulli flexure",
+        "lesson_ids": [
+          "mechanics-of-materials-4"
+        ],
+        "assessment_ids": [
+          "mechanics-of-materials-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Transverse shear stress, Jourawski shear flow & shear center",
+        "lesson_ids": [
+          "mechanics-of-materials-5"
+        ],
+        "assessment_ids": [
+          "mechanics-of-materials-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Composite beams, asymmetric bending & eccentric axial loads",
+        "lesson_ids": [
+          "mechanics-of-materials-6"
+        ],
+        "assessment_ids": [
+          "mechanics-of-materials-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Combined loading & thin-walled pressure vessels",
+        "lesson_ids": [
+          "mechanics-of-materials-7"
+        ],
+        "assessment_ids": [
+          "mechanics-of-materials-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Plane-stress transformation & Mohr's circle",
+        "lesson_ids": [
+          "mechanics-of-materials-8"
+        ],
+        "assessment_ids": [
+          "mechanics-of-materials-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Plane-strain transformation & 0/45/90 / delta rosettes",
+        "lesson_ids": [
+          "mechanics-of-materials-9"
+        ],
+        "assessment_ids": [
+          "mechanics-of-materials-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Beam deflection: integration, superposition & Macaulay functions",
+        "lesson_ids": [
+          "mechanics-of-materials-10"
+        ],
+        "assessment_ids": [
+          "mechanics-of-materials-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Strain energy, Castigliano's theorem & column buckling",
+        "lesson_ids": [
+          "mechanics-of-materials-11",
+          "mechanics-of-materials-12"
+        ],
+        "assessment_ids": [
+          "mechanics-of-materials-11-practice",
+          "mechanics-of-materials-12-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Virtual rosette/buckling lab & ductile/brittle/fatigue criteria",
+        "lesson_ids": [
+          "mechanics-of-materials-13",
+          "mechanics-of-materials-14"
+        ],
+        "assessment_ids": [
+          "mechanics-of-materials-13-lab",
+          "mechanics-of-materials-14-practice"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Integrative shaft-beam-vessel sizing & cumulative synthesis",
+        "lesson_ids": [
+          "mechanics-of-materials-project-guide",
+          "mechanics-of-materials-15"
+        ],
+        "assessment_ids": [
+          "mechanics-of-materials-project-rehearsal-practice",
+          "mechanics-of-materials-15-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Model discrimination & structural parameter identifiability",
+        "lesson_ids": [
+          "mechanics-of-materials-16"
+        ],
+        "assessment_ids": [
+          "mechanics-of-materials-16-practice",
+          "mechanics-of-materials-integrative-project",
+          "mechanics-of-materials-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, virtual lab, and optional project durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "mechanics-of-materials-module-1",
+      "title": "Axial Stress, Strain, Linear Elasticity & Poisson Effect",
+      "source_ids": [
+        "mechanics-of-materials-ref-mit-2-001",
+        "mechanics-of-materials-ref-mit-2-001-syllabus",
+        "mechanics-of-materials-ref-openstax-stress-strain"
+      ],
+      "lessons": [
+        {
+          "id": "mechanics-of-materials-1",
+          "title": "Axial Stress, Strain, Linear Elasticity & Poisson Effect",
+          "reading": "modules/01-axial-stress-strain-elasticity-poisson.md",
+          "worked_example": "A 40.0 mm diameter solid steel bar (E = 200 GPa, nu = 0.30, L = 1.50 m) carries P = 180 kN axial tension, giving axial stress 143.2 MPa, axial strain 716.2 microstrain, longitudinal extension 1.074 mm, diameter contraction -8.59 micrometres, and isotropic shear modulus G = 76.92 GPa.",
+          "objectives": [
+            "mechanics-of-materials-1-objective-1",
+            "mechanics-of-materials-1-objective-2",
+            "mechanics-of-materials-1-objective-3"
+          ],
+          "question_ids": [
+            "mechanics-of-materials-1:uniaxial-strain-lateral",
+            "mechanics-of-materials-1:shear-bulk-modulus",
+            "mechanics-of-materials-1:generalized-hooke-table",
+            "mechanics-of-materials-1:elastic-constants-select",
+            "mechanics-of-materials-1:saint-venant-domain",
+            "mechanics-of-materials-1:bearing-vs-shear-stress"
+          ],
+          "card_ids": [
+            "mechanics-of-materials-1-card-1",
+            "mechanics-of-materials-1-card-2",
+            "mechanics-of-materials-1-card-3",
+            "mechanics-of-materials-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-module-2",
+      "title": "Axial Deformation, Thermal Stress & Indeterminate Bars",
+      "source_ids": [
+        "mechanics-of-materials-ref-mit-2-001",
+        "mechanics-of-materials-ref-mit-2-001-notes",
+        "mechanics-of-materials-ref-openstax-stress-strain"
+      ],
+      "lessons": [
+        {
+          "id": "mechanics-of-materials-2",
+          "title": "Axial Deformation, Thermal Stress & Indeterminate Bars",
+          "reading": "modules/02-axial-deformation-thermal-indeterminate-bars.md",
+          "worked_example": "A clamped bronze-steel compound bar (A_b = 900 mm^2, L_b = 0.60 m, E_b = 105 GPa; A_s = 600 mm^2, L_s = 0.90 m, E_s = 200 GPa) subjected to a +50 K temperature rise enforces zero net displacement delta_b + delta_s = 0, developing a compressive equilibrium force P = 78.6 kN and -131.0 MPa stress in the steel segment.",
+          "objectives": [
+            "mechanics-of-materials-2-objective-1",
+            "mechanics-of-materials-2-objective-2",
+            "mechanics-of-materials-2-objective-3"
+          ],
+          "question_ids": [
+            "mechanics-of-materials-2:stepped-bar-elongation",
+            "mechanics-of-materials-2:thermal-constrained-stress",
+            "mechanics-of-materials-2:indeterminate-thermal-table",
+            "mechanics-of-materials-2:axial-compatibility-select",
+            "mechanics-of-materials-2:tapered-bar-integration",
+            "mechanics-of-materials-2:elastoplastic-residual-sign"
+          ],
+          "card_ids": [
+            "mechanics-of-materials-2-card-1",
+            "mechanics-of-materials-2-card-2",
+            "mechanics-of-materials-2-card-3",
+            "mechanics-of-materials-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-module-3",
+      "title": "Torsion of Circular Shafts, Power Transmission & Thin-Walled Tubes",
+      "source_ids": [
+        "mechanics-of-materials-ref-mit-2-001-syllabus",
+        "mechanics-of-materials-ref-mit-2-001-notes"
+      ],
+      "lessons": [
+        {
+          "id": "mechanics-of-materials-3",
+          "title": "Torsion of Circular Shafts, Power Transmission & Thin-Walled Tubes",
+          "reading": "modules/03-torsion-circular-shafts-power-transmission.md",
+          "worked_example": "A hollow steel shaft (D_o = 90.0 mm, D_i = 60.0 mm, G = 78.0 GPa, L = 1.80 m) transmits 120 kW at 900 rpm, carrying torque T = 1.273 kN*m with polar moment J = 5.166e6 mm^4, outer shear stress tau_max = 11.09 MPa, and total twist phi = 0.00569 rad.",
+          "objectives": [
+            "mechanics-of-materials-3-objective-1",
+            "mechanics-of-materials-3-objective-2",
+            "mechanics-of-materials-3-objective-3"
+          ],
+          "question_ids": [
+            "mechanics-of-materials-3:hollow-shaft-twist",
+            "mechanics-of-materials-3:bredt-box-shear",
+            "mechanics-of-materials-3:torsion-indeterminate-table",
+            "mechanics-of-materials-3:torsion-select",
+            "mechanics-of-materials-3:open-vs-closed-thinwall",
+            "mechanics-of-materials-3:power-speed-scaling"
+          ],
+          "card_ids": [
+            "mechanics-of-materials-3-card-1",
+            "mechanics-of-materials-3-card-2",
+            "mechanics-of-materials-3-card-3",
+            "mechanics-of-materials-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-module-4",
+      "title": "Shear-Moment Diagrams, Centroids & Pure Bending Flexure",
+      "source_ids": [
+        "mechanics-of-materials-ref-mit-2-001-syllabus",
+        "mechanics-of-materials-ref-mit-2-001-notes"
+      ],
+      "lessons": [
+        {
+          "id": "mechanics-of-materials-4",
+          "title": "Shear-Moment Diagrams, Centroids & Pure Bending Flexure",
+          "reading": "modules/04-shear-moment-diagrams-pure-bending-flexure.md",
+          "worked_example": "A simply supported T-beam (flange 160 mm by 20 mm, web 20 mm by 180 mm) locates its composite centroid 126.5 mm above the base with centroidal I = 2.681e7 mm^4. Under midspan bending moment M = 42.0 kN*m, outer tensile stress reaches +198.2 MPa at the bottom web fiber.",
+          "objectives": [
+            "mechanics-of-materials-4-objective-1",
+            "mechanics-of-materials-4-objective-2",
+            "mechanics-of-materials-4-objective-3"
+          ],
+          "question_ids": [
+            "mechanics-of-materials-4:t-beam-bending-stress",
+            "mechanics-of-materials-4:overhanging-beam-mmax",
+            "mechanics-of-materials-4:flexure-diagram-table",
+            "mechanics-of-materials-4:bending-flexure-select",
+            "mechanics-of-materials-4:parallel-axis-sign",
+            "mechanics-of-materials-4:moment-jump-couple"
+          ],
+          "card_ids": [
+            "mechanics-of-materials-4-card-1",
+            "mechanics-of-materials-4-card-2",
+            "mechanics-of-materials-4-card-3",
+            "mechanics-of-materials-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-module-5",
+      "title": "Transverse Shear Stress, Jourawski Flow & Shear Center",
+      "source_ids": [
+        "mechanics-of-materials-ref-mit-2-001-notes",
+        "mechanics-of-materials-ref-mit-1-050-notes"
+      ],
+      "lessons": [
+        {
+          "id": "mechanics-of-materials-5",
+          "title": "Transverse Shear Stress, Jourawski Flow & Shear Center",
+          "reading": "modules/05-transverse-shear-jourawski-shear-flow.md",
+          "worked_example": "A symmetric steel I-beam (depth 300 mm, flanges 150 mm by 16 mm, web thickness 10 mm) under vertical shear V = 180 kN develops I = 1.201e8 mm^4 and neutral-axis first moment Q = 4.303e5 mm^3, yielding maximum web Jourawski shear stress tau_max = 64.48 MPa.",
+          "objectives": [
+            "mechanics-of-materials-5-objective-1",
+            "mechanics-of-materials-5-objective-2",
+            "mechanics-of-materials-5-objective-3"
+          ],
+          "question_ids": [
+            "mechanics-of-materials-5:ibeam-web-shear",
+            "mechanics-of-materials-5:builtup-bolt-spacing",
+            "mechanics-of-materials-5:shear-flow-channel-table",
+            "mechanics-of-materials-5:jourawski-select",
+            "mechanics-of-materials-5:parabolic-shear-factor",
+            "mechanics-of-materials-5:shear-warping-limit"
+          ],
+          "card_ids": [
+            "mechanics-of-materials-5-card-1",
+            "mechanics-of-materials-5-card-2",
+            "mechanics-of-materials-5-card-3",
+            "mechanics-of-materials-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-module-6",
+      "title": "Composite Beams, Asymmetric Bending & Eccentric Axial Loads",
+      "source_ids": [
+        "mechanics-of-materials-ref-mit-3-11-syllabus",
+        "mechanics-of-materials-ref-libretexts-roylance"
+      ],
+      "lessons": [
+        {
+          "id": "mechanics-of-materials-6",
+          "title": "Composite Beams, Asymmetric Bending & Eccentric Axial Loads",
+          "reading": "modules/06-composite-beams-asymmetric-bending-eccentric-axial.md",
+          "worked_example": "A timber-steel composite beam (E_w = 12 GPa, E_s = 210 GPa, n = 17.5) transforms the steel strip into equivalent timber width before computing transformed I_tr. Under M = 30.0 kN*m, the physical steel stress equals n * (-M*y_s/I_tr), exceeding timber fiber stress by over an order of magnitude.",
+          "objectives": [
+            "mechanics-of-materials-6-objective-1",
+            "mechanics-of-materials-6-objective-2",
+            "mechanics-of-materials-6-objective-3"
+          ],
+          "question_ids": [
+            "mechanics-of-materials-6:composite-beam-stress",
+            "mechanics-of-materials-6:skew-bending-peak",
+            "mechanics-of-materials-6:eccentric-kern-table",
+            "mechanics-of-materials-6:composite-asymmetric-select",
+            "mechanics-of-materials-6:neutral-axis-vs-load-axis",
+            "mechanics-of-materials-6:notch-ductile-vs-brittle"
+          ],
+          "card_ids": [
+            "mechanics-of-materials-6-card-1",
+            "mechanics-of-materials-6-card-2",
+            "mechanics-of-materials-6-card-3",
+            "mechanics-of-materials-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-module-7",
+      "title": "Combined Loading & Thin-Walled Pressure Vessels",
+      "source_ids": [
+        "mechanics-of-materials-ref-mit-2-001-notes",
+        "mechanics-of-materials-ref-mit-1-050-notes"
+      ],
+      "lessons": [
+        {
+          "id": "mechanics-of-materials-7",
+          "title": "Combined Loading & Thin-Walled Pressure Vessels",
+          "reading": "modules/07-combined-loading-thin-walled-pressure-vessels.md",
+          "worked_example": "A closed cylindrical vessel (r_m = 450 mm, t = 12.0 mm, r_m/t = 37.5 >= 10) at internal gauge pressure p = 2.40 MPa sustains hoop tension 90.0 MPa and axial tension 45.0 MPa; superposing 8.00 kN*m torque adds torsional shear before principal transformation.",
+          "objectives": [
+            "mechanics-of-materials-7-objective-1",
+            "mechanics-of-materials-7-objective-2",
+            "mechanics-of-materials-7-objective-3"
+          ],
+          "question_ids": [
+            "mechanics-of-materials-7:cylinder-volume-expansion",
+            "mechanics-of-materials-7:combined-pipe-shear-normal",
+            "mechanics-of-materials-7:combined-cantilever-table",
+            "mechanics-of-materials-7:pressure-combined-select",
+            "mechanics-of-materials-7:thick-vs-thin-wall-error",
+            "mechanics-of-materials-7:biaxial-pressure-stiffness"
+          ],
+          "card_ids": [
+            "mechanics-of-materials-7-card-1",
+            "mechanics-of-materials-7-card-2",
+            "mechanics-of-materials-7-card-3",
+            "mechanics-of-materials-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-module-8",
+      "title": "Plane-Stress Transformation & Mohr's Circle of Stress",
+      "source_ids": [
+        "mechanics-of-materials-ref-mit-2-002",
+        "mechanics-of-materials-ref-mit-2-002-syllabus",
+        "mechanics-of-materials-ref-libretexts-roylance"
+      ],
+      "lessons": [
+        {
+          "id": "mechanics-of-materials-8",
+          "title": "Plane-Stress Transformation & Mohr's Circle of Stress",
+          "reading": "modules/08-plane-stress-transformation-mohrs-circle.md",
+          "worked_example": "At plane stress state (sigma_x = 120 MPa, sigma_y = -40 MPa, tau_xy = 60 MPa), Mohr's circle has center sigma_avg = 40.0 MPa and radius R = 100.0 MPa, yielding principal stresses sigma_1 = 140.0 MPa, sigma_2 = -60.0 MPa, principal angle 18.43 deg, and maximum shear tau_max = 100.0 MPa.",
+          "objectives": [
+            "mechanics-of-materials-8-objective-1",
+            "mechanics-of-materials-8-objective-2",
+            "mechanics-of-materials-8-objective-3"
+          ],
+          "question_ids": [
+            "mechanics-of-materials-8:mohr-principal-sigma1",
+            "mechanics-of-materials-8:plane-stress-rotated-normal",
+            "mechanics-of-materials-8:mohr-3d-abs-shear-table",
+            "mechanics-of-materials-8:mohr-stress-select",
+            "mechanics-of-materials-8:stress-tensor-invariants",
+            "mechanics-of-materials-8:two-theta-sign-convention"
+          ],
+          "card_ids": [
+            "mechanics-of-materials-8-card-1",
+            "mechanics-of-materials-8-card-2",
+            "mechanics-of-materials-8-card-3",
+            "mechanics-of-materials-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-module-9",
+      "title": "Plane-Strain Transformation & Strain Rosettes",
+      "source_ids": [
+        "mechanics-of-materials-ref-mit-2-002-syllabus",
+        "mechanics-of-materials-ref-mit-2-002-notes"
+      ],
+      "lessons": [
+        {
+          "id": "mechanics-of-materials-9",
+          "title": "Plane-Strain Transformation & Strain Rosettes",
+          "reading": "modules/09-plane-strain-transformation-rosettes.md",
+          "worked_example": "A 0/45/90 rectangular strain rosette recording eps_a = 420, eps_b = 580, and eps_c = -140 microstrain yields engineering shear strain gamma_xy = 2*580 - (420 - 140) = 880 microstrain, strain-circle center +140 microstrain, and maximum principal strain eps_1 = +661.5 microstrain via Mohr's strain circle.",
+          "objectives": [
+            "mechanics-of-materials-9-objective-1",
+            "mechanics-of-materials-9-objective-2",
+            "mechanics-of-materials-9-objective-3"
+          ],
+          "question_ids": [
+            "mechanics-of-materials-9:rect-rosette-gamma",
+            "mechanics-of-materials-9:delta-rosette-stress1",
+            "mechanics-of-materials-9:strain-rosette-table",
+            "mechanics-of-materials-9:strain-rosette-select",
+            "mechanics-of-materials-9:plane-stress-vs-plane-strain",
+            "mechanics-of-materials-9:half-gamma-circle-axis"
+          ],
+          "card_ids": [
+            "mechanics-of-materials-9-card-1",
+            "mechanics-of-materials-9-card-2",
+            "mechanics-of-materials-9-card-3",
+            "mechanics-of-materials-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-module-10",
+      "title": "Beam Deflection: Integration, Superposition & Singularity Functions",
+      "source_ids": [
+        "mechanics-of-materials-ref-mit-2-001-notes",
+        "mechanics-of-materials-ref-mit-1-050-notes"
+      ],
+      "lessons": [
+        {
+          "id": "mechanics-of-materials-10",
+          "title": "Beam Deflection: Integration, Superposition & Singularity Functions",
+          "reading": "modules/10-beam-deflection-integration-superposition-singularity.md",
+          "worked_example": "A simply supported steel beam (E = 200 GPa, I = 50.0e6 mm^4, L = 3.00 m) carrying both central load P = 30.0 kN and full-span UDL w = 6.00 kN/m superposes 5.06 mm + 6.33 mm = 11.39 mm midspan sag with left end slope 0.00236 rad.",
+          "objectives": [
+            "mechanics-of-materials-10-objective-1",
+            "mechanics-of-materials-10-objective-2",
+            "mechanics-of-materials-10-objective-3"
+          ],
+          "question_ids": [
+            "mechanics-of-materials-10:simply-supported-midspan",
+            "mechanics-of-materials-10:cantilever-udl-tip",
+            "mechanics-of-materials-10:superposition-beam-table",
+            "mechanics-of-materials-10:euler-bernoulli-deflection-select",
+            "mechanics-of-materials-10:singularity-ramp-exponent",
+            "mechanics-of-materials-10:boundary-condition-fixed-end"
+          ],
+          "card_ids": [
+            "mechanics-of-materials-10-card-1",
+            "mechanics-of-materials-10-card-2",
+            "mechanics-of-materials-10-card-3",
+            "mechanics-of-materials-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-module-11",
+      "title": "Strain Energy, Castigliano's Theorem & Indeterminate Beams",
+      "source_ids": [
+        "mechanics-of-materials-ref-mit-3-11-syllabus",
+        "mechanics-of-materials-ref-mit-1-050-notes"
+      ],
+      "lessons": [
+        {
+          "id": "mechanics-of-materials-11",
+          "title": "Strain Energy, Castigliano's Theorem & Indeterminate Beams",
+          "reading": "modules/11-strain-energy-castigliano-indeterminate-beams.md",
+          "worked_example": "A propped cantilever (span L = 4.00 m) under full-span UDL w = 12.0 kN/m applies Castigliano's theorem dU/dR_B = 0 at the redundant roller support, obtaining upward reaction R_B = (3/8)*w*L = 18.0 kN directly from bending energy equilibrium.",
+          "objectives": [
+            "mechanics-of-materials-11-objective-1",
+            "mechanics-of-materials-11-objective-2",
+            "mechanics-of-materials-11-objective-3"
+          ],
+          "question_ids": [
+            "mechanics-of-materials-11:axial-strain-energy",
+            "mechanics-of-materials-11:propped-cantilever-udl",
+            "mechanics-of-materials-11:castigliano-shear-bending-table",
+            "mechanics-of-materials-11:castigliano-theorem-select",
+            "mechanics-of-materials-11:dummy-load-rule",
+            "mechanics-of-materials-11:fixed-fixed-reaction-a"
+          ],
+          "card_ids": [
+            "mechanics-of-materials-11-card-1",
+            "mechanics-of-materials-11-card-2",
+            "mechanics-of-materials-11-card-3",
+            "mechanics-of-materials-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-module-12",
+      "title": "Column Buckling: Euler Critical Load, Slenderness & Secant Formula",
+      "source_ids": [
+        "mechanics-of-materials-ref-mit-2-002-syllabus",
+        "mechanics-of-materials-ref-mit-2-002-notes",
+        "mechanics-of-materials-ref-libretexts-roylance"
+      ],
+      "lessons": [
+        {
+          "id": "mechanics-of-materials-12",
+          "title": "Column Buckling: Euler Critical Load, Slenderness & Secant Formula",
+          "reading": "modules/12-column-buckling-euler-eccentric-secant.md",
+          "worked_example": "A pinned-pinned steel tube (E = 200 GPa, R_o = 40.0 mm, R_i = 30.0 mm, L = 3.20 m) develops I = 1.374e6 mm^4 and Euler critical buckling load P_cr = 264.9 kN at slenderness KL/r = 128.0; under eccentric load 120 kN at e = 8.0 mm, secant amplification gives sigma_max = 110.2 MPa.",
+          "objectives": [
+            "mechanics-of-materials-12-objective-1",
+            "mechanics-of-materials-12-objective-2",
+            "mechanics-of-materials-12-objective-3"
+          ],
+          "question_ids": [
+            "mechanics-of-materials-12:euler-pinned-tube",
+            "mechanics-of-materials-12:secant-max-stress",
+            "mechanics-of-materials-12:column-slenderness-table",
+            "mechanics-of-materials-12:buckling-stability-select",
+            "mechanics-of-materials-12:k-factor-ranking",
+            "mechanics-of-materials-12:short-column-transition"
+          ],
+          "card_ids": [
+            "mechanics-of-materials-12-card-1",
+            "mechanics-of-materials-12-card-2",
+            "mechanics-of-materials-12-card-3",
+            "mechanics-of-materials-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-module-13",
+      "title": "Virtual Lab: Strain Rosette & Column Buckling Verification",
+      "source_ids": [
+        "mechanics-of-materials-ref-mit-2-002-notes",
+        "mechanics-of-materials-ref-mit-3-11-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "mechanics-of-materials-13",
+          "title": "Virtual Lab: Strain Rosette & Column Buckling Verification",
+          "reading": "labs/mechanics-rosette-buckling-lab.md",
+          "worked_example": "In `labs/strain-rosette-buckling-traces.csv`, specimen MM01 matches Euler buckling at 205.90 kN and MM02 reduces 0/45/90 steel rosette strains to sigma_1 = 121.90 MPa, whereas MM04 flags a 38% buckling knockdown (24.50 vs 39.56 kN) due to end imperfection/flexibility and MM05 preserves a blank unrecorded 45-degree channel.",
+          "objectives": [
+            "mechanics-of-materials-13-objective-1",
+            "mechanics-of-materials-13-objective-2",
+            "mechanics-of-materials-13-objective-3"
+          ],
+          "question_ids": [
+            "mechanics-of-materials-13:mm01-euler-pcr",
+            "mechanics-of-materials-13:mm02-sigma1-mpa",
+            "mechanics-of-materials-13:lab-reconciliation-table",
+            "mechanics-of-materials-13:lab-provenance-select",
+            "mechanics-of-materials-13:mm04-knockdown-cause",
+            "mechanics-of-materials-13:rosette-fault-flag"
+          ],
+          "card_ids": [
+            "mechanics-of-materials-13-card-1",
+            "mechanics-of-materials-13-card-2",
+            "mechanics-of-materials-13-card-3",
+            "mechanics-of-materials-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-module-14",
+      "title": "Ductile Yield, Brittle Fracture & Multiaxial Fatigue Criteria",
+      "source_ids": [
+        "mechanics-of-materials-ref-mit-2-001-syllabus",
+        "mechanics-of-materials-ref-mit-2-002",
+        "mechanics-of-materials-ref-mit-2-002-notes"
+      ],
+      "lessons": [
+        {
+          "id": "mechanics-of-materials-14",
+          "title": "Ductile Yield, Brittle Fracture & Multiaxial Fatigue Criteria",
+          "reading": "modules/13-ductile-yield-brittle-fracture-fatigue-criteria.md",
+          "worked_example": "For plane stress (sigma_x = 180 MPa, sigma_y = -90 MPa, tau_xy = 75 MPa), von Mises equivalent stress equals 269.4 MPa while under pure shear tau = 140 MPa, Tresca (SF = 1.143) remains 15.5% more conservative than von Mises (SF = 1.320) relative to sigma_y = 320 MPa.",
+          "objectives": [
+            "mechanics-of-materials-14-objective-1",
+            "mechanics-of-materials-14-objective-2",
+            "mechanics-of-materials-14-objective-3"
+          ],
+          "question_ids": [
+            "mechanics-of-materials-14:von-mises-3d-2d",
+            "mechanics-of-materials-14:goodman-fatigue-factor",
+            "mechanics-of-materials-14:failure-theories-table",
+            "mechanics-of-materials-14:failure-criteria-select",
+            "mechanics-of-materials-14:palmgren-miner-rule",
+            "mechanics-of-materials-14:brittle-maximum-normal"
+          ],
+          "card_ids": [
+            "mechanics-of-materials-14-card-1",
+            "mechanics-of-materials-14-card-2",
+            "mechanics-of-materials-14-card-3",
+            "mechanics-of-materials-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-module-15",
+      "title": "Integrative Design Project Guide: Hollow Shaft-Beam-Vessel Sizing",
+      "source_ids": [
+        "mechanics-of-materials-ref-mit-2-001-syllabus",
+        "mechanics-of-materials-ref-mit-2-002-syllabus",
+        "mechanics-of-materials-ref-libretexts-roylance"
+      ],
+      "lessons": [
+        {
+          "id": "mechanics-of-materials-project-guide",
+          "title": "Integrative Design Project Guide: Hollow Shaft-Beam-Vessel Sizing",
+          "reading": "assignments/shaft-beam-pressure-project-guide.md",
+          "worked_example": "Reconciling `assignments/shaft-beam-pressure-rehearsal.csv` verifies that candidate R_STRUCT_1 clears all five gates (r_m/t = 12.83 >= 10, phi = 0.01526 <= 0.0350 rad, SF_vm = 2.053 >= 1.80, SF_Tresca = 1.838 >= 1.60, SF_buck = 2.920 >= 2.20), whereas R_STRUCT_2 fails all five.",
+          "objectives": [
+            "mechanics-of-materials-project-guide-objective-1",
+            "mechanics-of-materials-project-guide-objective-2",
+            "mechanics-of-materials-project-guide-objective-3"
+          ],
+          "question_ids": [
+            "mechanics-of-materials-project-guide:rehearsal-r1-sf-vm",
+            "mechanics-of-materials-project-guide:rehearsal-r1-phi",
+            "mechanics-of-materials-project-guide:rehearsal-full-reconcile",
+            "mechanics-of-materials-project-guide:rehearsal-assumptions",
+            "mechanics-of-materials-project-guide:rehearsal-r2-phi",
+            "mechanics-of-materials-project-guide:project-scope-boundary"
+          ],
+          "card_ids": [
+            "mechanics-of-materials-project-guide-card-1",
+            "mechanics-of-materials-project-guide-card-2",
+            "mechanics-of-materials-project-guide-card-3",
+            "mechanics-of-materials-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-module-16",
+      "title": "Cumulative Quantitative Synthesis: Multi-Mode Structural Margins",
+      "source_ids": [
+        "mechanics-of-materials-ref-mit-2-001-notes",
+        "mechanics-of-materials-ref-mit-1-050-notes"
+      ],
+      "lessons": [
+        {
+          "id": "mechanics-of-materials-15",
+          "title": "Cumulative Quantitative Synthesis: Multi-Mode Structural Margins",
+          "reading": "modules/14-cumulative-quantitative-synthesis.md",
+          "worked_example": "Auditing synthetic candidates P_M1..P_M4 in `assessment-specs/shaft-beam-pressure-candidates.csv` shows P_M1 and P_M4 satisfy all five criteria, P_M3 fails every constraint, and P_M2 passes yield and buckling while failing solely torsional twist (phi = 0.04685 > 0.0350 rad).",
+          "objectives": [
+            "mechanics-of-materials-15-objective-1",
+            "mechanics-of-materials-15-objective-2",
+            "mechanics-of-materials-15-objective-3"
+          ],
+          "question_ids": [
+            "mechanics-of-materials-15:synth-pm1-sf-vm",
+            "mechanics-of-materials-15:synth-pm2-phi",
+            "mechanics-of-materials-15:synth-audit-table",
+            "mechanics-of-materials-15:synth-limits-select",
+            "mechanics-of-materials-15:dimensional-check",
+            "mechanics-of-materials-15:coupled-uncertainty"
+          ],
+          "card_ids": [
+            "mechanics-of-materials-15-card-1",
+            "mechanics-of-materials-15-card-2",
+            "mechanics-of-materials-15-card-3",
+            "mechanics-of-materials-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics-of-materials-module-17",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability",
+      "source_ids": [
+        "mechanics-of-materials-ref-mit-2-002-notes",
+        "mechanics-of-materials-ref-mit-1-050-notes"
+      ],
+      "lessons": [
+        {
+          "id": "mechanics-of-materials-16",
+          "title": "Case Analysis: Model Discrimination & Parameter Identifiability",
+          "reading": "modules/15-model-identifiability-case-analysis.md",
+          "worked_example": "Under central load P = 12.0 kN on span 3.00 m, simply supported beam M1 (EI = 4.50e12 N*mm^2) and fixed-fixed beam M2 (EI = 1.125e12 N*mm^2) yield identical 15.00 mm midspan sag, yet quarter-span sag (10.31 vs 7.50 mm) and support slope (0.015 vs 0 rad) cleanly break the algebraic degeneracy.",
+          "objectives": [
+            "mechanics-of-materials-16-objective-1",
+            "mechanics-of-materials-16-objective-2",
+            "mechanics-of-materials-16-objective-3"
+          ],
+          "question_ids": [
+            "mechanics-of-materials-16:discrim-torque-twist",
+            "mechanics-of-materials-16:discrim-quarter-span",
+            "mechanics-of-materials-16:model-identifiability-table",
+            "mechanics-of-materials-16:identifiability-select",
+            "mechanics-of-materials-16:axial-vs-bending-degeneracy",
+            "mechanics-of-materials-16:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "mechanics-of-materials-16-card-1",
+            "mechanics-of-materials-16-card-2",
+            "mechanics-of-materials-16-card-3",
+            "mechanics-of-materials-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "mechanics-of-materials-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Axial Stress, Strain, Linear Elasticity & Poisson Effect practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "mechanics-of-materials-1-objective-1",
+        "mechanics-of-materials-1-objective-2",
+        "mechanics-of-materials-1-objective-3",
+        "mechanics-of-materials-outcome-1"
+      ],
+      "question_ids": [
+        "mechanics-of-materials-1:uniaxial-strain-lateral",
+        "mechanics-of-materials-1:shear-bulk-modulus",
+        "mechanics-of-materials-1:generalized-hooke-table",
+        "mechanics-of-materials-1:elastic-constants-select",
+        "mechanics-of-materials-1:saint-venant-domain",
+        "mechanics-of-materials-1:bearing-vs-shear-stress"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanics-of-materials-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Axial Deformation, Thermal Stress & Indeterminate Bars practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "mechanics-of-materials-2-objective-1",
+        "mechanics-of-materials-2-objective-2",
+        "mechanics-of-materials-2-objective-3",
+        "mechanics-of-materials-outcome-1"
+      ],
+      "question_ids": [
+        "mechanics-of-materials-2:stepped-bar-elongation",
+        "mechanics-of-materials-2:thermal-constrained-stress",
+        "mechanics-of-materials-2:indeterminate-thermal-table",
+        "mechanics-of-materials-2:axial-compatibility-select",
+        "mechanics-of-materials-2:tapered-bar-integration",
+        "mechanics-of-materials-2:elastoplastic-residual-sign"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanics-of-materials-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Torsion of Circular Shafts, Power Transmission & Thin-Walled Tubes practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "mechanics-of-materials-3-objective-1",
+        "mechanics-of-materials-3-objective-2",
+        "mechanics-of-materials-3-objective-3",
+        "mechanics-of-materials-outcome-1"
+      ],
+      "question_ids": [
+        "mechanics-of-materials-3:hollow-shaft-twist",
+        "mechanics-of-materials-3:bredt-box-shear",
+        "mechanics-of-materials-3:torsion-indeterminate-table",
+        "mechanics-of-materials-3:torsion-select",
+        "mechanics-of-materials-3:open-vs-closed-thinwall",
+        "mechanics-of-materials-3:power-speed-scaling"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanics-of-materials-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Shear-Moment Diagrams, Centroids & Pure Bending Flexure practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "mechanics-of-materials-4-objective-1",
+        "mechanics-of-materials-4-objective-2",
+        "mechanics-of-materials-4-objective-3",
+        "mechanics-of-materials-outcome-2"
+      ],
+      "question_ids": [
+        "mechanics-of-materials-4:t-beam-bending-stress",
+        "mechanics-of-materials-4:overhanging-beam-mmax",
+        "mechanics-of-materials-4:flexure-diagram-table",
+        "mechanics-of-materials-4:bending-flexure-select",
+        "mechanics-of-materials-4:parallel-axis-sign",
+        "mechanics-of-materials-4:moment-jump-couple"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanics-of-materials-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Transverse Shear Stress, Jourawski Flow & Shear Center practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "mechanics-of-materials-5-objective-1",
+        "mechanics-of-materials-5-objective-2",
+        "mechanics-of-materials-5-objective-3",
+        "mechanics-of-materials-outcome-2"
+      ],
+      "question_ids": [
+        "mechanics-of-materials-5:ibeam-web-shear",
+        "mechanics-of-materials-5:builtup-bolt-spacing",
+        "mechanics-of-materials-5:shear-flow-channel-table",
+        "mechanics-of-materials-5:jourawski-select",
+        "mechanics-of-materials-5:parabolic-shear-factor",
+        "mechanics-of-materials-5:shear-warping-limit"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanics-of-materials-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Composite Beams, Asymmetric Bending & Eccentric Axial Loads practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "mechanics-of-materials-6-objective-1",
+        "mechanics-of-materials-6-objective-2",
+        "mechanics-of-materials-6-objective-3",
+        "mechanics-of-materials-outcome-2"
+      ],
+      "question_ids": [
+        "mechanics-of-materials-6:composite-beam-stress",
+        "mechanics-of-materials-6:skew-bending-peak",
+        "mechanics-of-materials-6:eccentric-kern-table",
+        "mechanics-of-materials-6:composite-asymmetric-select",
+        "mechanics-of-materials-6:neutral-axis-vs-load-axis",
+        "mechanics-of-materials-6:notch-ductile-vs-brittle"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanics-of-materials-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Combined Loading & Thin-Walled Pressure Vessels practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "mechanics-of-materials-7-objective-1",
+        "mechanics-of-materials-7-objective-2",
+        "mechanics-of-materials-7-objective-3",
+        "mechanics-of-materials-outcome-3"
+      ],
+      "question_ids": [
+        "mechanics-of-materials-7:cylinder-volume-expansion",
+        "mechanics-of-materials-7:combined-pipe-shear-normal",
+        "mechanics-of-materials-7:combined-cantilever-table",
+        "mechanics-of-materials-7:pressure-combined-select",
+        "mechanics-of-materials-7:thick-vs-thin-wall-error",
+        "mechanics-of-materials-7:biaxial-pressure-stiffness"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanics-of-materials-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Plane-Stress Transformation & Mohr's Circle of Stress practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "mechanics-of-materials-8-objective-1",
+        "mechanics-of-materials-8-objective-2",
+        "mechanics-of-materials-8-objective-3",
+        "mechanics-of-materials-outcome-3"
+      ],
+      "question_ids": [
+        "mechanics-of-materials-8:mohr-principal-sigma1",
+        "mechanics-of-materials-8:plane-stress-rotated-normal",
+        "mechanics-of-materials-8:mohr-3d-abs-shear-table",
+        "mechanics-of-materials-8:mohr-stress-select",
+        "mechanics-of-materials-8:stress-tensor-invariants",
+        "mechanics-of-materials-8:two-theta-sign-convention"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanics-of-materials-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Plane-Strain Transformation & Strain Rosettes practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "mechanics-of-materials-9-objective-1",
+        "mechanics-of-materials-9-objective-2",
+        "mechanics-of-materials-9-objective-3",
+        "mechanics-of-materials-outcome-3"
+      ],
+      "question_ids": [
+        "mechanics-of-materials-9:rect-rosette-gamma",
+        "mechanics-of-materials-9:delta-rosette-stress1",
+        "mechanics-of-materials-9:strain-rosette-table",
+        "mechanics-of-materials-9:strain-rosette-select",
+        "mechanics-of-materials-9:plane-stress-vs-plane-strain",
+        "mechanics-of-materials-9:half-gamma-circle-axis"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanics-of-materials-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Beam Deflection: Integration, Superposition & Singularity Functions practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "mechanics-of-materials-10-objective-1",
+        "mechanics-of-materials-10-objective-2",
+        "mechanics-of-materials-10-objective-3",
+        "mechanics-of-materials-outcome-4"
+      ],
+      "question_ids": [
+        "mechanics-of-materials-10:simply-supported-midspan",
+        "mechanics-of-materials-10:cantilever-udl-tip",
+        "mechanics-of-materials-10:superposition-beam-table",
+        "mechanics-of-materials-10:euler-bernoulli-deflection-select",
+        "mechanics-of-materials-10:singularity-ramp-exponent",
+        "mechanics-of-materials-10:boundary-condition-fixed-end"
+      ],
+      "points": 11
+    },
+    {
+      "id": "mechanics-of-materials-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Strain Energy, Castigliano's Theorem & Indeterminate Beams practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "mechanics-of-materials-11-objective-1",
+        "mechanics-of-materials-11-objective-2",
+        "mechanics-of-materials-11-objective-3",
+        "mechanics-of-materials-outcome-4"
+      ],
+      "question_ids": [
+        "mechanics-of-materials-11:axial-strain-energy",
+        "mechanics-of-materials-11:propped-cantilever-udl",
+        "mechanics-of-materials-11:castigliano-shear-bending-table",
+        "mechanics-of-materials-11:castigliano-theorem-select",
+        "mechanics-of-materials-11:dummy-load-rule",
+        "mechanics-of-materials-11:fixed-fixed-reaction-a"
+      ],
+      "points": 11
+    },
+    {
+      "id": "mechanics-of-materials-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Column Buckling: Euler Critical Load, Slenderness & Secant Formula practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "mechanics-of-materials-12-objective-1",
+        "mechanics-of-materials-12-objective-2",
+        "mechanics-of-materials-12-objective-3",
+        "mechanics-of-materials-outcome-4"
+      ],
+      "question_ids": [
+        "mechanics-of-materials-12:euler-pinned-tube",
+        "mechanics-of-materials-12:secant-max-stress",
+        "mechanics-of-materials-12:column-slenderness-table",
+        "mechanics-of-materials-12:buckling-stability-select",
+        "mechanics-of-materials-12:k-factor-ranking",
+        "mechanics-of-materials-12:short-column-transition"
+      ],
+      "points": 11
+    },
+    {
+      "id": "mechanics-of-materials-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic strain rosette reduction and column buckling verification (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "mechanics-of-materials-13-objective-1",
+        "mechanics-of-materials-13-objective-2",
+        "mechanics-of-materials-13-objective-3",
+        "mechanics-of-materials-outcome-5"
+      ],
+      "question_ids": [
+        "mechanics-of-materials-13:mm01-euler-pcr",
+        "mechanics-of-materials-13:mm02-sigma1-mpa",
+        "mechanics-of-materials-13:lab-reconciliation-table",
+        "mechanics-of-materials-13:lab-provenance-select",
+        "mechanics-of-materials-13:mm04-knockdown-cause",
+        "mechanics-of-materials-13:rosette-fault-flag"
+      ],
+      "points": 11
+    },
+    {
+      "id": "mechanics-of-materials-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Ductile Yield, Brittle Fracture & Multiaxial Fatigue Criteria practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "mechanics-of-materials-14-objective-1",
+        "mechanics-of-materials-14-objective-2",
+        "mechanics-of-materials-14-objective-3",
+        "mechanics-of-materials-outcome-6"
+      ],
+      "question_ids": [
+        "mechanics-of-materials-14:von-mises-3d-2d",
+        "mechanics-of-materials-14:goodman-fatigue-factor",
+        "mechanics-of-materials-14:failure-theories-table",
+        "mechanics-of-materials-14:failure-criteria-select",
+        "mechanics-of-materials-14:palmgren-miner-rule",
+        "mechanics-of-materials-14:brittle-maximum-normal"
+      ],
+      "points": 11
+    },
+    {
+      "id": "mechanics-of-materials-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Combined shaft-beam-pressure-vessel project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "mechanics-of-materials-project-guide-objective-1",
+        "mechanics-of-materials-project-guide-objective-2",
+        "mechanics-of-materials-project-guide-objective-3",
+        "mechanics-of-materials-outcome-6"
+      ],
+      "question_ids": [
+        "mechanics-of-materials-project-guide:rehearsal-r1-sf-vm",
+        "mechanics-of-materials-project-guide:rehearsal-r1-phi",
+        "mechanics-of-materials-project-guide:rehearsal-full-reconcile",
+        "mechanics-of-materials-project-guide:rehearsal-assumptions",
+        "mechanics-of-materials-project-guide:rehearsal-r2-phi",
+        "mechanics-of-materials-project-guide:project-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "mechanics-of-materials-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: Multi-Mode Structural Margins practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "mechanics-of-materials-15-objective-1",
+        "mechanics-of-materials-15-objective-2",
+        "mechanics-of-materials-15-objective-3",
+        "mechanics-of-materials-outcome-6"
+      ],
+      "question_ids": [
+        "mechanics-of-materials-15:synth-pm1-sf-vm",
+        "mechanics-of-materials-15:synth-pm2-phi",
+        "mechanics-of-materials-15:synth-audit-table",
+        "mechanics-of-materials-15:synth-limits-select",
+        "mechanics-of-materials-15:dimensional-check",
+        "mechanics-of-materials-15:coupled-uncertainty"
+      ],
+      "points": 11
+    },
+    {
+      "id": "mechanics-of-materials-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "mechanics-of-materials-16-objective-1",
+        "mechanics-of-materials-16-objective-2",
+        "mechanics-of-materials-16-objective-3",
+        "mechanics-of-materials-outcome-6"
+      ],
+      "question_ids": [
+        "mechanics-of-materials-16:discrim-torque-twist",
+        "mechanics-of-materials-16:discrim-quarter-span",
+        "mechanics-of-materials-16:model-identifiability-table",
+        "mechanics-of-materials-16:identifiability-select",
+        "mechanics-of-materials-16:axial-vs-bending-degeneracy",
+        "mechanics-of-materials-16:scope-exclusion-check"
+      ],
+      "points": 11
+    },
+    {
+      "id": "mechanics-of-materials-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Combined shaft-beam-vessel design milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "mechanics-of-materials-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Mechanics of materials integrative model-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/strain-rosette-buckling-traces.csv",
+    "assignments/shaft-beam-pressure-rehearsal.csv",
+    "assessment-specs/shaft-beam-pressure-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; stress states, shear-moment relations, and geometric cross sections are presented in LaTeX with plain-text descriptions.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Mechanics of Materials course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV virtual lab, optional combined shaft-beam-vessel project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All bars, shafts, beams, columns, pressure vessels, rosette readings, and combined-loading candidates are synthetic teaching models rather than certified material tests.",
+    "ASME Boiler and Pressure Vessel Code certification, AISC/Eurocode structural stamping, PE engineering licensure sign-offs, nondestructive inspection qualification, and construction authorization are explicitly out of scope.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "ASME pressure-vessel code stamping, AISC/OSHA building compliance sign-off, and licensed structural certification.",
+    "Plastic collapse limit-load design, nonlinear finite-element contact, and experimental ASTM coupon qualification.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}
