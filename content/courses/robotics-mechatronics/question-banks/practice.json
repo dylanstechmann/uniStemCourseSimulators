@@ -1,0 +1,4822 @@
+{
+  "schema_version": "1.0",
+  "course_id": "robotics-mechatronics",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "robotics-mechatronics-1:rodrigues-y-component",
+      "type": "numeric",
+      "prompt": "A unit vector u_hat = (0, 0.60, 0.80)^T defines an axis of rotation by theta = pi/3 rad (60 deg). Using Rodrigues' rotation formula on p = (1.00, 0, 0)^T m, compute the rotated y-component p'_y in meters. Enter the numerical value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.6928203230275509,
+        "unit": "m",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate (u_hat x p)_y * sin(theta) + u_y * (u_hat . p) * (1 - cos(theta)).",
+        "solution": "Since u_hat . p = 0 and (u_hat x p)_y = u_z = 0.80, p'_y = 0.80 * sin(pi/3) = 0.692820 m.",
+        "lesson_ids": [
+          "robotics-mechatronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "rod-02",
+            "prompt": "Using the same rotation axis u_hat = (0, 0.60, 0.80)^T and input vector p = (1.00, 0, 0)^T m, change the rotation angle to theta = pi/2 rad (90 deg). Compute the rotated y-component p'_y in meters. Enter the numerical value and unit.",
+            "solution_spec": {
+              "answer": 0.8,
+              "unit": "m",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 0.80 * sin(pi/2).",
+              "solution": "p'_y = 0.80 * sin(pi/2) = 0.800000 m.",
+              "lesson_ids": [
+                "robotics-mechatronics-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-1:quaternion-scalar-part",
+      "type": "numeric",
+      "prompt": "Convert an axis-angle rotation of theta = pi/3 rad (60 deg) about unit axis u_hat = (0, 0.60, 0.80)^T into a unit quaternion q = (q_w, q_x, q_y, q_z). Compute the scalar component q_w (dimensionless). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.8660254037844387,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recall q_w = cos(theta / 2).",
+        "solution": "q_w = cos(pi/6) = 0.866025.",
+        "lesson_ids": [
+          "robotics-mechatronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-1:so3-quaternion-table",
+      "type": "data_interpretation",
+      "prompt": "Given rotation matrix R_z(pi/6) acting on vector v = (2.00, 0, 0)^T m, and separately a unit quaternion q = (0.80, 0, 0.60, 0) representing a rotation by angle alpha in [0, pi], complete the table. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "robotics-mechatronics-1-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "rx_coord",
+          "type": "numeric",
+          "prompt": "Rotated x-coordinate (R_z(pi/6) v)_x in meters.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "quat_angle",
+          "type": "numeric",
+          "prompt": "Equivalent axis-angle magnitude alpha in radians for q_w = 0.80.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "gimbal_cause",
+          "type": "single_choice",
+          "prompt": "What occurs in ZYX Euler angles when pitch reaches +/-90 deg?",
+          "options": [
+            "Roll and yaw axes become collinear, losing one rotational degree of freedom in the parameterization",
+            "The underlying SO(3) matrix becomes singular with determinant zero",
+            "Unit quaternions lose unit norm and cannot represent +/-90 deg pitch"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rx_coord",
+            "type": "numeric",
+            "answer": 1.7320508075688774,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "quat_angle",
+            "type": "numeric",
+            "answer": 1.2870022175865685,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "gimbal_cause",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use cos(pi/6) for rotation, alpha = 2*arccos(q_w), and distinguish coordinate-chart gimbal lock from physical SO(3) rank.",
+        "solution": "(R_z v)_x = 2*cos(pi/6) = 1.732051 m, alpha = 2*arccos(0.80) = 1.287002 rad, and gimbal lock aligns the outer roll and inner yaw axes.",
+        "lesson_ids": [
+          "robotics-mechatronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-1:so3-properties-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate mathematical property of the 3D rotation group SO(3) and unit quaternions.",
+      "options": [
+        "Every R in SO(3) satisfies R^T R = I_3 and det(R) = +1, so R^(-1) = R^T.",
+        "Antipodal unit quaternions +q and -q represent the exact same 3D orientation in SO(3).",
+        "Matrix multiplication in SO(3) is commutative because 3D rotations share a single axis.",
+        "Skew-symmetric generators [omega] in so(3) satisfy [omega]^T = -[omega] and map to SO(3) via exp([omega] theta)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "robotics-mechatronics-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check orthogonality, double-cover (+q vs -q), and non-commutativity of finite 3D rotations.",
+        "solution": "Options 0, 1, and 3 are true; finite 3D rotations about distinct axes do not commute in general.",
+        "lesson_ids": [
+          "robotics-mechatronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-1:euler-gimbal-lock",
+      "type": "single_choice",
+      "prompt": "Why do 3-parameter Euler-angle representations inevitably exhibit a kinematic representation singularity somewhere on SO(3)?",
+      "options": [
+        "SO(3) is topologically non-homeomorphic to any single 3D Cartesian coordinate chart, so at least one configuration aligns two Euler axes.",
+        "Rotation matrices have determinant -1 at 90-degree pitch angles.",
+        "Quaternions have five parameters and therefore enforce two extra constraints.",
+        "Orthogonal matrices cannot preserve Euclidean vector norms above 45 degrees."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare global topology of SO(3) with 3-angle parameterizations.",
+        "solution": "Because SO(3) cannot be covered smoothly by a single global 3-parameter coordinate chart, all 3-angle Euler sequences suffer gimbal lock where two axes align.",
+        "lesson_ids": [
+          "robotics-mechatronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-1:slerp-advantage",
+      "type": "single_choice",
+      "prompt": "What geometric property makes spherical linear interpolation (SLERP) on unit quaternions preferable to component-wise linear interpolation of Euler angles?",
+      "options": [
+        "SLERP traces a constant-angular-velocity geodesic arc along the unit 3-sphere S^3 without gimbal lock.",
+        "SLERP eliminates the need to normalize quaternions before extracting rotation matrices.",
+        "SLERP converts non-orthogonal matrices into determinant -1 reflections.",
+        "SLERP enforces zero angular velocity at the midpoint of every rotation."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Think about shortest-path constant-speed interpolation on S^3.",
+        "solution": "SLERP follows a great-circle geodesic on S^3 at constant angular speed while avoiding Euler chart singularities.",
+        "lesson_ids": [
+          "robotics-mechatronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-2:se3-point-map-x",
+      "type": "numeric",
+      "prompt": "A homogeneous transform T_ab in SE(3) has rotation R_z(pi/2) about the z-axis and translation p_ab = (0.60, -0.30, 0.25)^T m. Compute the x-coordinate (p_a)_x in meters of point p_b = (0.50, 0.20, 0.10)^T m expressed in frame {a}. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.39999999999999997,
+        "unit": "m",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Apply p_a = R_z(pi/2) p_b + p_ab, noting (R_z(pi/2) p_b)_x = -p_{b,y}.",
+        "solution": "(p_a)_x = -0.20 + 0.60 = 0.4000 m.",
+        "lesson_ids": [
+          "robotics-mechatronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "se3-02",
+            "prompt": "Using T_ab with rotation R_z(pi/2) and translation p_ab = (0.50, 0.10, 0.30)^T m, compute the x-coordinate (p_a)_x in meters for p_b = (0.80, -0.10, 0.20)^T m. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.6,
+              "unit": "m",
+              "tolerance": 0.002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate -p_{b,y} + (p_ab)_x.",
+              "solution": "(p_a)_x = -(-0.10) + 0.50 = 0.6000 m.",
+              "lesson_ids": [
+                "robotics-mechatronics-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-2:screw-helical-pitch",
+      "type": "numeric",
+      "prompt": "A spatial twist V = (omega, v) has angular velocity omega = (0, 0, 2.00)^T rad/s and linear velocity v = (0.40, -0.60, 0.30)^T m/s. Calculate the screw pitch h = (omega . v) / ||omega||^2 in meters per radian (enter numerical value in m/rad as a bare number).",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.15,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute the dot product omega . v and divide by ||omega||^2.",
+        "solution": "h = (2.00 * 0.30) / 2.00^2 = 0.60 / 4.00 = 0.1500 m/rad.",
+        "lesson_ids": [
+          "robotics-mechatronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-2:se3-inverse-adjoint-table",
+      "type": "data_interpretation",
+      "prompt": "A rigid transform T in SE(3) has R = R_z(pi/2) and p = (0.60, -0.30, 0.25)^T m. Separately, a pure translational wrench f_b = (0, 0, 10.0)^T N and moment m_b = (0, 0, 0)^T N*m act at frame {b} whose origin sits at p = (0.60, -0.30, 0.25)^T m in {a} with R = I_3. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "robotics-mechatronics-2-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "tinv_x",
+          "type": "numeric",
+          "prompt": "Translation x-component (-R^T p)_x of T^(-1) in meters.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ma_x",
+          "type": "numeric",
+          "prompt": "Induced moment x-component (p x f_b)_x in {a} in N*m.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "adjoint_power",
+          "type": "single_choice",
+          "prompt": "How do spatial twist V and wrench F transform across frames under the adjoint [Ad_T]?",
+          "options": [
+            "V_a = [Ad_{T_ab}] V_b and F_b = [Ad_{T_ab}]^T F_a so mechanical power F^T V is frame-invariant",
+            "Both V_a and F_a multiply by [Ad_{T_ab}] directly with no transpose",
+            "Wrenches transform only by R while twists depend only on translation p"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tinv_x",
+            "type": "numeric",
+            "answer": 0.3,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ma_x",
+            "type": "numeric",
+            "answer": -3.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "adjoint_power",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use T^(-1) = (R^T, -R^T p), compute (p x f)_x = p_y f_z - p_z f_y, and preserve virtual power F_a^T V_a = F_b^T V_b.",
+        "solution": "(-R^T p)_x = p_y = 0.30 m, (p x f_b)_x = -0.30 * 10.0 = -3.00 N*m, and F_b = [Ad_{T_ab}]^T F_a preserves mechanical power.",
+        "lesson_ids": [
+          "robotics-mechatronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-2:se3-twist-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about SE(3) homogeneous transforms, twists, and Chasles' theorem.",
+      "options": [
+        "The inverse of T = (R, p) in SE(3) is T^(-1) = (R^T, -R^T p), not (R^T, -p).",
+        "By Chasles' theorem, every finite rigid-body displacement can be realized as a rotation about a screw axis plus translation along that same axis.",
+        "A pure prismatic joint (||omega|| = 0, ||v|| = 1) corresponds to infinite pitch h -> infinity.",
+        "Homogeneous transformation matrices in SE(3) form an abelian group under matrix multiplication."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "robotics-mechatronics-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify SE(3) matrix inversion, Chasles' screw theorem, and non-commutativity of rigid transforms.",
+        "solution": "Statements 0, 1, and 2 hold; SE(3) is non-abelian because 3D rotations and translations do not commute.",
+        "lesson_ids": [
+          "robotics-mechatronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-2:se3-bottom-row",
+      "type": "single_choice",
+      "prompt": "Why does a 4x4 homogeneous transformation matrix in SE(3) keep its bottom row fixed at [0, 0, 0, 1]?",
+      "options": [
+        "It keeps homogeneous point vectors (x, y, z, 1)^T closed under affine rigid motion while leaving free direction vectors (dx, dy, dz, 0)^T invariant to translation.",
+        "It enforces unit determinant on the 3x3 translation sub-block.",
+        "It scales projective camera perspective depth proportionally to z.",
+        "It converts angular velocity into linear momentum."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check how T multiplies a point [p; 1] versus a direction vector [d; 0].",
+        "solution": "The [0, 0, 0, 1] bottom row separates points (w=1, translated and rotated) from direction/velocity vectors (w=0, rotated only).",
+        "lesson_ids": [
+          "robotics-mechatronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-2:screw-axis-frame",
+      "type": "single_choice",
+      "prompt": "If a rigid body rotates with pure angular velocity omega_hat about a line passing through point q (with pitch h = 0), what is the linear velocity component v of its normalized screw axis S = (omega_hat, v)?",
+      "options": [
+        "v = -omega_hat x q = q x omega_hat",
+        "v = +omega_hat x q",
+        "v = 0 regardless of q",
+        "v = q / ||q||"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate the velocity of the body point momentarily passing through the origin: omega_hat x (0 - q).",
+        "solution": "A point fixed to the body at the origin moves at omega_hat x (0 - q) = -omega_hat x q.",
+        "lesson_ids": [
+          "robotics-mechatronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-3:planar-2r-fk-x",
+      "type": "numeric",
+      "prompt": "A planar 2R manipulator has link lengths L_1 = 0.60 m and L_2 = 0.40 m, with joint angles q_1 = pi/6 rad (30 deg) measured from +x and relative elbow angle q_2 = pi/3 rad (60 deg). Compute the end-effector x-coordinate in meters. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.5196152422706632,
+        "unit": "m",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate x = L_1 cos(q_1) + L_2 cos(q_1 + q_2).",
+        "solution": "x = 0.60*cos(pi/6) + 0.40*cos(pi/2) = 0.519615 m.",
+        "lesson_ids": [
+          "robotics-mechatronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "fk-02",
+            "prompt": "A planar 2R manipulator has L_1 = 0.70 m and L_2 = 0.30 m, with q_1 = pi/4 rad (45 deg) and q_2 = pi/4 rad (45 deg). Compute the end-effector x-coordinate in meters. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.4949747468305833,
+              "unit": "m",
+              "tolerance": 0.002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 0.70*cos(pi/4) + 0.30*cos(pi/2).",
+              "solution": "x = 0.70*cos(pi/4) + 0 = 0.494975 m.",
+              "lesson_ids": [
+                "robotics-mechatronics-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-3:spatial-3r-z-height",
+      "type": "numeric",
+      "prompt": "An articulated 3R arm has base waist height d_1 = 0.30 m (joint 1 about z), shoulder link L_2 = 0.50 m pitched at q_2 = pi/4 rad above horizontal, and forearm L_3 = 0.40 m at relative elbow angle q_3 = -pi/4 rad. Compute the wrist height z in meters. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.6535533905932738,
+        "unit": "m",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate z = d_1 + L_2 sin(q_2) + L_3 sin(q_2 + q_3).",
+        "solution": "Since q_2 + q_3 = 0, z = 0.30 + 0.50*sin(pi/4) + 0 = 0.653553 m.",
+        "lesson_ids": [
+          "robotics-mechatronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-3:dh-poe-table",
+      "type": "data_interpretation",
+      "prompt": "For the planar 2R arm (L_1 = 0.60 m, L_2 = 0.40 m) at q_1 = pi/6 rad, q_2 = pi/3 rad, and separately a PoE revolute screw axis S_2 = (0, 0, 1, 0, -L_1, 0)^T in home configuration along +x, evaluate the end-effector coordinates and PoE structure. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "robotics-mechatronics-3-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "ee_y",
+          "type": "numeric",
+          "prompt": "End-effector y-coordinate in meters at q_1 = pi/6, q_2 = pi/3.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "radial_reach",
+          "type": "numeric",
+          "prompt": "Radial distance sqrt(x^2 + y^2) from base origin in meters.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "poe_order",
+          "type": "single_choice",
+          "prompt": "In space-frame PoE T(q) = exp([S_1]q_1)...exp([S_n]q_n) M, how are screw axes S_i defined?",
+          "options": [
+            "All screw axes S_i are expressed in the fixed space frame at the robot's zero/home configuration q = 0",
+            "Each S_i must be updated continuously inside moving link frames before building M",
+            "PoE requires assigning common-normal offsets a_i and link twists alpha_i between every pair of axes"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ee_y",
+            "type": "numeric",
+            "answer": 0.7,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "radial_reach",
+            "type": "numeric",
+            "answer": 0.8717797887081347,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "poe_order",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use y = L_1 sin(q_1) + L_2 sin(q_1 + q_2) and recall space-frame PoE uses fixed home-pose screws.",
+        "solution": "y = 0.700000 m, r = 0.871780 m, and space-frame PoE defines every S_i in the fixed base frame at q = 0.",
+        "lesson_ids": [
+          "robotics-mechatronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-3:dh-poe-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate distinction between standard Denavit-Hartenberg (DH) parameters and Product of Exponentials (PoE) forward kinematics.",
+      "options": [
+        "Standard DH uses four parameters (theta_i, d_i, a_i, alpha_i) per link along consecutive z-axes and common normals x_i.",
+        "When consecutive joint axes are nearly parallel, the common-normal intersection in DH can jump wildly, whereas PoE screw axes vary smoothly.",
+        "PoE requires only the home end-effector pose M and each joint's space-frame (or body-frame) screw axis at q = 0.",
+        "A prismatic joint in PoE has zero linear velocity component v_i = 0 and unit angular axis ||omega_i|| = 1."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "robotics-mechatronics-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Compare DH common-normal sensitivity near parallel axes against PoE screw axes, and check prismatic screw definitions.",
+        "solution": "Statements 0, 1, and 2 are accurate; in PoE, a prismatic joint has omega_i = 0 and ||v_i|| = 1.",
+        "lesson_ids": [
+          "robotics-mechatronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-3:dh-transform-order",
+      "type": "single_choice",
+      "prompt": "In the standard Denavit-Hartenberg convention mapping frame {i-1} to frame {i}, which elementary transform sequence is applied?",
+      "options": [
+        "Rot_z(theta_i) * Trans_z(d_i) * Trans_x(a_i) * Rot_x(alpha_i)",
+        "Rot_x(alpha_i) * Trans_x(a_i) * Trans_z(d_i) * Rot_z(theta_i)",
+        "Trans_y(d_i) * Rot_y(theta_i) * Trans_x(a_i) * Rot_z(alpha_i)",
+        "Trans_z(a_i) * Rot_x(theta_i) * Trans_x(d_i) * Rot_z(alpha_i)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Joint motion occurs about/along z_{i-1} (theta_i, d_i) followed by link geometry along/about x_i (a_i, alpha_i).",
+        "solution": "Standard DH composes Rot_z(theta_i) Trans_z(d_i) Trans_x(a_i) Rot_x(alpha_i).",
+        "lesson_ids": [
+          "robotics-mechatronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-3:poe-home-matrix",
+      "type": "single_choice",
+      "prompt": "In Product of Exponentials forward kinematics T(q) = exp([S_1]q_1)...exp([S_n]q_n) M, what does the 4x4 matrix M represent?",
+      "options": [
+        "The SE(3) pose of the end-effector frame relative to the base frame when all joint variables q = 0.",
+        "The joint-space mass/inertia matrix evaluated at zero velocity.",
+        "The skew-symmetric matrix of the first revolute joint axis.",
+        "The product of all link lengths along the z-axis."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate T(0) when every exponential factor exp(0) reduces to I_4.",
+        "solution": "At q = 0, exp([S_i]*0) = I_4, so T(0) = M is the end-effector home pose.",
+        "lesson_ids": [
+          "robotics-mechatronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-4:planar-2r-manipulability",
+      "type": "numeric",
+      "prompt": "A planar 2R manipulator has link lengths L_1 = 0.50 m and L_2 = 0.40 m at elbow angle q_2 = pi/3 rad. Compute the Yoshikawa manipulability index w = |det J(q)| = L_1 L_2 |sin(q_2)| in m^2 (enter the numerical value only).",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.17320508075688773,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate L_1 * L_2 * |sin(q_2)|.",
+        "solution": "w = 0.50 * 0.40 * sin(pi/3) = 0.173205 m^2.",
+        "lesson_ids": [
+          "robotics-mechatronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "man-02",
+            "prompt": "A planar 2R manipulator has link lengths L_1 = 0.60 m and L_2 = 0.50 m at elbow angle q_2 = pi/4 rad. Compute the Yoshikawa manipulability index w = |det J(q)| in m^2 (enter the numerical value only).",
+            "solution_spec": {
+              "answer": 0.21213203435596423,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 0.60 * 0.50 * sin(pi/4).",
+              "solution": "w = 0.60 * 0.50 * sin(pi/4) = 0.212132 m^2.",
+              "lesson_ids": [
+                "robotics-mechatronics-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-4:planar-tip-vy",
+      "type": "numeric",
+      "prompt": "For the planar 2R arm (L_1 = 0.50 m, L_2 = 0.40 m) at q_1 = 0 rad, q_2 = pi/3 rad with joint velocities q_dot_1 = 1.20 rad/s and q_dot_2 = -0.50 rad/s, calculate the end-effector y-velocity v_y in m/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.74,
+        "unit": "m/s",
+        "tolerance": 0.003,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate v_y = L_1 cos(q_1) q_dot_1 + L_2 cos(q_1 + q_2) (q_dot_1 + q_dot_2).",
+        "solution": "v_y = 0.50*(1.20) + 0.40*cos(pi/3)*(1.20 - 0.50) = 0.60 + 0.14 = 0.7400 m/s.",
+        "lesson_ids": [
+          "robotics-mechatronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-4:jacobian-singularity-table",
+      "type": "data_interpretation",
+      "prompt": "For the planar 2R arm (L_1 = 0.50 m, L_2 = 0.40 m) at q_1 = 0 rad, q_2 = pi/3 rad with q_dot_1 = 1.20 rad/s and q_dot_2 = -0.50 rad/s, and separately at q_2 = pi/2 rad, complete the velocity and manipulability diagnostics. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "robotics-mechatronics-4-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "vx_tip",
+          "type": "numeric",
+          "prompt": "End-effector x-velocity v_x in m/s at q_1 = 0, q_2 = pi/3.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "max_manip",
+          "type": "numeric",
+          "prompt": "Maximum manipulability w_max = L_1 * L_2 in m^2 at q_2 = pi/2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sing_effect",
+          "type": "single_choice",
+          "prompt": "What happens to the planar 2R Jacobian when the arm is fully extended at q_2 = 0 rad?",
+          "options": [
+            "Both Jacobian columns align perpendicular to the link line, eliminating radial tip velocity along the arm axis",
+            "Tip velocity diverges to infinity for finite joint speeds",
+            "Both singular values double relative to q_2 = pi/2"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "vx_tip",
+            "type": "numeric",
+            "answer": -0.2424871130596428,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "max_manip",
+            "type": "numeric",
+            "answer": 0.2,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sing_effect",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use v_x = -L_1 sin(q_1) q_dot_1 - L_2 sin(q_1+q_2)(q_dot_1+q_dot_2) and inspect column span at q_2 = 0.",
+        "solution": "v_x = -0.242487 m/s, w_max = 0.200 m^2, and at q_2 = 0 rad radial velocity is impossible.",
+        "lesson_ids": [
+          "robotics-mechatronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-4:jacobian-properties-select",
+      "type": "multiple_select",
+      "prompt": "Select every true statement regarding manipulator Jacobians, singular values, and singularities.",
+      "options": [
+        "A revolute joint i with space-frame axis omega_i and origin point q_i contributes linear column omega_i x (p_tip - q_i) to the geometric Jacobian.",
+        "The manipulability ellipsoid semi-axes equal the singular values sigma_k of J(q) for unit-norm joint velocity ||q_dot|| <= 1.",
+        "A spherical wrist enters a singularity when wrist axes 4 and 6 become collinear (q_5 = 0 or pi).",
+        "At a kinematic singularity, no end-effector wrench can ever be resisted by static joint torques."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "robotics-mechatronics-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember that at a singularity, infeasible velocities correspond to directions where the structure itself bears forces (J^T F = 0).",
+        "solution": "Options 0, 1, and 2 hold; at a singularity, wrenches lying in null(J^T) are resisted structurally with zero joint torque.",
+        "lesson_ids": [
+          "robotics-mechatronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-4:spatial-vs-body-jacobian",
+      "type": "single_choice",
+      "prompt": "How are the space-frame spatial Jacobian J_s(q) and body-frame Jacobian J_b(q) related for end-effector pose T_sb(q) in SE(3)?",
+      "options": [
+        "J_s(q) = [Ad_{T_sb(q)}] J_b(q)",
+        "J_s(q) = [Ad_{T_sb(q)}]^T J_b(q)",
+        "J_s(q) = R_{sb}(q) J_b(q)",
+        "J_s(q) = J_b(q)^(-1)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Both spatial and body twists satisfy V_s = [Ad_{T_sb}] V_b.",
+        "solution": "Since V_s = [Ad_{T_sb}] V_b for any q_dot, J_s(q) = [Ad_{T_sb(q)}] J_b(q).",
+        "lesson_ids": [
+          "robotics-mechatronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-4:condition-number-meaning",
+      "type": "single_choice",
+      "prompt": "Why is Jacobian condition number kappa(J) = sigma_max / sigma_min sometimes tracked alongside Yoshikawa manipulability w?",
+      "options": [
+        "kappa(J) measures directional isotropy of the velocity ellipsoid, whereas w = prod(sigma_k) can stay moderate even when one singular value is dangerously small.",
+        "kappa(J) equals zero at isotropic configurations.",
+        "kappa(J) is always independent of length/angle unit scaling even in mixed translational-rotational Jacobians.",
+        "kappa(J) measures joint friction directly."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare product of singular values against ratio of largest to smallest singular value.",
+        "solution": "A high condition number flags ill-conditioned anisotropy even if the product of remaining singular values keeps w nonzero.",
+        "lesson_ids": [
+          "robotics-mechatronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-5:dls-ik-step",
+      "type": "numeric",
+      "prompt": "Near a kinematic singularity, a Jacobian mode has singular value sigma = 0.050 m/rad and task error projection u^T Delta_x = 0.025 m. Using damped least squares (DLS) with damping lambda = 0.100 m/rad, calculate the joint update magnitude Delta_q = [sigma / (sigma^2 + lambda^2)] (u^T Delta_x) in radians. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.09999999999999999,
+        "unit": "rad",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate (0.050 / (0.050^2 + 0.100^2)) * 0.025.",
+        "solution": "Delta_q = (0.050 / 0.0125) * 0.025 = 4.00 * 0.025 = 0.1000 rad.",
+        "lesson_ids": [
+          "robotics-mechatronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "dls-02",
+            "prompt": "Near a singularity with sigma = 0.040 m/rad, damping lambda = 0.080 m/rad, and projected task error u^T Delta_x = 0.020 m, calculate the DLS joint update magnitude Delta_q in radians. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.1,
+              "unit": "rad",
+              "tolerance": 0.002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (0.040 / (0.040^2 + 0.080^2)) * 0.020.",
+              "solution": "Delta_q = (0.040 / 0.0080) * 0.020 = 5.00 * 0.020 = 0.1000 rad.",
+              "lesson_ids": [
+                "robotics-mechatronics-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-5:static-torque-joint1",
+      "type": "numeric",
+      "prompt": "A planar 2R arm (L_1 = 0.50 m, L_2 = 0.40 m) holds configuration q_1 = 0 rad, q_2 = pi/2 rad against a static tip force F = (20.0, -30.0)^T N applied by the end-effector onto the environment. Using tau = J(q)^T F, compute joint-1 holding torque tau_1 in N*m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": -23.0,
+        "unit": "N*m",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "At q_1=0, q_2=pi/2, J = [[-0.40, -0.40], [0.50, 0]]. Compute J^T F.",
+        "solution": "tau_1 = (-0.40)*(20.0) + (0.50)*(-30.0) = -8.0 - 15.0 = -23.00 N*m.",
+        "lesson_ids": [
+          "robotics-mechatronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-5:statics-nullspace-table",
+      "type": "data_interpretation",
+      "prompt": "For the planar 2R arm (L_1 = 0.50 m, L_2 = 0.40 m) at q_1 = 0, q_2 = pi/2 supporting tip force F = (20.0, -30.0)^T N, and separately a redundant 3-DOF planar arm with J_q = [1.0, 1.0, 0.0] rad-weighted task row and secondary posture gradient z = (0.30, -0.30, 0.60)^T, answer the fields below. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "robotics-mechatronics-5-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "tau2_val",
+          "type": "numeric",
+          "prompt": "Joint-2 holding torque tau_2 in N*m for the 2R arm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "null_z3",
+          "type": "numeric",
+          "prompt": "Third component [(I - J^+ J) z]_3 of the null-space projection for J = [1, 1, 0].",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "null_effect",
+          "type": "single_choice",
+          "prompt": "What instantaneous end-effector velocity does q_dot_null = (I - J^+ J) z produce when J has full row rank?",
+          "options": [
+            "Zero end-effector twist (J q_dot_null = 0) while reconfiguring internal joint posture",
+            "Maximum end-effector velocity perpendicular to z",
+            "Nonzero steady-state end-effector drift proportional to ||z||"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tau2_val",
+            "type": "numeric",
+            "answer": -8.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "null_z3",
+            "type": "numeric",
+            "answer": 0.6,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "null_effect",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute tau_2 from the second row of J^T F, note J^+ = [0.5, 0.5, 0]^T for J = [1, 1, 0], and apply J(I - J^+ J) = 0.",
+        "solution": "tau_2 = -0.40*20.0 = -8.00 N*m, [(I - J^+ J)z]_3 = 0.60, and null-space motion yields zero end-effector velocity.",
+        "lesson_ids": [
+          "robotics-mechatronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-5:ik-redundancy-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about inverse kinematics, static duality, and redundant resolution.",
+      "options": [
+        "By virtual work F^T dx = tau^T dq, static end-effector wrench F maps to joint torques via tau = J(q)^T F.",
+        "A planar 2R arm reaching an interior point generally admits two distinct inverse-kinematic branches (elbow-up and elbow-down).",
+        "Damped least squares trades exact inverse precision for bounded joint velocities near singular configurations.",
+        "Adding null-space motion (I - J^+ J) z requires zero actuator torque even when links accelerate dynamically."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "robotics-mechatronics-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish kinematic velocity null space J q_dot_null = 0 from full dynamic inertia/gravity torques.",
+        "solution": "Options 0, 1, and 2 hold; null-space reconfiguration still induces dynamic inertial and gravitational joint torques.",
+        "lesson_ids": [
+          "robotics-mechatronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-5:ik-branch-continuity",
+      "type": "single_choice",
+      "prompt": "Why cannot a continuous joint-space trajectory smoothly switch between elbow-up and elbow-down branches without crossing a singularity?",
+      "options": [
+        "The two branches meet along the singular boundary det J(q) = 0 (q_2 = 0 or pi), so crossing requires passing through a singular configuration.",
+        "Elbow-up and elbow-down branches have opposite mass-matrix signs.",
+        "Damped least squares forces all angles to remain positive.",
+        "Static virtual work fails for negative joint angles."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check the sign of det J(q) = L_1 L_2 sin(q_2) on the two branches.",
+        "solution": "Because sin(q_2) changes sign across q_2 = 0 and q_2 = pi, switching branches continuously must cross det J(q) = 0.",
+        "lesson_ids": [
+          "robotics-mechatronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-5:pseudoinverse-norm",
+      "type": "single_choice",
+      "prompt": "For a full-row-rank Jacobian J in R^{m x n} (m < n), what optimization objective does q_dot = J^T (J J^T)^(-1) v_des minimize?",
+      "options": [
+        "Minimum Euclidean joint-velocity norm ||q_dot||_2^2 subject to J q_dot = v_des",
+        "Maximum kinetic energy 0.5 q_dot^T M(q) q_dot",
+        "Minimum end-effector position error when v_des is infeasible",
+        "Zero null-space dimension"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the Moore-Penrose right pseudoinverse optimality property.",
+        "solution": "The Moore-Penrose pseudoinverse J^+ = J^T (J J^T)^(-1) yields the minimum Euclidean-norm joint velocity achieving v_des.",
+        "lesson_ids": [
+          "robotics-mechatronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-6:inertia-m11",
+      "type": "numeric",
+      "prompt": "A planar 2R arm has m_1 = 2.0 kg, L_1 = 0.50 m, l_{c1} = 0.25 m, I_1 = 0.040 kg*m^2 and m_2 = 1.5 kg, L_2 = 0.40 m, l_{c2} = 0.20 m, I_2 = 0.020 kg*m^2. At elbow angle q_2 = pi/2 rad, compute the base joint inertia element M_{11}(q_2) in kg*m^2. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.6200000000000001,
+        "unit": "kg*m^2",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "length": 2
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate I_1 + m_1 l_{c1}^2 + I_2 + m_2(L_1^2 + l_{c2}^2 + 2 L_1 l_{c2} cos q_2).",
+        "solution": "With cos(pi/2) = 0, M_11 = 0.040 + 0.125 + 0.020 + 1.5*(0.25 + 0.04) = 0.6200 kg*m^2.",
+        "lesson_ids": [
+          "robotics-mechatronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "m11-02",
+            "prompt": "For the same planar 2R arm (m_1 = 2.0 kg, L_1 = 0.50 m, l_{c1} = 0.25 m, I_1 = 0.040 kg*m^2; m_2 = 1.5 kg, L_2 = 0.40 m, l_{c2} = 0.20 m, I_2 = 0.020 kg*m^2), compute M_{11} in kg*m^2 when fully extended at q_2 = 0 rad. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.9200000000000002,
+              "unit": "kg*m^2",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "mass": 1,
+                "length": 2
+              }
+            },
+            "feedback": {
+              "hint": "Add 2 * m_2 * L_1 * l_{c2} * cos(0) to the q_2 = pi/2 value.",
+              "solution": "At q_2 = 0, 2*m_2*L_1*l_c2 = 0.300 kg*m^2, giving M_11 = 0.9200 kg*m^2.",
+              "lesson_ids": [
+                "robotics-mechatronics-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-6:gravity-torque-g1",
+      "type": "numeric",
+      "prompt": "For the same 2R arm moving in a vertical plane (g = 9.81 m/s^2) at q_1 = 0 rad (horizontal link 1) and q_2 = pi/2 rad (vertical link 2), compute the static gravitational torque g_1(q) on joint 1 in N*m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 12.262500000000001,
+        "unit": "N*m",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate (m_1 l_{c1} + m_2 L_1) g cos(q_1) + m_2 l_{c2} g cos(q_1 + q_2).",
+        "solution": "g_1 = (2.0*0.25 + 1.5*0.50)*9.81*1 + 0 = 12.2625 N*m.",
+        "lesson_ids": [
+          "robotics-mechatronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-6:dynamics-terms-table",
+      "type": "data_interpretation",
+      "prompt": "For the planar 2R arm at q_2 = pi/2 rad with joint speeds q_dot_1 = 2.00 rad/s and q_dot_2 = 1.00 rad/s, complete the dynamic matrix and Coriolis torque table. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "robotics-mechatronics-6-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "m12_val",
+          "type": "numeric",
+          "prompt": "Off-diagonal dynamic coupling inertia M_{12}(pi/2) in kg*m^2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "c2_centrifugal",
+          "type": "numeric",
+          "prompt": "Elbow centrifugal torque m_2 L_1 l_{c2} sin(q_2) q_dot_1^2 in N*m.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "skew_sym",
+          "type": "single_choice",
+          "prompt": "What physical conservation law does skew-symmetry of (M_dot - 2 C) express in rigid-body manipulator dynamics?",
+          "options": [
+            "Time-rate of kinetic energy equals generalized actuator-plus-potential power (passivity of mechanical inertia)",
+            "Coriolis forces always dissipate mechanical energy like viscous friction",
+            "The inertia matrix M(q) is constant across all joint angles"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "m12_val",
+            "type": "numeric",
+            "answer": 0.08000000000000002,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "c2_centrifugal",
+            "type": "numeric",
+            "answer": 0.6000000000000001,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "skew_sym",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use M_12(pi/2) = I_2 + m_2 l_{c2}^2, compute m_2 L_1 l_{c2} sin(pi/2) q_dot_1^2, and link x^T (M_dot - 2C) x = 0 to d/dt(0.5 q_dot^T M q_dot).",
+        "solution": "M_12 = 0.0800 kg*m^2, C_2 = 0.6000 N*m, and skew-symmetry guarantees mechanical passivity.",
+        "lesson_ids": [
+          "robotics-mechatronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-6:lagrangian-select",
+      "type": "multiple_select",
+      "prompt": "Select every true property of the Euler-Lagrange equations M(q) q_ddot + C(q, q_dot) q_dot + g(q) = tau.",
+      "options": [
+        "M(q) is symmetric and strictly positive definite for all configurations q.",
+        "Coriolis terms C(q, q_dot) q_dot scale quadratically in joint velocities, whereas inertial terms scale linearly in joint accelerations.",
+        "Choosing C via Christoffel symbols ensures M_dot(q) - 2 C(q, q_dot) is skew-symmetric.",
+        "Gravitational torque g(q) vanishes whenever joint velocities q_dot = 0."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "robotics-mechatronics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check positive-definiteness of kinetic energy, quadratic velocity scaling of Coriolis terms, and static gravity loads.",
+        "solution": "Options 0, 1, and 2 hold; gravitational torque g(q) depends on configuration q and persists at rest.",
+        "lesson_ids": [
+          "robotics-mechatronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-6:coriolis-vs-centrifugal",
+      "type": "single_choice",
+      "prompt": "In a 2-DOF manipulator, which velocity product generates a Coriolis torque rather than a centrifugal torque?",
+      "options": [
+        "Cross-product terms proportional to q_dot_1 * q_dot_2",
+        "Squared single-joint terms proportional to q_dot_1^2",
+        "Squared single-joint terms proportional to q_dot_2^2",
+        "Static position terms proportional to cos(q_1)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish q_dot_i^2 (centrifugal) from q_dot_i * q_dot_j (Coriolis).",
+        "solution": "Products of two distinct joint velocities q_dot_i * q_dot_j produce Coriolis torques; squared velocities q_dot_i^2 produce centrifugal torques.",
+        "lesson_ids": [
+          "robotics-mechatronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-6:lagrangian-potential",
+      "type": "single_choice",
+      "prompt": "How does the Lagrangian L(q, q_dot) relate kinetic energy K(q, q_dot) and potential energy P(q)?",
+      "options": [
+        "L = K - P",
+        "L = K + P",
+        "L = P - K",
+        "L = K / P"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Total energy is K + P; the Lagrangian uses the difference.",
+        "solution": "Euler-Lagrange mechanics defines the Lagrangian as L(q, q_dot) = K(q, q_dot) - P(q).",
+        "lesson_ids": [
+          "robotics-mechatronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-7:optimal-gear-ratio",
+      "type": "numeric",
+      "prompt": "A servo drive accelerates a purely inertial load J_L = 0.180 kg*m^2 using a motor with rotor inertia J_m = 2.00e-4 kg*m^2 (massless ideal gearhead). Calculate the inertia-matching gear ratio N_opt = sqrt(J_L / J_m) that maximizes load acceleration for a given motor torque. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 29.999999999999996,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute sqrt(0.180 / 2.00e-4).",
+        "solution": "N_opt = sqrt(900) = 30.00.",
+        "lesson_ids": [
+          "robotics-mechatronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "nopt-02",
+            "prompt": "With rotor inertia J_m = 2.00e-4 kg*m^2 driving a larger inertial load J_L = 0.320 kg*m^2, calculate the inertia-matching gear ratio N_opt = sqrt(J_L / J_m). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 40.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute sqrt(0.320 / 2.00e-4).",
+              "solution": "N_opt = sqrt(1600) = 40.00.",
+              "lesson_ids": [
+                "robotics-mechatronics-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-7:winding-copper-loss",
+      "type": "numeric",
+      "prompt": "A DC servo motor (K_t = 0.200 N*m/A, winding resistance R_a = 0.80 Ohm) drives a steady load torque tau_L = 18.0 N*m through a gearhead of ratio N = 30.0 and efficiency eta = 0.90. Compute the steady winding Joule copper loss P_cu = I^2 R_a in watts. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 8.888888888888888,
+        "unit": "W",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Find motor current I = tau_L / (N * eta * K_t), then square and multiply by R_a.",
+        "solution": "I = 18.0 / (30.0 * 0.90 * 0.200) = 3.33333 A; P_cu = 3.33333^2 * 0.80 = 8.8889 W.",
+        "lesson_ids": [
+          "robotics-mechatronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-7:actuator-budget-table",
+      "type": "data_interpretation",
+      "prompt": "For the same motor-gearhead system (J_m = 2.00e-4 kg*m^2, J_L = 0.180 kg*m^2, N = 30.0, eta = 0.90, K_t = K_e = 0.200 N*m/A, R_a = 0.80 Ohm, tau_L = 18.0 N*m) running at steady load speed omega_L = 4.00 rad/s, complete the drive audit. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "robotics-mechatronics-7-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "jeff_1e4",
+          "type": "numeric",
+          "prompt": "Effective motor-shaft inertia J_eff = J_m + J_L/N^2 scaled by 1e4 (in 10^-4 kg*m^2).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bus_v",
+          "type": "numeric",
+          "prompt": "Required terminal voltage V = I R_a + K_e N omega_L in volts.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "reflected_scale",
+          "type": "single_choice",
+          "prompt": "How does load inertia J_L scale when reflected across gear ratio N onto the motor shaft?",
+          "options": [
+            "It divides by N^2 because motor angular acceleration scales as N times load acceleration while torque scales by 1/N",
+            "It scales linearly as J_L / N",
+            "It multiplies by N^2 at the motor shaft"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "jeff_1e4",
+            "type": "numeric",
+            "answer": 4.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bus_v",
+            "type": "numeric",
+            "answer": 26.666666666666668,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "reflected_scale",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate (J_m + J_L/N^2)*1e4, use omega_m = N*omega_L for back-EMF, and recall kinetic energy equivalence 0.5 J_L dq_L^2 = 0.5 (J_L/N^2) dq_m^2.",
+        "solution": "J_eff = 4.00e-4 kg*m^2, V_req = 26.6667 V, and reflected inertia scales as 1/N^2.",
+        "lesson_ids": [
+          "robotics-mechatronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-7:actuator-physics-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate principle of brushed/brushless DC servo actuation and gearheads.",
+      "options": [
+        "In consistent SI units, motor torque constant K_t [N*m/A] equals back-EMF constant K_e [V*s/rad] by electromechanical energy conservation.",
+        "A gear ratio N reduces steady load-holding current by roughly 1/(N * eta) at the cost of N-times higher motor speed and back-EMF.",
+        "Continuous motor torque is primarily bounded by steady I^2 R_a winding temperature rise rather than peak magnetic saturation.",
+        "Raising gear ratio N indefinitely always increases maximum load slew speed under a fixed supply voltage."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "robotics-mechatronics-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check energy conservation K_t = K_e, thermal I^2 R limits, and back-EMF speed limits.",
+        "solution": "Options 0, 1, and 2 are accurate; raising N lowers the no-load load-side speed omega_0 / N under fixed bus voltage.",
+        "lesson_ids": [
+          "robotics-mechatronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-7:no-load-speed",
+      "type": "single_choice",
+      "prompt": "Under fixed DC bus voltage V_s and negligible friction, what limits a motor's no-load steady speed omega_nl?",
+      "options": [
+        "Back-EMF balances supply voltage at omega_nl = V_s / K_e",
+        "Stall current diverges at omega_nl = V_s / R_a",
+        "Rotor inertia forces omega_nl = sqrt(V_s / J_m)",
+        "Winding inductance clamps speed to omega_nl = R_a / L_a"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Set I = (V_s - K_e omega) / R_a = 0.",
+        "solution": "At zero torque (I = 0), V_s - K_e omega_nl = 0 so omega_nl = V_s / K_e.",
+        "lesson_ids": [
+          "robotics-mechatronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-7:motor-constant-km",
+      "type": "single_choice",
+      "prompt": "Why is the motor constant K_m = K_t / sqrt(R_a) useful when comparing candidate servo motors of different winding gauges?",
+      "options": [
+        "K_m = tau / sqrt(P_cu) measures torque per square root of copper dissipation, independent of wire turn count for a fixed copper fill.",
+        "K_m equals the gearhead efficiency times N.",
+        "K_m measures rotor inertia divided by shaft length.",
+        "K_m predicts encoder quadrature counts per revolution."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Substitute I = tau / K_t into P_cu = I^2 R_a.",
+        "solution": "Since P_cu = (tau / K_t)^2 R_a = (tau / K_m)^2, K_m quantifies torque efficiency per watt of copper heating.",
+        "lesson_ids": [
+          "robotics-mechatronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-8:zoh-phase-lag",
+      "type": "numeric",
+      "prompt": "A digital joint controller samples at f_s = 200 Hz (T_s = 0.0050 s) with a zero-order hold (ZOH). Using the linear phase-lag approximation phi_ZOH = omega_c * T_s / 2, compute the phase lag in radians at open-loop crossover frequency omega_c = 50.0 rad/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.125,
+        "unit": "rad",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 0.5 * omega_c * (1 / f_s).",
+        "solution": "T_s = 0.0050 s, so phi_ZOH = 50.0 * 0.0050 / 2 = 0.1250 rad.",
+        "lesson_ids": [
+          "robotics-mechatronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "zoh-02",
+            "prompt": "A digital servo loop samples at f_s = 250 Hz (T_s = 0.0040 s) with a zero-order hold. Compute the ZOH phase lag phi_ZOH = omega_c * T_s / 2 in radians at crossover omega_c = 60.0 rad/s. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.12,
+              "unit": "rad",
+              "tolerance": 0.002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 0.5 * 60.0 * 0.0040.",
+              "solution": "phi_ZOH = 60.0 * 0.0040 / 2 = 0.1200 rad.",
+              "lesson_ids": [
+                "robotics-mechatronics-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-8:encoder-velocity-step",
+      "type": "numeric",
+      "prompt": "A 1000-PPR optical encoder decoded in 4x quadrature (4000 counts/rev) is differentiated over sample period T_s = 0.0050 s to estimate shaft speed. Compute the single-count velocity quantization step Delta_omega = (2*pi / 4000) / T_s in rad/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.3141592653589793,
+        "unit": "rad/s",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Divide one quadrature angular step (2*pi / 4000 rad) by T_s = 0.0050 s.",
+        "solution": "Delta_theta = 2*pi/4000 = 1.5708e-3 rad, so Delta_omega = 1.5708e-3 / 0.0050 = 0.31416 rad/s.",
+        "lesson_ids": [
+          "robotics-mechatronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-8:sampled-sensor-table",
+      "type": "data_interpretation",
+      "prompt": "A 200 Hz telemetry loop logs an un-filtered 135 Hz structural vibration tone and runs a first-order complementary tilt filter with time constant tau = 0.495 s at sample period T_s = 0.0050 s. Complete the sampled-data diagnostics. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "robotics-mechatronics-8-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "f_alias",
+          "type": "numeric",
+          "prompt": "Aliased apparent frequency f_alias in Hz for a 135 Hz tone sampled at 200 Hz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "comp_alpha",
+          "type": "numeric",
+          "prompt": "High-pass gyro weight alpha = tau / (tau + T_s) (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "aliasing_fix",
+          "type": "single_choice",
+          "prompt": "Can a discrete digital filter running after the ADC eliminate aliasing that already folded 135 Hz down to 65 Hz?",
+          "options": [
+            "No; once sampled without an analog anti-aliasing low-pass filter before the ADC, the aliased 65 Hz tone is indistinguishable from a true 65 Hz signal",
+            "Yes; increasing software integer bit-width removes folded Nyquist aliases",
+            "Yes; differentiating the sampled signal restores the original 135 Hz frequency"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "f_alias",
+            "type": "numeric",
+            "answer": 65.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "comp_alpha",
+            "type": "numeric",
+            "answer": 0.99,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "aliasing_fix",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute |f_s - f_sig| for folding above Nyquist (100 Hz), alpha = tau/(tau+T_s), and recall aliasing occurs at sampling.",
+        "solution": "f_alias = 200 - 135 = 65.0 Hz, alpha = 0.495 / 0.500 = 0.990, and analog pre-filtering before sampling is mandatory.",
+        "lesson_ids": [
+          "robotics-mechatronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-8:sensors-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about mechatronic sensors and discrete-time control loops.",
+      "options": [
+        "4x quadrature decoding counts both rising and falling edges of channels A and B, quadrupling effective counts per revolution.",
+        "Naive backward-difference velocity estimation amplifies encoder quantization jitter inversely with sample period T_s.",
+        "A complementary attitude filter fuses high-frequency gyroscope integration with low-frequency accelerometer/gravity direction to bound drift.",
+        "Decreasing T_s indefinitely always reduces encoder quantization noise in backward-difference velocity estimates."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "robotics-mechatronics-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Notice Delta_omega = Delta_theta / T_s grows larger as T_s shrinks.",
+        "solution": "Statements 0, 1, and 2 hold; shrinking T_s worsens single-step finite-difference velocity noise.",
+        "lesson_ids": [
+          "robotics-mechatronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-8:nyquist-criterion",
+      "type": "single_choice",
+      "prompt": "According to the Nyquist-Shannon sampling theorem, what is the minimum ideal sampling rate f_s required to avoid aliasing a band-limited signal with maximum frequency f_max?",
+      "options": [
+        "Strictly greater than 2 * f_max",
+        "Equal to 0.5 * f_max",
+        "Equal to f_max",
+        "Strictly less than f_max / pi"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "The Nyquist frequency f_s / 2 must exceed f_max.",
+        "solution": "Sampling must exceed twice the highest signal frequency (f_s > 2 f_max) to prevent spectral folding.",
+        "lesson_ids": [
+          "robotics-mechatronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-8:imu-gyro-bias",
+      "type": "single_choice",
+      "prompt": "Why cannot a strapdown MEMS gyroscope alone maintain bounded pitch/roll orientation estimates over long durations?",
+      "options": [
+        "Integrating small angular-rate bias and random walk accumulates unbounded orientation drift without an external gravity/magnetic reference.",
+        "MEMS gyroscopes measure linear acceleration squared rather than angular velocity.",
+        "Coriolis forces vanish above 10 Hz.",
+        "Quadrature counts wrap around every 90 degrees."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Think about what happens when integrating a nonzero constant rate offset over time t.",
+        "solution": "Constant bias and rate noise integrate linearly and as sqrt(t), requiring accelerometer or magnetometer aiding.",
+        "lesson_ids": [
+          "robotics-mechatronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-9:cubic-peak-velocity",
+      "type": "numeric",
+      "prompt": "A rest-to-rest cubic polynomial trajectory moves a joint by Delta_q = 1.20 rad in duration T = 0.80 s. Compute the peak midpoint velocity v_max = 1.5 * Delta_q / T in rad/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.2499999999999996,
+        "unit": "rad/s",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate 1.5 * Delta_q / T.",
+        "solution": "v_max = 1.5 * 1.20 / 0.80 = 2.2500 rad/s.",
+        "lesson_ids": [
+          "robotics-mechatronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "cub-02",
+            "prompt": "A rest-to-rest cubic polynomial trajectory moves a joint by Delta_q = 1.60 rad in duration T = 1.00 s. Compute the peak midpoint velocity v_max in rad/s. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 2.4000000000000004,
+              "unit": "rad/s",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 1.5 * 1.60 / 1.00.",
+              "solution": "v_max = 1.5 * 1.60 / 1.00 = 2.4000 rad/s.",
+              "lesson_ids": [
+                "robotics-mechatronics-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-9:trapezoidal-total-time",
+      "type": "numeric",
+      "prompt": "A trapezoidal velocity profile moves a joint by Delta_q = 2.00 rad subject to velocity bound v_max = 1.60 rad/s and acceleration bound a_max = 3.20 rad/s^2. Confirm the cruise phase exists (Delta_q > v_max^2 / a_max) and compute the minimum total move time T in seconds. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.75,
+        "unit": "s",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "When Delta_q >= v_max^2 / a_max, total duration is T = Delta_q / v_max + v_max / a_max.",
+        "solution": "Threshold distance v_max^2/a_max = 0.80 rad < 2.00 rad, so T = 2.00/1.60 + 1.60/3.20 = 1.25 + 0.50 = 1.7500 s.",
+        "lesson_ids": [
+          "robotics-mechatronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-9:trajectory-profiles-table",
+      "type": "data_interpretation",
+      "prompt": "Compare the cubic and quintic rest-to-rest polynomials for Delta_q = 1.20 rad and duration T = 0.80 s. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "robotics-mechatronics-9-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "cubic_a0",
+          "type": "numeric",
+          "prompt": "Initial cubic acceleration q_ddot(0) in rad/s^2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "quintic_vmax",
+          "type": "numeric",
+          "prompt": "Midpoint quintic peak velocity 1.875 * Delta_q / T in rad/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "jerk_step",
+          "type": "single_choice",
+          "prompt": "Why does a quintic time-scaling s(t) = 10 tau^3 - 15 tau^4 + 6 tau^5 reduce structural excitation relative to a cubic profile?",
+          "options": [
+            "It enforces zero acceleration at t = 0 and t = T, eliminating step discontinuities in commanded motor torque",
+            "It achieves lower peak velocity than a constant-speed ramp",
+            "It requires only two boundary conditions instead of six"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cubic_a0",
+            "type": "numeric",
+            "answer": 11.249999999999996,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "quintic_vmax",
+            "type": "numeric",
+            "answer": 2.8125,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "jerk_step",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use q_ddot(0) = 6*Delta_q/T^2 for cubic, s'(0.5)=1.875 for quintic, and check endpoint acceleration continuity.",
+        "solution": "Cubic a_0 = 11.25 rad/s^2, quintic v_max = 2.8125 rad/s, and zero endpoint acceleration prevents torque steps.",
+        "lesson_ids": [
+          "robotics-mechatronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-9:trajectory-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate property of cubic, quintic, and trapezoidal robot trajectories.",
+      "options": [
+        "A trapezoidal profile degenerates into a bang-bang triangular profile when Delta_q <= v_max^2 / a_max.",
+        "Task-space straight-line interpolation maps smoothly through Cartesian poses but must be checked for singularities and joint-speed spikes.",
+        "A cubic polynomial with zero endpoint velocities has linear acceleration and nonzero acceleration steps at t = 0 and t = T.",
+        "Time-scaling s(t) changes the geometric path shape in workspace whenever s'(t) is scaled by a constant."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "robotics-mechatronics-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Decoupling path geometry q(s) from timing s(t) leaves the spatial path invariant.",
+        "solution": "Statements 0, 1, and 2 hold; re-parameterizing s(t) alters speed and acceleration along the same geometric curve.",
+        "lesson_ids": [
+          "robotics-mechatronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-9:quintic-boundary-count",
+      "type": "single_choice",
+      "prompt": "How many scalar boundary conditions uniquely specify a single-axis quintic polynomial trajectory q(t) from t = 0 to t = T?",
+      "options": [
+        "Six conditions (initial and final position, velocity, and acceleration)",
+        "Four conditions (initial and final position and velocity)",
+        "Two conditions (initial and final position only)",
+        "Eight conditions (including initial and final snap)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "A degree-5 polynomial has 6 coefficients.",
+        "solution": "A quintic polynomial has six coefficients determined by position, velocity, and acceleration at both endpoints.",
+        "lesson_ids": [
+          "robotics-mechatronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-9:joint-vs-task-space",
+      "type": "single_choice",
+      "prompt": "Why can a straight-line Cartesian task-space trajectory demand unexpectedly high joint velocities even at modest end-effector speed?",
+      "options": [
+        "q_dot = J(q)^(-1) x_dot blows up if the straight-line path passes near a kinematic singularity where det J(q) -> 0.",
+        "Joint-space cubic polynomials have undefined velocities at t = T/2.",
+        "Cartesian interpolation disables gravity compensation.",
+        "Trapezoidal profiles cannot move in straight lines."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider J(q)^(-1) when the Cartesian path cuts near an interior or wrist singularity.",
+        "solution": "Passing near a singular configuration makes J(q)^(-1) ill-conditioned, driving large joint velocities for moderate Cartesian motion.",
+        "lesson_ids": [
+          "robotics-mechatronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-10:computed-torque-kp",
+      "type": "numeric",
+      "prompt": "In computed-torque feedback linearization e_ddot + K_v e_dot + K_p e = 0, select the proportional gain K_p in s^-2 required for a critically damped (zeta = 1.0) closed-loop natural frequency omega_n = 15.0 rad/s. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 225.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Match e_ddot + 2*zeta*omega_n e_dot + omega_n^2 e = 0, so K_p = omega_n^2.",
+        "solution": "K_p = 15.0^2 = 225.0 s^-2.",
+        "lesson_ids": [
+          "robotics-mechatronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "kp-02",
+            "prompt": "In computed-torque feedback linearization e_ddot + K_v e_dot + K_p e = 0, select the proportional gain K_p in s^-2 for natural frequency omega_n = 20.0 rad/s. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 400.0,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 20.0^2.",
+              "solution": "K_p = 20.0^2 = 400.0 s^-2.",
+              "lesson_ids": [
+                "robotics-mechatronics-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-10:pd-gravity-sag",
+      "type": "numeric",
+      "prompt": "A single-axis link driven by pure PD control (without gravity compensation) has joint proportional stiffness K_p = 150 N*m/rad and faces a steady gravitational torque g(q_eq) = 12.0 N*m. Compute the steady-state tracking droop |e_ss| = g(q_eq) / K_p in radians. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.08,
+        "unit": "rad",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "At static equilibrium q_dot = q_ddot = 0, K_p (q_d - q_eq) = g(q_eq).",
+        "solution": "|e_ss| = 12.0 / 150 = 0.0800 rad.",
+        "lesson_ids": [
+          "robotics-mechatronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-10:computed-torque-table",
+      "type": "data_interpretation",
+      "prompt": "For a 1-DOF nonlinear link with inertia M = 0.50 kg*m^2, Coriolis/friction load h = 0.80 N*m, and gravity torque g = 6.00 N*m, evaluate the computed-torque law tau = M(q_dd_d + K_v e_dot + K_p e) + h + g using omega_n = 15.0 rad/s, zeta = 1.0, q_dd_d = 4.00 rad/s^2, e = 0.020 rad, and e_dot = -0.100 rad/s. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "robotics-mechatronics-10-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "kv_gain",
+          "type": "numeric",
+          "prompt": "Derivative gain K_v = 2 * zeta * omega_n in s^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tau_cmd",
+          "type": "numeric",
+          "prompt": "Instantaneous computed-torque motor command tau in N*m.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "model_error",
+          "type": "single_choice",
+          "prompt": "What happens if the estimated inertia M_hat in computed-torque control significantly differs from true inertia M?",
+          "options": [
+            "Exact cancellation fails, leaving configuration-dependent unmodeled error coupling that can degrade damping or destabilize high-gain loops",
+            "The error dynamics still obey e_ddot + K_v e_dot + K_p e = 0 exactly",
+            "Gravity compensation automatically cancels inertia errors"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "kv_gain",
+            "type": "numeric",
+            "answer": 30.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tau_cmd",
+            "type": "numeric",
+            "answer": 9.55,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "model_error",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute K_v = 2*1.0*15.0, evaluate tau = 0.50*(4.0 + 30*(-0.1) + 225*0.02) + 0.80 + 6.0, and consider M != M_hat.",
+        "solution": "K_v = 30.0 s^-1, tau = 9.5500 N*m, and inertia mismatch breaks exact feedback linearization.",
+        "lesson_ids": [
+          "robotics-mechatronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-10:motion-control-select",
+      "type": "multiple_select",
+      "prompt": "Select every true statement regarding PD+gravity compensation and computed-torque control.",
+      "options": [
+        "By LaSalle's invariance principle, PD control plus exact gravity compensation q_d-regulation is globally asymptotically stable for any positive-definite K_p and K_v.",
+        "Computed-torque control uses inverse dynamics M(q) a + C(q,q_dot)q_dot + g(q) to linearize and decouple multi-joint dynamics.",
+        "Because inertia M(q) varies with arm extension, a fixed joint-torque PD loop without inertia scaling exhibits configuration-dependent bandwidth.",
+        "PD+gravity compensation requires exact knowledge of link inertia M(q) to achieve zero steady-state setpoint error."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "robotics-mechatronics-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Notice setpoint equilibrium only requires g(q) cancellation, not M(q) cancellation.",
+        "solution": "Options 0, 1, and 2 hold; PD+gravity regulation achieves zero steady-state setpoint error without knowing M(q).",
+        "lesson_ids": [
+          "robotics-mechatronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-10:gravity-comp-advantage",
+      "type": "single_choice",
+      "prompt": "Why is PD + gravity compensation tau = K_p e - K_v q_dot + g(q) often preferred over pure high-gain PID for compliant setpoint regulation?",
+      "options": [
+        "It eliminates steady-state gravity droop without adding integrator phase lag or integral windup during contact.",
+        "It removes the need for joint velocity sensing.",
+        "It cancels all Coriolis torques at high speed automatically.",
+        "It turns an underactuated arm into a fully actuated arm."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Think about integrator windup and phase lag versus direct model-based g(q) feedforward.",
+        "solution": "Feedforward gravity compensation removes static droop immediately without integral lag or contact windup.",
+        "lesson_ids": [
+          "robotics-mechatronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-10:feedforward-acceleration",
+      "type": "single_choice",
+      "prompt": "In computed-torque trajectory tracking, what role does the desired acceleration term M(q) q_ddot_d play?",
+      "options": [
+        "It provides dynamic inverse-dynamics feedforward so the arm tracks fast accelerations without relying on large position errors.",
+        "It measures external contact forces directly.",
+        "It replaces the damping term K_v e_dot.",
+        "It guarantees actuator voltage stays below zero."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check what remains in e_ddot if q_ddot_d is omitted from tau.",
+        "solution": "Without M(q) q_ddot_d feedforward, tracking error e must grow to supply the inertial acceleration torque.",
+        "lesson_ids": [
+          "robotics-mechatronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-11:impedance-contact-force",
+      "type": "numeric",
+      "prompt": "A Cartesian impedance controller with virtual stiffness K_d = 400 N/m commands its virtual equilibrium x_0 = 0.030 m beyond a rigid-wall surface of stiffness K_e = 1200 N/m. Compute the steady-state contact force F = [K_d K_e / (K_d + K_e)] (x_0 - x_e) in newtons. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 9.0,
+        "unit": "N",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Treat the controller and environment as two springs in series: K_eq = K_d * K_e / (K_d + K_e).",
+        "solution": "K_eq = (400*1200)/(400+1200) = 300 N/m, so F = 300 * 0.030 = 9.000 N.",
+        "lesson_ids": [
+          "robotics-mechatronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "imp-02",
+            "prompt": "If virtual stiffness is increased to K_d = 600 N/m while K_e = 1200 N/m and penetration command remains x_0 - x_e = 0.030 m, compute the steady-state contact force F in newtons. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 12.0,
+              "unit": "N",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate (600*1200)/(600+1200) * 0.030.",
+              "solution": "K_eq = 400 N/m, so F = 400 * 0.030 = 12.000 N.",
+              "lesson_ids": [
+                "robotics-mechatronics-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-11:joint-stiffness-k11",
+      "type": "numeric",
+      "prompt": "A planar 2R manipulator (L_1 = 0.50 m, L_2 = 0.40 m) at q_1 = 0 rad, q_2 = pi/2 rad implements Cartesian stiffness K_x = diag(500, 800) N/m via tau = J(q)^T K_x (x_0 - x). Compute the base joint rotational stiffness element (K_q)_{11} = (J^T K_x J)_{11} in N*m/rad (enter numerical value only).",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 280.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "At q_1=0, q_2=pi/2, column 1 of J is [-0.40, 0.50]^T. Evaluate J_1^T K_x J_1.",
+        "solution": "(K_q)_11 = (-0.40)^2 * 500 + (0.50)^2 * 800 = 80 + 200 = 280.0 N*m/rad.",
+        "lesson_ids": [
+          "robotics-mechatronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-11:interaction-control-table",
+      "type": "data_interpretation",
+      "prompt": "Combine the series-spring impedance contact (K_d = 400 N/m, K_e = 1200 N/m, x_0 - x_e = 0.030 m) and the planar 2R joint-stiffness projection (K_x = diag(500, 800) N/m at q_1 = 0, q_2 = pi/2). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "robotics-mechatronics-11-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "surf_deflect",
+          "type": "numeric",
+          "prompt": "Steady-state environment surface deflection (x - x_e) in meters.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "kq_22",
+          "type": "numeric",
+          "prompt": "Elbow joint stiffness element (K_q)_{22} = (J^T K_x J)_{22} in N*m/rad.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "hybrid_rule",
+          "type": "single_choice",
+          "prompt": "In hybrid force-position control against a rigid frictionless planar wall normal to z, how are selection matrices S and (I - S) assigned?",
+          "options": [
+            "Force is regulated along normal z while position/velocity is regulated along orthogonal tangent axes x and y",
+            "Both position and force are independently commanded along the exact same normal axis z",
+            "Tangential velocity is controlled via force feedback while normal contact force is open-loop"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "surf_deflect",
+            "type": "numeric",
+            "answer": 0.0075,
+            "unit": "",
+            "tolerance": 0.0002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "kq_22",
+            "type": "numeric",
+            "answer": 80.00000000000001,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "hybrid_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use x - x_e = F / K_e, column 2 of J is [-0.40, 0]^T, and recall force vs position complementarity.",
+        "solution": "Surface deflection is 0.0075 m, (K_q)_22 = 80.0 N*m/rad, and hybrid control regulates orthogonal subspaces.",
+        "lesson_ids": [
+          "robotics-mechatronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-11:interaction-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate principle of impedance, admittance, and hybrid force-position control.",
+      "options": [
+        "Impedance control regulates the dynamic relationship (stiffness, damping, inertia) between contact force and motion rather than regulating force or position alone.",
+        "In hybrid control, natural constraints imposed by a rigid surface forbid simultaneous independent control of both position and force along the same axis.",
+        "A passive virtual spring-damper controller (K_d > 0, B_d > 0) remains stable in contact with arbitrary passive environments when bandwidth/sampling limits are respected.",
+        "Mapping Cartesian stiffness via K_q = J^T K_x J guarantees isotropic joint stiffness regardless of arm configuration."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "robotics-mechatronics-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify physical complementarity, passivity, and Jacobian configuration dependence.",
+        "solution": "Statements 0, 1, and 2 hold; K_q = J^T K_x J is strongly configuration-dependent and loses rank along singular directions.",
+        "lesson_ids": [
+          "robotics-mechatronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-11:impedance-vs-admittance",
+      "type": "single_choice",
+      "prompt": "How do impedance control and admittance control differ in their input-output causality?",
+      "options": [
+        "Impedance control senses motion and outputs force/torque commands, whereas admittance control senses external force/torque via a F/T sensor and outputs motion commands.",
+        "Impedance control requires zero force/torque coupling while admittance control cannot use encoders.",
+        "Admittance control can only operate at zero stiffness.",
+        "Impedance control is restricted to 1-DOF linear stages."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Match mechanical impedance Z = F / v versus admittance Y = v / F.",
+        "solution": "Impedance controllers map motion deviations to actuator force/torque; admittance controllers measure force and command motion.",
+        "lesson_ids": [
+          "robotics-mechatronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-11:stiff-contact-hazard",
+      "type": "single_choice",
+      "prompt": "Why can a pure high-gain position controller bounce or go unstable when making rigid contact with a stiff environment?",
+      "options": [
+        "High position gain plus finite sampling delay or unmodeled structural compliance generates large force spikes and non-passive phase lag upon impact.",
+        "Contact eliminates gravitational torque on all joints.",
+        "Environment stiffness cancels motor winding resistance.",
+        "Joint encoders automatically invert sign upon contact."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider impact force F = K_e * dx combined with discrete delay/collocation mismatch.",
+        "solution": "Stiff contact amplifies tiny position errors into huge forces, turning discrete-time phase lag into unstable chatter/bouncing.",
+        "lesson_ids": [
+          "robotics-mechatronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-12:diff-drive-linear-vel",
+      "type": "numeric",
+      "prompt": "A differential-drive mobile robot has wheel radius r = 0.10 m and wheel track b = 0.50 m. With right and left wheel angular velocities omega_R = 8.00 rad/s and omega_L = 6.00 rad/s, compute the chassis forward speed v in m/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.7000000000000001,
+        "unit": "m/s",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate v = r * (omega_R + omega_L) / 2.",
+        "solution": "v = 0.10 * (8.00 + 6.00) / 2 = 0.7000 m/s.",
+        "lesson_ids": [
+          "robotics-mechatronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "dd-02",
+            "prompt": "If wheel radius increases to r = 0.12 m while omega_R = 8.00 rad/s and omega_L = 6.00 rad/s remain unchanged, compute the chassis forward speed v in m/s. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.84,
+              "unit": "m/s",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1,
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 0.12 * (8.00 + 6.00) / 2.",
+              "solution": "v = 0.12 * 7.00 = 0.8400 m/s.",
+              "lesson_ids": [
+                "robotics-mechatronics-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-12:ekf-posterior-variance",
+      "type": "numeric",
+      "prompt": "In a 1D EKF localization step (H = 1), prior variance after prediction is P_{k|k-1} = 0.0800 m^2 and range sensor measurement variance is R = 0.0200 m^2. Calculate the posterior variance P_{k|k} = (1 - K) P_{k|k-1} in m^2 (enter numerical value only).",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.016000000000000007,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute K = P_{k|k-1} / (P_{k|k-1} + R), then evaluate (1 - K) P_{k|k-1}.",
+        "solution": "K = 0.0800 / (0.0800 + 0.0200) = 0.800, so P_post = (1 - 0.800)*0.0800 = 0.01600 m^2.",
+        "lesson_ids": [
+          "robotics-mechatronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-12:ekf-mobile-table",
+      "type": "data_interpretation",
+      "prompt": "Combine the differential-drive chassis (r = 0.10 m, b = 0.50 m, omega_R = 8.00 rad/s, omega_L = 6.00 rad/s) and the 1D EKF update (x_pred = 5.20 m, P_pred = 0.0800 m^2, measurement z = 5.45 m with R = 0.0200 m^2, H = 1). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "robotics-mechatronics-12-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "yaw_rate",
+          "type": "numeric",
+          "prompt": "Differential-drive chassis yaw rate omega in rad/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ekf_xpost",
+          "type": "numeric",
+          "prompt": "Posterior state estimate x_{k|k} in meters.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "nonholonomic_rule",
+          "type": "single_choice",
+          "prompt": "What kinematic constraint makes a standard differential-drive unicycle nonholonomic?",
+          "options": [
+            "No lateral wheel slip (-sin(theta) x_dot + cos(theta) y_dot = 0) restricts instantaneous velocity without restricting reachable SE(2) poses",
+            "Wheel speed cannot exceed 1 rad/s",
+            "Forward velocity v must always equal zero while turning"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "yaw_rate",
+            "type": "numeric",
+            "answer": 0.4,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ekf_xpost",
+            "type": "numeric",
+            "answer": 5.4,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "nonholonomic_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use omega = r*(omega_R - omega_L)/b, x_post = x_pred + K*(z - x_pred), and recall non-integrable rolling-without-slip constraints.",
+        "solution": "omega = 0.4000 rad/s, x_post = 5.4000 m, and zero lateral slip is a nonholonomic velocity constraint.",
+        "lesson_ids": [
+          "robotics-mechatronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-12:ekf-localization-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about differential-drive kinematics and Extended Kalman Filter (EKF) localization.",
+      "options": [
+        "During pure odometry prediction without landmark updates, position covariance grows monotonically due to integrated process noise Q_k.",
+        "In EKF prediction, state-transition Jacobian F_k = df/dx linearizes nonlinear unicycle kinematics around the current mean pose.",
+        "Joseph-form covariance updates P^+ = (I - K H) P^- (I - K H)^T + K R K^T preserve symmetry and positive semi-definiteness under floating-point arithmetic.",
+        "EKF guarantees global convergence even when initial heading error exceeds 180 degrees with severe measurement nonlinearity."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "robotics-mechatronics-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Compare local Jacobian linearization in EKF against global multimodal filters.",
+        "solution": "Statements 0, 1, and 2 hold; EKF relies on local linearization and can diverge under large initial orientation errors.",
+        "lesson_ids": [
+          "robotics-mechatronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-12:ekf-innovation-s",
+      "type": "single_choice",
+      "prompt": "In an EKF update with prior covariance P_{k|k-1}, measurement Jacobian H_k, and measurement noise R_k, what is the innovation covariance matrix S_k?",
+      "options": [
+        "S_k = H_k P_{k|k-1} H_k^T + R_k",
+        "S_k = P_{k|k-1} - R_k",
+        "S_k = H_k^T R_k H_k",
+        "S_k = F_k P_{k|k-1} F_k^T"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Innovation y_k = z_k - h(x_pred) combines projected state uncertainty and sensor noise.",
+        "solution": "Innovation covariance is S_k = H_k P_{k|k-1} H_k^T + R_k, appearing in K_k = P_{k|k-1} H_k^T S_k^(-1).",
+        "lesson_ids": [
+          "robotics-mechatronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-12:unicycle-f-jacobian",
+      "type": "single_choice",
+      "prompt": "When linearizing x_{k+1} = x_k + v dt cos(theta_k) with respect to heading theta_k, which entry appears in the state-transition Jacobian F_k?",
+      "options": [
+        "-v dt sin(theta_k)",
+        "+v dt cos(theta_k)",
+        "-v dt cos(theta_k)",
+        "+dt / v"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Differentiate cos(theta_k) with respect to theta_k.",
+        "solution": "d(v dt cos(theta_k))/d(theta_k) = -v dt sin(theta_k).",
+        "lesson_ids": [
+          "robotics-mechatronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-13:rm02-reflected-inertia",
+      "type": "numeric",
+      "prompt": "From labs/mechatronic-telemetry-traces.csv, evaluate the effective motor-shaft inertia J_eff = J_m + J_L / N^2 for trace RM02, scaled by 1e4 (in units of 10^-4 kg*m^2). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.9680000000000002,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Read J_m, J_L, and N for RM02, compute J_m + J_L/N^2, and multiply by 1e4.",
+        "solution": "For RM02, J_eff = 1.20e-4 + 0.0480 / 25.0^2 = 1.968000e-04 kg*m^2 (1.9680 x 10^-4 kg*m^2).",
+        "lesson_ids": [
+          "robotics-mechatronics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "rm06-jeff",
+            "prompt": "From labs/mechatronic-telemetry-traces.csv, evaluate the effective motor-shaft inertia J_eff = J_m + J_L / N^2 for trace RM06, scaled by 1e4 (in units of 10^-4 kg*m^2). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 2.611111111111111,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Read J_m, J_L, and N for RM06 and multiply J_eff by 1e4.",
+              "solution": "For RM06, J_eff = 1.50e-4 + 0.0360 / 18.0^2 = 2.611111e-04 kg*m^2 (2.6111 x 10^-4 kg*m^2).",
+              "lesson_ids": [
+                "robotics-mechatronics-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-13:rm06-ekf-gain",
+      "type": "numeric",
+      "prompt": "From labs/mechatronic-telemetry-traces.csv, compute the predicted EKF Kalman gain K = (p_prior + q) / (p_prior + q + r) for trace RM06 (dimensionless). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.8333333333333334,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum ekf_prior_var_m2 + ekf_process_var_m2 and divide by (p_pred + ekf_meas_var_m2).",
+        "solution": "For RM06, P_pred = 0.060 + 0.015 = 0.075 m^2, K = 0.075 / (0.075 + 0.015) = 0.833333.",
+        "lesson_ids": [
+          "robotics-mechatronics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile traces RM02, RM04, and RM06 in labs/mechatronic-telemetry-traces.csv. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "robotics-mechatronics-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "rm02_ipred",
+          "type": "numeric",
+          "prompt": "Model-predicted steady motor current I_pred in A for RM02.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rm04_ipred",
+          "type": "numeric",
+          "prompt": "Model-predicted baseline motor current I_pred in A for RM04 (excluding anomaly).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rm06_ppost",
+          "type": "numeric",
+          "prompt": "Predicted EKF posterior variance P_post in m^2 for RM06.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rm04_diag",
+          "type": "single_choice",
+          "prompt": "Why does RM04 carry evidence_status = motor-current-mismatch?",
+          "options": [
+            "Its recorded current is 40% above the viscous-plus-load model prediction, signaling unmodeled Coulomb stiction or winding fault",
+            "Its EKF Kalman gain violates K = P_pred / (P_pred + R)",
+            "Its thermal channel is blank"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rm02_ipred",
+            "type": "numeric",
+            "answer": 0.6875,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rm04_ipred",
+            "type": "numeric",
+            "answer": 0.7844907407407407,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rm06_ppost",
+            "type": "numeric",
+            "answer": 0.012499999999999997,
+            "unit": "",
+            "tolerance": 0.0005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rm04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate I_pred = (tau_L/(N*eta) + b_m*omega_m)/K_t and P_post = (1-K)*(p_prior+q).",
+        "solution": "RM02 I_pred = 0.68750 A, RM04 I_pred = 0.78449 A (vs measured 1.09829 A), RM06 P_post = 0.01250 m^2.",
+        "lesson_ids": [
+          "robotics-mechatronics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-13:lab-provenance-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid provenance and data-hygiene conclusion from labs/mechatronic-telemetry-traces.csv.",
+      "options": [
+        "All six rows carry data_status = synthetic-original and represent modeled teaching traces rather than physical dyno hardware.",
+        "RM01..RM03 (gear-sweep) share identical (J_m, J_L, K_t, R_a, p_prior, q) and cannot be pooled as statistically independent hardware runs.",
+        "Leaving measured_i2r_loss_w blank in RM05 preserves missing-channel semantics, whereas substituting 0.0 W would falsely imply lossless conduction.",
+        "Because RM04 exhibits a 40% current anomaly, its EKF variance update must also be discarded as corrupted."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "robotics-mechatronics-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish missing-channel preservation and sweep correlation from independent EKF channels.",
+        "solution": "Options 0, 1, and 2 hold; RM04's EKF channel matches its prediction exactly despite the motor current anomaly.",
+        "lesson_ids": [
+          "robotics-mechatronics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-13:rm05-missing-rule",
+      "type": "single_choice",
+      "prompt": "In trace RM05, measured_i2r_loss_w is empty while evidence_status is thermal-channel-unrecorded. Why is replacing that blank cell with 0 forbidden?",
+      "options": [
+        "Replacing an unrecorded telemetry cell with 0 fabricates an unphysical zero-dissipation measurement and biases downstream thermal averages.",
+        "Zero watts violates Ohm's law only when R_a = 0.",
+        "Blank CSV fields automatically convert to NaN in EKF Kalman gains.",
+        "Gear ratio N = 18 requires nonzero current even at zero load torque."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Missing data is not a zero measurement.",
+        "solution": "Imputing zero fabricates a physically impossible lossless state and corrupts mean copper-loss estimates.",
+        "lesson_ids": [
+          "robotics-mechatronics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-13:rm05-ekf-consistent",
+      "type": "single_choice",
+      "prompt": "Compare RM04, RM05, and RM06 in the ekf-sweep family: as measurement variance R shrinks from 0.075 m^2 to 0.015 m^2, how does Kalman gain K respond?",
+      "options": [
+        "K increases monotonically from 0.500 to 0.833, placing greater weight on the cleaner range sensor and shrinking posterior variance.",
+        "K decreases toward zero because smaller R weakens sensor weight.",
+        "K remains constant at 0.500 across all R values.",
+        "Posterior variance increases as R decreases."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect K = P_pred / (P_pred + R) as R decreases.",
+        "solution": "Smaller measurement noise R increases K = 0.075 / (0.075 + R) from 0.500 (RM04) to 0.750 (RM05) to 0.833 (RM06).",
+        "lesson_ids": [
+          "robotics-mechatronics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-14:coupled-motor-torque",
+      "type": "numeric",
+      "prompt": "A geared joint (J_m = 1.50e-4 kg*m^2, J_L = 0.250 kg*m^2, N = 25.0, eta = 0.90) accelerates at ddq = 10.0 rad/s^2 against gravity torque tau_grav = 30.0 N*m. Compute the peak motor shaft torque tau_m = J_m N ddq + (tau_grav + J_L ddq) / (N eta) in N*m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.4819444444444445,
+        "unit": "N*m",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Sum rotor acceleration torque J_m*N*ddq and reflected load torque (tau_grav + J_L*ddq)/(N*eta).",
+        "solution": "tau_m = 0.0375 + 32.5 / 22.5 = 1.48194 N*m.",
+        "lesson_ids": [
+          "robotics-mechatronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ctau-02",
+            "prompt": "With the same drive (J_m = 1.50e-4 kg*m^2, J_L = 0.250 kg*m^2, eta = 0.90, ddq = 10.0 rad/s^2, tau_grav = 30.0 N*m), increase the gear ratio to N = 35.0. Compute peak motor shaft torque tau_m in N*m. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 1.0842460317460318,
+              "unit": "N*m",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 1.50e-4*35*10 + 32.5/(35*0.90).",
+              "solution": "tau_m = 0.0525 + 1.03175 = 1.08425 N*m.",
+              "lesson_ids": [
+                "robotics-mechatronics-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-14:coupled-bus-voltage",
+      "type": "numeric",
+      "prompt": "If the gear ratio is raised to N = 50.0 (keeping J_m = 1.50e-4 kg*m^2, J_L = 0.250 kg*m^2, eta = 0.90, tau_grav = 30.0 N*m, ddq = 10.0 rad/s^2, K_t = K_e = 0.220 N*m/A, R_a = 0.65 Ohm) at peak load velocity dq = 4.00 rad/s, compute the required terminal voltage V_req = (tau_m / K_t) R_a + K_e N dq in volts. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 46.355429292929294,
+        "unit": "V",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute tau_m at N=50 first, then sum resistive drop I*R_a and back-EMF K_e*N*dq.",
+        "solution": "At N=50, tau_m = 0.79722 N*m (I = 3.624 A), so V_req = 2.355 + 44.00 = 46.355 V.",
+        "lesson_ids": [
+          "robotics-mechatronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-14:coupled-tradeoff-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate the N = 25.0 versus N = 50.0 gear-ratio trade-off for J_m = 1.50e-4 kg*m^2, J_L = 0.250 kg*m^2, eta = 0.90, tau_grav = 30.0 N*m, ddq = 10.0 rad/s^2, dq = 4.00 rad/s, K_t = 0.220 N*m/A, R_a = 0.65 Ohm. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "robotics-mechatronics-14-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "gamma_25",
+          "type": "numeric",
+          "prompt": "Inertia mismatch ratio gamma_J = (J_L / N^2) / J_m at N = 25.0.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pcu_25",
+          "type": "numeric",
+          "prompt": "Peak resistive copper dissipation (tau_m / K_t)^2 R_a at N = 25.0 in watts.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "lever_choice",
+          "type": "single_choice",
+          "prompt": "If N = 50.0 exceeds a 45 V bus limit due to back-EMF while N = 25.0 runs too hot, what characterizes the feasible gear-ratio window?",
+          "options": [
+            "Intermediate gear ratios N balance lower copper heating against higher back-EMF voltage and rotor-inertial torque",
+            "Copper loss and back-EMF both decrease monotonically as N increases",
+            "Back-EMF depends only on R_a and is independent of N"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "gamma_25",
+            "type": "numeric",
+            "answer": 2.666666666666667,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pcu_25",
+            "type": "numeric",
+            "answer": 29.493875385802475,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "lever_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute (J_L/N^2)/J_m and (tau_m/K_t)^2 * R_a at N=25, and compare competing scaling laws in N.",
+        "solution": "At N=25, gamma_J = 2.6667 and peak P_cu = 29.494 W; feasible N sits in an intermediate window.",
+        "lesson_ids": [
+          "robotics-mechatronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-14:tradeoffs-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate coupled mechatronic scaling relation.",
+      "options": [
+        "Lengthening manipulator links increases workspace reach while simultaneously increasing gravitational torque and quadratic link inertia.",
+        "Operating near elbow extension (q_2 -> 0) shrinks manipulability |det J| and amplifies joint velocities needed for radial Cartesian tracking.",
+        "Increasing gear ratio N cuts steady load-holding I^2 R losses as 1/N^2 while raising required bus voltage at fixed load speed.",
+        "Reducing reflected inertia mismatch gamma_J = J_L / (N^2 J_m) below 1 always reduces motor back-EMF."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "robotics-mechatronics-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check link-length inertia scaling, elbow singularity velocity spikes, and gear-ratio thermal vs voltage trade-offs.",
+        "solution": "Options 0, 1, and 2 hold; lowering gamma_J by raising N actually increases motor speed and back-EMF.",
+        "lesson_ids": [
+          "robotics-mechatronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-14:inertia-mismatch-impact",
+      "type": "single_choice",
+      "prompt": "Why do servo design guidelines constrain the reflected load-to-motor inertia ratio gamma_J = J_L / (N^2 J_m)?",
+      "options": [
+        "Excessive reflected inertia relative to motor inertia amplifies disturbance sensitivity and drivetrain torsional resonance phase lag in closed-loop control.",
+        "High gamma_J makes K_t zero.",
+        "Low gamma_J forces encoder resolution to drop to zero.",
+        "Gear efficiency exceeds 100% whenever gamma_J > 4."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider motor-side velocity loop stability when a large compliant load dominates J_m.",
+        "solution": "Large inertia mismatch reduces disturbance rejection and excites compliant-coupling resonance between motor and load.",
+        "lesson_ids": [
+          "robotics-mechatronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-14:decoupled-design-pitfall",
+      "type": "single_choice",
+      "prompt": "Why does sizing a robot arm purely from kinematic reach without dynamic and electrical checks fail in practice?",
+      "options": [
+        "Reachable poses may fail actuator torque, thermal dissipation, bus-voltage back-EMF, or inertia-mismatch margins simultaneously.",
+        "Kinematic Jacobians already contain winding resistance R_a.",
+        "Euler-Lagrange equations forbid revolute joints beyond 90 degrees.",
+        "Electrical time constants make all joint angles identical."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Remember multi-physics constraints link geometry, dynamics, and power electronics.",
+        "solution": "Kinematic geometry alone cannot verify motor torque, I^2 R thermal limits, bus voltage saturation, or servo inertia ratio.",
+        "lesson_ids": [
+          "robotics-mechatronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-project-guide:rehearsal-r1-manip",
+      "type": "numeric",
+      "prompt": "From assignments/mechatronic-drive-rehearsal.csv, compute the planar 2R manipulability index |det J| = L^2 |sin(q_2)| for rehearsal candidate R_DRV_1 in m^2 (enter numerical value only).",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.22280184001535885,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate link_length_m^2 * |sin(elbow_q2_rad)| for R_DRV_1.",
+        "solution": "For R_DRV_1, |det J| = 0.50^2 * sin(1.100) = 0.222802 m^2.",
+        "lesson_ids": [
+          "robotics-mechatronics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "r2-manip",
+            "prompt": "From assignments/mechatronic-drive-rehearsal.csv, compute the planar 2R manipulability index |det J| = L^2 |sin(q_2)| for rehearsal candidate R_DRV_2 in m^2 (enter numerical value only).",
+            "solution_spec": {
+              "answer": 0.0694368060097289,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate link_length_m^2 * |sin(elbow_q2_rad)| for R_DRV_2.",
+              "solution": "For R_DRV_2, |det J| = 0.45^2 * sin(0.350) = 0.069437 m^2.",
+              "lesson_ids": [
+                "robotics-mechatronics-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-project-guide:rehearsal-r1-taum",
+      "type": "numeric",
+      "prompt": "From assignments/mechatronic-drive-rehearsal.csv, compute the peak motor shaft torque tau_m = J_m N ddq + (tau_grav + J_L ddq) / (N eta) for rehearsal candidate R_DRV_1 in N*m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.1441481481481481,
+        "unit": "N*m",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Plug R_DRV_1 parameters into tau_m = J_m*N*ddq + (tau_grav + J_L*ddq)/(N*eta).",
+        "solution": "For R_DRV_1, tau_m = 1.50e-4*30*8 + (28.0 + 0.240*8)/(30*0.90) = 1.14415 N*m.",
+        "lesson_ids": [
+          "robotics-mechatronics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Reconcile all remaining drive-audit metrics across R_DRV_1 and R_DRV_2 in assignments/mechatronic-drive-rehearsal.csv against the five thresholds (|det J| >= 0.140 m^2, gamma_J <= 4.00, tau_m <= 2.50 N*m, P_cu <= 45.0 W, V_req <= 48.0 V). Enter numeric responses as bare numbers.",
+      "points": 5,
+      "objective_ids": [
+        "robotics-mechatronics-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_gamma",
+          "type": "numeric",
+          "prompt": "Inertia mismatch ratio gamma_J for R_DRV_1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_pcu",
+          "type": "numeric",
+          "prompt": "RMS winding copper loss P_cu in W for R_DRV_1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_pcu",
+          "type": "numeric",
+          "prompt": "RMS winding copper loss P_cu in W for R_DRV_2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_vreq",
+          "type": "numeric",
+          "prompt": "Peak terminal voltage V_req in V for R_DRV_2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate clears all five synthetic mechatronic thresholds?",
+          "options": [
+            "Only R_DRV_1 clears all five thresholds while R_DRV_2 fails all five",
+            "Both R_DRV_1 and R_DRV_2 pass all five thresholds",
+            "Only R_DRV_2 clears all five thresholds"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_gamma",
+            "type": "numeric",
+            "answer": 1.7777777777777781,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_pcu",
+            "type": "numeric",
+            "answer": 7.935698171388405,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_pcu",
+            "type": "numeric",
+            "answer": 80.09739843649876,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_vreq",
+            "type": "numeric",
+            "answer": 51.99058823529412,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate gamma_J = J_L/(N^2 J_m), P_cu = (tau_rms/(N*eta*K_t))^2 * R_a, and V_req = (tau_m/K_t)*R_a + K_t*N*dq.",
+        "solution": "R_DRV_1 passes (gamma_J=1.778, P_cu=7.94 W, V_req=23.44 V), whereas R_DRV_2 fails every check (P_cu=80.10 W, V_req=51.99 V).",
+        "lesson_ids": [
+          "robotics-mechatronics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every idealization embedded in the five-equation project screening model.",
+      "options": [
+        "Gearbox efficiency eta is treated as a constant scalar independent of load speed, temperature, and torque direction.",
+        "Winding resistance R_a is fixed rather than rising with copper temperature (0.39%/K).",
+        "Manipulator links and gear shafts are assumed infinitely rigid without torsional compliance or backlash.",
+        "Manipulability |det J| directly guarantees collision-free workspace clearance and physical human-robot safety certification."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "robotics-mechatronics-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Identify physical simplifications in the algebraic screening equations.",
+        "solution": "Options 0, 1, and 2 are genuine model idealizations; algebraic manipulability implies neither obstacle clearance nor safety certification.",
+        "lesson_ids": [
+          "robotics-mechatronics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-project-guide:rehearsal-r2-gamma",
+      "type": "single_choice",
+      "prompt": "What is the inertia mismatch ratio gamma_J = J_L / (N^2 J_m) for rehearsal candidate R_DRV_2?",
+      "options": [
+        "8.00 (exceeds the 4.00 ceiling)",
+        "0.80 (well below the 4.00 ceiling)",
+        "1.78 (well below the 4.00 ceiling)",
+        "16.00 (exceeds the 4.00 ceiling)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate 0.320 / (20.0^2 * 1.00e-4).",
+        "solution": "gamma_J = 0.320 / (400 * 1e-4) = 0.320 / 0.040 = 8.00 > 4.00.",
+        "lesson_ids": [
+          "robotics-mechatronics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-project-guide:project-scope-boundary",
+      "type": "single_choice",
+      "prompt": "If a synthetic drive candidate satisfies all five algebraic thresholds in assessment-specs/mechatronic-drive-candidates.csv, what does that establish?",
+      "options": [
+        "Only that the candidate satisfies simplified first-order screening inequalities; it provides no ISO 10218 / ISO/TS 15066 safety certification, UL approval, or hardware qualification.",
+        "Full industrial collaborative robot safety certification under ISO/TS 15066.",
+        "Zero thermal derating across arbitrary duty cycles without physical testing.",
+        "Automatic regulatory clearance for medical or autonomous deployment."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Separate first-order algebraic screening from physical hardware safety standards.",
+        "solution": "Passing five synthetic algebraic inequalities never constitutes ISO/ANSI/UL safety certification or regulatory approval.",
+        "lesson_ids": [
+          "robotics-mechatronics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-15:synth-static-tau1",
+      "type": "numeric",
+      "prompt": "A planar 2R arm (L_1 = 0.60 m, L_2 = 0.40 m) at q_1 = 0 rad, q_2 = pi/2 rad exerts an upward static support force F = (0, 40.0)^T N at its tip. Compute the joint-1 holding torque tau_1 in N*m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 24.0,
+        "unit": "N*m",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "At q_1=0, q_2=pi/2, J_{21} = L_1 = 0.60 m, so tau_1 = L_1 * F_y.",
+        "solution": "tau_1 = 0.60 * 40.0 = 24.00 N*m.",
+        "lesson_ids": [
+          "robotics-mechatronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "stau-02",
+            "prompt": "If link 1 is lengthened to L_1 = 0.75 m while maintaining q_1 = 0 rad, q_2 = pi/2 rad and upward tip force F = (0, 40.0)^T N, compute joint-1 holding torque tau_1 in N*m. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 30.0,
+              "unit": "N*m",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 0.75 * 40.0.",
+              "solution": "tau_1 = 0.75 * 40.0 = 30.00 N*m.",
+              "lesson_ids": [
+                "robotics-mechatronics-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-15:synth-quintic-apeak",
+      "type": "numeric",
+      "prompt": "A rest-to-rest quintic polynomial trajectory rotates a joint by Delta_q = 1.00 rad in T = 0.50 s. Using the exact analytical peak acceleration formula a_peak = (10 / sqrt(3)) * Delta_q / T^2, compute a_peak in rad/s^2 (enter numerical value only).",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 23.094010767585033,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate (10 / sqrt(3)) * 1.00 / 0.50^2.",
+        "solution": "a_peak = 5.77350 * 4.00 = 23.0940 rad/s^2.",
+        "lesson_ids": [
+          "robotics-mechatronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-15:synth-audit-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate a multi-subsystem mechatronic budget: (1) motor driving 24.0 N*m steady load through N = 40.0, eta = 0.90, K_t = 0.250 N*m/A, R_a = 0.90 Ohm; (2) computed-torque loop with omega_n = 18.0 rad/s and zeta = 0.80; (3) EKF update with P_pred = 0.0900 m^2 and R = 0.0300 m^2. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "robotics-mechatronics-15-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "motor_curr",
+          "type": "numeric",
+          "prompt": "Steady motor current I = tau_L / (N eta K_t) in amperes.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "copper_w",
+          "type": "numeric",
+          "prompt": "Steady copper loss P_cu = I^2 R_a in watts.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "kv_ct",
+          "type": "numeric",
+          "prompt": "Computed-torque derivative gain K_v = 2 * zeta * omega_n in s^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ekf_p",
+          "type": "numeric",
+          "prompt": "EKF posterior variance P_post in m^2.",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "motor_curr",
+            "type": "numeric",
+            "answer": 2.6666666666666665,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "copper_w",
+            "type": "numeric",
+            "answer": 6.3999999999999995,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "kv_ct",
+            "type": "numeric",
+            "answer": 28.8,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ekf_p",
+            "type": "numeric",
+            "answer": 0.0225,
+            "unit": "",
+            "tolerance": 0.0005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use I = 24 / (40*0.9*0.25), P_cu = I^2*0.9, K_v = 2*0.8*18, and P_post = P_pred*R/(P_pred+R).",
+        "solution": "I = 2.6667 A, P_cu = 6.4000 W, K_v = 28.80 s^-1, P_post = 0.02250 m^2.",
+        "lesson_ids": [
+          "robotics-mechatronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-15:synth-limits-select",
+      "type": "multiple_select",
+      "prompt": "Select every physically consistent multi-domain scaling law across kinematics, trajectories, and actuation.",
+      "options": [
+        "Halving a rest-to-rest trajectory duration T quadruples inertial torque demand M * q_ddot and doubles required motor velocity.",
+        "Cartesian contact stiffness projects into joint stiffness via K_q = J(q)^T K_x J(q), shrinking along singular Jacobian directions.",
+        "In a series gearhead, reflected load inertia scales as 1/N^2 while back-EMF voltage at fixed load speed scales as N.",
+        "Increasing closed-loop damping ratio zeta while holding omega_n fixed reduces K_v proportionally."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "robotics-mechatronics-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify T^-2 acceleration scaling, J^T K_x J projection, and K_v = 2*zeta*omega_n.",
+        "solution": "Options 0, 1, and 2 hold; increasing zeta at fixed omega_n increases K_v = 2*zeta*omega_n.",
+        "lesson_ids": [
+          "robotics-mechatronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-15:dimensional-check",
+      "type": "single_choice",
+      "prompt": "In the expression tau_m = J_m N ddq + (tau_grav + J_L ddq)/(N eta), what are the SI dimensions of the motor constant product K_t * I?",
+      "options": [
+        "kg * m^2 * s^-2 (equivalent to N*m)",
+        "kg * m * s^-2 (newtons)",
+        "kg * m^2 * s^-3 (watts)",
+        "m^2 * s^-1"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "K_t has units N*m/A and I has units A.",
+        "solution": "Multiplying K_t [N*m/A] by current I [A] yields torque [N*m = kg*m^2*s^-2].",
+        "lesson_ids": [
+          "robotics-mechatronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-15:speedup-voltage-risk",
+      "type": "single_choice",
+      "prompt": "If a trajectory duration T is shortened by 50% (T_new = 0.5 T) on a voltage-limited DC servo drive, why does the drive often saturate on voltage before exceeding thermal RMS limits?",
+      "options": [
+        "Instantaneous peak speed doubles (doubling back-EMF) and inertial peak acceleration quadruples (quadrupling peak I*R_a drop), driving V_req sharply upward even for brief slews.",
+        "Short moves reduce copper loss to zero and disable back-EMF.",
+        "Gear ratio N doubles automatically during fast trajectories.",
+        "Winding resistance drops to zero during rapid accelerations."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare instantaneous voltage V_req = I_peak R_a + K_e omega_peak against slow thermal average power.",
+        "solution": "Shortening T raises peak speed 2x and peak acceleration 4x, spiking instantaneous V_req well above bus limits before average RMS heat rises.",
+        "lesson_ids": [
+          "robotics-mechatronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-16:discrim-d1-current",
+      "type": "numeric",
+      "prompt": "Two synthetic drive models D1 (K_t = 0.200 N*m/A, b_eff = 2.00e-3 N*m*s/rad) and D2 (K_t = 0.220 N*m/A, b_eff = 2.75e-3 N*m*s/rad) predict identical current I = 1.500 A at omega_m = 40.0 rad/s under load tau_eff = 0.220 N*m. Using I = (tau_eff + b_eff omega_m) / K_t, compute D1's predicted current in amperes at omega_m = 100.0 rad/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.1,
+        "unit": "A",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate (0.220 + 2.00e-3 * 100.0) / 0.200.",
+        "solution": "I_D1(100) = (0.220 + 0.200) / 0.200 = 2.1000 A.",
+        "lesson_ids": [
+          "robotics-mechatronics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "d1-02",
+            "prompt": "Compute model D1's (K_t = 0.200 N*m/A, b_eff = 2.00e-3 N*m*s/rad) predicted current in amperes at omega_m = 80.0 rad/s under load tau_eff = 0.220 N*m. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 1.9,
+              "unit": "A",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "current": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate (0.220 + 2.00e-3 * 80.0) / 0.200.",
+              "solution": "I_D1(80) = (0.220 + 0.160) / 0.200 = 1.9000 A.",
+              "lesson_ids": [
+                "robotics-mechatronics-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-16:discrim-delta-amp",
+      "type": "numeric",
+      "prompt": "At omega_m = 100.0 rad/s and load tau_eff = 0.220 N*m, compute the current separation |I_D2 - I_D1| in amperes between D1 (K_t = 0.200 N*m/A, b_eff = 2.00e-3 N*m*s/rad) and D2 (K_t = 0.220 N*m/A, b_eff = 2.75e-3 N*m*s/rad). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.1499999999999999,
+        "unit": "A",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute I_D2(100) and subtract I_D1(100) = 2.100 A.",
+        "solution": "I_D2(100) = (0.220 + 0.275)/0.220 = 2.2500 A, so |I_D2 - I_D1| = 0.1500 A.",
+        "lesson_ids": [
+          "robotics-mechatronics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-16:model-identifiability-table",
+      "type": "data_interpretation",
+      "prompt": "Examine D2 (K_t = 0.220 N*m/A, b_eff = 2.75e-3 N*m*s/rad) at omega_m = 100.0 rad/s, and separately two EKF filters producing identical gain K = 0.800: E1 (P_pred = 0.080 m^2, R = 0.020 m^2) versus E2 (P_pred = 0.160 m^2, R = 0.040 m^2) on innovation residual y = 0.300 m. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "robotics-mechatronics-16-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "d2_i100",
+          "type": "numeric",
+          "prompt": "Predicted current I_D2 in A at omega_m = 100.0 rad/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "e1_nis",
+          "type": "numeric",
+          "prompt": "Normalized Innovation Squared NIS = y^2 / (P_pred + R) for filter E1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ekf_probe",
+          "type": "single_choice",
+          "prompt": "Why does matching Kalman gain K = 0.800 alone fail to identify (P_pred, R) uniquely?",
+          "options": [
+            "K = P_pred/(P_pred + R) depends only on the ratio P_pred/R, so scaling both by 2 leaves K unchanged while doubling innovation variance S = P_pred + R",
+            "Kalman gain is always independent of measurement noise R",
+            "Innovation residuals y always equal zero when K = 0.800"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "d2_i100",
+            "type": "numeric",
+            "answer": 2.25,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "e1_nis",
+            "type": "numeric",
+            "answer": 0.8999999999999999,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ekf_probe",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate I_D2(100), NIS_E1 = 0.300^2 / (0.080+0.020), and note K invariance under uniform covariance scaling.",
+        "solution": "I_D2(100) = 2.2500 A, NIS_E1 = 0.900, and NIS/innovation variance breaks the K-ratio degeneracy.",
+        "lesson_ids": [
+          "robotics-mechatronics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-16:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate principle of parameter identifiability and filter consistency in robotics and mechatronics.",
+      "options": [
+        "A single steady-state speed-load operating point cannot uniquely identify both K_t and viscous damping b_eff because one algebraic equation has two unknowns.",
+        "Exciting multiple speeds (at fixed torque) and multiple torques (at fixed speed) yields orthogonal regressor columns to separate 1/K_t from b_eff/K_t.",
+        "Tracking Normalized Innovation Squared (NIS) across samples tests whether predicted EKF covariance S_k = H P_pred H^T + R matches empirical innovation scatter.",
+        "A low training residual at one static pose proves full dynamic inertia M(q) identifiability."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "robotics-mechatronics-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall persistent excitation requires independent variation across regressors (speed, torque, acceleration).",
+        "solution": "Options 0, 1, and 2 hold; static poses have q_dot = q_ddot = 0 and provide zero information about M(q) or C(q, q_dot).",
+        "lesson_ids": [
+          "robotics-mechatronics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-16:inertia-excitation",
+      "type": "single_choice",
+      "prompt": "Why cannot a constant-velocity trajectory identify link inertia J_eff in a rigid-body joint dynamic model?",
+      "options": [
+        "At constant velocity q_ddot = 0, the inertial term J_eff q_ddot vanishes identically from the torque equation.",
+        "At constant velocity, viscous friction becomes infinite.",
+        "Encoders stop updating when acceleration is zero.",
+        "Gravity torque depends linearly on q_ddot."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect the coefficient multiplying J_eff in J_eff q_ddot + b q_dot + tau_g = tau.",
+        "solution": "Because J_eff multiplies q_ddot, trajectories with zero acceleration provide zero sensitivity to J_eff.",
+        "lesson_ids": [
+          "robotics-mechatronics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-16:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "What does mathematical model consistency and NIS verification NOT establish for a physical robotic manipulator?",
+      "options": [
+        "Physical robot safety certification, ISO 10218 / ISO/TS 15066 collaborative force compliance, UL/CE machinery approval, or clinical surgical clearance.",
+        "Whether the predicted motor current matches the algebraic viscous-load formula.",
+        "Whether two candidate parameterizations separate under multi-speed probing.",
+        "Whether a scalar EKF gain matches P_pred / (P_pred + R)."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Separate synthetic model identifiability from physical safety certification and regulatory approval.",
+        "solution": "Model consistency never grants physical safety certification, ISO/ANSI/UL/CE compliance, or clinical regulatory approval.",
+        "lesson_ids": [
+          "robotics-mechatronics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}
