@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "drug-discovery-translation",
+  "cards": [
+    {
+      "id": "drug-discovery-translation-1-card-1",
+      "lesson_id": "drug-discovery-translation-1",
+      "front": "Log2 fold change (LFC)",
+      "back": "LFC = log2(mu_treat / mu_ctrl); LFC = -2.0 represents fourfold depletion relative to control.",
+      "objective_ids": [
+        "drug-discovery-translation-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-1-card-2",
+      "lesson_id": "drug-discovery-translation-1",
+      "front": "Unpaired vs. paired SSMD",
+      "back": "SSMD = (mu_treat - mu_ctrl) / sqrt(sigma_t^2 + sigma_c^2 - 2*Cov); paired designs subtract 2*Cov to sharpen effect separation.",
+      "objective_ids": [
+        "drug-discovery-translation-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-1-card-3",
+      "lesson_id": "drug-discovery-translation-1",
+      "front": "Benjamini-Hochberg FDR step-up",
+      "back": "Find largest rank k with p_(k) <= (k/m)*q; adjusted q_(i) = min(q_(i+1), (m/i)*p_(i)) enforces monotonicity.",
+      "objective_ids": [
+        "drug-discovery-translation-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-1-card-4",
+      "lesson_id": "drug-discovery-translation-1",
+      "front": "Bayesian PPV in screening",
+      "back": "PPV = (1 - beta)*pi_1 / [(1 - beta)*pi_1 + alpha*(1 - pi_1)]; low prior pi_1 depresses PPV even at small p-values.",
+      "objective_ids": [
+        "drug-discovery-translation-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-2-card-1",
+      "lesson_id": "drug-discovery-translation-2",
+      "front": "HTS Z'-factor definition",
+      "back": "Z' = 1 - 3*(sigma_p + sigma_n) / |mu_p - mu_n|; Z' >= 0.50 denotes an excellent primary screening window.",
+      "objective_ids": [
+        "drug-discovery-translation-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-2-card-2",
+      "lesson_id": "drug-discovery-translation-2",
+      "front": "Z-factor vs. Z'-factor",
+      "back": "Z replaces positive controls with library sample (mu_s, sigma_s); true hits or interference widen sigma_s so Z <= Z'.",
+      "objective_ids": [
+        "drug-discovery-translation-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-2-card-3",
+      "lesson_id": "drug-discovery-translation-2",
+      "front": "SSMD vs. Z' under equal SD",
+      "back": "SSMD = (mu_p - mu_n)/sqrt(sigma_p^2 + sigma_n^2); when sigma_p = sigma_n, Z' = 1 - 3*sqrt(2)/|SSMD|, so Z' = 0.50 equals |SSMD| ~ 8.49.",
+      "objective_ids": [
+        "drug-discovery-translation-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-2-card-4",
+      "lesson_id": "drug-discovery-translation-2",
+      "front": "Median-polish B-score",
+      "back": "Removes additive row and column plate drift using Tukey median polish divided by 1.4826*MAD, assuming active hits are sparse.",
+      "objective_ids": [
+        "drug-discovery-translation-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-3-card-1",
+      "lesson_id": "drug-discovery-translation-3",
+      "front": "4PL Hill slope diagnostic",
+      "back": "C_80 / C_20 = 16^(1/n_H), so n_H = ln(16)/ln(C_80/C_20); n_H = 1.0 spans 16-fold (20-80%), whereas aggregators show n_H > 1.5.",
+      "objective_ids": [
+        "drug-discovery-translation-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-3-card-2",
+      "lesson_id": "drug-discovery-translation-3",
+      "front": "Detergent-shift test",
+      "back": "Adding 0.01% Triton X-100 disrupts colloidal particles, raising IC50 sharply (R_det > 5x) while leaving monomeric binders unchanged.",
+      "objective_ids": [
+        "drug-discovery-translation-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-3-card-3",
+      "lesson_id": "drug-discovery-translation-3",
+      "front": "Redox & thiol PAINS controls",
+      "back": "Quinones and catechols generate H2O2 in DTT/TCEP; catalase or glutathione swaps distinguish redox artifacts from true binding.",
+      "objective_ids": [
+        "drug-discovery-translation-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-3-card-4",
+      "lesson_id": "drug-discovery-translation-3",
+      "front": "Inner-filter optical artifact",
+      "back": "Quenching fluorescence when added post-reaction-quench diagnoses optical inner-filter interference rather than enzyme inhibition.",
+      "objective_ids": [
+        "drug-discovery-translation-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-4-card-1",
+      "lesson_id": "drug-discovery-translation-4",
+      "front": "SPR 1:1 rate constants",
+      "back": "k_obs = k_on*C + k_off during association; K_D = k_off/k_on and residence time tau = 1/k_off.",
+      "objective_ids": [
+        "drug-discovery-translation-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-4-card-2",
+      "lesson_id": "drug-discovery-translation-4",
+      "front": "Mass-transport limitation ratio",
+      "back": "MTL = k_on*(R_max - R)/k_m; when MTL >= 1, rebinding artificially depresses apparent k_on and k_off.",
+      "objective_ids": [
+        "drug-discovery-translation-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-4-card-3",
+      "lesson_id": "drug-discovery-translation-4",
+      "front": "Mitigating SPR rebinding",
+      "back": "Lower immobilized surface capacity R_max and increase flow velocity u (since k_m ~ u^(1/3)) to restore intrinsic kinetics.",
+      "objective_ids": [
+        "drug-discovery-translation-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-4-card-4",
+      "lesson_id": "drug-discovery-translation-4",
+      "front": "Kinetic vs. steady-state K_D",
+      "back": "Divergence (>2x) between k_off/k_on and equilibrium isotherm K_D,eq signals two-state conformational rearrangement or surface heterogeneity.",
+      "objective_ids": [
+        "drug-discovery-translation-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-5-card-1",
+      "lesson_id": "drug-discovery-translation-5",
+      "front": "Gibbs-Helmholtz binding relation",
+      "back": "Delta_G_deg = R*T*ln(K_D / 1 M) = Delta_H_deg - T*Delta_S_deg; at 298.15 K, 10x in K_D equals 5.708 kJ/mol (1.364 kcal/mol).",
+      "objective_ids": [
+        "drug-discovery-translation-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-5-card-2",
+      "lesson_id": "drug-discovery-translation-5",
+      "front": "Wiseman c-value window",
+      "back": "c = n*M_0 / K_D; optimal curvature lies in 10 <= c <= 500 to resolve stoichiometry n, Delta_H_deg, and K_D jointly.",
+      "objective_ids": [
+        "drug-discovery-translation-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-5-card-3",
+      "lesson_id": "drug-discovery-translation-5",
+      "front": "Displacement ITC scaling",
+      "back": "Pre-incubating weak competitor B shifts K_D,app = K_D*(1 + [B]/K_D,B), lowering c_app from >1000 back into [10, 500].",
+      "objective_ids": [
+        "drug-discovery-translation-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-5-card-4",
+      "lesson_id": "drug-discovery-translation-5",
+      "front": "Buffer protonation linkage",
+      "back": "Delta_H_obs = Delta_H_bind + n_H+ * Delta_H_ion; match buffer ionization enthalpies across buffers to isolate intrinsic Delta_H_bind.",
+      "objective_ids": [
+        "drug-discovery-translation-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-6-card-1",
+      "lesson_id": "drug-discovery-translation-6",
+      "front": "Competitive Cheng-Prusoff",
+      "back": "K_i = IC50 / (1 + [S]/K_m); IC50 increases linearly with substrate ratio [S]/K_m.",
+      "objective_ids": [
+        "drug-discovery-translation-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-6-card-2",
+      "lesson_id": "drug-discovery-translation-6",
+      "front": "Uncompetitive vs. noncompetitive",
+      "back": "Uncompetitive IC50 = K_i'*(1 + K_m/[S]) decreases at high [S]; pure noncompetitive IC50 = K_i is [S]-independent.",
+      "objective_ids": [
+        "drug-discovery-translation-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-6-card-3",
+      "lesson_id": "drug-discovery-translation-6",
+      "front": "Morrison tight-binding floor",
+      "back": "IC50 = K_i_app + [E]_T/2; no reversible inhibitor can display IC50 < [E]_T/2 due to stoichiometric enzyme depletion.",
+      "objective_ids": [
+        "drug-discovery-translation-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-6-card-4",
+      "lesson_id": "drug-discovery-translation-6",
+      "front": "Schild competitive regression",
+      "back": "log10(DR - 1) = log10([B]) + pA_2, yielding unit slope 1.0 and K_B = [B]/(DR - 1) for simple competitive antagonism.",
+      "objective_ids": [
+        "drug-discovery-translation-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-7-card-1",
+      "lesson_id": "drug-discovery-translation-7",
+      "front": "Ligand Efficiency (LE)",
+      "back": "LE = -Delta_G_deg / N_heavy = 1.364*pIC50 / N_heavy [kcal/(mol*HA)] at 298.15 K; oral leads target LE >= 0.30.",
+      "objective_ids": [
+        "drug-discovery-translation-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-7-card-2",
+      "lesson_id": "drug-discovery-translation-7",
+      "front": "Lipophilic Ligand Efficiency (LLE)",
+      "back": "LLE = pK_i - logD_74 (or pIC50 - logD_74); Delta_LLE > 0 confirms affinity gains beyond hydrophobic partitioning.",
+      "objective_ids": [
+        "drug-discovery-translation-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-7-card-3",
+      "lesson_id": "drug-discovery-translation-7",
+      "front": "MMP efficiency slope",
+      "back": "Delta_pK_i / Delta_logD_74 < 1 means potency rose slower than lipophilicity, shrinking LLE and warning of lipophilic trap drift.",
+      "objective_ids": [
+        "drug-discovery-translation-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-7-card-4",
+      "lesson_id": "drug-discovery-translation-7",
+      "front": "Additive vs. geometric MPO",
+      "back": "Geometric mean prod(d_k^w_k) collapses to zero when any essential desirability component fails (d_k = 0), unlike additive sums.",
+      "objective_ids": [
+        "drug-discovery-translation-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-8-card-1",
+      "lesson_id": "drug-discovery-translation-8",
+      "front": "Sink apparent permeability",
+      "back": "P_app = (dQ/dt) / (A * C_0) [cm/s]; valid when C_receiver << C_donor (<10%) so back-flux is negligible.",
+      "objective_ids": [
+        "drug-discovery-translation-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-8-card-2",
+      "lesson_id": "drug-discovery-translation-8",
+      "front": "Transwell mass-balance recovery",
+      "back": "R_MB = (V_D*C_D,end + V_R*C_R,end)/(V_D*C_0) * 100%; R_MB < 70-75% invalidates nominal-C_0 P_app due to adsorption/loss.",
+      "objective_ids": [
+        "drug-discovery-translation-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-8-card-3",
+      "lesson_id": "drug-discovery-translation-8",
+      "front": "Bidirectional efflux ratio",
+      "back": "ER = P_app,B->A / P_app,A->B; ER > 2.5 that collapses upon transporter-inhibitor co-incubation confirms active apical efflux.",
+      "objective_ids": [
+        "drug-discovery-translation-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-8-card-4",
+      "lesson_id": "drug-discovery-translation-8",
+      "front": "Unstirred water layer ceiling",
+      "back": "1/P_app = 1/P_UWL + 1/P_m; highly lipophilic leads saturate near P_UWL = D_aq/h_UWL regardless of higher logD.",
+      "objective_ids": [
+        "drug-discovery-translation-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-9-card-1",
+      "lesson_id": "drug-discovery-translation-9",
+      "front": "Unbound hepatocyte CL_int,u",
+      "back": "CL_int,u = (k_dep * 1000) / (C_cell * f_u,inc) [uL/(min*10^6 cells)]; omitting f_u,inc underestimates intrinsic instability.",
+      "objective_ids": [
+        "drug-discovery-translation-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-9-card-2",
+      "lesson_id": "drug-discovery-translation-9",
+      "front": "Well-stirred extraction model",
+      "back": "E_H,WS = (f_u,b * CL_int,u,tot) / (Q_H + f_u,b * CL_int,u,tot); assumes uniform internal concentration equal to venous outflow.",
+      "objective_ids": [
+        "drug-discovery-translation-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-9-card-3",
+      "lesson_id": "drug-discovery-translation-9",
+      "front": "Parallel-tube extraction model",
+      "back": "E_H,PT = 1 - exp(-f_u,b * CL_int,u,tot / Q_H); exceeds E_H,WS at intermediate clearance and shares flow-limited asymptote Q_H.",
+      "objective_ids": [
+        "drug-discovery-translation-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-9-card-4",
+      "lesson_id": "drug-discovery-translation-9",
+      "front": "Substrate depletion linearity",
+      "back": "Requires [S]_0 << K_m; starting above K_m saturates v and artificially compresses fractional decay slope k_dep.",
+      "objective_ids": [
+        "drug-discovery-translation-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-10-card-1",
+      "lesson_id": "drug-discovery-translation-10",
+      "front": "Free-drug Langmuir occupancy",
+      "back": "theta = C_u / (C_u + K_D) where C_u = f_u,assay * C_total; advancing from 10% to 90% occupancy spans an 81-fold C_u range.",
+      "objective_ids": [
+        "drug-discovery-translation-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-10-card-2",
+      "lesson_id": "drug-discovery-translation-10",
+      "front": "Serum-shift interpretation",
+      "back": "Lowering f_u,assay increases nominal EC50_total = K_D / f_u,assay proportionally while intrinsic free potency remains invariant.",
+      "objective_ids": [
+        "drug-discovery-translation-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-10-card-3",
+      "lesson_id": "drug-discovery-translation-10",
+      "front": "Post-washout decay with turnover",
+      "back": "k_eff = k_off + k_deg; rapid target resynthesis/degradation k_deg caps functional residence even for ultra-slow-off inhibitors.",
+      "objective_ids": [
+        "drug-discovery-translation-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-10-card-4",
+      "lesson_id": "drug-discovery-translation-10",
+      "front": "Receptor-depletion mass balance",
+      "back": "C_total = C_u*(1 + alpha_NSB) + [R]_T * C_u / (C_u + K_D); high [R]_T depletes free ligand in closed wells.",
+      "objective_ids": [
+        "drug-discovery-translation-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-11-card-1",
+      "lesson_id": "drug-discovery-translation-11",
+      "front": "Intermediate precision variance",
+      "back": "sigma_tot = sqrt(sigma_within^2 + sigma_between^2); CV_tot = (sigma_tot / mean) * 100%.",
+      "objective_ids": [
+        "drug-discovery-translation-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-11-card-2",
+      "lesson_id": "drug-discovery-translation-11",
+      "front": "Matrix parallelism diagnostic",
+      "back": "Back-calculated concentration shifting systematically across serial dilutions reveals interfering binding proteins or matrix bias.",
+      "objective_ids": [
+        "drug-discovery-translation-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-11-card-3",
+      "lesson_id": "drug-discovery-translation-11",
+      "front": "Causal mediation surrogate trap",
+      "back": "tau_total = c' + a*b; positive biomarker mediation (a*b > 0) fails if opposing off-target toxicity (c' < -a*b) causes net harm.",
+      "objective_ids": [
+        "drug-discovery-translation-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-11-card-4",
+      "lesson_id": "drug-discovery-translation-11",
+      "front": "Stratification PPV vs. prevalence",
+      "back": "PPV = Se*pi / [Se*pi + (1 - Sp)*(1 - pi)]; even high Se/Sp yields modest PPV when mechanistic prevalence pi is small.",
+      "objective_ids": [
+        "drug-discovery-translation-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-12-card-1",
+      "lesson_id": "drug-discovery-translation-12",
+      "front": "Intraclass correlation & DEFF",
+      "back": "ICC = sigma_b^2 / (sigma_b^2 + sigma_w^2); DEFF = 1 + (m - 1)*ICC and N_eff = N*m / DEFF.",
+      "objective_ids": [
+        "drug-discovery-translation-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-12-card-2",
+      "lesson_id": "drug-discovery-translation-12",
+      "front": "Pseudoreplication variance floor",
+      "back": "Var(mean) = sigma_b^2/N + sigma_w^2/(N*m) -> sigma_b^2/N as m -> infinity; technical wells cannot erase batch variance.",
+      "objective_ids": [
+        "drug-discovery-translation-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-12-card-3",
+      "lesson_id": "drug-discovery-translation-12",
+      "front": "Winner's curse inflation",
+      "back": "E[delta_hat | delta_hat > c] = delta + SE * phi(z_c)/(1 - Phi(z_c)); underpowered hit thresholds inflate apparent effect sizes.",
+      "objective_ids": [
+        "drug-discovery-translation-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-12-card-4",
+      "lesson_id": "drug-discovery-translation-12",
+      "front": "Two-arm power sample-size law",
+      "back": "N per arm scales as 2*(z_alpha/2 + z_beta)^2 / d^2; halving expected effect size d requires 4x larger N.",
+      "objective_ids": [
+        "drug-discovery-translation-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-13-card-1",
+      "lesson_id": "drug-discovery-translation-13",
+      "front": "Lab HTS Z' gate check",
+      "back": "DD03 has Z' = 0.4600 < 0.500 due to elevated control SDs (1100 and 700 RFU) despite valid SPR/hepatocyte traces.",
+      "objective_ids": [
+        "drug-discovery-translation-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-13-card-2",
+      "lesson_id": "drug-discovery-translation-13",
+      "front": "Lab DD04 kinetic mismatch",
+      "back": "DD04 predicts K_D = 5.00e-3 / 5.00e5 = 10.00 nM, diverging 4.20x from recorded 42.00 nM (transport/non-1:1 artifact).",
+      "objective_ids": [
+        "drug-discovery-translation-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-13-card-3",
+      "lesson_id": "drug-discovery-translation-13",
+      "front": "Lab DD05 missingness rule",
+      "back": "Blank measured_cl_int_u in DD05 denotes hepatocyte-channel-unrecorded; substituting zero falsely implies metabolic stability.",
+      "objective_ids": [
+        "drug-discovery-translation-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-13-card-4",
+      "lesson_id": "drug-discovery-translation-13",
+      "front": "Correlated series provenance",
+      "back": "DD01-DD03 (scaffold-alpha) and DD04-DD06 (scaffold-beta) share scaffold cores and control batches and are not independent replicates.",
+      "objective_ids": [
+        "drug-discovery-translation-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-14-card-1",
+      "lesson_id": "drug-discovery-translation-14",
+      "front": "Antagonistic lipophilicity coupling",
+      "back": "Raising logD_74 can improve passive P_m while simultaneously depressing f_u,inc, degrading LLE, and accelerating CYP clearance.",
+      "objective_ids": [
+        "drug-discovery-translation-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-14-card-2",
+      "lesson_id": "drug-discovery-translation-14",
+      "front": "Polar permeability-efflux coupling",
+      "back": "Adding hydrogen-bond donors can improve LLE yet lower P_app,A->B and raise efflux ratio ER = P_app,B->A / P_app,A->B.",
+      "objective_ids": [
+        "drug-discovery-translation-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-14-card-3",
+      "lesson_id": "drug-discovery-translation-14",
+      "front": "Decoupled vs. coupled levers",
+      "back": "Optimizing plate dispensing precision fixes Z' without altering chemistry; blocking a metabolic soft spot aims to cut k_dep selectively.",
+      "objective_ids": [
+        "drug-discovery-translation-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-14-card-4",
+      "lesson_id": "drug-discovery-translation-14",
+      "front": "Multiplicative constraint failure",
+      "back": "A structural edit that doubles potency can still fail overall triage if it pushes LLE below 4.50 and CL_int,u above 40.0.",
+      "objective_ids": [
+        "drug-discovery-translation-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-project-guide-card-1",
+      "lesson_id": "drug-discovery-translation-project-guide",
+      "front": "Project screening threshold suite",
+      "back": "Z' >= 0.500, K_i <= 50.0 nM, LLE >= 4.50, P_app,A->B >= 5.00e-6 cm/s, ER <= 2.50, and CL_int,u <= 40.0 uL/(min*10^6 cells).",
+      "objective_ids": [
+        "drug-discovery-translation-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-project-guide-card-2",
+      "lesson_id": "drug-discovery-translation-project-guide",
+      "front": "Rehearsal check R_LEAD_1 vs R_LEAD_2",
+      "back": "R_LEAD_1 passes all six bounds cleanly, whereas R_LEAD_2 fails every threshold; verify pipeline on rehearsal before P_D1..P_D4.",
+      "objective_ids": [
+        "drug-discovery-translation-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-project-guide-card-3",
+      "lesson_id": "drug-discovery-translation-project-guide",
+      "front": "P_D2 single-channel failure",
+      "back": "P_D2 passes Z', K_i, LLE, P_app, and ER, failing exclusively on hepatocyte CL_int,u (64.0 > 40.0).",
+      "objective_ids": [
+        "drug-discovery-translation-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-project-guide-card-4",
+      "lesson_id": "drug-discovery-translation-project-guide",
+      "front": "Preclinical scope boundary",
+      "back": "Algebraic triage screens synthetic assay data only and makes no in-vivo regimen, clinical efficacy, or regulatory claims.",
+      "objective_ids": [
+        "drug-discovery-translation-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-15-card-1",
+      "lesson_id": "drug-discovery-translation-15",
+      "front": "End-to-end affinity-to-occupancy chain",
+      "back": "Correct Morrison IC50 for [E]_T/2 and (1+[S]/K_m) to obtain K_i before computing LLE and free-drug occupancy theta.",
+      "objective_ids": [
+        "drug-discovery-translation-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-15-card-2",
+      "lesson_id": "drug-discovery-translation-15",
+      "front": "Dimensional flux conversion",
+      "back": "With flux in pmol/s, area in cm^2, and C_0 in uM (10^-9 mol/cm^3), P_app = (flux/(A*C_0))*10^-3 cm/s (1000x factor from 1 L = 1000 cm^3).",
+      "objective_ids": [
+        "drug-discovery-translation-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-15-card-3",
+      "lesson_id": "drug-discovery-translation-15",
+      "front": "Quadrature error dominance",
+      "back": "In CL_int,u = k_dep*1000/(C_cell*f_u,inc), 25% uncertainty in f_u,inc dominates 5% uncertainty in k_dep (>96% of variance).",
+      "objective_ids": [
+        "drug-discovery-translation-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-15-card-4",
+      "lesson_id": "drug-discovery-translation-15",
+      "front": "Asymptotic sanity boundaries",
+      "back": "Verify Z' -> 1 as noise -> 0, IC50 -> [E]_T/2 as K_i -> 0, E_H -> 1 as CL >> Q_H, and Var(mean) -> sigma_b^2/N as m -> infinity.",
+      "objective_ids": [
+        "drug-discovery-translation-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-16-card-1",
+      "lesson_id": "drug-discovery-translation-16",
+      "front": "Kinetic ratio symmetry",
+      "back": "Equilibrium K_D = k_off / k_on cannot separate (k_on, k_off); SPR association k_obs = k_on*C + k_off breaks the symmetry.",
+      "objective_ids": [
+        "drug-discovery-translation-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-16-card-2",
+      "lesson_id": "drug-discovery-translation-16",
+      "front": "Unbound clearance product symmetry",
+      "back": "Depletion k_dep = C_cell * f_u,inc * CL_int,u / 1000 identifies only f_u,inc * CL_int,u; equilibrium dialysis resolves f_u,inc.",
+      "objective_ids": [
+        "drug-discovery-translation-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-16-card-3",
+      "lesson_id": "drug-discovery-translation-16",
+      "front": "High-extraction perfusion masking",
+      "back": "When f_u,b * CL_int,u >> Q_H, E_H saturates near 1 and hides order-of-magnitude differences in intrinsic metabolic rate.",
+      "objective_ids": [
+        "drug-discovery-translation-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "drug-discovery-translation-16-card-4",
+      "lesson_id": "drug-discovery-translation-16",
+      "front": "Identifiability vs. translation claims",
+      "back": "Structural identifiability proves unique parameter recovery inside a model, not clinical safety, regulatory validity, or dosing.",
+      "objective_ids": [
+        "drug-discovery-translation-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}
