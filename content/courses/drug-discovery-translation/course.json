@@ -1,0 +1,1707 @@
+{
+  "schema_version": "1.0",
+  "id": "drug-discovery-translation",
+  "title": "Drug Discovery and Translational Science",
+  "description": "Quantitative preclinical drug discovery and translational assay science linking CRISPR/RNAi perturbation FDR control, HTS Z'-factor and SSMD quality metrics, PAINS and colloidal-aggregation counter-screens, SPR binding kinetics and mass-transport bounds, ITC thermodynamics, Cheng-Prusoff and Morrison tight-binding potency, MPO ligand-efficiency scoring, Caco-2 permeability and mass-balance closure, hepatocyte unbound CL_int, free-drug occupancy kinetics, biomarker analytical validation and surrogate-mediation pitfalls, pseudoreplication and Winner's curse statistics, coupled lead trade-offs, and QSP model identifiability across synthetic non-clinical models. Original, unreviewed, and formative-only.",
+  "domain": "Biomedical science",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-15 (0.1.0): Initial AI-assisted original Drug Discovery and Translational Science course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV HTS/SPR/hepatocyte trace virtual lab, 1 optional coupled preclinical discovery-triage project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "medicinal-chemistry",
+      "pharmacology",
+      "statistics",
+      "engineering-design-experimental-methods"
+    ],
+    "recommended_course_ids": [
+      "biotherapeutic-manufacturing"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Introductory medicinal chemistry, receptor pharmacology, and organic functional-group reactivity",
+      "Probability, hypothesis testing, multiple-comparison concepts, and structured experimental design"
+    ],
+    "statement": "Recommended sequence: Medicinal Chemistry; Pharmacology; Probability and Statistics; Engineering Design and Experimental Methods; Biotherapeutic Manufacturing (recommended). These project-planned dependencies do not establish any university admission, regulatory, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "drug-discovery-translation-outcome-1",
+      "description": "Evaluate functional CRISPR/RNAi target perturbation screens using log2 fold change, strictly standardized mean difference (SSMD), Benjamini-Hochberg FDR step-up control, and Bayesian positive predictive value.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "drug-discovery-translation-outcome-2",
+      "description": "Quantify primary high-throughput screening assay quality (Z'-factor, Z-factor, SSMD, plate B-score) and isolate colloidal aggregation or redox PAINS artifacts via Hill-slope, detergent-shift, and counter-screen ratios.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "drug-discovery-translation-outcome-3",
+      "description": "Model biophysical and biochemical target engagement using 1:1 SPR binding kinetics, mass-transport limits, ITC thermodynamic partitioning, Cheng-Prusoff and Morrison potency equations, and MPO efficiency indices (LE, LLE).",
+      "bloom": "analyze"
+    },
+    {
+      "id": "drug-discovery-translation-outcome-4",
+      "description": "Compute in-vitro Caco-2 permeability, efflux ratios, Transwell mass-balance closure, hepatocyte unbound intrinsic clearance (CL_int,u), isolated perfusion extraction ratios, and free-drug kinetic target occupancy.",
+      "bloom": "apply"
+    },
+    {
+      "id": "drug-discovery-translation-outcome-5",
+      "description": "Reconcile synthetic HTS, SPR kinetic, and hepatocyte clearance traces while preserving blank unrecorded channels and non-independent series provenance, and audit biomarker precision, surrogate mediation, ICC pseudoreplication, and Winner's curse bias.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "drug-discovery-translation-outcome-6",
+      "description": "Synthesize coupled potency, efficiency, permeability, efflux, and metabolic-stability constraints across synthetic preclinical candidates and separate mathematical QSP identifiability from clinical, regulatory, or dosing claims.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "drug-discovery-translation-1-objective-1",
+      "description": "Compute log2 fold change (LFC) and unpaired or paired strictly standardized mean difference (SSMD) in functional genetic screens.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-1"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-1-objective-2",
+      "description": "Apply the Benjamini-Hochberg step-up procedure and monotonic q-value adjustment to control false discovery rate (FDR).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-1"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-1-objective-3",
+      "description": "Evaluate positive predictive value (PPV) using Bayes' rule and design cDNA rescue controls to isolate causal targets.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-1"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-2-objective-1",
+      "description": "Calculate HTS Z'-factor, Z-factor, separation band, and signal-to-background (S/B) from plate control distributions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-2"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-2-objective-2",
+      "description": "Relate Z'-factor and quadrature control SSMD and distinguish sample-library Z shifts from control Z'.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-2"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-2-objective-3",
+      "description": "Apply percent-activity normalization, MAD robust z*-scores, and Tukey median-polish B-scores while respecting sparsity limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-2"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-3-objective-1",
+      "description": "Determine 4-parameter logistic Hill slopes from C_80 / C_20 concentration ratios to flag steep non-specific aggregation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-2"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-3-objective-2",
+      "description": "Evaluate detergent-shift ratios (R_det), redox/PAINS controls, and counter-screen selectivity indices (SI).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-2"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-3-objective-3",
+      "description": "Quantify hit-list purity enrichment across sequential primary and orthogonal counter-screen triage funnels.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-2"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-4-objective-1",
+      "description": "Calculate equilibrium K_D, pseudo-first-order association rate k_obs, residence time tau, and dissociation t_1/2 from SPR rates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-3"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-4-objective-2",
+      "description": "Evaluate the Damkohler mass-transport limitation ratio k_on*R_max/k_m and diagnose analyte rebinding artifacts.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-3"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-4-objective-3",
+      "description": "Reconcile kinetic K_D = k_off/k_on against steady-state Langmuir K_D,eq to detect non-1:1 binding complexity.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-3"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-5-objective-1",
+      "description": "Partition binding thermodynamics into Delta_G_deg = R*T*ln(K_D/1 M), Delta_H_deg, and -T*Delta_S_deg from ITC isotherms.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-3"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-5-objective-2",
+      "description": "Compute the Wiseman c-value window and design weak-competitor displacement ITC assays for tight binders.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-3"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-5-objective-3",
+      "description": "Diagnose enthalpy-entropy compensation and buffer-protonation linkage artifacts in lead optimization.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-3"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-6-objective-1",
+      "description": "Convert IC50 to intrinsic K_i across competitive, uncompetitive, and pure noncompetitive Cheng-Prusoff regimes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-3"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-6-objective-2",
+      "description": "Apply the Morrison tight-binding floor IC50 = K_i_app + [E]_T/2 when inhibitor affinity approaches active enzyme concentration.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-3"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-6-objective-3",
+      "description": "Analyze Schild antagonist dose ratios (DR - 1) and active-site titration assumptions.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-3"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-7-objective-1",
+      "description": "Compute Ligand Efficiency (LE), Lipophilic Ligand Efficiency (LLE), and LELP from potency, heavy-atom count, and logD_74.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-3"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-7-objective-2",
+      "description": "Diagnose lipophilic traps using matched molecular pair (MMP) slopes Delta_pK_i / Delta_logD_74.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-3"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-7-objective-3",
+      "description": "Compare additive versus geometric-mean MPO desirability scoring when single-property liabilities exist.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-3"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-8-objective-1",
+      "description": "Calculate apparent permeability P_app from Transwell molar appearance rates under sink conditions with exact cm/s units.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-4"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-8-objective-2",
+      "description": "Audit Transwell mass-balance recovery R_MB to detect non-specific plastic adsorption or cellular depletion.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-4"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-8-objective-3",
+      "description": "Evaluate bidirectional efflux ratio ER and unstirred water layer (UWL) permeability ceilings.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-4"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-9-objective-1",
+      "description": "Compute substrate depletion half-life and unbound intrinsic clearance CL_int,u = (k_dep * 1000)/(C_cell * f_u,inc).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-4"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-9-objective-2",
+      "description": "Evaluate isolated organ-perfusion extraction ratios E_H under well-stirred versus parallel-tube models.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-4"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-9-objective-3",
+      "description": "Identify enzyme-limited vs. flow-limited regimes and diagnose [S]_0 > K_m saturation bias in depletion assays.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-4"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-10-objective-1",
+      "description": "Calculate equilibrium fractional target occupancy theta(C_u) and serum-shifted nominal total concentrations from f_u,assay.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-4"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-10-objective-2",
+      "description": "Model non-equilibrium post-washout occupancy decay incorporating ligand k_off and target protein turnover k_deg.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-4"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-10-objective-3",
+      "description": "Account for non-specific binding (alpha_NSB) and high receptor density ([R]_T) mass-balance depletion.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-4"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-11-objective-1",
+      "description": "Quantify intra-assay CV, inter-assay intermediate precision CV_tot, spike recovery, and matrix parallelism in biomarker assays.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-5"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-11-objective-2",
+      "description": "Decompose total perturbation effect tau = c' + a*b to diagnose misleading biomarker surrogacy.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-5"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-11-objective-3",
+      "description": "Evaluate positive and negative predictive value (PPV, NPV) of biomarker stratification at low pathway prevalence.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-5"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-12-objective-1",
+      "description": "Compute intraclass correlation (ICC), cluster design effect (DEFF), effective sample size N_eff, and true clustered SE.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-5"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-12-objective-2",
+      "description": "Quantify Winner's curse selection inflation using truncated-normal Mills ratios and plan replication sample sizes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-5"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-12-objective-3",
+      "description": "Identify the true randomized experimental unit to prevent pseudoreplication in nested preclinical studies.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-5"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-13-objective-1",
+      "description": "Recompute HTS plate Z'-factor across synthetic traces DD01-DD06 and identify failing plate windows (DD03).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-5"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-13-objective-2",
+      "description": "Verify SPR kinetic-equilibrium K_D consistency and flag the 4.2x kinetic mismatch in DD04.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-5"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-13-objective-3",
+      "description": "Reconcile unbound hepatocyte clearance CL_int,u while preserving blank unrecorded DD05 channels and correlated chemical-series provenance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-5"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-14-objective-1",
+      "description": "Propagate physicochemical edits (logD_74, TPSA, f_u,inc) simultaneously across K_i, LLE, permeability, efflux, and CL_int,u.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-6"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-14-objective-2",
+      "description": "Evaluate multi-constraint preclinical feasibility margins and diagnose antagonistic potency-clearance trade-offs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-6"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-14-objective-3",
+      "description": "Distinguish decoupled assay-engineering levers from coupled chemical-optimization levers.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-6"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-project-guide-objective-1",
+      "description": "Compute Z', Cheng-Prusoff K_i, and LLE across synthetic rehearsal and project lead candidates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-6"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-project-guide-objective-2",
+      "description": "Evaluate Caco-2 P_app, efflux ratio ER, and hepatocyte CL_int,u jointly against screening gates to isolate passing vs. failing candidates.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-6"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-project-guide-objective-3",
+      "description": "Separate simplified algebraic preclinical triage from clinical trial, regulatory approval, commercialization, and in-vivo regimen claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-6"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-15-objective-1",
+      "description": "Chain HTS quality, Morrison/Cheng-Prusoff affinity, LLE, Transwell flux, hepatocyte clearance, and occupancy in an integrated audit.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-6"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-15-objective-2",
+      "description": "Verify zero-noise, zero-substrate, flow-limited perfusion, and infinite-technical-replicate asymptotic limits across discovery models.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-6"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-15-objective-3",
+      "description": "Quantify relative error propagation and dimensional conversions across chained preclinical QSP calculations.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-6"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-16-objective-1",
+      "description": "Diagnose structural non-identifiability in equilibrium occupancy, single-condition IC50, depletion k_dep, and high-extraction perfusion.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-6"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-16-objective-2",
+      "description": "Design orthogonal time-resolved, dilution, and substrate/enzyme perturbations that break parameter degeneracies.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-6"
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-16-objective-3",
+      "description": "Distinguish mathematical QSP parameter identifiability from clinical, regulatory, or in-vivo regimen claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "drug-discovery-translation-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Target perturbation screens, SSMD, Benjamini-Hochberg FDR & Bayesian PPV",
+        "lesson_ids": [
+          "drug-discovery-translation-1"
+        ],
+        "assessment_ids": [
+          "drug-discovery-translation-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "HTS assay quality: Z'-factor, Z-factor, SSMD & plate normalization",
+        "lesson_ids": [
+          "drug-discovery-translation-2"
+        ],
+        "assessment_ids": [
+          "drug-discovery-translation-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Hit triage: 4PL Hill slopes, colloidal aggregation, PAINS & counter-screens",
+        "lesson_ids": [
+          "drug-discovery-translation-3"
+        ],
+        "assessment_ids": [
+          "drug-discovery-translation-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Biophysical target engagement: SPR kinetics, residence time & mass transport",
+        "lesson_ids": [
+          "drug-discovery-translation-4"
+        ],
+        "assessment_ids": [
+          "drug-discovery-translation-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Isothermal titration calorimetry (ITC), Wiseman window & thermodynamics",
+        "lesson_ids": [
+          "drug-discovery-translation-5"
+        ],
+        "assessment_ids": [
+          "drug-discovery-translation-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Potency scaling: Cheng-Prusoff relationships, Morrison tight binding & Schild shifts",
+        "lesson_ids": [
+          "drug-discovery-translation-6"
+        ],
+        "assessment_ids": [
+          "drug-discovery-translation-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Multi-parameter optimization (MPO): LE, LLE, MMP slopes & desirability",
+        "lesson_ids": [
+          "drug-discovery-translation-7"
+        ],
+        "assessment_ids": [
+          "drug-discovery-translation-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "In-vitro permeability, Caco-2 efflux ratios & Transwell mass-balance closure",
+        "lesson_ids": [
+          "drug-discovery-translation-8"
+        ],
+        "assessment_ids": [
+          "drug-discovery-translation-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "In-vitro hepatocyte clearance (CL_int,u) & organ-perfusion extraction models",
+        "lesson_ids": [
+          "drug-discovery-translation-9"
+        ],
+        "assessment_ids": [
+          "drug-discovery-translation-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Mechanistic target occupancy, serum shifts, turnover & receptor depletion",
+        "lesson_ids": [
+          "drug-discovery-translation-10"
+        ],
+        "assessment_ids": [
+          "drug-discovery-translation-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Biomarker analytical validation, matrix parallelism & causal surrogate pitfalls",
+        "lesson_ids": [
+          "drug-discovery-translation-11"
+        ],
+        "assessment_ids": [
+          "drug-discovery-translation-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Experimental units, ICC pseudoreplication, Winner's curse & assay trace virtual lab",
+        "lesson_ids": [
+          "drug-discovery-translation-12",
+          "drug-discovery-translation-13"
+        ],
+        "assessment_ids": [
+          "drug-discovery-translation-12-practice",
+          "drug-discovery-translation-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Coupled preclinical lead trade-offs & discovery-triage project guide",
+        "lesson_ids": [
+          "drug-discovery-translation-14",
+          "drug-discovery-translation-project-guide"
+        ],
+        "assessment_ids": [
+          "drug-discovery-translation-14-practice",
+          "drug-discovery-translation-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative quantitative synthesis & QSP model-identifiability case analysis",
+        "lesson_ids": [
+          "drug-discovery-translation-15",
+          "drug-discovery-translation-16"
+        ],
+        "assessment_ids": [
+          "drug-discovery-translation-15-practice",
+          "drug-discovery-translation-16-practice",
+          "drug-discovery-translation-integrative-project",
+          "drug-discovery-translation-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, virtual lab, and optional project durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "drug-discovery-translation-module-1",
+      "title": "Target Perturbation, Functional Genetic Screens, and Multiple-Testing Control",
+      "source_ids": [
+        "drug-discovery-translation-ref-nih-agm-root",
+        "drug-discovery-translation-ref-mit-ocw-18-650-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "drug-discovery-translation-1",
+          "title": "Target Perturbation, Functional Genetic Screens, and Multiple-Testing Control",
+          "reading": "modules/01-target-perturbation-crispr-fdr.md",
+          "worked_example": "In a synthetic arrayed CRISPR screen (m = 500 genes, target q* = 0.10), Target Rank 2 shifts abundance from 100.0 (sd = 6.0) to 25.0 (sd = 4.0), giving LFC = log2(0.25) = -2.00, SSMD = -75.0/sqrt(52) = -10.40, BH ratio (500/2)*3.50e-4 = 0.0875 <= 0.10, and Bayesian PPV = 0.6391 at prior pi_1 = 0.040, power = 0.85, and alpha = 0.020.",
+          "objectives": [
+            "drug-discovery-translation-1-objective-1",
+            "drug-discovery-translation-1-objective-2",
+            "drug-discovery-translation-1-objective-3"
+          ],
+          "question_ids": [
+            "drug-discovery-translation-1:crispr-lfc",
+            "drug-discovery-translation-1:bayesian-ppv",
+            "drug-discovery-translation-1:screen-fdr-table",
+            "drug-discovery-translation-1:target-screen-select",
+            "drug-discovery-translation-1:rescue-validation-logic",
+            "drug-discovery-translation-1:paired-vs-unpaired-ssmd"
+          ],
+          "card_ids": [
+            "drug-discovery-translation-1-card-1",
+            "drug-discovery-translation-1-card-2",
+            "drug-discovery-translation-1-card-3",
+            "drug-discovery-translation-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-module-2",
+      "title": "High-Throughput Screening (HTS) Assay Quality: Z'-Factor, SSMD, and Plate Normalization",
+      "source_ids": [
+        "drug-discovery-translation-ref-nih-agm-root",
+        "drug-discovery-translation-ref-nih-agm-data"
+      ],
+      "lessons": [
+        {
+          "id": "drug-discovery-translation-2",
+          "title": "High-Throughput Screening (HTS) Assay Quality: Z'-Factor, SSMD, and Plate Normalization",
+          "reading": "modules/02-hts-assay-quality-zprime-ssmd.md",
+          "worked_example": "A synthetic 384-well fluorogenic plate (mu_p = 18,000 RFU, sd_p = 720 RFU; mu_n = 2,000 RFU, sd_n = 480 RFU) achieves Z' = 1 - 3*(1200)/16,000 = 0.7750, separation band 12,400 RFU, S/B = 9.00, and SSMD = 18.49; a test well at 6,800 RFU normalizes to 30.0% activity.",
+          "objectives": [
+            "drug-discovery-translation-2-objective-1",
+            "drug-discovery-translation-2-objective-2",
+            "drug-discovery-translation-2-objective-3"
+          ],
+          "question_ids": [
+            "drug-discovery-translation-2:hts-z-prime",
+            "drug-discovery-translation-2:plate-percent-activity",
+            "drug-discovery-translation-2:hts-metrics-table",
+            "drug-discovery-translation-2:hts-qc-select",
+            "drug-discovery-translation-2:z-vs-zprime-drop",
+            "drug-discovery-translation-2:bscore-assumption-fail"
+          ],
+          "card_ids": [
+            "drug-discovery-translation-2-card-1",
+            "drug-discovery-translation-2-card-2",
+            "drug-discovery-translation-2-card-3",
+            "drug-discovery-translation-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-module-3",
+      "title": "Hit Triage, PAINS, Colloidal Aggregation, and Orthogonal Counter-Screens",
+      "source_ids": [
+        "drug-discovery-translation-ref-nih-agm-sar",
+        "drug-discovery-translation-ref-nih-agm-ppi",
+        "drug-discovery-translation-ref-nih-pubchem"
+      ],
+      "lessons": [
+        {
+          "id": "drug-discovery-translation-3",
+          "title": "Hit Triage, PAINS, Colloidal Aggregation, and Orthogonal Counter-Screens",
+          "reading": "modules/03-hit-triage-pains-aggregation-counterscreens.md",
+          "worked_example": "Compound T1 transitions from C_20 = 0.250 uM to C_80 = 4.00 uM (Hill slope n_H = ln(16)/ln(16) = 1.00, detergent shift R_det = 1.15, selectivity index SI = 45.0), whereas colloidal aggregator T2 spans C_20 = 1.80 uM to C_80 = 4.536 uM (n_H = 3.00, R_det = 20.0).",
+          "objectives": [
+            "drug-discovery-translation-3-objective-1",
+            "drug-discovery-translation-3-objective-2",
+            "drug-discovery-translation-3-objective-3"
+          ],
+          "question_ids": [
+            "drug-discovery-translation-3:hill-slope-ratio",
+            "drug-discovery-translation-3:triage-funnel-purity",
+            "drug-discovery-translation-3:aggregation-counterscreen-table",
+            "drug-discovery-translation-3:pains-aggregation-select",
+            "drug-discovery-translation-3:hill-1-span",
+            "drug-discovery-translation-3:inner-filter-artifact"
+          ],
+          "card_ids": [
+            "drug-discovery-translation-3-card-1",
+            "drug-discovery-translation-3-card-2",
+            "drug-discovery-translation-3-card-3",
+            "drug-discovery-translation-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-module-4",
+      "title": "Biophysical Target Engagement: SPR Kinetics, Residence Time, and Mass-Transport Limits",
+      "source_ids": [
+        "drug-discovery-translation-ref-mit-ocw-20-320",
+        "drug-discovery-translation-ref-mit-ocw-20-320-syllabus",
+        "drug-discovery-translation-ref-nih-agm-ppi"
+      ],
+      "lessons": [
+        {
+          "id": "drug-discovery-translation-4",
+          "title": "Biophysical Target Engagement: SPR Kinetics, Residence Time, and Mass-Transport Limits",
+          "reading": "modules/04-spr-kinetics-residence-time-mass-transport.md",
+          "worked_example": "A synthetic kinase binder (k_on = 4.00e5 M^-1 s^-1, k_off = 2.00e-3 s^-1, R_max = 40.0 RU, k_m = 2.00e8 RU/(M*s)) gives K_D = 5.00 nM, residence time tau = 500 s, k_obs = 0.0120 s^-1 at C = 25.0 nM, and negligible mass-transport ratio k_on*R_max/k_m = 0.080 << 1.",
+          "objectives": [
+            "drug-discovery-translation-4-objective-1",
+            "drug-discovery-translation-4-objective-2",
+            "drug-discovery-translation-4-objective-3"
+          ],
+          "question_ids": [
+            "drug-discovery-translation-4:spr-kd-nm",
+            "drug-discovery-translation-4:spr-kobs-rate",
+            "drug-discovery-translation-4:spr-transport-table",
+            "drug-discovery-translation-4:spr-kinetics-select",
+            "drug-discovery-translation-4:spr-kinetic-vs-eq-mismatch",
+            "drug-discovery-translation-4:spr-rebinding-fix"
+          ],
+          "card_ids": [
+            "drug-discovery-translation-4-card-1",
+            "drug-discovery-translation-4-card-2",
+            "drug-discovery-translation-4-card-3",
+            "drug-discovery-translation-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-module-5",
+      "title": "Isothermal Titration Calorimetry (ITC) and Enthalpy-Entropy Thermodynamics",
+      "source_ids": [
+        "drug-discovery-translation-ref-mit-ocw-20-320",
+        "drug-discovery-translation-ref-mit-ocw-20-320-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "drug-discovery-translation-5",
+          "title": "Isothermal Titration Calorimetry (ITC) and Enthalpy-Entropy Thermodynamics",
+          "reading": "modules/05-itc-thermodynamics-enthalpy-entropy.md",
+          "worked_example": "At T = 298.15 K (RT = 2.4790 kJ/mol), a bromodomain ligand (K_D = 200 nM, Delta_H_deg = -42.0 kJ/mol, M_0 = 20.0 uM, n = 1.00) gives Wiseman c = 100, Delta_G_deg = -38.24 kJ/mol, and -T*Delta_S_deg = +3.76 kJ/mol; a 0.50 nM analog with 200 uM competitor (K_D,B = 1.00 uM) shifts to K_D,app = 100.5 nM (c_app = 199).",
+          "objectives": [
+            "drug-discovery-translation-5-objective-1",
+            "drug-discovery-translation-5-objective-2",
+            "drug-discovery-translation-5-objective-3"
+          ],
+          "question_ids": [
+            "drug-discovery-translation-5:itc-gibbs-energy",
+            "drug-discovery-translation-5:itc-wiseman-c",
+            "drug-discovery-translation-5:itc-displacement-table",
+            "drug-discovery-translation-5:itc-thermodynamics-select",
+            "drug-discovery-translation-5:low-c-itc-regime",
+            "drug-discovery-translation-5:enthalpy-entropy-comp"
+          ],
+          "card_ids": [
+            "drug-discovery-translation-5-card-1",
+            "drug-discovery-translation-5-card-2",
+            "drug-discovery-translation-5-card-3",
+            "drug-discovery-translation-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-module-6",
+      "title": "Potency, Cheng-Prusoff Relationships, and Tight-Binding Morrison Kinetics",
+      "source_ids": [
+        "drug-discovery-translation-ref-nih-agm-enzyme-qc",
+        "drug-discovery-translation-ref-nih-agm-data"
+      ],
+      "lessons": [
+        {
+          "id": "drug-discovery-translation-6",
+          "title": "Potency, Cheng-Prusoff Relationships, and Tight-Binding Morrison Kinetics",
+          "reading": "modules/06-potency-cheng-prusoff-morrison-tight-binding.md",
+          "worked_example": "In a synthetic kinase assay ([E]_T = 40.0 nM, [S]/K_m = 4.00), free-ligand compound A (IC50 = 300 nM) yields competitive K_i = 60.0 nM, whereas tight-binding compound B (true K_i = 2.00 nM, K_i_app = 10.0 nM) yields Morrison IC50 = 10.0 + 40.0/2 = 30.0 nM; naive Cheng-Prusoff would err threefold (6.00 nM).",
+          "objectives": [
+            "drug-discovery-translation-6-objective-1",
+            "drug-discovery-translation-6-objective-2",
+            "drug-discovery-translation-6-objective-3"
+          ],
+          "question_ids": [
+            "drug-discovery-translation-6:cheng-prusoff-ki",
+            "drug-discovery-translation-6:morrison-ic50-floor",
+            "drug-discovery-translation-6:potency-schild-table",
+            "drug-discovery-translation-6:cheng-morrison-select",
+            "drug-discovery-translation-6:assay-enzyme-floor",
+            "drug-discovery-translation-6:active-site-titration"
+          ],
+          "card_ids": [
+            "drug-discovery-translation-6-card-1",
+            "drug-discovery-translation-6-card-2",
+            "drug-discovery-translation-6-card-3",
+            "drug-discovery-translation-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-module-7",
+      "title": "Multi-Parameter Optimization (MPO): Ligand Efficiency, Lipophilic Efficiency, and Desirability",
+      "source_ids": [
+        "drug-discovery-translation-ref-ebi-chembl",
+        "drug-discovery-translation-ref-nih-agm-sar"
+      ],
+      "lessons": [
+        {
+          "id": "drug-discovery-translation-7",
+          "title": "Multi-Parameter Optimization (MPO): Ligand Efficiency, Lipophilic Efficiency, and Desirability",
+          "reading": "modules/07-mpo-ligand-efficiency-lle-mmp.md",
+          "worked_example": "Analog M1 (K_i = 100 nM, N_heavy = 25, logD_74 = 2.00) achieves LE = 0.3819 kcal/(mol*HA) and LLE = 5.00, whereas M2 (K_i = 10.0 nM, N_heavy = 37, logD_74 = 4.60) drops to LE = 0.2949 and LLE = 3.40; equal-weight (0.90, 0.20, 0.60) yields additive MPO 0.567 vs. geometric MPO 0.476.",
+          "objectives": [
+            "drug-discovery-translation-7-objective-1",
+            "drug-discovery-translation-7-objective-2",
+            "drug-discovery-translation-7-objective-3"
+          ],
+          "question_ids": [
+            "drug-discovery-translation-7:ligand-efficiency-le",
+            "drug-discovery-translation-7:lipophilic-lle",
+            "drug-discovery-translation-7:mpo-mmp-table",
+            "drug-discovery-translation-7:mpo-efficiency-select",
+            "drug-discovery-translation-7:lipophilic-trap-diagnosis",
+            "drug-discovery-translation-7:lelp-penalty-direction"
+          ],
+          "card_ids": [
+            "drug-discovery-translation-7-card-1",
+            "drug-discovery-translation-7-card-2",
+            "drug-discovery-translation-7-card-3",
+            "drug-discovery-translation-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-module-8",
+      "title": "In-Vitro Permeability, Efflux Ratios, and Transwell Mass-Balance Closure",
+      "source_ids": [
+        "drug-discovery-translation-ref-nih-agm-root",
+        "drug-discovery-translation-ref-nih-agm-sar"
+      ],
+      "lessons": [
+        {
+          "id": "drug-discovery-translation-8",
+          "title": "In-Vitro Permeability, Efflux Ratios, and Transwell Mass-Balance Closure",
+          "reading": "modules/08-in-vitro-permeability-efflux-mass-balance.md",
+          "worked_example": "In a Caco-2 monolayer (A = 1.12 cm^2, C_0 = 10.0 uM, V_A = 0.500 mL, V_B = 1.50 mL), flux 0.07280 pmol/s yields P_app,A->B = 6.50e-6 cm/s; B->A of 19.5e-6 cm/s gives efflux ratio ER = 3.00, and endpoint concentrations (8.10 uM, 0.1747 uM) close mass-balance recovery at R_MB = 86.24%.",
+          "objectives": [
+            "drug-discovery-translation-8-objective-1",
+            "drug-discovery-translation-8-objective-2",
+            "drug-discovery-translation-8-objective-3"
+          ],
+          "question_ids": [
+            "drug-discovery-translation-8:caco2-papp-cms",
+            "drug-discovery-translation-8:transwell-mass-balance",
+            "drug-discovery-translation-8:efflux-uwl-table",
+            "drug-discovery-translation-8:permeability-select",
+            "drug-discovery-translation-8:sink-condition-violation",
+            "drug-discovery-translation-8:low-recovery-bias"
+          ],
+          "card_ids": [
+            "drug-discovery-translation-8-card-1",
+            "drug-discovery-translation-8-card-2",
+            "drug-discovery-translation-8-card-3",
+            "drug-discovery-translation-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-module-9",
+      "title": "In-Vitro Hepatocyte Intrinsic Clearance (CL_int) and Hepatic Extraction Models",
+      "source_ids": [
+        "drug-discovery-translation-ref-nih-agm-root",
+        "drug-discovery-translation-ref-ebi-chembl"
+      ],
+      "lessons": [
+        {
+          "id": "drug-discovery-translation-9",
+          "title": "In-Vitro Hepatocyte Intrinsic Clearance (CL_int) and Hepatic Extraction Models",
+          "reading": "modules/09-hepatocyte-clearance-clint-well-stirred.md",
+          "worked_example": "A neutral lead (k_dep = 0.0250 min^-1, C_cell = 1.00e6 cells/mL, f_u,inc = 0.50) has t_1/2 = 27.73 min and CL_int,u = 50.0 uL/(min*10^6 cells); scaled to 2.40e9 cells (120 mL/min) with f_u,b = 0.200 and Q_H = 16.0 mL/min, extraction ratios are E_H,WS = 0.600 and E_H,PT = 0.7769.",
+          "objectives": [
+            "drug-discovery-translation-9-objective-1",
+            "drug-discovery-translation-9-objective-2",
+            "drug-discovery-translation-9-objective-3"
+          ],
+          "question_ids": [
+            "drug-discovery-translation-9:hepatocyte-cl-int-u",
+            "drug-discovery-translation-9:depletion-half-life",
+            "drug-discovery-translation-9:perfusion-extraction-table",
+            "drug-discovery-translation-9:clearance-select",
+            "drug-discovery-translation-9:km-saturation-bias",
+            "drug-discovery-translation-9:fu-inc-purpose"
+          ],
+          "card_ids": [
+            "drug-discovery-translation-9-card-1",
+            "drug-discovery-translation-9-card-2",
+            "drug-discovery-translation-9-card-3",
+            "drug-discovery-translation-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-module-10",
+      "title": "Mechanistic Target Occupancy, Non-Specific Binding, and Kinetic Decoupling",
+      "source_ids": [
+        "drug-discovery-translation-ref-mit-ocw-20-320",
+        "drug-discovery-translation-ref-nih-agm-viability"
+      ],
+      "lessons": [
+        {
+          "id": "drug-discovery-translation-10",
+          "title": "Mechanistic Target Occupancy, Non-Specific Binding, and Kinetic Decoupling",
+          "reading": "modules/10-target-occupancy-nonspecific-binding-coupling.md",
+          "worked_example": "A ligand (K_D = 4.00 nM, k_off = 1.00e-3 s^-1) at free C_u = 16.0 nM gives occupancy theta = 0.800 (requiring C_total = 200 nM when f_u,assay = 0.080); post-washout with target turnover k_deg = 2.50e-4 s^-1 yields k_eff = 1.25e-3 s^-1 and theta(1000 s) = 0.2292.",
+          "objectives": [
+            "drug-discovery-translation-10-objective-1",
+            "drug-discovery-translation-10-objective-2",
+            "drug-discovery-translation-10-objective-3"
+          ],
+          "question_ids": [
+            "drug-discovery-translation-10:equilibrium-occupancy",
+            "drug-discovery-translation-10:serum-shifted-total",
+            "drug-discovery-translation-10:occupancy-kinetics-table",
+            "drug-discovery-translation-10:occupancy-select",
+            "drug-discovery-translation-10:serum-shift-interpretation",
+            "drug-discovery-translation-10:turnover-caps-residence"
+          ],
+          "card_ids": [
+            "drug-discovery-translation-10-card-1",
+            "drug-discovery-translation-10-card-2",
+            "drug-discovery-translation-10-card-3",
+            "drug-discovery-translation-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-module-11",
+      "title": "Biomarker Analytical Validation and Surrogate-Correlation Pitfalls",
+      "source_ids": [
+        "drug-discovery-translation-ref-nih-agm-root",
+        "drug-discovery-translation-ref-mit-ocw-18-650-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "drug-discovery-translation-11",
+          "title": "Biomarker Analytical Validation and Surrogate-Correlation Pitfalls",
+          "reading": "modules/11-biomarker-analytical-validation-surrogates.md",
+          "worked_example": "An ELISA QC (mean = 40.0 ng/mL, sigma_w = 2.40 ng/mL, sigma_b = 3.20 ng/mL) gives CV_intra = 6.00% and CV_tot = 10.0%, with 90.0% spike recovery; in causal mediation (a = -15.0, b = -0.60, c' = -12.0), indirect gain a*b = +9.00 is overwhelmed by direct toxicity c', yielding net tau = -3.00.",
+          "objectives": [
+            "drug-discovery-translation-11-objective-1",
+            "drug-discovery-translation-11-objective-2",
+            "drug-discovery-translation-11-objective-3"
+          ],
+          "question_ids": [
+            "drug-discovery-translation-11:biomarker-total-cv",
+            "drug-discovery-translation-11:spike-recovery",
+            "drug-discovery-translation-11:surrogate-mediation-table",
+            "drug-discovery-translation-11:biomarker-select",
+            "drug-discovery-translation-11:parallelism-failure",
+            "drug-discovery-translation-11:lloq-acceptance-rule"
+          ],
+          "card_ids": [
+            "drug-discovery-translation-11-card-1",
+            "drug-discovery-translation-11-card-2",
+            "drug-discovery-translation-11-card-3",
+            "drug-discovery-translation-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-module-12",
+      "title": "Preclinical Experimental Units, Pseudoreplication, and Winner's Curse Attrition",
+      "source_ids": [
+        "drug-discovery-translation-ref-mit-ocw-18-650-syllabus",
+        "drug-discovery-translation-ref-nih-agm-data"
+      ],
+      "lessons": [
+        {
+          "id": "drug-discovery-translation-12",
+          "title": "Preclinical Experimental Units, Pseudoreplication, and Winner's Curse Attrition",
+          "reading": "modules/12-experimental-units-pseudoreplication-winners-curse.md",
+          "worked_example": "A nested assay (N = 4 biological batches, m = 6 technical wells/batch, sigma_b = 8.0, sigma_w = 6.0) yields ICC = 0.640, DEFF = 4.20, N_eff = 5.714, and SE_true = 4.183 (vs. naive 2.041); selecting hits with delta_hat > 10.0 when true delta = 10.0 and SE = 5.00 inflates mean selected effect by +39.9% (13.99).",
+          "objectives": [
+            "drug-discovery-translation-12-objective-1",
+            "drug-discovery-translation-12-objective-2",
+            "drug-discovery-translation-12-objective-3"
+          ],
+          "question_ids": [
+            "drug-discovery-translation-12:cluster-icc",
+            "drug-discovery-translation-12:true-cluster-se",
+            "drug-discovery-translation-12:cluster-winners-table",
+            "drug-discovery-translation-12:design-rigor-select",
+            "drug-discovery-translation-12:power-halving-effect",
+            "drug-discovery-translation-12:experimental-unit-id"
+          ],
+          "card_ids": [
+            "drug-discovery-translation-12-card-1",
+            "drug-discovery-translation-12-card-2",
+            "drug-discovery-translation-12-card-3",
+            "drug-discovery-translation-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-module-13",
+      "title": "Virtual Lab: Synthetic HTS, SPR Kinetics, and Hepatocyte CL_int Trace Reconciliation",
+      "source_ids": [
+        "drug-discovery-translation-ref-nih-agm-data",
+        "drug-discovery-translation-ref-nih-agm-sar"
+      ],
+      "lessons": [
+        {
+          "id": "drug-discovery-translation-13",
+          "title": "Virtual Lab: Synthetic HTS, SPR Kinetics, and Hepatocyte CL_int Trace Reconciliation",
+          "reading": "labs/assay-trace-reconciliation-lab.md",
+          "worked_example": "In discovery-assay-traces.csv, DD01 yields Z' = 0.7000, SPR K_D = (1.25e-2 / 2.50e5)*1e9 = 50.00 nM (tau = 80.0 s), and CL_int,u = (0.0160*1000)/(1.00*0.80) = 20.00 uL/(min*10^6 cells); DD04 flags spr-kd-mismatch (10.00 vs 42.00 nM) and DD05 preserves a blank unrecorded hepatocyte channel.",
+          "objectives": [
+            "drug-discovery-translation-13-objective-1",
+            "drug-discovery-translation-13-objective-2",
+            "drug-discovery-translation-13-objective-3"
+          ],
+          "question_ids": [
+            "drug-discovery-translation-13:dd02-z-prime",
+            "drug-discovery-translation-13:dd03-cl-int-u",
+            "drug-discovery-translation-13:lab-reconciliation",
+            "drug-discovery-translation-13:lab-provenance-select",
+            "drug-discovery-translation-13:dd05-missing-rule",
+            "drug-discovery-translation-13:dd03-z-gate"
+          ],
+          "card_ids": [
+            "drug-discovery-translation-13-card-1",
+            "drug-discovery-translation-13-card-2",
+            "drug-discovery-translation-13-card-3",
+            "drug-discovery-translation-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-module-14",
+      "title": "Coupled Preclinical Potency, Permeability, Clearance, and Selectivity Trade-Offs",
+      "source_ids": [
+        "drug-discovery-translation-ref-nih-agm-sar",
+        "drug-discovery-translation-ref-ebi-chembl"
+      ],
+      "lessons": [
+        {
+          "id": "drug-discovery-translation-14",
+          "title": "Coupled Preclinical Potency, Permeability, Clearance, and Selectivity Trade-Offs",
+          "reading": "modules/13-coupled-preclinical-lead-tradeoffs.md",
+          "worked_example": "A baseline lead ([S]/K_m = 3.00, IC50 = 120 nM -> K_i = 30.0 nM, logD_74 = 2.60 -> LLE = 4.9229, ER = 1.80, CL_int,u = 32.0) edited hydrophobically (IC50 = 60 nM, logD_74 = 3.60, f_u,inc = 0.40) degrades LLE to 4.2239 (< 4.50) and spikes CL_int,u to 60.0 (> 40.0).",
+          "objectives": [
+            "drug-discovery-translation-14-objective-1",
+            "drug-discovery-translation-14-objective-2",
+            "drug-discovery-translation-14-objective-3"
+          ],
+          "question_ids": [
+            "drug-discovery-translation-14:coupled-ki-nm",
+            "drug-discovery-translation-14:coupled-cl-int",
+            "drug-discovery-translation-14:coupled-constraints-table",
+            "drug-discovery-translation-14:tradeoffs-select",
+            "drug-discovery-translation-14:efflux-coupled-drop",
+            "drug-discovery-translation-14:metabolic-softspot-lever"
+          ],
+          "card_ids": [
+            "drug-discovery-translation-14-card-1",
+            "drug-discovery-translation-14-card-2",
+            "drug-discovery-translation-14-card-3",
+            "drug-discovery-translation-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-module-15",
+      "title": "Preclinical Discovery-Triage Multi-Constraint Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "drug-discovery-translation-ref-nih-agm-root",
+        "drug-discovery-translation-ref-nih-agm-sar"
+      ],
+      "lessons": [
+        {
+          "id": "drug-discovery-translation-project-guide",
+          "title": "Preclinical Discovery-Triage Multi-Constraint Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/discovery-triage-audit-project-guide.md",
+          "worked_example": "Separate worked candidate X_LEAD clears all six synthetic thresholds independently of R_LEAD_* and P_D1..P_D4: Z' = 0.7000 (>= 0.500), K_i = 20.00 nM (<= 50.0 nM), LLE = 5.1990 (>= 4.50), P_app,A->B = 8.50e-6 cm/s (>= 5.00e-6), ER = 1.60 (<= 2.50), and CL_int,u = 30.00 (<= 40.0).",
+          "objectives": [
+            "drug-discovery-translation-project-guide-objective-1",
+            "drug-discovery-translation-project-guide-objective-2",
+            "drug-discovery-translation-project-guide-objective-3"
+          ],
+          "question_ids": [
+            "drug-discovery-translation-project-guide:rehearsal-r1-ki",
+            "drug-discovery-translation-project-guide:rehearsal-r1-clint",
+            "drug-discovery-translation-project-guide:rehearsal-full-reconcile",
+            "drug-discovery-translation-project-guide:rehearsal-assumptions",
+            "drug-discovery-translation-project-guide:rehearsal-r2-lle",
+            "drug-discovery-translation-project-guide:project-scope-boundary"
+          ],
+          "card_ids": [
+            "drug-discovery-translation-project-guide-card-1",
+            "drug-discovery-translation-project-guide-card-2",
+            "drug-discovery-translation-project-guide-card-3",
+            "drug-discovery-translation-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-module-16",
+      "title": "Cumulative Quantitative Synthesis: Coupled Assay Conservation and QSP Limits",
+      "source_ids": [
+        "drug-discovery-translation-ref-mit-ocw-20-320-syllabus",
+        "drug-discovery-translation-ref-nih-agm-root"
+      ],
+      "lessons": [
+        {
+          "id": "drug-discovery-translation-15",
+          "title": "Cumulative Quantitative Synthesis: Coupled Assay Conservation and QSP Limits",
+          "reading": "modules/14-cumulative-quantitative-synthesis.md",
+          "worked_example": "Chaining Morrison IC50 = 45.0 nM ([E]_T = 10.0 nM, [S]/K_m = 4.00) yields K_i = 8.00 nM, LLE = 5.6969 at logD_74 = 2.40, ER = 1.50, CL_int,u = 30.0 (E_H,WS = 0.3333 at Q_H = 18.0 mL/min), and cellular occupancy theta = 0.800 at C_total = 128 nM (f_u,assay = 0.250).",
+          "objectives": [
+            "drug-discovery-translation-15-objective-1",
+            "drug-discovery-translation-15-objective-2",
+            "drug-discovery-translation-15-objective-3"
+          ],
+          "question_ids": [
+            "drug-discovery-translation-15:synth-morrison-ki",
+            "drug-discovery-translation-15:synth-cl-int",
+            "drug-discovery-translation-15:synth-audit-table",
+            "drug-discovery-translation-15:synth-limits-select",
+            "drug-discovery-translation-15:dimensional-check-papp",
+            "drug-discovery-translation-15:coupled-uncertainty-floor"
+          ],
+          "card_ids": [
+            "drug-discovery-translation-15-card-1",
+            "drug-discovery-translation-15-card-2",
+            "drug-discovery-translation-15-card-3",
+            "drug-discovery-translation-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drug-discovery-translation-module-17",
+      "title": "Case Analysis: QSP Model Identifiability, Assay Degeneracies, and Orthogonal Probes",
+      "source_ids": [
+        "drug-discovery-translation-ref-mit-ocw-20-320",
+        "drug-discovery-translation-ref-mit-ocw-20-320-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "drug-discovery-translation-16",
+          "title": "Case Analysis: QSP Model Identifiability, Assay Degeneracies, and Orthogonal Probes",
+          "reading": "modules/15-qsp-identifiability-case-analysis.md",
+          "worked_example": "Models M1 (k_on = 2.00e5, k_off = 4.00e-3) and M2 (k_on = 1.00e6, k_off = 2.00e-2) share identical K_D = 20.0 nM and equilibrium occupancy, yet diverge fivefold in SPR k_obs at 50 nM (0.0140 vs 0.0700 s^-1); likewise, equilibrium dialysis separates f_u,inc = 0.80 vs 0.20 behind identical k_dep = 0.020 min^-1.",
+          "objectives": [
+            "drug-discovery-translation-16-objective-1",
+            "drug-discovery-translation-16-objective-2",
+            "drug-discovery-translation-16-objective-3"
+          ],
+          "question_ids": [
+            "drug-discovery-translation-16:discrim-m1-kobs",
+            "drug-discovery-translation-16:discrim-delta-kobs",
+            "drug-discovery-translation-16:model-identifiability-table",
+            "drug-discovery-translation-16:identifiability-select",
+            "drug-discovery-translation-16:enzyme-substrate-degeneracy",
+            "drug-discovery-translation-16:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "drug-discovery-translation-16-card-1",
+            "drug-discovery-translation-16-card-2",
+            "drug-discovery-translation-16-card-3",
+            "drug-discovery-translation-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "drug-discovery-translation-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Target Perturbation, Functional Genetic Screens, and Multiple-Testing Control practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "drug-discovery-translation-1-objective-1",
+        "drug-discovery-translation-1-objective-2",
+        "drug-discovery-translation-1-objective-3",
+        "drug-discovery-translation-outcome-1"
+      ],
+      "question_ids": [
+        "drug-discovery-translation-1:crispr-lfc",
+        "drug-discovery-translation-1:bayesian-ppv",
+        "drug-discovery-translation-1:screen-fdr-table",
+        "drug-discovery-translation-1:target-screen-select",
+        "drug-discovery-translation-1:rescue-validation-logic",
+        "drug-discovery-translation-1:paired-vs-unpaired-ssmd"
+      ],
+      "points": 9
+    },
+    {
+      "id": "drug-discovery-translation-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "High-Throughput Screening (HTS) Assay Quality: Z'-Factor, SSMD, and Plate Normalization practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "drug-discovery-translation-2-objective-1",
+        "drug-discovery-translation-2-objective-2",
+        "drug-discovery-translation-2-objective-3",
+        "drug-discovery-translation-outcome-2"
+      ],
+      "question_ids": [
+        "drug-discovery-translation-2:hts-z-prime",
+        "drug-discovery-translation-2:plate-percent-activity",
+        "drug-discovery-translation-2:hts-metrics-table",
+        "drug-discovery-translation-2:hts-qc-select",
+        "drug-discovery-translation-2:z-vs-zprime-drop",
+        "drug-discovery-translation-2:bscore-assumption-fail"
+      ],
+      "points": 10
+    },
+    {
+      "id": "drug-discovery-translation-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Hit Triage, PAINS, Colloidal Aggregation, and Orthogonal Counter-Screens practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "drug-discovery-translation-3-objective-1",
+        "drug-discovery-translation-3-objective-2",
+        "drug-discovery-translation-3-objective-3",
+        "drug-discovery-translation-outcome-2"
+      ],
+      "question_ids": [
+        "drug-discovery-translation-3:hill-slope-ratio",
+        "drug-discovery-translation-3:triage-funnel-purity",
+        "drug-discovery-translation-3:aggregation-counterscreen-table",
+        "drug-discovery-translation-3:pains-aggregation-select",
+        "drug-discovery-translation-3:hill-1-span",
+        "drug-discovery-translation-3:inner-filter-artifact"
+      ],
+      "points": 10
+    },
+    {
+      "id": "drug-discovery-translation-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Biophysical Target Engagement: SPR Kinetics, Residence Time, and Mass-Transport Limits practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "drug-discovery-translation-4-objective-1",
+        "drug-discovery-translation-4-objective-2",
+        "drug-discovery-translation-4-objective-3",
+        "drug-discovery-translation-outcome-3"
+      ],
+      "question_ids": [
+        "drug-discovery-translation-4:spr-kd-nm",
+        "drug-discovery-translation-4:spr-kobs-rate",
+        "drug-discovery-translation-4:spr-transport-table",
+        "drug-discovery-translation-4:spr-kinetics-select",
+        "drug-discovery-translation-4:spr-kinetic-vs-eq-mismatch",
+        "drug-discovery-translation-4:spr-rebinding-fix"
+      ],
+      "points": 10
+    },
+    {
+      "id": "drug-discovery-translation-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Isothermal Titration Calorimetry (ITC) and Enthalpy-Entropy Thermodynamics practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "drug-discovery-translation-5-objective-1",
+        "drug-discovery-translation-5-objective-2",
+        "drug-discovery-translation-5-objective-3",
+        "drug-discovery-translation-outcome-3"
+      ],
+      "question_ids": [
+        "drug-discovery-translation-5:itc-gibbs-energy",
+        "drug-discovery-translation-5:itc-wiseman-c",
+        "drug-discovery-translation-5:itc-displacement-table",
+        "drug-discovery-translation-5:itc-thermodynamics-select",
+        "drug-discovery-translation-5:low-c-itc-regime",
+        "drug-discovery-translation-5:enthalpy-entropy-comp"
+      ],
+      "points": 10
+    },
+    {
+      "id": "drug-discovery-translation-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Potency, Cheng-Prusoff Relationships, and Tight-Binding Morrison Kinetics practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "drug-discovery-translation-6-objective-1",
+        "drug-discovery-translation-6-objective-2",
+        "drug-discovery-translation-6-objective-3",
+        "drug-discovery-translation-outcome-3"
+      ],
+      "question_ids": [
+        "drug-discovery-translation-6:cheng-prusoff-ki",
+        "drug-discovery-translation-6:morrison-ic50-floor",
+        "drug-discovery-translation-6:potency-schild-table",
+        "drug-discovery-translation-6:cheng-morrison-select",
+        "drug-discovery-translation-6:assay-enzyme-floor",
+        "drug-discovery-translation-6:active-site-titration"
+      ],
+      "points": 10
+    },
+    {
+      "id": "drug-discovery-translation-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Multi-Parameter Optimization (MPO): Ligand Efficiency, Lipophilic Efficiency, and Desirability practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "drug-discovery-translation-7-objective-1",
+        "drug-discovery-translation-7-objective-2",
+        "drug-discovery-translation-7-objective-3",
+        "drug-discovery-translation-outcome-3"
+      ],
+      "question_ids": [
+        "drug-discovery-translation-7:ligand-efficiency-le",
+        "drug-discovery-translation-7:lipophilic-lle",
+        "drug-discovery-translation-7:mpo-mmp-table",
+        "drug-discovery-translation-7:mpo-efficiency-select",
+        "drug-discovery-translation-7:lipophilic-trap-diagnosis",
+        "drug-discovery-translation-7:lelp-penalty-direction"
+      ],
+      "points": 10
+    },
+    {
+      "id": "drug-discovery-translation-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "In-Vitro Permeability, Efflux Ratios, and Transwell Mass-Balance Closure practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "drug-discovery-translation-8-objective-1",
+        "drug-discovery-translation-8-objective-2",
+        "drug-discovery-translation-8-objective-3",
+        "drug-discovery-translation-outcome-4"
+      ],
+      "question_ids": [
+        "drug-discovery-translation-8:caco2-papp-cms",
+        "drug-discovery-translation-8:transwell-mass-balance",
+        "drug-discovery-translation-8:efflux-uwl-table",
+        "drug-discovery-translation-8:permeability-select",
+        "drug-discovery-translation-8:sink-condition-violation",
+        "drug-discovery-translation-8:low-recovery-bias"
+      ],
+      "points": 9
+    },
+    {
+      "id": "drug-discovery-translation-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "In-Vitro Hepatocyte Intrinsic Clearance (CL_int) and Hepatic Extraction Models practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "drug-discovery-translation-9-objective-1",
+        "drug-discovery-translation-9-objective-2",
+        "drug-discovery-translation-9-objective-3",
+        "drug-discovery-translation-outcome-4"
+      ],
+      "question_ids": [
+        "drug-discovery-translation-9:hepatocyte-cl-int-u",
+        "drug-discovery-translation-9:depletion-half-life",
+        "drug-discovery-translation-9:perfusion-extraction-table",
+        "drug-discovery-translation-9:clearance-select",
+        "drug-discovery-translation-9:km-saturation-bias",
+        "drug-discovery-translation-9:fu-inc-purpose"
+      ],
+      "points": 10
+    },
+    {
+      "id": "drug-discovery-translation-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Mechanistic Target Occupancy, Non-Specific Binding, and Kinetic Decoupling practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "drug-discovery-translation-10-objective-1",
+        "drug-discovery-translation-10-objective-2",
+        "drug-discovery-translation-10-objective-3",
+        "drug-discovery-translation-outcome-4"
+      ],
+      "question_ids": [
+        "drug-discovery-translation-10:equilibrium-occupancy",
+        "drug-discovery-translation-10:serum-shifted-total",
+        "drug-discovery-translation-10:occupancy-kinetics-table",
+        "drug-discovery-translation-10:occupancy-select",
+        "drug-discovery-translation-10:serum-shift-interpretation",
+        "drug-discovery-translation-10:turnover-caps-residence"
+      ],
+      "points": 10
+    },
+    {
+      "id": "drug-discovery-translation-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Biomarker Analytical Validation and Surrogate-Correlation Pitfalls practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "drug-discovery-translation-11-objective-1",
+        "drug-discovery-translation-11-objective-2",
+        "drug-discovery-translation-11-objective-3",
+        "drug-discovery-translation-outcome-5"
+      ],
+      "question_ids": [
+        "drug-discovery-translation-11:biomarker-total-cv",
+        "drug-discovery-translation-11:spike-recovery",
+        "drug-discovery-translation-11:surrogate-mediation-table",
+        "drug-discovery-translation-11:biomarker-select",
+        "drug-discovery-translation-11:parallelism-failure",
+        "drug-discovery-translation-11:lloq-acceptance-rule"
+      ],
+      "points": 10
+    },
+    {
+      "id": "drug-discovery-translation-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Preclinical Experimental Units, Pseudoreplication, and Winner's Curse Attrition practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "drug-discovery-translation-12-objective-1",
+        "drug-discovery-translation-12-objective-2",
+        "drug-discovery-translation-12-objective-3",
+        "drug-discovery-translation-outcome-5"
+      ],
+      "question_ids": [
+        "drug-discovery-translation-12:cluster-icc",
+        "drug-discovery-translation-12:true-cluster-se",
+        "drug-discovery-translation-12:cluster-winners-table",
+        "drug-discovery-translation-12:design-rigor-select",
+        "drug-discovery-translation-12:power-halving-effect",
+        "drug-discovery-translation-12:experimental-unit-id"
+      ],
+      "points": 10
+    },
+    {
+      "id": "drug-discovery-translation-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic HTS, SPR kinetics, and hepatocyte clearance reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "drug-discovery-translation-13-objective-1",
+        "drug-discovery-translation-13-objective-2",
+        "drug-discovery-translation-13-objective-3",
+        "drug-discovery-translation-outcome-5"
+      ],
+      "question_ids": [
+        "drug-discovery-translation-13:dd02-z-prime",
+        "drug-discovery-translation-13:dd03-cl-int-u",
+        "drug-discovery-translation-13:lab-reconciliation",
+        "drug-discovery-translation-13:lab-provenance-select",
+        "drug-discovery-translation-13:dd05-missing-rule",
+        "drug-discovery-translation-13:dd03-z-gate"
+      ],
+      "points": 11
+    },
+    {
+      "id": "drug-discovery-translation-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coupled Preclinical Potency, Permeability, Clearance, and Selectivity Trade-Offs practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "drug-discovery-translation-14-objective-1",
+        "drug-discovery-translation-14-objective-2",
+        "drug-discovery-translation-14-objective-3",
+        "drug-discovery-translation-outcome-6"
+      ],
+      "question_ids": [
+        "drug-discovery-translation-14:coupled-ki-nm",
+        "drug-discovery-translation-14:coupled-cl-int",
+        "drug-discovery-translation-14:coupled-constraints-table",
+        "drug-discovery-translation-14:tradeoffs-select",
+        "drug-discovery-translation-14:efflux-coupled-drop",
+        "drug-discovery-translation-14:metabolic-softspot-lever"
+      ],
+      "points": 10
+    },
+    {
+      "id": "drug-discovery-translation-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Preclinical discovery-triage project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "drug-discovery-translation-project-guide-objective-1",
+        "drug-discovery-translation-project-guide-objective-2",
+        "drug-discovery-translation-project-guide-objective-3",
+        "drug-discovery-translation-outcome-6"
+      ],
+      "question_ids": [
+        "drug-discovery-translation-project-guide:rehearsal-r1-ki",
+        "drug-discovery-translation-project-guide:rehearsal-r1-clint",
+        "drug-discovery-translation-project-guide:rehearsal-full-reconcile",
+        "drug-discovery-translation-project-guide:rehearsal-assumptions",
+        "drug-discovery-translation-project-guide:rehearsal-r2-lle",
+        "drug-discovery-translation-project-guide:project-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "drug-discovery-translation-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: Coupled Assay Conservation and QSP Limits practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "drug-discovery-translation-15-objective-1",
+        "drug-discovery-translation-15-objective-2",
+        "drug-discovery-translation-15-objective-3",
+        "drug-discovery-translation-outcome-6"
+      ],
+      "question_ids": [
+        "drug-discovery-translation-15:synth-morrison-ki",
+        "drug-discovery-translation-15:synth-cl-int",
+        "drug-discovery-translation-15:synth-audit-table",
+        "drug-discovery-translation-15:synth-limits-select",
+        "drug-discovery-translation-15:dimensional-check-papp",
+        "drug-discovery-translation-15:coupled-uncertainty-floor"
+      ],
+      "points": 10
+    },
+    {
+      "id": "drug-discovery-translation-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: QSP Model Identifiability, Assay Degeneracies, and Orthogonal Probes practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "drug-discovery-translation-16-objective-1",
+        "drug-discovery-translation-16-objective-2",
+        "drug-discovery-translation-16-objective-3",
+        "drug-discovery-translation-outcome-6"
+      ],
+      "question_ids": [
+        "drug-discovery-translation-16:discrim-m1-kobs",
+        "drug-discovery-translation-16:discrim-delta-kobs",
+        "drug-discovery-translation-16:model-identifiability-table",
+        "drug-discovery-translation-16:identifiability-select",
+        "drug-discovery-translation-16:enzyme-substrate-degeneracy",
+        "drug-discovery-translation-16:scope-exclusion-check"
+      ],
+      "points": 10
+    },
+    {
+      "id": "drug-discovery-translation-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Preclinical discovery-triage audit project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "drug-discovery-translation-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Drug discovery integrative QSP model-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/discovery-assay-traces.csv",
+    "assignments/discovery-triage-rehearsal.csv",
+    "assessment-specs/discovery-triage-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-15",
+      "summary": "Initial AI-assisted original Drug Discovery and Translational Science course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV assay-trace virtual lab, optional preclinical discovery-triage project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All assay windows, SPR rate constants, calorimetric heats, permeability fluxes, hepatocyte depletion slopes, and candidate parameters are synthetic teaching models rather than empirical laboratory measurements.",
+    "Human clinical trial design or execution (Phase I-III), FDA/EMA regulatory approval pathways (IND, NDA, BLA), drug distribution or commercialization, and theoretical or practical in-vivo regimen calculations are strictly out of scope.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "Human clinical trial design, protocol execution, enrollment, and Phase I-III clinical efficacy analysis.",
+    "FDA, EMA, or international regulatory submission and approval pathways (IND, NDA, BLA, GMP release certification).",
+    "Commercial drug distribution, supply-chain logistics, pricing, and post-marketing pharmacovigilance.",
+    "Theoretical or practical human/patient dosing calculations, clinical pharmacokinetics, and therapeutic regimen selection.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}
