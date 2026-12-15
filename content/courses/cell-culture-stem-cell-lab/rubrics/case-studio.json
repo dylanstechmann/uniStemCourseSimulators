@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "cell-culture-stem-cell-lab",
+  "cases": [
+    {
+      "id": "cell-culture-stem-cell-lab:case",
+      "prompt": "A synthetic culture achieves 8.0-fold expansion (3.00 PDL) at t = 72.0 h and single-rate cryo recovery R_thaw = 0.8353 at B = 1.20 C/min. Explain why neither single-point match uniquely identifies (t_d, t_lag) or (alpha, beta), propose two orthogonal experimental perturbations that break these degeneracies, and keep conclusions bounded away from wet-lab authorization, biologics manufacturing release, or clinical dosing claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-16-objective-1",
+        "cell-culture-stem-cell-lab-16-objective-2",
+        "cell-culture-stem-cell-lab-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "cell-culture-stem-cell-lab-case-criterion-1",
+          "criterion": "Explains that Delta_PDL = (t_f - t_lag)/t_d at fixed t_f constrains only a line in (t_d, t_lag) and requires intermediate exponential time-series sampling to separate slope from lag.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "cell-culture-stem-cell-lab-case-criterion-2",
+          "criterion": "Explains that R_thaw(B_0) = exp(-alpha/B_0 - beta*B_0) constrains only alpha/B_0 + beta*B_0 at one rate and requires multi-rate cooling probes spanning below and above B*.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "cell-culture-stem-cell-lab-case-criterion-3",
+          "criterion": "Explicitly bounds interpretation to synthetic mathematical identifiability without wet-lab certification, regulatory release, or clinical cell-therapy claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "cell-culture-stem-cell-lab:project-m1-growth-buffering",
+      "prompt": "Coupled hPSC lab-QC project milestone 1 (suggested week 13). Compute lag-free doubling time t_d and Henderson-Hasselbalch pH for candidates P_C1, P_C2, P_C3, and P_C4 in assessment-specs/hpsc-qc-candidates.csv and check 16.0 <= t_d <= 28.0 h and 7.20 <= pH <= 7.45 (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed t_d = elapsed_h / log2(N_f / N_0) and pH = 6.10 + log10([HCO3-] / (30.0 * p_CO2)) independently for P_C1..P_C4.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified that P_C1, P_C2, and P_C4 pass both windows while P_C3 fails both (t_d = 35.0 h > 28.0 h; pH = 7.577 > 7.45).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I documented the zero-lag (t_lag = 0) and constant-K_H idealizations.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "cell-culture-stem-cell-lab:project-m2-oxygen-diffusion",
+      "prompt": "Coupled hPSC lab-QC project milestone 2 (suggested week 13). Compute spherical normoxic radius limit R_max and ratio rho_O2 = R_agg / R_max for P_C1..P_C4 and check rho_O2 <= 1.00 (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I converted cm to um consistently via R_max = 10^4 * sqrt(6 * D_O2 * C_0 / q_O2) for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I flagged both P_C2 (rho_O2 = 1.338 > 1.00) and P_C3 (rho_O2 = 1.546 > 1.00) as exceeding normoxic limits while P_C1 and P_C4 stay below 1.00.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted that zero-order consumption ignores Michaelis-Menten oxygen kinetics at very low core concentrations.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "cell-culture-stem-cell-lab:project-m3-identity-mycoplasma",
+      "prompt": "Coupled hPSC lab-QC project milestone 3 (suggested week 13). Compute post-negative mycoplasma residual risk P_res = 1 - NPV and Tanabe STR score S_Tanabe for P_C1..P_C4, checking P_res <= 5.00e-3 and S_Tanabe >= 0.85 (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I evaluated Bayes' formula P_res = (1 - Se)*pi / ((1 - Se)*pi + Sp*(1 - pi)) with Se = 0.960 and Sp = 0.990 accurately.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified P_C3 as failing both P_res (8.79e-3 > 5.00e-3) and STR authentication (S_Tanabe = 0.615 < 0.85) while P_C1, P_C2, and P_C4 pass.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that STR matching verifies reference identity only and does not replace genomic karyotype or sterility assays.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "cell-culture-stem-cell-lab:project-m4-cryo-selection",
+      "prompt": "Coupled hPSC lab-QC project milestone 4 (suggested week 14). Compute cryo recovery R_thaw = exp(-alpha/B - beta*B) and optimal rate B* = sqrt(alpha/beta) for P_C1..P_C4, apply all five screening thresholds jointly, and name every passing candidate and rejection cause (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I verified my equations on rehearsal candidates R_QC_1 and R_QC_2 before evaluating P_C1..P_C4.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_C1 and P_C4 as passing all five checks, P_C2 as failing only rho_O2 (1.338 > 1.00), and P_C3 as failing all five checks (R_thaw = 0.562 < 0.70).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I computed optimal rate B* and showed that P_C3 remains below 0.70 even near its peak (max ~ 0.664) unless formulation injury parameters decrease.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "cell-culture-stem-cell-lab:project-m5-limits-scope",
+      "prompt": "Coupled hPSC lab-QC project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an orthogonal analytical check for each, and separate algebraic screening from wet-lab recipes, clinical translation, or regulatory release (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., t_lag = 0, uniform q_O2, uncoupled pH/growth, inhibitor-free PCR, empirical cryo envelope).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational analytical checks (e.g., mid-interval growth sampling, two-pressure CO2 perturbation, multi-rate cooling curves).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly excluded wet-lab protocol recipes, therapeutic translation studies, regulatory CBER/biologics licensing, commercial distribution, and therapeutic dosing.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}
