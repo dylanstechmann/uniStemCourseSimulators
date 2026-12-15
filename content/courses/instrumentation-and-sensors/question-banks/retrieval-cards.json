@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "instrumentation-and-sensors",
+  "cards": [
+    {
+      "id": "instrumentation-and-sensors-1-card-1",
+      "lesson_id": "instrumentation-and-sensors-1",
+      "front": "Static nonlinearity (% FSS)",
+      "back": "delta_NL = 100% * max|y_i - y_line(x_i)| / |y(x_max) - y(x_min)|.",
+      "objective_ids": [
+        "instrumentation-and-sensors-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-1-card-2",
+      "lesson_id": "instrumentation-and-sensors-1",
+      "front": "GUM Type A vs. Type B uncertainty",
+      "back": "Type A: u_A = s/sqrt(n) from replicates. Type B rectangular [-a, +a]: u_B = a/sqrt(3).",
+      "objective_ids": [
+        "instrumentation-and-sensors-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-1-card-3",
+      "lesson_id": "instrumentation-and-sensors-1",
+      "front": "Power-law uncertainty propagation",
+      "back": "For y = C*x1^p*x2^q, u_c(y)/|y| = sqrt((p*u1/x1)^2 + (q*u2/x2)^2) when uncorrelated.",
+      "objective_ids": [
+        "instrumentation-and-sensors-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-1-card-4",
+      "lesson_id": "instrumentation-and-sensors-1",
+      "front": "Correlated inputs in sums vs. differences",
+      "back": "Positive correlation r_ij > 0 increases u_c(x1 + x2) and decreases u_c(x1 - x2).",
+      "objective_ids": [
+        "instrumentation-and-sensors-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-2-card-1",
+      "lesson_id": "instrumentation-and-sensors-2",
+      "front": "Lumped thermal time constant",
+      "back": "tau = R_th*C_th = rho*c_p*V / (h*A) [s], valid when Biot number Bi = h*L_c/k < 0.1.",
+      "objective_ids": [
+        "instrumentation-and-sensors-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-2-card-2",
+      "lesson_id": "instrumentation-and-sensors-2",
+      "front": "First-order step & rise times",
+      "back": "y(t) = y_inf + (y_0 - y_inf)*exp(-t/tau); 10%-90% rise time t_r = tau*ln(9) ~ 2.197*tau.",
+      "objective_ids": [
+        "instrumentation-and-sensors-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-2-card-3",
+      "lesson_id": "instrumentation-and-sensors-2",
+      "front": "First-order ramp lag",
+      "back": "For input ramp u(t) = u_dot*t, sensor trails true input by steady error e_ss = u_dot*tau.",
+      "objective_ids": [
+        "instrumentation-and-sensors-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-2-card-4",
+      "lesson_id": "instrumentation-and-sensors-2",
+      "front": "First-order -3 dB vs. 2% flat band",
+      "back": "f_-3dB = 1/(2*pi*tau) gives |H|/K = 0.7071; keeping attenuation <= 2% requires f <= 0.203*f_-3dB.",
+      "objective_ids": [
+        "instrumentation-and-sensors-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-3-card-1",
+      "lesson_id": "instrumentation-and-sensors-3",
+      "front": "Second-order natural frequency & damping",
+      "back": "omega_n = sqrt(k/m), zeta = c/(2*sqrt(m*k)), and static sensitivity K = m/k = 1/omega_n^2.",
+      "objective_ids": [
+        "instrumentation-and-sensors-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-3-card-2",
+      "lesson_id": "instrumentation-and-sensors-3",
+      "front": "Underdamped step overshoot & peak time",
+      "back": "M_p = exp(-pi*zeta/sqrt(1 - zeta^2)) at peak time t_p = pi / (omega_n*sqrt(1 - zeta^2)).",
+      "objective_ids": [
+        "instrumentation-and-sensors-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-3-card-3",
+      "lesson_id": "instrumentation-and-sensors-3",
+      "front": "Resonant magnification peak",
+      "back": "For zeta < 1/sqrt(2), peak occurs at f_r = f_n*sqrt(1 - 2*zeta^2) with M_r = 1/(2*zeta*sqrt(1 - zeta^2)).",
+      "objective_ids": [
+        "instrumentation-and-sensors-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-3-card-4",
+      "lesson_id": "instrumentation-and-sensors-3",
+      "front": "Optimal accelerometer damping",
+      "back": "zeta = 0.707 eliminates magnitude peaking; zeta ~ 0.65 preserves linear phase for pulse shapes.",
+      "objective_ids": [
+        "instrumentation-and-sensors-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-4-card-1",
+      "lesson_id": "instrumentation-and-sensors-4",
+      "front": "Strain gauge factor",
+      "back": "G_F = (Delta_R / R) / epsilon; ~2.0-2.1 for metallic foil, ~50-150 for doped silicon.",
+      "objective_ids": [
+        "instrumentation-and-sensors-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-4-card-2",
+      "lesson_id": "instrumentation-and-sensors-4",
+      "front": "Exact quarter-bridge output",
+      "back": "V_out = V_ex * delta / (4 + 2*delta) where delta = G_F*epsilon; linearizes to (1/4)*V_ex*G_F*epsilon.",
+      "objective_ids": [
+        "instrumentation-and-sensors-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-4-card-3",
+      "lesson_id": "instrumentation-and-sensors-4",
+      "front": "Push-pull half & full bridges",
+      "back": "V_half = (1/2)*V_ex*G_F*epsilon and V_full = V_ex*G_F*epsilon are strictly linear and cancel uniform thermal drift.",
+      "objective_ids": [
+        "instrumentation-and-sensors-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-4-card-4",
+      "lesson_id": "instrumentation-and-sensors-4",
+      "front": "3-wire compensation & self-heating",
+      "back": "3-wire layout cancels lead resistance; gauge self-heating scales quadratically as P_g = (V_ex/2)^2 / R_g.",
+      "objective_ids": [
+        "instrumentation-and-sensors-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-5-card-1",
+      "lesson_id": "instrumentation-and-sensors-5",
+      "front": "4-wire Kelvin RTD sensing",
+      "back": "Forces I_ex on outer leads and senses voltage on high-Z inner leads, eliminating lead-wire resistance errors.",
+      "objective_ids": [
+        "instrumentation-and-sensors-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-5-card-2",
+      "lesson_id": "instrumentation-and-sensors-5",
+      "front": "NTC thermistor Beta law",
+      "back": "R(T) = R_0*exp(Beta*(1/T - 1/T_0)) with T in kelvin; local sensitivity (1/R)(dR/dT) = -Beta/T^2.",
+      "objective_ids": [
+        "instrumentation-and-sensors-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-5-card-3",
+      "lesson_id": "instrumentation-and-sensors-5",
+      "front": "Seebeck thermocouple & CJC",
+      "back": "V_meas ~ S_AB*(T_meas - T_ref); recovering absolute T_meas requires measuring isothermal T_ref (CJC).",
+      "objective_ids": [
+        "instrumentation-and-sensors-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-5-card-4",
+      "lesson_id": "instrumentation-and-sensors-5",
+      "front": "Law of Intermediate Metals",
+      "back": "Inserting copper traces or solder pads at uniform T_ref adds zero net Seebeck EMF.",
+      "objective_ids": [
+        "instrumentation-and-sensors-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-6-card-1",
+      "lesson_id": "instrumentation-and-sensors-6",
+      "front": "Ratiometric differential capacitor",
+      "back": "(C_1 - C_2)/(C_1 + C_2) = x/d_0 cancels inverse-gap nonlinearity and permittivity drift.",
+      "objective_ids": [
+        "instrumentation-and-sensors-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-6-card-2",
+      "lesson_id": "instrumentation-and-sensors-6",
+      "front": "Charge amplifier midband gain",
+      "back": "V_out = -q/C_f = -d_33*F/C_f is independent of coaxial cable capacitance C_c.",
+      "objective_ids": [
+        "instrumentation-and-sensors-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-6-card-3",
+      "lesson_id": "instrumentation-and-sensors-6",
+      "front": "Charge amplifier DC droop pole",
+      "back": "Bleed resistor R_f creates high-pass corner f_L = 1/(2*pi*R_f*C_f), preventing indefinite DC measurement.",
+      "objective_ids": [
+        "instrumentation-and-sensors-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-6-card-4",
+      "lesson_id": "instrumentation-and-sensors-6",
+      "front": "LVDT & Hall-effect scaling",
+      "back": "LVDTs flip phase 180 deg across null; Hall sensors yield V_H = I*B/(n*q*t).",
+      "objective_ids": [
+        "instrumentation-and-sensors-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-7-card-1",
+      "lesson_id": "instrumentation-and-sensors-7",
+      "front": "Photodiode spectral responsivity",
+      "back": "R(lambda) = eta*q*lambda/(h*c) [A/W]; photocurrent I_ph = R(lambda)*P_opt.",
+      "objective_ids": [
+        "instrumentation-and-sensors-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-7-card-2",
+      "lesson_id": "instrumentation-and-sensors-7",
+      "front": "Photodiode shot & thermal noise",
+      "back": "i_n,shot = sqrt(2*q*(I_ph + I_dark)) and i_n,Rf = sqrt(4*k_B*T/R_f) [A/sqrt(Hz)].",
+      "objective_ids": [
+        "instrumentation-and-sensors-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-7-card-3",
+      "lesson_id": "instrumentation-and-sensors-7",
+      "front": "TIA stabilizing capacitance",
+      "back": "C_f >= sqrt(C_in / (2*pi*R_f*f_GBW)) prevents peaking and sets f_-3dB = 1/(2*pi*R_f*C_f).",
+      "objective_ids": [
+        "instrumentation-and-sensors-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-7-card-4",
+      "lesson_id": "instrumentation-and-sensors-7",
+      "front": "Photovoltaic vs. photoconductive mode",
+      "back": "0 V bias minimizes dark current; reverse bias lowers C_j for faster speed.",
+      "objective_ids": [
+        "instrumentation-and-sensors-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-8-card-1",
+      "lesson_id": "instrumentation-and-sensors-8",
+      "front": "Nernst electrode scaling",
+      "back": "E = E_0 + (ln(10)*R*T/(z*F))*log10(a_i); slope is 59.16 mV/decade at 298.15 K for z = +1.",
+      "objective_ids": [
+        "instrumentation-and-sensors-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-8-card-2",
+      "lesson_id": "instrumentation-and-sensors-8",
+      "front": "ISE electrometer loading",
+      "back": "High glass impedance (10-500 Mohm) requires R_in >= 1e12 ohm, fA bias, and driven guard rings.",
+      "objective_ids": [
+        "instrumentation-and-sensors-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-8-card-3",
+      "lesson_id": "instrumentation-and-sensors-8",
+      "front": "Clark oxygen diffusion current",
+      "back": "I_lim = n*F*A*D_m*C_m / L_m scales linearly with P_O2 and inversely with membrane thickness L_m.",
+      "objective_ids": [
+        "instrumentation-and-sensors-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-8-card-4",
+      "lesson_id": "instrumentation-and-sensors-8",
+      "front": "Clark membrane diffusion lag",
+      "back": "tau_m ~ L_m^2 / (pi^2 * D_m) scales quadratically with membrane thickness L_m.",
+      "objective_ids": [
+        "instrumentation-and-sensors-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-9-card-1",
+      "lesson_id": "instrumentation-and-sensors-9",
+      "front": "3-op-amp INA gain & CMRR",
+      "back": "G = (1 + 2*R_1/R_G)*(R_3/R_2); common-mode output error is G*V_cm / CMRR_lin.",
+      "objective_ids": [
+        "instrumentation-and-sensors-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-9-card-2",
+      "lesson_id": "instrumentation-and-sensors-9",
+      "front": "Source-imbalance CMRR degradation",
+      "back": "1/CMRR_eff ~ 1/CMRR_INA + Delta_R_s/R_cm; imbalanced cable resistance degrades rejection.",
+      "objective_ids": [
+        "instrumentation-and-sensors-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-9-card-3",
+      "lesson_id": "instrumentation-and-sensors-9",
+      "front": "Stage-1 diamond-plot headroom",
+      "back": "Stage 1 outputs V_cm +/- (G_1/2)*V_diff, which can clip rails even when V_out is in range.",
+      "objective_ids": [
+        "instrumentation-and-sensors-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-9-card-4",
+      "lesson_id": "instrumentation-and-sensors-9",
+      "front": "Bias return & twisted pairs",
+      "back": "Floating inputs need DC bias-return resistors; twisted pairs cancel magnetic loop flux -dPhi_B/dt.",
+      "objective_ids": [
+        "instrumentation-and-sensors-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-10-card-1",
+      "lesson_id": "instrumentation-and-sensors-10",
+      "front": "Johnson-Nyquist thermal noise",
+      "back": "e_n,R = sqrt(4*k_B*T*R) [V/rtHz]; 1-pole RC low-pass filter has ENBW = (pi/2)*f_c.",
+      "objective_ids": [
+        "instrumentation-and-sensors-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-10-card-2",
+      "lesson_id": "instrumentation-and-sensors-10",
+      "front": "Optimum noise matching",
+      "back": "R_opt = e_n,amp / i_n,amp minimizes Noise Figure; equal amp and resistor noise gives NF = 3.01 dB.",
+      "objective_ids": [
+        "instrumentation-and-sensors-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-10-card-3",
+      "lesson_id": "instrumentation-and-sensors-10",
+      "front": "1/f flicker corner integration",
+      "back": "V_n,rms = e_n,w * sqrt((f_H - f_L) + f_c*ln(f_H/f_L)); DC averaging fails to kill 1/f drift.",
+      "objective_ids": [
+        "instrumentation-and-sensors-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-10-card-4",
+      "lesson_id": "instrumentation-and-sensors-10",
+      "front": "Quadrature noise addition",
+      "back": "Uncorrelated voltage/current/thermal RMS noises always add as root-sum-of-squares.",
+      "objective_ids": [
+        "instrumentation-and-sensors-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-11-card-1",
+      "lesson_id": "instrumentation-and-sensors-11",
+      "front": "Cosine lock-in output & ENBW",
+      "back": "V_dc = 0.5*A_sig*cos(Delta_phi) with 1-pole output filter ENBW = 1/(4*tau_LPF).",
+      "objective_ids": [
+        "instrumentation-and-sensors-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-11-card-2",
+      "lesson_id": "instrumentation-and-sensors-11",
+      "front": "Dual-phase lock-in magnitude",
+      "back": "R = sqrt(X^2 + Y^2) = 0.5*A_sig recovers amplitude independently of carrier phase.",
+      "objective_ids": [
+        "instrumentation-and-sensors-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-11-card-3",
+      "lesson_id": "instrumentation-and-sensors-11",
+      "front": "Nyquist alias fold-back",
+      "back": "Frequencies above f_s/2 fold to f_alias = min|f_in - k*f_s| and cannot be digitally un-aliased.",
+      "objective_ids": [
+        "instrumentation-and-sensors-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-11-card-4",
+      "lesson_id": "instrumentation-and-sensors-11",
+      "front": "Butterworth anti-aliasing order",
+      "back": "|H(f)| = 1/sqrt(1 + (f/f_c)^(2N)); oversampling relaxes required filter order N.",
+      "objective_ids": [
+        "instrumentation-and-sensors-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-12-card-1",
+      "lesson_id": "instrumentation-and-sensors-12",
+      "front": "Uniform quantization noise",
+      "back": "LSB = V_FSR / 2^N; RMS quantization noise e_q = LSB / sqrt(12), ideal SNR = 6.02*N + 1.76 dB.",
+      "objective_ids": [
+        "instrumentation-and-sensors-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-12-card-2",
+      "lesson_id": "instrumentation-and-sensors-12",
+      "front": "ENOB & oversampling gain",
+      "back": "ENOB = (SINAD - 1.76)/6.02; oversampling adds +10*log10(OSR) dB (+0.5 bit per 2x OSR).",
+      "objective_ids": [
+        "instrumentation-and-sensors-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-12-card-3",
+      "lesson_id": "instrumentation-and-sensors-12",
+      "front": "Aperture jitter SNR ceiling",
+      "back": "SNR_jitter = -20*log10(2*pi*f_in*t_j,rms), dropping 6.02 dB per octave of input frequency.",
+      "objective_ids": [
+        "instrumentation-and-sensors-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-12-card-4",
+      "lesson_id": "instrumentation-and-sensors-12",
+      "front": "Multiplexed SAR settling & ratiometry",
+      "back": "0.5-LSB settling requires t_acq >= (N+1)*ln(2)*tau_mux; shared V_ref cancels supply drift.",
+      "objective_ids": [
+        "instrumentation-and-sensors-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-13-card-1",
+      "lesson_id": "instrumentation-and-sensors-13",
+      "front": "Lab bridge & RTD equations",
+      "back": "V_br = V_ex*G_F*(eps_u*1e-6)*G_INA; V_rtd = I_ex*R_0*(1 + alpha*Delta_T).",
+      "objective_ids": [
+        "instrumentation-and-sensors-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-13-card-2",
+      "lesson_id": "instrumentation-and-sensors-13",
+      "front": "Lab noise-floor reconciliation",
+      "back": "V_n,pred = G_INA*sqrt((4*k_B*T*R_s + e_n^2)*(pi/2)*f_c); IS04 2.5x excess flags unmodeled noise.",
+      "objective_ids": [
+        "instrumentation-and-sensors-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-13-card-3",
+      "lesson_id": "instrumentation-and-sensors-13",
+      "front": "Missing telemetry preservation",
+      "back": "Blank measured_total_noise_uv in IS05 must remain unrecorded, never replaced with 0 uV.",
+      "objective_ids": [
+        "instrumentation-and-sensors-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-13-card-4",
+      "lesson_id": "instrumentation-and-sensors-13",
+      "front": "Correlated sweep provenance",
+      "back": "IS01-IS03 share fixed transducer parameters and are correlated sweep runs, not independent replicates.",
+      "objective_ids": [
+        "instrumentation-and-sensors-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-14-card-1",
+      "lesson_id": "instrumentation-and-sensors-14",
+      "front": "Coupled headroom vs. LSB SNR",
+      "back": "Raising G_INA overcomes ADC quantization noise e_q without improving input-referred thermal SNR.",
+      "objective_ids": [
+        "instrumentation-and-sensors-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-14-card-2",
+      "lesson_id": "instrumentation-and-sensors-14",
+      "front": "Excitation SNR vs. self-heating",
+      "back": "Raising V_ex increases bridge SNR linearly while raising Joule self-heating quadratically (V_ex^2).",
+      "objective_ids": [
+        "instrumentation-and-sensors-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-14-card-3",
+      "lesson_id": "instrumentation-and-sensors-14",
+      "front": "Decoupled aliasing lever",
+      "back": "Raising f_s or lowering f_c tightens A_alias without affecting V_out,fs, V_cm,err, or Delta_T_sh.",
+      "objective_ids": [
+        "instrumentation-and-sensors-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-14-card-4",
+      "lesson_id": "instrumentation-and-sensors-14",
+      "front": "Combined output noise floor",
+      "back": "V_n,tot = sqrt(V_n,analog^2 + e_q^2) combines front-end thermal noise and ADC quantization in quadrature.",
+      "objective_ids": [
+        "instrumentation-and-sensors-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-project-guide-card-1",
+      "lesson_id": "instrumentation-and-sensors-project-guide",
+      "front": "Project headroom & CMRR bounds",
+      "back": "Synthetic thresholds require V_out,fs <= 4.50 V and V_cm,err <= 2.50 mV across P_S1..P_S4.",
+      "objective_ids": [
+        "instrumentation-and-sensors-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-project-guide-card-2",
+      "lesson_id": "instrumentation-and-sensors-project-guide",
+      "front": "Project noise & thermal bounds",
+      "back": "Synthetic thresholds require V_n,tot <= 0.250 mV and Delta_T_sh <= 1.50 K at 300 K.",
+      "objective_ids": [
+        "instrumentation-and-sensors-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-project-guide-card-3",
+      "lesson_id": "instrumentation-and-sensors-project-guide",
+      "front": "Project alias bound & failure mode",
+      "back": "A_alias <= 0.0100 (-40 dB) screens P_S2 as a single-channel anti-aliasing failure (0.03588).",
+      "objective_ids": [
+        "instrumentation-and-sensors-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-project-guide-card-4",
+      "lesson_id": "instrumentation-and-sensors-project-guide",
+      "front": "Project scope boundary",
+      "back": "Algebraic DAQ screening never establishes FDA/EMA medical-device clearance or clinical safety.",
+      "objective_ids": [
+        "instrumentation-and-sensors-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-15-card-1",
+      "lesson_id": "instrumentation-and-sensors-15",
+      "front": "Heteroscedastic WLS weights",
+      "back": "Weight observations by w_i = 1/sigma_i^2; Delta = S_w*S_wxx - S_wx^2 sets sigma_m_hat = sqrt(S_w/Delta).",
+      "objective_ids": [
+        "instrumentation-and-sensors-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-15-card-2",
+      "lesson_id": "instrumentation-and-sensors-15",
+      "front": "Slope-intercept covariance",
+      "back": "cov(m_hat, b_hat) = -S_wx / Delta vanishes when inputs are centered at weighted centroid x_bar_w.",
+      "objective_ids": [
+        "instrumentation-and-sensors-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-15-card-3",
+      "lesson_id": "instrumentation-and-sensors-15",
+      "front": "Chi-square goodness of fit",
+      "back": "chi^2 = sum w_i*(y_i - m_hat*x_i - b_hat)^2 is dimensionless; chi_nu^2 = chi^2/(n-2) ~ 1.",
+      "objective_ids": [
+        "instrumentation-and-sensors-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-15-card-4",
+      "lesson_id": "instrumentation-and-sensors-15",
+      "front": "Prediction variance minimum",
+      "back": "Var(y_hat(x_0)) = 1/S_w + (x_0 - x_bar_w)^2*S_w/Delta reaches its minimum 1/S_w at x_bar_w.",
+      "objective_ids": [
+        "instrumentation-and-sensors-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-16-card-1",
+      "lesson_id": "instrumentation-and-sensors-16",
+      "front": "Breaking self-heating degeneracy",
+      "back": "True bridge mismatch scales as V_ex, whereas self-heating drift scales cubically as V_ex^3.",
+      "objective_ids": [
+        "instrumentation-and-sensors-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-16-card-2",
+      "lesson_id": "instrumentation-and-sensors-16",
+      "front": "Isolating CMRR vs. lead imbalance",
+      "back": "Shorting INA pins isolates IC CMRR; injecting Delta_R_s measures finite input impedance R_cm.",
+      "objective_ids": [
+        "instrumentation-and-sensors-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-16-card-3",
+      "lesson_id": "instrumentation-and-sensors-16",
+      "front": "Dynamic roll-off discrimination",
+      "back": "1st-order LPF and zeta=0.707 2nd-order sensor match at f_c (-3 dB) yet differ in phase (-45 vs -90 deg) and slope.",
+      "objective_ids": [
+        "instrumentation-and-sensors-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "instrumentation-and-sensors-16-card-4",
+      "lesson_id": "instrumentation-and-sensors-16",
+      "front": "Identifiability vs. clinical claims",
+      "back": "Mathematical parameter identifiability establishes no clinical diagnostic threshold or regulatory approval.",
+      "objective_ids": [
+        "instrumentation-and-sensors-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}
