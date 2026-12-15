@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "signals-and-systems",
+  "cards": [
+    {
+      "id": "signals-and-systems-1-card-1",
+      "lesson_id": "signals-and-systems-1",
+      "front": "Energy vs. power signals",
+      "back": "Energy signals satisfy 0 < E_inf < inf (P_inf = 0); periodic power signals satisfy 0 < P_inf < inf (E_inf = inf).",
+      "objective_ids": [
+        "signals-and-systems-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-1-card-2",
+      "lesson_id": "signals-and-systems-1",
+      "front": "Affine time transformation y(t) = x(a*t - b)",
+      "back": "Factor y(t) = x(a*(t - b/a)): shift by b/a, compress by |a|, and reflect if a < 0.",
+      "objective_ids": [
+        "signals-and-systems-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-1-card-3",
+      "lesson_id": "signals-and-systems-1",
+      "front": "Even-odd energy orthogonality",
+      "back": "x = x_e + x_o satisfies E_x = E_e + E_o; for causal signals (t >= 0), E_e = E_o = 0.5*E_x.",
+      "objective_ids": [
+        "signals-and-systems-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-1-card-4",
+      "lesson_id": "signals-and-systems-1",
+      "front": "DT sinusoid periodicity condition",
+      "back": "cos(Omega_0 * n) is N-periodic iff Omega_0 / (2*pi) = m / N is rational; fastest real oscillation occurs at Omega_0 = pi.",
+      "objective_ids": [
+        "signals-and-systems-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-2-card-1",
+      "lesson_id": "signals-and-systems-2",
+      "front": "Linearity vs. time-invariance",
+      "back": "Linearity enforces superposition and T{0} = 0; time-invariance requires T{x(t - t_0)} = y(t - t_0) for all t_0.",
+      "objective_ids": [
+        "signals-and-systems-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-2-card-2",
+      "lesson_id": "signals-and-systems-2",
+      "front": "Causality vs. memorylessness",
+      "back": "Memoryless depends only on present instant t; causal depends on tau <= t (past and present only).",
+      "objective_ids": [
+        "signals-and-systems-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-2-card-3",
+      "lesson_id": "signals-and-systems-2",
+      "front": "Impulse scaling identity",
+      "back": "delta(a*t - b) = (1/|a|) * delta(t - b/a), so sifting f(t)*delta(a*t - b) yields f(b/a)/|a|.",
+      "objective_ids": [
+        "signals-and-systems-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-2-card-4",
+      "lesson_id": "signals-and-systems-2",
+      "front": "LTI eigenfunction property",
+      "back": "Eternal exp(s*t) produces H(s)*exp(s*t); at s = j*omega, sinusoids scale by |H(j*omega)| and shift by angle H(j*omega).",
+      "objective_ids": [
+        "signals-and-systems-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-3-card-1",
+      "lesson_id": "signals-and-systems-3",
+      "front": "CT convolution integral",
+      "back": "y(t) = integral x(tau)*h(t - tau) dtau; support of x*h sums individual support bounds.",
+      "objective_ids": [
+        "signals-and-systems-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-3-card-2",
+      "lesson_id": "signals-and-systems-3",
+      "front": "Cascade LTI associativity",
+      "back": "Two cascaded LTI systems combine into h_eq(t) = (h_1 * h_2)(t) independently of order.",
+      "objective_ids": [
+        "signals-and-systems-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-3-card-3",
+      "lesson_id": "signals-and-systems-3",
+      "front": "Step response vs. impulse response",
+      "back": "s(t) = integral_{-inf}^t h(tau) dtau and h(t) = ds(t)/dt (including impulses at step jumps).",
+      "objective_ids": [
+        "signals-and-systems-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-3-card-4",
+      "lesson_id": "signals-and-systems-3",
+      "front": "CT BIBO stability theorem",
+      "back": "A CT LTI system is BIBO stable iff ||h||_L1 = integral_{-inf}^inf |h(t)| dt < infinity.",
+      "objective_ids": [
+        "signals-and-systems-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-4-card-1",
+      "lesson_id": "signals-and-systems-4",
+      "front": "DT convolution support length",
+      "back": "Convolving lengths L_x and L_h yields support length L_y = L_x + L_h - 1.",
+      "objective_ids": [
+        "signals-and-systems-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-4-card-2",
+      "lesson_id": "signals-and-systems-4",
+      "front": "LCCDE zero-input vs. zero-state split",
+      "back": "Total response = y_zi[n] (initial state, x=0) + y_zs[n] (initial rest, driven by x); only y_zs is LTI.",
+      "objective_ids": [
+        "signals-and-systems-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-4-card-3",
+      "lesson_id": "signals-and-systems-4",
+      "front": "LCCDE steady-state step gain",
+      "back": "For stable causal LCCDEs, y_ss = H(1) = (sum b_m) / (sum a_k).",
+      "objective_ids": [
+        "signals-and-systems-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-4-card-4",
+      "lesson_id": "signals-and-systems-4",
+      "front": "DT BIBO stability theorem",
+      "back": "A DT LTI system is BIBO stable iff ||h||_l1 = sum |h[n]| < inf; causal r^n u[n] requires |r| < 1.",
+      "objective_ids": [
+        "signals-and-systems-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-5-card-1",
+      "lesson_id": "signals-and-systems-5",
+      "front": "CTFS analysis and synthesis",
+      "back": "a_k = (1/T_0)*integral_{T_0} x(t)*exp(-j*k*omega_0*t) dt with omega_0 = 2*pi/T_0.",
+      "objective_ids": [
+        "signals-and-systems-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-5-card-2",
+      "lesson_id": "signals-and-systems-5",
+      "front": "CTFS symmetry rules",
+      "back": "Real x(t) => a_{-k} = a_k*; real even => real a_k; real odd => imaginary a_k and a_0 = 0.",
+      "objective_ids": [
+        "signals-and-systems-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-5-card-3",
+      "lesson_id": "signals-and-systems-5",
+      "front": "CTFS Parseval's theorem",
+      "back": "(1/T_0)*integral_{T_0} |x(t)|^2 dt = sum_{k=-inf}^inf |a_k|^2.",
+      "objective_ids": [
+        "signals-and-systems-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-5-card-4",
+      "lesson_id": "signals-and-systems-5",
+      "front": "Gibbs phenomenon overshoot",
+      "back": "Near jump discontinuities, CTFS partial sums maintain ~8.95% peak overshoot regardless of harmonic count N.",
+      "objective_ids": [
+        "signals-and-systems-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-6-card-1",
+      "lesson_id": "signals-and-systems-6",
+      "front": "CTFT analysis and synthesis",
+      "back": "X(j*omega) = integral x(t)*exp(-j*omega*t) dt; synthesis divides domega by 2*pi.",
+      "objective_ids": [
+        "signals-and-systems-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-6-card-2",
+      "lesson_id": "signals-and-systems-6",
+      "front": "Time-scaling reciprocity",
+      "back": "F{x(a*t)} = (1/|a|) * X(j*omega/a): compressing in time broadens bandwidth proportionally.",
+      "objective_ids": [
+        "signals-and-systems-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-6-card-3",
+      "lesson_id": "signals-and-systems-6",
+      "front": "Bilateral exponential / Lorentzian duality",
+      "back": "exp(-a*|t|) <-> 2*a / (a^2 + omega^2) for a > 0; duality maps 1/(a^2 + t^2) <-> (pi/a)*exp(-a*|omega|).",
+      "objective_ids": [
+        "signals-and-systems-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-6-card-4",
+      "lesson_id": "signals-and-systems-6",
+      "front": "CTFT Parseval energy spectral density",
+      "back": "E_inf = integral |x(t)|^2 dt = (1/(2*pi)) * integral |X(j*omega)|^2 domega.",
+      "objective_ids": [
+        "signals-and-systems-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-7-card-1",
+      "lesson_id": "signals-and-systems-7",
+      "front": "DTFS finite transform & Parseval",
+      "back": "N-term exact expansion with P_avg = (1/N)*sum |x[n]|^2 = sum_{k=0}^{N-1} |a_k|^2 (zero Gibbs overshoot).",
+      "objective_ids": [
+        "signals-and-systems-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-7-card-2",
+      "lesson_id": "signals-and-systems-7",
+      "front": "DTFT 2*pi periodicity",
+      "back": "X(e^{j*omega}) = sum x[n]*exp(-j*omega*n) is strictly 2*pi-periodic because n is an integer.",
+      "objective_ids": [
+        "signals-and-systems-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-7-card-3",
+      "lesson_id": "signals-and-systems-7",
+      "front": "Geometric DTFT pair",
+      "back": "a^n * u[n] <-> 1 / (1 - a*exp(-j*omega)) for |a| < 1.",
+      "objective_ids": [
+        "signals-and-systems-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-7-card-4",
+      "lesson_id": "signals-and-systems-7",
+      "front": "Ideal DT low-pass impulse response",
+      "back": "H(e^{j*omega}) = 1 on |omega| <= omega_c inverts to h[n] = sin(omega_c*n)/(pi*n) with h[0] = omega_c/pi.",
+      "objective_ids": [
+        "signals-and-systems-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-8-card-1",
+      "lesson_id": "signals-and-systems-8",
+      "front": "DFT frequency bin spacing",
+      "back": "delta_f = f_s / N = 1 / T_obs; zero-padding interpolates the same DTFT without narrowing main-lobe width.",
+      "objective_ids": [
+        "signals-and-systems-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-8-card-2",
+      "lesson_id": "signals-and-systems-8",
+      "front": "Radix-2 FFT arithmetic speedup",
+      "back": "Cooley-Tukey FFT cuts N^2 multiplies to (N/2)*log2(N), yielding speedup 2*N / log2(N).",
+      "objective_ids": [
+        "signals-and-systems-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-8-card-3",
+      "lesson_id": "signals-and-systems-8",
+      "front": "Circular vs. linear convolution",
+      "back": "N-point DFT product gives linear convolution iff N >= L_x + L_h - 1.",
+      "objective_ids": [
+        "signals-and-systems-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-8-card-4",
+      "lesson_id": "signals-and-systems-8",
+      "front": "Hann window trade-off",
+      "back": "Periodic Hann doubles main-lobe width (4*delta_f vs 2*delta_f), has coherent gain 0.5, and drops sidelobes to -31.5 dB.",
+      "objective_ids": [
+        "signals-and-systems-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-9-card-1",
+      "lesson_id": "signals-and-systems-9",
+      "front": "Nyquist sampling theorem",
+      "back": "Strict alias-free recovery of f <= f_max requires f_s > f_Nyquist = 2*f_max.",
+      "objective_ids": [
+        "signals-and-systems-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-9-card-2",
+      "lesson_id": "signals-and-systems-9",
+      "front": "Baseband alias folding formula",
+      "back": "A tone at f_0 sampled at f_s folds into [0, f_s/2] at f_alias = |f_0 - round(f_0/f_s)*f_s|.",
+      "objective_ids": [
+        "signals-and-systems-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-9-card-3",
+      "lesson_id": "signals-and-systems-9",
+      "front": "Zero-order-hold (ZOH) frequency response",
+      "back": "H_ZOH(j*2*pi*f) = T_s * sinc(f*T_s) * exp(-j*pi*f*T_s) introduces sinc droop and constant T_s/2 delay.",
+      "objective_ids": [
+        "signals-and-systems-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-9-card-4",
+      "lesson_id": "signals-and-systems-9",
+      "front": "Post-sampling anti-aliasing limit",
+      "back": "Once out-of-band energy folds into [0, f_s/2], digital filtering cannot separate it from baseband signal.",
+      "objective_ids": [
+        "signals-and-systems-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-10-card-1",
+      "lesson_id": "signals-and-systems-10",
+      "front": "Bilateral Laplace ROC geometry",
+      "back": "Rational ROCs are pole-free vertical strips; causal systems use Re(s) > max Re(p_k).",
+      "objective_ids": [
+        "signals-and-systems-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-10-card-2",
+      "lesson_id": "signals-and-systems-10",
+      "front": "Causal Laplace BIBO stability",
+      "back": "A causal rational LTI system is BIBO stable iff all poles satisfy Re(p_k) < 0 (ROC includes Re(s) = 0).",
+      "objective_ids": [
+        "signals-and-systems-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-10-card-3",
+      "lesson_id": "signals-and-systems-10",
+      "front": "Unilateral Laplace derivative rules",
+      "back": "L_+{x'(t)} = s*X_+(s) - x(0^-); L_+{x''(t)} = s^2*X_+(s) - s*x(0^-) - x'(0^-).",
+      "objective_ids": [
+        "signals-and-systems-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-10-card-4",
+      "lesson_id": "signals-and-systems-10",
+      "front": "Final-Value Theorem (FVT) precondition",
+      "back": "lim_{t->inf} x(t) = lim_{s->0} s*X_+(s) is valid ONLY when all poles of s*X_+(s) satisfy Re(p_k) < 0.",
+      "objective_ids": [
+        "signals-and-systems-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-11-card-1",
+      "lesson_id": "signals-and-systems-11",
+      "front": "Bilateral Z-transform ROC geometry",
+      "back": "Z-transform ROCs are pole-free annuli; causal sequences use |z| > max |p_k|.",
+      "objective_ids": [
+        "signals-and-systems-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-11-card-2",
+      "lesson_id": "signals-and-systems-11",
+      "front": "Causal Z-domain BIBO stability",
+      "back": "A causal rational DT LTI system is BIBO stable iff all poles lie strictly inside |z| = 1 (|p_k| < 1).",
+      "objective_ids": [
+        "signals-and-systems-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-11-card-3",
+      "lesson_id": "signals-and-systems-11",
+      "front": "Causal vs. anti-causal geometric pair",
+      "back": "1/(1 - a*z^-1) gives a^n*u[n] for |z| > |a|, and -a^n*u[-n-1] for |z| < |a|.",
+      "objective_ids": [
+        "signals-and-systems-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-11-card-4",
+      "lesson_id": "signals-and-systems-11",
+      "front": "DT steady-state DC gain",
+      "back": "For stable causal H(z), unit-step steady-state response equals DC gain H(1).",
+      "objective_ids": [
+        "signals-and-systems-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-12-card-1",
+      "lesson_id": "signals-and-systems-12",
+      "front": "Butterworth attenuation formula",
+      "back": "A_dB(f) = 10*log10(1 + (f/f_c)^(2N)), rolling off asymptotically at 20*N dB/decade.",
+      "objective_ids": [
+        "signals-and-systems-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-12-card-2",
+      "lesson_id": "signals-and-systems-12",
+      "front": "Group delay definition",
+      "back": "tau_g(omega) = -d(angle H)/domega measures narrowband envelope delay (s in CT, samples in DT).",
+      "objective_ids": [
+        "signals-and-systems-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-12-card-3",
+      "lesson_id": "signals-and-systems-12",
+      "front": "All-pass filter dispersion",
+      "back": "(z^-1 - a)/(1 - a*z^-1) has unit magnitude everywhere and DC group delay (1 + a)/(1 - a) samples.",
+      "objective_ids": [
+        "signals-and-systems-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-12-card-4",
+      "lesson_id": "signals-and-systems-12",
+      "front": "Linear-phase symmetric FIR delay",
+      "back": "An M-tap symmetric FIR filter has exact constant group delay (M - 1)/2 samples = (M - 1)/(2*f_s) s.",
+      "objective_ids": [
+        "signals-and-systems-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-13-card-1",
+      "lesson_id": "signals-and-systems-13",
+      "front": "Lab reconciliation equations",
+      "back": "Reconcile f_alias = |f_0 - k*f_s|, delta_f = f_s/N_FFT, and A_dB = 10*log10(1 + (f_0/f_c)^(2N)).",
+      "objective_ids": [
+        "signals-and-systems-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-13-card-2",
+      "lesson_id": "signals-and-systems-13",
+      "front": "Mismatch diagnosis (SS04)",
+      "back": "Flag dynamic/aliasing discrepancies (measured 850 Hz vs predicted 550 Hz) rather than overwriting trace logs.",
+      "objective_ids": [
+        "signals-and-systems-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-13-card-3",
+      "lesson_id": "signals-and-systems-13",
+      "front": "Unrecorded channel preservation (SS05)",
+      "back": "Leave blank missing entries (channel_energy_norm) flagged unrecorded; never substitute 0.0.",
+      "objective_ids": [
+        "signals-and-systems-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-13-card-4",
+      "lesson_id": "signals-and-systems-13",
+      "front": "Correlated parameter sweeps",
+      "back": "Fixed-(f_s, N_FFT, N, f_c) rows inside alpha-sweep or beta-sweep are correlated runs, not independent replicates.",
+      "objective_ids": [
+        "signals-and-systems-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-14-card-1",
+      "lesson_id": "signals-and-systems-14",
+      "front": "Anti-aliasing image frequency",
+      "back": "First image folds from f_img = f_s - f_pb into [0, f_pb]; A_AA = 10*log10(1 + ((f_s - f_pb)/f_c)^(2N)).",
+      "objective_ids": [
+        "signals-and-systems-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-14-card-2",
+      "lesson_id": "signals-and-systems-14",
+      "front": "Butterworth DC group delay",
+      "back": "tau_BW(0) = 1 / (2*pi*f_c*sin(pi/(2*N))) rises with N and inversely with f_c.",
+      "objective_ids": [
+        "signals-and-systems-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-14-card-3",
+      "lesson_id": "signals-and-systems-14",
+      "front": "Combined chain latency",
+      "back": "tau_tot = tau_BW(0) + 1/(2*f_s) + (M_tap - 1)/(2*f_s) combines analog, ZOH, and FIR delays.",
+      "objective_ids": [
+        "signals-and-systems-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-14-card-4",
+      "lesson_id": "signals-and-systems-14",
+      "front": "Oversampling vs. FFT buffer trade-off",
+      "back": "Raising f_s improves A_AA and lowers ZOH/FIR delay, yet requires larger N_FFT to hold delta_f constant.",
+      "objective_ids": [
+        "signals-and-systems-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-project-guide-card-1",
+      "lesson_id": "signals-and-systems-project-guide",
+      "front": "Project screening thresholds",
+      "back": "Screen D_pb <= 0.50 dB, A_AA >= 40.0 dB, tau_tot <= 4.00 ms, delta_f <= 10.0 Hz, and r_max <= 0.920.",
+      "objective_ids": [
+        "signals-and-systems-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-project-guide-card-2",
+      "lesson_id": "signals-and-systems-project-guide",
+      "front": "Rehearsal check pair",
+      "back": "In signal-chain-rehearsal.csv, R_SIG_1 clears all five bounds while R_SIG_2 fails every check.",
+      "objective_ids": [
+        "signals-and-systems-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-project-guide-card-3",
+      "lesson_id": "signals-and-systems-project-guide",
+      "front": "Project candidate P_S2 failure mode",
+      "back": "P_S2 passes droop, delay, bin spacing, and pole radius, failing solely on A_AA = 31.8380 dB < 40.0 dB.",
+      "objective_ids": [
+        "signals-and-systems-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-project-guide-card-4",
+      "lesson_id": "signals-and-systems-project-guide",
+      "front": "Project scope boundary",
+      "back": "Algebraic threshold screening verifies nominal teaching bounds only, with no FCC or clinical device claims.",
+      "objective_ids": [
+        "signals-and-systems-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-15-card-1",
+      "lesson_id": "signals-and-systems-15",
+      "front": "Impulse-invariant pole map",
+      "back": "Sampling exp(s_p * t) maps CT pole s_p to DT pole z_p = exp(s_p * T_s), preserving |z_p| < 1 when Re(s_p) < 0.",
+      "objective_ids": [
+        "signals-and-systems-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-15-card-2",
+      "lesson_id": "signals-and-systems-15",
+      "front": "Bilinear frequency pre-warping",
+      "back": "Analog cutoff omega_a = (2/T_s)*tan(omega_d/2) aligns digital cutoff omega_d under bilinear mapping.",
+      "objective_ids": [
+        "signals-and-systems-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-15-card-3",
+      "lesson_id": "signals-and-systems-15",
+      "front": "First-order -3 dB bandwidth",
+      "back": "h_c(t) = alpha*exp(-alpha*t)*u(t) has -3 dB cutoff f_3dB = alpha / (2*pi).",
+      "objective_ids": [
+        "signals-and-systems-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-15-card-4",
+      "lesson_id": "signals-and-systems-15",
+      "front": "Bilinear vs. impulse-invariance trade-off",
+      "back": "Bilinear prevents aliasing and preserves DC gain; impulse invariance preserves time-domain impulse shape up to aliasing.",
+      "objective_ids": [
+        "signals-and-systems-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-16-card-1",
+      "lesson_id": "signals-and-systems-16",
+      "front": "Pole-order magnitude degeneracy",
+      "back": "First- and second-order models can match DC gain and one frequency point, requiring multi-decade sweeps to separate.",
+      "objective_ids": [
+        "signals-and-systems-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-16-card-2",
+      "lesson_id": "signals-and-systems-16",
+      "front": "All-pass magnitude invisibility",
+      "back": "Multiplying by (a - s)/(a + s) leaves |H(j*omega)| unchanged at all frequencies while adding 2/a s DC group delay.",
+      "objective_ids": [
+        "signals-and-systems-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-16-card-3",
+      "lesson_id": "signals-and-systems-16",
+      "front": "Dual-rate aliasing disambiguation",
+      "back": "Re-sampling at a shifted rate f_{s,2} separates folded high-frequency tones from true baseband tones.",
+      "objective_ids": [
+        "signals-and-systems-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-16-card-4",
+      "lesson_id": "signals-and-systems-16",
+      "front": "Model identifiability boundary",
+      "back": "Synthetic identifiability probes test mathematical uniqueness only, never hardware qualification or regulatory approval.",
+      "objective_ids": [
+        "signals-and-systems-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}
