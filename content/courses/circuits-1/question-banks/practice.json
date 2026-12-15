@@ -1,0 +1,5009 @@
+{
+  "schema_version": "1.0",
+  "course_id": "circuits-1",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "circuits-1-1:loop-kvl-current",
+      "type": "numeric",
+      "prompt": "In a synthetic single-loop DC circuit traversed clockwise, an independent source V_s = 30.0 V (polarity + at top) drives resistors R_1 = 5.00 Ω and R_2 = 7.00 Ω in series with a dependent voltage drop v_d = 3.00 * i_x opposing clockwise current i_x. Calculate i_x with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "A",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "Apply KVL around the clockwise loop: -V_s + (R_1 + R_2 + 3.00)*i_x = 0.",
+        "solution": "15.0 * i_x = 30.0 V gives i_x = 2.000 A.",
+        "lesson_ids": [
+          "circuits-1-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "loop-kvl-02",
+            "prompt": "In an alternate single-loop DC circuit traversed clockwise, an independent source V_s = 36.0 V drives R_1 = 4.00 Ω and R_2 = 5.00 Ω in series with a dependent voltage drop v_d = 3.00 * i_x opposing clockwise current i_x. Calculate i_x with unit.",
+            "solution_spec": {
+              "answer": 3.0,
+              "unit": "A",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "current": 1
+              }
+            },
+            "feedback": {
+              "hint": "Sum the series drops and dependent term around the closed loop.",
+              "solution": "12.0 * i_x = 36.0 V gives i_x = 3.000 A.",
+              "lesson_ids": [
+                "circuits-1-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-1:psc-power-sign",
+      "type": "numeric",
+      "prompt": "A two-terminal DC element has terminal voltage v = +15.0 V (+ at top), and a steady current of 2.40 A enters the bottom (-) terminal and exits the top (+) terminal. Under the passive sign convention, calculate the power absorbed by this element in watts (enter value and unit, including sign).",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": -36.0,
+        "unit": "W",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Under PSC, p_absorbed = v * i where i enters the (+) terminal; here i_PSC = -2.40 A.",
+        "solution": "p_absorbed = (15.0 V) * (-2.40 A) = -36.0 W (the element delivers 36.0 W).",
+        "lesson_ids": [
+          "circuits-1-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-1:tellegen-audit-table",
+      "type": "data_interpretation",
+      "prompt": "A single-loop DC circuit connects a 42.0 V independent source in series with R_1 = 6.00 Ω and R_2 = 8.00 Ω. Complete the passive-sign-convention Tellegen conservation audit (enter numeric values without units).",
+      "points": 3,
+      "objective_ids": [
+        "circuits-1-1-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "p_source",
+          "type": "numeric",
+          "prompt": "Power absorbed by the 42.0 V source under PSC in W (negative if delivered).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_r1",
+          "type": "numeric",
+          "prompt": "Power absorbed by R_1 = 6.00 Ω in W.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tellegen",
+          "type": "single_choice",
+          "prompt": "How does total PSC power sum across all three branches?",
+          "options": [
+            "Sums identically to 0.0 W by orthogonality of KCL and KVL",
+            "Remains +42.0 W because sources do not obey Tellegen conservation",
+            "Equals the ratio R_2 / R_1 in watts"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "p_source",
+            "type": "numeric",
+            "answer": -126.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_r1",
+            "type": "numeric",
+            "answer": 54.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tellegen",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "First find loop current I = 42 / 14 = 3.00 A, then compute p = v*i under PSC.",
+        "solution": "I = 3.00 A gives p_source = -126.0 W, p_R1 = 54.0 W, p_R2 = +72.0 W, summing to 0.0 W.",
+        "lesson_ids": [
+          "circuits-1-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-1:lumped-assumptions-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about the lumped-matter discipline, KCL, KVL, and Tellegen's theorem.",
+      "options": [
+        "The lumped abstraction requires maximum circuit dimension d_max to remain much smaller than the shortest signal wavelength lambda.",
+        "KCL applies identically to any closed Gaussian surface enclosing multiple nodes (a supernode) because net charge inside remains zero.",
+        "Tellegen's theorem (sum of v_b * i_b = 0) holds even if branches contain nonlinear diodes or dependent sources, provided KCL and KVL hold.",
+        "KVL remains valid inside an unshielded loop enclosing a rapidly varying external magnetic flux dPhi_B/dt != 0."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-1-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check Maxwell limits on KVL when external time-varying magnetic flux threads the loop.",
+        "solution": "Statements 0, 1, and 2 are fundamental lumped-circuit theorems; external dPhi_B/dt induces nonzero loop emf violating lumped KVL.",
+        "lesson_ids": [
+          "circuits-1-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-1:kcl-kvl-degrees",
+      "type": "single_choice",
+      "prompt": "A connected lumped circuit graph has N = 6 nodes and B = 10 branches. How many linearly independent KCL node equations and independent KVL loop equations exist?",
+      "options": [
+        "5 independent KCL equations and 5 independent KVL equations",
+        "6 independent KCL equations and 4 independent KVL equations",
+        "4 independent KCL equations and 6 independent KVL equations",
+        "10 independent KCL equations and 0 independent KVL equations"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Use N - 1 independent node KCL equations and B - (N - 1) independent loop KVL equations.",
+        "solution": "N - 1 = 5 KCL equations and B - (N - 1) = 10 - 5 = 5 KVL equations.",
+        "lesson_ids": [
+          "circuits-1-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-1:wavelength-breakdown",
+      "type": "single_choice",
+      "prompt": "A signal edge transitions in effective bandwidth f = 1.5 GHz (free-space wavelength lambda = 0.20 m) across a 0.25 m copper trace. Which conclusion holds?",
+      "options": [
+        "The lumped-circuit abstraction breaks down because trace length is comparable to wavelength, requiring distributed transmission-line analysis.",
+        "Lumped KCL fails only if resistors exceed 10 kΩ.",
+        "Tellegen's theorem predicts infinite power absorption.",
+        "Replacing copper with ideal wires eliminates propagation delay."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare trace dimension d_max = 0.25 m against wavelength lambda = 0.20 m.",
+        "solution": "Since d_max > lambda, phase delay across the trace violates the d_max << lambda lumped requirement.",
+        "lesson_ids": [
+          "circuits-1-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-2:loaded-divider-v",
+      "type": "numeric",
+      "prompt": "An unloaded voltage divider splits V_s = 18.0 V across upper resistor R_1 = 30.0 Ω and lower resistor R_2 = 60.0 Ω. A load resistor R_L = 60.0 Ω is now connected in parallel with R_2. Calculate the loaded output voltage V_L with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 9.0,
+        "unit": "V",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "First find R_eff = R_2 || R_L, then compute V_s * R_eff / (R_1 + R_eff).",
+        "solution": "R_eff = 60 || 60 = 30.0 Ω, so V_L = 18.0 * (30 / 60) = 9.000 V.",
+        "lesson_ids": [
+          "circuits-1-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "loaded-divider-02",
+            "prompt": "In an alternate loaded divider, V_s = 24.0 V feeds upper resistor R_1 = 30.0 Ω and lower resistor R_2 = 40.0 Ω in parallel with load R_L = 120 Ω. Calculate the loaded output voltage V_L with unit.",
+            "solution_spec": {
+              "answer": 12.0,
+              "unit": "V",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate R_2 || R_L = (40 * 120) / 160 = 30.0 Ω, then apply the divider ratio.",
+              "solution": "R_eff = 30.0 Ω gives V_L = 24.0 * (30 / 60) = 12.000 V.",
+              "lesson_ids": [
+                "circuits-1-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-2:delta-to-wye-ra",
+      "type": "numeric",
+      "prompt": "A resistive Delta subnetwork has branch resistances R_ab = 20.0 Ω, R_bc = 30.0 Ω, and R_ca = 50.0 Ω. Convert this Delta to its equivalent Wye network and calculate star branch resistance R_a connected to terminal a (with unit).",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 10.0,
+        "unit": "Ω",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "Use R_a = (R_ab * R_ca) / (R_ab + R_bc + R_ca).",
+        "solution": "R_a = (20.0 * 50.0) / 100.0 = 10.00 Ω.",
+        "lesson_ids": [
+          "circuits-1-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-2:bridge-delta-wye-table",
+      "type": "data_interpretation",
+      "prompt": "An unbalanced resistor bridge between top node T and bottom node B has upper Delta branches R_Ta = 30.0 Ω, R_Tb = 60.0 Ω, bridge R_ab = 10.0 Ω, and lower legs R_aB = 40.0 Ω, R_bB = 20.0 Ω. Convert the upper Delta (T,a,b) to a Wye (enter bare numbers in Ω).",
+      "points": 3,
+      "objective_ids": [
+        "circuits-1-2-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "rt_ohm",
+          "type": "numeric",
+          "prompt": "Equivalent Wye leg resistance R_T connected to top terminal T (in Ω).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rtb_ohm",
+          "type": "numeric",
+          "prompt": "Total equivalent bridge resistance R_TB between terminals T and B (in Ω).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "power_eq",
+          "type": "single_choice",
+          "prompt": "Does transforming the upper Delta to a Wye preserve the individual power dissipated in R_aB and R_bB?",
+          "options": [
+            "Yes, because external terminal voltages at nodes a and b remain unchanged, whereas internal power inside the transformed Delta/Wye itself differs",
+            "No, transforming the upper Delta changes the voltage at node a relative to B",
+            "Yes, and internal branch currents inside the Wye always equal the original Delta currents"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rt_ohm",
+            "type": "numeric",
+            "answer": 18.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rtb_ohm",
+            "type": "numeric",
+            "answer": 34.20289855072464,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "power_eq",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Transform the upper Delta with sum 100 Ω into Wye legs R_T=18, R_a=3, R_b=6 Ω, then combine (3+40)||(6+20).",
+        "solution": "R_T = 18.00 Ω, R_OB = 43||26 = 16.203 Ω, so R_TB = 34.203 Ω.",
+        "lesson_ids": [
+          "circuits-1-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-2:divider-parallel-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid property of resistive reduction, voltage/current dividers, and Delta-Wye transforms.",
+      "options": [
+        "Connecting any finite positive resistor in parallel with an existing positive resistor always lowers total equivalent resistance.",
+        "In a two-branch current divider, the branch with larger conductance (smaller resistance) carries the larger share of total current.",
+        "A balanced Delta of 30 Ω resistors is externally equivalent to a balanced Wye of 10 Ω resistors.",
+        "Attaching a smaller load resistor R_L across the lower leg of a voltage divider increases the output terminal voltage toward V_s."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-1-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check R_Y = R_Delta / 3 and how parallel loading reduces effective lower-leg resistance.",
+        "solution": "Statements 0, 1, and 2 hold; decreasing R_L pulls the divider output voltage downward, not upward.",
+        "lesson_ids": [
+          "circuits-1-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-2:current-divider-choice",
+      "type": "single_choice",
+      "prompt": "A 12.0 A DC current source splits across parallel resistors R_1 = 4.00 Ω and R_2 = 12.0 Ω. What current flows through R_1?",
+      "options": [
+        "9.00 A",
+        "3.00 A",
+        "4.00 A",
+        "6.00 A"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Use current division i_1 = I_s * R_2 / (R_1 + R_2).",
+        "solution": "i_1 = 12.0 * 12.0 / (4.00 + 12.0) = 9.00 A.",
+        "lesson_ids": [
+          "circuits-1-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-2:wye-to-delta-balanced",
+      "type": "single_choice",
+      "prompt": "A balanced Wye network consists of three identical R_Y = 15.0 Ω resistors. What is each resistor R_Delta in the equivalent Delta network?",
+      "options": [
+        "45.0 Ω",
+        "5.00 Ω",
+        "15.0 Ω",
+        "30.0 Ω"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall R_Delta = 3 * R_Y for balanced three-terminal networks.",
+        "solution": "R_Delta = 3 * 15.0 = 45.0 Ω.",
+        "lesson_ids": [
+          "circuits-1-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-3:nodal-vccs-v1",
+      "type": "numeric",
+      "prompt": "In a two-node circuit (datum node 0), an independent current source I_s = 3.00 mA enters node 1; R_1 = 2.00 kΩ connects node 1 to datum; R_12 = 4.00 kΩ bridges nodes 1 and 2; R_2 = 2.00 kΩ connects node 2 to datum; and a VCCS injects i_d = g_m * v_1 into node 2 (g_m = 1.25 mS, v_1 = e_1). Calculate node voltage e_1 with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 12.0,
+        "unit": "V",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Write KCL at nodes 1 and 2 in mA and kΩ: (e_1/2 + (e_1 - e_2)/4) = 3 and ((e_2 - e_1)/4 + e_2/2) = 1.25*e_1.",
+        "solution": "Node 2 gives 3*e_2 = 6*e_1 (e_2 = 2*e_1); substituting into node 1 (3*e_1 - e_2 = 12) yields e_1 = 12.00 V.",
+        "lesson_ids": [
+          "circuits-1-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "nodal-vccs-02",
+            "prompt": "In an alternate two-node circuit with the same topology (R_1 = 2.00 kΩ, R_12 = 4.00 kΩ, R_2 = 2.00 kΩ, g_m = 1.25 mS injecting into node 2), the independent current source is increased to I_s = 4.50 mA. Calculate node voltage e_1 with unit.",
+            "solution_spec": {
+              "answer": 18.0,
+              "unit": "V",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "By linearity, scaling I_s by 1.5 scales all node voltages by 1.5.",
+              "solution": "Solving 3*e_1 - e_2 = 18 with e_2 = 2*e_1 gives e_1 = 18.00 V.",
+              "lesson_ids": [
+                "circuits-1-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-3:supernode-potential",
+      "type": "numeric",
+      "prompt": "In a circuit with datum node 0, node 1 is fixed at e_1 = 15.0 V. A floating independent source of 6.00 V connects node 2 (+) to node 3 (-). Resistors are R_12 = 3.00 Ω (node 1 to 2), R_20 = 6.00 Ω (node 2 to datum), and R_30 = 2.00 Ω (node 3 to datum). Calculate node voltage e_2 with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 8.0,
+        "unit": "V",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Form a supernode around (2, 3): write combined KCL leaving nodes 2 and 3, and apply e_2 - e_3 = 6.00 V.",
+        "solution": "Combined KCL simplifies to e_2 + e_3 = 10.0 V; with e_2 - e_3 = 6.00 V, e_2 = 8.00 V.",
+        "lesson_ids": [
+          "circuits-1-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-3:nodal-matrix-table",
+      "type": "data_interpretation",
+      "prompt": "Consider the two-node VCCS circuit from the first item (I_s = 3.00 mA into node 1, R_1 = 2.00 kΩ, R_12 = 4.00 kΩ, R_2 = 2.00 kΩ, VCCS g_m*e_1 into node 2 with g_m = 1.25 mS, giving e_1 = 12.0 V and e_2 = 24.0 V). Evaluate the branch quantities and matrix symmetry (enter bare numeric values).",
+      "points": 3,
+      "objective_ids": [
+        "circuits-1-3-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "g11_ms",
+          "type": "numeric",
+          "prompt": "Self-conductance entry G_11 in the 2x2 nodal matrix G*e = i_s (in mS).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "i_vccs_ma",
+          "type": "numeric",
+          "prompt": "Current supplied by the VCCS i_d = g_m * e_1 into node 2 (in mA).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sym",
+          "type": "single_choice",
+          "prompt": "Is the 2x2 nodal matrix G symmetric (G_12 = G_21) in this VCCS circuit?",
+          "options": [
+            "No, because the VCCS shifts G_21 by -g_m = -1.25 mS while G_12 remains -0.25 mS",
+            "Yes, because all resistors are linear and reciprocal",
+            "No, because R_12 connects two non-reference nodes"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "g11_ms",
+            "type": "numeric",
+            "answer": 0.75,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "i_vccs_ma",
+            "type": "numeric",
+            "answer": 15.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sym",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "G_11 sums conductances attached to node 1 (1/2k + 1/4k = 0.75 mS); VCCS current is g_m * e_1.",
+        "solution": "G_11 = 0.75 mS, i_d = 15.0 mA, and the unidirectional VCCS breaks symmetry (G_12 != G_21); note also i_R12 = 3.0 mA.",
+        "lesson_ids": [
+          "circuits-1-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-3:nodal-rules-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate rule for systematic nodal analysis with supernodes and dependent sources.",
+      "options": [
+        "In a purely resistive circuit with only independent current sources, the nodal conductance matrix G is symmetric.",
+        "A dependent voltage source connected between two non-reference nodes requires both a supernode KCL equation and a voltage constraint equation.",
+        "Every controlling variable (v_x or i_x) of a dependent source must be expressed in terms of unknown node voltages before solving.",
+        "When a supernode encloses a floating voltage source, the current flowing through that voltage source must still appear explicitly in the supernode KCL sum."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-1-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember why we draw a supernode boundary: internal source current cancels inside the Gaussian surface.",
+        "solution": "Statements 0, 1, and 2 are exact; the floating voltage-source current is strictly internal to the supernode and cancels out of its KCL equation.",
+        "lesson_ids": [
+          "circuits-1-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-3:dependent-source-units",
+      "type": "single_choice",
+      "prompt": "A linear dependent source has constitutive law v_s = r_m * i_x. What physical type and SI unit characterize the parameter r_m?",
+      "options": [
+        "Current-controlled voltage source (CCVS), with r_m in ohms (Ω)",
+        "Voltage-controlled current source (VCCS), with r_m in siemens (S)",
+        "Voltage-controlled voltage source (VCVS), with dimensionless r_m",
+        "Current-controlled current source (CCCS), with r_m in amperes (A)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check input variable (current i_x) and output variable (voltage v_s).",
+        "solution": "Output voltage proportional to input current is a CCVS with transresistance r_m in ohms.",
+        "lesson_ids": [
+          "circuits-1-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-3:ground-choice-invariance",
+      "type": "single_choice",
+      "prompt": "If the reference datum node (0 V) is moved from node A to node B in the same linear circuit, how do branch currents and branch voltage drops behave?",
+      "options": [
+        "All branch currents and all pairwise node-voltage differences remain completely invariant.",
+        "All node voltages shift, which alters every resistor current by a constant offset.",
+        "Supernodes can no longer enclose independent voltage sources.",
+        "Power absorbed by each resistor changes sign."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Potential is defined only up to an arbitrary additive reference; physical fields depend on potential differences.",
+        "solution": "Shifting the datum shifts all node potentials by an additive constant, leaving differences v_j - v_k and branch currents unchanged.",
+        "lesson_ids": [
+          "circuits-1-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-4:supermesh-current",
+      "type": "numeric",
+      "prompt": "Two adjacent clockwise meshes 1 and 2 share an upward independent current source I_0 = 3.00 A on their common branch. Mesh 1's outer perimeter contains V_1 = 48.0 V (driving clockwise) and R_1 = 4.00 Ω; mesh 2's outer perimeter contains R_2 = 8.00 Ω and V_2 = 12.0 V (opposing clockwise current). Calculate clockwise mesh current i_2 with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4.0,
+        "unit": "A",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "Apply i_2 - i_1 = 3.00 A and supermesh KVL: -V_1 + R_1*i_1 + R_2*i_2 + V_2 = 0.",
+        "solution": "12.0*i_1 + 24.0 = 36.0 gives i_1 = 1.00 A and i_2 = 4.00 A.",
+        "lesson_ids": [
+          "circuits-1-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "supermesh-02",
+            "prompt": "In an alternate two-mesh supermesh with the same topology (I_0 = 3.00 A upward, R_1 = 4.00 Ω, R_2 = 8.00 Ω, V_2 = 12.0 V opposing), the left source is increased to V_1 = 60.0 V. Calculate clockwise mesh current i_1 with unit.",
+            "solution_spec": {
+              "answer": 2.0,
+              "unit": "A",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "current": 1
+              }
+            },
+            "feedback": {
+              "hint": "Substitute i_2 = i_1 + 3.00 into -60.0 + 4.00*i_1 + 8.00*i_2 + 12.0 = 0.",
+              "solution": "12.0*i_1 = 24.0 gives i_1 = 2.00 A.",
+              "lesson_ids": [
+                "circuits-1-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-4:source-transform-voc",
+      "type": "numeric",
+      "prompt": "A 24.0 V independent voltage source in series with R_s = 6.00 Ω connects to a parallel resistor R_p = 3.00 Ω across output port (a, b). Using source transformation, calculate the open-circuit port voltage V_ab with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 8.0,
+        "unit": "V",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Convert 24.0 V in series with 6.00 Ω into a 4.00 A current source in parallel with 6.00 Ω || 3.00 Ω.",
+        "solution": "I_N = 4.00 A and R_eq = 6.00 || 3.00 = 2.00 Ω give V_ab = 4.00 * 2.00 = 8.00 V.",
+        "lesson_ids": [
+          "circuits-1-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-4:mesh-duality-table",
+      "type": "data_interpretation",
+      "prompt": "A planar two-mesh circuit has outer resistor R_1 = 6.00 Ω and clockwise source V_1 = 24.0 V in mesh 1, shared resistor R_m = 3.00 Ω between meshes 1 and 2, and outer resistor R_2 = 6.00 Ω in mesh 2. Complete the mesh matrix and duality audit (bare numbers).",
+      "points": 3,
+      "objective_ids": [
+        "circuits-1-4-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "r11_ohm",
+          "type": "numeric",
+          "prompt": "Self-resistance diagonal entry R_11 in the 2x2 mesh matrix R*i = v_s (in Ω).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "i_shared_a",
+          "type": "numeric",
+          "prompt": "Downward current i_1 - i_2 flowing through shared resistor R_m (in A).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dual",
+          "type": "single_choice",
+          "prompt": "Under topological duality, what element/law corresponds to KCL at a node?",
+          "options": [
+            "KVL around a mesh",
+            "Ohm's law on a voltage source",
+            "Open-circuiting an inductor in DC steady state"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r11_ohm",
+            "type": "numeric",
+            "answer": 9.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "i_shared_a",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dual",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "R_11 = R_1 + R_m = 9 Ω; solving 9*i_1 - 3*i_2 = 24 and -3*i_1 + 9*i_2 = 0 gives i_1 = 3 A, i_2 = 1 A.",
+        "solution": "R_11 = 9.00 Ω, i_shared = 3.00 - 1.00 = 2.00 A, and KCL dualizes to KVL.",
+        "lesson_ids": [
+          "circuits-1-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-4:mesh-supermesh-select",
+      "type": "multiple_select",
+      "prompt": "Select every true statement regarding mesh analysis, supermeshes, and source transformations.",
+      "options": [
+        "Standard mesh analysis requires the circuit graph to be planar so interior window loops form a complete basis.",
+        "When transforming V_s in series with R_s to I_s in parallel with R_s, external port behavior is preserved, but internal power dissipation inside R_s differs when the port is open-circuited.",
+        "A dependent source may be source-transformed only if its controlling variable lies outside the transformed source-resistor branch.",
+        "Mesh analysis can directly handle non-planar 3D wire-crossings without extra loop definitions."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-1-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check planarity requirement and internal dissipation vs. port equivalence.",
+        "solution": "Statements 0, 1, and 2 hold; non-planar graphs lack a mesh window basis and require nodal or fundamental-loop analysis.",
+        "lesson_ids": [
+          "circuits-1-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-4:nonplanar-choice",
+      "type": "single_choice",
+      "prompt": "Why does mesh analysis fail on a non-planar circuit graph such as the utility graph K_3,3?",
+      "options": [
+        "The graph cannot be embedded in a plane without crossing wires, so no set of non-overlapping interior window meshes exists.",
+        "KVL ceases to hold in non-planar resistor networks.",
+        "Tellegen's theorem fails when branches cross.",
+        "Conductances become negative in non-planar graphs."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish topological planarity (mesh window basis) from fundamental KCL/KVL validity.",
+        "solution": "KCL and KVL still hold on any graph, but mesh windows are well-defined only for planar embeddings.",
+        "lesson_ids": [
+          "circuits-1-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-4:duality-pair",
+      "type": "single_choice",
+      "prompt": "Which pair represents exact topological duals in linear circuit analysis?",
+      "options": [
+        "Series resistance / parallel conductance; supernode / supermesh",
+        "Series resistance / series inductance; node voltage / open circuit",
+        "Current source / capacitor; short circuit / KCL",
+        "VCCS / resistor; KVL / Tellegen theorem"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Exchange voltage <-> current, series <-> parallel, R <-> G, and KCL <-> KVL.",
+        "solution": "Series R dualizes to parallel G, and a floating-voltage-source supernode dualizes to a shared-current-source supermesh.",
+        "lesson_ids": [
+          "circuits-1-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-5:thevenin-vth-vccs",
+      "type": "numeric",
+      "prompt": "A linear one-port network connects V_s = 18.0 V via R_1 = 6.00 Ω to output terminal a; R_2 = 12.0 Ω connects terminal a to reference terminal b; and a dependent VCCS injects g_m * v_ab (g_m = 0.0500 S) from b into terminal a. Calculate the Thevenin voltage V_th = v_ab(oc) with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 15.0,
+        "unit": "V",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Apply KCL at open-circuited terminal a: (V_th - 18)/6 + V_th/12 - 0.050*V_th = 0.",
+        "solution": "0.200 * V_th = 3.00 gives V_th = 15.00 V.",
+        "lesson_ids": [
+          "circuits-1-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "thevenin-vth-02",
+            "prompt": "In an alternate active one-port with the same topology (R_1 = 6.00 Ω, R_2 = 12.0 Ω, g_m = 0.0500 S), the independent source is set to V_s = 24.0 V. Calculate V_th with unit.",
+            "solution_spec": {
+              "answer": 20.0,
+              "unit": "V",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Scale the KCL driving current 24.0 / 6.00 = 4.00 A divided by net port conductance 0.200 S.",
+              "solution": "0.200 * V_th = 4.00 gives V_th = 20.00 V.",
+              "lesson_ids": [
+                "circuits-1-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-5:superposition-partial-v",
+      "type": "numeric",
+      "prompt": "A resistive node connects to V_s = 12.0 V via R_1 = 4.00 Ω, to ground via R_2 = 12.0 Ω, and receives an independent current source I_s = 2.00 A from ground. Using superposition, calculate ONLY the partial node voltage contributed by I_s when V_s is zeroed (with unit).",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 6.0,
+        "unit": "V",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Zero V_s by replacing it with a short circuit to ground, placing R_1 and R_2 in parallel.",
+        "solution": "With V_s shorted, R_1 || R_2 = 4 || 12 = 3.00 Ω, so v_partial = 2.00 * 3.00 = 6.00 V.",
+        "lesson_ids": [
+          "circuits-1-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-5:thevenin-norton-table",
+      "type": "data_interpretation",
+      "prompt": "Using the VCCS one-port from the first item (V_s = 18.0 V, R_1 = 6.00 Ω, R_2 = 12.0 Ω, g_m = 0.0500 S, V_th = 15.0 V), apply a port test source with V_s zeroed to complete its Norton/Thevenin table (bare numbers).",
+      "points": 3,
+      "objective_ids": [
+        "circuits-1-5-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "rth_ohm",
+          "type": "numeric",
+          "prompt": "Thevenin equivalent resistance R_th seen at port (a, b) in Ω.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "in_a",
+          "type": "numeric",
+          "prompt": "Norton short-circuit current I_N exiting terminal a when a-b is shorted in A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dep_rule",
+          "type": "single_choice",
+          "prompt": "During superposition or test-source R_th extraction, how must the VCCS g_m*v_ab be treated?",
+          "options": [
+            "Kept active at all times because it represents internal linear coupling",
+            "Open-circuited whenever V_s is set to zero",
+            "Short-circuited when calculating V_th and open-circuited for I_N"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rth_ohm",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "in_a",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dep_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "With V_s = 0, I_test / V_test = 1/6 + 1/12 - 0.050 = 0.200 S, so R_th = 5.00 Ω and I_N = V_th / R_th.",
+        "solution": "R_th = 5.00 Ω, I_N = 3.00 A, and dependent sources remain active throughout.",
+        "lesson_ids": [
+          "circuits-1-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-5:superposition-thevenin-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about linearity, superposition, and Thevenin/Norton equivalents.",
+      "options": [
+        "In a linear circuit, total resistor power p = v^2 / R CANNOT be computed by summing partial powers from individual sources.",
+        "When a linear port contains dependent sources and zero independent sources, V_th = 0 and R_th must be found using an external test source.",
+        "A Thevenin equivalent preserves the external port v-i curve but does not preserve internal power dissipation inside the original network.",
+        "Dependent current sources must be open-circuited when computing R_th by zeroing independent sources."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-1-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check quadratic power non-linearity and dependent-source handling.",
+        "solution": "Statements 0, 1, and 2 are fundamental; dependent sources must NEVER be deactivated during R_th extraction.",
+        "lesson_ids": [
+          "circuits-1-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-5:negative-rth-meaning",
+      "type": "single_choice",
+      "prompt": "If test-source extraction on a circuit containing a strong dependent source yields R_th = -10.0 Ω, what does this indicate?",
+      "options": [
+        "The active feedback supplies net power into the port over the linear regime, so connecting a passive load below 10 Ω can destabilize the linear model.",
+        "An algebraic sign error occurred because R_th can never be negative.",
+        "The circuit violates KCL at the output node.",
+        "The Norton equivalent does not exist even if V_th is finite."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Remember dependent sources are active elements capable of injecting energy at a port.",
+        "solution": "Negative port resistance indicates active power injection (negative differential resistance) before nonlinear rail saturation.",
+        "lesson_ids": [
+          "circuits-1-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-5:zero-source-shortcut",
+      "type": "single_choice",
+      "prompt": "When is the simple series/parallel resistor-reduction method (turning off all independent sources) guaranteed to give the exact R_th?",
+      "options": [
+        "Only when the subnetwork contains zero dependent sources",
+        "Whenever the circuit has at least two independent voltage sources",
+        "Only when R_L equals R_th",
+        "Whenever all nodes are planar"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check whether passive resistor reduction accounts for controlled-source coupling.",
+        "solution": "Pure series/parallel resistance reduction works only when no dependent sources are present inside the port.",
+        "lesson_ids": [
+          "circuits-1-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-6:max-power-dc",
+      "type": "numeric",
+      "prompt": "A linear DC source network has Thevenin equivalent V_th = 24.0 V and R_th = 12.0 Ω. A variable resistive load R_L is adjusted to extract maximum power. Calculate the maximum power delivered to R_L with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 12.0,
+        "unit": "W",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Match R_L = R_th and evaluate P_max = V_th^2 / (4 * R_th).",
+        "solution": "At R_L = 12.0 Ω, P_max = 24.0^2 / (4 * 12.0) = 12.00 W.",
+        "lesson_ids": [
+          "circuits-1-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "max-power-02",
+            "prompt": "An alternate linear DC source has V_th = 30.0 V and R_th = 15.0 Ω driving a variable load R_L. Calculate the maximum deliverable load power with unit.",
+            "solution_spec": {
+              "answer": 15.0,
+              "unit": "W",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate V_th^2 / (4 * R_th) at matched load R_L = R_th.",
+              "solution": "At R_L = 15.0 Ω, P_max = 30.0^2 / (4 * 15.0) = 15.00 W.",
+              "lesson_ids": [
+                "circuits-1-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-6:bridge-voc-v",
+      "type": "numeric",
+      "prompt": "A Wheatstone bridge supplied by V_s = 20.0 V has left divider R_1 = 100 Ω (top) and R_2 = 300 Ω (bottom) feeding node A, and right divider R_3 = 200 Ω (top) and R_4 = 200 Ω (bottom) feeding node B. Calculate open-circuit bridge voltage V_AB = V_A - V_B with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "V",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute V_A = V_s*R_2/(R_1+R_2) and V_B = V_s*R_4/(R_3+R_4), then subtract.",
+        "solution": "V_A = 15.0 V and V_B = 10.0 V give V_AB = 5.00 V.",
+        "lesson_ids": [
+          "circuits-1-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-6:bridge-port-table",
+      "type": "data_interpretation",
+      "prompt": "For the Wheatstone bridge above (V_s = 20.0 V, R_1 = 100 Ω, R_2 = 300 Ω, R_3 = 200 Ω, R_4 = 200 Ω, V_AB = 5.00 V), evaluate its detector port (A, B) characteristics (enter bare numeric values).",
+      "points": 3,
+      "objective_ids": [
+        "circuits-1-6-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "rth_ab_ohm",
+          "type": "numeric",
+          "prompt": "Thevenin port resistance R_th,AB seen between A and B with V_s shorted (in Ω).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pmax_mw",
+          "type": "numeric",
+          "prompt": "Maximum power transferable to a matched detector load across A-B (in mW).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "eff_match",
+          "type": "single_choice",
+          "prompt": "What is the external Thevenin power-transfer efficiency eta_th = P_L / (P_L + P_Rth) at matched load?",
+          "options": [
+            "50.0% regardless of the numerical value of R_th > 0",
+            "100% because no power is wasted at maximum transfer",
+            "25.0% because P_max uses 4*R_th in the denominator"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rth_ab_ohm",
+            "type": "numeric",
+            "answer": 175.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pmax_mw",
+            "type": "numeric",
+            "answer": 35.714285714285715,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "eff_match",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "R_th,AB = (100||300) + (200||200) = 75 + 100 = 175 Ω; P_max = 5^2 / (4*175) W.",
+        "solution": "R_th,AB = 175.0 Ω, P_max = 35.71 mW, and matched external efficiency is always 50.0%.",
+        "lesson_ids": [
+          "circuits-1-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-6:power-transfer-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding maximum power transfer, efficiency, and Wheatstone bridges.",
+      "options": [
+        "For fixed V_th and fixed R_th > 0, varying R_L maximizes load power at R_L = R_th.",
+        "Power distribution utilities select R_L >> R_th rather than R_L = R_th so line efficiency approaches 100% instead of 50%.",
+        "A Wheatstone bridge reaches null balance (V_AB = 0) whenever R_1 * R_4 = R_2 * R_3.",
+        "If R_L is fixed and R_th can be adjusted freely, setting R_th = R_L maximizes power delivered to R_L."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-1-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check what happens when R_th -> 0 at fixed R_L: P_L = V_th^2 * R_L / (R_th + R_L)^2 increases monotonically!",
+        "solution": "Statements 0, 1, and 2 are accurate; if R_th is adjustable at fixed R_L, minimizing R_th -> 0 maximizes load power.",
+        "lesson_ids": [
+          "circuits-1-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-6:fixed-load-rth-trap",
+      "type": "single_choice",
+      "prompt": "A circuit has fixed load resistor R_L = 50.0 Ω and adjustable source internal resistance R_th >= 5.00 Ω at fixed V_th = 10.0 V. Which choice of R_th maximizes power delivered to the 50.0 Ω load?",
+      "options": [
+        "R_th = 5.00 Ω (minimum possible internal resistance)",
+        "R_th = 50.0 Ω (matched to R_L)",
+        "R_th = 25.0 Ω",
+        "R_th = 100 Ω"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Examine P_L = V_th^2 * R_L / (R_th + R_L)^2 as a function of R_th when R_L is fixed.",
+        "solution": "With R_L fixed, P_L decreases monotonically with R_th, so the smallest allowed R_th = 5.00 Ω maximizes load power.",
+        "lesson_ids": [
+          "circuits-1-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-6:bridge-balance-condition",
+      "type": "single_choice",
+      "prompt": "In a Wheatstone bridge with R_1 = 250 Ω, R_2 = 500 Ω, and R_3 = 1.00 kΩ, what value of R_4 balances V_AB = 0 V?",
+      "options": [
+        "2.00 kΩ",
+        "500 Ω",
+        "1.00 kΩ",
+        "4.00 kΩ"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve R_1 * R_4 = R_2 * R_3.",
+        "solution": "R_4 = (500 * 1000) / 250 = 2000 Ω = 2.00 kΩ.",
+        "lesson_ids": [
+          "circuits-1-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-7:finite-gain-inverting",
+      "type": "numeric",
+      "prompt": "An inverting op-amp stage uses R_1 = 2.00 kΩ, R_f = 38.0 kΩ, and an op-amp with finite open-loop gain A_ol = 2000 (infinite R_in, zero R_out). For v_in = +0.800 V, calculate the exact closed-loop output voltage v_out with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": -15.049504950495049,
+        "unit": "V",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Use A_cl = (-R_f/R_1) / (1 + (1 + R_f/R_1)/A_ol).",
+        "solution": "Noise gain 1/beta = 20.0 gives A_cl = -19.0 / 1.010 = -18.812, so v_out = -15.050 V.",
+        "lesson_ids": [
+          "circuits-1-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "finite-gain-02",
+            "prompt": "If the same inverting stage (R_1 = 2.00 kΩ, R_f = 38.0 kΩ, v_in = +0.800 V) uses a lower-gain op-amp with A_ol = 1000, calculate v_out with unit.",
+            "solution_spec": {
+              "answer": -14.901960784313728,
+              "unit": "V",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate (-19.0) / (1 + 20.0 / 1000) * 0.800.",
+              "solution": "A_cl = -19.0 / 1.020 = -18.627 gives v_out = -14.902 V.",
+              "lesson_ids": [
+                "circuits-1-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-7:ideal-summing-vout",
+      "type": "numeric",
+      "prompt": "An ideal inverting summing amplifier uses feedback resistor R_f = 20.0 kΩ with two inputs: v_1 = +1.50 V through R_1 = 10.0 kΩ, and v_2 = -2.00 V through R_2 = 5.00 kΩ (non-inverting terminal grounded). Calculate output voltage v_out with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "V",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Apply KCL at the virtual-ground inverting node: v_1/R_1 + v_2/R_2 + v_out/R_f = 0.",
+        "solution": "v_out = -20.0 * (1.50/10.0 - 2.00/5.00) = 5.00 V.",
+        "lesson_ids": [
+          "circuits-1-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-7:opamp-feedback-table",
+      "type": "data_interpretation",
+      "prompt": "A non-inverting amplifier uses R_f = 90.0 kΩ and R_g = 10.0 kΩ with finite open-loop gain A_ol = 1000 (supply rails +/-15 V). Evaluate its closed-loop accuracy (bare numbers).",
+      "points": 3,
+      "objective_ids": [
+        "circuits-1-7-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "acl_gain",
+          "type": "numeric",
+          "prompt": "Actual closed-loop voltage gain A_cl (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "gain_err_pct",
+          "type": "numeric",
+          "prompt": "Magnitude of fractional gain error relative to ideal gain 10.0 (in %, e.g., 0.99 for 0.99%).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "vs_rule",
+          "type": "single_choice",
+          "prompt": "When does the virtual-short approximation v_+ = v_- break down?",
+          "options": [
+            "Under positive feedback or when output hits supply saturation rails +/-15 V",
+            "Whenever R_f exceeds R_g by more than a factor of 5",
+            "Whenever the input signal is negative"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "acl_gain",
+            "type": "numeric",
+            "answer": 9.900990099009901,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "gain_err_pct",
+            "type": "numeric",
+            "answer": 0.990099009900991,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "vs_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Feedback factor beta = 10 / (90 + 10) = 0.10, loop gain A_ol*beta = 100, so A_cl = 10 / 1.01.",
+        "solution": "A_cl = 9.9010, fractional error = 0.990%, and virtual short requires linear negative feedback.",
+        "lesson_ids": [
+          "circuits-1-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-7:opamp-properties-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about ideal and finite-gain operational amplifier circuits.",
+      "options": [
+        "The virtual-short condition v_+ = v_- is enforced by negative feedback keeping v_out within linear saturation bounds.",
+        "An ideal non-inverting amplifier presents infinite input resistance at its v_+ input terminal.",
+        "For an ideal inverting amplifier with feedback R_f and input R_1, the input port resistance seen by the source is R_1 (due to virtual ground at v_-).",
+        "A voltage follower (buffer) has zero loop gain because R_f = 0."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-1-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check feedback factor beta = 1 for a voltage follower (loop gain = A_ol * 1 = A_ol, the maximum possible!).",
+        "solution": "Statements 0, 1, and 2 hold; a unity-gain voltage follower has beta = 1 and thus maximum loop gain A_ol.",
+        "lesson_ids": [
+          "circuits-1-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-7:difference-amp-ratio",
+      "type": "single_choice",
+      "prompt": "A four-resistor difference amplifier has R_1 = 10.0 kΩ (from v_1 to v_-), R_f = 50.0 kΩ (from v_out to v_-), R_3 = 10.0 kΩ (from v_2 to v_+), and R_4 = 50.0 kΩ (from v_+ to ground). What is v_out in the ideal limit?",
+      "options": [
+        "5.00 * (v_2 - v_1)",
+        "5.00 * (v_1 - v_2)",
+        "6.00 * (v_2 - v_1)",
+        "5.00 * v_2 - 6.00 * v_1"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Because R_f/R_1 = R_4/R_3 = 5.00, the bridge-matched difference gain equals R_f/R_1.",
+        "solution": "Matched ratios yield exact common-mode rejection and differential gain v_out = 5.00*(v_2 - v_1).",
+        "lesson_ids": [
+          "circuits-1-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-7:saturation-check",
+      "type": "single_choice",
+      "prompt": "An ideal inverting amplifier (R_1 = 10.0 kΩ, R_f = 100 kΩ) powered from +/-12.0 V rails receives v_in = +2.00 V. What is the actual output voltage?",
+      "options": [
+        "-12.0 V (negative rail saturation; virtual short fails)",
+        "-20.0 V",
+        "+12.0 V",
+        "0.00 V"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check whether ideal output -10 * 2.00 = -20.0 V exceeds the +/-12.0 V supply rails.",
+        "solution": "The output clips at the negative rail -12.0 V, breaking virtual ground at v_-.",
+        "lesson_ids": [
+          "circuits-1-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-8:dc-steady-energy",
+      "type": "numeric",
+      "prompt": "In DC steady state, a V_s = 24.0 V source in series with R_1 = 4.00 Ω feeds node A, which connects to ground through two parallel branches: C = 100 μF, and R_2 = 8.00 Ω in series with L = 30.0 mH. Calculate total stored electromagnetic energy w_C + w_L with unit (in J).",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.0728,
+        "unit": "J",
+        "tolerance": 0.001,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "In DC steady state, open C and short L to find v_C = 16.0 V and i_L = 2.00 A, then sum 0.5*C*v_C^2 + 0.5*L*i_L^2.",
+        "solution": "w_C = 0.0128 J and w_L = 0.0600 J sum to 0.0728 J.",
+        "lesson_ids": [
+          "circuits-1-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "dc-energy-02",
+            "prompt": "In an alternate DC steady state with the same R_1 = 4.00 Ω, R_2 = 8.00 Ω, C = 100 μF, and L = 30.0 mH, the source voltage is raised to V_s = 36.0 V. Calculate total stored energy w_C + w_L with unit (in J).",
+            "solution_spec": {
+              "answer": 0.1638,
+              "unit": "J",
+              "tolerance": 0.001,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Doubling or scaling V_s by 1.5 scales v_C and i_L by 1.5, scaling total energy by 2.25.",
+              "solution": "v_C = 24.0 V and i_L = 3.00 A give w_C + w_L = 0.1638 J.",
+              "lesson_ids": [
+                "circuits-1-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-8:continuity-ic-jump",
+      "type": "numeric",
+      "prompt": "In the circuit above (v_C(0^-) = 16.0 V, i_L(0^-) = 2.00 A flowing toward ground), the 24.0 V source instantaneously drops to 0 V at t = 0. Defining i_C(t) downward into C under PSC, calculate i_C(0^+) immediately after switching (with unit and sign).",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": -6.0,
+        "unit": "A",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "Hold v_C(0^+) = 16.0 V and i_L(0^+) = 2.00 A by continuity, then apply KCL at node A.",
+        "solution": "R_1 draws 16.0/4.00 = 4.00 A and L carries 2.00 A out of node A, forcing i_C(0^+) = -6.00 A.",
+        "lesson_ids": [
+          "circuits-1-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-8:storage-equiv-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic filter bank connects uncharged capacitors C_1 = 20.0 μF and C_2 = 60.0 μF in series, and separately connects uncoupled inductors L_1 = 12.0 mH and L_2 = 24.0 mH in parallel. Complete the equivalent-element and continuity check (bare numbers).",
+      "points": 3,
+      "objective_ids": [
+        "circuits-1-8-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "ceq_uf",
+          "type": "numeric",
+          "prompt": "Equivalent series capacitance C_eq in μF.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "leq_mh",
+          "type": "numeric",
+          "prompt": "Equivalent parallel inductance L_eq in mH.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "jump_var",
+          "type": "single_choice",
+          "prompt": "When a switch closes instantaneously in a circuit with finite currents and voltages, which quantities may jump discontinuously at t = 0^+?",
+          "options": [
+            "Capacitor current i_C and inductor voltage v_L",
+            "Capacitor voltage v_C and inductor current i_L",
+            "Both v_C and i_C simultaneously in a finite-current RC loop"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ceq_uf",
+            "type": "numeric",
+            "answer": 15.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "leq_mh",
+            "type": "numeric",
+            "answer": 8.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "jump_var",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Series capacitors combine like parallel resistors; parallel uncoupled inductors combine like parallel resistors.",
+        "solution": "C_eq = 15.0 μF, L_eq = 8.0 mH, and i_C / v_L can jump while state variables v_C / i_L stay continuous.",
+        "lesson_ids": [
+          "circuits-1-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-8:energy-storage-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about linear capacitors, inductors, and switching continuity.",
+      "options": [
+        "In DC steady state, an ideal capacitor behaves as an open circuit and an ideal inductor behaves as a short circuit.",
+        "Stored energy w_C = (1/2)*C*v^2 and w_L = (1/2)*L*i^2 cannot jump instantaneously unless infinite power impulses occur.",
+        "Capacitors in parallel add directly (C_eq = C_1 + C_2), whereas uncoupled inductors in series add directly (L_eq = L_1 + L_2).",
+        "A capacitor carrying constant nonzero DC current i_C = 2.0 A maintains constant voltage dv_C/dt = 0."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-1-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check i_C = C * dv_C/dt: constant nonzero i_C implies linearly ramping v_C, not constant v_C.",
+        "solution": "Statements 0, 1, and 2 hold; constant nonzero capacitor current ramps voltage linearly at i_C / C.",
+        "lesson_ids": [
+          "circuits-1-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-8:inductor-integral-law",
+      "type": "single_choice",
+      "prompt": "An inductor L = 50.0 mH carries initial current i_L(0) = 1.00 A and experiences a constant terminal voltage v_L = +4.00 V for t in [0, 20.0 ms]. What is i_L(20.0 ms)?",
+      "options": [
+        "2.60 A",
+        "1.60 A",
+        "0.60 A",
+        "5.00 A"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Integrate i_L(t) = i_L(0) + (1/L) * integral(v_L dt).",
+        "solution": "i_L(20 ms) = 1.00 + (4.00 * 0.020) / 0.050 = 1.00 + 1.60 = 2.60 A.",
+        "lesson_ids": [
+          "circuits-1-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-8:capacitor-power-sign",
+      "type": "single_choice",
+      "prompt": "A 10.0 μF capacitor has v_C(t) = -5.00 V and dv_C/dt = +200 V/s under PSC. Is the capacitor currently absorbing or delivering energy?",
+      "options": [
+        "Delivering energy to the circuit, because i_C = +2.00 mA and p = v_C * i_C = -10.0 mW < 0 (|v_C| is decreasing)",
+        "Absorbing energy, because dv_C/dt > 0",
+        "Zero instantaneous power, because v_C and i_C are always orthogonal in DC",
+        "Absorbing +10.0 mW, because stored energy is always positive"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute p = C * v_C * (dv_C/dt): since v_C < 0 and dv_C/dt > 0, |v_C| is shrinking.",
+        "solution": "p = (10e-6)*(-5.00)*(+200) = -10.0 mW < 0, so stored energy (1/2)*C*v_C^2 is decreasing (delivering power).",
+        "lesson_ids": [
+          "circuits-1-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-9:rc-step-voltage",
+      "type": "numeric",
+      "prompt": "A first-order RC circuit has Thevenin source parameters V_th = 20.0 V and R_th = 50.0 Ω connected to C = 40.0 μF for t >= 0, with initial voltage v_C(0^-) = 5.00 V. Calculate v_C(t) at t = 2.00 ms with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 14.481808382428365,
+        "unit": "V",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute tau = R_th * C = 2.00 ms, then evaluate v_C(t) = V_th + (v_C(0) - V_th)*exp(-t/tau).",
+        "solution": "At t = tau = 2.00 ms, v_C = 20.0 - 15.0 * e^-1 = 14.482 V.",
+        "lesson_ids": [
+          "circuits-1-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "rc-step-02",
+            "prompt": "In an alternate first-order RC circuit (R_th = 50.0 Ω, C = 40.0 μF, v_C(0^-) = 5.00 V), the Thevenin step voltage is V_th = 25.0 V. Calculate v_C(t) at t = 2.00 ms with unit.",
+            "solution_spec": {
+              "answer": 17.64241117657115,
+              "unit": "V",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 25.0 + (5.00 - 25.0) * exp(-1) at t = tau.",
+              "solution": "v_C(2.00 ms) = 25.0 - 20.0 * e^-1 = 17.642 V.",
+              "lesson_ids": [
+                "circuits-1-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-9:rl-step-current",
+      "type": "numeric",
+      "prompt": "An initially unenergized inductor L = 60.0 mH (i_L(0^-) = 0 A) is connected at t = 0 to a Thevenin network with V_th = 30.0 V and R_th = 15.0 Ω. Calculate inductor current i_L(t) at t = 4.00 ms with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.2642411176571153,
+        "unit": "A",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "Find tau_RL = L / R_th = 4.00 ms and steady state i_L(inf) = V_th / R_th = 2.00 A.",
+        "solution": "At t = tau_RL = 4.00 ms, i_L = 2.00 * (1 - e^-1) = 1.2642 A.",
+        "lesson_ids": [
+          "circuits-1-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-9:zir-zsr-table",
+      "type": "data_interpretation",
+      "prompt": "Decompose the RC step response from the first item (V_th = 20.0 V, R_th = 50.0 Ω, C = 40.0 μF, v_C(0^-) = 5.00 V, tau = 2.00 ms) into Zero-Input Response (ZIR) and Zero-State Response (ZSR) at t = 2.00 ms (bare numbers).",
+      "points": 4,
+      "objective_ids": [
+        "circuits-1-9-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "v_zir_v",
+          "type": "numeric",
+          "prompt": "Zero-Input Response v_ZIR(2.00 ms) in V.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "v_zsr_v",
+          "type": "numeric",
+          "prompt": "Zero-State Response v_ZSR(2.00 ms) in V.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "t_1pct_ms",
+          "type": "numeric",
+          "prompt": "Time required for |v_C(t) - V_th| to decay to 1% of |v_C(0) - V_th| (in ms).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "linearity_split",
+          "type": "single_choice",
+          "prompt": "Why do v_ZIR(t) and v_ZSR(t) sum exactly to v_C(t)?",
+          "options": [
+            "Because the governing first-order ODE is linear, allowing independent superposition of initial-condition and source excitations",
+            "Because initial capacitor energy and source voltage are always orthogonal in power",
+            "Only when v_C(0) is strictly smaller than V_th / 2"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "v_zir_v",
+            "type": "numeric",
+            "answer": 1.8393972058572117,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "v_zsr_v",
+            "type": "numeric",
+            "answer": 12.642411176571153,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "t_1pct_ms",
+            "type": "numeric",
+            "answer": 9.210340371976184,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "linearity_split",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "v_ZIR = 5.00*e^-1, v_ZSR = 20.0*(1 - e^-1), and t_1% = tau * ln(100).",
+        "solution": "v_ZIR = 1.839 V, v_ZSR = 12.642 V, t_1% = 9.210 ms.",
+        "lesson_ids": [
+          "circuits-1-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-9:first-order-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about first-order RC and RL transients.",
+      "options": [
+        "At t = 5*tau, the transient exponential term e^(-5) has decayed to approximately 0.674% of its initial amplitude.",
+        "In a sequential pulse circuit where a switch toggles at t = t_1, the post-toggle response uses x(t_1^+) = x(t_1^-) and a newly computed Thevenin equivalent for t >= t_1.",
+        "The time constant tau_RL = L / R_th shrinks when Thevenin resistance R_th increases, whereas tau_RC = R_th * C grows when R_th increases.",
+        "If initial state x(0^+) equals steady-state x(inf), the Zero-Input Response and Zero-State Response are both identically zero."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-1-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check ZIR and ZSR individually when x(0+) = x(inf) != 0: each is nonzero, though their transient terms cancel!",
+        "solution": "Statements 0, 1, and 2 hold; when x(0+) = x(inf) != 0, ZIR decays while ZSR grows so their sum remains constant.",
+        "lesson_ids": [
+          "circuits-1-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-9:tau-scaling-choice",
+      "type": "single_choice",
+      "prompt": "If two identical 10.0 μF capacitors are placed in parallel across a 500 Ω Thevenin source, how does the RC time constant change compared to a single 10.0 μF capacitor?",
+      "options": [
+        "Doubles from 5.00 ms to 10.0 ms",
+        "Halves from 5.00 ms to 2.50 ms",
+        "Remains unchanged at 5.00 ms",
+        "Quadruples to 20.0 ms"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Parallel capacitors add (C_eq = 2*C), and tau = R_th * C_eq.",
+        "solution": "C_eq doubles to 20.0 μF, doubling tau to 500 * 20e-6 = 10.0 ms.",
+        "lesson_ids": [
+          "circuits-1-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-9:pulse-continuity",
+      "type": "single_choice",
+      "prompt": "A 10 V pulse charges an initially uncharged RC circuit (tau = 1.00 ms) from t = 0 to t = 1.00 ms, then the source switches to 0 V for t > 1.00 ms with the same R_th. What is v_C(1.00 ms^+)?",
+      "options": [
+        "6.321 V (continuous from t = 1.00 ms^-)",
+        "0.000 V (resets instantaneously with the source)",
+        "10.00 V",
+        "3.679 V"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate v_C(1.00 ms^-) = 10*(1 - e^-1) and enforce capacitor voltage continuity.",
+        "solution": "v_C(1.00 ms^+) = v_C(1.00 ms^-) = 10.0*(1 - e^-1) = 6.321 V.",
+        "lesson_ids": [
+          "circuits-1-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-10:rlc-damped-omega",
+      "type": "numeric",
+      "prompt": "A series RLC circuit has R = 16.0 Ω, L = 20.0 mH, and C = 50.0 μF. Calculate the damped natural angular frequency omega_d with unit (in rad/s).",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 916.515138991168,
+        "unit": "rad/s",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute omega_0 = 1/sqrt(LC), alpha = R/(2L), and omega_d = sqrt(omega_0^2 - alpha^2).",
+        "solution": "omega_0 = 1000 rad/s and alpha = 400 s^-1 give omega_d = 916.52 rad/s.",
+        "lesson_ids": [
+          "circuits-1-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "rlc-wd-02",
+            "prompt": "In an alternate series RLC circuit with L = 20.0 mH and C = 50.0 μF, resistance is lowered to R = 12.0 Ω. Calculate the damped natural frequency omega_d with unit (in rad/s).",
+            "solution_spec": {
+              "answer": 953.9392014169456,
+              "unit": "rad/s",
+              "tolerance": 1.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "With R = 12.0 Ω, alpha = 300 s^-1 and omega_0 = 1000 rad/s.",
+              "solution": "omega_d = sqrt(1000^2 - 300^2) = 953.94 rad/s.",
+              "lesson_ids": [
+                "circuits-1-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-10:rlc-step-peak",
+      "type": "numeric",
+      "prompt": "The series RLC circuit above (R = 16.0 Ω, L = 20.0 mH, C = 50.0 μF, initially zero energy) is driven at t = 0 by a V_s = 25.0 V DC step. Calculate the first peak capacitor voltage v_C(t_p) with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 31.345668049502716,
+        "unit": "V",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Peak occurs at t_p = pi / omega_d, where v_C(t_p) = V_s * (1 + exp(-alpha * pi / omega_d)).",
+        "solution": "With alpha*pi/omega_d = 1.3711, v_C(t_p) = 31.346 V.",
+        "lesson_ids": [
+          "circuits-1-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-10:parallel-rlc-table",
+      "type": "data_interpretation",
+      "prompt": "A parallel RLC network has R = 25.0 Ω, L = 10.0 mH, and C = 100 μF. Evaluate its characteristic parameters and duality behavior (bare numeric values).",
+      "points": 4,
+      "objective_ids": [
+        "circuits-1-10-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "alpha_par",
+          "type": "numeric",
+          "prompt": "Parallel Neper attenuation rate alpha = 1/(2*R*C) in s^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "zeta_par",
+          "type": "numeric",
+          "prompt": "Dimensionless damping ratio zeta = alpha / omega_0.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r_crit_ohm",
+          "type": "numeric",
+          "prompt": "Parallel resistance R_crit (in Ω) required for critical damping (zeta = 1).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r_dir",
+          "type": "single_choice",
+          "prompt": "How does raising R from 25.0 Ω to 50.0 Ω affect damping in a PARALLEL RLC circuit?",
+          "options": [
+            "Decreases damping ratio zeta (more oscillatory), opposite to a series RLC loop",
+            "Increases damping ratio zeta toward overdamped response",
+            "Leaves alpha unchanged because alpha depends only on L and C"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "alpha_par",
+            "type": "numeric",
+            "answer": 200.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "zeta_par",
+            "type": "numeric",
+            "answer": 0.2,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r_crit_ohm",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r_dir",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "In parallel RLC, alpha = 1/(2RC) and R_crit = (1/2)*sqrt(L/C).",
+        "solution": "alpha = 200.0 s^-1, zeta = 0.200, R_crit = 5.00 Ω; larger parallel R draws less damping current.",
+        "lesson_ids": [
+          "circuits-1-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-10:rlc-regimes-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about second-order RLC natural and step responses.",
+      "options": [
+        "Critical damping (alpha = omega_0, zeta = 1) achieves the fastest monotonic decay without sinusoidal oscillation.",
+        "In an overdamped circuit (zeta > 1), the characteristic equation has two distinct negative real roots s_1, s_2.",
+        "For an initially unenergized series RLC step response, dv_C/dt(0^+) = 0 because i_L(0^+) = 0.",
+        "Increasing resistance R always increases damping ratio zeta in both series and parallel RLC topologies."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-1-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check parallel RLC damping ratio zeta_par = (1/(2R))*sqrt(L/C).",
+        "solution": "Statements 0, 1, and 2 hold; increasing R lowers damping in parallel RLC.",
+        "lesson_ids": [
+          "circuits-1-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-10:series-critical-r",
+      "type": "single_choice",
+      "prompt": "A series RLC circuit has L = 40.0 mH and C = 10.0 μF. What resistance R produces critical damping (zeta = 1)?",
+      "options": [
+        "126.5 Ω",
+        "63.25 Ω",
+        "31.62 Ω",
+        "253.0 Ω"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve zeta_ser = (R/2)*sqrt(C/L) = 1 => R = 2*sqrt(L/C).",
+        "solution": "R_crit = 2 * sqrt(0.040 / 10e-6) = 2 * sqrt(4000) = 126.5 Ω.",
+        "lesson_ids": [
+          "circuits-1-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-10:overdamped-slope-sign",
+      "type": "single_choice",
+      "prompt": "Why can an overdamped step response starting from zero state exhibit zero overshoot, whereas nonzero initial inductor current can cause a single extremum?",
+      "options": [
+        "Zero initial energy forces dv_C/dt(0^+) = 0 with negative real modes, whereas initial i_L(0^+) > 0 can push v_C past steady state before decaying exponentially.",
+        "Overdamped roots become complex whenever i_L(0^+) != 0.",
+        "Capacitor continuity fails in overdamped circuits.",
+        "Inductors store negative energy when zeta > 1."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider linear combinations A_1*e^(s_1*t) + A_2*e^(s_2*t) with nonzero initial slope.",
+        "solution": "Two real exponential terms with opposite signs can produce one overshoot peak if initial current drives a large positive dv_C/dt(0^+).",
+        "lesson_ids": [
+          "circuits-1-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-11:ac-node-phasor-mag",
+      "type": "numeric",
+      "prompt": "In sinusoidal steady state at omega = 1000 rad/s, a source phasor V_s = 30.0∠0° V (peak amplitude) feeds node A through R_1 = 20.0 Ω. Node A connects to ground via two parallel branches: L = 40.0 mH, and R_2 = 40.0 Ω in series with C = 25.0 μF. Calculate the peak voltage magnitude |V_A| with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 23.533936216582088,
+        "unit": "V",
+        "tolerance": 0.03,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Combine Y_L = -j0.025 S and Y_RC = 1/(40 - j40) = 0.0125 + j0.0125 S to get Z_p = 40 + j40 Ω, then apply complex voltage division.",
+        "solution": "|V_A| = 30.0 * |40 + j40| / |60 + j40| = 23.534 V.",
+        "lesson_ids": [
+          "circuits-1-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ac-phasor-02",
+            "prompt": "In the same AC network at omega = 1000 rad/s (R_1 = 20.0 Ω, L = 40.0 mH, R_2 = 40.0 Ω, C = 25.0 μF), the source amplitude is increased to V_s = 45.0∠0° V. Calculate |V_A| with unit.",
+            "solution_spec": {
+              "answer": 35.30090432487313,
+              "unit": "V",
+              "tolerance": 0.03,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Scale the linear complex divider ratio by 45.0 / 30.0 = 1.50.",
+              "solution": "|V_A| = 45.0 * |40 + j40| / |60 + j40| = 35.301 V.",
+              "lesson_ids": [
+                "circuits-1-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-11:series-impedance-mag",
+      "type": "numeric",
+      "prompt": "A series branch consists of R = 18.0 Ω, L = 30.0 mH, and C = 50.0 μF operating at omega = 2000 rad/s. Calculate the impedance magnitude |Z| with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 53.14132102234569,
+        "unit": "Ω",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute X_L = omega*L, X_C = -1/(omega*C), net reactance X = X_L + X_C, and |Z| = sqrt(R^2 + X^2).",
+        "solution": "X_L = 60.0 Ω and 1/(omega*C) = 10.0 Ω give X = +50.0 Ω and |Z| = 53.141 Ω.",
+        "lesson_ids": [
+          "circuits-1-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-11:phasor-admittance-table",
+      "type": "data_interpretation",
+      "prompt": "For the first AC network (V_s = 30.0∠0° V, omega = 1000 rad/s, R_1 = 20.0 Ω, Z_p = 40.0 + j40.0 Ω), compute the source current and node-A phase angle (enter bare numeric values).",
+      "points": 3,
+      "objective_ids": [
+        "circuits-1-11-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "is_mag_a",
+          "type": "numeric",
+          "prompt": "Peak magnitude of source current |I_s| in A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "va_phase_rad",
+          "type": "numeric",
+          "prompt": "Phase angle of V_A relative to V_s in radians (between -pi/2 and +pi/2).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "multi_freq",
+          "type": "single_choice",
+          "prompt": "If a second sinusoidal source at omega_2 = 3000 rad/s is added to the circuit, how must total steady-state v_A(t) be computed?",
+          "options": [
+            "Solve a separate phasor circuit at omega_2 = 3000 rad/s and sum the two time-domain waveforms",
+            "Add the omega_1 and omega_2 phasors directly as complex numbers at omega_1",
+            "Multiply omega_1 impedances by 3 and reuse a single complex divider"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "is_mag_a",
+            "type": "numeric",
+            "answer": 0.41602514716892186,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "va_phase_rad",
+            "type": "numeric",
+            "answer": 0.19739555984988075,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "multi_freq",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "I_s = 30.0 / (60 + j40), and angle(V_A) = angle(40+j40) - angle(60+j40).",
+        "solution": "|I_s| = 0.4160 A, phase(V_A) = 0.1974 rad, and different frequencies superpose only in the time domain.",
+        "lesson_ids": [
+          "circuits-1-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-11:phasor-impedance-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about phasor transformation and complex impedance.",
+      "options": [
+        "The phasor transform maps time-domain differentiation d/dt onto multiplication by j*omega for fixed-frequency sinusoids.",
+        "In a pure inductor, sinusoidal voltage leads sinusoidal current by 90 degrees (+pi/2 rad).",
+        "In a pure capacitor, admittance Y_C = j*omega*C increases linearly with angular frequency omega.",
+        "Complex impedance Z(j*omega) is itself a rotating time-varying phasor oscillating at frequency omega."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-1-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish complex numbers representing LTI network ratios (Z) from rotating signal phasors (V, I).",
+        "solution": "Statements 0, 1, and 2 are exact; impedance Z(j*omega) is a time-invariant complex ratio, NOT a rotating phasor.",
+        "lesson_ids": [
+          "circuits-1-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-11:capacitive-reactance-limit",
+      "type": "single_choice",
+      "prompt": "In a series RC circuit driven at very low angular frequency omega -> 0 (DC limit), how does capacitor impedance Z_C = 1/(j*omega*C) behave?",
+      "options": [
+        "|Z_C| -> infinity (approaches an open circuit)",
+        "|Z_C| -> 0 (approaches a short circuit)",
+        "Z_C -> R",
+        "|Z_C| oscillates between 0 and 1 Ω"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate 1 / (omega * C) as omega approaches zero.",
+        "solution": "As omega -> 0, |Z_C| = 1/(omega*C) -> infinity, recovering the DC steady-state open circuit.",
+        "lesson_ids": [
+          "circuits-1-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-11:thevenin-ac-form",
+      "type": "single_choice",
+      "prompt": "When reducing a linear AC single-frequency subnetwork to its Thevenin equivalent at port (a, b), what quantities define the equivalent?",
+      "options": [
+        "Open-circuit phasor voltage V_th(j*omega) in series with complex impedance Z_th(j*omega) = R_th + j*X_th",
+        "DC resistance R_th and peak voltage magnitude |V_th| without phase",
+        "Only a real resistor because reactive components store zero average energy",
+        "Time-domain convolution integral independent of frequency"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Thevenin theorem holds in the phasor domain with complex phasor V_th and complex impedance Z_th.",
+        "solution": "An AC single-frequency one-port reduces to complex phasor V_th in series with complex impedance Z_th(j*omega).",
+        "lesson_ids": [
+          "circuits-1-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-12:pf-correction-cap",
+      "type": "numeric",
+      "prompt": "An inductive AC load consumes P = 3600 W at V_rms = 120 V and omega = 500 rad/s with lagging power factor 0.600. Calculate the parallel shunt capacitance C (in μF; enter the numerical value only) needed to correct the power factor to 0.960 lagging.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 520.8333333333335,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use C = P * (tan(theta_1) - tan(theta_2)) / (omega * V_rms^2) and convert F to μF.",
+        "solution": "tan(theta_1) = 1.3333 and tan(theta_2) = 0.29167 give C = 520.83 μF.",
+        "lesson_ids": [
+          "circuits-1-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "pf-cap-02",
+            "prompt": "An alternate inductive load at V_rms = 120 V and omega = 500 rad/s consumes P = 4800 W at lagging power factor 0.600. Calculate the shunt capacitance C (in μF; enter the numerical value only) to reach 0.960 lagging.",
+            "solution_spec": {
+              "answer": 694.4444444444445,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Required capacitance scales linearly with P at fixed voltage, frequency, and angles.",
+              "solution": "C = 4800 * (1.3333 - 0.29167) / (500 * 120^2) * 1e6 = 694.44 μF.",
+              "lesson_ids": [
+                "circuits-1-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-12:ac-conjugate-pmax",
+      "type": "numeric",
+      "prompt": "An AC Thevenin source with RMS open-circuit voltage |V_th,rms| = 24.0 V and Z_th = 16.0 + j12.0 Ω drives an adjustable complex load Z_L = R_L + j*X_L. Calculate the maximum average real power deliverable to Z_L with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 9.0,
+        "unit": "W",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Choose Z_L = Z_th* = 16.0 - j12.0 Ω so reactances cancel, giving P_max = |V_th,rms|^2 / (4 * R_th).",
+        "solution": "Canceling X_th leaves 32.0 Ω total resistance and P_max = 24.0^2 / (4 * 16.0) = 9.00 W.",
+        "lesson_ids": [
+          "circuits-1-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-12:complex-power-table",
+      "type": "data_interpretation",
+      "prompt": "For the inductive load in the first item (P = 3600 W, V_rms = 120 V, initial pf = 0.600 lagging, corrected to pf = 0.960 lagging), complete the complex-power and feeder-current ledger (bare numeric values).",
+      "points": 4,
+      "objective_ids": [
+        "circuits-1-12-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "q1_var",
+          "type": "numeric",
+          "prompt": "Initial lagging reactive power Q_1 before correction (in var).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "s1_va",
+          "type": "numeric",
+          "prompt": "Initial apparent power S_1 = |S_1| before correction (in VA).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "irms_after_a",
+          "type": "numeric",
+          "prompt": "Line RMS current magnitude I_rms after correction to pf = 0.960 (in A).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_change",
+          "type": "single_choice",
+          "prompt": "When the parallel ideal capacitor corrects pf from 0.600 to 0.960 at fixed V_rms, how does load real power P change?",
+          "options": [
+            "P stays constant at 3600 W because an ideal capacitor absorbs zero average real power",
+            "P drops to 60% of 3600 W",
+            "P increases by Q_C"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "q1_var",
+            "type": "numeric",
+            "answer": 4800.000000000001,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "s1_va",
+            "type": "numeric",
+            "answer": 6000.0,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "irms_after_a",
+            "type": "numeric",
+            "answer": 31.25,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_change",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Q_1 = P*tan(theta_1), S_1 = P/pf_1, and I_rms,new = (P/pf_2) / V_rms.",
+        "solution": "Q_1 = 4800.0 var, S_1 = 6000.0 VA, and corrected I_rms = 31.25 A.",
+        "lesson_ids": [
+          "circuits-1-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-12:ac-power-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about AC instantaneous power, RMS phasors, and complex power.",
+      "options": [
+        "Complex power S = V_rms * conj(I_rms) = P + j*Q has real part equal to average power P and imaginary part equal to reactive power Q.",
+        "Inductive lagging loads have theta_v - theta_i > 0 and absorb positive reactive power Q > 0.",
+        "Instantaneous power p(t) = v(t)*i(t) oscillates at twice the drive frequency (2*omega) around its average value P.",
+        "A pure capacitor has power factor equal to 1 because current and voltage are sinusoidal."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-1-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check phase difference +/-90 deg for pure reactive elements: cos(90 deg) = 0.",
+        "solution": "Statements 0, 1, and 2 hold; a pure capacitor has 90-degree phase shift and zero power factor (pf = 0).",
+        "lesson_ids": [
+          "circuits-1-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-12:rms-vs-peak-pmax",
+      "type": "single_choice",
+      "prompt": "Why does the AC conjugate-match maximum power formula use 1/(8*R_th) when written in terms of peak amplitude V_m,th, versus 1/(4*R_th) with V_th,rms?",
+      "options": [
+        "Because V_th,rms = V_m,th / sqrt(2), squaring V_m,th introduces an extra factor of 1/2.",
+        "Because reactive power doubles apparent power in peak units.",
+        "Because only half the cycle transfers energy in AC.",
+        "Because peak amplitude applies only to capacitive loads."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Substitute V_rms^2 = V_m^2 / 2 into V_rms^2 / (4*R_th).",
+        "solution": "Squaring V_rms = V_m/sqrt(2) converts V_rms^2/(4*R_th) directly into V_m^2/(8*R_th).",
+        "lesson_ids": [
+          "circuits-1-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-12:reactive-power-meaning",
+      "type": "single_choice",
+      "prompt": "What does positive reactive power Q > 0 physically signify in sinusoidal steady state?",
+      "options": [
+        "Zero-average energy oscillating back and forth between the source and net inductive magnetic storage each cycle.",
+        "Irreversible Joule heating in wire resistance.",
+        "Steady DC power delivered to a battery.",
+        "Violation of Tellegen's conservation theorem."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish average energy conversion P from reversible 2*omega energy exchange Q.",
+        "solution": "Q measures amplitude of reversible reactive energy sloshing at 2*omega, averaging zero over every period.",
+        "lesson_ids": [
+          "circuits-1-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-13:ck02-vload",
+      "type": "numeric",
+      "prompt": "From labs/circuits-lab-traces.csv, recompute the predicted DC loaded terminal voltage V_L = V_th * R_L / (R_th + R_L) for record CK02 with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 9.0,
+        "unit": "V",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Read v_oc_v = 12.0, r_th_ohm = 40.0, and r_load_ohm = 120.0 for CK02.",
+        "solution": "V_L(CK02) = 12.0 * 120.0 / (40.0 + 120.0) = 9.000 V.",
+        "lesson_ids": [
+          "circuits-1-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ck06-vload",
+            "prompt": "From labs/circuits-lab-traces.csv, recompute the predicted DC loaded terminal voltage V_L = V_th * R_L / (R_th + R_L) for record CK06 with unit.",
+            "solution_spec": {
+              "answer": 12.5,
+              "unit": "V",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Read v_oc_v = 15.0, r_th_ohm = 50.0, and r_load_ohm = 250.0 for CK06.",
+              "solution": "V_L(CK06) = 15.0 * 250.0 / (50.0 + 250.0) = 12.500 V.",
+              "lesson_ids": [
+                "circuits-1-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-13:ck03-ac-power",
+      "type": "numeric",
+      "prompt": "From labs/circuits-lab-traces.csv, recompute the predicted series-RLC AC real power P = V_rms^2 * R_s / (R_s^2 + X^2) for record CK03 with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.3840830449826989,
+        "unit": "W",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "For CK03: w=1000 rad/s, L=70 mH, C=25 uF -> X = +30 Ω, R_s = 16 Ω -> |Z|^2 = 1156 Ω^2.",
+        "solution": "P(CK03) = 10.0^2 * 16.0 / (16.0^2 + 30.0^2) = 1.3841 W (note also CK06 gives 6.0000 W).",
+        "lesson_ids": [
+          "circuits-1-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile records CK04 and CK05 in labs/circuits-lab-traces.csv across transient and AC channels (enter bare numeric values).",
+      "points": 4,
+      "objective_ids": [
+        "circuits-1-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "ck04_tau_pred",
+          "type": "numeric",
+          "prompt": "Nominal first-order RC time constant R_s * C for CK04 (in ms).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ck05_theta_rad",
+          "type": "numeric",
+          "prompt": "Predicted AC phase angle theta = arctan(X / R_s) for CK05 (in rad).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ck05_p_pred",
+          "type": "numeric",
+          "prompt": "Model-predicted AC real power P for CK05 despite its blank measured column (in W).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ck04_diag",
+          "type": "single_choice",
+          "prompt": "What inconsistency distinguishes record CK04 in the dataset?",
+          "options": [
+            "Measured tau (0.620 ms) is 2.58x slower than nominal R_s*C (0.240 ms) while DC V_L and AC P match",
+            "Measured DC load voltage V_L violates the voltage divider ratio",
+            "AC phase angle theta has the wrong sign for capacitive reactance"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ck04_tau_pred",
+            "type": "numeric",
+            "answer": 0.24,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ck05_theta_rad",
+            "type": "numeric",
+            "answer": 0.8960553845713439,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ck05_p_pred",
+            "type": "numeric",
+            "answer": 2.341463414634146,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ck04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute R_s*C*1e-3 for CK04 and X = 80 - 50 = +30 Ω for CK05.",
+        "solution": "CK04 tau_pred = 0.240 ms vs measured 0.620 ms; CK05 theta = 0.8961 rad, P_pred = 2.3415 W.",
+        "lesson_ids": [
+          "circuits-1-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-13:lab-provenance-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate methodological rule for interpreting labs/circuits-lab-traces.csv.",
+      "options": [
+        "Blank measured_real_power_w in CK05 denotes an unrecorded measurement channel and must never be replaced with 0 W.",
+        "Records CK01-CK03 share identical (V_th, R_th, C, L, omega, V_rms) within r-sweep and are correlated sweep points rather than independent samples.",
+        "Every record carries data_status = synthetic-original and establishes no hardware certification or bench calibration.",
+        "Replacing the blank field in CK05 with 0 W proves that CK05 had an open-circuited load."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-1-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Preserve missingness without zero-imputation and respect correlated sweep structure.",
+        "solution": "Statements 0, 1, and 2 are essential data-provenance practices; zero-imputing blank CK05 corrupts physical interpretation.",
+        "lesson_ids": [
+          "circuits-1-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-13:ck05-missing-rule",
+      "type": "single_choice",
+      "prompt": "Why must an analyst keep CK05's measured_real_power_w blank instead of entering 0.0?",
+      "options": [
+        "0.0 W asserts zero power dissipation (open circuit or purely reactive impedance), whereas CK05 is simply an unrecorded measurement.",
+        "0.0 W causes the phase angle arctan(X/R_s) to diverge to infinity.",
+        "CSV parsers forbid numeric zeros in power columns.",
+        "CK05 has infinite resistance R_s."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish physical zero dissipation from missing telemetry.",
+        "solution": "Entering 0.0 falsely implies zero real power rather than an unrecorded channel.",
+        "lesson_ids": [
+          "circuits-1-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-13:ck06-resonance-check",
+      "type": "single_choice",
+      "prompt": "Why is pf_angle_rad = 0.000000 for record CK06 at omega = 1000 rad/s?",
+      "options": [
+        "Inductive reactance w*L = 80.0 Ω exactly cancels capacitive reactance 1/(w*C) = 80.0 Ω at series resonance.",
+        "Series resistance R_s = 0 Ω in CK06.",
+        "The AC voltage source V_rms is zero.",
+        "Capacitor C is shorted to ground."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check w*L = 1000*0.080 = 80 Ω and 1/(w*C) = 1/(1000*12.5e-6) = 80 Ω.",
+        "solution": "Exact cancellation X_L + X_C = 0 places CK06 at series resonance with zero phase angle and unity power factor.",
+        "lesson_ids": [
+          "circuits-1-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-14:coupled-tsettle-ms",
+      "type": "numeric",
+      "prompt": "A buffered power-interface stage has R_eq = 60.0 Ω, C = 30.0 μF, and L = 15.0 mH. Calculate the first-order 1% settling time t_settle = R_eq * C * ln(100) (in ms; enter the numerical value only).",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 8.289306334778564,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute tau = 60.0 * 30.0e-6 = 1.80 ms and multiply by ln(100) = 4.60517.",
+        "solution": "t_settle = 1.80 * 4.60517 = 8.289 ms.",
+        "lesson_ids": [
+          "circuits-1-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "tsettle-02",
+            "prompt": "If R_eq is raised to 80.0 Ω with the same C = 30.0 μF and L = 15.0 mH, calculate the new 1% settling time t_settle (in ms; enter the numerical value only).",
+            "solution_spec": {
+              "answer": 11.05240844637142,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 80.0 * 30.0e-3 * ln(100).",
+              "solution": "t_settle = 11.052 ms.",
+              "lesson_ids": [
+                "circuits-1-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-14:coupled-zeta",
+      "type": "numeric",
+      "prompt": "For the same interface parameters (R_eq = 60.0 Ω, C = 30.0 μF, L = 15.0 mH), calculate the dimensionless series-RLC damping ratio zeta = (R_eq/2)*sqrt(C/L) (numerical value only).",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.3416407864998738,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use SI units: C = 30.0e-6 F and L = 0.0150 H inside the square root.",
+        "solution": "zeta = 30.0 * sqrt(0.0020) = 1.3416.",
+        "lesson_ids": [
+          "circuits-1-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-14:coupled-constraints-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate the remaining DC and AC channels for a coupled stage with V_th = 20.0 V, R_th = 20.0 Ω, R_L = 80.0 Ω, R_eq = 60.0 Ω, C = 30.0 μF, L = 15.0 mH, and omega = 2000 rad/s (bare numeric values).",
+      "points": 4,
+      "objective_ids": [
+        "circuits-1-14-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "vl_v",
+          "type": "numeric",
+          "prompt": "DC loaded voltage V_L in V.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ploss_w",
+          "type": "numeric",
+          "prompt": "DC source-interface internal loss P_loss,dc in W.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pf_val",
+          "type": "numeric",
+          "prompt": "AC steady-state power factor at omega = 2000 rad/s (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "lever",
+          "type": "single_choice",
+          "prompt": "Which single parameter adjustment increases series damping ratio zeta WITHOUT lengthening 1% settling time t_settle?",
+          "options": [
+            "Reducing inductance L (since t_settle = R_eq*C*ln(100) is independent of L)",
+            "Doubling capacitance C",
+            "Doubling series resistance R_eq"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "vl_v",
+            "type": "numeric",
+            "answer": 16.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ploss_w",
+            "type": "numeric",
+            "answer": 0.8000000000000002,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pf_val",
+            "type": "numeric",
+            "answer": 0.9761870601839527,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "lever",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute V_L and P_loss from DC divider; compute X = 30 - 16.667 = +13.333 Ω for AC pf.",
+        "solution": "V_L = 16.00 V, P_loss = 0.80 W, pf = 0.9762; reducing L raises zeta without affecting RC t_settle.",
+        "lesson_ids": [
+          "circuits-1-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-14:tradeoffs-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about multi-constraint circuit trade-offs.",
+      "options": [
+        "Lowering R_eq speeds up RC settling t_settle but simultaneously decreases series-RLC damping ratio zeta.",
+        "DC loaded voltage V_L and DC internal loss P_loss,dc are decoupled from L and C in steady state.",
+        "Adjusting L so omega*L approaches 1/(omega*C) moves AC power factor toward 1.000 without changing DC loading efficiency.",
+        "Increasing R_L toward infinity minimizes DC internal dissipation while simultaneously maximizing DC power delivered to R_L."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-1-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check P_L as R_L -> infinity: P_L = V_th^2 * R_L / (R_th + R_L)^2 -> 0!",
+        "solution": "Statements 0, 1, and 2 hold; letting R_L -> infinity maximizes efficiency (100%) but drives delivered load power P_L toward 0 W.",
+        "lesson_ids": [
+          "circuits-1-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-14:rload-efficiency-tradeoff",
+      "type": "single_choice",
+      "prompt": "If R_L increases from R_th to 4*R_th at fixed V_th and R_th, how do DC external efficiency eta_th and internal loss P_loss,dc change?",
+      "options": [
+        "Efficiency rises from 50% to 80%, and internal thermal loss P_loss,dc drops by a factor of 6.25.",
+        "Efficiency drops from 80% to 50%, while internal thermal loss increases.",
+        "Both efficiency and delivered load power increase together.",
+        "Internal thermal loss remains constant because V_th is fixed."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare i_dc = V_th/(2*R_th) vs V_th/(5*R_th): current drops by 2/5, so i^2 drops by 4/25 = 1/6.25.",
+        "solution": "eta_th increases from 1/2 to 4/5 (80%) while P_loss = i^2*R_th drops by (2/5)^2 = 1/6.25.",
+        "lesson_ids": [
+          "circuits-1-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-14:decoupled-parameter-choice",
+      "type": "single_choice",
+      "prompt": "In the five-equation interface model, changing which parameter leaves V_L, P_loss,dc, and t_settle all unchanged?",
+      "options": [
+        "Inductance L",
+        "Load resistance R_L",
+        "Capacitance C",
+        "Series resistance R_eq"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect which equations depend on L: only zeta and AC power factor pf.",
+        "solution": "Inductance L enters only second-order damping zeta and AC reactance X, leaving DC loading and first-order RC settling unchanged.",
+        "lesson_ids": [
+          "circuits-1-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-project-guide:rehearsal-r1-vl",
+      "type": "numeric",
+      "prompt": "Using assignments/power-interface-rehearsal.csv, compute the DC loaded voltage V_L = V_th * R_L / (R_th + R_L) for rehearsal candidate R_CKT_1 with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 12.0,
+        "unit": "V",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Read R_CKT_1 values: V_th = 15.0 V, R_th = 20.0 Ω, R_L = 80.0 Ω.",
+        "solution": "V_L(R_CKT_1) = 15.0 * 80.0 / (20.0 + 80.0) = 12.00 V.",
+        "lesson_ids": [
+          "circuits-1-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "r2-vl",
+            "prompt": "Using assignments/power-interface-rehearsal.csv, compute the DC loaded voltage V_L for rehearsal candidate R_CKT_2 with unit.",
+            "solution_spec": {
+              "answer": 7.5,
+              "unit": "V",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Read R_CKT_2 values: V_th = 15.0 V, R_th = 25.0 Ω, R_L = 25.0 Ω.",
+              "solution": "V_L(R_CKT_2) = 15.0 * 25.0 / (25.0 + 25.0) = 7.50 V.",
+              "lesson_ids": [
+                "circuits-1-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-project-guide:rehearsal-r1-tsettle",
+      "type": "numeric",
+      "prompt": "Using assignments/power-interface-rehearsal.csv, compute the 1% RC settling time t_settle = R_eq * C * ln(100) for R_CKT_1 (in ms; enter the numerical value only).",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 11.052408446371418,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "For R_CKT_1: R_eq = 60.0 Ω, C = 40.0 μF -> tau = 2.40 ms.",
+        "solution": "t_settle(R_CKT_1) = 2.40 * ln(100) = 11.052 ms.",
+        "lesson_ids": [
+          "circuits-1-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Reconcile the remaining thresholds across R_CKT_1 and R_CKT_2 in assignments/power-interface-rehearsal.csv (enter bare numeric values).",
+      "points": 5,
+      "objective_ids": [
+        "circuits-1-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_ploss",
+          "type": "numeric",
+          "prompt": "DC internal loss P_loss,dc for R_CKT_1 in W.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_pf",
+          "type": "numeric",
+          "prompt": "AC power factor for R_CKT_1 at omega_ac = 2000 rad/s (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_zeta",
+          "type": "numeric",
+          "prompt": "Series-RLC damping ratio zeta for R_CKT_2 (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_pf",
+          "type": "numeric",
+          "prompt": "AC power factor for R_CKT_2 at omega_ac = 2000 rad/s (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate clears all five project screening thresholds?",
+          "options": [
+            "R_CKT_1 passes all five checks; R_CKT_2 fails all five checks",
+            "Both R_CKT_1 and R_CKT_2 pass all five checks",
+            "R_CKT_2 passes all checks except AC power factor"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_ploss",
+            "type": "numeric",
+            "answer": 0.44999999999999996,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_pf",
+            "type": "numeric",
+            "answer": 0.982123011927037,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_zeta",
+            "type": "numeric",
+            "answer": 0.44721359549995787,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_pf",
+            "type": "numeric",
+            "answer": 0.10075055368681525,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate P_loss, zeta, and pf at 2000 rad/s for both rows and compare against V_L>=10, P_loss<=1.2, t_settle<=15, zeta>=0.7, pf>=0.85.",
+        "solution": "R_CKT_1 passes (P_loss=0.450 W, pf=0.9821); R_CKT_2 fails all five (zeta=0.4472, pf=0.1008).",
+        "lesson_ids": [
+          "circuits-1-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every simplifying assumption built into the five power-interface screening equations.",
+      "options": [
+        "DC Thévenin stage loading is modeled as decoupled from R_eq via an ideal isolation buffer.",
+        "Capacitors and inductors are treated as ideal linear elements with zero ESR, zero winding resistance, and zero core saturation.",
+        "AC power factor is evaluated strictly at a single sinusoidal frequency omega_ac = 2000 rad/s without harmonic distortion.",
+        "Clearing all five algebraic inequalities certifies the circuit for UL/IEC safety compliance and mains wiring."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-1-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Separate algebraic mathematical screening from physical certification or regulatory approval.",
+        "solution": "Statements 0, 1, and 2 describe exact model assumptions; synthetic screening provides zero UL/IEC certification or wiring authorization.",
+        "lesson_ids": [
+          "circuits-1-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-project-guide:rehearsal-r2-tsettle",
+      "type": "single_choice",
+      "prompt": "For R_CKT_2 in assignments/power-interface-rehearsal.csv (R_eq = 40.0 Ω, C = 100 μF), how does its 1% settling time compare to the 15.0 ms bound?",
+      "options": [
+        "18.42 ms, exceeding the 15.0 ms bound by 3.42 ms",
+        "11.05 ms, passing below 15.0 ms",
+        "4.00 ms, passing with wide margin",
+        "40.0 ms, failing by 25.0 ms"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Multiply tau = 40.0 * 100e-3 = 4.00 ms by ln(100) = 4.60517.",
+        "solution": "t_settle = 4.00 * 4.60517 = 18.421 ms > 15.0 ms.",
+        "lesson_ids": [
+          "circuits-1-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-project-guide:project-scope-boundary",
+      "type": "single_choice",
+      "prompt": "Which statement accurately defines the scope boundary of the coupled power-interface project?",
+      "options": [
+        "It is an optional, ungraded algebraic feasibility check on synthetic parameters and implies no hardware qualification or safety certification.",
+        "Passing P_E1 and P_E4 certifies the design for commercial production and mains grid connection.",
+        "Case studio milestones M1-M5 are submitted for summative university credit.",
+        "Real PCB parasitic inductance can be neglected whenever zeta >= 0.700."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the package's partial, unreviewed, formative-only status and non-operational scope.",
+        "solution": "All project items are optional synthetic self-checks with zero certification or academic-credit claims.",
+        "lesson_ids": [
+          "circuits-1-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-15:synth-dc-load-power",
+      "type": "numeric",
+      "prompt": "In an integrated synthetic audit, a DC Thevenin stage (V_th = 30.0 V, R_th = 20.0 Ω) supplies a load R_L = 100 Ω. Calculate the DC power delivered to R_L with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 6.25,
+        "unit": "W",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Find V_L = 30.0*(100/120) = 25.0 V, then compute P_L = V_L^2 / R_L.",
+        "solution": "V_L = 25.0 V gives P_L = 25.0^2 / 100 = 6.25 W.",
+        "lesson_ids": [
+          "circuits-1-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "synth-dc-02",
+            "prompt": "If the DC Thevenin voltage is lowered to V_th = 24.0 V with the same R_th = 20.0 Ω and R_L = 100 Ω, calculate the DC load power with unit.",
+            "solution_spec": {
+              "answer": 4.0,
+              "unit": "W",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3
+              }
+            },
+            "feedback": {
+              "hint": "Scale V_L = 20.0 V and compute 20.0^2 / 100.",
+              "solution": "V_L = 20.0 V gives P_L = 4.00 W.",
+              "lesson_ids": [
+                "circuits-1-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-15:synth-rc-heat-j",
+      "type": "numeric",
+      "prompt": "An initially uncharged capacitor C = 80.0 μF is charged from a constant V_s = 20.0 V DC source through a series resistor R = 25.0 Ω from t = 0 to steady state. Calculate total energy dissipated as heat in R with unit (in J).",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.016,
+        "unit": "J",
+        "tolerance": 0.0005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Total source energy is C*V_s^2, capacitor stores (1/2)*C*V_s^2, and R dissipates the remaining (1/2)*C*V_s^2.",
+        "solution": "W_diss = 0.5 * 80.0e-6 * 20.0^2 = 0.0160 J (independent of R > 0).",
+        "lesson_ids": [
+          "circuits-1-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-15:synth-audit-table",
+      "type": "data_interpretation",
+      "prompt": "In the AC stage of the cumulative audit, V_rms = 130 V at omega = 1000 rad/s drives a series load of R = 12.0 Ω, L = 25.0 mH, and C = 50.0 μF. Evaluate the complex-power ledger and asymptotic limits (bare numeric values).",
+      "points": 4,
+      "objective_ids": [
+        "circuits-1-15-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "p_ac_w",
+          "type": "numeric",
+          "prompt": "Average AC real power P dissipated in R (in W).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "q_ac_var",
+          "type": "numeric",
+          "prompt": "AC reactive power Q absorbed by the net inductive reactance (in var).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pf_ac",
+          "type": "numeric",
+          "prompt": "AC power factor cos(theta) (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "limit_dc",
+          "type": "single_choice",
+          "prompt": "In the DC asymptotic limit (omega -> 0), what steady-state current does this series RLC branch draw?",
+          "options": [
+            "Zero current, because capacitor impedance |Z_C| = 1/(omega*C) -> infinity blocks DC",
+            "130 / 12 = 10.83 A, because L and C both short at DC",
+            "Infinite current, because Z_L -> 0"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "p_ac_w",
+            "type": "numeric",
+            "answer": 1200.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "q_ac_var",
+            "type": "numeric",
+            "answer": 500.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pf_ac",
+            "type": "numeric",
+            "answer": 0.9230769230769231,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "limit_dc",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute X = 25 - 20 = +5 Ω, |Z| = sqrt(12^2 + 5^2) = 13 Ω, I_rms = 130/13 = 10 A.",
+        "solution": "P = 1200.0 W, Q = 500.0 var, pf = 0.9231, and the series capacitor blocks DC current.",
+        "lesson_ids": [
+          "circuits-1-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-15:synth-limits-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate asymptotic and conservation check across DC, transient, and AC regimes.",
+      "options": [
+        "Charging an initially uncharged capacitor through a positive resistor from a constant DC voltage step dissipates exactly 50% of the source energy regardless of R.",
+        "At high frequency (omega -> infinity), an ideal inductor approaches an open circuit while an ideal capacitor approaches a short circuit.",
+        "At series resonance (omega = 1/sqrt(LC)), net reactance cancels to zero and impedance equals R.",
+        "Doubling the series resistance R in a constant-voltage RC charging step cuts total dissipated heat in half."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-1-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check W_diss = (1/2)*C*V_s^2: resistance R cancels completely out of the integral of i^2 * R dt.",
+        "solution": "Statements 0, 1, and 2 hold; total RC charging heat depends only on C and V_s, not on R.",
+        "lesson_ids": [
+          "circuits-1-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-15:dimensional-check",
+      "type": "single_choice",
+      "prompt": "Which expression has exact SI dimensions of time (seconds)?",
+      "options": [
+        "sqrt(L * C) and R * C and L / R",
+        "sqrt(R * C) and L * C",
+        "1 / (R * C) and R / L",
+        "C / R and L * R"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall tau_RC = RC, tau_RL = L/R, and 1/omega_0 = sqrt(LC).",
+        "solution": "All three expressions—sqrt(LC), RC, and L/R—carry SI units of seconds.",
+        "lesson_ids": [
+          "circuits-1-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-15:uncertainty-propagation",
+      "type": "single_choice",
+      "prompt": "If an RC circuit has nominal R = 100 Ω (+/-2%) and C = 10.0 μF (+/-3%), what is the worst-case upper bound on the time constant tau = R * C?",
+      "options": [
+        "1.0506 ms (about +5.06% above 1.000 ms)",
+        "1.0100 ms",
+        "0.9506 ms",
+        "1.0250 ms"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Multiply upper bounds: (1.02 * R_nom) * (1.03 * C_nom) = 1.0506 * tau_nom.",
+        "solution": "Worst-case product is 1.02 * 1.03 * 1.000 ms = 1.0506 ms.",
+        "lesson_ids": [
+          "circuits-1-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-16:discrim-m1-z2000",
+      "type": "numeric",
+      "prompt": "Two candidate black-box series RLC models (M1: R = 20.0 Ω, L = 30.0 mH, C = 50.0 μF; M2: R = 20.0 Ω, L = 50.0 mH, C = 25.0 μF) produce identical impedance Z = 20.0 + j10.0 Ω at omega_1 = 1000 rad/s. Calculate M1's impedance magnitude |Z_M1| at probe frequency omega_2 = 2000 rad/s with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 53.85164807134504,
+        "unit": "Ω",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "At omega_2 = 2000 rad/s, X_L = 60.0 Ω and 1/(omega_2*C) = 10.0 Ω for M1, so X = +50.0 Ω.",
+        "solution": "|Z_M1(2000)| = sqrt(20.0^2 + 50.0^2) = 53.852 Ω.",
+        "lesson_ids": [
+          "circuits-1-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "discrim-02",
+            "prompt": "In an alternate probe of M1 (R = 20.0 Ω, L = 30.0 mH, C = 50.0 μF) at omega_3 = 2500 rad/s, calculate |Z_M1(2500)| with unit.",
+            "solution_spec": {
+              "answer": 69.92138442565336,
+              "unit": "Ω",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -2
+              }
+            },
+            "feedback": {
+              "hint": "At 2500 rad/s, X_L = 75.0 Ω and 1/(omega*C) = 8.00 Ω, giving X = +67.0 Ω.",
+              "solution": "|Z_M1(2500)| = sqrt(20.0^2 + 67.0^2) = 69.921 Ω.",
+              "lesson_ids": [
+                "circuits-1-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-16:discrim-delta-z",
+      "type": "numeric",
+      "prompt": "At probe frequency omega_2 = 2000 rad/s, calculate the impedance magnitude separation ||Z_M2(2000)| - |Z_M1(2000)|| between M2 and M1 with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 28.610464441008176,
+        "unit": "Ω",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute |Z_M2(2000)| = sqrt(20^2 + (100 - 20)^2) = 82.462 Ω and subtract |Z_M1(2000)| = 53.852 Ω.",
+        "solution": "|Z_M2| - |Z_M1| = 82.462 - 53.852 = 28.610 Ω.",
+        "lesson_ids": [
+          "circuits-1-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-16:model-identifiability-table",
+      "type": "data_interpretation",
+      "prompt": "A black-box DC linear one-port yields V_L = 10.0 V across a 50.0 Ω load and V_L = 15.0 V across a 150 Ω load. Combine this with the AC multi-frequency check (M1 vs M2 at 1000 vs 2000 rad/s) to complete the identifiability audit (bare numeric values).",
+      "points": 4,
+      "objective_ids": [
+        "circuits-1-16-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "vth_id_v",
+          "type": "numeric",
+          "prompt": "Uniquely identified Thevenin voltage V_th in V.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rth_id_ohm",
+          "type": "numeric",
+          "prompt": "Uniquely identified Thevenin resistance R_th in Ω.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "zm1_1000_ohm",
+          "type": "numeric",
+          "prompt": "Shared degenerate impedance magnitude |Z(1000)| of M1 and M2 at omega_1 = 1000 rad/s (in Ω).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "probe_design",
+          "type": "single_choice",
+          "prompt": "Why did measuring at a single frequency omega_1 = 1000 rad/s fail to separate M1 from M2?",
+          "options": [
+            "One reactance value X(omega_1) = omega_1*L - 1/(omega_1*C) leaves (L, C) degenerate along a curve until a second frequency omega_2 != omega_1 is probed",
+            "Because resistance R = 20.0 Ω hides all capacitive phase shifts",
+            "Because phasors cannot represent inductive loads above 500 rad/s"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "vth_id_v",
+            "type": "numeric",
+            "answer": 20.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rth_id_ohm",
+            "type": "numeric",
+            "answer": 50.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "zm1_1000_ohm",
+            "type": "numeric",
+            "answer": 22.360679774997898,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "probe_design",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Solve V_th = 10*(1 + R_th/50) = 15*(1 + R_th/150) -> R_th = 50 Ω, V_th = 20 V.",
+        "solution": "V_th = 20.0 V, R_th = 50.0 Ω, and |Z(1000)| = 22.361 Ω is shared until probed at 2000 rad/s.",
+        "lesson_ids": [
+          "circuits-1-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-16:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate principle of black-box circuit identifiability.",
+      "options": [
+        "A single DC loaded voltage measurement constrains (V_th, R_th) only to a line; at least two distinct load values are needed to solve both parameters.",
+        "Sweeping AC impedance across two distinct angular frequencies omega_1 != omega_2 yields a non-singular 2x2 system for (L, 1/C).",
+        "Changing feedback ratio beta separates finite open-loop gain A_ol error from fixed resistor-tolerance ratio error in an op-amp stage.",
+        "External port measurements at steady-state DC uniquely determine whether an internal passive network is wired as a Delta or a Wye."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "circuits-1-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember Delta-Wye equivalence is externally indistinguishable at any frequency!",
+        "solution": "Statements 0, 1, and 2 describe valid orthogonal probes; Delta and Wye networks with matching port matrices cannot be distinguished externally.",
+        "lesson_ids": [
+          "circuits-1-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-16:opamp-beta-probe",
+      "type": "single_choice",
+      "prompt": "An inverting op-amp stage designed for ideal gain -10.0 actually measures -9.85. How can an analyst distinguish finite open-loop gain A_ol from a -1.5% resistor tolerance shift?",
+      "options": [
+        "Measure closed-loop gain at a second larger noise gain (e.g., -50.0): finite-A_ol error grows ~5x larger whereas fixed resistor-ratio tolerance does not scale with (1 + R_f/R_1).",
+        "Increase input voltage V_in by 10x inside linear bounds.",
+        "Reverse the power-supply polarity.",
+        "Replace the DC multimeter with an RMS voltmeter."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall finite-gain fractional error scales as -(1 + R_f/R_1) / A_ol.",
+        "solution": "Varying the feedback ratio beta tests whether gain error scales linearly with noise gain 1/beta, isolating finite A_ol.",
+        "lesson_ids": [
+          "circuits-1-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-16:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "After breaking (L, C) degeneracy with two synthetic frequency probes, what remains strictly outside the mathematical conclusion?",
+      "options": [
+        "Physical hardware qualification, UL/IEC safety compliance, component thermal ratings, and clinical medical-device claims.",
+        "Determining L and C uniquely within the ideal lumped series-RLC model.",
+        "Predicting impedance magnitude at a third frequency omega_3 under the same ideal model.",
+        "Computing series resonant frequency omega_0 = 1/sqrt(LC)."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish mathematical parameter identifiability from real-world physical certification or medical/regulatory claims.",
+        "solution": "Parameter identifiability within an ideal linear model never establishes hardware safety, compliance, or clinical suitability.",
+        "lesson_ids": [
+          "circuits-1-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}

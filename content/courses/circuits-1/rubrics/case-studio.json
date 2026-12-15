@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "circuits-1",
+  "cases": [
+    {
+      "id": "circuits-1:case",
+      "prompt": "A black-box DC one-port yields V_L = 10.0 V across a single 50.0 Ω load, and a series-RLC network measures Z = 20.0 + j10.0 Ω at a single frequency omega_1 = 1000 rad/s. Explain why neither single-point measurement uniquely identifies (V_th, R_th) or (L, C), and propose two orthogonal probes that break the degeneracies without claiming physical hardware qualification.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "circuits-1-16-objective-1",
+        "circuits-1-16-objective-2",
+        "circuits-1-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "circuits-1-case-criterion-1",
+          "criterion": "Explains that a single DC load voltage constrains only a line V_th = V_L*(1 + R_th/R_L) and requires a second distinct load (or open-circuit reading) to solve (V_th, R_th).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "circuits-1-case-criterion-2",
+          "criterion": "Shows that X(omega_1) = omega_1*L - 1/(omega_1*C) leaves (L, C) degenerate along a curve and requires probing at a second distinct frequency omega_2 != omega_1.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "circuits-1-case-criterion-3",
+          "criterion": "Keeps conclusions bounded to ideal lumped mathematical identifiability without claiming internal topology proof, UL/IEC compliance, or clinical/operational safety.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "circuits-1:project-m1-thevenin",
+      "prompt": "Coupled power-interface project milestone 1 (suggested week 13). Compute DC loaded terminal voltage V_L and internal Thevenin loss P_loss,dc for candidates P_E1..P_E4 in assessment-specs/power-interface-candidates.csv and check V_L >= 10.0 V and P_loss,dc <= 1.20 W (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "circuits-1-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I calculated V_L = V_th*R_L/(R_th + R_L) and P_loss,dc = (V_th/(R_th + R_L))^2 * R_th independently for P_E1..P_E4.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I identified P_E3 as failing both DC checks (V_L = 8.00 V < 10.0 V and P_loss,dc = 2.00 W > 1.20 W).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the ideal buffer assumption separating DC load current from downstream R_eq.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "circuits-1:project-m2-settling",
+      "prompt": "Coupled power-interface project milestone 2 (suggested week 13). Compute first-order 1% RC settling time t_settle = R_eq * C * ln(100) in ms for P_E1..P_E4 and verify margin below 15.0 ms (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "circuits-1-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I converted C from microfarads to farads accurately and evaluated tau * ln(100) in milliseconds for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I flagged P_E3 as exceeding 15.0 ms (16.58 ms) while P_E1, P_E2, and P_E4 clear the settling bound.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted that first-order RC settling neglects switch resistance drift and series inductance.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "circuits-1:project-m3-damping",
+      "prompt": "Coupled power-interface project milestone 3 (suggested week 13). Compute second-order series-RLC damping ratio zeta = (R_eq/2)*sqrt(C/L) and natural frequency omega_0 for P_E1..P_E4 and verify zeta >= 0.700 (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "circuits-1-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I used consistent SI units (F and H) inside sqrt(C/L) when computing zeta for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I verified P_E1 (1.581), P_E2 (0.722), and P_E4 (1.753) clear zeta >= 0.700 while P_E3 (0.424) fails.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I contrasted how reducing L increases zeta without lengthening first-order RC settling time.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "circuits-1:project-m4-power-factor",
+      "prompt": "Coupled power-interface project milestone 4 (suggested week 14). Compute AC reactance X and power factor pf at omega_ac = 2000 rad/s for P_E1..P_E4, apply all five thresholds jointly, and name every passing candidate and every rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "circuits-1-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed net reactance X = omega_ac*L - 1/(omega_ac*C) and pf = R_eq/sqrt(R_eq^2 + X^2) accurately for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_E1 and P_E4 as passing all five checks, P_E2 as failing ONLY AC power factor (0.4138 < 0.850), and P_E3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation pipeline on the separate rehearsal CSV (R_CKT_1, R_CKT_2) before scoring P_E1..P_E4.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "circuits-1:project-m5-limits-scope",
+      "prompt": "Coupled power-interface project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an orthogonal analytical check for each, and separate algebraic candidate screening from UL/IEC safety compliance or hardware readiness (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "circuits-1-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (ideal stage isolation, zero capacitor ESR, zero core saturation, single-frequency sinusoid).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed orthogonal analytical checks (multi-load Thevenin extraction, multi-frequency impedance sweep, shunt PF sensitivity).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from UL/IEC safety compliance, PCB thermal testing, mains wiring, and clinical/medical claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}
