@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "mechanical-design",
+  "cards": [
+    {
+      "id": "mechanical-design-1-card-1",
+      "lesson_id": "mechanical-design-1",
+      "front": "2D principal stresses from (sigma_x, sigma_y, tau_xy)",
+      "back": "sigma_1,2 = (sigma_x + sigma_y)/2 +/- sqrt(((sigma_x - sigma_y)/2)^2 + tau_xy^2).",
+      "objective_ids": [
+        "mechanical-design-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-1-card-2",
+      "lesson_id": "mechanical-design-1",
+      "front": "3D absolute maximum shear stress",
+      "back": "tau_abs_max = (sigma_max - sigma_min)/2 across all three principal stresses (including sigma_3 = 0 on free surfaces).",
+      "objective_ids": [
+        "mechanical-design-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-1-card-3",
+      "lesson_id": "mechanical-design-1",
+      "front": "Circular section axial + bending + torsion",
+      "back": "sigma_x = F/A + M*r/I and tau_xy = T*r/J where I = pi*(d_o^4 - d_i^4)/64 and J = 2*I.",
+      "objective_ids": [
+        "mechanical-design-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-1-card-4",
+      "lesson_id": "mechanical-design-1",
+      "front": "Geometric stress concentration K_t",
+      "back": "K_t = sigma_max / sigma_nom (elastic local peak relative to specified net-section nominal stress).",
+      "objective_ids": [
+        "mechanical-design-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-2-card-1",
+      "lesson_id": "mechanical-design-2",
+      "front": "von Mises equivalent stress (plane stress)",
+      "back": "sigma' = sqrt(sigma_x^2 - sigma_x*sigma_y + sigma_y^2 + 3*tau_xy^2); yield at sigma' = S_y.",
+      "objective_ids": [
+        "mechanical-design-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-2-card-2",
+      "lesson_id": "mechanical-design-2",
+      "front": "Tresca yield criterion (3D ordered principals)",
+      "back": "sigma_1 - sigma_3 = S_y (with sigma_1 >= sigma_2 >= sigma_3); pure shear yield S_sy = 0.5*S_y.",
+      "objective_ids": [
+        "mechanical-design-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-2-card-3",
+      "lesson_id": "mechanical-design-2",
+      "front": "von Mises vs. Tresca conservatism",
+      "back": "n_Tr <= n_vM always; under pure shear n_vM / n_Tr = 2/sqrt(3) = 1.155.",
+      "objective_ids": [
+        "mechanical-design-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-2-card-4",
+      "lesson_id": "mechanical-design-2",
+      "front": "Brittle Coulomb-Mohr (4th quadrant)",
+      "back": "sigma_1/S_ut - sigma_3/S_uc = 1/n_CM when sigma_1 >= 0 >= sigma_3.",
+      "objective_ids": [
+        "mechanical-design-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-3-card-1",
+      "lesson_id": "mechanical-design-3",
+      "front": "Mode I stress intensity factor",
+      "back": "K_I = Y * sigma * sqrt(pi * a) [MPa*sqrt(m)], with a in meters (half-length for center cracks, full depth for edge cracks).",
+      "objective_ids": [
+        "mechanical-design-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-3-card-2",
+      "lesson_id": "mechanical-design-3",
+      "front": "Critical flaw size at fracture",
+      "back": "a_c = (1/pi) * (K_Ic / (Y * sigma))^2; doubling working stress cuts tolerable flaw depth 4x.",
+      "objective_ids": [
+        "mechanical-design-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-3-card-3",
+      "lesson_id": "mechanical-design-3",
+      "front": "Paris Stage II crack growth law",
+      "back": "da/dN = C * (Delta_K)^m with Delta_K = Y * Delta_sigma * sqrt(pi * a) for tensile ranges.",
+      "objective_ids": [
+        "mechanical-design-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-3-card-4",
+      "lesson_id": "mechanical-design-3",
+      "front": "Plane-strain LEFM thickness bound",
+      "back": "B >= 2.5 * (K_Ic / S_y)^2 ensures small-scale yielding and plane-strain constraint.",
+      "objective_ids": [
+        "mechanical-design-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-4-card-1",
+      "lesson_id": "mechanical-design-4",
+      "front": "Marin endurance limit equation",
+      "back": "S_e = k_a * k_b * k_c * k_d * k_e * S_e', with S_e' ~ 0.50*S_ut for steels <= 1400 MPa.",
+      "objective_ids": [
+        "mechanical-design-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-4-card-2",
+      "lesson_id": "mechanical-design-4",
+      "front": "Fatigue stress concentration K_f",
+      "back": "K_f = 1 + q * (K_t - 1), where notch sensitivity q = 1 / (1 + sqrt(a/r)) approaches 1 for large r or high S_ut.",
+      "objective_ids": [
+        "mechanical-design-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-4-card-3",
+      "lesson_id": "mechanical-design-4",
+      "front": "Basquin finite-life equation (10^3..10^6)",
+      "back": "S_f = a * N^b with a = (f*S_ut)^2 / S_e and b = -log10(f*S_ut/S_e)/3.",
+      "objective_ids": [
+        "mechanical-design-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-4-card-4",
+      "lesson_id": "mechanical-design-4",
+      "front": "Axial vs. bending size factor",
+      "back": "k_b = (d/7.62)^(-0.107) in bending/torsion (7.62-51 mm), whereas k_b = 1.0 in axial loading (k_c = 0.85).",
+      "objective_ids": [
+        "mechanical-design-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-5-card-1",
+      "lesson_id": "mechanical-design-5",
+      "front": "Modified Goodman safety factor",
+      "back": "1/n_f = sigma_a/S_e + sigma_m/S_ut (for sigma_m >= 0); pair with Langer check n_y = S_y/(sigma_a + sigma_m).",
+      "objective_ids": [
+        "mechanical-design-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-5-card-2",
+      "lesson_id": "mechanical-design-5",
+      "front": "Gerber parabolic fatigue relation",
+      "back": "(n_G * sigma_a / S_e) + (n_G * sigma_m / S_ut)^2 = 1; fits median ductile steel data.",
+      "objective_ids": [
+        "mechanical-design-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-5-card-3",
+      "lesson_id": "mechanical-design-5",
+      "front": "Goodman equivalent reversed stress",
+      "back": "sigma_rev = sigma_a / (1 - sigma_m / S_ut) maps fluctuating cycles onto the R = -1 Basquin S-N curve.",
+      "objective_ids": [
+        "mechanical-design-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-5-card-4",
+      "lesson_id": "mechanical-design-5",
+      "front": "Palmgren-Miner damage rule",
+      "back": "D = sum(n_i / N_i) = 1 predicts cumulative fatigue failure while neglecting sequence/overload effects.",
+      "objective_ids": [
+        "mechanical-design-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-6-card-1",
+      "lesson_id": "mechanical-design-6",
+      "front": "DE-Goodman shaft diameter equation",
+      "back": "d = { (16*n/pi) * [ 2*K_f*M_a/S_e + sqrt(3)*K_fs*T_m/S_ut ] }^(1/3) for reversed bending and steady torque.",
+      "objective_ids": [
+        "mechanical-design-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-6-card-2",
+      "lesson_id": "mechanical-design-6",
+      "front": "Rotating shaft load cycle",
+      "back": "Steady radial gear/pulley force creates completely reversed bending (M_a = M, M_m = 0); steady power gives T_m.",
+      "objective_ids": [
+        "mechanical-design-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-6-card-3",
+      "lesson_id": "mechanical-design-6",
+      "front": "Rayleigh first critical speed",
+      "back": "omega_n = sqrt( g * sum(m_i * y_i) / sum(m_i * y_i^2) ) [rad/s] from static deflections y_i.",
+      "objective_ids": [
+        "mechanical-design-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-6-card-4",
+      "lesson_id": "mechanical-design-6",
+      "front": "Strength vs. stiffness separation",
+      "back": "Alloying/heat-treating steel raises S_ut and S_e, but only geometry (I ~ d^4, L) controls deflection and n_crit.",
+      "objective_ids": [
+        "mechanical-design-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-7-card-1",
+      "lesson_id": "mechanical-design-7",
+      "front": "Square-thread self-locking condition",
+      "back": "pi * f * d_m > l (or f > tan(lambda)); self-locking screws always have thread efficiency < 50%.",
+      "objective_ids": [
+        "mechanical-design-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-7-card-2",
+      "lesson_id": "mechanical-design-7",
+      "front": "Joint stiffness constant C",
+      "back": "C = k_b / (k_b + k_m); external load P adds C*P to bolt tension and unloads members by (1 - C)*P.",
+      "objective_ids": [
+        "mechanical-design-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-7-card-3",
+      "lesson_id": "mechanical-design-7",
+      "front": "Joint separation safety factor",
+      "back": "n_0 = F_i / ((1 - C) * P); above P_0 = F_i/(1 - C), separation forces the bolt to carry all of P.",
+      "objective_ids": [
+        "mechanical-design-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-7-card-4",
+      "lesson_id": "mechanical-design-7",
+      "front": "Bolt proof load-margin factor",
+      "back": "n_p = (S_p * A_t - F_i) / (C * P), checking external load margin before bolt proof yielding.",
+      "objective_ids": [
+        "mechanical-design-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-8-card-1",
+      "lesson_id": "mechanical-design-8",
+      "front": "Secondary torsional bolt shear",
+      "back": "F_i'' = M * r_i / sum(r_j^2) perpendicular to r_i, added vectorially to direct shear F_i' = V / N.",
+      "objective_ids": [
+        "mechanical-design-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-8-card-2",
+      "lesson_id": "mechanical-design-8",
+      "front": "Fillet weld minimum throat",
+      "back": "t = h * cos(45 deg) = 0.707 * h for equal leg size h; minimum leg h_min = f / (0.707 * tau_allow).",
+      "objective_ids": [
+        "mechanical-design-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-8-card-3",
+      "lesson_id": "mechanical-design-8",
+      "front": "Unit-line weld second moment",
+      "back": "I = 0.707 * h * I_u and J = 0.707 * h * J_u, where J_u = I_ux + I_uy of the weld outline.",
+      "objective_ids": [
+        "mechanical-design-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-8-card-4",
+      "lesson_id": "mechanical-design-8",
+      "front": "Critical fastener selection",
+      "back": "The critical bolt lies farthest from the centroid on the side where direct and rotational shears add constructively.",
+      "objective_ids": [
+        "mechanical-design-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-9-card-1",
+      "lesson_id": "mechanical-design-9",
+      "front": "Spring index & Bergstrasser factor",
+      "back": "C = D/d (typical 4-12); K_B = (4C + 2)/(4C - 3); tau_max = K_B * 8*F*D / (pi*d^3).",
+      "objective_ids": [
+        "mechanical-design-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-9-card-2",
+      "lesson_id": "mechanical-design-9",
+      "front": "Helical spring axial rate",
+      "back": "k = d^4 * G / (8 * D^3 * N_a), where N_a = N_t - 2 for squared-and-ground ends.",
+      "objective_ids": [
+        "mechanical-design-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-9-card-3",
+      "lesson_id": "mechanical-design-9",
+      "front": "Compression spring buckling bound",
+      "back": "Guaranteed stable up to solid height when L_0 < 2.63*D/alpha (5.26*D for fixed parallel seats).",
+      "objective_ids": [
+        "mechanical-design-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-9-card-4",
+      "lesson_id": "mechanical-design-9",
+      "front": "Why springs need clash allowance",
+      "back": "Maintain >= 15% deflection margin above solid height L_s = d*N_t to avoid sudden impact loads.",
+      "objective_ids": [
+        "mechanical-design-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-10-card-1",
+      "lesson_id": "mechanical-design-10",
+      "front": "Rolling bearing L_10 life equation",
+      "back": "L_10_rev = 10^6 * (C_10 / P)^a, with a = 3 (ball) and a = 10/3 (roller); L_na = a_1 * L_10.",
+      "objective_ids": [
+        "mechanical-design-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-10-card-2",
+      "lesson_id": "mechanical-design-10",
+      "front": "Equivalent radial bearing load",
+      "back": "P = X * V * F_r + Y * F_a, combining radial F_r, thrust F_a, and inner/outer rotation factor V.",
+      "objective_ids": [
+        "mechanical-design-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-10-card-3",
+      "lesson_id": "mechanical-design-10",
+      "front": "Petroff concentric friction torque",
+      "back": "T_f = 2*pi^2 * mu * N_rps * r^3 * l / c [N*m]; power loss H = 2*pi*N_rps*T_f [W].",
+      "objective_ids": [
+        "mechanical-design-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-10-card-4",
+      "lesson_id": "mechanical-design-10",
+      "front": "Sommerfeld bearing characteristic number",
+      "back": "S = (r/c)^2 * (mu * N_rps / P_proj), governing eccentricity epsilon and minimum film h_0 = c*(1 - epsilon).",
+      "objective_ids": [
+        "mechanical-design-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-11-card-1",
+      "lesson_id": "mechanical-design-11",
+      "front": "Spur gear pitch diameter & tangential load",
+      "back": "d = m_t * Z; T = 30000*P_kW / (pi*n); W_t = 2000*T / d_p [N] (with d_p in mm).",
+      "objective_ids": [
+        "mechanical-design-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-11-card-2",
+      "lesson_id": "mechanical-design-11",
+      "front": "AGMA tooth bending stress",
+      "back": "sigma_b = W_t * Ko * Kv * Ks * (1 / (b*m_t)) * (KH * KB / J) [MPa], linear in W_t.",
+      "objective_ids": [
+        "mechanical-design-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-11-card-3",
+      "lesson_id": "mechanical-design-11",
+      "front": "AGMA pitting contact stress",
+      "back": "sigma_c = C_p * sqrt(W_t * Ko * Kv * Ks * (KH / (d_p * b)) * (Z_R / I)) [MPa], proportional to sqrt(W_t).",
+      "objective_ids": [
+        "mechanical-design-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-11-card-4",
+      "lesson_id": "mechanical-design-11",
+      "front": "Radial & helical thrust mesh components",
+      "back": "Spur radial load W_r = W_t * tan(phi_t); helical gear adds axial thrust W_a = W_t * tan(psi).",
+      "objective_ids": [
+        "mechanical-design-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-12-card-1",
+      "lesson_id": "mechanical-design-12",
+      "front": "Uniform-wear disk clutch torque",
+      "back": "T_wear = (1/2) * N * f * F * (r_o + r_i); conservative compared to uniform pressure after run-in.",
+      "objective_ids": [
+        "mechanical-design-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-12-card-2",
+      "lesson_id": "mechanical-design-12",
+      "front": "Single-stop adiabatic brake heating",
+      "back": "Delta_T = E_c / (m_d * c_p) [K]; bounds peak rotor bulk temperature rise per engagement.",
+      "objective_ids": [
+        "mechanical-design-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-12-card-3",
+      "lesson_id": "mechanical-design-12",
+      "front": "Worst-case vs. RSS tolerance band",
+      "back": "T_WC = sum(|s_j|*t_j); T_RSS = sqrt(sum(s_j^2 * t_j^2)) assuming independent centered parts.",
+      "objective_ids": [
+        "mechanical-design-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-12-card-4",
+      "lesson_id": "mechanical-design-12",
+      "front": "Optimal wear-clutch radius ratio",
+      "back": "At fixed r_o and p_max, torque peaks at r_i / r_o = 1/sqrt(3) ~ 0.577.",
+      "objective_ids": [
+        "mechanical-design-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-13-card-1",
+      "lesson_id": "mechanical-design-13",
+      "front": "Correlated parameter sweeps vs. replicates",
+      "back": "Rows in load-sweep or preload-sweep share hardware/material constants and cannot be treated as independent random samples.",
+      "objective_ids": [
+        "mechanical-design-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-13-card-2",
+      "lesson_id": "mechanical-design-13",
+      "front": "Blank CSV telemetry discipline",
+      "back": "Empty cells (MD05 measured_l10_hr) signify unrecorded observations, never zero physical values.",
+      "objective_ids": [
+        "mechanical-design-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-13-card-3",
+      "lesson_id": "mechanical-design-13",
+      "front": "Goodman-to-Basquin life pipeline",
+      "back": "Convert (sigma_a, sigma_m) via sigma_rev = K_f*sigma_a_nom / (1 - K_f*sigma_m_nom/S_ut) before Basquin N_pred.",
+      "objective_ids": [
+        "mechanical-design-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-13-card-4",
+      "lesson_id": "mechanical-design-13",
+      "front": "Detecting dynamic mismatch traces",
+      "back": "Compare predicted Basquin N_pred against recorded cycles to isolate anomalous records like MD04 (0.12x predicted).",
+      "objective_ids": [
+        "mechanical-design-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-14-card-1",
+      "lesson_id": "mechanical-design-14",
+      "front": "Pitch-diameter leverage on bearing life",
+      "back": "At fixed torque T, L_10 ~ W_t^(-3) ~ d_p^3: increasing pinion d_p 20% raises bearing life 1.728x.",
+      "objective_ids": [
+        "mechanical-design-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-14-card-2",
+      "lesson_id": "mechanical-design-14",
+      "front": "Speed-power scaling for bearing hours",
+      "back": "At constant power P, torque T ~ 1/n so L_10_hr ~ (1/n)*(1/T)^3 ~ n^2 until dynamic/centrifugal limits intervene.",
+      "objective_ids": [
+        "mechanical-design-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-14-card-3",
+      "lesson_id": "mechanical-design-14",
+      "front": "Hard-constraint feasibility rule",
+      "back": "All five subsystem thresholds must hold simultaneously; surplus margin in one channel never cancels failure in another.",
+      "objective_ids": [
+        "mechanical-design-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-14-card-4",
+      "lesson_id": "mechanical-design-14",
+      "front": "Coupled vs. decoupled design levers",
+      "back": "Pinion d_p couples gears, bearings, and flange; C_10, F_i, and clutch drum mass m_d act as localized levers.",
+      "objective_ids": [
+        "mechanical-design-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-project-guide-card-1",
+      "lesson_id": "mechanical-design-project-guide",
+      "front": "Project screening thresholds",
+      "back": "sigma_c <= 1150 MPa, shaft n_f >= 1.80, ball-bearing L_10 >= 15,000 h, flange n_sep >= 2.20, clutch dT <= 45.0 K.",
+      "objective_ids": [
+        "mechanical-design-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-project-guide-card-2",
+      "lesson_id": "mechanical-design-project-guide",
+      "front": "Why rehearse on R_DRIVE_1 and R_DRIVE_2 first",
+      "back": "Verifies every unit conversion (kW, rpm, mm, kN, J) against known pass/fail baselines before scoring P_D1..P_D4.",
+      "objective_ids": [
+        "mechanical-design-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-project-guide-card-3",
+      "lesson_id": "mechanical-design-project-guide",
+      "front": "Coupled mesh-to-bearing-and-flange load",
+      "back": "P_bearing = 1.25*W_t/1000 kN and P_flange = 0.60*W_t/1000 kN propagate power, speed, and d_p into bearings and bolts.",
+      "objective_ids": [
+        "mechanical-design-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-project-guide-card-4",
+      "lesson_id": "mechanical-design-project-guide",
+      "front": "Project scope disclaimer",
+      "back": "Algebraic candidate screening is strictly educational and provides no PE stamp, code compliance, or release authorization.",
+      "objective_ids": [
+        "mechanical-design-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-15-card-1",
+      "lesson_id": "mechanical-design-15",
+      "front": "Miner cubic-mean bearing load",
+      "back": "P_eq = (sum f_i * P_i^a)^(1/a) with a = 3 (ball) or 10/3 (roller) collapses variable duty onto L_10.",
+      "objective_ids": [
+        "mechanical-design-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-15-card-2",
+      "lesson_id": "mechanical-design-15",
+      "front": "Consistent MPa unit pairing",
+      "back": "1 N / 1 mm^2 = 1 MPa, so M in N*mm and d in mm directly yield stress in MPa.",
+      "objective_ids": [
+        "mechanical-design-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-15-card-3",
+      "lesson_id": "mechanical-design-15",
+      "front": "Power-law uncertainty amplification",
+      "back": "Exponents (-1/b ~ 10 in Basquin, 3 in bearings/Paris) amplify small load or K_f errors into multi-fold life swings.",
+      "objective_ids": [
+        "mechanical-design-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-15-card-4",
+      "lesson_id": "mechanical-design-15",
+      "front": "Boundary sanity limits",
+      "back": "Check F_i -> 0 (C -> 1), k_m -> inf (C -> 0), and equal duty loads (P_eq -> P) on every model.",
+      "objective_ids": [
+        "mechanical-design-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-16-card-1",
+      "lesson_id": "mechanical-design-16",
+      "front": "Single-point Goodman degeneracy",
+      "back": "One (sigma_a, sigma_m) failure point leaves (K_f, S_e) underdetermined; vary mean-to-alternating ratio or test unnotched bars.",
+      "objective_ids": [
+        "mechanical-design-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-16-card-2",
+      "lesson_id": "mechanical-design-16",
+      "front": "Bolted-joint slope-intercept probe",
+      "back": "Measuring F_b(P) at >= 2 loads below separation recovers stiffness ratio C = dF_b/dP and preload F_i = F_b(0).",
+      "objective_ids": [
+        "mechanical-design-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-16-card-3",
+      "lesson_id": "mechanical-design-16",
+      "front": "Identifiability vs. certification",
+      "back": "Unique parameter inversion in a noiseless mathematical model does not establish physical hardware qualification or PE sign-off.",
+      "objective_ids": [
+        "mechanical-design-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "mechanical-design-16-card-4",
+      "lesson_id": "mechanical-design-16",
+      "front": "Orthogonal perturbation principle",
+      "back": "Break coupled degeneracies by exciting independent physical variables (R-ratio, external load P, or notch radius r).",
+      "objective_ids": [
+        "mechanical-design-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

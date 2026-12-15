@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "mechanical-design",
+  "cases": [
+    {
+      "id": "mechanical-design:case",
+      "prompt": "Two fatigue models (M1: K_f=1.60, S_e=320 MPa; M2: K_f=1.20, S_e=200 MPa; S_ut=600 MPa) match n_f = 1.111 identically at (sigma_a=100, sigma_m=150 MPa), and two bolted-joint models match F_b = 56.0 kN at P = 24.0 kN. Explain why neither scalar match uniquely identifies (K_f, S_e) or (F_i, C) and propose two orthogonal analytical checks that break the degeneracies without claiming PE sign-off or product certification.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "mechanical-design-16-objective-1",
+        "mechanical-design-16-objective-2",
+        "mechanical-design-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "mechanical-design-case-criterion-1",
+          "criterion": "Explains that a single (sigma_a, sigma_m) Goodman check constrains only one curve in (K_f, S_e) and requires sweeping stress ratio R or testing unnotched (K_t = 1) specimens.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "mechanical-design-case-criterion-2",
+          "criterion": "Shows that measuring F_b(P) at >= 2 external loads below separation recovers stiffness fraction C as slope dF_b/dP and preload F_i as intercept F_b(0).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "mechanical-design-case-criterion-3",
+          "criterion": "Keeps conclusions bounded to synthetic mathematical identifiability without PE licensure, code certification, operational recipes, or clinical claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "mechanical-design:project-m1-stress-fatigue",
+      "prompt": "Coupled drivetrain project milestone 1 (suggested week 13). Compute transmitted torque T, tangential load W_t, and AGMA pitting contact stress sigma_c for candidates P_D1, P_D2, P_D3, and P_D4 in assessment-specs/drivetrain-candidates.csv and check sigma_c <= 1150 MPa (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "mechanical-design-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed T = 30000*P/(pi*n), W_t = 2000*T/d_p, and sigma_c independently for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified P_D1 (704.3 MPa), P_D2 (704.3 MPa), and P_D4 (662.0 MPa) pass <= 1150 MPa while P_D3 (1723.9 MPa) fails.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the simplified AGMA load-factor K_load and elastic coefficient C_p = 191 sqrt(MPa) assumptions.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "mechanical-design:project-m2-shaft-sizing",
+      "prompt": "Coupled drivetrain project milestone 2 (suggested week 13). Compute DE-Goodman shaft fatigue safety factor n_f for P_D1..P_D4 and check against the n_f >= 1.80 screening threshold (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "mechanical-design-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I maintained consistent N*mm and mm units in the DE-Goodman equation for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I verified P_D1 (2.92), P_D2 (2.92), and P_D4 (3.44) pass n_f >= 1.80 while P_D3 (1.12) fails.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted that fixed M_a uncouples shaft bending from radial gear force W_t in this algebraic screening model.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "mechanical-design:project-m3-gear-contact",
+      "prompt": "Coupled drivetrain project milestone 3 (suggested week 13). Compute ball-bearing L10 endurance hours using P_bearing = 1.25 * W_t / 1000 kN and exponent a = 3 for P_D1..P_D4, checking against L10 >= 15,000 h (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "mechanical-design-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I evaluated coupled radial bearing load P_b = 1.25*W_t/1000 kN and L10 = (1e6/(60*n))*(C10/P_b)^3 accurately.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified P_D2 (4149 h) and P_D3 (439 h) as failing L10 >= 15,000 h while P_D1 (21,605 h) and P_D4 (20,889 h) pass.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that L10 corresponds to 90% reliability and excludes misalignment or lubricant starvation.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "mechanical-design:project-m4-bearing-bolt",
+      "prompt": "Coupled drivetrain project milestone 4 (suggested week 14). Compute flange bolt separation factor n_sep and clutch engagement temperature rise Delta_T for P_D1..P_D4, apply all five thresholds jointly, and name every passing candidate and rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "mechanical-design-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed n_sep and Delta_T accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_D1 and P_D4 as passing all five checks, P_D2 as failing only bearing L10 (4148.7 h < 15,000 h), and P_D3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation pipeline on the separate rehearsal CSV (R_DRIVE_1, R_DRIVE_2) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "mechanical-design:project-m5-limits-scope",
+      "prompt": "Coupled drivetrain project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an orthogonal analytical check for each, and separate algebraic candidate screening from PE engineering sign-off or safety certification (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "mechanical-design-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (fixed M_a, lumped K_load, 90% L10 base, rigid-flange C, adiabatic clutch drum).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational analytical checks (beam-reaction bending coupling, Weibull reliability adjustment, multi-load flange sweep).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from PE stamp licensure, AGMA/ISO code qualification, operational fabrication recipes, and clinical device claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

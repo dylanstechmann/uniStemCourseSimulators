@@ -1,0 +1,1712 @@
+{
+  "schema_version": "1.0",
+  "id": "mechanical-design",
+  "title": "Mechanical Design",
+  "description": "Quantitative first-principles mechanical design linking 3D load paths and combined stresses, static failure theories (von Mises, Tresca, Coulomb-Mohr), LEFM and Paris crack growth, Marin/Goodman/Miner fatigue, DE-Goodman shafts and Rayleigh critical speed, power screws and preloaded/eccentric bolted joints, fillet welds, helical springs, rolling and hydrodynamic bearings, AGMA gear bending/pitting stresses, clutches/brakes, tolerance stack-ups, and coupled drivetrain trade-offs across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Mechanical engineering",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Mechanical Design course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV reliability virtual lab, 1 optional coupled drivetrain project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "statics",
+      "mechanics-of-materials"
+    ],
+    "recommended_course_ids": [
+      "materials-science",
+      "materials-engineering-fabrication"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Planar and spatial force-moment equilibrium and free-body diagrams",
+      "Axial, torsional, bending, and transverse shear stresses, strain, and combined stress states"
+    ],
+    "statement": "Recommended sequence: Engineering Statics; Mechanics of Materials; Materials Science for Engineers (recommended); Materials Engineering for Fabrication (recommended). These project-planned dependencies do not establish any university's admission, PE licensure, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "mechanical-design-outcome-1",
+      "description": "Evaluate 2D/3D combined stress states, stress concentrations, static failure criteria (von Mises, Tresca, Coulomb-Mohr), and linear-elastic fracture mechanics with Paris crack growth.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "mechanical-design-outcome-2",
+      "description": "Formulate high-cycle fatigue endurance limits using Marin modifying factors, notch sensitivity, Goodman/Gerber mean-stress criteria, Langer yield checks, and Palmgren-Miner damage.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "mechanical-design-outcome-3",
+      "description": "Size power-transmission shafts under combined bending and torsion via DE-Goodman and Rayleigh critical-speed bounds, and design power screws, preloaded/eccentric bolted joints, welds, and helical springs.",
+      "bloom": "apply"
+    },
+    {
+      "id": "mechanical-design-outcome-4",
+      "description": "Compute rolling-element bearing L10 reliability lives, Petroff/Sommerfeld journal bearing parameters, AGMA gear bending and pitting contact stresses, clutch/brake thermal margins, and 1D worst-case/RSS tolerance stacks.",
+      "bloom": "apply"
+    },
+    {
+      "id": "mechanical-design-outcome-5",
+      "description": "Reconcile synthetic fatigue, bolted-joint preload, and bearing-life trace records while preserving blank unrecorded channels and non-independent correlated sweep provenance.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "mechanical-design-outcome-6",
+      "description": "Synthesize coupled drivetrain multi-constraint trade-offs across gears, shafts, bearings, fasteners, and clutches, and distinguish mathematical model identifiability from PE licensure or safety certification.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "mechanical-design-1-objective-1",
+      "description": "Trace 3D force and moment load paths across machine components and superpose axial, bending, and torsional stress tensors at critical surface points.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-1"
+      ]
+    },
+    {
+      "id": "mechanical-design-1-objective-2",
+      "description": "Compute 2D and 3D principal stresses, maximum shear stress, and principal plane orientations using Cauchy stress transformation and Mohr's circle.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-1"
+      ]
+    },
+    {
+      "id": "mechanical-design-1-objective-3",
+      "description": "Apply geometric stress concentration factors K_t to stepped shoulders, fillets, and holes while distinguishing elastic local peaks from net-section yielding.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-1"
+      ]
+    },
+    {
+      "id": "mechanical-design-2-objective-1",
+      "description": "Compute von Mises equivalent stress and distortion-energy yield safety factors for 2D and 3D multi-axial stress states.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-1"
+      ]
+    },
+    {
+      "id": "mechanical-design-2-objective-2",
+      "description": "Compare Tresca maximum shear stress predictions against von Mises across tension, pure torsion, and biaxial stress states.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-1"
+      ]
+    },
+    {
+      "id": "mechanical-design-2-objective-3",
+      "description": "Apply asymmetric Coulomb-Mohr and modified Mohr criteria to brittle materials whose compressive strength exceeds tensile strength.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-1"
+      ]
+    },
+    {
+      "id": "mechanical-design-3-objective-1",
+      "description": "Calculate Mode I stress intensity factor K_I and critical flaw size a_c against plane-strain fracture toughness K_Ic.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-1"
+      ]
+    },
+    {
+      "id": "mechanical-design-3-objective-2",
+      "description": "Integrate the Paris-Erdogan fatigue crack growth law analytically to predict remaining cycles from an initial NDE flaw to critical fracture.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-1"
+      ]
+    },
+    {
+      "id": "mechanical-design-3-objective-3",
+      "description": "Evaluate yield-before-fracture transitions and LEFM small-scale yielding limits across strength-versus-toughness material choices.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-1"
+      ]
+    },
+    {
+      "id": "mechanical-design-4-objective-1",
+      "description": "Calculate fully corrected endurance limits S_e using Marin surface, size, load, temperature, and reliability factors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-2"
+      ]
+    },
+    {
+      "id": "mechanical-design-4-objective-2",
+      "description": "Determine fatigue stress concentration factors K_f from geometric K_t and notch sensitivity q using Neuber or Peterson formulations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-2"
+      ]
+    },
+    {
+      "id": "mechanical-design-4-objective-3",
+      "description": "Construct finite-life Basquin S-N equations between 10^3 and 10^6 cycles and distinguish steel endurance knees from nonferrous fatigue decay.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-2"
+      ]
+    },
+    {
+      "id": "mechanical-design-5-objective-1",
+      "description": "Decompose fluctuating load histories into alternating and mean stress components and compute modified Goodman, Gerber, and Soderberg fatigue factors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-2"
+      ]
+    },
+    {
+      "id": "mechanical-design-5-objective-2",
+      "description": "Pair every infinite-life mean-stress check with a Langer first-cycle yield check to catch static yielding at high mean stress.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-2"
+      ]
+    },
+    {
+      "id": "mechanical-design-5-objective-3",
+      "description": "Apply Palmgren-Miner linear cumulative damage fractions to variable-amplitude block spectra while recognizing sequence-effect limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-2"
+      ]
+    },
+    {
+      "id": "mechanical-design-6-objective-1",
+      "description": "Derive and apply the Distortion-Energy Goodman (DE-Goodman) shaft diameter equation under rotating bending and steady torque.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanical-design-6-objective-2",
+      "description": "Account for shoulder fillets, keyways, and retaining-ring grooves alongside bearing slope and gear-mesh deflection limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanical-design-6-objective-3",
+      "description": "Compute first lateral critical whirling speeds using the Rayleigh-Ritz static deflection method and verify separation margins.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanical-design-7-objective-1",
+      "description": "Calculate raising, lowering, and collar torques alongside mechanical efficiency and self-locking bounds for square and Acme power screws.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanical-design-7-objective-2",
+      "description": "Compute bolt stiffness k_b, clamped member stiffness k_m, and joint stiffness constant C = k_b / (k_b + k_m) to partition external tensile loads.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanical-design-7-objective-3",
+      "description": "Evaluate bolted-joint preload margins against proof overload, gasket/flange separation, and fluctuating tensile fatigue.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanical-design-8-objective-1",
+      "description": "Locate the centroid of an asymmetric or symmetric fastener pattern and resolve direct plus torsional secondary shear forces on every bolt.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanical-design-8-objective-2",
+      "description": "Treat fillet weld groups as unit-width lines to compute throat area, polar moment J_u, and second moment I_u for eccentric shear and bending.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanical-design-8-objective-3",
+      "description": "Size fillet weld leg lengths from allowable throat shear stress while documenting weld-procedure and inspection exclusions.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanical-design-9-objective-1",
+      "description": "Compute maximum inner-coil shear stress in helical springs using spring index C and the Bergstrasser or Wahl curvature factor.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanical-design-9-objective-2",
+      "description": "Determine helical spring rate k, solid height, and active-coil counts for squared-and-ground versus plain ends.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanical-design-9-objective-3",
+      "description": "Evaluate compression-spring elastic buckling thresholds and Zimmerli Goodman-style cyclic shear fatigue bounds.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-3"
+      ]
+    },
+    {
+      "id": "mechanical-design-10-objective-1",
+      "description": "Compute rolling-element bearing L10 fatigue life, required catalog rating C10, and Weibull reliability adjustments across radial and axial loads.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-4"
+      ]
+    },
+    {
+      "id": "mechanical-design-10-objective-2",
+      "description": "Evaluate Petroff viscous friction torque and power loss for lightly loaded concentric hydrodynamic journal bearings.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-4"
+      ]
+    },
+    {
+      "id": "mechanical-design-10-objective-3",
+      "description": "Use the dimensionless Sommerfeld number S to interpret minimum oil-film thickness, eccentricity, and boundary-vs-hydrodynamic lubrication regimes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-4"
+      ]
+    },
+    {
+      "id": "mechanical-design-11-objective-1",
+      "description": "Determine involute spur-gear pitch diameters, gear ratios, tangential transmitted loads, and pitch-line velocities from power and speed.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-4"
+      ]
+    },
+    {
+      "id": "mechanical-design-11-objective-2",
+      "description": "Evaluate AGMA tooth root bending stress and Hertzian surface pitting contact stress with overload, dynamic, load-distribution, and geometry factors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-4"
+      ]
+    },
+    {
+      "id": "mechanical-design-11-objective-3",
+      "description": "Contrast bending-fatigue scaling against square-root contact-stress scaling and identify why surface pitting often governs hardened gear pairs.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-4"
+      ]
+    },
+    {
+      "id": "mechanical-design-12-objective-1",
+      "description": "Compute friction torque capacity and peak contact pressure for annular disk clutches and brakes under uniform-wear versus uniform-pressure models.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-4"
+      ]
+    },
+    {
+      "id": "mechanical-design-12-objective-2",
+      "description": "Evaluate single-engagement frictional energy dissipation and adiabatic bulk temperature rise across brake drums and clutch plates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-4"
+      ]
+    },
+    {
+      "id": "mechanical-design-12-objective-3",
+      "description": "Formulate 1D worst-case and independent root-sum-square (RSS) tolerance stack-ups and state statistical independence assumptions.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-4"
+      ]
+    },
+    {
+      "id": "mechanical-design-13-objective-1",
+      "description": "Recompute Modified Goodman safety factors and Basquin finite-life cycles across synthetic trace records MD01-MD06 and flag dynamic fatigue mismatch MD04.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-5"
+      ]
+    },
+    {
+      "id": "mechanical-design-13-objective-2",
+      "description": "Verify bolted-joint load partitioning F_b = F_i + C*P and separation margins n_0 across preload and external-load sweeps.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-5"
+      ]
+    },
+    {
+      "id": "mechanical-design-13-objective-3",
+      "description": "Reconcile rolling-bearing L_10 hours while preserving blank unrecorded MD05 fields and non-independent correlated sweep provenance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-5"
+      ]
+    },
+    {
+      "id": "mechanical-design-14-objective-1",
+      "description": "Propagate changes in transmitted power, speed, and pinion pitch diameter simultaneously through AGMA contact stress, shaft DE-Goodman margin, bearing L10 life, and flange separation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanical-design-14-objective-2",
+      "description": "Evaluate five-channel mechanical feasibility margins concurrently without allowing surplus margin in one subsystem to mask a failure in another.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanical-design-14-objective-3",
+      "description": "Identify coupled versus decoupled design levers to resolve single-channel constraint bottlenecks efficiently.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanical-design-project-guide-objective-1",
+      "description": "Compute coupled AGMA contact stress, DE-Goodman shaft safety factor, and ball-bearing L10 hours across synthetic rehearsal and project candidates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanical-design-project-guide-objective-2",
+      "description": "Evaluate flange bolt separation and clutch adiabatic temperature rise against screening thresholds to isolate passing versus failing candidates.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanical-design-project-guide-objective-3",
+      "description": "Distinguish simplified algebraic candidate screening from PE engineering sign-off, AGMA/ISO code compliance, and physical prototype qualification.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanical-design-15-objective-1",
+      "description": "Chain power transmission, gear tangential force, simply-supported shaft bending, DE-Goodman fatigue, Paris crack growth, and bearing L10 duty cycles in an integrated audit.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanical-design-15-objective-2",
+      "description": "Verify asymptotic physical limits (zero preload, infinite stiffness, equal-amplitude Miner reduction, zero crack size) across coupled mechanical equations.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanical-design-15-objective-3",
+      "description": "Bound modeling uncertainties when chaining lumped elasticity, Marin empirical factors, and Palmgren-Miner damage estimates.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanical-design-16-objective-1",
+      "description": "Diagnose parameter non-uniqueness in single-point Goodman fatigue fits, bolted-joint tension readings, and single-load bearing observations.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanical-design-16-objective-2",
+      "description": "Design orthogonal load-ratio, external-load sweep, or notch-radius perturbations that break parameter degeneracies cleanly.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-6"
+      ]
+    },
+    {
+      "id": "mechanical-design-16-objective-3",
+      "description": "Separate mathematical model identifiability from physical calibration, PE engineering licensure, or operational safety claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mechanical-design-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Load paths, combined stress transformation, principal stresses & stress concentration",
+        "lesson_ids": [
+          "mechanical-design-1"
+        ],
+        "assessment_ids": [
+          "mechanical-design-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Static failure theories: von Mises distortion energy, Tresca & brittle Coulomb-Mohr",
+        "lesson_ids": [
+          "mechanical-design-2"
+        ],
+        "assessment_ids": [
+          "mechanical-design-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Linear elastic fracture mechanics (LEFM), K_Ic & Paris crack growth",
+        "lesson_ids": [
+          "mechanical-design-3"
+        ],
+        "assessment_ids": [
+          "mechanical-design-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "High-cycle fatigue I: S-N Basquin curves, Marin factors & notch sensitivity",
+        "lesson_ids": [
+          "mechanical-design-4"
+        ],
+        "assessment_ids": [
+          "mechanical-design-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Mean stress fatigue criteria (Goodman, Gerber, Soderberg) & Palmgren-Miner damage",
+        "lesson_ids": [
+          "mechanical-design-5"
+        ],
+        "assessment_ids": [
+          "mechanical-design-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Power-transmission shaft design: DE-Goodman sizing & Rayleigh critical speed",
+        "lesson_ids": [
+          "mechanical-design-6"
+        ],
+        "assessment_ids": [
+          "mechanical-design-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Power screws, threaded fasteners, joint stiffness & preload separation",
+        "lesson_ids": [
+          "mechanical-design-7"
+        ],
+        "assessment_ids": [
+          "mechanical-design-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Eccentric bolted shear groups & welded joint throat sizing",
+        "lesson_ids": [
+          "mechanical-design-8"
+        ],
+        "assessment_ids": [
+          "mechanical-design-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Helical compression & extension springs: Wahl/Bergstrasser shear, rate & buckling",
+        "lesson_ids": [
+          "mechanical-design-9"
+        ],
+        "assessment_ids": [
+          "mechanical-design-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Rolling-element bearings (L10, Weibull reliability) & hydrodynamic journal bearings",
+        "lesson_ids": [
+          "mechanical-design-10"
+        ],
+        "assessment_ids": [
+          "mechanical-design-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Spur & helical gears: involute kinematics, AGMA bending & pitting contact stress",
+        "lesson_ids": [
+          "mechanical-design-11"
+        ],
+        "assessment_ids": [
+          "mechanical-design-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Clutches, brakes, tolerance stack-ups & synthetic reliability virtual lab",
+        "lesson_ids": [
+          "mechanical-design-12",
+          "mechanical-design-13"
+        ],
+        "assessment_ids": [
+          "mechanical-design-12-practice",
+          "mechanical-design-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Coupled drivetrain multi-constraint trade-offs & optional project guide",
+        "lesson_ids": [
+          "mechanical-design-14",
+          "mechanical-design-project-guide"
+        ],
+        "assessment_ids": [
+          "mechanical-design-14-practice",
+          "mechanical-design-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative quantitative synthesis & model-identifiability case analysis",
+        "lesson_ids": [
+          "mechanical-design-15",
+          "mechanical-design-16"
+        ],
+        "assessment_ids": [
+          "mechanical-design-15-practice",
+          "mechanical-design-16-practice",
+          "mechanical-design-integrative-project",
+          "mechanical-design-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, virtual lab, and optional project durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "mechanical-design-module-1",
+      "title": "Load Paths, Combined Stress States, Principal Stresses & Stress Concentration",
+      "source_ids": [
+        "mechanical-design-ref-mit-2-72-syllabus",
+        "mechanical-design-ref-mit-2-002-syllabus",
+        "mechanical-design-ref-libretexts-mechanics-map"
+      ],
+      "lessons": [
+        {
+          "id": "mechanical-design-1",
+          "title": "Load Paths, Combined Stress States, Principal Stresses & Stress Concentration",
+          "reading": "modules/01-load-paths-combined-stress-principal-stresses.md",
+          "worked_example": "A 40.0 mm solid steel shaft carries steady axial tension 30.0 kN, bending moment 600 N*m, and torque 700 N*m. At the extreme tensile fiber, sigma_x = 119.37 MPa and tau_xy = 55.70 MPa, giving Mohr circle center 59.68 MPa, radius 81.66 MPa, principal stress sigma_1 = 141.3 MPa, and sigma_2 = -21.98 MPa.",
+          "objectives": [
+            "mechanical-design-1-objective-1",
+            "mechanical-design-1-objective-2",
+            "mechanical-design-1-objective-3"
+          ],
+          "question_ids": [
+            "mechanical-design-1:principal-stress-1",
+            "mechanical-design-1:notch-bending-peak",
+            "mechanical-design-1:stress-transformation-table",
+            "mechanical-design-1:stress-principles-select",
+            "mechanical-design-1:mohr-orientation",
+            "mechanical-design-1:kt-net-section"
+          ],
+          "card_ids": [
+            "mechanical-design-1-card-1",
+            "mechanical-design-1-card-2",
+            "mechanical-design-1-card-3",
+            "mechanical-design-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-design-module-2",
+      "title": "Static Failure Theories: Distortion Energy (von Mises), Maximum Shear (Tresca) & Brittle Coulomb-Mohr",
+      "source_ids": [
+        "mechanical-design-ref-mit-2-72-syllabus",
+        "mechanical-design-ref-mit-2-002-syllabus",
+        "mechanical-design-ref-mit-3-032-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "mechanical-design-2",
+          "title": "Static Failure Theories: Distortion Energy (von Mises), Maximum Shear (Tresca) & Brittle Coulomb-Mohr",
+          "reading": "modules/02-static-failure-theories-von-mises-tresca-coulomb-mohr.md",
+          "worked_example": "A ductile shaft element (S_y = 350 MPa) carries sigma_x = 140 MPa and tau_xy = 70.0 MPa (sigma_y = 0). von Mises gives sigma' = sqrt(140^2 + 3*70^2) = 185.2 MPa and n_vM = 1.890, whereas Tresca gives sigma_1 - sigma_2 = 197.99 MPa and conservative n_Tr = 1.768.",
+          "objectives": [
+            "mechanical-design-2-objective-1",
+            "mechanical-design-2-objective-2",
+            "mechanical-design-2-objective-3"
+          ],
+          "question_ids": [
+            "mechanical-design-2:von-mises-sf",
+            "mechanical-design-2:coulomb-mohr-sf",
+            "mechanical-design-2:failure-theories-table",
+            "mechanical-design-2:static-criteria-select",
+            "mechanical-design-2:pure-torsion-ratio",
+            "mechanical-design-2:ductile-vs-brittle-choice"
+          ],
+          "card_ids": [
+            "mechanical-design-2-card-1",
+            "mechanical-design-2-card-2",
+            "mechanical-design-2-card-3",
+            "mechanical-design-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-design-module-3",
+      "title": "Linear Elastic Fracture Mechanics (LEFM) & Paris Law Crack Growth",
+      "source_ids": [
+        "mechanical-design-ref-mit-2-002-syllabus",
+        "mechanical-design-ref-mit-2-002-notes",
+        "mechanical-design-ref-mit-3-032-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "mechanical-design-3",
+          "title": "Linear Elastic Fracture Mechanics (LEFM) & Paris Law Crack Growth",
+          "reading": "modules/03-fracture-mechanics-lefm-paris-crack-growth.md",
+          "worked_example": "A structural plate (K_Ic = 54.0 MPa*sqrt(m), Y = 1.12) under sigma = 240 MPa has critical edge crack a_c = (54.0/(1.12*240))^2 / pi = 12.84 mm. With Paris parameters C = 1.5e-11 m/cycle/(MPa*sqrt(m))^3 and m = 3.0 under Delta_sigma = 150 MPa from a_i = 1.20 mm to 12.0 mm, fatigue crack propagation life is N_f = 1.132e5 cycles.",
+          "objectives": [
+            "mechanical-design-3-objective-1",
+            "mechanical-design-3-objective-2",
+            "mechanical-design-3-objective-3"
+          ],
+          "question_ids": [
+            "mechanical-design-3:critical-crack-mm",
+            "mechanical-design-3:paris-cycles",
+            "mechanical-design-3:lefm-paris-table",
+            "mechanical-design-3:lefm-concepts-select",
+            "mechanical-design-3:units-and-half-length",
+            "mechanical-design-3:alloy-tradeoff"
+          ],
+          "card_ids": [
+            "mechanical-design-3-card-1",
+            "mechanical-design-3-card-2",
+            "mechanical-design-3-card-3",
+            "mechanical-design-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-design-module-4",
+      "title": "High-Cycle Fatigue I: S-N Basquin Curves, Marin Modifying Factors & Notch Sensitivity",
+      "source_ids": [
+        "mechanical-design-ref-mit-2-72-notes",
+        "mechanical-design-ref-mit-2-002-syllabus",
+        "mechanical-design-ref-mit-2-002-notes"
+      ],
+      "lessons": [
+        {
+          "id": "mechanical-design-4",
+          "title": "High-Cycle Fatigue I: S-N Basquin Curves, Marin Modifying Factors & Notch Sensitivity",
+          "reading": "modules/04-fatigue-marin-factors-notch-sensitivity.md",
+          "worked_example": "A machined steel shaft (S_ut = 700 MPa, S_e' = 350 MPa, d = 30.0 mm) at 99% reliability (k_e = 0.814) has k_a = 4.51*(700)^(-0.265) = 0.7950, k_b = (30/7.62)^(-0.107) = 0.8635, and k_c = k_d = 1, giving S_e = 195.6 MPa. At a fillet with K_t = 2.20 and q = 0.80, K_f = 1.960.",
+          "objectives": [
+            "mechanical-design-4-objective-1",
+            "mechanical-design-4-objective-2",
+            "mechanical-design-4-objective-3"
+          ],
+          "question_ids": [
+            "mechanical-design-4:marin-endurance",
+            "mechanical-design-4:basquin-notched-life",
+            "mechanical-design-4:marin-fatigue-table",
+            "mechanical-design-4:fatigue-factors-select",
+            "mechanical-design-4:load-factor-shear",
+            "mechanical-design-4:notch-radius-effect"
+          ],
+          "card_ids": [
+            "mechanical-design-4-card-1",
+            "mechanical-design-4-card-2",
+            "mechanical-design-4-card-3",
+            "mechanical-design-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-design-module-5",
+      "title": "High-Cycle Fatigue II: Mean Stress Criteria (Goodman, Gerber, Soderberg) & Palmgren-Miner Damage",
+      "source_ids": [
+        "mechanical-design-ref-mit-2-72-notes",
+        "mechanical-design-ref-mit-2-002-syllabus",
+        "mechanical-design-ref-mit-2-002-notes"
+      ],
+      "lessons": [
+        {
+          "id": "mechanical-design-5",
+          "title": "High-Cycle Fatigue II: Mean Stress Criteria (Goodman, Gerber, Soderberg) & Palmgren-Miner Damage",
+          "reading": "modules/05-mean-stress-goodman-miner-cumulative-damage.md",
+          "worked_example": "A notched bracket (K_f = 1.40, S_e = 250 MPa, S_ut = 720 MPa, S_y = 520 MPa) sees nominal sigma_a = 100 MPa and sigma_m = 80 MPa (so sigma_a = 140 MPa, sigma_m = 112 MPa). Modified Goodman gives n_f = (140/250 + 112/720)^(-1) = 1.398 and Langer yield gives n_y = 520 / (140 + 112) = 2.063.",
+          "objectives": [
+            "mechanical-design-5-objective-1",
+            "mechanical-design-5-objective-2",
+            "mechanical-design-5-objective-3"
+          ],
+          "question_ids": [
+            "mechanical-design-5:goodman-sf",
+            "mechanical-design-5:miner-remaining-cycles",
+            "mechanical-design-5:goodman-miner-table",
+            "mechanical-design-5:mean-stress-select",
+            "mechanical-design-5:goodman-equiv-stress",
+            "mechanical-design-5:soderberg-vs-goodman"
+          ],
+          "card_ids": [
+            "mechanical-design-5-card-1",
+            "mechanical-design-5-card-2",
+            "mechanical-design-5-card-3",
+            "mechanical-design-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-design-module-6",
+      "title": "Power Transmission Shafts: DE-Goodman Sizing, Keyway Concentration & Rayleigh-Ritz Critical Speed",
+      "source_ids": [
+        "mechanical-design-ref-mit-2-72-syllabus",
+        "mechanical-design-ref-mit-2-72-notes"
+      ],
+      "lessons": [
+        {
+          "id": "mechanical-design-6",
+          "title": "Power Transmission Shafts: DE-Goodman Sizing, Keyway Concentration & Rayleigh-Ritz Critical Speed",
+          "reading": "modules/06-shaft-design-de-goodman-critical-speed.md",
+          "worked_example": "For a rotating steel shaft (n = 1.80, M_a = 300 N*m, T_m = 400 N*m, K_f = 1.60, K_fs = 1.30, S_e = 250 MPa, S_ut = 740 MPa), DE-Goodman yields d = [(16*1.80/pi)*(2*1.60*300e3/250 + sqrt(3)*1.30*400e3/740)]^(1/3) = 35.80 mm. For two lumped discs with static deflections 0.15 mm and 0.22 mm (10 kg and 15 kg), Rayleigh gives omega_n = 224.2 rad/s (2141 rpm).",
+          "objectives": [
+            "mechanical-design-6-objective-1",
+            "mechanical-design-6-objective-2",
+            "mechanical-design-6-objective-3"
+          ],
+          "question_ids": [
+            "mechanical-design-6:de-goodman-diameter",
+            "mechanical-design-6:rayleigh-critical-speed",
+            "mechanical-design-6:shaft-sizing-table",
+            "mechanical-design-6:shaft-design-select",
+            "mechanical-design-6:critical-speed-scaling",
+            "mechanical-design-6:keyway-placement"
+          ],
+          "card_ids": [
+            "mechanical-design-6-card-1",
+            "mechanical-design-6-card-2",
+            "mechanical-design-6-card-3",
+            "mechanical-design-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-design-module-7",
+      "title": "Power Screws, Threaded Fasteners, Joint Stiffness & Preload Separation",
+      "source_ids": [
+        "mechanical-design-ref-mit-2-72-syllabus",
+        "mechanical-design-ref-mit-2-75-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "mechanical-design-7",
+          "title": "Power Screws, Threaded Fasteners, Joint Stiffness & Preload Separation",
+          "reading": "modules/07-power-screws-bolted-joints-preload-stiffness.md",
+          "worked_example": "A square-thread jack (F = 10.0 kN, d_m = 25.0 mm, lead l = 5.0 mm, f = 0.15, collar d_c = 36.0 mm, f_c = 0.12) requires raising torque T_R = 27.14 + 21.60 = 48.74 N*m. In a bolted flange with k_b = 400 kN/mm and k_m = 1200 kN/mm (C = 0.250) preloaded to F_i = 40.0 kN under P = 20.0 kN, bolt force rises to 45.0 kN and separation factor is n_0 = 2.667.",
+          "objectives": [
+            "mechanical-design-7-objective-1",
+            "mechanical-design-7-objective-2",
+            "mechanical-design-7-objective-3"
+          ],
+          "question_ids": [
+            "mechanical-design-7:power-screw-raising-torque",
+            "mechanical-design-7:bolt-separation-sf",
+            "mechanical-design-7:bolted-screw-table",
+            "mechanical-design-7:fasteners-select",
+            "mechanical-design-7:acme-vs-square",
+            "mechanical-design-7:bolt-stiffness-design"
+          ],
+          "card_ids": [
+            "mechanical-design-7-card-1",
+            "mechanical-design-7-card-2",
+            "mechanical-design-7-card-3",
+            "mechanical-design-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-design-module-8",
+      "title": "Eccentric Bolted Shear Groups & Welded Joint Throat Sizing",
+      "source_ids": [
+        "mechanical-design-ref-mit-3-37-syllabus",
+        "mechanical-design-ref-libretexts-mechanics-map"
+      ],
+      "lessons": [
+        {
+          "id": "mechanical-design-8",
+          "title": "Eccentric Bolted Shear Groups & Welded Joint Throat Sizing",
+          "reading": "modules/08-eccentric-bolted-shear-and-welded-joints.md",
+          "worked_example": "A 4-bolt square group (100 x 100 mm, r_i^2 = 5000 mm^2 each, sum r^2 = 20,000 mm^2) carries V = 20.0 kN downward at e = 150 mm right of centroid (M = 3000 kN*mm). Direct shear is 5.00 kN/bolt downward; secondary components are F_x'' = F_y'' = 7.50 kN, giving peak right-bolt resultant sqrt(7.50^2 + 12.50^2) = 14.58 kN.",
+          "objectives": [
+            "mechanical-design-8-objective-1",
+            "mechanical-design-8-objective-2",
+            "mechanical-design-8-objective-3"
+          ],
+          "question_ids": [
+            "mechanical-design-8:eccentric-bolt-force",
+            "mechanical-design-8:fillet-weld-leg",
+            "mechanical-design-8:eccentric-weld-table",
+            "mechanical-design-8:bolt-weld-select",
+            "mechanical-design-8:centroid-definition",
+            "mechanical-design-8:weld-throat-direction"
+          ],
+          "card_ids": [
+            "mechanical-design-8-card-1",
+            "mechanical-design-8-card-2",
+            "mechanical-design-8-card-3",
+            "mechanical-design-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-design-module-9",
+      "title": "Helical Compression & Extension Springs: Curvature Correction, Buckling & Fatigue",
+      "source_ids": [
+        "mechanical-design-ref-mit-2-75-syllabus",
+        "mechanical-design-ref-mit-2-75-notes"
+      ],
+      "lessons": [
+        {
+          "id": "mechanical-design-9",
+          "title": "Helical Compression & Extension Springs: Curvature Correction, Buckling & Fatigue",
+          "reading": "modules/09-helical-springs-wahl-buckling-fatigue.md",
+          "worked_example": "A steel helical compression spring (d = 3.50 mm, D = 28.0 mm, C = 8.00, N_a = 12, G = 79.3 GPa) under F = 350 N has K_B = (32+2)/(32-3) = 1.1724, peak inner-coil shear tau = 683.4 MPa, spring rate k = 5.653 N/mm, and squared-and-ground buckling limit L_0 < 5.26 * D = 147.3 mm.",
+          "objectives": [
+            "mechanical-design-9-objective-1",
+            "mechanical-design-9-objective-2",
+            "mechanical-design-9-objective-3"
+          ],
+          "question_ids": [
+            "mechanical-design-9:spring-shear-stress",
+            "mechanical-design-9:spring-rate",
+            "mechanical-design-9:spring-design-table",
+            "mechanical-design-9:spring-concepts-select",
+            "mechanical-design-9:extension-spring-failure",
+            "mechanical-design-9:series-springs"
+          ],
+          "card_ids": [
+            "mechanical-design-9-card-1",
+            "mechanical-design-9-card-2",
+            "mechanical-design-9-card-3",
+            "mechanical-design-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-design-module-10",
+      "title": "Rolling-Element Bearings (L10 Life, Equivalent Load) & Hydrodynamic Journal Bearings",
+      "source_ids": [
+        "mechanical-design-ref-mit-2-72-syllabus",
+        "mechanical-design-ref-mit-2-72-notes",
+        "mechanical-design-ref-mit-2-75-notes"
+      ],
+      "lessons": [
+        {
+          "id": "mechanical-design-10",
+          "title": "Rolling-Element Bearings (L10 Life, Equivalent Load) & Hydrodynamic Journal Bearings",
+          "reading": "modules/10-rolling-and-journal-bearings-l10-petroff.md",
+          "worked_example": "A ball bearing (a = 3, C10 = 35.0 kN) carries P = 4.00 kN at 1500 rpm, giving L10 = (35.0/4.00)^3 = 669.9 million rev = 7444 h (or L5 = 0.62 * 7444 = 4615 h at 95% reliability). Separately, a 40 mm diameter journal bearing (r = 0.020 m, l = 0.040 m, c = 3.0e-5 m, mu = 0.020 Pa*s, N = 25 rps) gives Petroff torque T_f = 0.1053 N*m.",
+          "objectives": [
+            "mechanical-design-10-objective-1",
+            "mechanical-design-10-objective-2",
+            "mechanical-design-10-objective-3"
+          ],
+          "question_ids": [
+            "mechanical-design-10:ball-bearing-c10",
+            "mechanical-design-10:petroff-torque",
+            "mechanical-design-10:bearing-hydro-table",
+            "mechanical-design-10:bearing-concepts-select",
+            "mechanical-design-10:reliability-scaling",
+            "mechanical-design-10:hydrodynamic-wedge"
+          ],
+          "card_ids": [
+            "mechanical-design-10-card-1",
+            "mechanical-design-10-card-2",
+            "mechanical-design-10-card-3",
+            "mechanical-design-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-design-module-11",
+      "title": "Spur & Helical Gears: Involute Kinematics, AGMA Bending Stress & Pitting Contact Stress",
+      "source_ids": [
+        "mechanical-design-ref-mit-2-72-syllabus",
+        "mechanical-design-ref-mit-2-72-notes"
+      ],
+      "lessons": [
+        {
+          "id": "mechanical-design-11",
+          "title": "Spur & Helical Gears: Involute Kinematics, AGMA Bending Stress & Pitting Contact Stress",
+          "reading": "modules/11-agma-gear-bending-and-contact-stress.md",
+          "worked_example": "A 20-tooth module m = 4.0 mm steel pinion (d_p = 80.0 mm, b = 40.0 mm) transmits 20.0 kW at 1000 rpm (T = 191.0 N*m, W_t = 4775 N, V = 4.189 m/s). With Ko = 1.25, Kv = 1.15, Ks = 1.0, KH = 1.12, KB = 1.0, J = 0.33, I = 0.110, and Cp = 191 sqrt(MPa), AGMA bending stress is 145.4 MPa and pitting contact stress is 837.3 MPa.",
+          "objectives": [
+            "mechanical-design-11-objective-1",
+            "mechanical-design-11-objective-2",
+            "mechanical-design-11-objective-3"
+          ],
+          "question_ids": [
+            "mechanical-design-11:agma-bending-stress",
+            "mechanical-design-11:agma-contact-stress",
+            "mechanical-design-11:agma-gear-table",
+            "mechanical-design-11:gear-concepts-select",
+            "mechanical-design-11:hunting-tooth-concept",
+            "mechanical-design-11:helical-advantage"
+          ],
+          "card_ids": [
+            "mechanical-design-11-card-1",
+            "mechanical-design-11-card-2",
+            "mechanical-design-11-card-3",
+            "mechanical-design-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-design-module-12",
+      "title": "Clutches, Brakes & Precision Tolerance Stack-Ups (Worst-Case & RSS)",
+      "source_ids": [
+        "mechanical-design-ref-mit-2-008-syllabus",
+        "mechanical-design-ref-mit-2-008-calendar",
+        "mechanical-design-ref-mit-2-75-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "mechanical-design-12",
+          "title": "Clutches, Brakes & Precision Tolerance Stack-Ups (Worst-Case & RSS)",
+          "reading": "modules/12-clutches-brakes-and-tolerance-stack-ups.md",
+          "worked_example": "A single-plate clutch (N = 2 friction faces, f = 0.30, F = 4000 N, r_i = 50 mm, r_o = 90 mm) delivers uniform-wear torque T = 0.5*2*0.30*4000*(0.090 + 0.050) = 168.0 N*m (vs. 173.7 N*m uniform pressure). A 4-part stack (+/-0.10, 0.05, 0.05, 0.05 mm) has worst-case +/-0.250 mm and RSS +/-0.132 mm.",
+          "objectives": [
+            "mechanical-design-12-objective-1",
+            "mechanical-design-12-objective-2",
+            "mechanical-design-12-objective-3"
+          ],
+          "question_ids": [
+            "mechanical-design-12:clutch-uniform-wear",
+            "mechanical-design-12:rss-tolerance-band",
+            "mechanical-design-12:clutch-tolerance-table",
+            "mechanical-design-12:clutch-tol-select",
+            "mechanical-design-12:optimal-clutch-radius-ratio",
+            "mechanical-design-12:rss-vs-wc-cost"
+          ],
+          "card_ids": [
+            "mechanical-design-12-card-1",
+            "mechanical-design-12-card-2",
+            "mechanical-design-12-card-3",
+            "mechanical-design-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-design-module-13",
+      "title": "Virtual Lab: Synthetic Fatigue S-N, Bolted Joint Stiffness & Bearing Life Reconciliation",
+      "source_ids": [
+        "mechanical-design-ref-mit-2-72-notes",
+        "mechanical-design-ref-nist-reliability"
+      ],
+      "lessons": [
+        {
+          "id": "mechanical-design-13",
+          "title": "Virtual Lab: Synthetic Fatigue S-N, Bolted Joint Stiffness & Bearing Life Reconciliation",
+          "reading": "labs/mechanical-reliability-lab.md",
+          "worked_example": "For trace MD01 in mechanical-reliability-traces.csv, Goodman n_f = 0.6978, sigma_rev = 388.32 MPa, Basquin N_pred = 7499 cycles, bolt C = 0.250 gives F_b = 51.00 kN (n_0 = 2.50), and ball bearing L_10 = 13888.9 h.",
+          "objectives": [
+            "mechanical-design-13-objective-1",
+            "mechanical-design-13-objective-2",
+            "mechanical-design-13-objective-3"
+          ],
+          "question_ids": [
+            "mechanical-design-13:md02-goodman",
+            "mechanical-design-13:md03-separation",
+            "mechanical-design-13:lab-reconciliation",
+            "mechanical-design-13:lab-provenance-select",
+            "mechanical-design-13:md05-missing-rule",
+            "mechanical-design-13:preload-sweep-trend"
+          ],
+          "card_ids": [
+            "mechanical-design-13-card-1",
+            "mechanical-design-13-card-2",
+            "mechanical-design-13-card-3",
+            "mechanical-design-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-design-module-14",
+      "title": "Coupled Multi-Constraint Drivetrain Sizing: Shaft, Gear, Bearing & Fastener Trade-Offs",
+      "source_ids": [
+        "mechanical-design-ref-mit-2-72-syllabus",
+        "mechanical-design-ref-mit-2-008-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "mechanical-design-14",
+          "title": "Coupled Multi-Constraint Drivetrain Sizing: Shaft, Gear, Bearing & Fastener Trade-Offs",
+          "reading": "modules/13-coupled-drivetrain-sizing-tradeoffs.md",
+          "worked_example": "At P = 25.0 kW, n = 1250 rpm, d_p = 90.0 mm (T = 190.99 N*m, W_t = 4244.1 N), the drivetrain gives sigma_c = 833.7 MPa, shaft n_f = 3.254, ball-bearing L_10 = 11162 h, flange n_sep = 3.67, and clutch dT = 35.12 K.",
+          "objectives": [
+            "mechanical-design-14-objective-1",
+            "mechanical-design-14-objective-2",
+            "mechanical-design-14-objective-3"
+          ],
+          "question_ids": [
+            "mechanical-design-14:coupled-sigma-c",
+            "mechanical-design-14:coupled-pitch-bearing",
+            "mechanical-design-14:coupled-drivetrain-table",
+            "mechanical-design-14:tradeoffs-select",
+            "mechanical-design-14:speed-vs-power-coupling",
+            "mechanical-design-14:decoupled-clutch-lever"
+          ],
+          "card_ids": [
+            "mechanical-design-14-card-1",
+            "mechanical-design-14-card-2",
+            "mechanical-design-14-card-3",
+            "mechanical-design-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-design-module-15",
+      "title": "Coupled Drivetrain Multi-Constraint Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "mechanical-design-ref-mit-2-72-syllabus",
+        "mechanical-design-ref-mit-2-008-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "mechanical-design-project-guide",
+          "title": "Coupled Drivetrain Multi-Constraint Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/drivetrain-audit-project-guide.md",
+          "worked_example": "For separate worked candidate X_DRIVE, sigma_c = 746.5 MPa (<= 1150), shaft n_f = 3.328 (>= 1.80), L_10 = 15801 h (>= 15000), flange n_sep = 4.06 (>= 2.20), and clutch dT = 35.12 K (<= 45.0), passing all five thresholds independently of R_DRIVE_1..2 and P_D1..D4.",
+          "objectives": [
+            "mechanical-design-project-guide-objective-1",
+            "mechanical-design-project-guide-objective-2",
+            "mechanical-design-project-guide-objective-3"
+          ],
+          "question_ids": [
+            "mechanical-design-project-guide:rehearsal-r1-sigma-c",
+            "mechanical-design-project-guide:rehearsal-r1-nf",
+            "mechanical-design-project-guide:rehearsal-full-reconcile",
+            "mechanical-design-project-guide:rehearsal-assumptions",
+            "mechanical-design-project-guide:rehearsal-r2-dt",
+            "mechanical-design-project-guide:project-scope-boundary"
+          ],
+          "card_ids": [
+            "mechanical-design-project-guide-card-1",
+            "mechanical-design-project-guide-card-2",
+            "mechanical-design-project-guide-card-3",
+            "mechanical-design-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-design-module-16",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Mechanical Load-to-Life Conservation & Margin Audit",
+      "source_ids": [
+        "mechanical-design-ref-mit-2-72-notes",
+        "mechanical-design-ref-mit-2-75-notes"
+      ],
+      "lessons": [
+        {
+          "id": "mechanical-design-15",
+          "title": "Cumulative Quantitative Synthesis: End-to-End Mechanical Load-to-Life Conservation & Margin Audit",
+          "reading": "modules/14-cumulative-quantitative-synthesis.md",
+          "worked_example": "Chaining P = 20.0 kW at 1000 rpm on d_p = 80.0 mm gives T = 190.99 N*m and W_t = 4774.6 N; on a 240 mm span M_a = 286.48 N*m, yielding d = 40.0 mm shaft n_f = 3.224. Under 30%/70% duty at 5.0/3.0 kN, cubic mean load F_eq = 3.835 kN gives L_10 = 11489 h.",
+          "objectives": [
+            "mechanical-design-15-objective-1",
+            "mechanical-design-15-objective-2",
+            "mechanical-design-15-objective-3"
+          ],
+          "question_ids": [
+            "mechanical-design-15:chained-shaft-nf",
+            "mechanical-design-15:miner-bearing-duty",
+            "mechanical-design-15:synth-audit-table",
+            "mechanical-design-15:synth-limits-select",
+            "mechanical-design-15:dimensional-check",
+            "mechanical-design-15:duty-peak-dominance"
+          ],
+          "card_ids": [
+            "mechanical-design-15-card-1",
+            "mechanical-design-15-card-2",
+            "mechanical-design-15-card-3",
+            "mechanical-design-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-design-module-17",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Mechanical Assemblies",
+      "source_ids": [
+        "mechanical-design-ref-mit-2-72-notes",
+        "mechanical-design-ref-mit-2-75-syllabus",
+        "mechanical-design-ref-mit-2-75-notes"
+      ],
+      "lessons": [
+        {
+          "id": "mechanical-design-16",
+          "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Mechanical Assemblies",
+          "reading": "modules/15-model-identifiability-case-analysis.md",
+          "worked_example": "Two fatigue models (M1: K_f=1.60, S_e=320 MPa; M2: K_f=1.20, S_e=200 MPa; both S_ut=600 MPa) match n_f=1.111 identically at (sigma_a=100, sigma_m=150 MPa), yet diverge under pure reversed bending (150, 0) to n_f=1.333 vs. 1.111. Similarly, bolt models (50 kN, C=0.25) and (46.4 kN, C=0.40) match F_b=56 kN at P=24 kN but separate by 3.6 kN at P=48 kN.",
+          "objectives": [
+            "mechanical-design-16-objective-1",
+            "mechanical-design-16-objective-2",
+            "mechanical-design-16-objective-3"
+          ],
+          "question_ids": [
+            "mechanical-design-16:discrim-m1-rev",
+            "mechanical-design-16:discrim-bolt-diff",
+            "mechanical-design-16:model-identifiability-table",
+            "mechanical-design-16:identifiability-select",
+            "mechanical-design-16:bearing-degeneracy",
+            "mechanical-design-16:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "mechanical-design-16-card-1",
+            "mechanical-design-16-card-2",
+            "mechanical-design-16-card-3",
+            "mechanical-design-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "mechanical-design-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Load Paths, Combined Stress States, Principal Stresses & Stress Concentration practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "mechanical-design-1-objective-1",
+        "mechanical-design-1-objective-2",
+        "mechanical-design-1-objective-3",
+        "mechanical-design-outcome-1"
+      ],
+      "question_ids": [
+        "mechanical-design-1:principal-stress-1",
+        "mechanical-design-1:notch-bending-peak",
+        "mechanical-design-1:stress-transformation-table",
+        "mechanical-design-1:stress-principles-select",
+        "mechanical-design-1:mohr-orientation",
+        "mechanical-design-1:kt-net-section"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanical-design-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Static Failure Theories: Distortion Energy (von Mises), Maximum Shear (Tresca) & Brittle Coulomb-Mohr practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "mechanical-design-2-objective-1",
+        "mechanical-design-2-objective-2",
+        "mechanical-design-2-objective-3",
+        "mechanical-design-outcome-1"
+      ],
+      "question_ids": [
+        "mechanical-design-2:von-mises-sf",
+        "mechanical-design-2:coulomb-mohr-sf",
+        "mechanical-design-2:failure-theories-table",
+        "mechanical-design-2:static-criteria-select",
+        "mechanical-design-2:pure-torsion-ratio",
+        "mechanical-design-2:ductile-vs-brittle-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanical-design-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Linear Elastic Fracture Mechanics (LEFM) & Paris Law Crack Growth practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "mechanical-design-3-objective-1",
+        "mechanical-design-3-objective-2",
+        "mechanical-design-3-objective-3",
+        "mechanical-design-outcome-1"
+      ],
+      "question_ids": [
+        "mechanical-design-3:critical-crack-mm",
+        "mechanical-design-3:paris-cycles",
+        "mechanical-design-3:lefm-paris-table",
+        "mechanical-design-3:lefm-concepts-select",
+        "mechanical-design-3:units-and-half-length",
+        "mechanical-design-3:alloy-tradeoff"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanical-design-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "High-Cycle Fatigue I: S-N Basquin Curves, Marin Modifying Factors & Notch Sensitivity practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "mechanical-design-4-objective-1",
+        "mechanical-design-4-objective-2",
+        "mechanical-design-4-objective-3",
+        "mechanical-design-outcome-2"
+      ],
+      "question_ids": [
+        "mechanical-design-4:marin-endurance",
+        "mechanical-design-4:basquin-notched-life",
+        "mechanical-design-4:marin-fatigue-table",
+        "mechanical-design-4:fatigue-factors-select",
+        "mechanical-design-4:load-factor-shear",
+        "mechanical-design-4:notch-radius-effect"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanical-design-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "High-Cycle Fatigue II: Mean Stress Criteria (Goodman, Gerber, Soderberg) & Palmgren-Miner Damage practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "mechanical-design-5-objective-1",
+        "mechanical-design-5-objective-2",
+        "mechanical-design-5-objective-3",
+        "mechanical-design-outcome-2"
+      ],
+      "question_ids": [
+        "mechanical-design-5:goodman-sf",
+        "mechanical-design-5:miner-remaining-cycles",
+        "mechanical-design-5:goodman-miner-table",
+        "mechanical-design-5:mean-stress-select",
+        "mechanical-design-5:goodman-equiv-stress",
+        "mechanical-design-5:soderberg-vs-goodman"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanical-design-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Power Transmission Shafts: DE-Goodman Sizing, Keyway Concentration & Rayleigh-Ritz Critical Speed practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "mechanical-design-6-objective-1",
+        "mechanical-design-6-objective-2",
+        "mechanical-design-6-objective-3",
+        "mechanical-design-outcome-3"
+      ],
+      "question_ids": [
+        "mechanical-design-6:de-goodman-diameter",
+        "mechanical-design-6:rayleigh-critical-speed",
+        "mechanical-design-6:shaft-sizing-table",
+        "mechanical-design-6:shaft-design-select",
+        "mechanical-design-6:critical-speed-scaling",
+        "mechanical-design-6:keyway-placement"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanical-design-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Power Screws, Threaded Fasteners, Joint Stiffness & Preload Separation practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "mechanical-design-7-objective-1",
+        "mechanical-design-7-objective-2",
+        "mechanical-design-7-objective-3",
+        "mechanical-design-outcome-3"
+      ],
+      "question_ids": [
+        "mechanical-design-7:power-screw-raising-torque",
+        "mechanical-design-7:bolt-separation-sf",
+        "mechanical-design-7:bolted-screw-table",
+        "mechanical-design-7:fasteners-select",
+        "mechanical-design-7:acme-vs-square",
+        "mechanical-design-7:bolt-stiffness-design"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanical-design-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Eccentric Bolted Shear Groups & Welded Joint Throat Sizing practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "mechanical-design-8-objective-1",
+        "mechanical-design-8-objective-2",
+        "mechanical-design-8-objective-3",
+        "mechanical-design-outcome-3"
+      ],
+      "question_ids": [
+        "mechanical-design-8:eccentric-bolt-force",
+        "mechanical-design-8:fillet-weld-leg",
+        "mechanical-design-8:eccentric-weld-table",
+        "mechanical-design-8:bolt-weld-select",
+        "mechanical-design-8:centroid-definition",
+        "mechanical-design-8:weld-throat-direction"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanical-design-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Helical Compression & Extension Springs: Curvature Correction, Buckling & Fatigue practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "mechanical-design-9-objective-1",
+        "mechanical-design-9-objective-2",
+        "mechanical-design-9-objective-3",
+        "mechanical-design-outcome-3"
+      ],
+      "question_ids": [
+        "mechanical-design-9:spring-shear-stress",
+        "mechanical-design-9:spring-rate",
+        "mechanical-design-9:spring-design-table",
+        "mechanical-design-9:spring-concepts-select",
+        "mechanical-design-9:extension-spring-failure",
+        "mechanical-design-9:series-springs"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanical-design-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Rolling-Element Bearings (L10 Life, Equivalent Load) & Hydrodynamic Journal Bearings practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "mechanical-design-10-objective-1",
+        "mechanical-design-10-objective-2",
+        "mechanical-design-10-objective-3",
+        "mechanical-design-outcome-4"
+      ],
+      "question_ids": [
+        "mechanical-design-10:ball-bearing-c10",
+        "mechanical-design-10:petroff-torque",
+        "mechanical-design-10:bearing-hydro-table",
+        "mechanical-design-10:bearing-concepts-select",
+        "mechanical-design-10:reliability-scaling",
+        "mechanical-design-10:hydrodynamic-wedge"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanical-design-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Spur & Helical Gears: Involute Kinematics, AGMA Bending Stress & Pitting Contact Stress practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "mechanical-design-11-objective-1",
+        "mechanical-design-11-objective-2",
+        "mechanical-design-11-objective-3",
+        "mechanical-design-outcome-4"
+      ],
+      "question_ids": [
+        "mechanical-design-11:agma-bending-stress",
+        "mechanical-design-11:agma-contact-stress",
+        "mechanical-design-11:agma-gear-table",
+        "mechanical-design-11:gear-concepts-select",
+        "mechanical-design-11:hunting-tooth-concept",
+        "mechanical-design-11:helical-advantage"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanical-design-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Clutches, Brakes & Precision Tolerance Stack-Ups (Worst-Case & RSS) practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "mechanical-design-12-objective-1",
+        "mechanical-design-12-objective-2",
+        "mechanical-design-12-objective-3",
+        "mechanical-design-outcome-4"
+      ],
+      "question_ids": [
+        "mechanical-design-12:clutch-uniform-wear",
+        "mechanical-design-12:rss-tolerance-band",
+        "mechanical-design-12:clutch-tolerance-table",
+        "mechanical-design-12:clutch-tol-select",
+        "mechanical-design-12:optimal-clutch-radius-ratio",
+        "mechanical-design-12:rss-vs-wc-cost"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanical-design-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic fatigue, bolted-joint preload, and bearing-life reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "mechanical-design-13-objective-1",
+        "mechanical-design-13-objective-2",
+        "mechanical-design-13-objective-3",
+        "mechanical-design-outcome-5"
+      ],
+      "question_ids": [
+        "mechanical-design-13:md02-goodman",
+        "mechanical-design-13:md03-separation",
+        "mechanical-design-13:lab-reconciliation",
+        "mechanical-design-13:lab-provenance-select",
+        "mechanical-design-13:md05-missing-rule",
+        "mechanical-design-13:preload-sweep-trend"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanical-design-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coupled Multi-Constraint Drivetrain Sizing: Shaft, Gear, Bearing & Fastener Trade-Offs practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "mechanical-design-14-objective-1",
+        "mechanical-design-14-objective-2",
+        "mechanical-design-14-objective-3",
+        "mechanical-design-outcome-6"
+      ],
+      "question_ids": [
+        "mechanical-design-14:coupled-sigma-c",
+        "mechanical-design-14:coupled-pitch-bearing",
+        "mechanical-design-14:coupled-drivetrain-table",
+        "mechanical-design-14:tradeoffs-select",
+        "mechanical-design-14:speed-vs-power-coupling",
+        "mechanical-design-14:decoupled-clutch-lever"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanical-design-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Coupled drivetrain project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "mechanical-design-project-guide-objective-1",
+        "mechanical-design-project-guide-objective-2",
+        "mechanical-design-project-guide-objective-3",
+        "mechanical-design-outcome-6"
+      ],
+      "question_ids": [
+        "mechanical-design-project-guide:rehearsal-r1-sigma-c",
+        "mechanical-design-project-guide:rehearsal-r1-nf",
+        "mechanical-design-project-guide:rehearsal-full-reconcile",
+        "mechanical-design-project-guide:rehearsal-assumptions",
+        "mechanical-design-project-guide:rehearsal-r2-dt",
+        "mechanical-design-project-guide:project-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "mechanical-design-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Mechanical Load-to-Life Conservation & Margin Audit practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "mechanical-design-15-objective-1",
+        "mechanical-design-15-objective-2",
+        "mechanical-design-15-objective-3",
+        "mechanical-design-outcome-6"
+      ],
+      "question_ids": [
+        "mechanical-design-15:chained-shaft-nf",
+        "mechanical-design-15:miner-bearing-duty",
+        "mechanical-design-15:synth-audit-table",
+        "mechanical-design-15:synth-limits-select",
+        "mechanical-design-15:dimensional-check",
+        "mechanical-design-15:duty-peak-dominance"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanical-design-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Mechanical Assemblies practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "mechanical-design-16-objective-1",
+        "mechanical-design-16-objective-2",
+        "mechanical-design-16-objective-3",
+        "mechanical-design-outcome-6"
+      ],
+      "question_ids": [
+        "mechanical-design-16:discrim-m1-rev",
+        "mechanical-design-16:discrim-bolt-diff",
+        "mechanical-design-16:model-identifiability-table",
+        "mechanical-design-16:identifiability-select",
+        "mechanical-design-16:bearing-degeneracy",
+        "mechanical-design-16:scope-exclusion-check"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mechanical-design-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Coupled drivetrain audit project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "mechanical-design-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Mechanical design integrative model-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/mechanical-reliability-traces.csv",
+    "assignments/drivetrain-rehearsal.csv",
+    "assessment-specs/drivetrain-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Mechanical Design course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV reliability virtual lab, optional coupled drivetrain project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All component geometries, material strengths, S-N parameters, bearing ratings, gear factors, and tolerances are synthetic teaching models rather than certified lot test data.",
+    "Professional Engineer (PE) stamping, engineering licensure, ASME/ISO/AGMA/SAE code qualification, production release, operational CNC/welding/heat-treatment recipes, and clinical/medical implant dosing or FDA/EMA regulatory approval are explicitly out of scope.",
+    "Manufacturing process control charts, R0-R5 fabrication readiness levels, and supplier metrology release gates are deferred to materials-engineering-fabrication.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "Professional Engineer (PE) stamp authority, statutory engineering licensure, and ASME/AGMA/ISO/SAE product safety certification.",
+    "Operational machining speeds/feeds, welding procedure specifications (WPS/PQR), heat-treatment furnace recipes, and commercial production release.",
+    "Clinical medical-device translation, FDA/EMA regulatory submissions, human dosing calculations, and commercial distribution.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}
