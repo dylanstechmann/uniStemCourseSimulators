@@ -1,0 +1,4876 @@
+{
+  "schema_version": "1.0",
+  "course_id": "tissue-engineered-drug-discovery",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "tissue-engineered-drug-discovery-1:media-cell-ratio",
+      "type": "numeric",
+      "prompt": "A synthetic 2D well holds 150 uL of culture medium over a monolayer whose total cellular volume is 0.300 uL. Calculate the dimensionless media-to-cell volume ratio r_m/c. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 500.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide V_media by V_cells in matched volume units.",
+        "solution": "r_m/c = 150 / 0.300 = 500.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "rmc-02",
+            "prompt": "An alternate synthetic 2D well holds 240 uL of medium over a monolayer of total cellular volume 0.400 uL. Calculate the media-to-cell volume ratio r_m/c. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 600.0,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide 240 uL by 0.400 uL.",
+              "solution": "r_m/c = 240 / 0.400 = 600.",
+              "lesson_ids": [
+                "tissue-engineered-drug-discovery-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-1:ligand-depletion-cfree",
+      "type": "numeric",
+      "prompt": "In a compact 3D microchamber, total ligand concentration is C_tot = 25.0 nM, receptor site concentration is B_conc = 15.0 nM, and dissociation constant is K_d = 5.00 nM. Solve the quadratic binding-depletion balance for free unbound concentration C_free in nM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 13.9564392373896,
+        "unit": "nM",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Use C_free = 0.5 * ((C_tot - K_d - B_conc) + sqrt((C_tot - K_d - B_conc)^2 + 4*K_d*C_tot)).",
+        "solution": "C_free = 0.5 * (5.0 + sqrt(25.0 + 500.0)) = 13.9564 nM.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-1:dilution-occupancy-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic 3D chamber (V_media = 3.00 uL) houses 2.00e5 cells secreting a cytokine at 3.00e-21 mol/(cell*s) over 3600 s; separately, the quadratic depletion model above yields C_free = 13.956 nM at K_d = 5.00 nM. Enter numeric values as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-1-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "paracrine_nm",
+          "type": "numeric",
+          "prompt": "Bulk paracrine cytokine accumulation Delta C in nM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "occ_frac",
+          "type": "numeric",
+          "prompt": "True fractional receptor occupancy theta at C_free = 13.956 nM and K_d = 5.00 nM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "regime_choice",
+          "type": "single_choice",
+          "prompt": "How does nominal C_tot/(K_d + C_tot) bias occupancy when B_conc > K_d?",
+          "options": [
+            "Nominal dosing overestimates true fractional occupancy because receptor binding depletes free ligand.",
+            "Nominal dosing underestimates occupancy because receptors amplify bulk concentration.",
+            "Receptor depletion has zero effect whenever incubation exceeds 60 s."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "paracrine_nm",
+            "type": "numeric",
+            "answer": 720.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "occ_frac",
+            "type": "numeric",
+            "answer": 0.7362373841740266,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "regime_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute secreted moles N_c * q_sec * t divided by V_media in L, then theta = C_free / (K_d + C_free).",
+        "solution": "Delta C = 720.00 nM, theta = 0.7362, and nominal C_tot overestimates occupancy.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-1:arch-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate physical consequence of transitioning from a 2D multi-well monolayer to a compact 3D tissue-engineered microchamber.",
+      "options": [
+        "Reducing the media-to-cell volume ratio r_m/c by 100x amplifies autocrine and paracrine factor accumulation by 100x at fixed per-cell secretion.",
+        "When receptor site concentration B_conc approaches or exceeds K_d, ligand depletion causes nominal C_tot to overestimate true C_free.",
+        "Increasing 3D construct thickness introduces diffusive mass-transport resistance that is minimal in flat 2D monolayers.",
+        "Lowering r_m/c eliminates all oxygen diffusion gradients regardless of tissue thickness."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check mass conservation for paracrine dilution, ligand depletion, and 3D diffusion length.",
+        "solution": "Statements 0, 1, and 2 are physically sound; thicker 3D tissues still face oxygen diffusion limits.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-1:well-depth-scaling",
+      "type": "single_choice",
+      "prompt": "In a 2D culture well at fixed confluency and monolayer thickness, doubling the supernatant fluid height h_media produces what change in media-to-cell volume ratio r_m/c?",
+      "options": [
+        "r_m/c doubles linearly with h_media.",
+        "r_m/c decreases by a factor of four.",
+        "r_m/c remains constant because cell area is unchanged.",
+        "r_m/c scales exponentially with h_media."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall r_m/c = h_media / (theta_c * h_cell).",
+        "solution": "At fixed confluency and monolayer height, r_m/c is directly proportional to supernatant depth h_media.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-1:depletion-regime-limit",
+      "type": "single_choice",
+      "prompt": "Under which condition can receptor-mediated ligand depletion safely be neglected so that C_free approaches C_tot?",
+      "options": [
+        "Total receptor binding-site concentration B_conc is much smaller than both K_d and C_tot.",
+        "B_conc exceeds K_d by at least tenfold while C_tot equals K_d.",
+        "Media volume V_media approaches zero.",
+        "Receptor affinity becomes infinitely tight (K_d -> 0)."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect the bound pool B_conc * C_free / (K_d + C_free) relative to C_free.",
+        "solution": "When B_conc << K_d, bound ligand is negligible relative to free ligand, so C_free ~ C_tot.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-2:isometric-flow-ul-min",
+      "type": "numeric",
+      "prompt": "A synthetic reference liver compartment has V_ref = 1600 mL and Q_ref = 1280 mL/min. To build a microphysiological chip at volume reduction factor alpha_vol = 4.00e4 while matching reference residence time tau = V/Q directly, calculate the required chip flow rate in uL/min. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 32.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute V_chip = V_ref / alpha_vol in uL and divide by tau_ref = V_ref / Q_ref.",
+        "solution": "tau_ref = 1.25 min and V_chip = 40.0 uL, so Q_chip = 40.0 / 1.25 = 32 uL/min.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "flow-02",
+            "prompt": "An alternate synthetic liver compartment has V_ref = 1200 mL and Q_ref = 900 mL/min. At volume reduction factor alpha_vol = 3.00e4 with direct residence-time matching, calculate the required chip flow rate in uL/min. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 30.0,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute V_chip = 1200 mL / 3.00e4 in uL and divide by tau_ref = 1200/900 min.",
+              "solution": "V_chip = 40.0 uL and tau_ref = 1.3333 min, so Q_chip = 30 uL/min.",
+              "lesson_ids": [
+                "tissue-engineered-drug-discovery-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-2:allometric-flow-ul-min",
+      "type": "numeric",
+      "prompt": "Using the same synthetic reference liver (Q_ref = 1280 mL/min) and mass reduction factor alpha = 4.00e4, apply pure metabolic allometric flow scaling Q_allo = Q_ref * alpha^(-0.75). Calculate Q_allo in uL/min. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 452.54833995939043,
+        "unit": "",
+        "tolerance": 2.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert 1280 mL/min to uL/min (1.28e6 uL/min) and multiply by (4.00e4)^(-0.75).",
+        "solution": "Q_allo = 1.28e6 * (4.00e4)^(-0.75) = 452.5 uL/min.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-2:scaling-ratio-table",
+      "type": "data_interpretation",
+      "prompt": "A coupled synthetic kidney module has V_k,ref = 320 mL and Q_k,ref = 960 mL/min at alpha_vol = 4.00e4 alongside the 40.0 uL liver module under allometric flow Q_allo = 452.55 uL/min. Enter numeric fields as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-2-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "tau_allo_min",
+          "type": "numeric",
+          "prompt": "Allometric liver residence time tau_h,allo in minutes (V_chip = 40.0 uL, Q_allo = 452.55 uL/min).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "q_kidney_ul_min",
+          "type": "numeric",
+          "prompt": "Residence-time-matched kidney chip flow Q_k,chip in uL/min.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "scaling_contrast",
+          "type": "single_choice",
+          "prompt": "Why does b = 0.75 allometric flow yield shorter residence time than isometric residence matching?",
+          "options": [
+            "Because V scales as M^1 while Q scales as M^(3/4), so tau = V/Q scales as alpha^(-1/4) < 1.",
+            "Because Kleiber's law forces chip volume to exceed human organ volume.",
+            "Because residence time is independent of volumetric flow rate."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tau_allo_min",
+            "type": "numeric",
+            "answer": 0.08838834764831843,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "q_kidney_ul_min",
+            "type": "numeric",
+            "answer": 24.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "scaling_contrast",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 40.0 / Q_allo for tau_allo and (V_k,ref / alpha_vol) / (V_k,ref / Q_k,ref) for kidney flow.",
+        "solution": "tau_allo = 0.0884 min, Q_k,chip = 24.00 uL/min, and tau scales as M^(1/4).",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-2:allometric-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid statement about organ-on-a-chip allometric and residence-time scaling.",
+      "options": [
+        "Under Kleiber metabolic allometry (Q proportional to M^(3/4)) and isometric volume scaling (V proportional to M^1), residence time tau = V/Q scales as M^(1/4).",
+        "Direct residence-time matching preserves first-order single-pass Damkohler conversion k * tau when intrinsic volumetric activity matches the reference organ.",
+        "Adding external tubing dead volume lengthens system recirculation cycle time without altering single-pass residence inside a tissue chamber.",
+        "Absorptive gut or renal barrier transport scales strictly with chamber volume rather than functional membrane surface area."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check exponents for V, Q, and tau = V/Q, plus barrier surface-area scaling.",
+        "solution": "Statements 0, 1, and 2 hold; barrier transport scales with functional membrane area A_mem, not bulk volume.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-2:tau-exponent-check",
+      "type": "single_choice",
+      "prompt": "If organ mass is scaled down by a factor alpha = 1.00e4 using Q proportional to M^(3/4) and V proportional to M^1, by what factor does residence time tau = V/Q decrease on the chip?",
+      "options": [
+        "A factor of 10 (since 10^4^(1/4) = 10).",
+        "A factor of 1000 (since 10^4^(3/4) = 1000).",
+        "A factor of 10,000.",
+        "It increases by a factor of 10."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate alpha^(1 - 3/4) = alpha^(1/4).",
+        "solution": "(10^4)^(1/4) = 10, so pure allometric flow shortens residence time tenfold.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-2:tubing-dead-volume",
+      "type": "single_choice",
+      "prompt": "In a closed-loop multi-organ chip, increasing passive reservoir and tubing dead volume V_tubing at fixed organ flows Q_i primarily causes what effect?",
+      "options": [
+        "Slows whole-loop recirculation turnover and dilutes transient metabolite peaks without changing intra-organ single-pass tau_i.",
+        "Increases single-pass wall shear stress inside the liver chamber.",
+        "Doubles intrinsic hepatic enzymatic turnover per cell.",
+        "Eliminates the need to balance parallel branch hydraulic resistances."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare intra-organ tau_i = V_i/Q_i against system turnover tau_sys = V_tot/Q_tot.",
+        "solution": "Extra dead volume inflates V_sys and dilutes transient loops while leaving V_i/Q_i inside each organ chamber unchanged.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-3:slab-damkohler",
+      "type": "numeric",
+      "prompt": "A synthetic single-side-perfused hydrogel slab of thickness L = 150 um has zero-order oxygen uptake R_max = 0.0080 mol/(m^3*s), effective diffusivity D_eff = 1.50e-9 m^2/s, and perfused surface concentration C_0 = 0.200 mol/m^3. Calculate the dimensionless Damkohler number Da. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.5999999999999999,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Da = R_max * L^2 / (D_eff * C_0) with L in meters.",
+        "solution": "Da = 0.0080 * (1.50e-4)^2 / (1.50e-9 * 0.200) = 0.6000.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "da-02",
+            "prompt": "An alternate synthetic hydrogel slab of thickness L = 200 um has R_max = 0.0075 mol/(m^3*s), D_eff = 1.50e-9 m^2/s, and C_0 = 0.200 mol/m^3. Calculate the dimensionless Damkohler number Da. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 1.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate R_max * L^2 / (D_eff * C_0) with L = 2.00e-4 m.",
+              "solution": "Da = 0.0075 * (2.00e-4)^2 / (1.50e-9 * 0.200) = 1.0000.",
+              "lesson_ids": [
+                "tissue-engineered-drug-discovery-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-3:slab-effectiveness",
+      "type": "numeric",
+      "prompt": "A planar 3D hydrogel slab of half-thickness L = 200 um carries a first-order enzymatic reaction with k_1 = 0.090 s^-1 and substrate D_eff = 4.00e-10 m^2/s. Calculate the dimensionless Thiele effectiveness factor eta = tanh(phi)/phi. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.3316849178955768,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First compute phi = L * sqrt(k_1 / D_eff), then eta = tanh(phi) / phi.",
+        "solution": "phi = 2.00e-4 * sqrt(0.090 / 4.00e-10) = 3.0000, so eta = 0.3317.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-3:transport-limits-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate oxygen and matrix-diffusion limits for a synthetic hydrogel (porosity 0.80, partition 0.90, tortuosity 1.60, D_0 = 2.00e-9 m^2/s), basal slab concentration at Da = 0.600 (C_0 = 0.200 mol/m^3), and critical spherical spheroid radius (D_eff = 1.50e-9 m^2/s, R_max = 0.0080 mol/(m^3*s), C_0 = 0.200 mol/m^3). Enter numeric fields as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-3-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "d_eff_1e9",
+          "type": "numeric",
+          "prompt": "Effective diffusivity D_eff in units of 10^-9 m^2/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "c_basal",
+          "type": "numeric",
+          "prompt": "Basal slab oxygen concentration C(0) in mol/m^3 at Da = 0.600.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r_sph_um",
+          "type": "numeric",
+          "prompt": "Critical spheroid radius R_s,max in um before central anoxia.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "geom_factor",
+          "type": "single_choice",
+          "prompt": "Why does a spherical spheroid sustain a larger diffusion thickness than a single-side-perfused slab at the same R_max, D_eff, and C_0?",
+          "options": [
+            "Spherical radial convergence puts a factor of 6 rather than 2 in the denominator, giving sqrt(3)x larger critical radius.",
+            "Spherical geometry eliminates oxygen consumption near the outer shell.",
+            "Tortuosity vanishes inside multicellular spheroids."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "d_eff_1e9",
+            "type": "numeric",
+            "answer": 0.9000000000000001,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "c_basal",
+            "type": "numeric",
+            "answer": 0.14,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r_sph_um",
+            "type": "numeric",
+            "answer": 474.3416490252569,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "geom_factor",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use D_eff = D_0 * eps * K_p / tau_tort, C(0) = C_0 * (1 - Da/2), and R_s,max = sqrt(6 * D_eff * C_0 / R_max).",
+        "solution": "D_eff = 0.900e-9 m^2/s, C(0) = 0.140 mol/m^3, R_s,max = 474.3 um.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-3:thiele-damkohler-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding 3D hydrogel Damkohler and Thiele transport regimes.",
+      "options": [
+        "In a single-side-perfused zero-order oxygen slab, keeping Da <= 1.00 guarantees basal oxygen stays at or above 0.50*C_0.",
+        "When first-order Thiele modulus phi >> 1, apparent volumetric enzymatic rate underestimates true cellular k_1 because the inner core is substrate-starved.",
+        "Doubling hydrogel thickness L quadruples zero-order Damkohler number Da at fixed R_max, D_eff, and C_0.",
+        "Higher polymer tortuosity increases effective diffusivity D_eff proportionally."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the L^2 scaling of Da, tanh(phi)/phi asymptotic behavior, and D_eff = D_0*eps*K_p/tau.",
+        "solution": "Statements 0, 1, and 2 hold; higher tortuosity lowers D_eff because tau_tort sits in the denominator.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-3:thiele-high-limit",
+      "type": "single_choice",
+      "prompt": "In a 3D planar construct with first-order Thiele modulus phi = 10, how does the observed reaction rate compare to the uniform-concentration rate?",
+      "options": [
+        "It drops to roughly 10% (eta ~ 1/phi = 0.10), indicating strong diffusion limitation.",
+        "It reaches 100% because tanh(10) ~ 1.",
+        "It exceeds 100% due to radial focusing.",
+        "It depends only on porosity and not on thickness L."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate eta_slab = tanh(phi) / phi for large phi.",
+        "solution": "For phi = 10, tanh(10) ~ 1 so eta ~ 1/10 = 0.10, meaning strong diffusion limitation.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-3:hypoxia-mitigation",
+      "type": "single_choice",
+      "prompt": "Which design modification reduces a construct's oxygen Damkohler number Da by a factor of four without changing cellular respiration rate R_max or surface oxygen C_0?",
+      "options": [
+        "Halving the hydrogel thickness L from 200 um to 100 um.",
+        "Doubling hydrogel thickness L from 100 um to 200 um.",
+        "Halving effective oxygen diffusivity D_eff.",
+        "Doubling cell seeding density rho_c."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect the quadratic dependence of Da on L.",
+        "solution": "Because Da scales as L^2, halving thickness L reduces Da by 2^2 = 4.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-4:wall-shear-pa",
+      "type": "numeric",
+      "prompt": "Culture medium (viscosity 8.00e-4 Pa*s) perfuses a rectangular microchannel (width 500 um, height 100 um) at Q = 18.0 uL/min. Using the parallel-plate approximation, calculate wall shear stress tau_w in Pa. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.28800000000000003,
+        "unit": "Pa",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Convert Q to m^3/s (1 uL/min = 1e-9/60 m^3/s) and evaluate tau_w = 6 * mu * Q / (w * h^2).",
+        "solution": "tau_w = 6 * 8.00e-4 * 3.00e-10 / (5.00e-4 * 1.00e-8) = 0.2880 Pa.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "tau-02",
+            "prompt": "An alternate microchannel (width 600 um, height 100 um, viscosity 8.00e-4 Pa*s) runs at Q = 12.0 uL/min. Calculate wall shear stress tau_w in Pa. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.16000000000000003,
+              "unit": "Pa",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": -1,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 6 * mu * Q / (w * h^2) with Q = 2.00e-10 m^3/s and w = 6.00e-4 m.",
+              "solution": "tau_w = 0.1600 Pa.",
+              "lesson_ids": [
+                "tissue-engineered-drug-discovery-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-4:peclet-transverse",
+      "type": "numeric",
+      "prompt": "In the same 500 um wide microchannel at Q = 18.0 uL/min, a dissolved test molecule has diffusivity D = 5.00e-10 m^2/s. Calculate the dimensionless transverse Peclet number Pe_h = Q / (w * D). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1200.0,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert Q to m^3/s (3.00e-10 m^3/s) and divide by w * D.",
+        "solution": "Pe_h = 3.00e-10 / (5.00e-4 * 5.00e-10) = 1200.0000.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-4:microchannel-hydro-table",
+      "type": "data_interpretation",
+      "prompt": "For the synthetic microchannel above (w = 500 um, h = 100 um, L_ch = 25.0 mm, Q = 18.0 uL/min, rho = 1000 kg/m^3, mu = 8.00e-4 Pa*s, Pe_h = 1.20), compute Reynolds number, pressure drop, and Taylor-Aris dispersion enhancement. Enter numeric fields as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-4-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "re_num",
+          "type": "numeric",
+          "prompt": "Channel Reynolds number Re using hydraulic diameter D_h = 2wh/(w+h).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dp_pa",
+          "type": "numeric",
+          "prompt": "Parallel-plate pressure drop Delta P in Pa over L_ch = 25.0 mm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dta_ratio",
+          "type": "numeric",
+          "prompt": "Dimensionless Taylor-Aris dispersion ratio D_TA / D = 1 + Pe_h^2 / 210.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "height_sensitivity",
+          "type": "single_choice",
+          "prompt": "If channel height h is halved at fixed Q, w, L_ch, and mu, how do tau_w and Delta P change?",
+          "options": [
+            "tau_w rises by 4x and Delta P rises by 8x.",
+            "tau_w rises by 2x and Delta P rises by 4x.",
+            "Both rise by 2x.",
+            "tau_w drops by 4x while Delta P rises by 8x."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "re_num",
+            "type": "numeric",
+            "answer": 1.25,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dp_pa",
+            "type": "numeric",
+            "answer": 144.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dta_ratio",
+            "type": "numeric",
+            "answer": 6858.142857142857,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "height_sensitivity",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check Re = 2*rho*Q/(mu*(w+h)), Delta P = 12*mu*L_ch*Q/(w*h^3), and h^-2 vs h^-3 scaling.",
+        "solution": "Re = 1.250, Delta P = 144.0 Pa, D_TA/D = 6858.14286; tau_w ~ h^-2 and Delta P ~ h^-3.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-4:shear-peclet-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid physical relationship governing microfluidic perfusion channels.",
+      "options": [
+        "Transverse channel Peclet number Pe_h = Q / (w * D) is independent of channel height h at fixed volumetric flow Q and width w.",
+        "In a rectangular slit, hydraulic resistance scales inversely with the cube of channel height (h^-3).",
+        "Axial nutrient depletion fraction scales inversely with Q, so doubling perfusion flow halves axial concentration drop.",
+        "Parabolic Taylor-Aris dispersion decreases as Pe_h grows large."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check U*h = Q/w, Poiseuille h^-3 scaling, and Taylor-Aris D*(1 + Pe^2/210).",
+        "solution": "Statements 0, 1, and 2 hold; Taylor-Aris dispersion increases quadratically with Pe_h.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-4:decouple-shear-flow",
+      "type": "single_choice",
+      "prompt": "An endothelial chip requires doubling perfusion flow Q to prevent axial oxygen depletion while holding wall shear stress tau_w unchanged. Which single geometric change achieves this?",
+      "options": [
+        "Doubling channel width w (or increasing height h by sqrt(2)x).",
+        "Halving channel width w.",
+        "Doubling channel length L_ch.",
+        "Halving channel height h."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect tau_w = 6*mu*Q / (w * h^2).",
+        "solution": "Doubling w at doubled Q keeps Q/w constant, holding tau_w unchanged.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-4:laminar-entry",
+      "type": "single_choice",
+      "prompt": "At Re = 1.25 in a microchannel with D_h = 167 um, roughly how long is the hydrodynamic entrance length L_e ~ 0.05 * Re * D_h?",
+      "options": [
+        "About 10 um, confirming fully developed Poiseuille flow almost immediately after the inlet.",
+        "About 10 cm, exceeding the entire chip length.",
+        "About 1.0 m.",
+        "Entrance length is infinite when Re < 10."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Multiply 0.05 * 1.25 * 167 um.",
+        "solution": "L_e ~ 10.4 um, so Poiseuille flow develops within one channel height of the inlet.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-5:net-teer-ohm-cm2",
+      "type": "numeric",
+      "prompt": "A synthetic epithelial barrier grown on a 0.330 cm^2 insert records R_total = 1450 Ohm while the cell-free blank insert records R_blank = 150 Ohm. Calculate net unit-area TEER in Ohm*cm^2. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 429.0,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute TEER_net = (R_total - R_blank) * A_mem.",
+        "solution": "TEER_net = (1450 - 150) * 0.330 = 429.0 Ohm*cm^2.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "teer-02",
+            "prompt": "An alternate epithelial insert (area 0.330 cm^2) measures R_total = 1150 Ohm with cell-free R_blank = 150 Ohm. Calculate net unit-area TEER in Ohm*cm^2. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 330.0,
+              "unit": "",
+              "tolerance": 1.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply (1150 - 150) Ohm by 0.330 cm^2.",
+              "solution": "TEER_net = 330.0 Ohm*cm^2.",
+              "lesson_ids": [
+                "tissue-engineered-drug-discovery-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-5:pinhole-teer-collapse",
+      "type": "numeric",
+      "prompt": "A tight synthetic BBB monolayer (TEER_intact = 1200 Ohm*cm^2) develops a 1.0% uncovered edge defect (f_gap = 0.010, open-pore local resistance R_gap = 2.50 Ohm*cm^2). Calculate the effective measured TEER_eff in Ohm*cm^2. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 207.2538860103627,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Add conductances in parallel: 1/TEER_eff = (1 - f_gap)/TEER_intact + f_gap/R_gap.",
+        "solution": "1/TEER_eff = 0.99/1200 + 0.01/2.50 = 0.004825, so TEER_eff = 207.25 Ohm*cm^2.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-5:randles-impedance-table",
+      "type": "data_interpretation",
+      "prompt": "A simplified Randles barrier circuit has solution resistance R_s = 50.0 Ohm, tight-junction resistance R_TEER = 1300 Ohm, and membrane capacitance C_m = 0.400 uF. Enter numeric fields as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-5-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "fc_hz",
+          "type": "numeric",
+          "prompt": "Characteristic RC corner frequency f_c = 1/(2*pi*R_TEER*C_m) in Hz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "re_z_12_5",
+          "type": "numeric",
+          "prompt": "Real impedance component Re(Z) = R_s + R_TEER/(1 + (omega*R_TEER*C_m)^2) at f = 12.5 Hz in Ohm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "eis_advantage",
+          "type": "single_choice",
+          "prompt": "Why does multi-frequency EIS separate R_s and R_TEER more cleanly than single-frequency chopstick readings?",
+          "options": [
+            "High-frequency impedance shorts C_m to isolate R_s, whereas low-frequency impedance captures R_s + R_TEER.",
+            "High-frequency impedance eliminates solution resistance R_s completely.",
+            "Capacitance C_m becomes infinite at 100 kHz."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "fc_hz",
+            "type": "numeric",
+            "answer": 306.0671982536449,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "re_z_12_5",
+            "type": "numeric",
+            "answer": 1347.835258621915,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "eis_advantage",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 1/(2*pi*1300*0.400e-6) and evaluate Re(Z) at omega = 2*pi*12.5.",
+        "solution": "f_c = 306.07 Hz, Re(Z at 12.5 Hz) = 1347.84 Ohm.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-5:teer-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate principle of TEER and barrier impedance measurements.",
+      "options": [
+        "Multiplying (R_total - R_blank) by membrane area A_mem converts extensive resistance into an intensive unit-area barrier metric.",
+        "Because paracellular defects act as parallel conductive shunts, tiny uncovered gaps (<1% area) drastically depress effective TEER.",
+        "At frequencies well above (2*pi*R_s*C_m)^(-1), cellular membrane capacitance shorts the barrier and impedance approaches R_s.",
+        "Omitting blank subtraction leaves TEER unbiased regardless of electrode geometry."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check area normalization, parallel shunt conductance, and Randles high-frequency limit.",
+        "solution": "Statements 0, 1, and 2 hold; omitting blank subtraction biases TEER upward with medium/insert resistance.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-5:area-scaling-teer",
+      "type": "single_choice",
+      "prompt": "Two wells carry identical confluent epithelial monolayers (true TEER_net = 400 Ohm*cm^2) on inserts of area 0.33 cm^2 and 1.12 cm^2, both with R_blank = 100 Ohm. Which insert has the larger raw resistance R_total?",
+      "options": [
+        "The smaller 0.33 cm^2 insert (1312 Ohm vs. 457 Ohm), because smaller area offers fewer parallel current paths.",
+        "The larger 1.12 cm^2 insert, because resistance is directly proportional to area.",
+        "Both have identical raw resistance R_total = 500 Ohm.",
+        "Neither depends on membrane area."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve R_total = R_blank + TEER_net / A_mem.",
+        "solution": "R_total scales inversely with A_mem: 100 + 400/0.33 = 1312 Ohm > 100 + 400/1.12 = 457 Ohm.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-5:chopstick-artifact",
+      "type": "single_choice",
+      "prompt": "Why can standard 12.5 Hz chopstick electrodes misread TEER inside narrow, high-aspect-ratio microfluidic channels?",
+      "options": [
+        "Non-uniform current distribution along the channel causes edge-weighted current crowding and electrode polarization artifacts.",
+        "Water becomes non-conductive below 20 Hz.",
+        "Membrane capacitance blocks all DC and 12.5 Hz currents through tight junctions.",
+        "Area multiplication turns resistance into capacitance."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider microfluidic current-path geometry between distant channel ports.",
+        "solution": "Narrow channel geometry creates uneven current density along the membrane unless electrodes span the barrier uniformly.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-6:papp-ab",
+      "type": "numeric",
+      "prompt": "Under sink conditions across a 0.330 cm^2 barrier, a compound dosed apically at C_0 = 12.0 uM (12.0 nmol/cm^3) appears in the basolateral receiver at dQ/dt = 7.92e-5 nmol/s. Calculate P_app(A->B) in units of 10^-5 cm/s (e.g. enter 2.0 for 2.0e-5 cm/s). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute P_app = (dQ/dt) / (A_mem * C_0) in cm/s, then multiply by 10^5.",
+        "solution": "P_app = 7.92e-5 / (0.330 * 12.0) = 2.000e-05 cm/s = 2.000 x 10^-5 cm/s.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "papp-02",
+            "prompt": "In an alternate sink-condition run across 0.330 cm^2 at C_0 = 10.0 uM (10.0 nmol/cm^3), receiver flux is dQ/dt = 6.60e-5 nmol/s. Calculate P_app(A->B) in units of 10^-5 cm/s. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 1.9999999999999998,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute 6.60e-5 / (0.330 * 10.0) in cm/s and express in 10^-5 cm/s.",
+              "solution": "P_app = 2.000e-05 cm/s = 2.000 x 10^-5 cm/s.",
+              "lesson_ids": [
+                "tissue-engineered-drug-discovery-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-6:efflux-ratio",
+      "type": "numeric",
+      "prompt": "In the paired basolateral-to-apical experiment under identical geometry (0.330 cm^2, C_0 = 12.0 nmol/cm^3), receiver appearance rate is dQ/dt = 2.772e-4 nmol/s. Given P_app(A->B) = 2.00e-5 cm/s, calculate the dimensionless efflux ratio ER = P_app(B->A)/P_app(A->B). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.5,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute P_app(B->A) and divide by P_app(A->B) = 2.00e-5 cm/s.",
+        "solution": "P_app(B->A) = 7.00e-5 cm/s, so ER = 7.00 / 2.00 = 3.50.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-6:permeability-series-table",
+      "type": "data_interpretation",
+      "prompt": "If blank insert-plus-UBL permeability is P_blank = 8.00e-5 cm/s alongside P_total(A->B) = 2.00e-5 cm/s, and total mass dosed was 2.40 nmol with end masses 1.84 nmol (donor), 0.28 nmol (receiver), and 0.08 nmol (cell/membrane), complete the reconciliation. Enter numeric fields as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-6-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "p_cell_1e5",
+          "type": "numeric",
+          "prompt": "True cellular permeability P_cell in units of 10^-5 cm/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "recovery_pct",
+          "type": "numeric",
+          "prompt": "Mass-balance recovery R_MB in percent (0-100).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ubl_impact",
+          "type": "single_choice",
+          "prompt": "How does stirring or microfluidic flow affect an assay limited by a thick unstirred boundary layer (UBL)?",
+          "options": [
+            "Flow thins the UBL, raising P_UBL and allowing P_total to reflect true P_cell more closely.",
+            "Flow thickens the UBL and lowers P_UBL.",
+            "UBL resistance is strictly parallel to P_cell."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "p_cell_1e5",
+            "type": "numeric",
+            "answer": 2.6666666666666674,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "recovery_pct",
+            "type": "numeric",
+            "answer": 91.66666666666667,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ubl_impact",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use 1/P_cell = 1/P_total - 1/P_blank and sum recovered masses over 2.40 nmol.",
+        "solution": "P_cell = 2.667e-5 cm/s and R_MB = 91.67%.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-6:permeability-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid principle of barrier permeability and efflux polarity assays.",
+      "options": [
+        "Linear P_app = (dQ/dt)/(A*C_0) requires sink conditions with minimal donor depletion (<10%) and low receiver back-diffusion.",
+        "Series resistances mean 1/P_total = 1/P_cell + 1/P_insert + 1/P_UBL, so total permeability can never exceed the slowest series layer.",
+        "An efflux ratio ER >= 2.0 that collapses to ~1.0 upon adding a selective inhibitor indicates net active apical efflux.",
+        "Mass-balance recovery below 50% still guarantees unbiased P_app if C_0 is nominal."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check sink assumptions, series resistance summation, and mass-balance closure.",
+        "solution": "Statements 0, 1, and 2 hold; poor mass recovery biases nominal C_0 and invalidates P_app.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-6:non-sink-error",
+      "type": "single_choice",
+      "prompt": "If a highly permeable compound equilibrates to 40% of donor concentration in the receiver compartment by the end of a long sampling window, how does applying the linear sink formula (dQ/dt)/(A*C_0) bias P_app?",
+      "options": [
+        "It underestimates true permeability because receiver-to-donor back-flux slows net appearance rate.",
+        "It overestimates permeability by exactly 40%.",
+        "It produces no bias because back-flux only occurs for active transport.",
+        "It forces efflux ratio ER to exceed 5.0."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider net driving force C_donor(t) - C_receiver(t) vs. constant C_0.",
+        "solution": "Non-sink accumulation shrinks the concentration gradient and causes back-flux, biasing linear P_app downward.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-6:efflux-polarity-direction",
+      "type": "single_choice",
+      "prompt": "For an intestinal epithelial monolayer expressing apical P-gp efflux pumps, which transport rate is expected to be higher for a P-gp substrate?",
+      "options": [
+        "Basolateral-to-apical (B->A) permeability, yielding ER = P_app(B->A)/P_app(A->B) > 1.",
+        "Apical-to-basolateral (A->B) permeability, yielding ER < 0.5.",
+        "Both directions remain identical (ER = 1.0) because pumps are bidirectional.",
+        "Neither direction can cross the porous insert."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apical efflux pumps extrude intracellular substrate back into the apical lumen.",
+        "solution": "Apical extrusion opposes A->B entry and assists B->A secretion, making P_app(B->A) > P_app(A->B).",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-7:pdms-free-fraction",
+      "type": "numeric",
+      "prompt": "In protein-free buffer (f_u,med = 1.0), a hydrophobic molecule with K_PDMS = 3.00 is incubated in a PDMS chamber with polymer-to-media volume ratio r_V = V_PDMS/V_med = 5.00. Calculate the true unbound fraction f_free,app = C_free / C_nom. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.0625,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate f_free,app = 1 / (1 + K_PDMS * r_V).",
+        "solution": "f_free,app = 1 / (1 + 3.00 * 5.00) = 1/16 = 0.06250.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ffree-02",
+            "prompt": "In protein-free buffer, an alternate hydrophobic molecule (K_PDMS = 2.50) sits in a PDMS chamber with r_V = 4.00. Calculate the true unbound fraction f_free,app. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.09090909090909091,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 1 / (1 + 2.50 * 4.00).",
+              "solution": "f_free,app = 1/11 = 0.09091.",
+              "lesson_ids": [
+                "tissue-engineered-drug-discovery-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-7:sorp-penetration-um",
+      "type": "numeric",
+      "prompt": "A test compound diffuses into a thick PDMS wall with sorption diffusivity D_PDMS = 2.00e-7 cm^2/s over t = 7200 s. Calculate the characteristic diffusive penetration depth delta_sorp = sqrt(2 * D_PDMS * t) in um. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 536.6563145999495,
+        "unit": "um",
+        "tolerance": 3.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute delta_sorp in cm, then convert cm to um (1 cm = 1e4 um).",
+        "solution": "delta_sorp = sqrt(2 * 2.00e-7 * 7200) = 0.05367 cm = 536.7 um.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-7:sorption-mitigation-table",
+      "type": "data_interpretation",
+      "prompt": "Compare sorption across: (a) wetted area 0.500 cm^2, media volume 2.50e-3 cm^3, delta_sorp = 0.053666 cm; (b) serum medium with f_u,med = 0.500, K_PDMS = 3.00, r_V = 1.00; and (c) a COC chip with gasket ratio r_V = 0.080 (f_u,med = 1.0, K_PDMS = 3.00). Enter numeric fields as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-7-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "rv_eff",
+          "type": "numeric",
+          "prompt": "Effective polymer-to-media ratio r_V,eff = (A_wetted * delta_sorp) / V_med.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ffree_serum",
+          "type": "numeric",
+          "prompt": "Unbound aqueous fraction f_free,app in serum medium (f_u,med = 0.500, K_PDMS = 3.00, r_V = 1.00).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ffree_coc",
+          "type": "numeric",
+          "prompt": "Unbound aqueous fraction f_free,app in the COC chip (r_V = 0.080, f_u,med = 1.0).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "coc_tradeoff",
+          "type": "single_choice",
+          "prompt": "What physical engineering trade-off accompanies replacing bulk PDMS with impermeable COC/COP thermoplastics?",
+          "options": [
+            "Bulk drug sorption drops dramatically, but oxygen permeability also drops, requiring dedicated O2 membranes or faster perfusion.",
+            "COC increases bulk drug sorption tenfold over PDMS.",
+            "COC reverses Poiseuille laminar flow into turbulence."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rv_eff",
+            "type": "numeric",
+            "answer": 10.733126291998989,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ffree_serum",
+            "type": "numeric",
+            "answer": 0.2,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ffree_coc",
+            "type": "numeric",
+            "answer": 0.8064516129032259,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "coc_tradeoff",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use r_V,eff = A_wetted*delta_sorp/V_med and f_free,app = 1 / (1/f_u,med + K_PDMS * r_V).",
+        "solution": "r_V,eff = 10.73, f_free,serum = 0.2000, f_free,COC = 0.8065.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-7:pdms-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about hydrophobic PDMS sorption in microfluidic tissue chips.",
+      "options": [
+        "Unlike monolayer surface adsorption on polystyrene, PDMS absorbs lipophilic compounds throughout an expanding bulk diffusion layer delta_sorp ~ sqrt(2*D_PDMS*t).",
+        "Continuous perfusion at high flow rate can eventually saturate the near-wall PDMS sorption layer when convective supply exceeds diffusive polymer uptake.",
+        "Adding serum albumin (lowering f_u,med) competes with PDMS partitioning by retaining compound in the aqueous protein-bound pool, though only unbound C_free drives receptor engagement.",
+        "Highly polar hydrophilic molecules (K_PDMS ~ 0) experience severe bulk PDMS sequestration."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check bulk elastomer absorption, continuous saturation, protein binding competition, and K_PDMS -> 0.",
+        "solution": "Statements 0, 1, and 2 hold; polar compounds with K_PDMS ~ 0 suffer negligible PDMS partitioning.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-7:sorption-logp",
+      "type": "single_choice",
+      "prompt": "If two compounds are dosed at identical nominal 10 uM in the same PDMS chip (r_V = 4.0), Compound A has K_PDMS = 0.25 and Compound B has K_PDMS = 12.0, how do their true free aqueous concentrations compare?",
+      "options": [
+        "Compound A retains 5.0 uM free while Compound B retains only 0.204 uM free (a 24.5x bias).",
+        "Both retain 10 uM because nominal dosing fixes aqueous concentration.",
+        "Compound B retains more free drug because higher K_PDMS pushes drug out of PDMS.",
+        "Both lose exactly 50% to the surface monolayer."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate 10 / (1 + K_PDMS * 4.0) for both compounds.",
+        "solution": "C_free,A = 10/(1+1) = 5.0 uM; C_free,B = 10/(1+48) = 0.204 uM.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-7:time-dependence-sorption",
+      "type": "single_choice",
+      "prompt": "Under static (non-perfused) incubation in a thick PDMS slab, increasing assay duration from 1 h to 4 h causes effective penetrated PDMS volume V_PDMS,eff to change by what factor (while delta_sorp < H_slab)?",
+      "options": [
+        "It doubles (sqrt(4) = 2), because diffusive penetration depth scales with sqrt(t).",
+        "It quadruples linearly with time.",
+        "It stays constant after 1 minute.",
+        "It shrinks by half."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall delta_sorp(t) = sqrt(2 * D_PDMS * t).",
+        "solution": "Since delta_sorp scales as t^(1/2), 4x longer time increases penetration depth by 2x.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-8:wsm-clearance",
+      "type": "numeric",
+      "prompt": "A synthetic liver MPS chamber is perfused at Q_H = 24.0 uL/min with perfusate unbound fraction f_u = 0.300 and intrinsic clearance CL_int = 120.0 uL/min. Using the well-stirred model, calculate hepatic organ clearance CL_H,WS in uL/min. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 14.4,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute CL_H,WS = Q_H * (f_u * CL_int) / (Q_H + f_u * CL_int).",
+        "solution": "f_u*CL_int = 36.0 uL/min, so CL_H,WS = 24.0 * 36.0 / 60.0 = 14.40 uL/min.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "clws-02",
+            "prompt": "An alternate synthetic liver chamber runs at Q_H = 30.0 uL/min with f_u = 0.400 and CL_int = 150.0 uL/min. Using the well-stirred model, calculate CL_H,WS in uL/min. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 20.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute f_u*CL_int = 60.0 uL/min, then 30.0 * 60.0 / (30.0 + 60.0).",
+              "solution": "CL_H,WS = 20.00 uL/min.",
+              "lesson_ids": [
+                "tissue-engineered-drug-discovery-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-8:ptm-extraction",
+      "type": "numeric",
+      "prompt": "For the same liver chamber (Q_H = 24.0 uL/min, f_u = 0.300, CL_int = 120.0 uL/min), apply the parallel-tube (undisturbed sinusoid) model to compute the dimensionless extraction ratio E_H,PT. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.7768698398515702,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate E_H,PT = 1 - exp(-(f_u * CL_int) / Q_H).",
+        "solution": "kappa = 36.0 / 24.0 = 1.50, so E_H,PT = 1 - exp(-1.50) = 0.7769.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-8:clearance-models-table",
+      "type": "data_interpretation",
+      "prompt": "Reconcile the synthetic liver chamber at kappa = f_u*CL_int/Q_H = 1.50 and Q_H = 24.0 uL/min across well-stirred and parallel-tube models. Enter numeric fields as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-8-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "cl_pt",
+          "type": "numeric",
+          "prompt": "Parallel-tube organ clearance CL_H,PT in uL/min.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "f_ws",
+          "type": "numeric",
+          "prompt": "Well-stirred escape fraction F_H,WS = 1 - E_H,WS.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "f_pt",
+          "type": "numeric",
+          "prompt": "Parallel-tube escape fraction F_H,PT = 1 - E_H,PT.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "model_gap",
+          "type": "single_choice",
+          "prompt": "In which regime do well-stirred and parallel-tube predictions diverge most sharply in escape fraction F_H?",
+          "options": [
+            "High-extraction regime (kappa > 1), where parallel-tube F_H = exp(-kappa) drops far faster than well-stirred (1 + kappa)^(-1).",
+            "Low-extraction limit (kappa << 1), where both equal f_u * CL_int.",
+            "Zero-clearance limit (CL_int = 0)."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cl_pt",
+            "type": "numeric",
+            "answer": 18.644876156437686,
+            "unit": "",
+            "tolerance": 0.08,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "f_ws",
+            "type": "numeric",
+            "answer": 0.4,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "f_pt",
+            "type": "numeric",
+            "answer": 0.22313016014842982,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "model_gap",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute Q_H*E_H,PT, 1/(1+kappa), and exp(-kappa).",
+        "solution": "CL_H,PT = 18.64 uL/min, F_H,WS = 0.4000, F_H,PT = 0.2231.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-8:hepatic-clearance-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate property of the well-stirred and parallel-tube hepatic clearance models.",
+      "options": [
+        "At identical f_u * CL_int / Q_H > 0, the parallel-tube model always predicts strictly higher extraction E_H than the well-stirred model.",
+        "In the capacity-limited regime (f_u * CL_int << Q_H), both models simplify to CL_H ~ f_u * CL_int.",
+        "In the flow-limited regime (f_u * CL_int >> Q_H), organ clearance approaches Q_H and becomes sensitive to perfusion rate changes.",
+        "Increasing plasma protein binding (lowering f_u) increases clearance in the capacity-limited regime."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Compare exp(-kappa) vs 1/(1+kappa), low-kappa Taylor limits, and high-kappa limits.",
+        "solution": "Statements 0, 1, and 2 hold; lowering f_u decreases f_u*CL_int and lowers capacity-limited clearance.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-8:flow-limited-behavior",
+      "type": "single_choice",
+      "prompt": "For a high-extraction compound (f_u * CL_int = 200 uL/min, Q_H = 20.0 uL/min), doubling perfusate unbound fraction f_u from 0.20 to 0.40 produces what change in well-stirred CL_H,WS?",
+      "options": [
+        "A small increase (<5%), because clearance is already flow-limited near Q_H.",
+        "An exact doubling of CL_H,WS.",
+        "A halving of CL_H,WS.",
+        "CL_H,WS exceeds Q_H."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate 20 * 200 / (20 + 200) vs 20 * 400 / (20 + 400).",
+        "solution": "CL_H rises slightly from 18.18 to 19.05 uL/min (+4.8%) because flow Q_H caps extraction.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-8:ptm-physical-assumption",
+      "type": "single_choice",
+      "prompt": "Why does the parallel-tube model extract more substrate than the well-stirred model at equal intrinsic clearance?",
+      "options": [
+        "Upstream hepatocytes in plug flow experience inlet concentration C_in > C_out rather than fully mixed outlet C_out.",
+        "Parallel tubes double the perfusion flow rate Q_H.",
+        "Parallel tubes eliminate unbound protein partitioning f_u.",
+        "Well-stirred chambers neglect steady mass conservation."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare local driving concentration along the sinusoid in plug flow vs. CSTR.",
+        "solution": "Plug flow exposes upstream cells to higher undepleted concentration, raising total uptake.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-9:unbound-ec50",
+      "type": "numeric",
+      "prompt": "A synthetic contractility assay measures nominal potency EC_50,nom = 6.00 uM in serum/PDMS conditions where true free-fraction retention is f_free,app = 0.200. Calculate the true unbound potency EC_50,true in uM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.2000000000000002,
+        "unit": "uM",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Multiply EC_50,nom by f_free,app.",
+        "solution": "EC_50,true = 0.200 * 6.00 = 1.20 uM.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ec50-02",
+            "prompt": "An alternate assay measures nominal potency EC_50,nom = 8.00 uM where overall free-fraction retention is f_free,app = 0.250. Calculate true unbound EC_50,true in uM. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 2.0,
+              "unit": "uM",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "amount": 1,
+                "length": -3
+              }
+            },
+            "feedback": {
+              "hint": "Multiply 8.00 uM by 0.250.",
+              "solution": "EC_50,true = 2.00 uM.",
+              "lesson_ids": [
+                "tissue-engineered-drug-discovery-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-9:hill-response",
+      "type": "numeric",
+      "prompt": "Using the 4-parameter Hill model with E_0 = 12.0, E_max = 92.0, EC_50,true = 1.20 uM, and Hill slope n = 1.50, calculate predicted response E(C) at C_free = 2.40 uM. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 71.10369000290069,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate E_0 + (E_max - E_0) * C^n / (EC_50^n + C^n).",
+        "solution": "f_E = 2.40^1.5 / (1.20^1.5 + 2.40^1.5) = 0.7388, giving E = 71.10.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-9:hill-selectivity-table",
+      "type": "data_interpretation",
+      "prompt": "Companion cytotoxicity gives nominal IC_50,nom = 180.0 uM at f_free,app = 0.200 alongside EC_50,true = 1.20 uM and Hill slope n = 1.50. Enter numeric fields as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-9-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "si_val",
+          "type": "numeric",
+          "prompt": "Non-clinical in vitro selectivity index SI = IC_50,true / EC_50,true.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "span_ratio",
+          "type": "numeric",
+          "prompt": "Concentration transition span C_90 / C_10 = 81^(1/n) for n = 1.50.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "c25_um",
+          "type": "numeric",
+          "prompt": "Free concentration C_25 (in uM) producing 25% fractional effect (f_E = 0.25).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "si_caveat",
+          "type": "single_choice",
+          "prompt": "Why can matching IC_50/EC_50 on nominal scales misrank two test compounds?",
+          "options": [
+            "Different PDMS/albumin binding shifts nominal IC_50 and EC_50 differently if measured in separate media or chips.",
+            "Hill slope n makes SI independent of concentration.",
+            "Free concentration cancels out only when f_free = 0."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "si_val",
+            "type": "numeric",
+            "answer": 29.999999999999996,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "span_ratio",
+            "type": "numeric",
+            "answer": 18.720754407467133,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "c25_um",
+            "type": "numeric",
+            "answer": 0.5768998281229634,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "si_caveat",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute IC_50,true/EC_50,true, 81^(1/1.5), and EC_50*(0.25/0.75)^(1/1.5).",
+        "solution": "SI = 30.0, C_90/C_10 = 18.72, C_25 = 0.577 uM.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-9:hill-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid property of four-parameter Hill concentration-response curves in tissue-engineered assays.",
+      "options": [
+        "A steeper Hill slope n > 1 compresses the C_90/C_10 transition window below the 81-fold span of a standard n = 1 hyperbolic curve.",
+        "When nominal concentration is uncorrected for protein binding or PDMS sorption, EC_50,nom = EC_50,true / f_free,app overstates required concentration.",
+        "In vitro selectivity index SI = IC_50,viab / EC_50,func requires matched exposure duration and unbound concentration scaling.",
+        "An in vitro SI >= 10 establishes human clinical safety and first-in-human starting dose."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check Hill transition span, free-fraction shift, and non-clinical scope limits.",
+        "solution": "Statements 0, 1, and 2 hold; in vitro SI never establishes clinical safety or patient dose selection.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-9:hill-span-n2",
+      "type": "single_choice",
+      "prompt": "If a cooperative tissue response exhibits Hill slope n = 2.0, what fold-change in concentration C_90/C_10 spans 10% to 90% maximal effect?",
+      "options": [
+        "9-fold (81^(1/2) = 9).",
+        "81-fold.",
+        "18-fold.",
+        "3-fold."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate 81^(1/n) for n = 2.",
+        "solution": "C_90/C_10 = 9^(2/n) = 81^(1/2) = 9.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-9:auc-vs-cmax",
+      "type": "single_choice",
+      "prompt": "Why should cumulative cytotoxicity IC_50 comparisons in perfused MPS specify incubation duration T alongside C_free?",
+      "options": [
+        "Time-dependent injury often correlates with integrated exposure AUC = integral(C_free dt) rather than instantaneous C_max alone.",
+        "Longer incubation converts all compounds into Hill slope n = 0.",
+        "PDMS sorption vanishes after 24 hours regardless of flow.",
+        "Duration T fixes the exact human therapeutic window."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider cumulative cellular damage over prolonged vs. acute exposure.",
+        "solution": "Delayed cytotoxicity depends on time-integrated exposure AUC, requiring matched assay durations.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-10:z-prime-value",
+      "type": "numeric",
+      "prompt": "A synthetic 3D spheroid viability plate records positive control mu_p = 1500 RLU (sigma_p = 60.0 RLU) and negative control mu_n = 300 RLU (sigma_n = 30.0 RLU). Calculate the dimensionless assay Z'-factor. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.775,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate Z' = 1 - 3*(sigma_p + sigma_n) / |mu_p - mu_n|.",
+        "solution": "Z' = 1 - 3*(90.0) / 1200.0 = 0.7750.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "zp-02",
+            "prompt": "An alternate assay plate records positive control mu_p = 1200 RLU (sigma_p = 50.0 RLU) and negative control mu_n = 200 RLU (sigma_n = 20.0 RLU). Calculate the Z'-factor. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.79,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 1 - 3*(50.0 + 20.0) / |1200 - 200|.",
+              "solution": "Z' = 0.7900.",
+              "lesson_ids": [
+                "tissue-engineered-drug-discovery-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-10:ssmd-value",
+      "type": "numeric",
+      "prompt": "For the same primary plate (mu_p = 1500, sigma_p = 60.0, mu_n = 300, sigma_n = 30.0), calculate the strictly standardized mean difference SSMD = (mu_p - mu_n) / sqrt(sigma_p^2 + sigma_n^2). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 17.88854381999832,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide 1200 by sqrt(60^2 + 30^2) = sqrt(4500).",
+        "solution": "SSMD = 1200 / 67.082 = 17.89.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-10:hts-qc-table",
+      "type": "data_interpretation",
+      "prompt": "Compute the remaining plate-QC diagnostics for mu_p = 1500 (sigma_p = 60.0), mu_n = 300 (sigma_n = 30.0), and check the impact of doubled technical noise (sigma_p = 120.0, sigma_n = 60.0). Enter numeric fields as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-10-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "sb_ratio",
+          "type": "numeric",
+          "prompt": "Signal-to-background ratio S/B = mu_p / mu_n.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cv_pos_pct",
+          "type": "numeric",
+          "prompt": "Positive-control coefficient of variation CV_p in percent.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "zp_noisy",
+          "type": "numeric",
+          "prompt": "Degraded Z'-factor when both standard deviations double.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sb_pitfall",
+          "type": "single_choice",
+          "prompt": "Why is S/B insufficient on its own to qualify an HTS plate?",
+          "options": [
+            "S/B ignores control standard deviations completely; high S/B can still fail Z' < 0.500 when CV is large.",
+            "S/B equals zero whenever positive controls are valid.",
+            "S/B measures only log-transformed fluorescence."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "sb_ratio",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cv_pos_pct",
+            "type": "numeric",
+            "answer": 4.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "zp_noisy",
+            "type": "numeric",
+            "answer": 0.55,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sb_pitfall",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 1500/300, 100*60/1500, and 1 - 3*(120+60)/1200.",
+        "solution": "S/B = 5.00, CV_p = 4.00%, noisy Z' = 0.5500.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-10:qc-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about HTS assay quality control metrics.",
+      "options": [
+        "A Z'-factor >= 0.500 indicates a wide 3-sigma separation window between positive and negative controls.",
+        "Replacing positive controls with test-library sample means and SDs converts Z' into the screening Z-factor.",
+        "For assays with multiplicative log-normal noise, log-transforming raw luminescence stabilizes variance before evaluating Z'.",
+        "Z'-factor can exceed 1.0 when S/B > 10."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the upper bound Z' <= 1 and log-normal variance stabilization.",
+        "solution": "Statements 0, 1, and 2 hold; Z' is strictly bounded above by 1.0 because standard deviations are non-negative.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-10:z-prime-overlap",
+      "type": "single_choice",
+      "prompt": "What does a calculated plate metric Z' <= 0 signify geometrically about the positive and negative control distributions?",
+      "options": [
+        "The plus/minus 3-sigma control bands touch or overlap, making the assay unsuitable for single-point screening.",
+        "The positive control mean equals zero.",
+        "The assay has zero background variance.",
+        "S/B exceeds 100."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall Z' = 1 - (3*sigma_p + 3*sigma_n)/|mu_p - mu_n|.",
+        "solution": "When 3*sigma_p + 3*sigma_n >= |mu_p - mu_n|, the 3-sigma tails overlap and Z' <= 0.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-10:cv-to-zp",
+      "type": "single_choice",
+      "prompt": "In an assay with S/B = 11.0 and equal control CVs (CV_p = CV_n = 10%), what happens to Z' if S/B rises from 11.0 to 100 at fixed CV_p = CV_n = 10%?",
+      "options": [
+        "Z' approaches 1 - 3*(0.10) = 0.700, bounded ultimately by positive-control CV_p.",
+        "Z' rises linearly to 10.0.",
+        "Z' drops to 0.0.",
+        "Z' becomes independent of CV_p."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Take S/B -> infinity in Z' = 1 - 3*(CV_p*S/B + CV_n)/(100*(S/B - 1)).",
+        "solution": "As S/B -> infinity, Z' approaches 1 - 3*CV_p/100 = 0.700.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-11:metabolite-peak-time",
+      "type": "numeric",
+      "prompt": "A closed-loop two-organ MPS (total fluid volume V_sys = 3000 uL) clears parent drug P at CL_H = 15.0 uL/min and clears downstream metabolite M at CL_M = 45.0 uL/min. Assuming M(0) = 0, calculate the time t_peak in minutes when metabolite concentration peaks. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 109.86122886681099,
+        "unit": "min",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute k_P = CL_H/V_sys, k_M = CL_M/V_sys, and t_peak = ln(k_M/k_P)/(k_M - k_P).",
+        "solution": "k_P = 0.00500/min, k_M = 0.01500/min, so t_peak = ln(3)/0.0100 = 109.86 min.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "tpeak-02",
+            "prompt": "An alternate recirculating loop (V_sys = 2400 uL) has CL_H = 12.0 uL/min and CL_M = 36.0 uL/min (M(0) = 0). Calculate t_peak in minutes. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 109.86122886681099,
+              "unit": "min",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate k_P = 12/2400 and k_M = 36/2400.",
+              "solution": "t_peak = 109.86 min.",
+              "lesson_ids": [
+                "tissue-engineered-drug-discovery-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-11:metabolite-peak-conc",
+      "type": "numeric",
+      "prompt": "In the same 3000 uL loop (k_P = 0.00500 min^-1, k_M = 0.01500 min^-1) dosed initially at C_0 = 12.0 uM parent P with hepatic bioactivation fraction f_m = 0.750, calculate peak metabolite concentration C_M,peak in uM at t_peak = 109.86 min. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.7320508075688772,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate C_0 * (f_m*k_P/(k_M - k_P)) * (exp(-k_P*t_peak) - exp(-k_M*t_peak)).",
+        "solution": "C_M,peak = 1.7321 uM.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-11:loop-coupling-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze loop half-life and parallel branch splitting for V_sys = 3000 uL (CL_H = 15.0 uL/min) alongside a parallel liver/kidney split where kidney branch resistance R_K = 4.00 * R_H. Enter numeric fields as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-11-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "thalf_p_min",
+          "type": "numeric",
+          "prompt": "Parent elimination half-life t_1/2,P in minutes.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fq_liver",
+          "type": "numeric",
+          "prompt": "Fraction of total flow f_Q,H entering the liver branch when R_K = 4.00 * R_H.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "res_buffering",
+          "type": "single_choice",
+          "prompt": "If reservoir volume V_sys doubles from 3000 uL to 6000 uL at fixed C_0, CL_H, CL_M, how do t_peak and C_M,peak respond?",
+          "options": [
+            "t_peak doubles linearly with V_sys, while C_M,peak stays unchanged because it depends only on C_0, f_m, and k_M/k_P.",
+            "Both t_peak and C_M,peak double.",
+            "t_peak stays unchanged while C_M,peak drops by half."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "thalf_p_min",
+            "type": "numeric",
+            "answer": 138.62943611198907,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fq_liver",
+            "type": "numeric",
+            "answer": 0.8,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "res_buffering",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute ln(2)*V_sys/CL_H and R_K/(R_H + R_K).",
+        "solution": "t_1/2,P = 138.63 min, f_Q,H = 0.80, and V_sys scales t_peak linearly without changing C_M,peak.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-11:recirc-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate principle of closed-loop recirculating multi-organ MPS coupling.",
+      "options": [
+        "Elimination rate constant k_elim = CL_tot / V_sys decreases inversely as passive reservoir volume V_sys grows.",
+        "In parallel Poiseuille branches, flow splits inversely with hydraulic resistance (Q_H/Q_tot = R_K/(R_H + R_K)).",
+        "Peak metabolite concentration C_M,peak depends on C_0, conversion fraction f_m, and clearance ratio CL_M/CL_H.",
+        "Increasing reservoir volume V_sys leaves parent half-life t_1/2 unchanged."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check k_elim = CL/V_sys, parallel resistor divider, and peak metabolite formula.",
+        "solution": "Statements 0, 1, and 2 hold; t_1/2 = ln(2)*V_sys/CL scales linearly with V_sys.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-11:bubble-occlusion",
+      "type": "single_choice",
+      "prompt": "In a parallel two-branch MPS where R_H = R_K initially (50%/50% flow split), an air bubble partially occludes the kidney channel, increasing R_K by 3x. What happens to the liver flow fraction f_Q,H?",
+      "options": [
+        "f_Q,H rises from 0.50 to 0.75 (3/(1+3)), diverting excess flow and shear into the liver branch.",
+        "f_Q,H drops from 0.50 to 0.25.",
+        "Flow split remains 0.50/0.50 if total pump flow is constant.",
+        "Total loop volume V_sys drops by 3x."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate R_K' / (R_H + R_K') with R_K' = 3*R_H.",
+        "solution": "With R_K' = 3*R_H, liver receives 3/(1+3) = 75% of total pump flow.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-11:well-mixed-condition",
+      "type": "single_choice",
+      "prompt": "When is the single lumped well-mixed reservoir ODE valid for a recirculating organ chip?",
+      "options": [
+        "When the recirculation cycle time V_sys / Q_tot is much shorter than the clearance timescale V_sys / CL_tot (i.e., low single-pass extraction).",
+        "Only when single-pass extraction equals 100%.",
+        "When total flow Q_tot equals zero.",
+        "Only when V_sys is smaller than 1 nL."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare loop transit time tau_cycle = V_sys/Q_tot against elimination time tau_elim = V_sys/CL.",
+        "solution": "Rapid recirculation relative to elimination keeps loop concentration nearly uniform.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-12:ivive-scaled-clint",
+      "type": "numeric",
+      "prompt": "A synthetic hepatocyte MPS yields apparent clearance CL_int,app = 21.0 uL/(min * 10^6 cells) at incubation free fraction f_u,inc = 0.700. Using synthetic reference hepatocellularity HPGL = 120e6 cells/g and organ mass W_L = 1500 g, compute scaled unbound organ intrinsic clearance CL_int,u,scaled in mL/min. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5400.000000000001,
+        "unit": "",
+        "tolerance": 5.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide CL_int,app by f_u,inc, multiply by (120 * 1500) to get uL/min, and divide by 1000 for mL/min.",
+        "solution": "CL_int,u,cell = 30.0 uL/(min*10^6 cells); scaled = 30.0 * 180,000 / 1000 = 5400.0 mL/min.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ivive-02",
+            "prompt": "An alternate hepatocyte MPS yields CL_int,app = 15.0 uL/(min * 10^6 cells) at f_u,inc = 0.750, with HPGL = 120e6 cells/g and W_L = 1500 g. Compute CL_int,u,scaled in mL/min. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 3600.0,
+              "unit": "",
+              "tolerance": 5.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute (15.0/0.750) * 120 * 1500 / 1000.",
+              "solution": "CL_int,u,scaled = 3600.0 mL/min.",
+              "lesson_ids": [
+                "tissue-engineered-drug-discovery-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-12:ivive-wsm-organ-cl",
+      "type": "numeric",
+      "prompt": "Embed CL_int,u,scaled = 5400 mL/min into a synthetic well-stirred model with Q_H = 1500 mL/min, f_u,p = 0.060, and blood-to-plasma ratio R_B = 1.00. Calculate theoretical scaled organ clearance CL_H,scaled in mL/min. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 266.44736842105266,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute f_u,b * CL_int,u,scaled = 0.060 * 5400 = 324.0 mL/min, then Q_H * 324 / (Q_H + 324).",
+        "solution": "CL_H,scaled = 1500 * 324 / 1824 = 266.45 mL/min.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-12:ivive-sensitivity-table",
+      "type": "data_interpretation",
+      "prompt": "Examine blood-to-plasma partitioning and conceptual limits for CL_int,u,scaled = 5400 mL/min, Q_H = 1500 mL/min, and f_u,p = 0.060. Enter numeric fields as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-12-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "eh_rb1",
+          "type": "numeric",
+          "prompt": "Theoretical extraction ratio E_H at R_B = 1.00.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cl_rb08",
+          "type": "numeric",
+          "prompt": "Theoretical scaled CL_H (mL/min) if R_B = 0.800 (so f_u,b = f_u,p / R_B = 0.075).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ivive_boundary",
+          "type": "single_choice",
+          "prompt": "Which statement accurately describes the scope boundary of bottom-up IVIVE in this course?",
+          "options": [
+            "Synthetic IVIVE tracks unit scaling and bias propagation across idealized models; it never sets patient starting doses or regulatory waivers.",
+            "A passing IVIVE calculation authorizes first-in-human clinical dosing without further evidence.",
+            "IVIVE eliminates inter-donor enzyme variance."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "eh_rb1",
+            "type": "numeric",
+            "answer": 0.17763157894736845,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cl_rb08",
+            "type": "numeric",
+            "answer": 318.89763779527567,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ivive_boundary",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute CL_H/Q_H for R_B = 1.0 and use f_u,b = 0.060/0.800 = 0.075 for R_B = 0.80.",
+        "solution": "E_H = 0.1776 and CL_H(R_B=0.80) = 318.90 mL/min.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-12:ivive-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid mechanistic reason why naive bottom-up IVIVE can underpredict reference organ clearance and remains strictly non-clinical here.",
+      "options": [
+        "Diffusion limitation inside thick 3D spheroids (Thiele effectiveness eta < 1) hides true cellular CL_int.",
+        "Omitting incubation binding correction f_u,inc or PDMS sorption understates unbound intrinsic clearance.",
+        "Multiplicative uncertainty across f_u,inc, donor CYP abundance, and HPGL widens scaled prediction bounds.",
+        "Bottom-up IVIVE provides validated human patient dosing regimens directly from monolayer cultures."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check Thiele masking, unbound binding bias, uncertainty propagation, and strict non-clinical limits.",
+        "solution": "Statements 0, 1, and 2 hold; synthetic IVIVE never provides patient dosing regimens.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-12:fu-inc-bias",
+      "type": "single_choice",
+      "prompt": "If an investigator forgets to divide CL_int,app by incubation free fraction f_u,inc = 0.250 during bottom-up scaling, how is CL_int,u,scaled biased?",
+      "options": [
+        "It underestimates true unbound intrinsic clearance by a factor of 4 (75% low).",
+        "It overestimates true intrinsic clearance by a factor of 4.",
+        "It remains exact whenever f_u,p < 0.10.",
+        "It only shifts Q_H."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall CL_int,u = CL_int,app / f_u,inc.",
+        "solution": "Dividing by 0.250 multiplies by 4; omitting f_u,inc leaves CL_int,u 4x too small.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-12:ivive-nonclinical-rule",
+      "type": "single_choice",
+      "prompt": "Which conclusion is strictly out of scope for synthetic IVIVE sensitivity exercises in this course?",
+      "options": [
+        "Recommending a human Phase 1 starting dose or regulatory bioequivalence filing.",
+        "Quantifying sensitivity of scaled E_H to uncertainty in f_u,inc.",
+        "Comparing well-stirred vs. parallel-tube scaling bounds.",
+        "Checking dimensional consistency from uL/(min*10^6 cells) to mL/min."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Review course exclusions on patient dose selection, clinical-study design, and regulatory filings.",
+        "solution": "Patient dose recommendations, clinical-study efficacy claims, and regulatory filings are strictly excluded.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-13:mps02-tau-w",
+      "type": "numeric",
+      "prompt": "Using labs/mps-assay-traces.csv, recompute the parallel-plate wall shear stress tau_w in Pa for record MPS02 (Q = 15.0 uL/min, w = 500.0 um, h = 100.0 um, mu = 0.00080 Pa*s). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.24000000000000005,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert Q to m^3/s (15.0e-9/60) and evaluate 6*mu*Q/(w*h^2).",
+        "solution": "tau_w(MPS02) = 0.2400 Pa.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "mps06-tau",
+            "prompt": "Using labs/mps-assay-traces.csv, recompute wall shear stress tau_w in Pa for record MPS06 (Q = 12.0 uL/min, w = 400.0 um, h = 80.0 um, mu = 0.00080 Pa*s). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.37500000000000017,
+              "unit": "",
+              "tolerance": 0.003,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 6*0.00080*(12.0e-9/60) / (400e-6 * (80e-6)^2).",
+              "solution": "tau_w(MPS06) = 0.3750 Pa.",
+              "lesson_ids": [
+                "tissue-engineered-drug-discovery-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-13:mps04-true-papp",
+      "type": "numeric",
+      "prompt": "For anomalous record MPS04 in labs/mps-assay-traces.csv (K_PDMS = 10.0, r_V = 0.10, C_nom = 10.0 uM, flux = 0.100 pmol/(cm^2*s)), calculate the sorption-corrected true apparent permeability P_app,pred in units of 10^-5 cm/s. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute C_free = C_nom / (1 + K_PDMS * r_V) in pmol/cm^3 (1 uM = 1000 pmol/cm^3), then flux / C_free.",
+        "solution": "f_free = 0.500 -> C_free = 5000 pmol/cm^3 -> P_app,pred = 2.000 x 10^-5 cm/s (twice the erroneously reported nominal 1.00e-5).",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile records MPS03, MPS05, and MPS06 from labs/mps-assay-traces.csv and diagnose MPS04's mismatch. Enter numeric fields as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "mps03_papp_1e5",
+          "type": "numeric",
+          "prompt": "Sorption-corrected P_app,pred for MPS03 in units of 10^-5 cm/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mps05_zp",
+          "type": "numeric",
+          "prompt": "HTS Z'-factor for record MPS05.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mps06_teer",
+          "type": "numeric",
+          "prompt": "Net unit-area TEER_net for MPS06 in Ohm*cm^2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mps04_diag",
+          "type": "single_choice",
+          "prompt": "What is the primary diagnostic finding in record MPS04?",
+          "options": [
+            "measured_p_app_cm_s (1.00e-5) was erroneously normalized by nominal C_nom instead of sorption-corrected C_free (2.00e-5).",
+            "Wall shear stress tau_w failed Poiseuille conservation.",
+            "TEER was unrecorded in MPS04."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mps03_papp_1e5",
+            "type": "numeric",
+            "answer": 2.6999999999999997,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mps05_zp",
+            "type": "numeric",
+            "answer": 0.71,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mps06_teer",
+            "type": "numeric",
+            "answer": 396.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mps04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Recompute f_free for MPS03 (1/(1+2*4)=1/9), Z' for MPS05, and (1300-100)*0.33 for MPS06.",
+        "solution": "MPS03 P_app = 2.70e-5 cm/s, MPS05 Z' = 0.7100, MPS06 TEER = 396.0 Ohm*cm^2.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-13:lab-provenance-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid provenance and data-hygiene rule for labs/mps-assay-traces.csv.",
+      "options": [
+        "Every row has data_status = synthetic-original and represents idealized teaching equations rather than experimental measurements.",
+        "MPS01-MPS03 (pdms-batch) and MPS04-MPS06 (coc-batch) are correlated parameter sweeps sharing device geometry and blank resistance, not independent replicates.",
+        "Blank TEER fields in MPS05 must remain flagged as unrecorded rather than coerced to 0 Ohm*cm^2.",
+        "Replacing MPS05's blank TEER with 0 Ohm*cm^2 accurately represents intact tight junctions."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check synthetic-original status, correlated batch sweeps, and missing-channel handling.",
+        "solution": "Statements 0, 1, and 2 hold; coercing blank TEER to zero falsely indicates barrier lysis.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-13:mps05-missing-rule",
+      "type": "single_choice",
+      "prompt": "Why must the blank measured_teer_ohm_cm2 cell in MPS05 never be replaced by 0 in downstream analysis?",
+      "options": [
+        "Setting TEER = 0 falsely asserts zero tight-junction resistance (lysed monolayer) when the TEER channel was simply unrecorded.",
+        "Zero TEER forces Z'-factor to become negative.",
+        "Zero TEER changes channel viscosity mu.",
+        "Blank cells automatically equal 330 Ohm*cm^2."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish missing telemetry from physical zero resistance.",
+        "solution": "Missing sensor records are unrecorded data, not a physical zero-Ohm short circuit.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-13:batch-correlation",
+      "type": "single_choice",
+      "prompt": "Why can MPS01, MPS02, and MPS03 in pdms-batch not be pooled as N = 3 independent replicates for estimating fabrication variance in w, h, and R_blank?",
+      "options": [
+        "They share fixed batch geometry (w = 500 um, h = 100 um) and fixed R_blank = 120 Ohm as a single correlated parameter sweep.",
+        "Because their flow rates differ.",
+        "Because PDMS batches always have Z' < 0.5.",
+        "Because COC chips lack membrane area."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect repeated columns across MPS01..MPS03.",
+        "solution": "MPS01..MPS03 form a deterministic sweep within one batch geometry, not independent fabrication lots.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-14:coupled-tau",
+      "type": "numeric",
+      "prompt": "A synthetic coupled MPS concept operates at Q = 16.0 uL/min (w = 500 um, h = 100 um, mu = 0.00080 Pa*s). Calculate wall shear stress tau_w in Pa. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.256,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 6 * mu * Q_SI / (w * h^2).",
+        "solution": "tau_w = 0.2560 Pa.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "tau14-02",
+            "prompt": "An alternate coupled concept runs at Q = 12.0 uL/min with reduced height h = 80.0 um (w = 500 um, mu = 0.00080 Pa*s). Calculate tau_w in Pa. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.3,
+              "unit": "",
+              "tolerance": 0.003,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 6*0.00080*(12.0e-9/60)/(500e-6*(80e-6)^2).",
+              "solution": "tau_w = 0.3000 Pa.",
+              "lesson_ids": [
+                "tissue-engineered-drug-discovery-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-14:coupled-da",
+      "type": "numeric",
+      "prompt": "The same concept uses a single-side-perfused hydrogel slab of thickness L = 170 um with R_max = 0.0070 mol/(m^3*s), D_eff = 1.70e-9 m^2/s, and C_0 = 0.200 mol/m^3. Calculate its Damkohler number Da. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.5950000000000001,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate Da = R_max * L^2 / (D_eff * C_0).",
+        "solution": "Da = 0.5950.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-14:coupled-constraints-table",
+      "type": "data_interpretation",
+      "prompt": "For the coupled concept (tau_w = 0.2560 Pa, Da = 0.5950, K_PDMS = 1.50, r_V = 0.40), evaluate PDMS free-fraction retention and sensitivity to halving channel height h from 100 um to 50 um at constant Q. Enter numeric fields as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-14-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "ffree_base",
+          "type": "numeric",
+          "prompt": "Baseline unbound fraction f_free = 1 / (1 + K_PDMS * r_V).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tau_halved_h",
+          "type": "numeric",
+          "prompt": "Resulting wall shear stress tau_w (Pa) if h drops from 100 um to 50 um at fixed Q.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "lever_choice",
+          "type": "single_choice",
+          "prompt": "Which design change raises f_free without altering wall shear stress tau_w or hydrogel Damkohler number Da?",
+          "options": [
+            "Substituting low-sorption COC for bulk PDMS (lowering r_V) at identical channel dimensions and flow.",
+            "Doubling perfusion flow rate Q.",
+            "Halving hydrogel thickness L."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ffree_base",
+            "type": "numeric",
+            "answer": 0.625,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tau_halved_h",
+            "type": "numeric",
+            "answer": 1.024,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "lever_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 1/(1 + 1.5*0.4), 4 * tau_w(baseline), and identify the orthogonal material lever.",
+        "solution": "f_free = 0.6250, tau_w(h/2) = 1.0240 Pa; switching polymer lowers r_V orthogonally.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-14:tradeoffs-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate multi-constraint trade-off in microphysiological system design.",
+      "options": [
+        "Increasing flow rate Q reduces axial nutrient depletion but raises wall shear stress tau_w and dilutes effluent biomarkers.",
+        "Thickening a 3D cell-laden hydrogel boosts total cellular assay signal but increases oxygen Damkohler number quadratically (L^2).",
+        "Switching from bulk PDMS to COC lowers hydrophobic sorption r_V orthogonally to tau_w and Da when geometry and surface O2 are held fixed.",
+        "Halving channel height h leaves Poiseuille pressure drop unchanged."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check Q-shear-dilution coupling, L^2 hypoxia scaling, and h^-3 pressure scaling.",
+        "solution": "Statements 0, 1, and 2 hold; halving h increases pressure drop by 8x.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-14:orthogonal-shear-fix",
+      "type": "single_choice",
+      "prompt": "If a candidate chip passes Da, f_free, TEER, and Z' but fails only wall shear stress (tau_w = 0.70 Pa > 0.50 Pa), which single adjustment resolves the shear violation without changing volumetric residence time or hydrogel thickness?",
+      "options": [
+        "Increasing channel width w by 50% (tau_w drops proportionally from 0.70 to 0.467 Pa) while tuning length to preserve chamber volume.",
+        "Increasing perfusate viscosity mu by 50%.",
+        "Doubling hydrogel thickness L.",
+        "Increasing K_PDMS."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall tau_w = 6*mu*Q / (w * h^2).",
+        "solution": "Widening w lowers tau_w proportionally without altering Da or f_free.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-14:decoupled-zprime",
+      "type": "single_choice",
+      "prompt": "Reducing plate-edge evaporation lowers control standard deviations sigma_p and sigma_n by 40% at fixed mean signal. Which screening constraint improves?",
+      "options": [
+        "Assay Z'-factor rises while tau_w, Da, f_free, and TEER remain unchanged.",
+        "Hydrogel Damkohler number Da drops by 40%.",
+        "PDMS free fraction f_free drops by 40%.",
+        "Wall shear stress rises by 40%."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Identify which equation contains sigma_p and sigma_n.",
+        "solution": "Control noise enters only the Z'-factor equation, making environmental noise suppression orthogonal to transport.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-project-guide:rehearsal-r1-tau",
+      "type": "numeric",
+      "prompt": "Using assignments/mps-qualification-rehearsal.csv, compute parallel-plate wall shear stress tau_w in Pa for rehearsal candidate R_MPS_1. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.19200000000000003,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 6*mu*Q_SI / (w * h^2) for R_MPS_1 (Q = 12.0 uL/min, w = 500 um, h = 100 um).",
+        "solution": "tau_w(R_MPS_1) = 0.1920 Pa (<= 0.500 Pa).",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "r2-tau",
+            "prompt": "Using assignments/mps-qualification-rehearsal.csv, compute wall shear stress tau_w in Pa for rehearsal candidate R_MPS_2. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 2.500000000000001,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 6*0.00080*(45.0e-9/60) / (400e-6 * (60e-6)^2).",
+              "solution": "tau_w(R_MPS_2) = 2.5000 Pa (> 0.500 Pa).",
+              "lesson_ids": [
+                "tissue-engineered-drug-discovery-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-project-guide:rehearsal-r1-da",
+      "type": "numeric",
+      "prompt": "Using assignments/mps-qualification-rehearsal.csv, compute the hydrogel oxygen Damkohler number Da for rehearsal candidate R_MPS_1. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.6074999999999998,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate Da = R_max * L^2 / (D_eff * C_0) for R_MPS_1.",
+        "solution": "Da(R_MPS_1) = 0.6075 (<= 1.00).",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Complete the full five-threshold screening reconciliation for R_MPS_1 and R_MPS_2 from assignments/mps-qualification-rehearsal.csv (thresholds: tau_w <= 0.500 Pa, Da <= 1.00, f_free >= 0.600, TEER >= 250 Ohm*cm^2, Z' >= 0.500). Enter numeric fields as bare numbers.",
+      "points": 5,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_ffree",
+          "type": "numeric",
+          "prompt": "PDMS free-fraction retention f_free for R_MPS_1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_teer",
+          "type": "numeric",
+          "prompt": "Net unit-area TEER in Ohm*cm^2 for R_MPS_1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_da",
+          "type": "numeric",
+          "prompt": "Hydrogel Damkohler number Da for R_MPS_2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_zp",
+          "type": "numeric",
+          "prompt": "Assay Z'-factor for R_MPS_2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate passes all five synthetic qualification thresholds?",
+          "options": [
+            "Only R_MPS_1 passes all five thresholds; R_MPS_2 fails all five.",
+            "Both R_MPS_1 and R_MPS_2 pass all five thresholds.",
+            "Only R_MPS_2 passes all five thresholds."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_ffree",
+            "type": "numeric",
+            "answer": 0.6666666666666666,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_teer",
+            "type": "numeric",
+            "answer": 330.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_da",
+            "type": "numeric",
+            "answer": 11.342592592592593,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_zp",
+            "type": "numeric",
+            "answer": 0.33999999999999997,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check f_free = 1/(1+K_PDMS*r_V), TEER = (R_tot - R_blank)*A_mem, Da, and Z'.",
+        "solution": "R_MPS_1: f_free=0.6667, TEER=330.0; R_MPS_2: Da=11.343, Z'=0.340. Only R_MPS_1 passes.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every simplifying assumption embedded in the five-equation MPS screening model.",
+      "options": [
+        "Parallel-plate tau_w neglects finite-width sidewall velocity drag.",
+        "Zero-order Da assumes constant respiration R_max down to low oxygen concentrations without Michaelis-Menten saturation.",
+        "Equilibrium f_free assumes bulk PDMS partitioning reaches steady equilibrium relative to the incubation duration.",
+        "Clearing all five synthetic thresholds establishes regulatory marketing authorization and patient dose clearance."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Identify physical idealizations in the five algebraic equations and reject regulatory/clinical claims.",
+        "solution": "Statements 0, 1, and 2 are valid idealizations; synthetic screening never confers regulatory or dosing clearance.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-project-guide:rehearsal-r2-ffree",
+      "type": "single_choice",
+      "prompt": "In assignments/mps-qualification-rehearsal.csv, what is the PDMS free-fraction retention f_free for R_MPS_2 (K_PDMS = 4.00, r_V = 0.80)?",
+      "options": [
+        "0.2381 (failing the >= 0.600 floor).",
+        "0.6667 (passing the >= 0.600 floor).",
+        "0.8000 (passing the >= 0.600 floor).",
+        "0.4000 (failing the >= 0.600 floor)."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate 1 / (1 + 4.00 * 0.80).",
+        "solution": "1 / (1 + 3.20) = 1 / 4.20 = 0.2381 < 0.600.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-project-guide:project-scope-boundary",
+      "type": "single_choice",
+      "prompt": "Which conclusion is strictly excluded from the optional MPS Assay-Qualification Audit Project?",
+      "options": [
+        "Declaring a passing candidate ready for patient-cohort efficacy studies, dose selection, or regulatory marketing authorization.",
+        "Computing tau_w, Da, f_free, TEER_net, and Z' for candidates P_M1..P_M4.",
+        "Identifying which single screening inequality caused P_M2 to fail.",
+        "Proposing an orthogonal physical check for sidewall shear or pinhole TEER artifacts."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Keep conclusions bounded to synthetic mathematical screening.",
+        "solution": "Patient-cohort replacement, patient dose selection, and regulatory marketing authorization are strictly excluded.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-15:synth-damkohler",
+      "type": "numeric",
+      "prompt": "In an integrated gut-liver MPS audit, a 160 um hydrogel slab has R_max = 0.0060 mol/(m^3*s), D_eff = 1.80e-9 m^2/s, and C_0 = 0.200 mol/m^3. Calculate its Damkohler number Da. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.4266666666666667,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate R_max * L^2 / (D_eff * C_0).",
+        "solution": "Da = 0.4267.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "da16-02",
+            "prompt": "In an alternate integrated audit, a 150 um hydrogel slab has R_max = 0.0080 mol/(m^3*s), D_eff = 1.80e-9 m^2/s, and C_0 = 0.200 mol/m^3. Calculate Da. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.49999999999999994,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 0.0080*(150e-6)^2/(1.80e-9*0.200).",
+              "solution": "Da = 0.5000.",
+              "lesson_ids": [
+                "tissue-engineered-drug-discovery-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-15:synth-wsm-eh",
+      "type": "numeric",
+      "prompt": "The downstream liver compartment (Q_H = 20.0 uL/min) receives compound with f_u = 0.500 and CL_int = 60.0 uL/min. Using the well-stirred model, calculate hepatic extraction ratio E_H,WS. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.6,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute kappa = f_u*CL_int/Q_H = 1.50, then E_H,WS = kappa / (1 + kappa).",
+        "solution": "E_H,WS = 1.50 / 2.50 = 0.6000.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-15:synth-audit-table",
+      "type": "data_interpretation",
+      "prompt": "Complete the integrated MPS synthesis for K_PDMS = 2.00 (r_V = 0.50, f_u,med = 1.0), liver kappa = 1.50 (parallel-tube), and assay controls mu_p = 1000, mu_n = 200, sigma_p = 48.0, sigma_n = 32.0. Enter numeric fields as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-15-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "ffree",
+          "type": "numeric",
+          "prompt": "PDMS unbound free-fraction retention f_free.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "e_pt",
+          "type": "numeric",
+          "prompt": "Parallel-tube hepatic extraction ratio E_H,PT at kappa = 1.50.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "zp",
+          "type": "numeric",
+          "prompt": "High-throughput screening assay Z'-factor.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "limit_check",
+          "type": "single_choice",
+          "prompt": "In the zero-thickness limit (L -> 0) and zero-sorption limit (r_V -> 0), what do Da and f_free approach?",
+          "options": [
+            "Da -> 0 (fully normoxic) and f_free -> f_u,med (zero polymer sequestration).",
+            "Da -> infinity and f_free -> 0.",
+            "Da -> 1 and f_free -> 0.5."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ffree",
+            "type": "numeric",
+            "answer": 0.5,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "e_pt",
+            "type": "numeric",
+            "answer": 0.7768698398515702,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "zp",
+            "type": "numeric",
+            "answer": 0.7,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "limit_check",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 1/(1+2*0.5), 1 - exp(-1.50), and 1 - 3*(48+32)/800.",
+        "solution": "f_free = 0.5000, E_H,PT = 0.7769, Z' = 0.7000.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-15:synth-limits-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid asymptotic limit across coupled microphysiological equations.",
+      "options": [
+        "As perfusion flow Q -> 0 at positive CL_int, single-pass extraction ratio E_H -> 1 while cleared mass rate Q*E_H -> 0.",
+        "As hydrogel thickness L -> 0 or D_eff -> infinity, Damkohler number Da -> 0 and Thiele effectiveness eta -> 1.",
+        "When f_u * CL_int << Q_H, well-stirred and parallel-tube clearances converge to f_u * CL_int.",
+        "As r_V = V_PDMS/V_med -> infinity at K_PDMS > 0, f_free -> 1."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check Q -> 0, L -> 0, kappa << 1, and r_V -> infinity limits.",
+        "solution": "Statements 0, 1, and 2 hold; as r_V -> infinity, PDMS absorbs nearly all compound so f_free -> 0.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-15:dimensional-check",
+      "type": "single_choice",
+      "prompt": "Which dimensionless group correctly compares convective microfluidic transport against transverse channel diffusion?",
+      "options": [
+        "Pe_h = Q / (w * D).",
+        "Da = R_max * L^2 / (D_eff * C_0).",
+        "Z' = 1 - 3*(sigma_p + sigma_n)/|mu_p - mu_n|.",
+        "ER = P_app(B->A) / P_app(A->B)."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Match each dimensionless group to its governing physical ratio.",
+        "solution": "Pe_h = U*h/D = Q/(w*D) measures advection vs. transverse diffusion.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-15:upstream-error-propagation",
+      "type": "single_choice",
+      "prompt": "If a 50% PDMS sorption loss (f_free = 0.50) goes uncorrected in a gut-liver chip, how does that error propagate downstream?",
+      "options": [
+        "Apparent P_app normalized by C_nom is underestimated by 2x and apparent EC_50,nom is overestimated by 2x.",
+        "Wall shear stress tau_w is underestimated by 2x.",
+        "Hydrogel Damkohler number Da drops by 2x.",
+        "Assay Z'-factor doubles."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Trace C_free = 0.50 * C_nom into P_app = J/(A*C) and Hill EC_50.",
+        "solution": "Unrecognized sorption distorts concentration-normalized permeability and potency metrics by 1/f_free.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-16:discrim-wsm-clint",
+      "type": "numeric",
+      "prompt": "A liver MPS chamber at Q_H = 20.0 uL/min observes extraction ratio E_H = 0.600. Under the well-stirred model (WSM), compute the implied unbound intrinsic clearance product f_u * CL_int in uL/min. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 29.999999999999996,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Solve E_H = kappa/(1 + kappa) for kappa = E_H/(1 - E_H), then multiply by Q_H.",
+        "solution": "kappa = 0.600/0.400 = 1.50, so f_u*CL_int = 1.50 * 20.0 = 30.00 uL/min.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "wsm17-02",
+            "prompt": "An alternate liver chamber at Q_H = 20.0 uL/min observes extraction ratio E_H = 0.500. Under the well-stirred model, compute the implied f_u * CL_int in uL/min. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 20.0,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Solve kappa = 0.500 / (1 - 0.500) = 1.00, then multiply by 20.0.",
+              "solution": "f_u*CL_int = 20.00 uL/min.",
+              "lesson_ids": [
+                "tissue-engineered-drug-discovery-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-16:discrim-delta-eh",
+      "type": "numeric",
+      "prompt": "Both WSM (f_u*CL_int = 30.0 uL/min) and PTM (f_u*CL_int = 18.33 uL/min) match E_H = 0.600 at Q_H = 20.0 uL/min. When flow rate is halved to Q_H' = 10.0 uL/min, compute the separation |E_H,PT' - E_H,WS'| in dimensionless extraction units. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.08999999999999997,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate E_H,WS' = 3.0/(1+3.0) = 0.750 and E_H,PT' = 1 - exp(-2*ln(1/0.4)) = 0.840.",
+        "solution": "E_H,PT' = 0.8400, E_H,WS' = 0.7500, separation = 0.0900.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-16:model-identifiability-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate the flow-perturbation and polymer-perturbation probes for breaking parameter degeneracies in synthetic MPS models. Enter numeric fields as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-16-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "eh_ws_halfq",
+          "type": "numeric",
+          "prompt": "Well-stirred extraction E_H,WS' after halving flow Q_H from 20.0 to 10.0 uL/min.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "eh_pt_halfq",
+          "type": "numeric",
+          "prompt": "Parallel-tube extraction E_H,PT' after halving flow Q_H from 20.0 to 10.0 uL/min.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ec50_coc_um",
+          "type": "numeric",
+          "prompt": "Apparent EC_50,nom (uM) of a K_PDMS = 4.50 compound (EC_50,nom = 8.00 uM at r_V = 2.00) when re-tested in COC (r_V = 0.10).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "teer_probe",
+          "type": "single_choice",
+          "prompt": "Which orthogonal experiment separates a uniformly leaky monolayer from a tight monolayer with a 0.9% edge pinhole?",
+          "options": [
+            "Pairing TEER with size-selective paracellular dextran tracers (4 kDa vs. 70 kDa) or multi-frequency EIS mapping.",
+            "Repeating the identical 12.5 Hz chopstick measurement on the same well.",
+            "Increasing PDMS wall thickness."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "eh_ws_halfq",
+            "type": "numeric",
+            "answer": 0.75,
+            "unit": "",
+            "tolerance": 0.004,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "eh_pt_halfq",
+            "type": "numeric",
+            "answer": 0.84,
+            "unit": "",
+            "tolerance": 0.004,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ec50_coc_um",
+            "type": "numeric",
+            "answer": 1.16,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "teer_probe",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check EC_50,true = 8.00/(1+9) = 0.80 uM, then EC_50,nom(COC) = 0.80*(1 + 4.5*0.10).",
+        "solution": "E_H,WS'=0.7500, E_H,PT'=0.8400, EC_50,COC=1.16 uM.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-16:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid parameter degeneracy in single-condition microphysiological assays and its orthogonal probe.",
+      "options": [
+        "A single apparent P_app at fixed flow confounds cellular permeability P_cell, UBL resistance P_UBL, and PDMS sorption; varying flow Q and chip material breaks the degeneracy.",
+        "A single TEER value cannot distinguish uniform tight-junction leakiness from a tiny uncovered edge pinhole; multi-size tracers or spatial impedance distinguish them.",
+        "Single-flow hepatic extraction E_H cannot separate well-stirred vs. parallel-tube hydrodynamics; perturbing flow Q_H discriminates them.",
+        "Matching a single nominal EC_50 proves zero PDMS sorption."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Identify multi-variable degeneracies and orthogonal perturbations.",
+        "solution": "Statements 0, 1, and 2 hold; a single nominal EC_50 confounds true affinity with free fraction.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-16:ubl-probe",
+      "type": "single_choice",
+      "prompt": "Two labs report different apparent permeabilities P_total for the same compound on identical cell monolayers. How can one test whether a thick unstirred boundary layer (UBL) explains the lower value?",
+      "options": [
+        "Increase orbital agitation or perfusion flow rate Q; if P_total rises substantially, UBL resistance was rate-limiting.",
+        "Increase membrane thickness by 5x.",
+        "Lower donor concentration by 10x under sink conditions.",
+        "Switch from 37 C to 4 C."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall 1/P_total = 1/P_cell + 1/P_insert + 1/P_UBL where P_UBL = D / delta_UBL.",
+        "solution": "Flow/agitation thins delta_UBL and raises P_UBL without changing intrinsic P_cell.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-16:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "Even when orthogonal perturbations uniquely identify f_u*CL_int, P_cell, and EC_50,true in a synthetic MPS dataset, which claim remains strictly outside this course's scope?",
+      "options": [
+        "Establishing patient dose regimens, clinical-study replacement, or regulatory marketing authorization.",
+        "Reporting mathematical parameter identifiability across synthetic model candidates.",
+        "Flagging unrecorded sensor channels rather than imputing zero.",
+        "Distinguishing correlated batch sweeps from independent replicates."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Review course scope boundaries.",
+        "solution": "Mathematical identifiability never establishes clinical dosing, clinical trials, or regulatory approval.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}
