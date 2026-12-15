@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "biomedical-engineering-design",
+  "cards": [
+    {
+      "id": "biomedical-engineering-design-1-card-1",
+      "lesson_id": "biomedical-engineering-design-1",
+      "front": "Sensitivity Jacobian S_ij",
+      "back": "S_ij = dy_i / dx_j maps parameter perturbations dx_j to output variations; diagonal S is uncoupled, triangular is decoupled, dense is coupled.",
+      "objective_ids": [
+        "biomedical-engineering-design-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-1-card-2",
+      "lesson_id": "biomedical-engineering-design-1",
+      "front": "Worst-case vs. RSS budget",
+      "back": "Worst-case sums |S_j|*dx_j linearly; RSS = sqrt(sum((S_j*dx_j)^2)) applies to independent zero-mean uncertainties.",
+      "objective_ids": [
+        "biomedical-engineering-design-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-1-card-3",
+      "lesson_id": "biomedical-engineering-design-1",
+      "front": "Combined design margin Z",
+      "back": "Z_margin = (USL - mu) / sqrt(sigma_proc^2 + sigma_meas^2) combines part and gage spread in quadrature.",
+      "objective_ids": [
+        "biomedical-engineering-design-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-1-card-4",
+      "lesson_id": "biomedical-engineering-design-1",
+      "front": "V-model traceability",
+      "back": "Pairs each decomposed functional requirement with an explicit verification test and acceptance margin.",
+      "objective_ids": [
+        "biomedical-engineering-design-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-2-card-1",
+      "lesson_id": "biomedical-engineering-design-2",
+      "front": "Exact constraint C = 6 - DOF",
+      "back": "Six independent non-degenerate contact normals lock all 6 rigid-body DOF without geometric overconstraint.",
+      "objective_ids": [
+        "biomedical-engineering-design-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-2-card-2",
+      "lesson_id": "biomedical-engineering-design-2",
+      "front": "Maxwell 3-vee contact force",
+      "back": "For 45-degree vee grooves under centered preload P_pre, Fn = P_pre / (3 * sqrt(2)) at each of the 6 contacts.",
+      "objective_ids": [
+        "biomedical-engineering-design-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-2-card-3",
+      "lesson_id": "biomedical-engineering-design-2",
+      "front": "Hertzian peak stress",
+      "back": "sigma_max = (1/pi) * (6*Fn*E*^2 / R_eff^2)^(1/3), where 1/E* = (1-nu1^2)/E1 + (1-nu2^2)/E2.",
+      "objective_ids": [
+        "biomedical-engineering-design-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-2-card-4",
+      "lesson_id": "biomedical-engineering-design-2",
+      "front": "Lead-screw & flexure sizing",
+      "back": "T_req = F_ax*p/(2*pi*eta) + J_tot*alpha; parallel-blade flexure stiffness k_flex = N_b*E*b*t^3 / L^3.",
+      "objective_ids": [
+        "biomedical-engineering-design-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-3-card-1",
+      "lesson_id": "biomedical-engineering-design-3",
+      "front": "Krogh-Erlang PDE",
+      "back": "(D/r) * d/dr(r * dC/dr) = Q0 with C(Rc) = C0 and zero-flux outer boundary dC/dr|_{Rt} = 0.",
+      "objective_ids": [
+        "biomedical-engineering-design-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-3-card-2",
+      "lesson_id": "biomedical-engineering-design-3",
+      "front": "Krogh outer drop",
+      "back": "C0 - C(Rt) = (Q0*Rt^2 / (4D)) * [2*ln(Rt/Rc) - 1 + (Rc/Rt)^2], scaling strongly with Rt^2.",
+      "objective_ids": [
+        "biomedical-engineering-design-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-3-card-3",
+      "lesson_id": "biomedical-engineering-design-3",
+      "front": "Capillary wall flux",
+      "back": "J(Rc) = Q0 * (Rt^2 - Rc^2) / (2*Rc) matches total cylindrical tissue consumption per unit capillary area.",
+      "objective_ids": [
+        "biomedical-engineering-design-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-3-card-4",
+      "lesson_id": "biomedical-engineering-design-3",
+      "front": "Krogh Damkohler number",
+      "back": "Da = Q0 * Rt^2 / (D * C0) compares metabolic consumption demand against radial diffusive supply.",
+      "objective_ids": [
+        "biomedical-engineering-design-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-4-card-1",
+      "lesson_id": "biomedical-engineering-design-4",
+      "front": "Countercurrent NT & Cr",
+      "back": "NT = KoA / Qb and flow-capacity ratio Cr = Qb / Qd govern diffusive membrane extraction.",
+      "objective_ids": [
+        "biomedical-engineering-design-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-4-card-2",
+      "lesson_id": "biomedical-engineering-design-4",
+      "front": "Countercurrent effectiveness",
+      "back": "eps = (1 - exp(-NT*(1-Cr))) / (1 - Cr*exp(-NT*(1-Cr))), reducing to NT/(1 + NT) at Cr = 1.",
+      "objective_ids": [
+        "biomedical-engineering-design-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-4-card-3",
+      "lesson_id": "biomedical-engineering-design-4",
+      "front": "Hollow-fiber Poiseuille drop",
+      "back": "dP = 8*mu*L*Qb / (Nf*pi*ri^4); halving lumen radius ri increases pressure drop by 16x.",
+      "objective_ids": [
+        "biomedical-engineering-design-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-4-card-4",
+      "lesson_id": "biomedical-engineering-design-4",
+      "front": "Wall shear & sieving",
+      "back": "Wall shear rate gamma_dot_w = 4*Qb / (Nf*pi*ri^3); sieving coefficient Sc = C_filtrate / C_plasma.",
+      "objective_ids": [
+        "biomedical-engineering-design-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-5-card-1",
+      "lesson_id": "biomedical-engineering-design-5",
+      "front": "Fatigue notch factor Kf",
+      "back": "Kf = 1 + q*(Kt - 1) blends theoretical stress concentration Kt with material notch sensitivity q.",
+      "objective_ids": [
+        "biomedical-engineering-design-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-5-card-2",
+      "lesson_id": "biomedical-engineering-design-5",
+      "front": "Modified Goodman factor",
+      "back": "1/nf = Kf*sigma_a/sigma_e + sigma_m/sigma_u; pair with static yield check against sigma_y.",
+      "objective_ids": [
+        "biomedical-engineering-design-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-5-card-3",
+      "lesson_id": "biomedical-engineering-design-5",
+      "front": "Basquin stress-life law",
+      "back": "sigma_eq = sigma_f' * (2*Nf)^b, where sigma_eq = Kf*sigma_a / (1 - sigma_m/sigma_u).",
+      "objective_ids": [
+        "biomedical-engineering-design-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-5-card-4",
+      "lesson_id": "biomedical-engineering-design-5",
+      "front": "Palmgren-Miner damage",
+      "back": "D = sum(n_i / N_i) <= D_crit sums fractional cycle consumption across variable-amplitude blocks.",
+      "objective_ids": [
+        "biomedical-engineering-design-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-6-card-1",
+      "lesson_id": "biomedical-engineering-design-6",
+      "front": "Thermal lethality F0",
+      "back": "F0 = integral(10^((T(t) - 121.1)/z) dt) gives equivalent minutes at 121.1 C reference.",
+      "objective_ids": [
+        "biomedical-engineering-design-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-6-card-2",
+      "lesson_id": "biomedical-engineering-design-6",
+      "front": "Polymer thermal margin",
+      "back": "Process temperature must preserve Tg - T_proc > 0 to avoid rubbery distortion and tolerance collapse.",
+      "objective_ids": [
+        "biomedical-engineering-design-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-6-card-3",
+      "lesson_id": "biomedical-engineering-design-6",
+      "front": "Arrhenius Q10 aging",
+      "back": "AAF = Q10^((T_accel - T_amb)/10), valid only when T_accel remains safely below Tg.",
+      "objective_ids": [
+        "biomedical-engineering-design-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-6-card-4",
+      "lesson_id": "biomedical-engineering-design-6",
+      "front": "Gamma chain scission",
+      "back": "1/Mn(D) = 1/Mn,0 + ks*D reduces number-average molecular weight linearly in reciprocal space.",
+      "objective_ids": [
+        "biomedical-engineering-design-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-7-card-1",
+      "lesson_id": "biomedical-engineering-design-7",
+      "front": "Capacitive barrier leakage",
+      "back": "I_leak = 2*pi*f_mains*V_mains*C_iso scales linearly with mains voltage, frequency, and C_iso.",
+      "objective_ids": [
+        "biomedical-engineering-design-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-7-card-2",
+      "lesson_id": "biomedical-engineering-design-7",
+      "front": "Bridge-degraded CMRR",
+      "back": "1/CMRR_eff = 1/CMRR_amp + dZe / Zin,cm; electrode mismatch can cap CMRR far below op-amp specs.",
+      "objective_ids": [
+        "biomedical-engineering-design-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-7-card-3",
+      "lesson_id": "biomedical-engineering-design-7",
+      "front": "DRL active attenuation",
+      "back": "Driven-right-leg feedback suppresses common-mode voltage by factor 1 + G_DRL within loop bandwidth.",
+      "objective_ids": [
+        "biomedical-engineering-design-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-7-card-4",
+      "lesson_id": "biomedical-engineering-design-7",
+      "front": "Isolation scope boundary",
+      "back": "Analytical leakage budgets are instructional models and do not establish IEC 60601 certification.",
+      "objective_ids": [
+        "biomedical-engineering-design-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-8-card-1",
+      "lesson_id": "biomedical-engineering-design-8",
+      "front": "White noise PSD sum",
+      "back": "Sv = en^2 + 4*kB*T*Rs + (in*Rs)^2 adds uncorrelated voltage, Johnson, and current noise powers.",
+      "objective_ids": [
+        "biomedical-engineering-design-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-8-card-2",
+      "lesson_id": "biomedical-engineering-design-8",
+      "front": "1st-order noise bandwidth",
+      "back": "Bn = (pi/2)*f_-3dB integrates |H(f)|^2 across a single-pole roll-off; vn,rms = sqrt(Sv * Bn).",
+      "objective_ids": [
+        "biomedical-engineering-design-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-8-card-3",
+      "lesson_id": "biomedical-engineering-design-8",
+      "front": "ADC quantization floor",
+      "back": "Input-referred step Delta_in = V_FS / (G * 2^N) gives quantization RMS noise Delta_in / sqrt(12).",
+      "objective_ids": [
+        "biomedical-engineering-design-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-8-card-4",
+      "lesson_id": "biomedical-engineering-design-8",
+      "front": "Effective bits (ENOB)",
+      "back": "ENOB = (SINAD_dB - 1.76) / 6.02 converts dynamic SINAD into effective resolution bits.",
+      "objective_ids": [
+        "biomedical-engineering-design-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-9-card-1",
+      "lesson_id": "biomedical-engineering-design-9",
+      "front": "Specific Absorption Rate",
+      "back": "SAR = sigma * |E0|^2 / (2*rho) [W/kg] quantifies volumetric electromagnetic power per unit mass.",
+      "objective_ids": [
+        "biomedical-engineering-design-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-9-card-2",
+      "lesson_id": "biomedical-engineering-design-9",
+      "front": "Electromagnetic skin depth",
+      "back": "delta = 1 / sqrt(pi*f*mu_0*sigma) shrinks inversely with sqrt(f), concentrating heating near surfaces.",
+      "objective_ids": [
+        "biomedical-engineering-design-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-9-card-3",
+      "lesson_id": "biomedical-engineering-design-9",
+      "front": "Pennes steady-state rise",
+      "back": "dT_ss = rho * SAR / Wb and perfusion length lambda_b = sqrt(k_t / Wb) bound conceptual heating.",
+      "objective_ids": [
+        "biomedical-engineering-design-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-9-card-4",
+      "lesson_id": "biomedical-engineering-design-9",
+      "front": "Arrhenius damage integral",
+      "back": "Omega(t) = integral(A * exp(-Ea / (R*T(tau))) dtau) provides conceptual non-clinical thermal bounds.",
+      "objective_ids": [
+        "biomedical-engineering-design-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-10-card-1",
+      "lesson_id": "biomedical-engineering-design-10",
+      "front": "Series & parallel reliability",
+      "back": "R_series = prod(R_i) (hazards sum); active parallel R_parallel = 1 - prod(1 - R_i).",
+      "objective_ids": [
+        "biomedical-engineering-design-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-10-card-2",
+      "lesson_id": "biomedical-engineering-design-10",
+      "front": "k-out-of-n voting",
+      "back": "R_k/n = sum_{j=k}^n C(n,j) * R^j * (1-R)^(n-j) for n independent identical channels.",
+      "objective_ids": [
+        "biomedical-engineering-design-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-10-card-3",
+      "lesson_id": "biomedical-engineering-design-10",
+      "front": "Fault Tree minimal cut sets",
+      "back": "Exact union of two independent cut sets: P(C1 U C2) = P(C1) + P(C2) - P(C1)*P(C2).",
+      "objective_ids": [
+        "biomedical-engineering-design-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-10-card-4",
+      "lesson_id": "biomedical-engineering-design-10",
+      "front": "Quantitative FMEA limits",
+      "back": "Multiplying ordinal S*O*D into RPN can mask catastrophic low-occurrence hazards unless gated separately.",
+      "objective_ids": [
+        "biomedical-engineering-design-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-11-card-1",
+      "lesson_id": "biomedical-engineering-design-11",
+      "front": "Normal tolerance interval",
+      "back": "xbar +/- k_(n,p,1-alpha)*s bounds proportion p of individual parts at confidence 1 - alpha.",
+      "objective_ids": [
+        "biomedical-engineering-design-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-11-card-2",
+      "lesson_id": "biomedical-engineering-design-11",
+      "front": "Process capability Cp & Cpk",
+      "back": "Cp = (USL - LSL)/(6*sigma); Cpk = min((USL - mu)/(3*sigma), (mu - LSL)/(3*sigma)) <= Cp.",
+      "objective_ids": [
+        "biomedical-engineering-design-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-11-card-3",
+      "lesson_id": "biomedical-engineering-design-11",
+      "front": "ANOVA Gage R&R %GRR",
+      "back": "%GRR = 100 * sqrt(sigma_repeat^2 + sigma_reprod^2) / sigma_total; target <= 10%.",
+      "objective_ids": [
+        "biomedical-engineering-design-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-11-card-4",
+      "lesson_id": "biomedical-engineering-design-11",
+      "front": "Distinct categories (ndc)",
+      "back": "ndc = floor(1.41 * sigma_part / sigma_GRR); target ndc >= 5 for adequate discrimination.",
+      "objective_ids": [
+        "biomedical-engineering-design-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-12-card-1",
+      "lesson_id": "biomedical-engineering-design-12",
+      "front": "Worst-case vs. RSS stack",
+      "back": "g_min,WC = mu_g - sum(t_i); g_min,RSS = mu_g - sqrt(sum(t_i^2)) assumes independent centered parts.",
+      "objective_ids": [
+        "biomedical-engineering-design-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-12-card-2",
+      "lesson_id": "biomedical-engineering-design-12",
+      "front": "Bender shift allowance",
+      "back": "Adding a 1.5*sigma mean-shift factor guards RSS assembly stacks against tool wear and lot drift.",
+      "objective_ids": [
+        "biomedical-engineering-design-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-12-card-3",
+      "lesson_id": "biomedical-engineering-design-12",
+      "front": "Zero-failure sample size",
+      "back": "n = ceil(ln(1 - C) / ln(R)) sizes binomial verification samples for reliability R at confidence C.",
+      "objective_ids": [
+        "biomedical-engineering-design-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-12-card-4",
+      "lesson_id": "biomedical-engineering-design-12",
+      "front": "Verification vs. validation",
+      "back": "Verification checks quantitative specs ('built right'); validation checks operational needs ('right tool').",
+      "objective_ids": [
+        "biomedical-engineering-design-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-13-card-1",
+      "lesson_id": "biomedical-engineering-design-13",
+      "front": "Trace reconciliation rule",
+      "back": "Recompute I_leak, CMRR_eff, %GRR, and dT_ss independently before accepting telemetry flags.",
+      "objective_ids": [
+        "biomedical-engineering-design-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-13-card-2",
+      "lesson_id": "biomedical-engineering-design-13",
+      "front": "BM04 bridge mismatch",
+      "back": "Reporting datasheet CMRR_amp = 100 dB while ignoring dZe/Zin,cm hides 40+ dB common-mode degradation.",
+      "objective_ids": [
+        "biomedical-engineering-design-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-13-card-3",
+      "lesson_id": "biomedical-engineering-design-13",
+      "front": "Missing channel hygiene",
+      "back": "Leave blank unrecorded BM05 thermal cells flagged as unrecorded rather than substituting 0.0 K.",
+      "objective_ids": [
+        "biomedical-engineering-design-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-13-card-4",
+      "lesson_id": "biomedical-engineering-design-13",
+      "front": "Correlated sweep provenance",
+      "back": "Parametric sweeps sharing fixed hardware parameters are correlated runs, not independent random replicates.",
+      "objective_ids": [
+        "biomedical-engineering-design-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-14-card-1",
+      "lesson_id": "biomedical-engineering-design-14",
+      "front": "Coupled instrument screening",
+      "back": "Simultaneously check I_leak <= 10 uA, vn,rms <= 1.0 uV, dT_ss <= 1.5 K, nf >= 1.5, and %GRR <= 10%.",
+      "objective_ids": [
+        "biomedical-engineering-design-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-14-card-2",
+      "lesson_id": "biomedical-engineering-design-14",
+      "front": "Decoupled sensitivity levers",
+      "back": "Adjusting RF duty cycle (SAR) tunes dT_ss without degrading AFE noise or mains leakage.",
+      "objective_ids": [
+        "biomedical-engineering-design-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-14-card-3",
+      "lesson_id": "biomedical-engineering-design-14",
+      "front": "Bandwidth-noise trade-off",
+      "back": "Tripling AFE f_-3dB increases white RMS noise by sqrt(3) while leaving thermal SAR unchanged.",
+      "objective_ids": [
+        "biomedical-engineering-design-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-14-card-4",
+      "lesson_id": "biomedical-engineering-design-14",
+      "front": "Bottleneck feasibility rule",
+      "back": "Excess margin in four subsystems never compensates for a single-channel violation.",
+      "objective_ids": [
+        "biomedical-engineering-design-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-project-guide-card-1",
+      "lesson_id": "biomedical-engineering-design-project-guide",
+      "front": "Rehearsal before candidates",
+      "back": "Validate calculation pipelines on R_BIO_1 (passes all 5) and R_BIO_2 (fails all 5) before P_B1..P_B4.",
+      "objective_ids": [
+        "biomedical-engineering-design-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-project-guide-card-2",
+      "lesson_id": "biomedical-engineering-design-project-guide",
+      "front": "Single-channel failure P_B2",
+      "back": "P_B2 clears electrical, fatigue, and metrology bounds but fails conceptual thermal rise (1.867 K > 1.50 K).",
+      "objective_ids": [
+        "biomedical-engineering-design-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-project-guide-card-3",
+      "lesson_id": "biomedical-engineering-design-project-guide",
+      "front": "Model idealization audit",
+      "back": "Flag capacitive-only leakage, white-only noise, infinite-medium Pennes, and smooth Goodman limits.",
+      "objective_ids": [
+        "biomedical-engineering-design-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-project-guide-card-4",
+      "lesson_id": "biomedical-engineering-design-project-guide",
+      "front": "Strict non-clinical boundary",
+      "back": "Algebraic project screening confers zero clinical, FDA/EMA regulatory, commercial, or dosing standing.",
+      "objective_ids": [
+        "biomedical-engineering-design-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-15-card-1",
+      "lesson_id": "biomedical-engineering-design-15",
+      "front": "End-to-end design chain",
+      "back": "Links transport sizing (Cl), isolation/CMRR, AFE noise, fatigue nf, and capability Cpk in one ledger.",
+      "objective_ids": [
+        "biomedical-engineering-design-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-15-card-2",
+      "lesson_id": "biomedical-engineering-design-15",
+      "front": "Zero-capacitance & Zin limits",
+      "back": "C_iso -> 0 eliminates capacitive leakage; Zin,cm -> infinity restores CMRR_eff -> CMRR_amp.",
+      "objective_ids": [
+        "biomedical-engineering-design-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-15-card-3",
+      "lesson_id": "biomedical-engineering-design-15",
+      "front": "Infinite perfusion & Cr=1 limits",
+      "back": "Wb -> infinity drives dT_ss -> 0; Cr = 1 smooths countercurrent effectiveness to NT/(1 + NT).",
+      "objective_ids": [
+        "biomedical-engineering-design-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-15-card-4",
+      "lesson_id": "biomedical-engineering-design-15",
+      "front": "Nonlinear corner sensitivity",
+      "back": "Simultaneous multi-parameter tolerances amplify nonlinear ratios more strongly than 1-at-a-time sweeps.",
+      "objective_ids": [
+        "biomedical-engineering-design-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-16-card-1",
+      "lesson_id": "biomedical-engineering-design-16",
+      "front": "CMRR_amp vs. Zin,cm degeneracy",
+      "back": "Sweeping known external resistor mismatches dZe breaks single-point CMRR_eff confounding.",
+      "objective_ids": [
+        "biomedical-engineering-design-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-16-card-2",
+      "lesson_id": "biomedical-engineering-design-16",
+      "front": "C_iso vs. R_iso separation",
+      "back": "Testing leakage across two frequencies (e.g., 60 Hz vs. 400 Hz or DC) separates capacitive from Ohmic leakage.",
+      "objective_ids": [
+        "biomedical-engineering-design-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-16-card-3",
+      "lesson_id": "biomedical-engineering-design-16",
+      "front": "Repeatability vs. reproducibility",
+      "back": "Crossed multi-operator ANOVA separates gage hardware noise from inconsistent operator fixturing.",
+      "objective_ids": [
+        "biomedical-engineering-design-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biomedical-engineering-design-16-card-4",
+      "lesson_id": "biomedical-engineering-design-16",
+      "front": "Krogh Q0 vs. D identifiability",
+      "back": "Measuring capillary wall flux J(Rc) alongside dC_drop resolves uptake Q0 independently of D.",
+      "objective_ids": [
+        "biomedical-engineering-design-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}
