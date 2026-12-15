@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "medicinal-chemistry",
+  "cases": [
+    {
+      "id": "medicinal-chemistry:case",
+      "prompt": "A synthetic kinase assay at [E]_T = 40.0 nM and [S] = K_m = 20.0 uM measures IC50 = 25.0 nM, and a single-concentration microsomal depletion run at C_prot = 0.50 mg/mL yields t_1/2 = 30.0 min. Explain why neither single-condition readout uniquely identifies (K_i^app, [E]_T depletion, competitive vs. uncompetitive mode) or (CL_int,u, f_u,inc), and propose orthogonal perturbations that break these degeneracies without making clinical, regulatory, synthesis, or dosing claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "medicinal-chemistry-16-objective-1",
+        "medicinal-chemistry-16-objective-2",
+        "medicinal-chemistry-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "medicinal-chemistry-case-criterion-1",
+          "criterion": "Explains that IC50 = K_i^app + [E]_T/2 confounds tight-binding K_i^app with [E]_T/2 at fixed [E]_T and requires diluting [E]_T tenfold to separate tight binders from classical inhibitors.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "medicinal-chemistry-case-criterion-2",
+          "criterion": "Explains that varying [S]/K_m separates competitive from uncompetitive binding while varying C_prot (or equilibrium dialysis f_u,inc) separates true CYP turnover from nonspecific lipid binding.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "medicinal-chemistry-case-criterion-3",
+          "criterion": "Keeps conclusions bounded to synthetic biochemical model identifiability without clinical trials, FDA/EMA regulatory submissions, wet-lab synthesis recipes, or human dosing claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "medicinal-chemistry:project-m1-efficiency",
+      "prompt": "Ligand MPO audit project milestone 1 (suggested week 13). Compute pK_i and Ligand Efficiency LE = 1.36426 * pK_i / N_HA at 298.15 K for candidates P_M1, P_M2, P_M3, and P_M4 in assessment-specs/ligand-mpo-candidates.csv and verify LE >= 0.320 (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "medicinal-chemistry-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I converted K_i in nM to pK_i = -log10(K_i * 1e-9) and computed LE independently for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I confirmed P_M1 (0.409), P_M2 (0.368), and P_M4 (0.436) meet LE >= 0.320 while flagging P_M3 (0.227) as below threshold.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted that LE treats all heavy atoms identically and assumes equilibrium non-depleted K_i.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "medicinal-chemistry:project-m2-lle",
+      "prompt": "Ligand MPO audit project milestone 2 (suggested week 13). Compute Lipophilic Ligand Efficiency LLE = pK_i - log D_7.4 for P_M1..P_M4 and evaluate against the synthetic threshold LLE >= 3.50 (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "medicinal-chemistry-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I computed LLE = pK_i - log D_7.4 accurately for P_M1 (5.60), P_M2 (5.02), P_M3 (1.86), and P_M4 (6.00).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I flagged P_M3 as failing LLE >= 3.50 due to excess lipophilicity (log D_7.4 = 4.80) paired with weak potency.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted that single-pH log D_7.4 does not capture microspecies ionization shifts across compartments.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "medicinal-chemistry:project-m3-clearance",
+      "prompt": "Ligand MPO audit project milestone 3 (suggested week 13). Compute unbound microsomal intrinsic clearance CL_int,u = (1000*ln 2)/(t_1/2 * C_prot * f_u,inc) for P_M1..P_M4 and evaluate margin below 40.0 uL/(min*mg) (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "medicinal-chemistry-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I preserved unit consistency (1000 uL/mL) and f_u,inc normalization when computing CL_int,u for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I verified P_M1 (25.09), P_M2 (36.01), and P_M4 (25.67) satisfy CL_int,u <= 40.0 while P_M3 (330.1) fails severely.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that NADPH-microsomal CL_int,u omits Phase II UGT conjugation and non-CYP clearance pathways.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "medicinal-chemistry:project-m4-permeability-herg",
+      "prompt": "Ligand MPO audit project milestone 4 (suggested week 14). Compute Caco-2 efflux ratio ER = P_app,B->A / P_app,A->B and hERG selectivity S_hERG = K_i,hERG / K_i for P_M1..P_M4, apply all five thresholds jointly, and name every passing candidate and rejection reason (Project Task 4).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "medicinal-chemistry-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed ER and S_hERG accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_M1 and P_M4 as passing all five checks, P_M2 as failing only efflux ratio (ER = 4.20 > 2.50), and P_M3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation pipeline on the separate rehearsal CSV (R_LIG_1, R_LIG_2) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "medicinal-chemistry:project-m5-limits-scope",
+      "prompt": "Ligand MPO audit project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five MPO equations, propose an orthogonal structural or analytical check (including fixing P_M2's efflux without synthetic recipes), and separate early-discovery screening from clinical or regulatory claims (Project Tasks 5-7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "medicinal-chemistry-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified model idealizations (e.g., non-depleted K_i, Phase I-only CL_int,u, single-pH log D_7.4, static K_i,hERG).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed orthogonal levers (e.g., capping an exposed HBD for P_M2's efflux, varying C_prot for f_u,inc) without writing wet-lab synthesis procedures.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic MPO screening from clinical, regulatory, manufacturing, and dosing claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}
