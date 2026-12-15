@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "numerical-methods",
+  "cases": [
+    {
+      "id": "numerical-methods:case",
+      "prompt": "A synthetic 1D advection-diffusion solver reports a single scalar L2 error E = 1.60e-3 at spatial step h = 0.040 and CG residual tolerance eps_alg = 1.0e-4. Explain why neither a single-grid error norm nor a small backward linear residual uniquely identifies spatial convergence order or forward solution error, and propose two orthogonal verification probes (MMS refinement and tolerance tightening) without making software-certification or regulatory claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "numerical-methods-16-objective-1",
+        "numerical-methods-16-objective-2",
+        "numerical-methods-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "numerical-methods-case-criterion-1",
+          "criterion": "Explains that E(h) = C * h^p admits arbitrary (C, p) pairs at a single grid size h and requires structured h -> h/2 refinement to measure empirical order p_emp.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "numerical-methods-case-criterion-2",
+          "criterion": "Distinguishes backward linear residual ||Ax - b|| <= eps_alg from forward error bounded by kappa(A) * eps_alg, proposing tightening eps_alg by 100x before measuring spatial order.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "numerical-methods-case-criterion-3",
+          "criterion": "Keeps conclusions bounded to synthetic mathematical model verification without safety-critical certification, clinical-dosing, or regulatory compliance claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "numerical-methods:project-m1-peclet-cfl",
+      "prompt": "Coupled PDE & iterative solver project milestone 1 (suggested week 13). Compute grid spacing dx = L/N, cell Peclet number Pe_h = u*dx/alpha, and FTCS parabolic Fourier number Fo = alpha*dt/dx^2 for candidates P_NM1..P_NM4 in assessment-specs/pde-solver-candidates.csv and check Pe_h <= 2.00 and Fo <= 0.500 (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "numerical-methods-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I calculated dx, Pe_h, and Fo independently for P_NM1, P_NM2, P_NM3, and P_NM4 without reusing rehearsal numbers.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I flagged P_NM2 (Fo = 0.640 > 0.500) and P_NM3 (Pe_h = 4.00 > 2.00 and Fo = 0.640 > 0.500) as violating explicit stability or Peclet bounds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted that constant scalar diffusivity and 1D periodic Von Neumann assumptions idealize boundary reflections.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "numerical-methods:project-m2-cg-bound",
+      "prompt": "Coupled PDE & iterative solver project milestone 2 (suggested week 13). Compute the Conjugate Gradient Chebyshev energy-norm contraction bound rho_CG = 2 * ((sqrt(kappa) - 1)/(sqrt(kappa) + 1))^k_CG for P_NM1..P_NM4 and verify against the 1.00e-4 contraction threshold (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "numerical-methods-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I computed the contraction factor (sqrt(kappa) - 1)/(sqrt(kappa) + 1) raised to k_CG and multiplied by 2 accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I verified that P_NM1, P_NM2, and P_NM4 satisfy rho_CG <= 1.00e-4 while P_NM3 exceeds it (2.214e-2).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted that the Chebyshev bound assumes exact arithmetic SPD Krylov orthogonality without spectral clustering.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "numerical-methods:project-m3-error-flops",
+      "prompt": "Coupled PDE & iterative solver project milestone 3 (suggested week 13). Compute spatial discretization error proxy E_disc = C_err * dx^2 and total FLOP budget W_tot = N_t * W_step for P_NM1..P_NM4 and evaluate margins below 2.50e-3 and 5.00e9 FLOPs (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "numerical-methods-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed E_disc = C_err * dx^2 and W_tot = N_t * W_step accurately across all four configurations.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified P_NM3 as violating both E_disc (5.00e-3 > 2.50e-3) and W_tot (6.40e9 > 5.00e9), while P_NM1, P_NM2, and P_NM4 satisfy both bounds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that algebraic FLOP counts omit memory-bandwidth limits and cache-hierarchy latencies.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "numerical-methods:project-m4-joint-screen",
+      "prompt": "Coupled PDE & iterative solver project milestone 4 (suggested week 14). Apply all five thresholds jointly to P_NM1..P_NM4, name every passing candidate and every rejection reason, and evaluate how halving dx alters Fo and kappa (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "numerical-methods-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I identified P_NM1 and P_NM4 as passing all five checks, P_NM2 as failing only Fo (0.640 > 0.500), and P_NM3 as failing all five checks.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I verified that halving dx reduces E_disc by 4x and Pe_h by 2x, yet increases Fo by 4x at fixed dt and increases Poisson kappa by 4x.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation pipeline on the separate rehearsal CSV (R_SOLVER_1, R_SOLVER_2) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "numerical-methods:project-m5-limits-scope",
+      "prompt": "Coupled PDE & iterative solver project milestone 5 (suggested week 14). State at least two simplifying assumptions across the five screening equations, propose an orthogonal verification probe (such as MMS or tolerance tightening), and separate algebraic configuration screening from certified software qualification or clinical/regulatory claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "numerical-methods-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (scalar diffusivity, decoupled O(dx^2) error proxy, worst-case CG Chebyshev bound, zero roundoff floor).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed orthogonal verification probes (MMS refinement, solver tolerance tightening, binary32 vs binary64 conditioning comparison).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from DO-178C/IEC 62304 software certification, FDA/EMA regulatory approvals, or clinical-dosing claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

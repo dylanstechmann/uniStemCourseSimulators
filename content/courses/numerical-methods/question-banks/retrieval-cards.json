@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "numerical-methods",
+  "cards": [
+    {
+      "id": "numerical-methods-1-card-1",
+      "lesson_id": "numerical-methods-1",
+      "front": "IEEE-754 binary64 unit roundoff & ULP",
+      "back": "Machine epsilon eps_mach = 2^-52 ~ 2.22e-16; unit roundoff u = 2^-53; near x in [2^E, 2^(E+1)), ulp(x) = 2^(E-52).",
+      "objective_ids": [
+        "numerical-methods-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-1-card-2",
+      "lesson_id": "numerical-methods-1",
+      "front": "Forward error, backward error & conditioning",
+      "back": "Relative forward error <= kappa(f, x) * relative backward error, where kappa(f, x) = |x f'(x) / f(x)|.",
+      "objective_ids": [
+        "numerical-methods-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-1-card-3",
+      "lesson_id": "numerical-methods-1",
+      "front": "Subtractive cancellation bound",
+      "back": "Subtracting nearly equal noisy numbers amplifies prior roundoff by (|a| + |b|) / |a - b|.",
+      "objective_ids": [
+        "numerical-methods-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-1-card-4",
+      "lesson_id": "numerical-methods-1",
+      "front": "Stable algebraic remedies",
+      "back": "Rationalize sqrt(x+d)-sqrt(x), use Vieta x_2 = c/(a*x_1) for quadratics, and call expm1/log1p near zero.",
+      "objective_ids": [
+        "numerical-methods-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-2-card-1",
+      "lesson_id": "numerical-methods-2",
+      "front": "Bisection bracket error bound",
+      "back": "After n halvings of [a_0, b_0], width shrinks to (b_0 - a_0)/2^n; guaranteeing width <= tol takes ceil(log2((b_0-a_0)/tol)) steps.",
+      "objective_ids": [
+        "numerical-methods-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-2-card-2",
+      "lesson_id": "numerical-methods-2",
+      "front": "Banach contraction mapping",
+      "back": "g([a, b]) subseteq [a, b] and Lipschitz L < 1 guarantee unique fixed point r with |x_k - r| <= (L^k/(1-L))|x_1 - x_0|.",
+      "objective_ids": [
+        "numerical-methods-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-2-card-3",
+      "lesson_id": "numerical-methods-2",
+      "front": "Multiple-root conditioning floor",
+      "back": "A root of multiplicity m with residual noise delta limits identifiable root accuracy to (m! |delta| / |f^(m)(r)|)^(1/m).",
+      "objective_ids": [
+        "numerical-methods-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-2-card-4",
+      "lesson_id": "numerical-methods-2",
+      "front": "Aitken Delta^2 extrapolation",
+      "back": "x_hat_k = x_k - (x_{k+1}-x_k)^2 / (x_{k+2} - 2x_{k+1} + x_k); Steffensen restarts fixed-point maps with x_hat_k.",
+      "objective_ids": [
+        "numerical-methods-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-3-card-1",
+      "lesson_id": "numerical-methods-3",
+      "front": "Newton-Raphson quadratic error law",
+      "back": "For simple root f'(r) != 0, e_{k+1} ~ (f''(r)/(2f'(r))) e_k^2, doubling correct digits near r.",
+      "objective_ids": [
+        "numerical-methods-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-3-card-2",
+      "lesson_id": "numerical-methods-3",
+      "front": "Secant order & efficiency index",
+      "back": "x_{k+1} = x_k - f_k (x_k - x_{k-1})/(f_k - f_{k-1}) converges with golden ratio order phi ~ 1.618 and 1 eval/step.",
+      "objective_ids": [
+        "numerical-methods-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-3-card-3",
+      "lesson_id": "numerical-methods-3",
+      "front": "Multiple-root Newton slowdown",
+      "back": "At multiplicity m >= 2, unmodified Newton slows to linear factor (m - 1)/m; modified Newton scales step by m.",
+      "objective_ids": [
+        "numerical-methods-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-3-card-4",
+      "lesson_id": "numerical-methods-3",
+      "front": "Schroder transformation for multiple roots",
+      "back": "Applying Newton to u(x) = f(x)/f'(x) turns any multiple root of f into a simple root of u, restoring quadratic speed.",
+      "objective_ids": [
+        "numerical-methods-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-4-card-1",
+      "lesson_id": "numerical-methods-4",
+      "front": "Dense LU vs Cholesky FLOP counts",
+      "back": "Dense LU costs ~(2/3)n^3 FLOPs; symmetric positive definite Cholesky A = L L^T costs ~(1/3)n^3 without pivoting.",
+      "objective_ids": [
+        "numerical-methods-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-4-card-2",
+      "lesson_id": "numerical-methods-4",
+      "front": "Partial pivoting & growth factor",
+      "back": "PA = LU keeps multipliers |l_ik| <= 1; backward error scales with Wilkinson growth factor rho_n = max|U_ij|/max|A_ij|.",
+      "objective_ids": [
+        "numerical-methods-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-4-card-3",
+      "lesson_id": "numerical-methods-4",
+      "front": "Cholesky existence criterion",
+      "back": "A symmetric matrix admits A = L L^T with positive diagonal entries l_jj > 0 iff A is strictly positive definite.",
+      "objective_ids": [
+        "numerical-methods-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-4-card-4",
+      "lesson_id": "numerical-methods-4",
+      "front": "Tridiagonal Thomas algorithm",
+      "back": "Banded elimination without fill-in solves diagonally dominant tridiagonal systems in O(n) FLOPs and O(n) storage.",
+      "objective_ids": [
+        "numerical-methods-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-5-card-1",
+      "lesson_id": "numerical-methods-5",
+      "front": "Normal equations conditioning squaring",
+      "back": "Forming A^T A squares the condition number: kappa_2(A^T A) = kappa_2(A)^2, losing double digits if kappa(A) >= 10^8.",
+      "objective_ids": [
+        "numerical-methods-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-5-card-2",
+      "lesson_id": "numerical-methods-5",
+      "front": "Householder QR orthogonality",
+      "back": "Reflectors H_k = I - 2vv^T/(v^T v) yield ||Q^T Q - I||_2 = O(u) independent of kappa(A), unlike CGS or MGS.",
+      "objective_ids": [
+        "numerical-methods-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-5-card-3",
+      "lesson_id": "numerical-methods-5",
+      "front": "SVD norm & condition number",
+      "back": "From A = U Sigma V^T, spectral norm ||A||_2 = sigma_1 and square condition number kappa_2(A) = sigma_1 / sigma_n.",
+      "objective_ids": [
+        "numerical-methods-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-5-card-4",
+      "lesson_id": "numerical-methods-5",
+      "front": "Eckart-Young rank-k error",
+      "back": "Truncated SVD A_k minimizes ||A - B|| over rank <= k matrices with ||A - A_k||_2 = sigma_{k+1} and Frobenius sqrt(sum_{i>k} sigma_i^2).",
+      "objective_ids": [
+        "numerical-methods-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-6-card-1",
+      "lesson_id": "numerical-methods-6",
+      "front": "Stationary splitting convergence",
+      "back": "x^(k+1) = M^-1 N x^(k) + M^-1 b converges for every x^(0) iff spectral radius rho(M^-1 N) < 1.",
+      "objective_ids": [
+        "numerical-methods-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-6-card-2",
+      "lesson_id": "numerical-methods-6",
+      "front": "SOR stability & optimal omega",
+      "back": "Successive Over-Relaxation requires 0 < omega < 2; for consistently ordered SPD matrices, omega_opt = 2/(1 + sqrt(1 - rho_J^2)).",
+      "objective_ids": [
+        "numerical-methods-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-6-card-3",
+      "lesson_id": "numerical-methods-6",
+      "front": "Conjugate Gradient A-norm bound",
+      "back": "||e_k||_A <= 2 * ((sqrt(kappa) - 1)/(sqrt(kappa) + 1))^k ||e_0||_A, yielding O(sqrt(kappa)) step scaling.",
+      "objective_ids": [
+        "numerical-methods-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-6-card-4",
+      "lesson_id": "numerical-methods-6",
+      "front": "Rayleigh quotient & shifted inverse power",
+      "back": "Symmetric Rayleigh quotient mu(v) = (v^T A v)/(v^T v) achieves O(theta^2) error; shifted inverse iteration converges cubically.",
+      "objective_ids": [
+        "numerical-methods-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-7-card-1",
+      "lesson_id": "numerical-methods-7",
+      "front": "Newton divided-difference increment",
+      "back": "f[x_0..x_k] builds P_n(x) incrementally so adding a new node only appends one diagonal column.",
+      "objective_ids": [
+        "numerical-methods-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-7-card-2",
+      "lesson_id": "numerical-methods-7",
+      "front": "Cauchy interpolation remainder",
+      "back": "f(x) - P_n(x) = (f^(n+1)(xi)/(n+1)!) * prod_{i=0}^n (x - x_i) for f in C^(n+1).",
+      "objective_ids": [
+        "numerical-methods-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-7-card-3",
+      "lesson_id": "numerical-methods-7",
+      "front": "Runge phenomenon & Lebesgue constant",
+      "back": "Equispaced nodes have exponentially growing Lebesgue constant Lambda_n ~ 2^(n+1)/(e n ln n), amplifying oscillations near +/-1.",
+      "objective_ids": [
+        "numerical-methods-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-7-card-4",
+      "lesson_id": "numerical-methods-7",
+      "front": "Chebyshev minimax nodal bound",
+      "back": "Roots x_k = cos((2k+1)pi/(2n+2)) achieve minimax max_{[-1,1]} |prod(x - x_k)| = 2^(-n) and O(ln n) Lebesgue growth.",
+      "objective_ids": [
+        "numerical-methods-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-8-card-1",
+      "lesson_id": "numerical-methods-8",
+      "front": "Cubic spline continuity & DOF",
+      "back": "n cubic panels (4n parameters) minus 2n interpolation and 2(n-1) C^1/C^2 interior constraints leave 2 boundary conditions.",
+      "objective_ids": [
+        "numerical-methods-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-8-card-2",
+      "lesson_id": "numerical-methods-8",
+      "front": "Natural spline & Holladay theorem",
+      "back": "Setting M_0 = M_n = 0 uniquely minimizes bending energy int [g''(x)]^2 dx, though boundary accuracy drops to O(h^2) if f'' != 0.",
+      "objective_ids": [
+        "numerical-methods-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-8-card-3",
+      "lesson_id": "numerical-methods-8",
+      "front": "Tridiagonal moment conditioning",
+      "back": "Uniform-grid C^2 spline moment system has 4 on diagonal and 1 on off-diagonals, bounding kappa <= 3.",
+      "objective_ids": [
+        "numerical-methods-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-8-card-4",
+      "lesson_id": "numerical-methods-8",
+      "front": "Hall-Meyer clamped spline bound",
+      "back": "Clamped/not-a-knot uniform splines satisfy ||f - S||_inf <= (5/384) h^4 ||f^(4)||_inf for f in C^4.",
+      "objective_ids": [
+        "numerical-methods-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-9-card-1",
+      "lesson_id": "numerical-methods-9",
+      "front": "Finite-difference optimal step",
+      "back": "Balancing truncation and roundoff gives h_opt ~ eps_mach^(1/2) for forward differences and h_opt ~ eps_mach^(1/3) for central differences.",
+      "objective_ids": [
+        "numerical-methods-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-9-card-2",
+      "lesson_id": "numerical-methods-9",
+      "front": "Richardson extrapolation formula",
+      "back": "Eliminating leading O(h^p) error uses D_R = (2^p D(h/2) - D(h)) / (2^p - 1); p=2 gives (4D(h/2)-D(h))/3.",
+      "objective_ids": [
+        "numerical-methods-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-9-card-3",
+      "lesson_id": "numerical-methods-9",
+      "front": "Composite Trapezoid vs Simpson error",
+      "back": "Trapezoid global error scales as -(b-a)/12 * h^2 f''(xi); Simpson scales as -(b-a)/180 * h^4 f^(4)(xi).",
+      "objective_ids": [
+        "numerical-methods-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-9-card-4",
+      "lesson_id": "numerical-methods-9",
+      "front": "Gauss-Legendre exactness & weights",
+      "back": "n-point Gauss-Legendre uses Legendre roots with strictly positive weights summing to 2, exact for all polynomials up to degree 2n-1.",
+      "objective_ids": [
+        "numerical-methods-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-10-card-1",
+      "lesson_id": "numerical-methods-10",
+      "front": "Local vs global ODE error order",
+      "back": "O(h^(p+1)) local truncation error accumulated over (t_f - t_0)/h steps produces O(h^p) global convergence order.",
+      "objective_ids": [
+        "numerical-methods-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-10-card-2",
+      "lesson_id": "numerical-methods-10",
+      "front": "Butcher tableau consistency",
+      "back": "Row sums satisfy c_i = sum_j a_{ij} and weights satisfy sum_i b_i = 1.",
+      "objective_ids": [
+        "numerical-methods-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-10-card-3",
+      "lesson_id": "numerical-methods-10",
+      "front": "Embedded RK step-size update",
+      "back": "h_new = s_safe * h * (tol / err)^(1/(q+1)), where q is the lower order of the embedded pair.",
+      "objective_ids": [
+        "numerical-methods-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-10-card-4",
+      "lesson_id": "numerical-methods-10",
+      "front": "Explicit RK stability polynomial",
+      "back": "On y' = lambda y with z = h*lambda, s-stage order-p=s explicit RK has R(z) = sum_{k=0}^p z^k/k!, always bounded.",
+      "objective_ids": [
+        "numerical-methods-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-11-card-1",
+      "lesson_id": "numerical-methods-11",
+      "front": "Stiffness ratio & explicit limit",
+      "back": "S = max|Re(lambda)|/min|Re(lambda)| >> 1 forces explicit methods to take tiny stability-limited steps even after fast modes decay.",
+      "objective_ids": [
+        "numerical-methods-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-11-card-2",
+      "lesson_id": "numerical-methods-11",
+      "front": "A-stability vs L-stability",
+      "back": "A-stable means |R(z)| <= 1 on Re(z) <= 0; L-stable additionally requires lim_{Re(z)->-inf} |R(z)| = 0.",
+      "objective_ids": [
+        "numerical-methods-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-11-card-3",
+      "lesson_id": "numerical-methods-11",
+      "front": "Backward Euler vs Trapezoidal at stiffness",
+      "back": "R_BE(z) = 1/(1-z) -> 0 (L-stable); R_TR(z) = (1+z/2)/(1-z/2) -> -1 (A-stable, causes (-1)^n ringing).",
+      "objective_ids": [
+        "numerical-methods-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-11-card-4",
+      "lesson_id": "numerical-methods-11",
+      "front": "Dahlquist barrier & BDF limits",
+      "back": "No A-stable linear multistep method exceeds order 2 (BDF1, BDF2 are A/L-stable); BDFk for k >= 7 is zero-unstable.",
+      "objective_ids": [
+        "numerical-methods-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-12-card-1",
+      "lesson_id": "numerical-methods-12",
+      "front": "Multivariate Newton & Armijo line search",
+      "back": "Solve J(x_k) dx_k = -F(x_k) without inverting J; backtrack alpha_k until merit phi = 0.5 ||F||^2 decreases sufficiently.",
+      "objective_ids": [
+        "numerical-methods-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-12-card-2",
+      "lesson_id": "numerical-methods-12",
+      "front": "Steepest descent Kantorovich bound",
+      "back": "On SPD quadratics, exact line search contracts objective error by ((kappa - 1)/(kappa + 1))^2 per step.",
+      "objective_ids": [
+        "numerical-methods-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-12-card-3",
+      "lesson_id": "numerical-methods-12",
+      "front": "BFGS secant & curvature condition",
+      "back": "B_{k+1} s_k = y_k preserves B_{k+1} > 0 whenever y_k^T s_k > 0; L-BFGS stores last m pairs in O(mn) memory.",
+      "objective_ids": [
+        "numerical-methods-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-12-card-4",
+      "lesson_id": "numerical-methods-12",
+      "front": "Gauss-Newton & Levenberg-Marquardt",
+      "back": "Drops sum r_i nabla^2 r_i to solve (J_r^T J_r + lambda I) dx = -J_r^T r, stabilizing rank-deficient Jacobians.",
+      "objective_ids": [
+        "numerical-methods-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-13-card-1",
+      "lesson_id": "numerical-methods-13",
+      "front": "Empirical refinement order",
+      "back": "For step halving h -> h/2, empirical order is p_emp = ln(e_h / e_{h/2}) / ln 2.",
+      "objective_ids": [
+        "numerical-methods-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-13-card-2",
+      "lesson_id": "numerical-methods-13",
+      "front": "CG trace reconciliation",
+      "back": "Check logged CG contraction against 2*((sqrt(kappa)-1)/(sqrt(kappa)+1))^k; doubling sqrt(kappa) requires doubling k.",
+      "objective_ids": [
+        "numerical-methods-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-13-card-3",
+      "lesson_id": "numerical-methods-13",
+      "front": "Unrecorded CSV channel preservation",
+      "back": "Blank measured_be_amp in NM05 denotes an unrecorded channel ('stiff-channel-unrecorded')\u2014never substitute 0.0.",
+      "objective_ids": [
+        "numerical-methods-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-13-card-4",
+      "lesson_id": "numerical-methods-13",
+      "front": "Correlated sweep provenance",
+      "back": "Grid-sweep (NM01-NM03) and stiff-sweep (NM04-NM06) trace families are nested parameter sweeps, not independent samples.",
+      "objective_ids": [
+        "numerical-methods-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-14-card-1",
+      "lesson_id": "numerical-methods-14",
+      "front": "Unitary DFT & Parseval identity",
+      "back": "Normalized by 1/sqrt(N), DFT is unitary (kappa_2 = 1) and preserves energy: sum|u_j|^2 = (1/N) sum|u_hat_k|^2.",
+      "objective_ids": [
+        "numerical-methods-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-14-card-2",
+      "lesson_id": "numerical-methods-14",
+      "front": "Cooley-Tukey FFT butterfly cost",
+      "back": "Splitting even/odd indices reduces DFT complexity from O(N^2) to O(N log2 N).",
+      "objective_ids": [
+        "numerical-methods-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-14-card-3",
+      "lesson_id": "numerical-methods-14",
+      "front": "Nyquist frequency & aliasing fold",
+      "back": "f_Nyq = f_s / 2; frequencies above Nyquist alias to f_alias = min_{m in Z} |f - m f_s| inside [0, f_s/2].",
+      "objective_ids": [
+        "numerical-methods-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-14-card-4",
+      "lesson_id": "numerical-methods-14",
+      "front": "Spectral derivatives & Gibbs phenomenon",
+      "back": "Periodic derivative multiplies u_hat_k by (ik); smooth periodic data converge exponentially, while jumps cause ~9% Gibbs overshoot.",
+      "objective_ids": [
+        "numerical-methods-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-project-guide-card-1",
+      "lesson_id": "numerical-methods-project-guide",
+      "front": "Cell Peclet & FTCS Fourier bounds",
+      "back": "Central advection-diffusion requires Pe_h = u*dx/alpha <= 2.00; explicit FTCS diffusion requires Fo = alpha*dt/dx^2 <= 0.500.",
+      "objective_ids": [
+        "numerical-methods-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-project-guide-card-2",
+      "lesson_id": "numerical-methods-project-guide",
+      "front": "Rehearsal vs project candidate isolation",
+      "back": "Verify solver formulas on R_SOLVER_1 and R_SOLVER_2 before screening P_NM1..P_NM4; never mix parameter sets.",
+      "objective_ids": [
+        "numerical-methods-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-project-guide-card-3",
+      "lesson_id": "numerical-methods-project-guide",
+      "front": "Grid-halving coupled trade-offs",
+      "back": "Halving dx cuts E_disc by 4x and Pe_h by 2x, yet multiplies Fo by 4x (at fixed dt) and Poisson kappa by 4x.",
+      "objective_ids": [
+        "numerical-methods-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-project-guide-card-4",
+      "lesson_id": "numerical-methods-project-guide",
+      "front": "Algebraic screening scope limit",
+      "back": "Satisfying five simplified algebraic thresholds provides zero DO-178C, IEC 62304, clinical, or regulatory certification.",
+      "objective_ids": [
+        "numerical-methods-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-15-card-1",
+      "lesson_id": "numerical-methods-15",
+      "front": "1D Dirichlet Poisson conditioning",
+      "back": "N-interval 3-point Laplacian has eigenvalues 4/dx^2 sin^2(k*pi/(2N)) and kappa_2(A) ~ 4 N^2 / pi^2.",
+      "objective_ids": [
+        "numerical-methods-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-15-card-2",
+      "lesson_id": "numerical-methods-15",
+      "front": "FTCS parabolic stability",
+      "back": "Von Neumann mode analysis gives G(theta) = 1 - 4r sin^2(theta/2), requiring Fo = r = alpha*dt/dx^2 <= 1/2 in 1D (1/4 in 2D).",
+      "objective_ids": [
+        "numerical-methods-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-15-card-3",
+      "lesson_id": "numerical-methods-15",
+      "front": "Upwind advection CFL condition",
+      "back": "For u_t + c u_x = 0 (c > 0), upwind scheme is stable iff Courant number sigma = c*dt/dx lies in [0, 1].",
+      "objective_ids": [
+        "numerical-methods-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-15-card-4",
+      "lesson_id": "numerical-methods-15",
+      "front": "Lax-Richtmyer equivalence theorem",
+      "back": "For well-posed linear IVPs, Consistency + Stability is necessary and sufficient for Convergence.",
+      "objective_ids": [
+        "numerical-methods-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-16-card-1",
+      "lesson_id": "numerical-methods-16",
+      "front": "Total numerical error decomposition",
+      "back": "Total error combines spatial O(h^p), temporal O(dt^q), solver residual kappa*eps_alg, and roundoff floor kappa*u.",
+      "objective_ids": [
+        "numerical-methods-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-16-card-2",
+      "lesson_id": "numerical-methods-16",
+      "front": "Method of Manufactured Solutions (MMS)",
+      "back": "Choose u_m, evaluate exact forcing f_m = L(u_m), and refine h and dt independently to verify convergence order.",
+      "objective_ids": [
+        "numerical-methods-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-16-card-3",
+      "lesson_id": "numerical-methods-16",
+      "front": "Refinement degeneracy breaking",
+      "back": "Single-grid error E(h_0) cannot distinguish C_1 h^2 from C_2 h^4; halving h -> h/2 separates them by 4x.",
+      "objective_ids": [
+        "numerical-methods-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-16-card-4",
+      "lesson_id": "numerical-methods-16",
+      "front": "Backward residual vs forward error",
+      "back": "Small ||Ax - b|| <= eps_alg guarantees small forward error only when multiplied by condition number kappa(A).",
+      "objective_ids": [
+        "numerical-methods-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}
