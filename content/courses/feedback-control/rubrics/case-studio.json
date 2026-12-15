@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "feedback-control",
+  "cases": [
+    {
+      "id": "feedback-control:case",
+      "prompt": "A synthetic unity-feedback loop around nominal integrator plant L0(s) = 5/s exhibits gain crossover w_gc = 5.00 rad/s and measured phase margin PM = 49.89 deg, which can be matched identically at w_gc by either a pure transport delay tau_d = 0.140 s or an unmodeled first-order sensor filter pole p_f = 5.935 rad/s (with scaled gain). Separately, regressing y against u = -K*y in an unexcited closed loop recovers -1/K rather than the plant. Explain both mathematical degeneracies and propose orthogonal probes without making hardware commissioning or clinical dosing claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "feedback-control-16-objective-1",
+        "feedback-control-16-objective-2",
+        "feedback-control-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "feedback-control-case-criterion-1",
+          "criterion": "Explains why fixed-controller closed-loop regression identifies -1/K instead of G_p and how external excitation r or gain switching breaks correlation.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "feedback-control-case-criterion-2",
+          "criterion": "Shows that probing frequencies above w_gc separates linear-in-frequency delay phase (-w*tau_d) from saturating -90 deg filter lag accompanied by -20 dB/dec roll-off.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "feedback-control-case-criterion-3",
+          "criterion": "Bounds all conclusions to synthetic LTI identifiability without hardware commissioning, PLC safety certification, or clinical dosing claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "feedback-control:project-m1-plant-margins",
+      "prompt": "Multi-constraint compensator project milestone 1 (suggested week 13). Compute closed-loop natural frequency w_n, damping ratio zeta, and 2% settling time T_s = 8/(a_p + K_p*K_P) for candidates P_C1, P_C2, P_C3, and P_C4 in assessment-specs/compensator-audit-candidates.csv and check zeta >= 0.550 and T_s <= 2.00 s (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "feedback-control-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed w_n = sqrt(K_p*K_I), zeta = (a_p + K_p*K_P)/(2*w_n), and T_s independently for P_C1..P_C4.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified that P_C1, P_C2, and P_C4 meet zeta >= 0.550 and T_s <= 2.00 s while P_C3 fails both (zeta = 0.4828, T_s = 2.139 s).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted that T_s = 4/(zeta*w_n) neglects the closed-loop PI zero at -K_I/K_P.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "feedback-control:project-m2-steady-state-error",
+      "prompt": "Multi-constraint compensator project milestone 2 (suggested week 13). Compute velocity error constant K_v = K_p*K_I/a_p and unit-ramp steady-state error e_ss_ramp = 1/K_v for P_C1..P_C4 and evaluate against the e_ss_ramp <= 0.080 s threshold (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "feedback-control-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I verified Type 1 loop structure from the PI integrator and computed K_v and e_ss_ramp = a_p/(K_p*K_I) for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I confirmed P_C1, P_C2, and P_C4 clear e_ss_ramp <= 0.080 s while P_C3 fails at 0.11333 s.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I explained the trade-off between raising K_I to lower ramp error and reducing damping ratio zeta.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "feedback-control:project-m3-delay-sensitivity",
+      "prompt": "Multi-constraint compensator project milestone 3 (suggested week 13). Compute delay-and-hold effective phase margin PM_eff = PM_0 - (180/pi)*w_gc*(tau_d + T_samp/2) and initial step effort u_0 = K_P for P_C1..P_C4 against PM_eff >= 40.0 deg and u_0 <= 6.00 (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "feedback-control-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I combined pure transport delay tau_d with the half-sample ZOH lag T_samp/2 in radians before converting to degrees.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified P_C2 as failing PM_eff (32.79 deg < 40.0 deg) while passing u_0 = 3.60, and P_C3 as failing both PM_eff (17.77 deg) and u_0 = 6.80.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted the linear half-sample hold phase approximation breaks down when w_gc*T_samp approaches 1 rad.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "feedback-control:project-m4-digital-screening",
+      "prompt": "Multi-constraint compensator project milestone 4 (suggested week 14). Apply all five screening bounds jointly across P_C1..P_C4, name every passing candidate and rejection reason, and confirm your pipeline on rehearsal table R_CTRL_1 and R_CTRL_2 (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "feedback-control-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I verified R_CTRL_1 passes all five thresholds and R_CTRL_2 fails all five before evaluating P_C1..P_C4.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_C1 and P_C4 as passing all five checks, P_C2 as failing solely PM_eff (32.79 deg < 40.0 deg), and P_C3 as failing all five bounds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I explained how reducing w_gc or tau_d recovers PM_eff on P_C2 without sacrificing ramp tracking.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "feedback-control:project-m5-limits-scope",
+      "prompt": "Multi-constraint compensator project milestone 5 (suggested week 14). Document at least two model idealizations across the five algebraic screening equations, propose orthogonal checks, and separate synthetic screening from physical commissioning or clinical dosing claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "feedback-control-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I documented structural idealizations such as neglecting the PI zero in T_s, linear actuator response, and half-sample hold phase lag.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed orthogonal checks such as exact ZOH discrete pole calculation, full step simulation with saturation/anti-windup, and multi-frequency Nyquist bounds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from hardware commissioning, PLC safety certification, aerospace qualification, and clinical therapeutic administration.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}
