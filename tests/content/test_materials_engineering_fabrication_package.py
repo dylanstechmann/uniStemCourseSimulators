@@ -364,14 +364,13 @@ def test_verified_comparator_reused_and_owner_source_links():
 
 
 def test_mechanical_pathway_related_node_and_acyclic_crosslink_preserve_planning_scope():
-    assert len(CURRICULUM["pathways"]) >= 10 and len(CURRICULUM["catalog_only"]) >= 31
+    assert len(CURRICULUM["pathways"]) >= 10 and CURRICULUM["catalog_only"] == []
     pathway = next(p for p in CURRICULUM["pathways"] if p["id"] == "mechanical-engineering-robotics")
     assert CID in pathway["course_ids"]
-    node = next(n for n in CURRICULUM["catalog_only"] if n["id"] == "mechanical-design")
-    assert node["maturity"] == "catalog-only"
-    assert CID in node["related_package_ids"] and CID in node["prerequisites"]["recommended_course_ids"]
+    node = json.loads((ROOT / "content/courses/mechanical-design/course.json").read_text())
+    assert node["maturity"] == "partial"
+    assert CID in node["prerequisites"]["recommended_course_ids"]
     assert CID not in node["prerequisites"]["course_ids"]
-    assert "without consuming or completing" in node["relation_note"]
     chemical = next(n for n in (ROOT / "content/courses").glob("*/course.json") if json.loads(n.read_text())["id"] == "chemical-engineering-foundations")
     chemical_manifest = json.loads(chemical.read_text())
     assert CID not in chemical_manifest["prerequisites"]["course_ids"]

@@ -194,6 +194,17 @@ def test_all_authored_courses_expose_their_existing_case_studies():
             "nuclear-engineering", "power-systems-lab-energy", "immunology", "stem-cell-biology",
             "regenerative-medicine", "construction-engineering", "autonomous-labs-automation",
             "computer-architecture-embedded-systems",
+            "precalculus", "numerical-methods", "statics", "dynamics", "mechanics-of-materials",
+            "fluid-mechanics", "heat-mass-transfer", "physical-chemistry",
+            "statistical-quantum-physics", "nuclear-thermal-hydraulics-materials",
+            "structural-design-site-systems", "circuits-1", "circuits-2", "analog-electronics",
+            "digital-electronics", "embedded-systems", "signals-and-systems", "feedback-control",
+            "instrumentation-and-sensors", "mechanical-design", "robotics-mechatronics",
+            "engineering-design-experimental-methods", "microbiology", "developmental-biology",
+            "gene-therapy", "bioethics", "cell-culture-stem-cell-lab",
+            "biomedical-engineering-design", "tissue-engineered-drug-discovery",
+            "biotherapeutic-manufacturing", "medicinal-chemistry", "pharmacology",
+            "drug-discovery-translation",
         )
     }
     # Physics E&M authored six milestones for its six project tasks.

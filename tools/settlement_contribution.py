@@ -376,6 +376,172 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "secondary_zones": ("fabrication-yard", "robotics-bay"),
         "rationale": "Shared classical mechanics, energy, and momentum foundations.",
     },
+    # Wave 3 promoted and net-new courses
+    "precalculus": {
+        "primary_zone": "training-center",
+        "secondary_zones": ("fabrication-yard", "robotics-bay"),
+        "rationale": "Precalculus and Quantitative Foundations anchors quantitative readiness across training-center algebraic/trigonometric modeling, fabrication-yard conic/vector geometry, and robotics-bay kinematics and harmonic signal scaling.",
+    },
+    "numerical-methods": {
+        "primary_zone": "training-center",
+        "secondary_zones": ("robotics-bay", "life-support"),
+        "rationale": "Error analysis, direct/iterative linear solvers, quadrature, ODE integration, FFT, and finite-difference PDE discretization support training-center algorithm verification, robotics-bay trajectory/control solvers, and life-support transport/thermal models.",
+    },
+    "statics": {
+        "primary_zone": "fabrication-yard",
+        "secondary_zones": ("robotics-bay", "training-center"),
+        "rationale": "Engineering statics establishes the force, moment, truss, frame, friction, and stability equilibrium calculations required before structural fabrication, robotic mechanism rigging, and foundational mechanical engineering training.",
+    },
+    "dynamics": {
+        "primary_zone": "robotics-bay",
+        "secondary_zones": ("drone-ops", "fabrication-yard"),
+        "rationale": "Engineering Dynamics underpins actuator-driven manipulator kinematics/kinetics in the robotics-bay, multi-axis trajectory/gyroscopic stability in drone-ops, and impact/vibration isolation in the fabrication-yard.",
+    },
+    "mechanics-of-materials": {
+        "primary_zone": "fabrication-yard",
+        "secondary_zones": ("robotics-bay", "life-support"),
+        "rationale": "Axial, torsional, bending, combined-load stress analysis, and buckling margins across fabrication-yard components, robotics-bay linkages, and life-support conduits.",
+    },
+    "fluid-mechanics": {
+        "primary_zone": "life-support",
+        "secondary_zones": ("fabrication-yard", "drone-ops"),
+        "rationale": "Hydrostatics, control-volume balances, dimensional analysis, pipe networks, boundary layers, and compressible/drag modeling anchor life-support fluid loops while supporting fabrication-yard test rigs and drone-ops aerodynamics.",
+    },
+    "heat-mass-transfer": {
+        "primary_zone": "life-support",
+        "secondary_zones": ("fabrication-yard", "bio-lab"),
+        "rationale": "Conduction, convection, radiation, heat-exchanger effectiveness, and diffusive mass transfer directly govern closed-loop life-support thermal/environmental systems while supporting fabrication-yard thermal processes and bio-lab transport.",
+    },
+    "circuits-1": {
+        "primary_zone": "robotics-bay",
+        "secondary_zones": ("fabrication-yard", "training-center"),
+        "rationale": "Electrical Circuits I builds first-principles resistive, op-amp, transient, and AC power-interface analysis directly supporting robotics power/actuation harnesses, fabrication test benches, and foundational electrical engineering training.",
+    },
+    "circuits-2": {
+        "primary_zone": "robotics-bay",
+        "secondary_zones": ("drone-ops", "bio-lab"),
+        "rationale": "Extends circuit analysis to AC three-phase power, magnetic coupling, Laplace dynamics, active filters, two-port interfaces, and harmonic distortion for robotics power/filtering, drone avionics, and instrumentation.",
+    },
+    "analog-electronics": {
+        "primary_zone": "robotics-bay",
+        "secondary_zones": ("bio-lab", "drone-ops"),
+        "rationale": "Analog electronics provides transistor-level amplification, active filtering, feedback compensation, and low-noise sensor front-end modeling across robotic actuator drivers, laboratory instrumentation, and aerial telemetry receivers.",
+    },
+    "digital-electronics": {
+        "primary_zone": "drone-ops",
+        "secondary_zones": ("robotics-bay", "training-center"),
+        "rationale": "Combinational/sequential logic, CMOS timing closure, FSM synthesis, and CDC synchronizers underpin drone-ops avionics timing interfaces and robotic actuator/sensor digital controllers alongside core ECE training.",
+    },
+    "signals-and-systems": {
+        "primary_zone": "drone-ops",
+        "secondary_zones": ("robotics-bay", "medical-research"),
+        "rationale": "Signals and Systems builds CT/DT LTI convolution, Fourier/FFT spectral analysis, Nyquist sampling, Laplace/Z-transform stability, and anti-aliasing budgeting supporting drone-ops telemetry/filtering, robotics-bay sensor conditioning, and biomedical signal acquisition.",
+    },
+    "feedback-control": {
+        "primary_zone": "robotics-bay",
+        "secondary_zones": ("drone-ops", "life-support"),
+        "rationale": "PID, root-locus, Bode/Nyquist stability margins, and state-space feedback control anchor robotic actuator loops while supporting drone-ops flight stabilization and life-support process regulation.",
+    },
+    "instrumentation-and-sensors": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("robotics-bay", "life-support"),
+        "rationale": "Transducer physics, bridge/lock-in conditioning, quantization, noise budgets, and calibration uncertainty anchor bio-lab analytical instrumentation while supporting robotics-bay and life-support sensing.",
+    },
+    "embedded-systems": {
+        "primary_zone": "robotics-bay",
+        "secondary_zones": ("drone-ops", "life-support"),
+        "rationale": "Embedded microcontroller timing, peripheral buses, ADCs, and RTOS scheduling directly govern robotic actuator loops, drone telemetry/CAN links, and life-support watchdog/duty-cycled sensor nodes.",
+    },
+    "mechanical-design": {
+        "primary_zone": "fabrication-yard",
+        "secondary_zones": ("robotics-bay", "drone-ops"),
+        "rationale": "Fatigue life, bolted/welded joints, shafting, bearings, gears, tolerance stacks, and FMEA design margins anchor fabrication-yard machine design and support robotics-bay and drone-ops structural hardware.",
+    },
+    "robotics-mechatronics": {
+        "primary_zone": "robotics-bay",
+        "secondary_zones": ("drone-ops", "fabrication-yard"),
+        "rationale": "Integrates 3D kinematics, manipulator dynamics, electromechanical actuation, feedback control, and EKF localization for robotic manipulation bays with secondary transfer to aerial autonomy and fabrication workcells.",
+    },
+    "engineering-design-experimental-methods": {
+        "primary_zone": "training-center",
+        "secondary_zones": ("bio-lab", "fabrication-yard"),
+        "rationale": "Cross-disciplinary experimental design, DOE, metrology, uncertainty propagation, SPC, and reliability V&V anchored in training-center with direct support for bio-lab and fabrication-yard validation.",
+    },
+    "physical-chemistry": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("life-support", "fabrication-yard"),
+        "rationale": "Physical chemistry supports thermodynamic, spectroscopic, and kinetic modeling for bio-lab assays, closed-loop life-support gas/solution equilibria, and fabrication-yard materials energetics.",
+    },
+    "developmental-biology": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("medical-research", "neonatal-support-research"),
+        "rationale": "Developmental Biology anchors quantitative morphogen-gradient, somitogenesis, branching, and lineage-tracing literacy across bio-lab tissue-patterning models while supporting medical-research and neonatal-support-research framing.",
+    },
+    "microbiology": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("life-support", "farm"),
+        "rationale": "Quantitative microbiology anchors sterile monitoring, chemostat kinetics, inactivation modeling, and microbial ecology across bio-lab containment, life-support water/bioreactor loops, and farm nitrogen cycling.",
+    },
+    "gene-therapy": {
+        "primary_zone": "gene-editing-evidence",
+        "secondary_zones": ("bio-lab", "medical-research"),
+        "rationale": "Vector MOI/Poisson transduction, AAV/LV/LNP kinetics, off-target/indel quantification, and CMC potency comparability anchor gene-editing-evidence while supporting bio-lab analytical assays and non-clinical medical-research models.",
+    },
+    "bioethics": {
+        "primary_zone": "training-center",
+        "secondary_zones": ("gene-editing-evidence", "medical-research"),
+        "rationale": "Bioethics anchors research integrity, informed consent, algorithmic fairness, genomic privacy, and DURC risk-benefit governance in training-center, informing gene-editing-evidence and non-clinical medical-research audits.",
+    },
+    "tissue-engineered-drug-discovery": {
+        "primary_zone": "medical-research",
+        "secondary_zones": ("bio-lab", "gene-editing-evidence"),
+        "rationale": "MPS organ-chip assay qualification, permeability/sorption corrections, clearance modeling, and HTS QC directly support medical-research compound screening, bio-lab validation, and gene-editing-evidence.",
+    },
+    "biotherapeutic-manufacturing": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("life-support", "medical-research"),
+        "rationale": "Upstream cellular culture, kLa mass transfer, and downstream bioseparations anchor in bio-lab while fluid/resource utilities and therapeutic purification analytics connect to life-support and medical-research.",
+    },
+    "cell-culture-stem-cell-lab": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("medical-research", "gene-editing-evidence"),
+        "rationale": "Quantitative cell-culture and stem-cell laboratory QC concepts—aseptic airflow, Poisson counting, CO2 buffering, oxygen diffusion, STR/karyotype/mycoplasma Bayes QC, and lineage traceability—anchor bio-lab operations and assay rigor.",
+    },
+    "medicinal-chemistry": {
+        "primary_zone": "medical-research",
+        "secondary_zones": ("bio-lab",),
+        "rationale": "Medicinal Chemistry centers on quantitative target-ligand binding thermodynamics, SAR/QSAR, covalent kinact/KI kinetics, prodrug activation, and multi-parameter optimization (medical-research), supported by synthetic in vitro assays (bio-lab).",
+    },
+    "pharmacology": {
+        "primary_zone": "medical-research",
+        "secondary_zones": ("bio-lab", "neonatal-support-research"),
+        "rationale": "Quantitative receptor-ligand pharmacology, compartmental kinetics, and enzyme inhibition modeling support non-clinical assay interpretation in medical-research with secondary relevance to bio-lab and neonatal-support-research.",
+    },
+    "drug-discovery-translation": {
+        "primary_zone": "medical-research",
+        "secondary_zones": ("bio-lab", "training-center"),
+        "rationale": "Drug Discovery and Translational Science connects medical-research target triage, binding kinetics, and QSP identifiability with bio-lab HTS/clearance validation and training-center statistical experimental design.",
+    },
+    "biomedical-engineering-design": {
+        "primary_zone": "medical-research",
+        "secondary_zones": ("bio-lab", "neonatal-support-research"),
+        "rationale": "Biomedical Engineering Design bridges medical-research instrument architecture with bio-lab verification metrology and neonatal-support-research isolation, bioheat, and reliability bounds.",
+    },
+    "nuclear-thermal-hydraulics-materials": {
+        "primary_zone": "life-support",
+        "secondary_zones": ("fabrication-yard",),
+        "rationale": "Thermal-hydraulic coolant loops, natural-circulation decay heat removal, and shielding/structural fuel materials directly support closed-loop facility thermal management (life-support) and structural material limits (fabrication-yard).",
+    },
+    "statistical-quantum-physics": {
+        "primary_zone": "training-center",
+        "secondary_zones": ("bio-lab", "fabrication-yard"),
+        "rationale": "Upper-division statistical mechanics and quantum physics anchors quantitative foundations in training-center while supporting spectroscopic/cryogenic diagnostics in bio-lab and quantum-semiconductor constraints in fabrication-yard.",
+    },
+    "structural-design-site-systems": {
+        "primary_zone": "fabrication-yard",
+        "secondary_zones": ("farm", "life-support"),
+        "rationale": "Upper-division structural design, geotechnical foundations, earth retention, and site stormwater systems anchor heavy facility framing in the fabrication yard while interfacing with agricultural site grading/drainage and life-support envelopes.",
+    },
 }
 
 

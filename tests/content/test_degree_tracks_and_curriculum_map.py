@@ -23,8 +23,40 @@ EXPECTED_TRACK_IDS = {
     "track-lab-facilities-energy-nuclear-materials",
 }
 
-NEW_CATALOG_ONLY_IDS = {
+WAVE3_PROMOTED_AND_NEW_IDS = {
+    "precalculus",
+    "numerical-methods",
+    "statics",
+    "dynamics",
+    "mechanics-of-materials",
+    "fluid-mechanics",
+    "heat-mass-transfer",
+    "circuits-1",
+    "circuits-2",
+    "analog-electronics",
+    "digital-electronics",
+    "signals-and-systems",
+    "feedback-control",
+    "instrumentation-and-sensors",
+    "embedded-systems",
+    "mechanical-design",
+    "robotics-mechatronics",
+    "engineering-design-experimental-methods",
+    "physical-chemistry",
+    "developmental-biology",
+    "microbiology",
+    "gene-therapy",
+    "bioethics",
+    "tissue-engineered-drug-discovery",
+    "biotherapeutic-manufacturing",
+    "cell-culture-stem-cell-lab",
+    "medicinal-chemistry",
+    "pharmacology",
+    "drug-discovery-translation",
+    "biomedical-engineering-design",
     "nuclear-thermal-hydraulics-materials",
+    "statistical-quantum-physics",
+    "structural-design-site-systems",
 }
 
 PROMOTED_NEW_NODE_IDS = {
@@ -34,7 +66,7 @@ PROMOTED_NEW_NODE_IDS = {
     "construction-engineering",
     "autonomous-labs-automation",
     "computer-architecture-embedded-systems",
-}
+} | WAVE3_PROMOTED_AND_NEW_IDS
 
 REQUESTED_DISCIPLINES = (
     "Nuclear engineering",
@@ -78,13 +110,23 @@ def test_degree_tracks_and_new_catalog_nodes_validate_and_stay_acyclic():
     assert len(tracks) == 4
 
     catalog_nodes = {node["id"]: node for node in curriculum["catalog_only"]}
-    assert NEW_CATALOG_ONLY_IDS <= set(catalog_nodes)
-    assert len(catalog_nodes) >= 31
+    assert len(catalog_nodes) == 0
 
-    # Authored packages must never also reside in catalog_only.
+    # Authored packages must never also reside in catalog_only, and all 80 courses must be authored and tracked.
     authored_ids = {p.parent.name for p in (ROOT / "content/courses").glob("*/course.json")}
+    assert len(authored_ids) == 80
     assert ({"biophysics", "nanomedicine", "biomaterials", "materials-science"} | PROMOTED_NEW_NODE_IDS) <= authored_ids
     assert not (authored_ids & set(catalog_nodes))
+    tracked_ids = {
+        cid
+        for track in tracks
+        for cid in (
+            track["foundation_course_ids"]
+            + track["core_course_ids"]
+            + track["advanced_or_queued_course_ids"]
+        )
+    }
+    assert authored_ids <= tracked_ids
 
     registry_ids = {s["id"] for s in read_json(ROOT / "content/sources/registry.json")["sources"]}
     all_nodes = {p.parent.name: read_json(p) for p in (ROOT / "content/courses").glob("*/course.json")}
@@ -146,7 +188,7 @@ def test_all_16_disciplines_and_parallel_plan_docs_are_documented():
     assert "non-credential" in tracks_text.casefold() or "hr" in tracks_text.casefold()
     for track_id in EXPECTED_TRACK_IDS:
         assert track_id in tracks_text
-    for node_id in NEW_CATALOG_ONLY_IDS | PROMOTED_NEW_NODE_IDS:
+    for node_id in PROMOTED_NEW_NODE_IDS:
         assert node_id in tracks_text and node_id in plan_text
 
     combined_lower = (plan_text + "\n" + tracks_text).casefold()

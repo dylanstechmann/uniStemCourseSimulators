@@ -395,11 +395,11 @@ def test_comparator_and_reused_source_mappings_preserve_old_links():
     assert "Spring 2012" in crosswalk and "Fall 2005" in crosswalk and "HTTP 404" in crosswalk
 
 
-def test_new_pathway_and_catalog_only_deep_nodes_remain_unpromoted():
-    assert len(CURRICULUM["pathways"]) >= 10 and len(CURRICULUM["catalog_only"]) >= 31
-    catalog = {node["id"]: node for node in CURRICULUM["catalog_only"]}
+def test_new_pathway_and_promoted_deep_nodes_authored():
+    assert len(CURRICULUM["pathways"]) >= 10 and CURRICULUM["catalog_only"] == []
     for node_id in ("fluid-mechanics", "heat-mass-transfer"):
-        assert catalog[node_id]["maturity"] == "catalog-only"
+        manifest = json.loads((ROOT / f"content/courses/{node_id}/course.json").read_text())
+        assert manifest["maturity"] == "partial"
     pathway = next(p for p in CURRICULUM["pathways"] if p["id"] == "chemical-process-engineering")
     assert pathway["course_ids"] == ["calculus-1", "calculus-2", "general-chemistry-1", "general-chemistry-2", "statistics", "transport", "lab-measurement", CID, "chemical-process-design-scale-up"]
     assert len(pathway["course_ids"]) >= 6
