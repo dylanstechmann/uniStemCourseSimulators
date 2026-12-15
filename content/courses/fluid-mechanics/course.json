@@ -1,0 +1,1718 @@
+{
+  "schema_version": "1.0",
+  "id": "fluid-mechanics",
+  "title": "Fluid Mechanics",
+  "description": "Quantitative first-principles fluid mechanics linking fluid continuum properties, Newtonian and power-law rheology, surface tension, hydrostatics and metacentric stability, Eulerian kinematics and stream functions, Reynolds Transport Theorem mass/momentum/angular-momentum balances, Bernoulli and EGL/HGL diagnostics, exact Navier-Stokes Couette and Hagen-Poiseuille solutions, Buckingham Pi similitude, Moody/Colebrook pipe networks, Blasius boundary layers, drag and circulation lift, open-channel specific energy and hydraulic jumps, 1D isentropic and normal-shock compressible flow, and coupled pump-loop feasibility trade-offs across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Mechanical engineering",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Fluid Mechanics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV fluid-diagnostics virtual lab, 1 optional coupled pump-loop project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "physics-mechanics",
+      "calculus-2"
+    ],
+    "recommended_course_ids": [
+      "thermodynamics"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Newtonian mechanics, free-body force and torque balances, and conservation of momentum and energy",
+      "Integral and multivariable calculus including partial derivatives and line/surface integrals"
+    ],
+    "statement": "Recommended sequence: Classical Mechanics; Calculus II; Engineering Thermodynamics (recommended). These project-planned dependencies do not establish any university's admission, transfer credit, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "fluid-mechanics-outcome-1",
+      "description": "Quantify fluid continuum properties, Newtonian/non-Newtonian rheology, hydrostatic pressure distributions, submerged-surface forces, and buoyant metacentric stability.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "fluid-mechanics-outcome-2",
+      "description": "Formulate Eulerian/Lagrangian fluid kinematics, streamlines, vorticity, stream functions, and integral Reynolds Transport Theorem (RTT) balances for mass, linear momentum, and angular momentum.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "fluid-mechanics-outcome-3",
+      "description": "Apply Bernoulli energy bounds, Energy Grade Line (EGL) / Hydraulic Grade Line (HGL) diagnostics, differential Navier-Stokes equations, and exact unidirectional laminar solutions.",
+      "bloom": "apply"
+    },
+    {
+      "id": "fluid-mechanics-outcome-4",
+      "description": "Perform Buckingham Pi dimensional analysis, model similitude scaling, and Moody/Colebrook viscous pipe-network friction and minor-loss calculations.",
+      "bloom": "apply"
+    },
+    {
+      "id": "fluid-mechanics-outcome-5",
+      "description": "Analyze external boundary layers, drag/lift aerodynamics, open-channel specific energy and hydraulic jumps, and 1D isentropic/normal-shock compressible gas dynamics.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "fluid-mechanics-outcome-6",
+      "description": "Reconcile synthetic multi-station pipe, open-channel, and shock traces while isolating coupled pump-loop feasibility limits and parameter identifiability boundaries.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "fluid-mechanics-1-objective-1",
+      "description": "Quantify continuum validity via the Knudsen number and compute Newtonian shear stress and torque in Couette gaps.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-1"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-1-objective-2",
+      "description": "Evaluate non-Newtonian power-law apparent viscosity and temperature scaling in liquid and gas viscosity models.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-1"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-1-objective-3",
+      "description": "Calculate Young-Laplace capillary pressure jumps and Jurin capillary rise heights across wetting interfaces.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-1"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-2-objective-1",
+      "description": "Integrate hydrostatic pressure gradients across incompressible manometers and isothermal compressible fluid columns.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-1"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-2-objective-2",
+      "description": "Compute resultant hydrostatic forces and center-of-pressure locations on inclined submerged planar gates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-1"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-2-objective-3",
+      "description": "Evaluate Archimedes buoyant forces and metacentric height GM to classify floating-body rotational stability.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-1"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-3-objective-1",
+      "description": "Compute Eulerian local and convective material acceleration components for steady and unsteady velocity fields.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-2"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-3-objective-2",
+      "description": "Decompose velocity gradients into strain-rate and vorticity tensors and calculate circulation in forced and free vortices.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-2"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-3-objective-3",
+      "description": "Construct 2D incompressible stream functions and velocity potentials and verify Laplace irrotationality.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-2"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-4-objective-1",
+      "description": "Apply Reynolds Transport Theorem to transform Lagrangian system derivatives into Eulerian fixed and moving control-volume integrals.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-2"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-4-objective-2",
+      "description": "Formulate steady and unsteady control-volume mass conservation balances with uniform and non-uniform port profiles.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-2"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-4-objective-3",
+      "description": "Calculate anchoring reaction forces on pipe bends, nozzles, and moving vanes using integral linear momentum and beta flux factors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-2"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-5-objective-1",
+      "description": "Derive shaft torque and ideal Euler head for rotating sprinklers, pumps, and turbines via CV angular momentum.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-3"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-5-objective-2",
+      "description": "Apply Bernoulli's equation along streamlines to Pitot-static velocity probes and Venturi discharge meters.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-3"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-5-objective-3",
+      "description": "Sketch and diagnose Energy Grade Line (EGL) and Hydraulic Grade Line (HGL) elevations across nozzles, pumps, and losses.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-3"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-6-objective-1",
+      "description": "Interpret every physical term of the differential continuity and incompressible Navier-Stokes momentum equations.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-3"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-6-objective-2",
+      "description": "Derive and evaluate parallel-plate Couette-Poiseuille velocity profiles, zero-shear extrema, and volumetric flux.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-3"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-6-objective-3",
+      "description": "Apply the Hagen-Poiseuille law to compute laminar circular-pipe pressure drop, wall shear stress, and Reynolds bounds.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-3"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-7-objective-1",
+      "description": "Determine independent dimensionless Pi groups from physical variables and dimensional matrix rank via the Buckingham Pi theorem.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-4"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-7-objective-2",
+      "description": "Interpret Reynolds, Froude, Mach, Weber, Strouhal, and Euler numbers as ratios of competing fluid forces or timescales.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-4"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-7-objective-3",
+      "description": "Scale wind-tunnel and water-channel experiments using dynamic similitude and diagnose Froude-Reynolds scaling conflicts.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-4"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-8-objective-1",
+      "description": "Distinguish hydrodynamic entrance lengths, laminar f = 64/Re, transitional flow, and turbulent Moody regimes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-4"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-8-objective-2",
+      "description": "Compute Darcy-Weisbach friction factors using Colebrook-White / Haaland relations and sum minor loss coefficients.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-4"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-8-objective-3",
+      "description": "Solve series/parallel pipe networks and non-circular duct friction via hydraulic diameter D_h = 4A/P_w.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-4"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-9-objective-1",
+      "description": "Derive Prandtl boundary-layer scaling and compute Blasius laminar thickness, displacement thickness, and momentum thickness.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-5"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-9-objective-2",
+      "description": "Apply the Von Karman momentum integral equation to evaluate wall shear and turbulent 1/7th-power skin friction drag.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-5"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-9-objective-3",
+      "description": "Diagnose laminar-to-turbulent transition and adverse pressure-gradient boundary-layer separation criteria.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-5"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-10-objective-1",
+      "description": "Decompose total drag into viscous friction and pressure form drag and explain bluff-body drag crisis via boundary-layer transition.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-5"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-10-objective-2",
+      "description": "Compute Stokes creeping-flow and high-Re quadratic terminal settling velocities for spheres and particles.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-5"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-10-objective-3",
+      "description": "Evaluate Kutta-Joukowski circulation lift, finite-wing aspect ratio, and induced drag coefficients.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-5"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-11-objective-1",
+      "description": "Classify subcritical, critical, and supercritical open-channel regimes via Froude number and specific energy E(y).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-5"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-11-objective-2",
+      "description": "Compute uniform open-channel discharge and normal depth in rectangular and trapezoidal channels using Manning's equation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-5"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-11-objective-3",
+      "description": "Solve the Belanger momentum balance for conjugate depths and mechanical energy head loss across a hydraulic jump.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-5"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-12-objective-1",
+      "description": "Compute ideal-gas speed of sound, Mach number, and isentropic stagnation temperature, pressure, and density ratios.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-5"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-12-objective-2",
+      "description": "Analyze converging-diverging nozzle choking and area-Mach relationships A/A* across subsonic and supersonic branches.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-5"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-12-objective-3",
+      "description": "Evaluate Rankine-Hugoniot normal-shock jumps in Mach number, static pressure, and irreversible stagnation pressure loss.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-5"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-13-objective-1",
+      "description": "Recompute Darcy-Weisbach pipe head loss and Belanger open-channel conjugate depth across synthetic traces FM01-FM06.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-6"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-13-objective-2",
+      "description": "Verify Rankine-Hugoniot downstream Mach and stagnation pressure recovery across normal shocks, isolating FM04 anomaly.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-6"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-13-objective-3",
+      "description": "Preserve blank unrecorded channels (FM05) and correlated parameter-sweep provenance without false statistical independence.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-6"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-14-objective-1",
+      "description": "Solve coupled pump head-capacity and quadratic system-head intersections to locate steady operating flow rate Q.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-6"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-14-objective-2",
+      "description": "Evaluate Net Positive Suction Head available (NPSH_A), shaft power, and Joukowsky water-hammer surge simultaneously.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-6"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-14-objective-3",
+      "description": "Separate coupled hydraulic levers (pipe diameter, flow rate) from decoupled levers (suction elevation, pump efficiency).",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-6"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-project-guide-objective-1",
+      "description": "Compute flow velocity, Darcy-Colebrook system head, NPSH_A, shaft power, and Joukowsky surge for rehearsal and project candidates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-6"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-project-guide-objective-2",
+      "description": "Screen synthetic pump-loop candidates against five joint algebraic thresholds and isolate single-channel vs multi-channel failures.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-6"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-project-guide-objective-3",
+      "description": "Distinguish simplified algebraic pump-loop feasibility checks from professional-engineer stamps, piping codes, and operational plant control.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-6"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-15-objective-1",
+      "description": "Chain hydrostatics, viscous Darcy-Weisbach pipe discharge, nozzle momentum thrust, boundary layers, and open-channel flow in one audit.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-6"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-15-objective-2",
+      "description": "Verify frictionless Torricelli, incompressible M->0, and infinite-Re asymptotic limits across coupled fluid equations.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-6"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-15-objective-3",
+      "description": "Bound uncertainty propagation and regime-transition risks when chaining lumped fluid-mechanics approximations.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-6"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-16-objective-1",
+      "description": "Diagnose parameter non-uniqueness in single-point pipe-loss, laminar-Poiseuille, and boundary-layer drag observations.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-6"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-16-objective-2",
+      "description": "Design orthogonal geometric, Reynolds, or fluid-viscosity perturbations that break parameter degeneracies cleanly.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-6"
+      ]
+    },
+    {
+      "id": "fluid-mechanics-16-objective-3",
+      "description": "Separate mathematical parameter identifiability in synthetic models from experimental calibration, PE stamping, or clinical/regulatory claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "fluid-mechanics-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Continuum properties, Newtonian/non-Newtonian viscosity & surface tension",
+        "lesson_ids": [
+          "fluid-mechanics-1"
+        ],
+        "assessment_ids": [
+          "fluid-mechanics-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Hydrostatic pressure, manometry, submerged gates & metacentric stability",
+        "lesson_ids": [
+          "fluid-mechanics-2"
+        ],
+        "assessment_ids": [
+          "fluid-mechanics-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Eulerian kinematics, vorticity, circulation & 2D stream functions",
+        "lesson_ids": [
+          "fluid-mechanics-3"
+        ],
+        "assessment_ids": [
+          "fluid-mechanics-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Reynolds Transport Theorem, integral continuity & linear momentum",
+        "lesson_ids": [
+          "fluid-mechanics-4"
+        ],
+        "assessment_ids": [
+          "fluid-mechanics-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "CV angular momentum, Euler turbomachinery, Bernoulli & EGL/HGL",
+        "lesson_ids": [
+          "fluid-mechanics-5"
+        ],
+        "assessment_ids": [
+          "fluid-mechanics-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Differential continuity, Navier-Stokes & exact Couette/Poiseuille solutions",
+        "lesson_ids": [
+          "fluid-mechanics-6"
+        ],
+        "assessment_ids": [
+          "fluid-mechanics-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Buckingham Pi dimensional analysis & dynamic similitude",
+        "lesson_ids": [
+          "fluid-mechanics-7"
+        ],
+        "assessment_ids": [
+          "fluid-mechanics-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Moody chart, Colebrook/Haaland friction, minor losses & pipe networks",
+        "lesson_ids": [
+          "fluid-mechanics-8"
+        ],
+        "assessment_ids": [
+          "fluid-mechanics-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "External boundary layers, Blasius solution, momentum integral & separation",
+        "lesson_ids": [
+          "fluid-mechanics-9"
+        ],
+        "assessment_ids": [
+          "fluid-mechanics-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Drag decomposition, terminal settling, drag crisis & Kutta-Joukowski lift",
+        "lesson_ids": [
+          "fluid-mechanics-10"
+        ],
+        "assessment_ids": [
+          "fluid-mechanics-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Open-channel specific energy, Manning uniform flow & hydraulic jump",
+        "lesson_ids": [
+          "fluid-mechanics-11"
+        ],
+        "assessment_ids": [
+          "fluid-mechanics-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Compressible isentropic nozzle flow & normal shock waves",
+        "lesson_ids": [
+          "fluid-mechanics-12",
+          "fluid-mechanics-13"
+        ],
+        "assessment_ids": [
+          "fluid-mechanics-12-practice",
+          "fluid-mechanics-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Coupled pump-piping trade-offs & optional pump-loop project guide",
+        "lesson_ids": [
+          "fluid-mechanics-14",
+          "fluid-mechanics-project-guide"
+        ],
+        "assessment_ids": [
+          "fluid-mechanics-14-practice",
+          "fluid-mechanics-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative multi-regime synthesis & model-identifiability case analysis",
+        "lesson_ids": [
+          "fluid-mechanics-15",
+          "fluid-mechanics-16"
+        ],
+        "assessment_ids": [
+          "fluid-mechanics-15-practice",
+          "fluid-mechanics-16-practice",
+          "fluid-mechanics-integrative-project",
+          "fluid-mechanics-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, virtual lab, and optional project durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "fluid-mechanics-module-1",
+      "title": "Fluid Continuum Properties, Viscosity, Rheology & Surface Tension",
+      "source_ids": [
+        "fluid-mechanics-ref-mit-2-06-syllabus",
+        "fluid-mechanics-ref-openstax-uphy1-ch14",
+        "fluid-mechanics-ref-nist-webbook-fluid"
+      ],
+      "lessons": [
+        {
+          "id": "fluid-mechanics-1",
+          "title": "Fluid Continuum Properties, Viscosity, Rheology & Surface Tension",
+          "reading": "modules/01-fluid-properties-viscosity-capillarity.md",
+          "worked_example": "In a planar Couette oil film (h = 1.20 mm, U = 1.80 m/s, mu = 0.0400 Pa*s), shear stress is tau = 0.0400 * 1.80 / 0.00120 = 60.0 Pa. Separately, water (sigma = 0.0728 N/m, rho = 998 kg/m^3, theta = 0 deg) rises in a 2.00 mm glass capillary to h = 4 * 0.0728 / (998 * 9.81 * 0.00200) = 14.87 mm.",
+          "objectives": [
+            "fluid-mechanics-1-objective-1",
+            "fluid-mechanics-1-objective-2",
+            "fluid-mechanics-1-objective-3"
+          ],
+          "question_ids": [
+            "fluid-mechanics-1:couette-shear-stress",
+            "fluid-mechanics-1:capillary-rise-mm",
+            "fluid-mechanics-1:rheology-capillary-table",
+            "fluid-mechanics-1:knudsen-continuum-regime",
+            "fluid-mechanics-1:sutherland-viscosity-trend",
+            "fluid-mechanics-1:fluid-properties-select"
+          ],
+          "card_ids": [
+            "fluid-mechanics-1-card-1",
+            "fluid-mechanics-1-card-2",
+            "fluid-mechanics-1-card-3",
+            "fluid-mechanics-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluid-mechanics-module-2",
+      "title": "Hydrostatics, Manometry, Submerged-Surface Forces & Metacentric Stability",
+      "source_ids": [
+        "fluid-mechanics-ref-mit-1-060-syllabus",
+        "fluid-mechanics-ref-mit-1-060-notes",
+        "fluid-mechanics-ref-openstax-uphy1-ch14"
+      ],
+      "lessons": [
+        {
+          "id": "fluid-mechanics-2",
+          "title": "Hydrostatics, Manometry, Submerged-Surface Forces & Metacentric Stability",
+          "reading": "modules/02-hydrostatics-buoyancy-stability.md",
+          "worked_example": "A vertical rectangular gate (width 2.00 m, height 3.00 m) with its top edge 1.00 m below water (rho = 1000 kg/m^3) has centroid depth h_c = 2.50 m, hydrostatic force F_R = 1000 * 9.81 * 2.50 * 6.00 = 147.15 kN, and center-of-pressure offset I_xxc / (y_c * A) = 4.50 / (2.50 * 6.00) = 0.300 m below the centroid.",
+          "objectives": [
+            "fluid-mechanics-2-objective-1",
+            "fluid-mechanics-2-objective-2",
+            "fluid-mechanics-2-objective-3"
+          ],
+          "question_ids": [
+            "fluid-mechanics-2:planar-gate-force",
+            "fluid-mechanics-2:metacentric-height-gm",
+            "fluid-mechanics-2:hydrostatic-manometry-table",
+            "fluid-mechanics-2:hydrostatic-pressure-paradox",
+            "fluid-mechanics-2:compressible-isothermal-atmosphere",
+            "fluid-mechanics-2:hydrostatics-stability-select"
+          ],
+          "card_ids": [
+            "fluid-mechanics-2-card-1",
+            "fluid-mechanics-2-card-2",
+            "fluid-mechanics-2-card-3",
+            "fluid-mechanics-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluid-mechanics-module-3",
+      "title": "Fluid Kinematics, Streamlines, Vorticity, Circulation & Stream Functions",
+      "source_ids": [
+        "fluid-mechanics-ref-mit-2-25-syllabus",
+        "fluid-mechanics-ref-mit-2-016-syllabus",
+        "fluid-mechanics-ref-mit-1-060-notes"
+      ],
+      "lessons": [
+        {
+          "id": "fluid-mechanics-3",
+          "title": "Fluid Kinematics, Streamlines, Vorticity, Circulation & Stream Functions",
+          "reading": "modules/03-fluid-kinematics-vorticity-stream-functions.md",
+          "worked_example": "For a steady 1D converging duct u(x) = 3.00*(1 + x/0.600) m/s at x = 0.300 m, u = 4.50 m/s and convective acceleration is a_x = u*(du/dx) = 4.50 * 5.00 = 22.5 m/s^2. Separately, a 2D stream function psi = 2.50*x*y gives u = 2.50*x and v = -2.50*y, satisfying continuity and Laplace irrotationality.",
+          "objectives": [
+            "fluid-mechanics-3-objective-1",
+            "fluid-mechanics-3-objective-2",
+            "fluid-mechanics-3-objective-3"
+          ],
+          "question_ids": [
+            "fluid-mechanics-3:convective-acceleration",
+            "fluid-mechanics-3:vortex-vorticity",
+            "fluid-mechanics-3:kinematics-streamfunction-table",
+            "fluid-mechanics-3:streamline-pathline-streakline",
+            "fluid-mechanics-3:incompressible-strain-trace",
+            "fluid-mechanics-3:kinematics-vorticity-select"
+          ],
+          "card_ids": [
+            "fluid-mechanics-3-card-1",
+            "fluid-mechanics-3-card-2",
+            "fluid-mechanics-3-card-3",
+            "fluid-mechanics-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluid-mechanics-module-4",
+      "title": "Reynolds Transport Theorem & Integral Mass and Linear Momentum Balances",
+      "source_ids": [
+        "fluid-mechanics-ref-mit-2-06-syllabus",
+        "fluid-mechanics-ref-mit-1-060-notes",
+        "fluid-mechanics-ref-libretexts-bar-meir"
+      ],
+      "lessons": [
+        {
+          "id": "fluid-mechanics-4",
+          "title": "Reynolds Transport Theorem & Integral Mass and Linear Momentum Balances",
+          "reading": "modules/04-rtt-integral-mass-momentum.md",
+          "worked_example": "Water (rho = 998 kg/m^3) flows at Q = 0.0400 m^3/s into a horizontal 90 deg reducing bend (D_1 = 0.140 m, p_1 = 150 kPa gauge; D_2 = 0.090 m, p_2 = 100 kPa gauge). With V_1 = 2.60 m/s and V_2 = 6.29 m/s, the x-direction fluid momentum balance requires anchor force R_x = p_1*A_1 + rho*Q*V_1 = 2309 + 103.8 = 2413 N opposing the inlet.",
+          "objectives": [
+            "fluid-mechanics-4-objective-1",
+            "fluid-mechanics-4-objective-2",
+            "fluid-mechanics-4-objective-3"
+          ],
+          "question_ids": [
+            "fluid-mechanics-4:pipe-bend-anchor-force",
+            "fluid-mechanics-4:moving-vane-jet-force",
+            "fluid-mechanics-4:rtt-momentum-table",
+            "fluid-mechanics-4:rtt-intensive-property",
+            "fluid-mechanics-4:moving-cv-relative-velocity",
+            "fluid-mechanics-4:integral-momentum-select"
+          ],
+          "card_ids": [
+            "fluid-mechanics-4-card-1",
+            "fluid-mechanics-4-card-2",
+            "fluid-mechanics-4-card-3",
+            "fluid-mechanics-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluid-mechanics-module-5",
+      "title": "Integral Angular Momentum, Turbomachinery Euler Equation & Bernoulli/EGL/HGL",
+      "source_ids": [
+        "fluid-mechanics-ref-mit-2-06-syllabus",
+        "fluid-mechanics-ref-mit-2-06-readings",
+        "fluid-mechanics-ref-openstax-uphy1-ch14"
+      ],
+      "lessons": [
+        {
+          "id": "fluid-mechanics-5",
+          "title": "Integral Angular Momentum, Turbomachinery Euler Equation & Bernoulli/EGL/HGL",
+          "reading": "modules/05-angular-momentum-bernoulli-egl-hgl.md",
+          "worked_example": "A horizontal Venturi meter (D_1 = 0.160 m, D_2 = 0.080 m, C_d = 0.980) carrying water (rho = 998 kg/m^3) registers delta_p = 24.0 kPa. Ideal throat velocity is sqrt(2*24000 / (998*(1 - 0.5^4))) = 7.163 m/s, giving discharge Q = 0.980 * (pi*0.080^2/4) * 7.163 = 0.03528 m^3/s.",
+          "objectives": [
+            "fluid-mechanics-5-objective-1",
+            "fluid-mechanics-5-objective-2",
+            "fluid-mechanics-5-objective-3"
+          ],
+          "question_ids": [
+            "fluid-mechanics-5:euler-pump-head",
+            "fluid-mechanics-5:venturi-flow-rate",
+            "fluid-mechanics-5:bernoulli-egl-hgl-table",
+            "fluid-mechanics-5:bernoulli-assumptions",
+            "fluid-mechanics-5:hgl-egl-nozzle-behavior",
+            "fluid-mechanics-5:angular-momentum-bernoulli-select"
+          ],
+          "card_ids": [
+            "fluid-mechanics-5-card-1",
+            "fluid-mechanics-5-card-2",
+            "fluid-mechanics-5-card-3",
+            "fluid-mechanics-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluid-mechanics-module-6",
+      "title": "Differential Continuity, Navier-Stokes Equations & Exact Unidirectional Solutions",
+      "source_ids": [
+        "fluid-mechanics-ref-mit-2-25-syllabus",
+        "fluid-mechanics-ref-mit-2-06-syllabus",
+        "fluid-mechanics-ref-libretexts-bar-meir"
+      ],
+      "lessons": [
+        {
+          "id": "fluid-mechanics-6",
+          "title": "Differential Continuity, Navier-Stokes Equations & Exact Unidirectional Solutions",
+          "reading": "modules/06-navier-stokes-exact-laminar-solutions.md",
+          "worked_example": "Oil (mu = 0.0200 Pa*s) flows steadily through a D = 10.0 mm, L = 2.00 m laminar tube at Q = 2.00e-5 m^3/s. Hagen-Poiseuille pressure drop is dp = 128 * 0.0200 * 2.00 * 2.00e-5 / (pi * 0.010^4) = 3259.5 Pa, corresponding to wall shear stress tau_w = dp * D / (4*L) = 4.074 Pa.",
+          "objectives": [
+            "fluid-mechanics-6-objective-1",
+            "fluid-mechanics-6-objective-2",
+            "fluid-mechanics-6-objective-3"
+          ],
+          "question_ids": [
+            "fluid-mechanics-6:couette-poiseuille-flux",
+            "fluid-mechanics-6:hagen-poiseuille-dp",
+            "fluid-mechanics-6:navier-stokes-poiseuille-table",
+            "fluid-mechanics-6:navier-stokes-pressure-gradient",
+            "fluid-mechanics-6:couette-zero-shear-location",
+            "fluid-mechanics-6:navier-stokes-exact-select"
+          ],
+          "card_ids": [
+            "fluid-mechanics-6-card-1",
+            "fluid-mechanics-6-card-2",
+            "fluid-mechanics-6-card-3",
+            "fluid-mechanics-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluid-mechanics-module-7",
+      "title": "Dimensional Analysis, Buckingham Pi Theorem & Dynamic Similitude",
+      "source_ids": [
+        "fluid-mechanics-ref-mit-2-06-syllabus",
+        "fluid-mechanics-ref-mit-2-016-syllabus",
+        "fluid-mechanics-ref-libretexts-bar-meir"
+      ],
+      "lessons": [
+        {
+          "id": "fluid-mechanics-7",
+          "title": "Dimensional Analysis, Buckingham Pi Theorem & Dynamic Similitude",
+          "reading": "modules/07-dimensional-analysis-buckingham-pi-similitude.md",
+          "worked_example": "Testing a 1:10 scale aircraft wing in a pressurized wind tunnel (rho_m / rho_p = 5.00, mu_m = mu_p) to match Re_m = Re_p at prototype speed V_p = 30.0 m/s requires model speed V_m = V_p * (L_p/L_m) * (rho_p/rho_m) * (mu_m/mu_p) = 30.0 * 10 * 0.200 * 1.00 = 60.0 m/s.",
+          "objectives": [
+            "fluid-mechanics-7-objective-1",
+            "fluid-mechanics-7-objective-2",
+            "fluid-mechanics-7-objective-3"
+          ],
+          "question_ids": [
+            "fluid-mechanics-7:reynolds-wind-tunnel-speed",
+            "fluid-mechanics-7:froude-ship-drag",
+            "fluid-mechanics-7:similitude-scaling-table",
+            "fluid-mechanics-7:buckingham-pi-rank",
+            "fluid-mechanics-7:weber-strouhal-roles",
+            "fluid-mechanics-7:similitude-pi-select"
+          ],
+          "card_ids": [
+            "fluid-mechanics-7-card-1",
+            "fluid-mechanics-7-card-2",
+            "fluid-mechanics-7-card-3",
+            "fluid-mechanics-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluid-mechanics-module-8",
+      "title": "Internal Pipe Flow: Moody Chart, Colebrook-White Friction, Minor Losses & Pipe Networks",
+      "source_ids": [
+        "fluid-mechanics-ref-mit-2-06-syllabus",
+        "fluid-mechanics-ref-mit-1-060-syllabus",
+        "fluid-mechanics-ref-libretexts-bar-meir"
+      ],
+      "lessons": [
+        {
+          "id": "fluid-mechanics-8",
+          "title": "Internal Pipe Flow: Moody Chart, Colebrook-White Friction, Minor Losses & Pipe Networks",
+          "reading": "modules/08-internal-pipe-flow-moody-minor-losses.md",
+          "worked_example": "Water (nu = 1.00e-6 m^2/s) flows at V = 2.50 m/s in a D = 0.120 m, L = 120 m pipe (roughness eps = 0.00018 m, sum K_L = 4.00). With Re = 3.00e5 and eps/D = 0.00150, Haaland gives f = 0.02235 and total head loss h_L = (0.02235 * 1000 + 4.00) * 2.50^2 / (2 * 9.81) = 8.39 m.",
+          "objectives": [
+            "fluid-mechanics-8-objective-1",
+            "fluid-mechanics-8-objective-2",
+            "fluid-mechanics-8-objective-3"
+          ],
+          "question_ids": [
+            "fluid-mechanics-8:haaland-friction-headloss",
+            "fluid-mechanics-8:noncircular-hydraulic-diameter",
+            "fluid-mechanics-8:pipe-network-parallel-table",
+            "fluid-mechanics-8:entrance-length-laminar-turbulent",
+            "fluid-mechanics-8:moody-fully-rough-regime",
+            "fluid-mechanics-8:pipe-flow-moody-select"
+          ],
+          "card_ids": [
+            "fluid-mechanics-8-card-1",
+            "fluid-mechanics-8-card-2",
+            "fluid-mechanics-8-card-3",
+            "fluid-mechanics-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluid-mechanics-module-9",
+      "title": "External Boundary Layers: Blasius Laminar Solution, Von Karman Momentum Integral & Separation",
+      "source_ids": [
+        "fluid-mechanics-ref-mit-2-25-syllabus",
+        "fluid-mechanics-ref-mit-16-100-notes",
+        "fluid-mechanics-ref-libretexts-bar-meir"
+      ],
+      "lessons": [
+        {
+          "id": "fluid-mechanics-9",
+          "title": "External Boundary Layers: Blasius Laminar Solution, Von Karman Momentum Integral & Separation",
+          "reading": "modules/09-external-boundary-layers-separation.md",
+          "worked_example": "Air (nu = 1.50e-5 m^2/s) flows over a smooth flat plate at U_inf = 6.00 m/s. At x = 0.500 m, Re_x = 2.00e5 (laminar < 5e5), giving Blasius 99% thickness delta = 5.0 * 0.500 / sqrt(2.00e5) = 5.590 mm, displacement thickness delta* = 1.924 mm, and momentum thickness theta = 0.742 mm.",
+          "objectives": [
+            "fluid-mechanics-9-objective-1",
+            "fluid-mechanics-9-objective-2",
+            "fluid-mechanics-9-objective-3"
+          ],
+          "question_ids": [
+            "fluid-mechanics-9:blasius-boundary-thickness",
+            "fluid-mechanics-9:turbulent-bl-drag",
+            "fluid-mechanics-9:boundary-layer-integral-table",
+            "fluid-mechanics-9:momentum-integral-shear",
+            "fluid-mechanics-9:adverse-pressure-gradient-separation",
+            "fluid-mechanics-9:boundary-layer-select"
+          ],
+          "card_ids": [
+            "fluid-mechanics-9-card-1",
+            "fluid-mechanics-9-card-2",
+            "fluid-mechanics-9-card-3",
+            "fluid-mechanics-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluid-mechanics-module-10",
+      "title": "Flow Around Immersed Bodies: Pressure/Friction Drag, Terminal Velocity & Lift Circulation",
+      "source_ids": [
+        "fluid-mechanics-ref-mit-16-100-notes",
+        "fluid-mechanics-ref-mit-2-016-syllabus",
+        "fluid-mechanics-ref-libretexts-bar-meir"
+      ],
+      "lessons": [
+        {
+          "id": "fluid-mechanics-10",
+          "title": "Flow Around Immersed Bodies: Pressure/Friction Drag, Terminal Velocity & Lift Circulation",
+          "reading": "modules/10-drag-lift-immersed-bodies.md",
+          "worked_example": "A 60.0 um quartz sphere (rho_p = 2650 kg/m^3) settles in water (rho_f = 998 kg/m^3, mu = 1.00e-3 Pa*s) at Stokes terminal speed V_t = (2650 - 998) * 9.81 * (60e-6)^2 / (18 * 1.00e-3) = 3.241e-3 m/s (Re = 0.194 < 1, validating creeping Stokes flow).",
+          "objectives": [
+            "fluid-mechanics-10-objective-1",
+            "fluid-mechanics-10-objective-2",
+            "fluid-mechanics-10-objective-3"
+          ],
+          "question_ids": [
+            "fluid-mechanics-10:stokes-terminal-settling",
+            "fluid-mechanics-10:finite-wing-induced-drag",
+            "fluid-mechanics-10:drag-lift-aerodynamics-table",
+            "fluid-mechanics-10:bluff-vs-streamlined-drag",
+            "fluid-mechanics-10:drag-crisis-mechanism",
+            "fluid-mechanics-10:drag-lift-select"
+          ],
+          "card_ids": [
+            "fluid-mechanics-10-card-1",
+            "fluid-mechanics-10-card-2",
+            "fluid-mechanics-10-card-3",
+            "fluid-mechanics-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluid-mechanics-module-11",
+      "title": "Open-Channel Flow: Specific Energy, Froude Criticality, Manning Uniform Flow & Hydraulic Jump",
+      "source_ids": [
+        "fluid-mechanics-ref-mit-1-060-syllabus",
+        "fluid-mechanics-ref-mit-1-060-notes",
+        "fluid-mechanics-ref-libretexts-bar-meir"
+      ],
+      "lessons": [
+        {
+          "id": "fluid-mechanics-11",
+          "title": "Open-Channel Flow: Specific Energy, Froude Criticality, Manning Uniform Flow & Hydraulic Jump",
+          "reading": "modules/11-open-channel-flow-hydraulic-jump.md",
+          "worked_example": "A rectangular apron (b = 3.00 m) carries supercritical flow at y_1 = 0.400 m and V_1 = 6.50 m/s (Fr_1 = 3.281). Belanger's equation gives downstream subcritical depth y_2 = (0.400/2)*(sqrt(1 + 8*3.281^2) - 1) = 1.668 m, dissipating hydraulic-jump head loss h_L = (1.668 - 0.400)^3 / (4 * 0.400 * 1.668) = 0.764 m.",
+          "objectives": [
+            "fluid-mechanics-11-objective-1",
+            "fluid-mechanics-11-objective-2",
+            "fluid-mechanics-11-objective-3"
+          ],
+          "question_ids": [
+            "fluid-mechanics-11:manning-channel-discharge",
+            "fluid-mechanics-11:hydraulic-jump-loss",
+            "fluid-mechanics-11:open-channel-energy-table",
+            "fluid-mechanics-11:specific-energy-choking",
+            "fluid-mechanics-11:hydraulic-jump-momentum-vs-energy",
+            "fluid-mechanics-11:open-channel-select"
+          ],
+          "card_ids": [
+            "fluid-mechanics-11-card-1",
+            "fluid-mechanics-11-card-2",
+            "fluid-mechanics-11-card-3",
+            "fluid-mechanics-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluid-mechanics-module-12",
+      "title": "Compressible Flow: Acoustic Speed, Isentropic Area-Mach Relations & Normal Shocks",
+      "source_ids": [
+        "fluid-mechanics-ref-mit-16-100-notes",
+        "fluid-mechanics-ref-mit-2-25-syllabus",
+        "fluid-mechanics-ref-nist-webbook-fluid"
+      ],
+      "lessons": [
+        {
+          "id": "fluid-mechanics-12",
+          "title": "Compressible Flow: Acoustic Speed, Isentropic Area-Mach Relations & Normal Shocks",
+          "reading": "modules/12-compressible-isentropic-normal-shocks.md",
+          "worked_example": "Air (gamma = 1.40) at M = 2.00, p = 50.0 kPa, and T = 250 K has stagnation pressure p_0 = 50.0 * (1 + 0.2*4)^3.5 = 391.2 kPa. Crossing a normal shock at M_1 = 2.00 drops Mach number to M_2 = sqrt((4 + 5)/(2.8*4*5 - 1)) = 0.5774 and stagnation pressure ratio to p_02/p_01 = 0.7209.",
+          "objectives": [
+            "fluid-mechanics-12-objective-1",
+            "fluid-mechanics-12-objective-2",
+            "fluid-mechanics-12-objective-3"
+          ],
+          "question_ids": [
+            "fluid-mechanics-12:isentropic-stagnation-pressure",
+            "fluid-mechanics-12:normal-shock-downstream-mach",
+            "fluid-mechanics-12:compressible-nozzle-shock-table",
+            "fluid-mechanics-12:choked-nozzle-mass-flux",
+            "fluid-mechanics-12:converging-diverging-backpressure",
+            "fluid-mechanics-12:compressible-shock-select"
+          ],
+          "card_ids": [
+            "fluid-mechanics-12-card-1",
+            "fluid-mechanics-12-card-2",
+            "fluid-mechanics-12-card-3",
+            "fluid-mechanics-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluid-mechanics-module-13",
+      "title": "Virtual Lab: Synthetic Pipe-Friction, Open-Channel Jump & Normal-Shock Trace Reconciliation",
+      "source_ids": [
+        "fluid-mechanics-ref-mit-1-060-notes",
+        "fluid-mechanics-ref-mit-16-100-notes",
+        "fluid-mechanics-ref-nist-webbook-fluid"
+      ],
+      "lessons": [
+        {
+          "id": "fluid-mechanics-13",
+          "title": "Virtual Lab: Synthetic Pipe-Friction, Open-Channel Jump & Normal-Shock Trace Reconciliation",
+          "reading": "labs/fluid-flow-diagnostics-lab.md",
+          "worked_example": "For trace FM01 in fluid-flow-traces.csv, pipe head loss h_L = 3.1823 m, Belanger conjugate depth y_2 = 1.1447 m (h_jump = 0.4388 m), and normal-shock M_2 = 0.6165 with p_02 = 365.71 kPa.",
+          "objectives": [
+            "fluid-mechanics-13-objective-1",
+            "fluid-mechanics-13-objective-2",
+            "fluid-mechanics-13-objective-3"
+          ],
+          "question_ids": [
+            "fluid-mechanics-13:fm02-head-loss",
+            "fluid-mechanics-13:fm06-conjugate-depth",
+            "fluid-mechanics-13:lab-trace-reconciliation",
+            "fluid-mechanics-13:fm05-blank-channel-rule",
+            "fluid-mechanics-13:correlated-sweep-independence",
+            "fluid-mechanics-13:lab-provenance-select"
+          ],
+          "card_ids": [
+            "fluid-mechanics-13-card-1",
+            "fluid-mechanics-13-card-2",
+            "fluid-mechanics-13-card-3",
+            "fluid-mechanics-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluid-mechanics-module-14",
+      "title": "Coupled Pump-Piping-Cavitation & Multi-Constraint Hydraulic Trade-Offs",
+      "source_ids": [
+        "fluid-mechanics-ref-mit-2-06-syllabus",
+        "fluid-mechanics-ref-mit-1-060-syllabus",
+        "fluid-mechanics-ref-libretexts-bar-meir"
+      ],
+      "lessons": [
+        {
+          "id": "fluid-mechanics-14",
+          "title": "Coupled Pump-Piping-Cavitation & Multi-Constraint Hydraulic Trade-Offs",
+          "reading": "modules/13-coupled-pump-piping-cavitation-tradeoffs.md",
+          "worked_example": "A centrifugal pump with H_p(Q) = 38.0 - 12000*Q^2 feeds a piping loop H_sys(Q) = 14.0 + 28000*Q^2. Operating flow rate is Q* = sqrt((38.0 - 14.0)/(12000 + 28000)) = 0.02449 m^3/s at H* = 30.80 m; at eta = 0.78, shaft power is P = 998*9.81*0.02449*30.80/780 = 9.47 kW.",
+          "objectives": [
+            "fluid-mechanics-14-objective-1",
+            "fluid-mechanics-14-objective-2",
+            "fluid-mechanics-14-objective-3"
+          ],
+          "question_ids": [
+            "fluid-mechanics-14:coupled-pump-operating-q",
+            "fluid-mechanics-14:coupled-shaft-power",
+            "fluid-mechanics-14:coupled-hydraulics-table",
+            "fluid-mechanics-14:cavitation-vapor-pressure-onset",
+            "fluid-mechanics-14:joukowsky-closure-timescale",
+            "fluid-mechanics-14:coupled-tradeoffs-select"
+          ],
+          "card_ids": [
+            "fluid-mechanics-14-card-1",
+            "fluid-mechanics-14-card-2",
+            "fluid-mechanics-14-card-3",
+            "fluid-mechanics-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluid-mechanics-module-15",
+      "title": "Coupled Pump-Loop Hydraulic Feasibility Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "fluid-mechanics-ref-mit-2-06-syllabus",
+        "fluid-mechanics-ref-mit-1-060-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "fluid-mechanics-project-guide",
+          "title": "Coupled Pump-Loop Hydraulic Feasibility Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/pump-loop-audit-project-guide.md",
+          "worked_example": "For separate worked candidate X_LOOP, Q = 0.0240 m^3/s (>= 0.020), h_sys = 16.51 m (<= H_pump = 27.0 m), NPSH_A = 6.81 m (>= 3.80 m), P_shaft = 8.03 kW (<= 18.0 kW), and Joukowsky surge = 2.541 MPa (<= 3.50 MPa), clearing all five synthetic thresholds independently of R_LOOP_1..2 and P_F1..F4.",
+          "objectives": [
+            "fluid-mechanics-project-guide-objective-1",
+            "fluid-mechanics-project-guide-objective-2",
+            "fluid-mechanics-project-guide-objective-3"
+          ],
+          "question_ids": [
+            "fluid-mechanics-project-guide:rehearsal-r1-hsys",
+            "fluid-mechanics-project-guide:rehearsal-r1-npsh",
+            "fluid-mechanics-project-guide:rehearsal-full-reconcile",
+            "fluid-mechanics-project-guide:rehearsal-r2-surge",
+            "fluid-mechanics-project-guide:project-scope-boundary",
+            "fluid-mechanics-project-guide:rehearsal-assumptions"
+          ],
+          "card_ids": [
+            "fluid-mechanics-project-guide-card-1",
+            "fluid-mechanics-project-guide-card-2",
+            "fluid-mechanics-project-guide-card-3",
+            "fluid-mechanics-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluid-mechanics-module-16",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Multi-Regime Fluid Conservation Audit",
+      "source_ids": [
+        "fluid-mechanics-ref-mit-2-25-syllabus",
+        "fluid-mechanics-ref-mit-1-060-notes",
+        "fluid-mechanics-ref-mit-16-100-notes"
+      ],
+      "lessons": [
+        {
+          "id": "fluid-mechanics-15",
+          "title": "Cumulative Quantitative Synthesis: End-to-End Multi-Regime Fluid Conservation Audit",
+          "reading": "modules/14-cumulative-quantitative-synthesis.md",
+          "worked_example": "A pressurized reservoir (H_res = 20.0 m) drains through a D = 0.100 m, L = 50.0 m pipe (f = 0.020, sum K_L = 3.00) discharging freely to atmosphere. Steady velocity is V = sqrt(2*9.81*20.0 / (1 + 0.020*500 + 3.00)) = 5.294 m/s (Q = 0.04158 m^3/s), yielding free-jet momentum thrust F = 998 * 0.04158 * 5.294 = 219.7 N.",
+          "objectives": [
+            "fluid-mechanics-15-objective-1",
+            "fluid-mechanics-15-objective-2",
+            "fluid-mechanics-15-objective-3"
+          ],
+          "question_ids": [
+            "fluid-mechanics-15:synth-orifice-discharge",
+            "fluid-mechanics-15:synth-nozzle-thrust",
+            "fluid-mechanics-15:synth-audit-table",
+            "fluid-mechanics-15:asymptotic-frictionless-limit",
+            "fluid-mechanics-15:dimensional-consistency-audit",
+            "fluid-mechanics-15:synth-limits-select"
+          ],
+          "card_ids": [
+            "fluid-mechanics-15-card-1",
+            "fluid-mechanics-15-card-2",
+            "fluid-mechanics-15-card-3",
+            "fluid-mechanics-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluid-mechanics-module-17",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Fluid Systems",
+      "source_ids": [
+        "fluid-mechanics-ref-mit-2-25-syllabus",
+        "fluid-mechanics-ref-mit-2-06-readings"
+      ],
+      "lessons": [
+        {
+          "id": "fluid-mechanics-16",
+          "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Fluid Systems",
+          "reading": "modules/15-model-identifiability-case-analysis.md",
+          "worked_example": "Two fully rough pipe models (A: f = 0.020, sum K_L = 4.00; B: f = 0.024, sum K_L = 2.00) both produce identical effective resistance K_eff = f*(L/D) + sum K_L = 14.00 at L/D = 500. Probing at L/D = 200 separates them: K_eff,A = 8.00 vs K_eff,B = 6.80, giving h_L,A = 3.266 m and h_L,B = 2.776 m at V = 2.83 m/s.",
+          "objectives": [
+            "fluid-mechanics-16-objective-1",
+            "fluid-mechanics-16-objective-2",
+            "fluid-mechanics-16-objective-3"
+          ],
+          "question_ids": [
+            "fluid-mechanics-16:discrim-model-a-headloss",
+            "fluid-mechanics-16:discrim-head-separation",
+            "fluid-mechanics-16:model-identifiability-table",
+            "fluid-mechanics-16:blasius-laminar-vs-turbulent-probe",
+            "fluid-mechanics-16:scope-exclusion-check",
+            "fluid-mechanics-16:identifiability-select"
+          ],
+          "card_ids": [
+            "fluid-mechanics-16-card-1",
+            "fluid-mechanics-16-card-2",
+            "fluid-mechanics-16-card-3",
+            "fluid-mechanics-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "fluid-mechanics-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fluid Continuum Properties, Viscosity, Rheology & Surface Tension practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "fluid-mechanics-1-objective-1",
+        "fluid-mechanics-1-objective-2",
+        "fluid-mechanics-1-objective-3",
+        "fluid-mechanics-outcome-1"
+      ],
+      "question_ids": [
+        "fluid-mechanics-1:couette-shear-stress",
+        "fluid-mechanics-1:capillary-rise-mm",
+        "fluid-mechanics-1:rheology-capillary-table",
+        "fluid-mechanics-1:knudsen-continuum-regime",
+        "fluid-mechanics-1:sutherland-viscosity-trend",
+        "fluid-mechanics-1:fluid-properties-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "fluid-mechanics-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Hydrostatics, Manometry, Submerged-Surface Forces & Metacentric Stability practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "fluid-mechanics-2-objective-1",
+        "fluid-mechanics-2-objective-2",
+        "fluid-mechanics-2-objective-3",
+        "fluid-mechanics-outcome-1"
+      ],
+      "question_ids": [
+        "fluid-mechanics-2:planar-gate-force",
+        "fluid-mechanics-2:metacentric-height-gm",
+        "fluid-mechanics-2:hydrostatic-manometry-table",
+        "fluid-mechanics-2:hydrostatic-pressure-paradox",
+        "fluid-mechanics-2:compressible-isothermal-atmosphere",
+        "fluid-mechanics-2:hydrostatics-stability-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "fluid-mechanics-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fluid Kinematics, Streamlines, Vorticity, Circulation & Stream Functions practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "fluid-mechanics-3-objective-1",
+        "fluid-mechanics-3-objective-2",
+        "fluid-mechanics-3-objective-3",
+        "fluid-mechanics-outcome-2"
+      ],
+      "question_ids": [
+        "fluid-mechanics-3:convective-acceleration",
+        "fluid-mechanics-3:vortex-vorticity",
+        "fluid-mechanics-3:kinematics-streamfunction-table",
+        "fluid-mechanics-3:streamline-pathline-streakline",
+        "fluid-mechanics-3:incompressible-strain-trace",
+        "fluid-mechanics-3:kinematics-vorticity-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "fluid-mechanics-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Reynolds Transport Theorem & Integral Mass and Linear Momentum Balances practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "fluid-mechanics-4-objective-1",
+        "fluid-mechanics-4-objective-2",
+        "fluid-mechanics-4-objective-3",
+        "fluid-mechanics-outcome-2"
+      ],
+      "question_ids": [
+        "fluid-mechanics-4:pipe-bend-anchor-force",
+        "fluid-mechanics-4:moving-vane-jet-force",
+        "fluid-mechanics-4:rtt-momentum-table",
+        "fluid-mechanics-4:rtt-intensive-property",
+        "fluid-mechanics-4:moving-cv-relative-velocity",
+        "fluid-mechanics-4:integral-momentum-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "fluid-mechanics-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Integral Angular Momentum, Turbomachinery Euler Equation & Bernoulli/EGL/HGL practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "fluid-mechanics-5-objective-1",
+        "fluid-mechanics-5-objective-2",
+        "fluid-mechanics-5-objective-3",
+        "fluid-mechanics-outcome-3"
+      ],
+      "question_ids": [
+        "fluid-mechanics-5:euler-pump-head",
+        "fluid-mechanics-5:venturi-flow-rate",
+        "fluid-mechanics-5:bernoulli-egl-hgl-table",
+        "fluid-mechanics-5:bernoulli-assumptions",
+        "fluid-mechanics-5:hgl-egl-nozzle-behavior",
+        "fluid-mechanics-5:angular-momentum-bernoulli-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "fluid-mechanics-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Differential Continuity, Navier-Stokes Equations & Exact Unidirectional Solutions practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "fluid-mechanics-6-objective-1",
+        "fluid-mechanics-6-objective-2",
+        "fluid-mechanics-6-objective-3",
+        "fluid-mechanics-outcome-3"
+      ],
+      "question_ids": [
+        "fluid-mechanics-6:couette-poiseuille-flux",
+        "fluid-mechanics-6:hagen-poiseuille-dp",
+        "fluid-mechanics-6:navier-stokes-poiseuille-table",
+        "fluid-mechanics-6:navier-stokes-pressure-gradient",
+        "fluid-mechanics-6:couette-zero-shear-location",
+        "fluid-mechanics-6:navier-stokes-exact-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "fluid-mechanics-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Dimensional Analysis, Buckingham Pi Theorem & Dynamic Similitude practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "fluid-mechanics-7-objective-1",
+        "fluid-mechanics-7-objective-2",
+        "fluid-mechanics-7-objective-3",
+        "fluid-mechanics-outcome-4"
+      ],
+      "question_ids": [
+        "fluid-mechanics-7:reynolds-wind-tunnel-speed",
+        "fluid-mechanics-7:froude-ship-drag",
+        "fluid-mechanics-7:similitude-scaling-table",
+        "fluid-mechanics-7:buckingham-pi-rank",
+        "fluid-mechanics-7:weber-strouhal-roles",
+        "fluid-mechanics-7:similitude-pi-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "fluid-mechanics-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Internal Pipe Flow: Moody Chart, Colebrook-White Friction, Minor Losses & Pipe Networks practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "fluid-mechanics-8-objective-1",
+        "fluid-mechanics-8-objective-2",
+        "fluid-mechanics-8-objective-3",
+        "fluid-mechanics-outcome-4"
+      ],
+      "question_ids": [
+        "fluid-mechanics-8:haaland-friction-headloss",
+        "fluid-mechanics-8:noncircular-hydraulic-diameter",
+        "fluid-mechanics-8:pipe-network-parallel-table",
+        "fluid-mechanics-8:entrance-length-laminar-turbulent",
+        "fluid-mechanics-8:moody-fully-rough-regime",
+        "fluid-mechanics-8:pipe-flow-moody-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "fluid-mechanics-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "External Boundary Layers: Blasius Laminar Solution, Von Karman Momentum Integral & Separation practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "fluid-mechanics-9-objective-1",
+        "fluid-mechanics-9-objective-2",
+        "fluid-mechanics-9-objective-3",
+        "fluid-mechanics-outcome-5"
+      ],
+      "question_ids": [
+        "fluid-mechanics-9:blasius-boundary-thickness",
+        "fluid-mechanics-9:turbulent-bl-drag",
+        "fluid-mechanics-9:boundary-layer-integral-table",
+        "fluid-mechanics-9:momentum-integral-shear",
+        "fluid-mechanics-9:adverse-pressure-gradient-separation",
+        "fluid-mechanics-9:boundary-layer-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "fluid-mechanics-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Flow Around Immersed Bodies: Pressure/Friction Drag, Terminal Velocity & Lift Circulation practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "fluid-mechanics-10-objective-1",
+        "fluid-mechanics-10-objective-2",
+        "fluid-mechanics-10-objective-3",
+        "fluid-mechanics-outcome-5"
+      ],
+      "question_ids": [
+        "fluid-mechanics-10:stokes-terminal-settling",
+        "fluid-mechanics-10:finite-wing-induced-drag",
+        "fluid-mechanics-10:drag-lift-aerodynamics-table",
+        "fluid-mechanics-10:bluff-vs-streamlined-drag",
+        "fluid-mechanics-10:drag-crisis-mechanism",
+        "fluid-mechanics-10:drag-lift-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "fluid-mechanics-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Open-Channel Flow: Specific Energy, Froude Criticality, Manning Uniform Flow & Hydraulic Jump practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "fluid-mechanics-11-objective-1",
+        "fluid-mechanics-11-objective-2",
+        "fluid-mechanics-11-objective-3",
+        "fluid-mechanics-outcome-5"
+      ],
+      "question_ids": [
+        "fluid-mechanics-11:manning-channel-discharge",
+        "fluid-mechanics-11:hydraulic-jump-loss",
+        "fluid-mechanics-11:open-channel-energy-table",
+        "fluid-mechanics-11:specific-energy-choking",
+        "fluid-mechanics-11:hydraulic-jump-momentum-vs-energy",
+        "fluid-mechanics-11:open-channel-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "fluid-mechanics-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Compressible Flow: Acoustic Speed, Isentropic Area-Mach Relations & Normal Shocks practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "fluid-mechanics-12-objective-1",
+        "fluid-mechanics-12-objective-2",
+        "fluid-mechanics-12-objective-3",
+        "fluid-mechanics-outcome-5"
+      ],
+      "question_ids": [
+        "fluid-mechanics-12:isentropic-stagnation-pressure",
+        "fluid-mechanics-12:normal-shock-downstream-mach",
+        "fluid-mechanics-12:compressible-nozzle-shock-table",
+        "fluid-mechanics-12:choked-nozzle-mass-flux",
+        "fluid-mechanics-12:converging-diverging-backpressure",
+        "fluid-mechanics-12:compressible-shock-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "fluid-mechanics-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic pipe-friction, open-channel jump, and normal-shock trace reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "fluid-mechanics-13-objective-1",
+        "fluid-mechanics-13-objective-2",
+        "fluid-mechanics-13-objective-3",
+        "fluid-mechanics-outcome-6"
+      ],
+      "question_ids": [
+        "fluid-mechanics-13:fm02-head-loss",
+        "fluid-mechanics-13:fm06-conjugate-depth",
+        "fluid-mechanics-13:lab-trace-reconciliation",
+        "fluid-mechanics-13:fm05-blank-channel-rule",
+        "fluid-mechanics-13:correlated-sweep-independence",
+        "fluid-mechanics-13:lab-provenance-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "fluid-mechanics-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coupled Pump-Piping-Cavitation & Multi-Constraint Hydraulic Trade-Offs practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "fluid-mechanics-14-objective-1",
+        "fluid-mechanics-14-objective-2",
+        "fluid-mechanics-14-objective-3",
+        "fluid-mechanics-outcome-6"
+      ],
+      "question_ids": [
+        "fluid-mechanics-14:coupled-pump-operating-q",
+        "fluid-mechanics-14:coupled-shaft-power",
+        "fluid-mechanics-14:coupled-hydraulics-table",
+        "fluid-mechanics-14:cavitation-vapor-pressure-onset",
+        "fluid-mechanics-14:joukowsky-closure-timescale",
+        "fluid-mechanics-14:coupled-tradeoffs-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "fluid-mechanics-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Coupled pump-loop project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "fluid-mechanics-project-guide-objective-1",
+        "fluid-mechanics-project-guide-objective-2",
+        "fluid-mechanics-project-guide-objective-3",
+        "fluid-mechanics-outcome-6"
+      ],
+      "question_ids": [
+        "fluid-mechanics-project-guide:rehearsal-r1-hsys",
+        "fluid-mechanics-project-guide:rehearsal-r1-npsh",
+        "fluid-mechanics-project-guide:rehearsal-full-reconcile",
+        "fluid-mechanics-project-guide:rehearsal-r2-surge",
+        "fluid-mechanics-project-guide:project-scope-boundary",
+        "fluid-mechanics-project-guide:rehearsal-assumptions"
+      ],
+      "points": 11
+    },
+    {
+      "id": "fluid-mechanics-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Multi-Regime Fluid Conservation Audit practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "fluid-mechanics-15-objective-1",
+        "fluid-mechanics-15-objective-2",
+        "fluid-mechanics-15-objective-3",
+        "fluid-mechanics-outcome-6"
+      ],
+      "question_ids": [
+        "fluid-mechanics-15:synth-orifice-discharge",
+        "fluid-mechanics-15:synth-nozzle-thrust",
+        "fluid-mechanics-15:synth-audit-table",
+        "fluid-mechanics-15:asymptotic-frictionless-limit",
+        "fluid-mechanics-15:dimensional-consistency-audit",
+        "fluid-mechanics-15:synth-limits-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "fluid-mechanics-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Fluid Systems practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "fluid-mechanics-16-objective-1",
+        "fluid-mechanics-16-objective-2",
+        "fluid-mechanics-16-objective-3",
+        "fluid-mechanics-outcome-6"
+      ],
+      "question_ids": [
+        "fluid-mechanics-16:discrim-model-a-headloss",
+        "fluid-mechanics-16:discrim-head-separation",
+        "fluid-mechanics-16:model-identifiability-table",
+        "fluid-mechanics-16:blasius-laminar-vs-turbulent-probe",
+        "fluid-mechanics-16:scope-exclusion-check",
+        "fluid-mechanics-16:identifiability-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "fluid-mechanics-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Coupled pump-loop feasibility audit project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "fluid-mechanics-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Fluid mechanics integrative model-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/fluid-flow-traces.csv",
+    "assignments/pump-loop-rehearsal.csv",
+    "assessment-specs/pump-loop-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Fluid Mechanics course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV virtual lab, optional coupled pump-loop project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All fluid properties, channels, pipe networks, wind-tunnel models, pump curves, and shock traces are synthetic teaching models rather than experimental measurements.",
+    "Professional-engineer (PE) hydraulic stamping, ASME/API pipeline code certification, spillway/dam safety licensing, aircraft airworthiness qualification, clinical hemodynamic or arterial-flow diagnosis, human/patient dosing, regulatory approval (FDA/EMA), and commercial equipment distribution are explicitly out of scope.",
+    "Convective heat and species mass transfer are deferred to heat-mass-transfer.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "Professional-engineer (PE) hydraulic stamping, ASME/API pressure-piping code certification, and dam/spillway safety licensing.",
+    "Aircraft/spacecraft airworthiness qualification and propulsion hardware testing.",
+    "Clinical hemodynamic diagnosis, clinical trial execution, human/patient dosing, FDA/EMA regulatory approval, and commercialization.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}
