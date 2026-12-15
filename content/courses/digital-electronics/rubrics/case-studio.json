@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "digital-electronics",
+  "cases": [
+    {
+      "id": "digital-electronics:case",
+      "prompt": "Two synthetic register-to-register interface models C1 and C2 both exhibit T_clk,min = 8.00 ns (f_max = 125.0 MHz) when t_pcq + t_su = 0.80 ns, and both report total power P_tot = 7.00 mW at f_op = 100 MHz. Explain why neither scalar match uniquely identifies (t_pd_logic, t_skew) or (alpha*C_eff, P_leak), and propose two orthogonal perturbations that break these degeneracies without claiming foundry sign-off or hardware certification.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "digital-electronics-16-objective-1",
+        "digital-electronics-16-objective-2",
+        "digital-electronics-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "digital-electronics-case-criterion-1",
+          "criterion": "Explains that T_clk,min = t_pcq + t_pd_logic + t_su - t_skew leaves (t_pd_logic, t_skew) degenerate at fixed f_max and must be broken via hold-slack measurement (where t_skew enters with opposite sign) or controlled capture-clock skew sweeps.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "digital-electronics-case-criterion-2",
+          "criterion": "Explains that measuring P_tot(f) across multiple clock frequencies at fixed V_DD isolates dynamic slope alpha*C_eff*V_DD^2 from zero-frequency leakage P_leak, while V_DD variation tests quadratic voltage scaling.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "digital-electronics-case-criterion-3",
+          "criterion": "Keeps all claims bounded to synthetic algebraic model identifiability without ASIC sign-off, DO-254/IEC 61508 safety certification, regulatory medical clearance, hardware deployment, or clinical device claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "digital-electronics:project-m1-noise-margins",
+      "prompt": "Coupled digital interface project milestone 1 (suggested week 13). Compute high and low static noise margins NM_H = V_OH - V_IH, NM_L = V_IL - V_OL, and NM_min = min(NM_H, NM_L) for candidates P_D1, P_D2, P_D3, and P_D4 in assessment-specs/digital-interface-candidates.csv and check NM_min >= 0.45 V (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "digital-electronics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed NM_H, NM_L, and NM_min independently for all four project candidates without reusing rehearsal values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified P_D1, P_D2, and P_D4 exceed NM_min >= 0.45 V while P_D3 fails at NM_min = 0.280 V.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted that static DC voltage thresholds omit dynamic inductive ground bounce and capacitive crosstalk.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "digital-electronics:project-m2-timing-closure",
+      "prompt": "Coupled digital interface project milestone 2 (suggested week 13). Compute T_clk,min = t_pcq + t_pd_logic + t_su - t_skew, f_max = 1000 / T_clk,min [MHz], and hold slack delta_t_h = t_ccq + t_cd_logic - (t_h + t_skew) for P_D1..P_D4 and check f_max >= 125.0 MHz and delta_t_h >= 0.25 ns (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "digital-electronics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I applied the signed positive capture-minus-launch skew convention consistently (+t_skew helps setup and hurts hold).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I verified P_D1, P_D2, and P_D4 pass both f_max >= 125.0 MHz and delta_t_h >= 0.25 ns, while P_D3 fails both (112.36 MHz and -0.070 ns).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted that deterministic single-corner timing omits jitter and spatial on-chip variation.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "digital-electronics:project-m3-power-budget",
+      "prompt": "Coupled digital interface project milestone 3 (suggested week 13). Compute total power P_tot = alpha * C_eff * V_DD^2 * f_op * 10^-3 + P_leak [mW] for P_D1..P_D4 and evaluate margin below 10.0 mW (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "digital-electronics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I kept pF * V^2 * MHz * 10^-3 consistent in mW when evaluating dynamic and total power across all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified P_D2 (11.15 mW) and P_D3 (14.15 mW) as exceeding the 10.0 mW budget while P_D1 (5.89 mW) and P_D4 (4.82 mW) pass.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that lumped alpha * C_eff omits combinational glitch switching and temperature-dependent leakage.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "digital-electronics:project-m4-cdc-selection",
+      "prompt": "Coupled digital interface project milestone 4 (suggested week 14). Compute two-flop CDC synchronizer MTBF in years at f_op for P_D1..P_D4, apply all five screening thresholds jointly, and name every passing candidate and every rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "digital-electronics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I evaluated t_r = 1000/f_op - 0.20 ns and MTBF_yr accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_D1 and P_D4 as passing all five checks, P_D2 as failing only P_tot (11.15 mW > 10.0 mW), and P_D3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation pipeline on the separate rehearsal CSV (R_DIG_1, R_DIG_2) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "digital-electronics:project-m5-limits-scope",
+      "prompt": "Coupled digital interface project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an orthogonal analytical check for each, and separate algebraic candidate screening from ASIC tape-out sign-off, safety certification, or clinical claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "digital-electronics-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., noiseless DC thresholds, zero clock jitter/OCV, glitch-free alpha*C_eff, stationary asynchronous f_d).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed orthogonal analytical checks (e.g., frequency/voltage power sweeps, hold-vs-setup skew sweeps, log-MTBF vs. t_r regression).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from foundry PDK sign-off, DO-254/IEC 61508 certification, regulatory medical clearance, hardware deployment, and clinical device claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1701 @@
+{
+  "schema_version": "1.0",
+  "id": "digital-electronics",
+  "title": "Digital Logic and Computer Interfaces",
+  "description": "Quantitative digital logic and computer interfaces connecting positional and two's-complement arithmetic, Boolean minimization and Karnaugh maps, CMOS noise margins and RC/logical-effort delays, combinational mux/decoder/CLA/multiplier blocks, bistable latches and flip-flop metastability, synchronous timing closure with skew and jitter, Moore/Mealy FSMs, counters/6T SRAM/FPGA LUTs, FSMD RTL interfaces, and CDC synchronizers across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Electrical and computer engineering",
+  "level": "Year 2",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Digital Logic and Computer Interfaces course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV timing/CDC virtual lab, 1 optional coupled digital-interface project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "circuits-1"
+    ],
+    "recommended_course_ids": [
+      "programming"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Resistive circuit analysis, RC first-order transients, and voltage divider concepts",
+      "Binary/hexadecimal familiarity and introductory imperative programming logic"
+    ],
+    "statement": "Recommended sequence: Electrical Circuits I; Programming and Numerical Methods (recommended). These project-planned dependencies do not establish any university's admission or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "digital-electronics-outcome-1",
+      "description": "Encode unsigned, signed two's-complement, fixed-point, and BCD quantities, detect overflow/carry boundaries, and minimize Boolean functions using axioms, canonical SOP/POS forms, and Karnaugh maps with don't-cares.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "digital-electronics-outcome-2",
+      "description": "Analyze CMOS inverter and complex gate networks for static noise margins, V_IL/V_IH/V_OL/V_OH transfer limits, RC propagation/contamination delays, logical effort, and dynamic/leakage power.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "digital-electronics-outcome-3",
+      "description": "Design multi-level combinational functional blocks (multiplexers, decoders, priority encoders, barrel shifters, ripple-carry vs. carry-lookahead adders, and array multipliers) while bounding static hazards and fan-out loading.",
+      "bloom": "apply"
+    },
+    {
+      "id": "digital-electronics-outcome-4",
+      "description": "Formulate sequential memory elements (SR/D latches, edge-triggered flip-flops), single-clock setup/hold timing closure (f_max with clock skew and jitter), and Moore/Mealy finite-state machine synthesis with state encoding and glitch-free outputs.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "digital-electronics-outcome-5",
+      "description": "Architect synchronous counters, shift/parallel registers, SRAM/ROM/LUT arrays, RTL datapath-controller (FSMD) partitions, and multi-clock CDC synchronizers (two-flop MTBF, Gray-coded pointers, handshake/FIFO depth).",
+      "bloom": "apply"
+    },
+    {
+      "id": "digital-electronics-outcome-6",
+      "description": "Reconcile synthetic timing/CDC oscilloscope traces and multi-constraint digital-interface candidate tables while preserving missing unrecorded channels, model-identifiability limits, and non-certification boundaries.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "digital-electronics-1-objective-1",
+      "description": "Convert among binary, hexadecimal, BCD, Q-format fixed-point, and signed two's-complement representations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-1"
+      ]
+    },
+    {
+      "id": "digital-electronics-1-objective-2",
+      "description": "Determine sign-extension bit patterns and detect unsigned carry versus signed two's-complement overflow V = C_N xor C_{N-1}.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-1"
+      ]
+    },
+    {
+      "id": "digital-electronics-1-objective-3",
+      "description": "Compute Hamming distances, Gray-code mappings, and single-parity error-detection bounds.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-1"
+      ]
+    },
+    {
+      "id": "digital-electronics-2-objective-1",
+      "description": "Simplify Boolean expressions using Huntington postulates, absorption, De Morgan duality, and Shannon expansion.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-1"
+      ]
+    },
+    {
+      "id": "digital-electronics-2-objective-2",
+      "description": "Convert between canonical Sum-of-Products minterm lists, Product-of-Sums maxterm lists, and algebraic forms.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-1"
+      ]
+    },
+    {
+      "id": "digital-electronics-2-objective-3",
+      "description": "Construct functionally complete two-level NAND-NAND and NOR-NOR gate networks via bubble pushing.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-1"
+      ]
+    },
+    {
+      "id": "digital-electronics-3-objective-1",
+      "description": "Minimize 3- and 4-variable Boolean functions using Gray-ordered Karnaugh maps.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-1"
+      ]
+    },
+    {
+      "id": "digital-electronics-3-objective-2",
+      "description": "Distinguish implicants, prime implicants, and essential prime implicants while exploiting don't-care sets.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-1"
+      ]
+    },
+    {
+      "id": "digital-electronics-3-objective-3",
+      "description": "Execute Quine-McCluskey tabular reduction and dual off-set POS minimization including cyclic charts.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-1"
+      ]
+    },
+    {
+      "id": "digital-electronics-4-objective-1",
+      "description": "Calculate high/low static noise margins and transition bands from V_OH, V_IH, V_IL, and V_OL bounds.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-2"
+      ]
+    },
+    {
+      "id": "digital-electronics-4-objective-2",
+      "description": "Derive CMOS inverter switching threshold V_M from transistor transconductance ratios and threshold voltages.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-2"
+      ]
+    },
+    {
+      "id": "digital-electronics-4-objective-3",
+      "description": "Synthesize complementary pull-up/pull-down switch networks and size series stacks for symmetric drive.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-2"
+      ]
+    },
+    {
+      "id": "digital-electronics-5-objective-1",
+      "description": "Compute first-order RC propagation delay, contamination delay, and Elmore RC ladder time constants.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-2"
+      ]
+    },
+    {
+      "id": "digital-electronics-5-objective-2",
+      "description": "Optimize multi-stage CMOS buffer chains using logical effort, branching, and equal stage effort.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-2"
+      ]
+    },
+    {
+      "id": "digital-electronics-5-objective-3",
+      "description": "Quantify dynamic CV^2f switching power, energy-delay trade-offs, short-circuit, and static leakage dissipation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-2"
+      ]
+    },
+    {
+      "id": "digital-electronics-6-objective-1",
+      "description": "Implement multi-variable Boolean functions via Shannon cofactor routing on multiplexers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-3"
+      ]
+    },
+    {
+      "id": "digital-electronics-6-objective-2",
+      "description": "Design hierarchical binary decoders, priority encoders with valid flags, and mux-tree interconnects.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-3"
+      ]
+    },
+    {
+      "id": "digital-electronics-6-objective-3",
+      "description": "Size logarithmic barrel shifters and evaluate O(log2 N) mux-stage propagation delays.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-3"
+      ]
+    },
+    {
+      "id": "digital-electronics-7-objective-1",
+      "description": "Compare O(N) ripple-carry adder delay and two's-complement subtractor flags against array multipliers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-3"
+      ]
+    },
+    {
+      "id": "digital-electronics-7-objective-2",
+      "description": "Derive hierarchical carry-lookahead (G_i, P_i, G*, P*) equations and O(log N) addition speedup.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-3"
+      ]
+    },
+    {
+      "id": "digital-electronics-7-objective-3",
+      "description": "Detect static-1, static-0, and dynamic combinational hazards and eliminate glitches via consensus prime implicants.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-3"
+      ]
+    },
+    {
+      "id": "digital-electronics-8-objective-1",
+      "description": "Analyze bistable cross-coupled feedback, SR latch forbidden inputs, and gated D-latch transparency.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "digital-electronics-8-objective-2",
+      "description": "Define edge-triggered flip-flop setup, hold, clock-to-Q, and aperture timing parameters.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "digital-electronics-8-objective-3",
+      "description": "Compute single-stage and multi-stage metastability MTBF from resolution time t_r and regeneration constant tau.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "digital-electronics-9-objective-1",
+      "description": "Calculate minimum clock period T_clk,min and maximum clock frequency f_max under jitter and signed clock skew.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "digital-electronics-9-objective-2",
+      "description": "Evaluate frequency-independent hold slack margins and bound maximum tolerable positive clock skew.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "digital-electronics-9-objective-3",
+      "description": "Apply pipelining, retiming, and latch-guarded clock gating to balance throughput, latency, and power.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "digital-electronics-10-objective-1",
+      "description": "Synthesize minimal Moore and Mealy finite-state machine state tables and equivalence partitions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "digital-electronics-10-objective-2",
+      "description": "Compare binary, Gray, and one-hot state encodings for flip-flop count, unused-state recovery, and decode depth.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "digital-electronics-10-objective-3",
+      "description": "Prevent combinational input-to-output glitches using Moore or registered-Mealy output architectures.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "digital-electronics-11-objective-1",
+      "description": "Contrast synchronous vs. asynchronous ripple counter skew and maximal-length LFSR state sequences.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-5"
+      ]
+    },
+    {
+      "id": "digital-electronics-11-objective-2",
+      "description": "Analyze 6T SRAM read-stability/write-ability sizing ratios and row/column array transistor counts.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-5"
+      ]
+    },
+    {
+      "id": "digital-electronics-11-objective-3",
+      "description": "Map combinational functions onto FPGA K-input lookup tables (K-LUTs) and count configuration SRAM bits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-5"
+      ]
+    },
+    {
+      "id": "digital-electronics-12-objective-1",
+      "description": "Partition RTL designs into datapath registers/ALUs and scalar-flag-driven control FSMs (FSMD).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-5"
+      ]
+    },
+    {
+      "id": "digital-electronics-12-objective-2",
+      "description": "Compare resource-shared multi-cycle scheduling against spatially unrolled throughput.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-5"
+      ]
+    },
+    {
+      "id": "digital-electronics-12-objective-3",
+      "description": "Verify ready/valid handshake deadlock freedom and SPI/UART serial framing efficiency and clock-drift budgets.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-5"
+      ]
+    },
+    {
+      "id": "digital-electronics-13-objective-1",
+      "description": "Recompute synchronous setup and hold slacks across synthetic traces DE01-DE06 in digital-timing-cdc-traces.csv.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "digital-electronics-13-objective-2",
+      "description": "Flag DE04 fast-path hold-slack anomalies against predicted contamination timing bounds.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "digital-electronics-13-objective-3",
+      "description": "Reconcile two-flop CDC MTBF traces while preserving unrecorded blank channels (DE05) and sweep provenance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "digital-electronics-14-objective-1",
+      "description": "Compute two-flop and three-flop CDC synchronizer MTBF scaling and single-cycle pulse capture limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-5"
+      ]
+    },
+    {
+      "id": "digital-electronics-14-objective-2",
+      "description": "Design Gray-coded asynchronous FIFO pointers and distinguish FULL from EMPTY across clock domains.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-5"
+      ]
+    },
+    {
+      "id": "digital-electronics-14-objective-3",
+      "description": "Size asynchronous FIFO burst depth and evaluate closed-loop 4-phase Req/Ack handshake latency.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-5"
+      ]
+    },
+    {
+      "id": "digital-electronics-project-guide-objective-1",
+      "description": "Compute static noise margins, setup f_max, and hold slack across rehearsal and project interface candidates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "digital-electronics-project-guide-objective-2",
+      "description": "Evaluate total power budgets and two-flop CDC MTBF against screening thresholds to isolate passing candidates.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "digital-electronics-project-guide-objective-3",
+      "description": "Distinguish synthetic five-equation candidate screening from ASIC sign-off, safety certification, and clinical claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "digital-electronics-15-objective-1",
+      "description": "Chain CMOS voltage scaling, RC delay, synchronous closure, power, and CDC MTBF in an integrated interface audit.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "digital-electronics-15-objective-2",
+      "description": "Verify zero-skew, near-threshold, and zero-resolution-time asymptotic limits across coupled equations.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "digital-electronics-15-objective-3",
+      "description": "Audit dimensional consistency and multi-domain sensitivity trade-offs across supply and frequency corners.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "digital-electronics-16-objective-1",
+      "description": "Diagnose parameter degeneracies in scalar f_max, lumped total power, and single-frequency CDC measurements.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "digital-electronics-16-objective-2",
+      "description": "Propose orthogonal hold-margin, frequency-power, and log-MTBF perturbations that isolate physical constants.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "digital-electronics-16-objective-3",
+      "description": "Separate synthetic mathematical identifiability from foundry PDK sign-off, safety certification, or clinical claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "digital-electronics-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Positional number systems, two's complement & overflow bounds",
+        "lesson_ids": [
+          "digital-electronics-1"
+        ],
+        "assessment_ids": [
+          "digital-electronics-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Boolean algebra, canonical forms & universal gate synthesis",
+        "lesson_ids": [
+          "digital-electronics-2"
+        ],
+        "assessment_ids": [
+          "digital-electronics-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Karnaugh-map minimization, don't-cares & Quine-McCluskey",
+        "lesson_ids": [
+          "digital-electronics-3"
+        ],
+        "assessment_ids": [
+          "digital-electronics-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Digital abstraction, static noise margins & CMOS switch networks",
+        "lesson_ids": [
+          "digital-electronics-4"
+        ],
+        "assessment_ids": [
+          "digital-electronics-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "CMOS RC propagation delay, logical effort & power dissipation",
+        "lesson_ids": [
+          "digital-electronics-5"
+        ],
+        "assessment_ids": [
+          "digital-electronics-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Combinational blocks: multiplexers, decoders, encoders & shifters",
+        "lesson_ids": [
+          "digital-electronics-6"
+        ],
+        "assessment_ids": [
+          "digital-electronics-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Binary adders, carry-lookahead speedup, multipliers & static hazards",
+        "lesson_ids": [
+          "digital-electronics-7"
+        ],
+        "assessment_ids": [
+          "digital-electronics-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Bistable latches, edge-triggered flip-flops & metastability MTBF",
+        "lesson_ids": [
+          "digital-electronics-8"
+        ],
+        "assessment_ids": [
+          "digital-electronics-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Synchronous timing closure: critical paths, signed skew & jitter",
+        "lesson_ids": [
+          "digital-electronics-9"
+        ],
+        "assessment_ids": [
+          "digital-electronics-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Finite-state machines: Moore vs. Mealy, encoding & glitch-free outputs",
+        "lesson_ids": [
+          "digital-electronics-10"
+        ],
+        "assessment_ids": [
+          "digital-electronics-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Counters, shift registers, 6T SRAM arrays & FPGA K-LUT mapping",
+        "lesson_ids": [
+          "digital-electronics-11"
+        ],
+        "assessment_ids": [
+          "digital-electronics-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "RTL datapath-controller (FSMD) & synthetic timing/CDC virtual lab",
+        "lesson_ids": [
+          "digital-electronics-12",
+          "digital-electronics-13"
+        ],
+        "assessment_ids": [
+          "digital-electronics-12-practice",
+          "digital-electronics-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Clock-domain crossing (CDC) synchronizers & optional project guide",
+        "lesson_ids": [
+          "digital-electronics-14",
+          "digital-electronics-project-guide"
+        ],
+        "assessment_ids": [
+          "digital-electronics-14-practice",
+          "digital-electronics-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative quantitative synthesis & timing-power-CDC identifiability case",
+        "lesson_ids": [
+          "digital-electronics-15",
+          "digital-electronics-16"
+        ],
+        "assessment_ids": [
+          "digital-electronics-15-practice",
+          "digital-electronics-16-practice",
+          "digital-electronics-integrative-project",
+          "digital-electronics-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, virtual lab, and optional project durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "digital-electronics-module-1",
+      "title": "Positional Number Systems, Two's Complement Arithmetic & Overflow Bounds",
+      "source_ids": [
+        "digital-electronics-ref-mit-6004-c1",
+        "digital-electronics-ref-libretexts-ee"
+      ],
+      "lessons": [
+        {
+          "id": "digital-electronics-1",
+          "title": "Positional Number Systems, Two's Complement Arithmetic & Overflow Bounds",
+          "reading": "modules/01-number-systems-twos-complement-overflow.md",
+          "worked_example": "For 8-bit signed operands A = -74 (0xB6) and B = -68 (0xBC), binary addition yields (1) 0x72 (+114) with C_7 = 0 and C_8 = 1; signed overflow V = C_8 xor C_7 = 1 confirms wraparound modulo 256, while decimal 13 (1101_2) maps to Gray code 1011_2 (11).",
+          "objectives": [
+            "digital-electronics-1-objective-1",
+            "digital-electronics-1-objective-2",
+            "digital-electronics-1-objective-3"
+          ],
+          "question_ids": [
+            "digital-electronics-1:twos-comp-min",
+            "digital-electronics-1:fixed-point-value",
+            "digital-electronics-1:overflow-gray-table",
+            "digital-electronics-1:number-codes-select",
+            "digital-electronics-1:sign-extension-rule",
+            "digital-electronics-1:bcd-efficiency"
+          ],
+          "card_ids": [
+            "digital-electronics-1-card-1",
+            "digital-electronics-1-card-2",
+            "digital-electronics-1-card-3",
+            "digital-electronics-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-electronics-module-2",
+      "title": "Boolean Algebra, Canonical Minterms/Maxterms & Universal Gate Synthesis",
+      "source_ids": [
+        "digital-electronics-ref-mit-6004-c4",
+        "digital-electronics-ref-libretexts-ee"
+      ],
+      "lessons": [
+        {
+          "id": "digital-electronics-2",
+          "title": "Boolean Algebra, Canonical Minterms/Maxterms & Universal Gate Synthesis",
+          "reading": "modules/02-boolean-algebra-canonical-forms-universal-gates.md",
+          "worked_example": "Given F(A,B,C) = A*B + ~A*C + B*C, the consensus theorem removes B*C to yield A*B + ~A*C (4 literals), spanning active minterms sum m(1,3,6,7) = prod M(0,2,4,5) and mapping via bubble pushing to 3 two-input NAND gates (4 if generating ~A).",
+          "objectives": [
+            "digital-electronics-2-objective-1",
+            "digital-electronics-2-objective-2",
+            "digital-electronics-2-objective-3"
+          ],
+          "question_ids": [
+            "digital-electronics-2:minterm-count",
+            "digital-electronics-2:sop-minterm-sum",
+            "digital-electronics-2:canonical-nand-table",
+            "digital-electronics-2:boolean-laws-select",
+            "digital-electronics-2:nor-and-construction",
+            "digital-electronics-2:shannon-cofactor"
+          ],
+          "card_ids": [
+            "digital-electronics-2-card-1",
+            "digital-electronics-2-card-2",
+            "digital-electronics-2-card-3",
+            "digital-electronics-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-electronics-module-3",
+      "title": "Karnaugh-Map Minimization, Don't-Care Conditions & Prime Implicants",
+      "source_ids": [
+        "digital-electronics-ref-mit-6004-c4",
+        "digital-electronics-ref-libretexts-ee"
+      ],
+      "lessons": [
+        {
+          "id": "digital-electronics-3",
+          "title": "Karnaugh-Map Minimization, Don't-Care Conditions & Prime Implicants",
+          "reading": "modules/03-karnaugh-maps-dont-cares-quine-mccluskey.md",
+          "worked_example": "Minimizing F(A,B,C,D) = sum m(1,3,5,7,12,13) + d(9,11,15) merges all odd cells {1,3,5,7,9,11,13,15} into essential prime implicant D (1 literal) and pairs {12,13} into essential prime implicant A*B*~C (3 literals), yielding minimal SOP F = D + A*B*~C with 4 literals.",
+          "objectives": [
+            "digital-electronics-3-objective-1",
+            "digital-electronics-3-objective-2",
+            "digital-electronics-3-objective-3"
+          ],
+          "question_ids": [
+            "digital-electronics-3:kmap-min-literals",
+            "digital-electronics-3:qm-merge-vars",
+            "digital-electronics-3:kmap-epi-table",
+            "digital-electronics-3:kmap-dontcare-select",
+            "digital-electronics-3:cyclic-pi-chart",
+            "digital-electronics-3:kmap-wraparound"
+          ],
+          "card_ids": [
+            "digital-electronics-3-card-1",
+            "digital-electronics-3-card-2",
+            "digital-electronics-3-card-3",
+            "digital-electronics-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-electronics-module-4",
+      "title": "Digital Abstraction, Static Voltage Transfer & CMOS Complementary Networks",
+      "source_ids": [
+        "digital-electronics-ref-mit-6004-c2",
+        "digital-electronics-ref-mit-6004-c3"
+      ],
+      "lessons": [
+        {
+          "id": "digital-electronics-4",
+          "title": "Digital Abstraction, Static Voltage Transfer & CMOS Complementary Networks",
+          "reading": "modules/04-cmos-voltage-transfer-noise-margins.md",
+          "worked_example": "With V_DD = 1.80 V, V_OH = 1.72 V, V_IH = 1.16 V, V_IL = 0.64 V, and V_OL = 0.08 V, both NM_H and NM_L equal 0.56 V; equal-sized NMOS/PMOS under mu_n/mu_p = 2.25 gives sqrt(k_p/k_n) = 0.6667 and shifts switching threshold V_M down to 0.800 V.",
+          "objectives": [
+            "digital-electronics-4-objective-1",
+            "digital-electronics-4-objective-2",
+            "digital-electronics-4-objective-3"
+          ],
+          "question_ids": [
+            "digital-electronics-4:inverter-vm",
+            "digital-electronics-4:nor3-pmos-width",
+            "digital-electronics-4:noise-margin-table",
+            "digital-electronics-4:cmos-network-select",
+            "digital-electronics-4:cmos-aoif-pdn",
+            "digital-electronics-4:static-power-reason"
+          ],
+          "card_ids": [
+            "digital-electronics-4-card-1",
+            "digital-electronics-4-card-2",
+            "digital-electronics-4-card-3",
+            "digital-electronics-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-electronics-module-5",
+      "title": "CMOS Dynamic Switching, RC Propagation Delay & Power Dissipation",
+      "source_ids": [
+        "digital-electronics-ref-mit-6004-c3",
+        "digital-electronics-ref-mit-6374-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "digital-electronics-5",
+          "title": "CMOS Dynamic Switching, RC Propagation Delay & Power Dissipation",
+          "reading": "modules/05-cmos-rc-delay-logical-effort-power.md",
+          "worked_example": "Driving C_L = 80.0 fF through R_eff = 1.50 kohm gives falling propagation delay t_pHL = 0.693 * 1500 * 8.0e-14 = 83.2 ps; at V_DD = 1.20 V, f = 250 MHz, and alpha = 0.20, dynamic power is 5.76 uW, while a 3-stage buffer driving H = 64 optimizes at f_hat = 4.0 and D_min = 15.0 tau_0.",
+          "objectives": [
+            "digital-electronics-5-objective-1",
+            "digital-electronics-5-objective-2",
+            "digital-electronics-5-objective-3"
+          ],
+          "question_ids": [
+            "digital-electronics-5:rc-prop-delay-ps",
+            "digital-electronics-5:dynamic-power-uw",
+            "digital-electronics-5:logical-effort-table",
+            "digital-electronics-5:power-delay-select",
+            "digital-electronics-5:elmore-ladder",
+            "digital-electronics-5:short-circuit-power"
+          ],
+          "card_ids": [
+            "digital-electronics-5-card-1",
+            "digital-electronics-5-card-2",
+            "digital-electronics-5-card-3",
+            "digital-electronics-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-electronics-module-6",
+      "title": "Combinational Building Blocks: Multiplexers, Decoders, Encoders & Shifters",
+      "source_ids": [
+        "digital-electronics-ref-mit-6004-c4",
+        "digital-electronics-ref-libretexts-ee"
+      ],
+      "lessons": [
+        {
+          "id": "digital-electronics-6",
+          "title": "Combinational Building Blocks: Multiplexers, Decoders, Encoders & Shifters",
+          "reading": "modules/06-combinational-building-blocks-mux-decoders.md",
+          "worked_example": "Evaluating cofactors of F(A,B,C) = sum m(1,2,5,6,7) on select lines (A,B) routes (D_0,D_1,D_2,D_3) = (C, ~C, C, 1) into a 4-to-1 mux; a 32-bit logarithmic barrel shifter cascades 5 stages of 32 muxes (160 muxes total), settling in 0.25 + 5*0.18 = 1.15 ns.",
+          "objectives": [
+            "digital-electronics-6-objective-1",
+            "digital-electronics-6-objective-2",
+            "digital-electronics-6-objective-3"
+          ],
+          "question_ids": [
+            "digital-electronics-6:barrel-shifter-delay",
+            "digital-electronics-6:decoder-4to16-count",
+            "digital-electronics-6:mux-shannon-table",
+            "digital-electronics-6:blocks-design-select",
+            "digital-electronics-6:priority-encoder-out",
+            "digital-electronics-6:decoder-or-synthesis"
+          ],
+          "card_ids": [
+            "digital-electronics-6-card-1",
+            "digital-electronics-6-card-2",
+            "digital-electronics-6-card-3",
+            "digital-electronics-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-electronics-module-7",
+      "title": "Binary Adders, Carry-Lookahead Speedup, Multipliers & Combinational Hazards",
+      "source_ids": [
+        "digital-electronics-ref-mit-6004-c4",
+        "digital-electronics-ref-libretexts-ee"
+      ],
+      "lessons": [
+        {
+          "id": "digital-electronics-7",
+          "title": "Binary Adders, Carry-Lookahead Speedup, Multipliers & Combinational Hazards",
+          "reading": "modules/07-binary-adders-carry-lookahead-multipliers-hazards.md",
+          "worked_example": "A 16-bit ripple-carry adder (t_GP = 0.25 ns, 15 carry steps at 0.35 ns, t_sum = 0.30 ns) requires 5.80 ns, whereas a 16-bit 4-bit-block hierarchical CLA takes 0.25 + 3*0.45 + 0.20 = 1.80 ns (3.22x faster); adding consensus term B*C eliminates static-1 glitches on A*B + ~A*C.",
+          "objectives": [
+            "digital-electronics-7-objective-1",
+            "digital-electronics-7-objective-2",
+            "digital-electronics-7-objective-3"
+          ],
+          "question_ids": [
+            "digital-electronics-7:rca-16bit-delay",
+            "digital-electronics-7:cla-16bit-delay",
+            "digital-electronics-7:cla-hazard-table",
+            "digital-electronics-7:adder-hazard-select",
+            "digital-electronics-7:cla-c2-formula",
+            "digital-electronics-7:array-multiplier-width"
+          ],
+          "card_ids": [
+            "digital-electronics-7-card-1",
+            "digital-electronics-7-card-2",
+            "digital-electronics-7-card-3",
+            "digital-electronics-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-electronics-module-8",
+      "title": "Bistable Storage, SR/D Latches, Edge-Triggered Flip-Flops & Metastability",
+      "source_ids": [
+        "digital-electronics-ref-mit-6004-c5"
+      ],
+      "lessons": [
+        {
+          "id": "digital-electronics-8",
+          "title": "Bistable Storage, SR/D Latches, Edge-Triggered Flip-Flops & Metastability",
+          "reading": "modules/08-latches-flip-flops-metastability.md",
+          "worked_example": "Sampling f_d = 5.0 MHz at f_c = 200 MHz with T_0 = 0.12 ns, tau = 0.18 ns, and t_r = 2.95 ns yields single-flop MTBF = exp(2.95/0.18)/(1.2e-10*2e8*5e6) = 109.3 s; removing 1.80 ns intermediate logic expands t_r to 4.75 ns and boosts MTBF by exp(10) = 22,026x to 2.41e6 s.",
+          "objectives": [
+            "digital-electronics-8-objective-1",
+            "digital-electronics-8-objective-2",
+            "digital-electronics-8-objective-3"
+          ],
+          "question_ids": [
+            "digital-electronics-8:single-flop-mtbf",
+            "digital-electronics-8:aperture-width",
+            "digital-electronics-8:latch-mtbf-table",
+            "digital-electronics-8:sequential-elements-select",
+            "digital-electronics-8:d-latch-vs-ff",
+            "digital-electronics-8:metastability-resolution-law"
+          ],
+          "card_ids": [
+            "digital-electronics-8-card-1",
+            "digital-electronics-8-card-2",
+            "digital-electronics-8-card-3",
+            "digital-electronics-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-electronics-module-9",
+      "title": "Synchronous Timing Discipline: Critical Paths, Clock Skew & Jitter",
+      "source_ids": [
+        "digital-electronics-ref-mit-6004-c5",
+        "digital-electronics-ref-mit-6004-c7"
+      ],
+      "lessons": [
+        {
+          "id": "digital-electronics-9",
+          "title": "Synchronous Timing Discipline: Critical Paths, Clock Skew & Jitter",
+          "reading": "modules/09-synchronous-timing-closure-skew-jitter.md",
+          "worked_example": "With t_pcq = 0.45 ns, t_pd = 5.40 ns, t_su = 0.35 ns, t_jitter = 0.20 ns, and positive capture-minus-launch skew +0.25 ns, T_clk,min = 6.15 ns (f_max = 162.60 MHz), while t_ccq = 0.25 ns, t_cd = 0.55 ns, and t_h = 0.30 ns leave hold slack +0.25 ns (max skew 0.50 ns).",
+          "objectives": [
+            "digital-electronics-9-objective-1",
+            "digital-electronics-9-objective-2",
+            "digital-electronics-9-objective-3"
+          ],
+          "question_ids": [
+            "digital-electronics-9:sync-fmax-mhz",
+            "digital-electronics-9:hold-slack-ns",
+            "digital-electronics-9:pipeline-timing-table",
+            "digital-electronics-9:timing-closure-select",
+            "digital-electronics-9:max-tolerable-skew",
+            "digital-electronics-9:jitter-setup-effect"
+          ],
+          "card_ids": [
+            "digital-electronics-9-card-1",
+            "digital-electronics-9-card-2",
+            "digital-electronics-9-card-3",
+            "digital-electronics-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-electronics-module-10",
+      "title": "Finite-State Machines: Moore vs. Mealy Synthesis, Encoding & Hazard-Free Outputs",
+      "source_ids": [
+        "digital-electronics-ref-mit-6004-c6",
+        "digital-electronics-ref-mit-6111-notes"
+      ],
+      "lessons": [
+        {
+          "id": "digital-electronics-10",
+          "title": "Finite-State Machines: Moore vs. Mealy Synthesis, Encoding & Hazard-Free Outputs",
+          "reading": "modules/10-finite-state-machines-moore-mealy.md",
+          "worked_example": "An overlapping '101' sequence detector needs 3 Mealy states versus 4 Moore states; an 11-state binary FSM uses 4 flip-flops with 5 unused recovery codes (versus 11 flops and 2037 illegal codes in one-hot), and internal next-state delay 1.80 ns plus 0.60 ns flop overhead sets f_max = 416.7 MHz.",
+          "objectives": [
+            "digital-electronics-10-objective-1",
+            "digital-electronics-10-objective-2",
+            "digital-electronics-10-objective-3"
+          ],
+          "question_ids": [
+            "digital-electronics-10:binary-unused-states",
+            "digital-electronics-10:moore-internal-fmax",
+            "digital-electronics-10:fsm-moore-mealy-table",
+            "digital-electronics-10:fsm-encoding-select",
+            "digital-electronics-10:safe-fsm-default",
+            "digital-electronics-10:moore-state-equiv"
+          ],
+          "card_ids": [
+            "digital-electronics-10-card-1",
+            "digital-electronics-10-card-2",
+            "digital-electronics-10-card-3",
+            "digital-electronics-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-electronics-module-11",
+      "title": "Counters, Shift Registers, Memory Arrays (SRAM/ROM) & FPGA LUT Mapping",
+      "source_ids": [
+        "digital-electronics-ref-mit-6111-syllabus",
+        "digital-electronics-ref-mit-6111-notes",
+        "digital-electronics-ref-mit-6374-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "digital-electronics-11",
+          "title": "Counters, Shift Registers, Memory Arrays (SRAM/ROM) & FPGA LUT Mapping",
+          "reading": "modules/11-counters-registers-sram-luts.md",
+          "worked_example": "An 8-bit ripple counter (t_pcq = 0.35 ns, t_su = 0.25 ns) limits parallel readout to 3.05 ns (327.9 MHz), whereas an 8-bit synchronous counter reaches 1.65 ns (606.1 MHz); a 64 KiB (524,288-bit) 1024x512 6T SRAM uses 10 row address bits and 3.146M core transistors.",
+          "objectives": [
+            "digital-electronics-11-objective-1",
+            "digital-electronics-11-objective-2",
+            "digital-electronics-11-objective-3"
+          ],
+          "question_ids": [
+            "digital-electronics-11:ripple-counter-fmax",
+            "digital-electronics-11:lfsr-cycle-length",
+            "digital-electronics-11:sram-lut-table",
+            "digital-electronics-11:memory-lut-select",
+            "digital-electronics-11:sync-counter-speedup",
+            "digital-electronics-11:lfsr-lockup"
+          ],
+          "card_ids": [
+            "digital-electronics-11-card-1",
+            "digital-electronics-11-card-2",
+            "digital-electronics-11-card-3",
+            "digital-electronics-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-electronics-module-12",
+      "title": "RTL Design: Datapath-Controller (FSMD) Partitioning & Serial Interface Timing",
+      "source_ids": [
+        "digital-electronics-ref-mit-6004-c6",
+        "digital-electronics-ref-mit-6111-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "digital-electronics-12",
+          "title": "RTL Design: Datapath-Controller (FSMD) Partitioning & Serial Interface Timing",
+          "reading": "modules/12-rtl-datapath-control-fsm-d.md",
+          "worked_example": "A 2-stage resource-shared FSMD executes an 8-tap FIR filter in 9 cycles at 3.70 ns (30.03 MSamples/s); an 11-bit 115,200-baud UART frame (8 payload bits) achieves 72.73% framing efficiency (83,782 bit/s net) and tolerates up to 3.33% combined TX+RX clock mismatch at the 10.5-bit sample.",
+          "objectives": [
+            "digital-electronics-12-objective-1",
+            "digital-electronics-12-objective-2",
+            "digital-electronics-12-objective-3"
+          ],
+          "question_ids": [
+            "digital-electronics-12:uart-efficiency-pct",
+            "digital-electronics-12:fsmd-throughput-msps",
+            "digital-electronics-12:uart-fsmd-table",
+            "digital-electronics-12:fsmd-serial-select",
+            "digital-electronics-12:fsmd-partition-role",
+            "digital-electronics-12:spi-edge-margin"
+          ],
+          "card_ids": [
+            "digital-electronics-12-card-1",
+            "digital-electronics-12-card-2",
+            "digital-electronics-12-card-3",
+            "digital-electronics-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-electronics-module-13",
+      "title": "Virtual Lab: Synthetic Timing Closure, Metastability & CDC Trace Reconciliation",
+      "source_ids": [
+        "digital-electronics-ref-mit-6004-c5",
+        "digital-electronics-ref-mit-6111-notes"
+      ],
+      "lessons": [
+        {
+          "id": "digital-electronics-13",
+          "title": "Virtual Lab: Synthetic Timing Closure, Metastability & CDC Trace Reconciliation",
+          "reading": "labs/digital-timing-cdc-lab.md",
+          "worked_example": "On trace DE01 (setup-sweep), T_clk=8.00 ns and t_skew=+0.10 ns yield setup slack 1.200 ns, hold slack 0.500 ns, and two-flop MTBF 2.197e4 yr (t_r=7.80 ns); DE04 flags a fast-path hold-slack mismatch (+0.320 predicted vs -0.3500 recorded), while DE05 preserves a blank unrecorded MTBF cell.",
+          "objectives": [
+            "digital-electronics-13-objective-1",
+            "digital-electronics-13-objective-2",
+            "digital-electronics-13-objective-3"
+          ],
+          "question_ids": [
+            "digital-electronics-13:de03-setup-slack",
+            "digital-electronics-13:de06-mtbf-yr",
+            "digital-electronics-13:lab-reconciliation",
+            "digital-electronics-13:lab-provenance-select",
+            "digital-electronics-13:de05-missing-rule",
+            "digital-electronics-13:de01-setup-margin"
+          ],
+          "card_ids": [
+            "digital-electronics-13-card-1",
+            "digital-electronics-13-card-2",
+            "digital-electronics-13-card-3",
+            "digital-electronics-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-electronics-module-14",
+      "title": "Clock-Domain Crossing (CDC): Multi-Flop Synchronizers, Gray Pointers & Async FIFOs",
+      "source_ids": [
+        "digital-electronics-ref-mit-6111-syllabus",
+        "digital-electronics-ref-mit-6111-notes"
+      ],
+      "lessons": [
+        {
+          "id": "digital-electronics-14",
+          "title": "Clock-Domain Crossing (CDC): Multi-Flop Synchronizers, Gray Pointers & Async FIFOs",
+          "reading": "modules/13-clock-domain-crossing-cdc-synchronizers.md",
+          "worked_example": "At f_B = 200 MHz (t_r = 4.80 ns, tau = 0.18 ns, T_0 = 0.10 ns, f_d = 20 MHz), a 2-flop synchronizer yields MTBF_2 = 9.53e5 s (~11.0 days), while a 3rd stage boosts MTBF_3 by exp(26.67) to 1.15e10 yr; an 80-word 100 MHz burst draining at 60 MHz requires at least 80 - 48 = 32 FIFO entries.",
+          "objectives": [
+            "digital-electronics-14-objective-1",
+            "digital-electronics-14-objective-2",
+            "digital-electronics-14-objective-3"
+          ],
+          "question_ids": [
+            "digital-electronics-14:cdc-2flop-mtbf-s",
+            "digital-electronics-14:async-fifo-depth",
+            "digital-electronics-14:cdc-fifo-table",
+            "digital-electronics-14:cdc-rules-select",
+            "digital-electronics-14:pulse-sync-limit",
+            "digital-electronics-14:req-ack-latency"
+          ],
+          "card_ids": [
+            "digital-electronics-14-card-1",
+            "digital-electronics-14-card-2",
+            "digital-electronics-14-card-3",
+            "digital-electronics-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-electronics-module-15",
+      "title": "Coupled Digital Interface & Timing-CDC Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "digital-electronics-ref-mit-6004-c8",
+        "digital-electronics-ref-mit-6111-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "digital-electronics-project-guide",
+          "title": "Coupled Digital Interface & Timing-CDC Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/digital-interface-audit-project-guide.md",
+          "worked_example": "For synthetic candidate X_DIG, NM_min = 0.550 V (>= 0.45 V), T_clk,min = 6.55 ns gives f_max = 152.67 MHz (>= 125 MHz), hold slack = 0.450 ns (>= 0.25 ns), P_tot = 5.402 mW (<= 10.0 mW), and two-flop CDC MTBF = 1.211e5 yr (>= 1000 yr), passing all five checks.",
+          "objectives": [
+            "digital-electronics-project-guide-objective-1",
+            "digital-electronics-project-guide-objective-2",
+            "digital-electronics-project-guide-objective-3"
+          ],
+          "question_ids": [
+            "digital-electronics-project-guide:rehearsal-r1-fmax",
+            "digital-electronics-project-guide:rehearsal-r1-ptot",
+            "digital-electronics-project-guide:rehearsal-full-reconcile",
+            "digital-electronics-project-guide:rehearsal-assumptions",
+            "digital-electronics-project-guide:rehearsal-r2-nm",
+            "digital-electronics-project-guide:project-scope-boundary"
+          ],
+          "card_ids": [
+            "digital-electronics-project-guide-card-1",
+            "digital-electronics-project-guide-card-2",
+            "digital-electronics-project-guide-card-3",
+            "digital-electronics-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-electronics-module-16",
+      "title": "Cumulative Quantitative Synthesis: Coupled CMOS, Timing, Power & CDC Limits",
+      "source_ids": [
+        "digital-electronics-ref-mit-6004-c7",
+        "digital-electronics-ref-mit-6374-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "digital-electronics-15",
+          "title": "Cumulative Quantitative Synthesis: Coupled CMOS, Timing, Power & CDC Limits",
+          "reading": "modules/14-cumulative-quantitative-synthesis.md",
+          "worked_example": "Scaling a 50.0 pF (alpha = 0.30) controller from (1.80 V, 100 MHz, P_leak = 2.00 mW -> 6.860 mW) to (1.20 V, 80 MHz, P_leak = 1.20 mW -> 2.928 mW) cuts total power by 57.3%, while baseline t_r = 9.80 ns (tau = 0.20 ns) preserves MTBF = 6.048e8 yr before near-threshold tau growth.",
+          "objectives": [
+            "digital-electronics-15-objective-1",
+            "digital-electronics-15-objective-2",
+            "digital-electronics-15-objective-3"
+          ],
+          "question_ids": [
+            "digital-electronics-15:synth-downscale-power",
+            "digital-electronics-15:synth-edp-pjns",
+            "digital-electronics-15:synth-audit-table",
+            "digital-electronics-15:synth-limits-select",
+            "digital-electronics-15:dimensional-power-check",
+            "digital-electronics-15:coupled-vdd-risk"
+          ],
+          "card_ids": [
+            "digital-electronics-15-card-1",
+            "digital-electronics-15-card-2",
+            "digital-electronics-15-card-3",
+            "digital-electronics-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-electronics-module-17",
+      "title": "Case Analysis: Timing Degeneracy, Glitch Masking & Model Identifiability in Digital Interfaces",
+      "source_ids": [
+        "digital-electronics-ref-mit-6004-c8",
+        "digital-electronics-ref-mit-6374-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "digital-electronics-16",
+          "title": "Case Analysis: Timing Degeneracy, Glitch Masking & Model Identifiability in Digital Interfaces",
+          "reading": "modules/15-model-identifiability-case-analysis.md",
+          "worked_example": "Models C1 (t_pd=7.20 ns, t_skew=0.00 ns) and C2 (t_pd=7.60 ns, t_skew=+0.40 ns) both yield T_clk,min = 8.00 ns (125.0 MHz), yet separate by 0.400 ns on hold slack (+0.400 ns vs 0.000 ns); a two-point CDC sweep (100 s at 4.00 ns vs 14,841 s at 5.00 ns) isolates tau = 0.209 ns.",
+          "objectives": [
+            "digital-electronics-16-objective-1",
+            "digital-electronics-16-objective-2",
+            "digital-electronics-16-objective-3"
+          ],
+          "question_ids": [
+            "digital-electronics-16:discrim-c1-hold",
+            "digital-electronics-16:discrim-tau-extract",
+            "digital-electronics-16:model-identifiability-table",
+            "digital-electronics-16:identifiability-select",
+            "digital-electronics-16:glitch-power-masking",
+            "digital-electronics-16:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "digital-electronics-16-card-1",
+            "digital-electronics-16-card-2",
+            "digital-electronics-16-card-3",
+            "digital-electronics-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "digital-electronics-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Positional Number Systems, Two's Complement Arithmetic & Overflow Bounds practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "digital-electronics-1-objective-1",
+        "digital-electronics-1-objective-2",
+        "digital-electronics-1-objective-3",
+        "digital-electronics-outcome-1"
+      ],
+      "question_ids": [
+        "digital-electronics-1:twos-comp-min",
+        "digital-electronics-1:fixed-point-value",
+        "digital-electronics-1:overflow-gray-table",
+        "digital-electronics-1:number-codes-select",
+        "digital-electronics-1:sign-extension-rule",
+        "digital-electronics-1:bcd-efficiency"
+      ],
+      "points": 9
+    },
+    {
+      "id": "digital-electronics-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Boolean Algebra, Canonical Minterms/Maxterms & Universal Gate Synthesis practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "digital-electronics-2-objective-1",
+        "digital-electronics-2-objective-2",
+        "digital-electronics-2-objective-3",
+        "digital-electronics-outcome-1"
+      ],
+      "question_ids": [
+        "digital-electronics-2:minterm-count",
+        "digital-electronics-2:sop-minterm-sum",
+        "digital-electronics-2:canonical-nand-table",
+        "digital-electronics-2:boolean-laws-select",
+        "digital-electronics-2:nor-and-construction",
+        "digital-electronics-2:shannon-cofactor"
+      ],
+      "points": 9
+    },
+    {
+      "id": "digital-electronics-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Karnaugh-Map Minimization, Don't-Care Conditions & Prime Implicants practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "digital-electronics-3-objective-1",
+        "digital-electronics-3-objective-2",
+        "digital-electronics-3-objective-3",
+        "digital-electronics-outcome-1"
+      ],
+      "question_ids": [
+        "digital-electronics-3:kmap-min-literals",
+        "digital-electronics-3:qm-merge-vars",
+        "digital-electronics-3:kmap-epi-table",
+        "digital-electronics-3:kmap-dontcare-select",
+        "digital-electronics-3:cyclic-pi-chart",
+        "digital-electronics-3:kmap-wraparound"
+      ],
+      "points": 9
+    },
+    {
+      "id": "digital-electronics-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Digital Abstraction, Static Voltage Transfer & CMOS Complementary Networks practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "digital-electronics-4-objective-1",
+        "digital-electronics-4-objective-2",
+        "digital-electronics-4-objective-3",
+        "digital-electronics-outcome-2"
+      ],
+      "question_ids": [
+        "digital-electronics-4:inverter-vm",
+        "digital-electronics-4:nor3-pmos-width",
+        "digital-electronics-4:noise-margin-table",
+        "digital-electronics-4:cmos-network-select",
+        "digital-electronics-4:cmos-aoif-pdn",
+        "digital-electronics-4:static-power-reason"
+      ],
+      "points": 9
+    },
+    {
+      "id": "digital-electronics-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "CMOS Dynamic Switching, RC Propagation Delay & Power Dissipation practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "digital-electronics-5-objective-1",
+        "digital-electronics-5-objective-2",
+        "digital-electronics-5-objective-3",
+        "digital-electronics-outcome-2"
+      ],
+      "question_ids": [
+        "digital-electronics-5:rc-prop-delay-ps",
+        "digital-electronics-5:dynamic-power-uw",
+        "digital-electronics-5:logical-effort-table",
+        "digital-electronics-5:power-delay-select",
+        "digital-electronics-5:elmore-ladder",
+        "digital-electronics-5:short-circuit-power"
+      ],
+      "points": 9
+    },
+    {
+      "id": "digital-electronics-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Combinational Building Blocks: Multiplexers, Decoders, Encoders & Shifters practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "digital-electronics-6-objective-1",
+        "digital-electronics-6-objective-2",
+        "digital-electronics-6-objective-3",
+        "digital-electronics-outcome-3"
+      ],
+      "question_ids": [
+        "digital-electronics-6:barrel-shifter-delay",
+        "digital-electronics-6:decoder-4to16-count",
+        "digital-electronics-6:mux-shannon-table",
+        "digital-electronics-6:blocks-design-select",
+        "digital-electronics-6:priority-encoder-out",
+        "digital-electronics-6:decoder-or-synthesis"
+      ],
+      "points": 9
+    },
+    {
+      "id": "digital-electronics-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Binary Adders, Carry-Lookahead Speedup, Multipliers & Combinational Hazards practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "digital-electronics-7-objective-1",
+        "digital-electronics-7-objective-2",
+        "digital-electronics-7-objective-3",
+        "digital-electronics-outcome-3"
+      ],
+      "question_ids": [
+        "digital-electronics-7:rca-16bit-delay",
+        "digital-electronics-7:cla-16bit-delay",
+        "digital-electronics-7:cla-hazard-table",
+        "digital-electronics-7:adder-hazard-select",
+        "digital-electronics-7:cla-c2-formula",
+        "digital-electronics-7:array-multiplier-width"
+      ],
+      "points": 9
+    },
+    {
+      "id": "digital-electronics-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Bistable Storage, SR/D Latches, Edge-Triggered Flip-Flops & Metastability practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "digital-electronics-8-objective-1",
+        "digital-electronics-8-objective-2",
+        "digital-electronics-8-objective-3",
+        "digital-electronics-outcome-4"
+      ],
+      "question_ids": [
+        "digital-electronics-8:single-flop-mtbf",
+        "digital-electronics-8:aperture-width",
+        "digital-electronics-8:latch-mtbf-table",
+        "digital-electronics-8:sequential-elements-select",
+        "digital-electronics-8:d-latch-vs-ff",
+        "digital-electronics-8:metastability-resolution-law"
+      ],
+      "points": 9
+    },
+    {
+      "id": "digital-electronics-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Synchronous Timing Discipline: Critical Paths, Clock Skew & Jitter practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "digital-electronics-9-objective-1",
+        "digital-electronics-9-objective-2",
+        "digital-electronics-9-objective-3",
+        "digital-electronics-outcome-4"
+      ],
+      "question_ids": [
+        "digital-electronics-9:sync-fmax-mhz",
+        "digital-electronics-9:hold-slack-ns",
+        "digital-electronics-9:pipeline-timing-table",
+        "digital-electronics-9:timing-closure-select",
+        "digital-electronics-9:max-tolerable-skew",
+        "digital-electronics-9:jitter-setup-effect"
+      ],
+      "points": 9
+    },
+    {
+      "id": "digital-electronics-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Finite-State Machines: Moore vs. Mealy Synthesis, Encoding & Hazard-Free Outputs practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "digital-electronics-10-objective-1",
+        "digital-electronics-10-objective-2",
+        "digital-electronics-10-objective-3",
+        "digital-electronics-outcome-4"
+      ],
+      "question_ids": [
+        "digital-electronics-10:binary-unused-states",
+        "digital-electronics-10:moore-internal-fmax",
+        "digital-electronics-10:fsm-moore-mealy-table",
+        "digital-electronics-10:fsm-encoding-select",
+        "digital-electronics-10:safe-fsm-default",
+        "digital-electronics-10:moore-state-equiv"
+      ],
+      "points": 9
+    },
+    {
+      "id": "digital-electronics-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Counters, Shift Registers, Memory Arrays (SRAM/ROM) & FPGA LUT Mapping practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "digital-electronics-11-objective-1",
+        "digital-electronics-11-objective-2",
+        "digital-electronics-11-objective-3",
+        "digital-electronics-outcome-5"
+      ],
+      "question_ids": [
+        "digital-electronics-11:ripple-counter-fmax",
+        "digital-electronics-11:lfsr-cycle-length",
+        "digital-electronics-11:sram-lut-table",
+        "digital-electronics-11:memory-lut-select",
+        "digital-electronics-11:sync-counter-speedup",
+        "digital-electronics-11:lfsr-lockup"
+      ],
+      "points": 9
+    },
+    {
+      "id": "digital-electronics-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "RTL Design: Datapath-Controller (FSMD) Partitioning & Serial Interface Timing practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "digital-electronics-12-objective-1",
+        "digital-electronics-12-objective-2",
+        "digital-electronics-12-objective-3",
+        "digital-electronics-outcome-5"
+      ],
+      "question_ids": [
+        "digital-electronics-12:uart-efficiency-pct",
+        "digital-electronics-12:fsmd-throughput-msps",
+        "digital-electronics-12:uart-fsmd-table",
+        "digital-electronics-12:fsmd-serial-select",
+        "digital-electronics-12:fsmd-partition-role",
+        "digital-electronics-12:spi-edge-margin"
+      ],
+      "points": 9
+    },
+    {
+      "id": "digital-electronics-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic timing closure, metastability, and CDC reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "digital-electronics-13-objective-1",
+        "digital-electronics-13-objective-2",
+        "digital-electronics-13-objective-3",
+        "digital-electronics-outcome-6"
+      ],
+      "question_ids": [
+        "digital-electronics-13:de03-setup-slack",
+        "digital-electronics-13:de06-mtbf-yr",
+        "digital-electronics-13:lab-reconciliation",
+        "digital-electronics-13:lab-provenance-select",
+        "digital-electronics-13:de05-missing-rule",
+        "digital-electronics-13:de01-setup-margin"
+      ],
+      "points": 9
+    },
+    {
+      "id": "digital-electronics-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Clock-Domain Crossing (CDC): Multi-Flop Synchronizers, Gray Pointers & Async FIFOs practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "digital-electronics-14-objective-1",
+        "digital-electronics-14-objective-2",
+        "digital-electronics-14-objective-3",
+        "digital-electronics-outcome-5"
+      ],
+      "question_ids": [
+        "digital-electronics-14:cdc-2flop-mtbf-s",
+        "digital-electronics-14:async-fifo-depth",
+        "digital-electronics-14:cdc-fifo-table",
+        "digital-electronics-14:cdc-rules-select",
+        "digital-electronics-14:pulse-sync-limit",
+        "digital-electronics-14:req-ack-latency"
+      ],
+      "points": 9
+    },
+    {
+      "id": "digital-electronics-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Coupled digital interface project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "digital-electronics-project-guide-objective-1",
+        "digital-electronics-project-guide-objective-2",
+        "digital-electronics-project-guide-objective-3",
+        "digital-electronics-outcome-6"
+      ],
+      "question_ids": [
+        "digital-electronics-project-guide:rehearsal-r1-fmax",
+        "digital-electronics-project-guide:rehearsal-r1-ptot",
+        "digital-electronics-project-guide:rehearsal-full-reconcile",
+        "digital-electronics-project-guide:rehearsal-assumptions",
+        "digital-electronics-project-guide:rehearsal-r2-nm",
+        "digital-electronics-project-guide:project-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "digital-electronics-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: Coupled CMOS, Timing, Power & CDC Limits practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "digital-electronics-15-objective-1",
+        "digital-electronics-15-objective-2",
+        "digital-electronics-15-objective-3",
+        "digital-electronics-outcome-6"
+      ],
+      "question_ids": [
+        "digital-electronics-15:synth-downscale-power",
+        "digital-electronics-15:synth-edp-pjns",
+        "digital-electronics-15:synth-audit-table",
+        "digital-electronics-15:synth-limits-select",
+        "digital-electronics-15:dimensional-power-check",
+        "digital-electronics-15:coupled-vdd-risk"
+      ],
+      "points": 9
+    },
+    {
+      "id": "digital-electronics-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Timing Degeneracy, Glitch Masking & Model Identifiability in Digital Interfaces practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "digital-electronics-16-objective-1",
+        "digital-electronics-16-objective-2",
+        "digital-electronics-16-objective-3",
+        "digital-electronics-outcome-6"
+      ],
+      "question_ids": [
+        "digital-electronics-16:discrim-c1-hold",
+        "digital-electronics-16:discrim-tau-extract",
+        "digital-electronics-16:model-identifiability-table",
+        "digital-electronics-16:identifiability-select",
+        "digital-electronics-16:glitch-power-masking",
+        "digital-electronics-16:scope-exclusion-check"
+      ],
+      "points": 9
+    },
+    {
+      "id": "digital-electronics-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Coupled digital interface project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "digital-electronics-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Digital electronics integrative timing-power-CDC identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/digital-timing-cdc-traces.csv",
+    "assignments/digital-interface-rehearsal.csv",
+    "assessment-specs/digital-interface-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations and switch topologies are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Digital Logic and Computer Interfaces course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV timing/CDC virtual lab, optional coupled digital-interface project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All gate delays, threshold voltages, noise-margin bounds, flip-flop apertures, metastability constants, and bus traces are synthetic teaching models rather than measured silicon characterization.",
+    "Foundry PDK sign-off, ASIC tape-out DRC/LVS rules, vendor FPGA bitstream generation, safety-critical hardware certification (DO-254, IEC 61508), clinical translation, FDA/EMA regulatory approval, commercial medical-device distribution, and human dosing calculations are explicitly out of scope.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "Foundry PDK sign-off, ASIC tape-out verification, and vendor-proprietary FPGA synthesis workflows.",
+    "Safety-critical hardware certification (DO-254, IEC 61508, ISO 26262).",
+    "Clinical translation protocols, FDA/EMA regulatory approval pathways, medical-device commercialization, and human dosing calculations.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}
