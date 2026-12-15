@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "structural-design-site-systems",
+  "cards": [
+    {
+      "id": "structural-design-site-systems-1-card-1",
+      "lesson_id": "structural-design-site-systems-1",
+      "front": "LRFD vs. ASD uplift dead-load factor",
+      "back": "LRFD uses 0.9*D and ASD uses 0.6*D against wind/seismic uplift so permanent dead weight is never over-credited as stabilizing ballast.",
+      "objective_ids": [
+        "structural-design-site-systems-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-1-card-2",
+      "lesson_id": "structural-design-site-systems-1",
+      "front": "Tributary live-load reduction",
+      "back": "L = L_0*(0.25 + 4.57/sqrt(K_LL*A_T)), where K_LL converts geometric tributary area A_T into structural influence area A_I.",
+      "objective_ids": [
+        "structural-design-site-systems-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-1-card-3",
+      "lesson_id": "structural-design-site-systems-1",
+      "front": "ELF base shear & vertical distribution",
+      "back": "V = C_s*W and F_x = (w_x*h_x^k / sum(w_i*h_i^k))*V; larger exponent k shifts lateral force upward and increases M_OT.",
+      "objective_ids": [
+        "structural-design-site-systems-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-1-card-4",
+      "lesson_id": "structural-design-site-systems-1",
+      "front": "Companion-action load combination rule",
+      "back": "Only one transient load takes its full peak factor per combination while companion transient loads take reduced factors (e.g., 0.5*L or 0.5*L_r).",
+      "objective_ids": [
+        "structural-design-site-systems-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-2-card-1",
+      "lesson_id": "structural-design-site-systems-2",
+      "front": "Muller-Breslau influence line principle",
+      "back": "Release the target action (reaction, shear, or moment) and impose a unit compatible displacement; the deflected shape is the influence line.",
+      "objective_ids": [
+        "structural-design-site-systems-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-2-card-2",
+      "lesson_id": "structural-design-site-systems-2",
+      "front": "Propped cantilever redundant reactions",
+      "back": "Upward roller reaction is R_B = (3/8)*w*L for uniform load w and R_B = (5/16)*P for midspan point load P.",
+      "objective_ids": [
+        "structural-design-site-systems-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-2-card-3",
+      "lesson_id": "structural-design-site-systems-2",
+      "front": "Hardy Cross carry-over & modified stiffness",
+      "back": "Carry-over factor to a fixed far end is +1/2; for a true pinned far end, use modified stiffness 0.75*(I/L) with zero further carry-over.",
+      "objective_ids": [
+        "structural-design-site-systems-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-2-card-4",
+      "lesson_id": "structural-design-site-systems-2",
+      "front": "Portal method lateral shear split",
+      "back": "Inflection points are placed at column/girder midpoints and interior columns resist twice the horizontal shear of exterior columns.",
+      "objective_ids": [
+        "structural-design-site-systems-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-3-card-1",
+      "lesson_id": "structural-design-site-systems-3",
+      "front": "Whitney rectangular stress block",
+      "back": "a = A_s*f_y / (0.85*f'_c*b), c = a/beta_1, and nominal flexural strength M_n = A_s*f_y*(d - a/2).",
+      "objective_ids": [
+        "structural-design-site-systems-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-3-card-2",
+      "lesson_id": "structural-design-site-systems-3",
+      "front": "RC flexural tension-controlled strain",
+      "back": "epsilon_t = 0.003*(d - c)/c; when epsilon_t >= 0.005 the section is tension-controlled and phi = 0.90.",
+      "objective_ids": [
+        "structural-design-site-systems-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-3-card-3",
+      "lesson_id": "structural-design-site-systems-3",
+      "front": "RC concrete shear & stirrup truss",
+      "back": "V_c = 0.17*sqrt(f'_c)*b_w*d (N, MPa, mm) and required stirrup spacing s = A_v*f_yt*d / V_s with V_s = V_u/0.75 - V_c.",
+      "objective_ids": [
+        "structural-design-site-systems-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-3-card-4",
+      "lesson_id": "structural-design-site-systems-3",
+      "front": "Shear upper bound V_s cap",
+      "back": "V_s is capped (e.g., 0.66*sqrt(f'_c)*b_w*d) to prevent brittle diagonal compression crushing of the concrete web.",
+      "objective_ids": [
+        "structural-design-site-systems-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-4-card-1",
+      "lesson_id": "structural-design-site-systems-4",
+      "front": "AISC column inelastic-elastic transition",
+      "back": "Threshold KL/r = 4.71*sqrt(E/F_y); below it F_cr = (0.658^(F_y/F_e))*F_y, above it elastic F_cr = 0.877*F_e.",
+      "objective_ids": [
+        "structural-design-site-systems-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-4-card-2",
+      "lesson_id": "structural-design-site-systems-4",
+      "front": "Steel tension limit states",
+      "back": "Check gross yielding (0.90*F_y*A_g) against shear-lag net-section tensile rupture (0.75*F_u*U*A_n) and block shear.",
+      "objective_ids": [
+        "structural-design-site-systems-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-4-card-3",
+      "lesson_id": "structural-design-site-systems-4",
+      "front": "Fillet weld effective throat",
+      "back": "Effective throat thickness t_e = 0.707*w; design shear capacity is 0.75*(0.60*F_EXX)*(0.707*w*L_w).",
+      "objective_ids": [
+        "structural-design-site-systems-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-4-card-4",
+      "lesson_id": "structural-design-site-systems-4",
+      "front": "Slip-critical vs. bearing bolts",
+      "back": "Slip-critical connections prevent service-load joint slip under fatigue, reversing lateral loads, or oversized/slotted holes.",
+      "objective_ids": [
+        "structural-design-site-systems-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-5-card-1",
+      "lesson_id": "structural-design-site-systems-5",
+      "front": "Diagonal braced frame drift",
+      "back": "For single diagonal at angle theta, brace force N_b = V/cos(theta) and lateral drift Delta_brace = V*L_b / (E*A_b*cos^2(theta)).",
+      "objective_ids": [
+        "structural-design-site-systems-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-5-card-2",
+      "lesson_id": "structural-design-site-systems-5",
+      "front": "Strong-column / weak-beam ratio",
+      "back": "Require sum(M*_pc)/sum(M*_pb) > 1.0 at moment-frame joints so ductile plastic hinges form in beams rather than a column soft story.",
+      "objective_ids": [
+        "structural-design-site-systems-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-5-card-3",
+      "lesson_id": "structural-design-site-systems-5",
+      "front": "Rigid diaphragm chord & collector",
+      "back": "Chords carry perimeter bending T = M_max/d_d while collector drag struts gather diaphragm shear axially into braced bays.",
+      "objective_ids": [
+        "structural-design-site-systems-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-5-card-4",
+      "lesson_id": "structural-design-site-systems-5",
+      "front": "Chevron brace unbalanced load",
+      "back": "When the compression brace buckles in an inverted-V bay, the remaining tension brace applies a large downward vertical force at beam midspan.",
+      "objective_ids": [
+        "structural-design-site-systems-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-6-card-1",
+      "lesson_id": "structural-design-site-systems-6",
+      "front": "Terzaghi square footing bearing capacity",
+      "back": "q_u = 1.3*c'*N_c + q_bar*N_q + 0.4*gamma_eff*B*N_gamma; submergence below groundwater lowers gamma_sat to gamma' = gamma_sat - gamma_w.",
+      "objective_ids": [
+        "structural-design-site-systems-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-6-card-2",
+      "lesson_id": "structural-design-site-systems-6",
+      "front": "Footing kern eccentricity limit",
+      "back": "Keeping e = M/V <= B/6 maintains full compression across the base with q_max/min = (V/BL)*(1 +/- 6e/B).",
+      "objective_ids": [
+        "structural-design-site-systems-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-6-card-3",
+      "lesson_id": "structural-design-site-systems-6",
+      "front": "Two-branch 1D consolidation",
+      "back": "Split stress increments at sigma'_p: use recompression index C_r below sigma'_p and virgin compression index C_c above sigma'_p.",
+      "objective_ids": [
+        "structural-design-site-systems-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-6-card-4",
+      "lesson_id": "structural-design-site-systems-6",
+      "front": "Terzaghi consolidation time scaling",
+      "back": "t = T_v*H_dr^2 / c_v; changing from double to single drainage doubles H_dr and quadruples consolidation time t.",
+      "objective_ids": [
+        "structural-design-site-systems-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-7-card-1",
+      "lesson_id": "structural-design-site-systems-7",
+      "front": "Rankine active & passive coefficients",
+      "back": "K_a = tan^2(45 - phi'/2) < 1 and K_p = tan^2(45 + phi'/2) > 1 for level backfill; Coulomb wall friction reduces K_a.",
+      "objective_ids": [
+        "structural-design-site-systems-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-7-card-2",
+      "lesson_id": "structural-design-site-systems-7",
+      "front": "Hydrostatic backfill thrust penalty",
+      "back": "Undrained water behind a wall exerts lateral pressure with unit coefficient 1.0 (not K_a), drastically reducing sliding and overturning margins.",
+      "objective_ids": [
+        "structural-design-site-systems-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-7-card-3",
+      "lesson_id": "structural-design-site-systems-7",
+      "front": "Cantilever wall stability checks",
+      "back": "Check overturning FS_OT = sum(M_R)/sum(M_O), sliding FS_SL = (W*tan(delta_b) + P_p)/P_a, and base bearing eccentricity.",
+      "objective_ids": [
+        "structural-design-site-systems-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-7-card-4",
+      "lesson_id": "structural-design-site-systems-7",
+      "front": "Infinite slope parallel seepage",
+      "back": "FS = [c' + (gamma_sat - gamma_w)*z*cos^2(beta)*tan(phi')] / [gamma_sat*z*sin(beta)*cos(beta)].",
+      "objective_ids": [
+        "structural-design-site-systems-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-8-card-1",
+      "lesson_id": "structural-design-site-systems-8",
+      "front": "Bank-to-compacted earthwork shrinkage",
+      "back": "V_comp = s_shrink * V_bank; convert bank cut and compacted fill to a common basis before computing borrow deficit or spoil surplus.",
+      "objective_ids": [
+        "structural-design-site-systems-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-8-card-2",
+      "lesson_id": "structural-design-site-systems-8",
+      "front": "SI Rational peak discharge",
+      "back": "Q_p = (C_comp * i_mm_h * A_ha) / 360 in m^3/s, evaluated at rainfall duration equal to time of concentration t_c.",
+      "objective_ids": [
+        "structural-design-site-systems-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-8-card-3",
+      "lesson_id": "structural-design-site-systems-8",
+      "front": "SCS Curve Number runoff equations",
+      "back": "S = 25400/CN - 254 [mm], I_a = 0.2*S, and Q_d = (P - I_a)^2 / (P - I_a + S) when P > I_a (otherwise Q_d = 0).",
+      "objective_ids": [
+        "structural-design-site-systems-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-8-card-4",
+      "lesson_id": "structural-design-site-systems-8",
+      "front": "CN-to-retention inverse trend",
+      "back": "Raising Curve Number CN toward 100 reduces potential retention S toward zero and drives Q_d toward total rainfall P.",
+      "objective_ids": [
+        "structural-design-site-systems-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-9-card-1",
+      "lesson_id": "structural-design-site-systems-9",
+      "front": "Modified Puls storage-indication step",
+      "back": "(2*S_2/Delta_t + O_2) = (I_1 + I_2) + (2*S_1/Delta_t - O_1); maximum outflow occurs where O(t) crosses I(t) on the falling limb.",
+      "objective_ids": [
+        "structural-design-site-systems-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-9-card-2",
+      "lesson_id": "structural-design-site-systems-9",
+      "front": "Orifice vs. broad-crested weir scaling",
+      "back": "Orifice outflow scales with h^(1/2) (Q = C_d*A_o*sqrt(2gh)), whereas broad-crested weir outflow scales with H^(3/2) (Q = C_w*L_w*H^1.5).",
+      "objective_ids": [
+        "structural-design-site-systems-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-9-card-3",
+      "lesson_id": "structural-design-site-systems-9",
+      "front": "Manning trapezoidal open-channel flow",
+      "back": "Q = (1/n)*A*R_h^(2/3)*S_0^(1/2) with R_h = A/P; Froude number Fr = V/sqrt(g*A/T) classifies subcritical vs. supercritical flow.",
+      "objective_ids": [
+        "structural-design-site-systems-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-9-card-4",
+      "lesson_id": "structural-design-site-systems-9",
+      "front": "Culvert inlet vs. outlet control",
+      "back": "Culvert capacity is governed by whichever control mode (entrance throat or full-barrel friction/tailwater) demands the higher headwater.",
+      "objective_ids": [
+        "structural-design-site-systems-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-10-card-1",
+      "lesson_id": "structural-design-site-systems-10",
+      "front": "2D flow-net Darcy seepage rate",
+      "back": "q = k*Delta_H*(N_f / N_d) per unit wall width, where N_f counts flow channels and N_d counts equipotential drops.",
+      "objective_ids": [
+        "structural-design-site-systems-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-10-card-2",
+      "lesson_id": "structural-design-site-systems-10",
+      "front": "Piping exit gradient & critical limit",
+      "back": "i_e = Delta_H / (N_d*l_exit), i_c = (G_s - 1)/(1 + e), and piping factor of safety FS_pipe = i_c / i_e.",
+      "objective_ids": [
+        "structural-design-site-systems-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-10-card-3",
+      "lesson_id": "structural-design-site-systems-10",
+      "front": "Terzaghi granular filter criteria",
+      "back": "Retention requires D_15,filter <= 5*d_85,soil, while permeability requires D_15,filter >= 5*d_15,soil.",
+      "objective_ids": [
+        "structural-design-site-systems-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-10-card-4",
+      "lesson_id": "structural-design-site-systems-10",
+      "front": "Terzaghi-Peck braced trench envelope",
+      "back": "Sand apparent pressure envelope p_a = 0.65*K_a*gamma*H reflects stress arching into upper struts rather than a linear Rankine triangle.",
+      "objective_ids": [
+        "structural-design-site-systems-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-11-card-1",
+      "lesson_id": "structural-design-site-systems-11",
+      "front": "Branson effective moment of inertia",
+      "back": "I_e = (M_cr/M_a)^3 * I_g + [1 - (M_cr/M_a)^3] * I_cr <= I_g transitions smoothly from uncracked to cracked beam stiffness.",
+      "objective_ids": [
+        "structural-design-site-systems-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-11-card-2",
+      "lesson_id": "structural-design-site-systems-11",
+      "front": "Long-term creep deflection multiplier",
+      "back": "lambda_Delta = xi / (1 + 50*rho') multiplies only the sustained immediate deflection; transient live-load deflection does not creep.",
+      "objective_ids": [
+        "structural-design-site-systems-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-11-card-3",
+      "lesson_id": "structural-design-site-systems-11",
+      "front": "Hyperbolic settlement & piezometer U_z",
+      "back": "S(t) = S_0 + t/(a + b*t) approaches S_inf = S_0 + 1/b, while vibrating-wire piezometers measure U_z = 1 - u_t/u_0.",
+      "objective_ids": [
+        "structural-design-site-systems-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-11-card-4",
+      "lesson_id": "structural-design-site-systems-11",
+      "front": "Inclinometer fixed-toe integration",
+      "back": "Inclinometer casings must socket into stable ground because incremental tilts integrate upward from an assumed stationary toe.",
+      "objective_ids": [
+        "structural-design-site-systems-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-12-card-1",
+      "lesson_id": "structural-design-site-systems-12",
+      "front": "Mat hydrostatic uplift equilibrium",
+      "back": "U_w = gamma_w*h_w*A_mat; uplift safety factor FS_up = (W_dead + T_anchors)/U_w excludes transient live loads.",
+      "objective_ids": [
+        "structural-design-site-systems-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-12-card-2",
+      "lesson_id": "structural-design-site-systems-12",
+      "front": "Simplified Seed-Idriss CSR screening",
+      "back": "CSR = 0.65*(a_max/g)*(sigma_v0/sigma'_v0)*r_d with r_d = 1 - 0.00765*z (z <= 9.15 m); high water tables amplify sigma_v0/sigma'_v0.",
+      "objective_ids": [
+        "structural-design-site-systems-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-12-card-3",
+      "lesson_id": "structural-design-site-systems-12",
+      "front": "Property-line strap footing mechanics",
+      "back": "A rigid strap transfers column-to-footing eccentricity moment to an interior footing, giving uniform exterior reaction R_1 > P_1.",
+      "objective_ids": [
+        "structural-design-site-systems-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-12-card-4",
+      "lesson_id": "structural-design-site-systems-12",
+      "front": "Soil-structure interaction period shift",
+      "back": "Flexible soil-foundation compliance lengthens effective fundamental period T_tilde > T and adds foundation radiation damping.",
+      "objective_ids": [
+        "structural-design-site-systems-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-13-card-1",
+      "lesson_id": "structural-design-site-systems-13",
+      "front": "Lab SG01-SG06 correlated sweep provenance",
+      "back": "north-wing (SG01-SG03) and south-wing (SG04-SG06) share baseline campaign parameters and cannot be pooled as independent random samples.",
+      "objective_ids": [
+        "structural-design-site-systems-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-13-card-2",
+      "lesson_id": "structural-design-site-systems-13",
+      "front": "Pore-pressure lag mismatch (SG04)",
+      "back": "When measured U_z (0.240) lags well below sqrt(4*T_v/pi) (0.479), drainage blockage or lower true c_v leaves future consolidation incomplete.",
+      "objective_ids": [
+        "structural-design-site-systems-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-13-card-3",
+      "lesson_id": "structural-design-site-systems-13",
+      "front": "Unrecorded channel rule (SG05)",
+      "back": "Blank measured_inclinometer_mm in SG05 denotes an unrecorded sensor channel; never substitute 0.0 mm or drop valid companion channels.",
+      "objective_ids": [
+        "structural-design-site-systems-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-13-card-4",
+      "lesson_id": "structural-design-site-systems-13",
+      "front": "Cross-channel trace reconciliation",
+      "back": "Check bearing FS_b, 1D settlement Delta_H, Rankine sliding FS_SL, and Rational Q_p consistently in SI units.",
+      "objective_ids": [
+        "structural-design-site-systems-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-14-card-1",
+      "lesson_id": "structural-design-site-systems-14",
+      "front": "2:1 footing stress-bulb coupling",
+      "back": "Delta_sigma' = P_serv / (B + z_c)^2 couples column spacing and footing width B directly to deep clay consolidation settlement.",
+      "objective_ids": [
+        "structural-design-site-systems-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-14-card-2",
+      "lesson_id": "structural-design-site-systems-14",
+      "front": "Superstructure mass-seismic-foundation link",
+      "back": "Lighter structural framing reduces seismic weight W and base shear V = C_s*W, lowering lateral brace and footing demands simultaneously.",
+      "objective_ids": [
+        "structural-design-site-systems-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-14-card-3",
+      "lesson_id": "structural-design-site-systems-14",
+      "front": "Decoupled stormwater detention lever",
+      "back": "Downstream detention volume and orifice sizing attenuate post-development peak runoff Q_out without altering structural framing demands.",
+      "objective_ids": [
+        "structural-design-site-systems-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-14-card-4",
+      "lesson_id": "structural-design-site-systems-14",
+      "front": "Multi-constraint facility trade-off audit",
+      "back": "Verify RC flexure, steel buckling, bearing FS, consolidation settlement, and runoff attenuation concurrently rather than in isolation.",
+      "objective_ids": [
+        "structural-design-site-systems-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-project-guide-card-1",
+      "lesson_id": "structural-design-site-systems-project-guide",
+      "front": "Project five-threshold screening contract",
+      "back": "Require DCR_RC <= 1.00, DCR_st <= 1.00, bearing FS_b >= 3.00, settlement <= 25.0 mm, and outflow ratio R_out <= 1.00.",
+      "objective_ids": [
+        "structural-design-site-systems-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-project-guide-card-2",
+      "lesson_id": "structural-design-site-systems-project-guide",
+      "front": "Rehearsal verification discipline",
+      "back": "Validate every equation first on R_FAC_1 (passes all 5) and R_FAC_2 (fails all 5) before auditing P_S1..P_S4.",
+      "objective_ids": [
+        "structural-design-site-systems-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-project-guide-card-3",
+      "lesson_id": "structural-design-site-systems-project-guide",
+      "front": "Isolating P_S2 vs. P_S3 failures",
+      "back": "P_S2 fails solely on stormwater outflow ratio (1.418 > 1.00), whereas P_S3 fails every structural, geotechnical, and hydrologic bound.",
+      "objective_ids": [
+        "structural-design-site-systems-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-project-guide-card-4",
+      "lesson_id": "structural-design-site-systems-project-guide",
+      "front": "Non-PE and non-permit boundary",
+      "back": "Synthetic candidate screening provides zero Professional Engineer stamp, building permit, OSHA shoring approval, or FEMA certification.",
+      "objective_ids": [
+        "structural-design-site-systems-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-15-card-1",
+      "lesson_id": "structural-design-site-systems-15",
+      "front": "End-to-end structural-site conservation",
+      "back": "Factored tributary demands flow sequentially through beam/column DCRs, footing contact stress, wall sliding, and site runoff volume.",
+      "objective_ids": [
+        "structural-design-site-systems-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-15-card-2",
+      "lesson_id": "structural-design-site-systems-15",
+      "front": "Asymptotic model limit checks",
+      "back": "Verify T_v -> inf (U_z -> 1), e -> B/2 (contact collapse), i_e -> i_c (piping), and CN -> 100 (Q_d -> P).",
+      "objective_ids": [
+        "structural-design-site-systems-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-15-card-3",
+      "lesson_id": "structural-design-site-systems-15",
+      "front": "Unit consistency N*mm to kN*m",
+      "back": "Evaluating MPa*mm^2*mm yields N*mm; multiply by 10^-6 to obtain kN*m cleanly without factor-of-1000 errors.",
+      "objective_ids": [
+        "structural-design-site-systems-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-15-card-4",
+      "lesson_id": "structural-design-site-systems-15",
+      "front": "Geotechnical vs. structural scatter",
+      "back": "Natural soil heterogeneity and stress-history uncertainty generally dominate over factory-controlled steel and concrete strength scatter.",
+      "objective_ids": [
+        "structural-design-site-systems-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-16-card-1",
+      "lesson_id": "structural-design-site-systems-16",
+      "front": "Bearing-capacity (c', phi') degeneracy",
+      "back": "Single-width bearing data constrains only one curve in (c', phi'); testing two distinct footing widths B_1 != B_2 isolates 0.4*gamma*N_gamma.",
+      "objective_ids": [
+        "structural-design-site-systems-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-16-card-2",
+      "lesson_id": "structural-design-site-systems-16",
+      "front": "Consolidation (C_r, C_c, sigma'_p) non-uniqueness",
+      "back": "One total-settlement point cannot separate NC from OC branches; incremental load steps bracketing sigma'_p plus unload-reload loops break the tie.",
+      "objective_ids": [
+        "structural-design-site-systems-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-16-card-3",
+      "lesson_id": "structural-design-site-systems-16",
+      "front": "Hydrologic runoff parameter equivalence",
+      "back": "One storm peak cannot distinguish C, i, or CN; multi-storm rainfall-runoff pairs separate initial abstraction I_a from retention S.",
+      "objective_ids": [
+        "structural-design-site-systems-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "structural-design-site-systems-16-card-4",
+      "lesson_id": "structural-design-site-systems-16",
+      "front": "Identifiability vs. engineering authority",
+      "back": "Mathematical parameter identifiability in synthetic models establishes zero PE stamp, permit approval, or field construction clearance.",
+      "objective_ids": [
+        "structural-design-site-systems-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}
