@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "dynamics",
+  "cards": [
+    {
+      "id": "dynamics-1-card-1",
+      "lesson_id": "dynamics-1",
+      "front": "Variable rectilinear acceleration identity",
+      "back": "a*ds = v*dv eliminates time t, yielding 0.5*(v^2 - v_0^2) = integral(a(s) ds).",
+      "objective_ids": [
+        "dynamics-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-1-card-2",
+      "lesson_id": "dynamics-1",
+      "front": "Intrinsic path (n-t) acceleration",
+      "back": "a = v_dot*e_t + (v^2/rho)*e_n; a_t alters speed while a_n >= 0 alters direction toward concave curvature.",
+      "objective_ids": [
+        "dynamics-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-1-card-3",
+      "lesson_id": "dynamics-1",
+      "front": "Planar radius of curvature",
+      "back": "rho = [1 + (y')^2]^(3/2) / |y''|; at an inflection point y'' = 0, rho -> infinity and a_n = 0.",
+      "objective_ids": [
+        "dynamics-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-1-card-4",
+      "lesson_id": "dynamics-1",
+      "front": "Parametric planar derivatives",
+      "back": "For y = f(x), y_dot = f'(x)*x_dot and y_ddot = f''(x)*x_dot^2 + f'(x)*x_ddot.",
+      "objective_ids": [
+        "dynamics-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-2-card-1",
+      "lesson_id": "dynamics-2",
+      "front": "Polar unit-vector rates",
+      "back": "u_r_dot = theta_dot*u_theta and u_theta_dot = -theta_dot*u_r in a rotating polar frame.",
+      "objective_ids": [
+        "dynamics-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-2-card-2",
+      "lesson_id": "dynamics-2",
+      "front": "Polar velocity and acceleration",
+      "back": "v = r_dot*u_r + r*theta_dot*u_theta; a = (r_ddot - r*theta_dot^2)*u_r + (r*theta_ddot + 2*r_dot*theta_dot)*u_theta.",
+      "objective_ids": [
+        "dynamics-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-2-card-3",
+      "lesson_id": "dynamics-2",
+      "front": "Coriolis term in constant spin",
+      "back": "2*r_dot*theta_dot in a_theta remains nonzero even when theta_ddot = 0 and r_ddot = 0.",
+      "objective_ids": [
+        "dynamics-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-2-card-4",
+      "lesson_id": "dynamics-2",
+      "front": "Inextensible cable constraint",
+      "back": "Constant total rope length Sum n_i*s_i = L yields dependent rates Sum n_i*v_i = 0 and Sum n_i*a_i = 0.",
+      "objective_ids": [
+        "dynamics-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-3-card-1",
+      "lesson_id": "dynamics-3",
+      "front": "FBD vs. kinetic diagram",
+      "back": "Real physical forces appear on the FBD; resultant m*a (including m*v^2/rho) belongs on the kinetic diagram.",
+      "objective_ids": [
+        "dynamics-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-3-card-2",
+      "lesson_id": "dynamics-3",
+      "front": "Ideal banked-curve speed",
+      "back": "With zero lateral friction, v_ideal = sqrt(rho*g*tan(theta)) independent of vehicle mass.",
+      "objective_ids": [
+        "dynamics-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-3-card-3",
+      "lesson_id": "dynamics-3",
+      "front": "Vertical loop contact threshold",
+      "back": "At the loop apex, N_top + m*g = m*v_top^2/R requires v_top >= sqrt(g*R) for N_top >= 0.",
+      "objective_ids": [
+        "dynamics-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-3-card-4",
+      "lesson_id": "dynamics-3",
+      "front": "Slotted-arm transverse reaction",
+      "back": "Smooth slot wall supplies N_theta = m*(r*theta_ddot + 2*r_dot*theta_dot) perpendicular to the arm.",
+      "objective_ids": [
+        "dynamics-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-4-card-1",
+      "lesson_id": "dynamics-4",
+      "front": "Work-energy principle",
+      "back": "T_1 + Sum U_1->2 = T_2 with kinetic energy T = 0.5*m*v^2; normal forces on smooth tracks do zero work.",
+      "objective_ids": [
+        "dynamics-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-4-card-2",
+      "lesson_id": "dynamics-4",
+      "front": "Conservative potential balance",
+      "back": "T_1 + V_1 + U_nc = T_2 + V_2 with V_g = m*g*y and V_e = 0.5*k*delta^2.",
+      "objective_ids": [
+        "dynamics-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-4-card-3",
+      "lesson_id": "dynamics-4",
+      "front": "Equilibrium stability test",
+      "back": "1D equilibrium dV/dx = 0 is locally stable when d^2V/dx^2 > 0 and unstable when d^2V/dx^2 < 0.",
+      "objective_ids": [
+        "dynamics-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-4-card-4",
+      "lesson_id": "dynamics-4",
+      "front": "Mechanical power and efficiency",
+      "back": "P_out = F . v and drivetrain input power P_in = P_out / eta.",
+      "objective_ids": [
+        "dynamics-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-5-card-1",
+      "lesson_id": "dynamics-5",
+      "front": "Linear impulse-momentum",
+      "back": "m*v_1 + Sum Integral(F dt) = m*v_2; system momentum is conserved along axes with zero external impulse.",
+      "objective_ids": [
+        "dynamics-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-5-card-2",
+      "lesson_id": "dynamics-5",
+      "front": "Coefficient of restitution",
+      "back": "e = (v'_Bn - v'_An) / (v_An - v_Bn) in [0, 1]; e = 1 is elastic while e = 0 is perfectly plastic.",
+      "objective_ids": [
+        "dynamics-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-5-card-3",
+      "lesson_id": "dynamics-5",
+      "front": "Oblique frictionless impact",
+      "back": "Each body preserves its own tangential velocity (v'_t = v_t) while normal components obey momentum and e.",
+      "objective_ids": [
+        "dynamics-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-5-card-4",
+      "lesson_id": "dynamics-5",
+      "front": "Central-force angular momentum",
+      "back": "M_O = r x F = 0 conserves H_O = r x m*v, so radial pull-in speeds up v_theta inversely with r.",
+      "objective_ids": [
+        "dynamics-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-6-card-1",
+      "lesson_id": "dynamics-6",
+      "front": "Planar rigid-body velocity",
+      "back": "v_B = v_A + omega x r_B/A; every line on a rigid lamina shares identical angular velocity omega.",
+      "objective_ids": [
+        "dynamics-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-6-card-2",
+      "lesson_id": "dynamics-6",
+      "front": "Pure rolling contact",
+      "back": "No slip on a stationary surface gives v_C = 0, enforcing v_G = omega*R and top speed 2*v_G.",
+      "objective_ids": [
+        "dynamics-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-6-card-3",
+      "lesson_id": "dynamics-6",
+      "front": "Instantaneous center (IC)",
+      "back": "Point I with v_I = 0 lies at the intersection of perpendiculars to two non-parallel velocities; v_P = omega*r_P/I.",
+      "objective_ids": [
+        "dynamics-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-6-card-4",
+      "lesson_id": "dynamics-6",
+      "front": "IC acceleration warning",
+      "back": "Zero IC velocity (v_I = 0) does NOT imply zero acceleration (for a rolling wheel, a_C = omega^2*R upward).",
+      "objective_ids": [
+        "dynamics-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-7-card-1",
+      "lesson_id": "dynamics-7",
+      "front": "Rigid-body relative acceleration",
+      "back": "a_B = a_A + alpha x r_B/A - omega^2*r_B/A splits into tangential and inward normal terms.",
+      "objective_ids": [
+        "dynamics-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-7-card-2",
+      "lesson_id": "dynamics-7",
+      "front": "Rolling wheel point accelerations",
+      "back": "With no slip (a_G = alpha*R), ground contact has a_Cx = 0, a_Cy = +omega^2*R, and top point has a_Tx = 2*a_G.",
+      "objective_ids": [
+        "dynamics-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-7-card-3",
+      "lesson_id": "dynamics-7",
+      "front": "Rotating-frame 5-term acceleration",
+      "back": "a_P = a_O + Omega_dot x r + Omega x (Omega x r) + 2*Omega x v_rel + a_rel.",
+      "objective_ids": [
+        "dynamics-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-7-card-4",
+      "lesson_id": "dynamics-7",
+      "front": "Coriolis direction rule",
+      "back": "2*Omega x v_rel has magnitude 2*|Omega|*v_rel directed 90 deg from v_rel in the sense of Omega.",
+      "objective_ids": [
+        "dynamics-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-8-card-1",
+      "lesson_id": "dynamics-8",
+      "front": "Canonical centroidal inertias",
+      "back": "Rod: (1/12)*m*L^2 (end: 1/3); solid disk: 0.5*m*R^2; hoop: m*R^2; solid sphere: 0.4*m*R^2.",
+      "objective_ids": [
+        "dynamics-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-8-card-2",
+      "lesson_id": "dynamics-8",
+      "front": "Parallel-axis theorem",
+      "back": "I_O = I_G + m*d^2 shifts strictly from centroidal axis G, making I_G minimum among all parallel axes.",
+      "objective_ids": [
+        "dynamics-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-8-card-3",
+      "lesson_id": "dynamics-8",
+      "front": "Radius of gyration",
+      "back": "k_a = sqrt(I_a / m) satisfies I_a = m*k_a^2.",
+      "objective_ids": [
+        "dynamics-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-8-card-4",
+      "lesson_id": "dynamics-8",
+      "front": "Composite cutout superposition",
+      "back": "Subtract hole mass m_h = M_0*(A_h/A_0) via -(I_G,h + m_h*d^2) about the reference axis.",
+      "objective_ids": [
+        "dynamics-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-9-card-1",
+      "lesson_id": "dynamics-9",
+      "front": "Planar Newton-Euler equations",
+      "back": "Sum F_x = m*a_Gx, Sum F_y = m*a_Gy, and Sum M_G = I_G*alpha.",
+      "objective_ids": [
+        "dynamics-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-9-card-2",
+      "lesson_id": "dynamics-9",
+      "front": "General moment point rule",
+      "back": "Sum M_P = I_P*alpha holds strictly only when P = G, a_P = 0, or a_P passes through G.",
+      "objective_ids": [
+        "dynamics-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-9-card-3",
+      "lesson_id": "dynamics-9",
+      "front": "Rolling vs. slipping test",
+      "back": "Solve under a_G = alpha*R first, then verify |f_req| <= mu_s*N before accepting pure rolling.",
+      "objective_ids": [
+        "dynamics-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-9-card-4",
+      "lesson_id": "dynamics-9",
+      "front": "Incline rolling acceleration",
+      "back": "a_G = g*sin(theta) / [1 + I_G/(m*R^2)] decreases as rotational inertia ratio I_G/(m*R^2) grows.",
+      "objective_ids": [
+        "dynamics-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-10-card-1",
+      "lesson_id": "dynamics-10",
+      "front": "Rigid-body kinetic energy",
+      "back": "T = 0.5*m*v_G^2 + 0.5*I_G*omega^2 (or 0.5*I_O*omega^2 about a fixed pivot or IC).",
+      "objective_ids": [
+        "dynamics-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-10-card-2",
+      "lesson_id": "dynamics-10",
+      "front": "Zero-work static rolling friction",
+      "back": "Because contact point C has v_C = 0 in pure rolling, static friction performs zero net mechanical work.",
+      "objective_ids": [
+        "dynamics-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-10-card-3",
+      "lesson_id": "dynamics-10",
+      "front": "Eccentric hinge impact",
+      "back": "Hinge reaction impulse passes through O, conserving angular momentum H_O = I_O*omega even though linear momentum is not conserved.",
+      "objective_ids": [
+        "dynamics-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-10-card-4",
+      "lesson_id": "dynamics-10",
+      "front": "Center of percussion",
+      "back": "Striking at d_perc = I_O/(m*r_bar) = k_O^2/r_bar cancels horizontal pin reaction impulse (2*L/3 for uniform rod).",
+      "objective_ids": [
+        "dynamics-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-11-card-1",
+      "lesson_id": "dynamics-11",
+      "front": "Dynamic unbalance couple",
+      "back": "Even when CM sits on the shaft, nonzero product I_xz requires rotating bearing reactions |I_xz|*omega^2 / L_b.",
+      "objective_ids": [
+        "dynamics-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-11-card-2",
+      "lesson_id": "dynamics-11",
+      "front": "Euler principal-axis equations",
+      "back": "Sum M_1 = I_1*omega_1_dot - (I_2 - I_3)*omega_2*omega_3 (and cyclic permutations).",
+      "objective_ids": [
+        "dynamics-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-11-card-3",
+      "lesson_id": "dynamics-11",
+      "front": "Intermediate-axis instability",
+      "back": "In torque-free spin (I_1 < I_2 < I_3), spin about intermediate axis I_2 is unstable while I_1 and I_3 are stable.",
+      "objective_ids": [
+        "dynamics-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-11-card-4",
+      "lesson_id": "dynamics-11",
+      "front": "Steady gyroscopic precession",
+      "back": "M = [I_a*omega_s + (I_a - I_t)*omega_p*cos(theta)]*omega_p*sin(theta), reducing to I_a*omega_s*omega_p at theta = 90 deg.",
+      "objective_ids": [
+        "dynamics-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-12-card-1",
+      "lesson_id": "dynamics-12",
+      "front": "Natural frequency & static sag",
+      "back": "omega_n = sqrt(k/m) = sqrt(g/delta_st) [rad/s] and f_n = omega_n / (2*pi) [Hz].",
+      "objective_ids": [
+        "dynamics-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-12-card-2",
+      "lesson_id": "dynamics-12",
+      "front": "Damping ratio & regimes",
+      "back": "zeta = c/(2*sqrt(m*k)); zeta < 1 underdamped (omega_d = omega_n*sqrt(1-zeta^2)), zeta = 1 critical, zeta > 1 overdamped.",
+      "objective_ids": [
+        "dynamics-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-12-card-3",
+      "lesson_id": "dynamics-12",
+      "front": "Logarithmic decrement",
+      "back": "delta = (1/n)*ln(x_0/x_n) = 2*pi*zeta / sqrt(1 - zeta^2).",
+      "objective_ids": [
+        "dynamics-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-12-card-4",
+      "lesson_id": "dynamics-12",
+      "front": "Exact zeta from log decrement",
+      "back": "zeta = delta / sqrt(4*pi^2 + delta^2); avoids small-damping approximation errors.",
+      "objective_ids": [
+        "dynamics-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-13-card-1",
+      "lesson_id": "dynamics-13",
+      "front": "Lab Coriolis check",
+      "back": "a_Cor = 2*omega*v_rel reconciles radial slider transverse acceleration against omega and v_rel.",
+      "objective_ids": [
+        "dynamics-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-13-card-2",
+      "lesson_id": "dynamics-13",
+      "front": "Rigid-wall impact loss",
+      "back": "Delta T_loss = 0.5*m*v_in^2*(1 - e^2); excess recorded loss flags unmodeled fixture/friction dissipation.",
+      "objective_ids": [
+        "dynamics-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-13-card-3",
+      "lesson_id": "dynamics-13",
+      "front": "Missing-channel rule",
+      "back": "Blank measured_x3_mm in DY05 means unrecorded, never zero amplitude.",
+      "objective_ids": [
+        "dynamics-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-13-card-4",
+      "lesson_id": "dynamics-13",
+      "front": "Correlated sweep provenance",
+      "back": "Fixed-k mass sweeps (DY01-DY03) and fixed-m stiffness sweeps (DY04-DY06) are not independent samples.",
+      "objective_ids": [
+        "dynamics-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-14-card-1",
+      "lesson_id": "dynamics-14",
+      "front": "Forced magnification & phase",
+      "back": "X = (F_0/k) / sqrt((1-r^2)^2 + (2*zeta*r)^2); at r = 1, phi = 90 deg and M = 1/(2*zeta).",
+      "objective_ids": [
+        "dynamics-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-14-card-2",
+      "lesson_id": "dynamics-14",
+      "front": "Rotating unbalance amplitude",
+      "back": "X = (m_e*e/M_tot)*r^2 / sqrt((1-r^2)^2 + (2*zeta*r)^2), approaching m_e*e/M_tot as r -> infinity.",
+      "objective_ids": [
+        "dynamics-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-14-card-3",
+      "lesson_id": "dynamics-14",
+      "front": "Force/base transmissibility",
+      "back": "T_R = sqrt(1+(2*zeta*r)^2) / sqrt((1-r^2)^2+(2*zeta*r)^2); isolation (T_R < 1) requires r > sqrt(2).",
+      "objective_ids": [
+        "dynamics-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-14-card-4",
+      "lesson_id": "dynamics-14",
+      "front": "Isolation damping trade-off",
+      "back": "Higher zeta cuts resonance peaks near r = 1 but increases T_R in the isolation band r > sqrt(2).",
+      "objective_ids": [
+        "dynamics-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-project-guide-card-1",
+      "lesson_id": "dynamics-project-guide",
+      "front": "Composite rotor-arm inertia",
+      "back": "I_O = 0.5*M_d*R^2 + (1/3)*m_a*L^2 gives startup tip tangential acceleration a_tip = (tau_d/I_O)*L.",
+      "objective_ids": [
+        "dynamics-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-project-guide-card-2",
+      "lesson_id": "dynamics-project-guide",
+      "front": "Rehearsal screening check",
+      "back": "Verify R_DYN_1 passes all five bounds and R_DYN_2 fails all five before evaluating P_D1..P_D4.",
+      "objective_ids": [
+        "dynamics-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-project-guide-card-3",
+      "lesson_id": "dynamics-project-guide",
+      "front": "P_D2 isolation bottleneck",
+      "back": "High isolator damping zeta = 0.6723 pushes P_D2's transmissibility T_R = 0.694 > 0.350 despite r = 2.05 > 2.",
+      "objective_ids": [
+        "dynamics-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-project-guide-card-4",
+      "lesson_id": "dynamics-project-guide",
+      "front": "Project scope boundary",
+      "back": "Algebraic threshold screening provides zero hardware certification, fatigue approval, or machine-safety qualification.",
+      "objective_ids": [
+        "dynamics-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-15-card-1",
+      "lesson_id": "dynamics-15",
+      "front": "Impact-to-swing chaining",
+      "back": "Use H_O conservation across instantaneous impact, then T + V energy for post-impact swing, never energy across e < 1.",
+      "objective_ids": [
+        "dynamics-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-15-card-2",
+      "lesson_id": "dynamics-15",
+      "front": "Hinge tension at bottom swing",
+      "back": "Vertical pin force O_y combines total weight with radial centripetal sum (m_r*L/2 + m_b*L)*omega_0^2.",
+      "objective_ids": [
+        "dynamics-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-15-card-3",
+      "lesson_id": "dynamics-15",
+      "front": "High-frequency T_R asymptote",
+      "back": "For nonzero zeta > 0, T_R decays as 2*zeta/r as r -> infinity rather than 1/r^2.",
+      "objective_ids": [
+        "dynamics-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-15-card-4",
+      "lesson_id": "dynamics-15",
+      "front": "Dimensional audit of unbalance",
+      "back": "m_e*e*omega^2 has units of force [N], so multiplying by displacement X [m] gives energy [J].",
+      "objective_ids": [
+        "dynamics-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-16-card-1",
+      "lesson_id": "dynamics-16",
+      "front": "Single-frequency SDOF degeneracy",
+      "back": "One amplitude X(omega_1) constrains only a curve in (k, c) space, leaving (k, zeta) non-unique.",
+      "objective_ids": [
+        "dynamics-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-16-card-2",
+      "lesson_id": "dynamics-16",
+      "front": "Orthogonal resonance probe",
+      "back": "Sweeping omega across omega_n to locate phi = 90 deg isolates k = m*omega^2 independently of damping.",
+      "objective_ids": [
+        "dynamics-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-16-card-3",
+      "lesson_id": "dynamics-16",
+      "front": "Rolling vs. slip check",
+      "back": "Simultaneously measuring translational v_G and angular omega breaks inertia-vs.-friction confounding.",
+      "objective_ids": [
+        "dynamics-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "dynamics-16-card-4",
+      "lesson_id": "dynamics-16",
+      "front": "Gyroscopic product confounding",
+      "back": "Single steady precession moment M = I_a*omega_s*omega_p identifies only the product I_a*omega_s.",
+      "objective_ids": [
+        "dynamics-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}
