@@ -1,4 +1,5 @@
 import { Fragment, useMemo, useRef, useState } from "react";
+import { studyToolsForCourse } from "../studyTools";
 import type {
   CourseSummary,
   CurriculumMap,
@@ -25,9 +26,14 @@ export function CourseCatalog({
 }) {
   const [search, setSearch] = useState("");
   const [domain, setDomain] = useState("all");
+  const [level, setLevel] = useState("all");
   const [trackId, setTrackId] = useState("all");
   const catalogHeadingRef = useRef<HTMLHeadingElement>(null);
   const domains = [...new Set(courses.map((course) => course.domain))].sort();
+  const levels = useMemo(
+    () => [...new Set(courses.map((course) => course.level))].sort(),
+    [courses],
+  );
   const tracks = useMemo(
     () => curriculum?.degree_tracks ?? [],
     [curriculum?.degree_tracks],
@@ -66,12 +72,13 @@ export function CourseCatalog({
       courses.filter(
         (course) =>
           (domain === "all" || course.domain === domain) &&
+          (level === "all" || course.level === level) &&
           (!selectedTrackCourseIds || selectedTrackCourseIds.has(course.id)) &&
           `${course.title} ${course.description}`
             .toLowerCase()
             .includes(search.toLowerCase()),
       ),
-    [courses, search, domain, selectedTrackCourseIds],
+    [courses, search, domain, level, selectedTrackCourseIds],
   );
   function handleFilterToTrack(nextTrackId: string) {
     setTrackId(nextTrackId);
@@ -523,7 +530,7 @@ export function CourseCatalog({
           </h2>
           <p>{courses.length} packages with explicit maturity labels</p>
         </div>
-        <div className="filters">
+        <search className="filters" aria-label="Filter courses">
           <label>
             Search courses
             <input
@@ -545,6 +552,20 @@ export function CourseCatalog({
               ))}
             </select>
           </label>
+          {levels.length > 1 && (
+            <label>
+              Level
+              <select
+                value={level}
+                onChange={(event) => setLevel(event.target.value)}
+              >
+                <option value="all">All levels</option>
+                {levels.map((value) => (
+                  <option key={value}>{value}</option>
+                ))}
+              </select>
+            </label>
+          )}
           {tracks.length > 0 && (
             <label>
               Track
@@ -561,7 +582,7 @@ export function CourseCatalog({
               </select>
             </label>
           )}
-        </div>
+        </search>
       </div>
       <p className="sr-only" aria-live="polite">
         {filtered.length} courses shown
@@ -572,11 +593,16 @@ export function CourseCatalog({
             Showing <strong>{filtered.length}</strong> of{" "}
             <strong>{selectedTrackAuthoredCount}</strong> authored course
             package(s) in <strong>{selectedTrack.title}</strong>.{" "}
-            {selectedTrackQueuedCount > 0 && (
+            {selectedTrackQueuedCount > 0 ? (
               <>
                 {selectedTrackQueuedCount} queued <code>catalog-only</code>{" "}
                 topic(s) in this track appear in the track outline above and are
                 not yet authored course packages in this grid.
+              </>
+            ) : (
+              <>
+                All topics in this track currently have authored partial
+                packages.
               </>
             )}
           </p>
@@ -586,33 +612,41 @@ export function CourseCatalog({
         </div>
       )}
       <div className="course-grid">
-        {filtered.map((course) => (
-          <article className="card course-card" key={course.id}>
-            <div className="card-top">
-              <span className="eyebrow">{course.domain}</span>
-              <MaturityBadge maturity={course.maturity} />
-            </div>
-            <h3>
-              <a href={`#/course/${encodeURIComponent(course.id)}`}>
-                {course.title}
-              </a>
-            </h3>
-            <p>{course.description}</p>
-            <div className="course-meta">
-              <span>{course.level}</span>
-              <span>{course.lesson_count} available lessons</span>
-            </div>
-            <div className="card-bottom">
-              <span className="muted">v{course.version}</span>
-              {enrollments.some((item) => item.course_id === course.id) && (
-                <span className="tag">Enrolled</span>
-              )}
-              {bookmarks.includes(course.id) && (
-                <span className="tag">Bookmarked</span>
-              )}
-            </div>
-          </article>
-        ))}
+        {filtered.map((course) => {
+          const toolCount = studyToolsForCourse(course.id).length;
+          return (
+            <article className="card course-card" key={course.id}>
+              <div className="card-top">
+                <span className="eyebrow">{course.domain}</span>
+                <MaturityBadge maturity={course.maturity} />
+              </div>
+              <h3>
+                <a href={`#/course/${encodeURIComponent(course.id)}`}>
+                  {course.title}
+                </a>
+              </h3>
+              <p>{course.description}</p>
+              <div className="course-meta">
+                <span>{course.level}</span>
+                <span>{course.lesson_count} available lessons</span>
+              </div>
+              <div className="card-bottom">
+                <span className="muted">v{course.version}</span>
+                {toolCount > 0 && (
+                  <span className="tag">
+                    {toolCount} study {toolCount === 1 ? "tool" : "tools"}
+                  </span>
+                )}
+                {enrollments.some((item) => item.course_id === course.id) && (
+                  <span className="tag">Enrolled</span>
+                )}
+                {bookmarks.includes(course.id) && (
+                  <span className="tag">Bookmarked</span>
+                )}
+              </div>
+            </article>
+          );
+        })}
       </div>
       {filtered.length === 0 && (
         <p className="empty">No courses match these filters.</p>

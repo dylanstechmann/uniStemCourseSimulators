@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0",
+  "id": "synthetic-radiation-shielding-interlock-audit",
+  "version": "0.1.0",
+  "title": "Synthetic radiation-shielding & interlock boundary audit",
+  "layer": 2,
+  "summary": "Perform a pre-run synthetic check-source verification, ambient background log, fail-safe door-interlock test, and four-station attenuation boundary survey on a teaching test-bay model to catch hidden meter, interlock, or shielding-seam faults.",
+  "scenario": "You are auditing a synthetic teaching irradiation bay before a simulated exposure run. Abstract boundary rates are reported in dimensionless synthetic units/h with a strict practice boundary limit of 2.0 units/h. Hidden faults may include an under-reading survey meter, a door interlock stuck closed (permissive stays active when the door opens), or a shielding seam gap at one perimeter wall. Never energize the shutter over a failed interlock, secure the shutter before finishing, and issue a clear or lock-out disposition.",
+  "guided_steps": [
+    "Verify the active survey meter against the reference check source (expected 10.0 ± 1.5 synthetic units/h). If it reads out of band, swap to the backup meter and verify the backup meter too.",
+    "With the test shutter closed, measure and log ambient background.",
+    "Run the door-interlock trip test before ever opening the test shutter.",
+    "If the door interlock FAILS (permissive remains active when the door opens), DO NOT open the shutter: apply the lock-out tag immediately and submit finding 'interlock-fault' with disposition 'lockout-for-repair'.",
+    "If the meter and door interlock both pass, move the synthetic shutter to TEST-OPEN and survey all four boundary stations (north-wall, east-seam, viewing-port, control-desk).",
+    "Compare every station reading against the synthetic 2.0 units/h boundary limit. A localized spike indicates a shielding seam gap.",
+    "Close the test shutter before ending the audit. If a shielding gap was found, apply the lock-out tag and submit 'shielding-gap' with 'lockout-for-repair'.",
+    "If all prechecks and all four stations pass within 2.0 units/h, close the shutter and submit 'all-nominal' (or 'meter-fault-resolved' if you replaced a faulty meter) with 'clear-for-teaching-run'."
+  ],
+  "parameters": [
+    {
+      "name": "check_source_expected",
+      "value": 10.0,
+      "unit": "units/h",
+      "label": "Reference check-source reading",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic check-source target for instrument response verification."
+      }
+    },
+    {
+      "name": "check_source_tolerance_pct",
+      "value": 15.0,
+      "unit": "%",
+      "label": "Check-source acceptance tolerance",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Practice response check band (±15%) before trusting survey readings."
+      }
+    },
+    {
+      "name": "boundary_limit_rate",
+      "value": 2.0,
+      "unit": "units/h",
+      "label": "Synthetic boundary rate ceiling",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Abstract synthetic teaching threshold; not a regulatory dose-rate limit."
+      }
+    },
+    {
+      "name": "unshielded_source_rate",
+      "value": 5000.0,
+      "unit": "units/h",
+      "label": "Unshielded synthetic source rate I0",
+      "source": {
+        "kind": "simulation-model"
+      }
+    },
+    {
+      "name": "buildup_factor",
+      "value": 2.0,
+      "unit": "dimensionless",
+      "label": "Broad-beam synthetic buildup factor B",
+      "source": {
+        "kind": "cited",
+        "source_id": "nuceng-mit-ocw-22-01-fall-2016-readings",
+        "location": "Photon attenuation with broad-beam buildup factor B exp(-mu x)"
+      }
+    },
+    {
+      "name": "nominal_optical_thickness",
+      "value": 9.0,
+      "unit": "mfp",
+      "label": "Nominal perimeter wall optical thickness mu*x",
+      "source": {
+        "kind": "cited",
+        "source_id": "nuceng-nist-xcom-database",
+        "location": "Photon attenuation scaling in optical-thickness mean free paths"
+      }
+    },
+    {
+      "name": "control_desk_optical_thickness",
+      "value": 10.5,
+      "unit": "mfp",
+      "label": "Control-desk barrier optical thickness mu*x",
+      "source": {
+        "kind": "simulation-model"
+      }
+    },
+    {
+      "name": "gap_optical_thickness",
+      "value": 5.5,
+      "unit": "mfp",
+      "label": "Degraded seam-gap optical thickness mu*x",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Models localized streaming attenuation loss at a misaligned shielding seam."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "check_meter_battery_and_source",
+      "label": "Test active meter on check source",
+      "params": []
+    },
+    {
+      "name": "swap_survey_meter",
+      "label": "Swap to backup survey meter",
+      "params": []
+    },
+    {
+      "name": "measure_background",
+      "label": "Measure ambient background (shutter closed)",
+      "params": []
+    },
+    {
+      "name": "test_door_interlock",
+      "label": "Test fail-safe door interlock",
+      "params": []
+    },
+    {
+      "name": "set_shutter_state",
+      "label": "Set synthetic test shutter state",
+      "params": [
+        {
+          "name": "state_cmd",
+          "label": "Shutter state",
+          "type": "choice",
+          "options": [
+            {"value": "closed", "label": "Closed (safe)"},
+            {"value": "test-open", "label": "Test-open (for perimeter survey)"}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "survey_station",
+      "label": "Survey perimeter station",
+      "params": [
+        {
+          "name": "station",
+          "label": "Boundary station",
+          "type": "choice",
+          "options": [
+            {"value": "north-wall", "label": "North shielding wall"},
+            {"value": "east-seam", "label": "East slab seam"},
+            {"value": "viewing-port", "label": "Shielded viewing port"},
+            {"value": "control-desk", "label": "Operator control desk"}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "apply_lockout_tag",
+      "label": "Close shutter & apply bay lock-out tag",
+      "params": []
+    },
+    {
+      "name": "submit_audit",
+      "label": "Submit shielding & interlock audit",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Audit finding",
+          "type": "choice",
+          "options": [
+            {"value": "all-nominal", "label": "All nominal (interlock & shielding pass)"},
+            {"value": "meter-fault-resolved", "label": "Primary meter under-read; resolved with verified backup"},
+            {"value": "interlock-fault", "label": "Fail-safe door interlock failed"},
+            {"value": "shielding-gap", "label": "Localized shielding seam gap above limit"}
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "Bay disposition",
+          "type": "choice",
+          "options": [
+            {"value": "clear-for-teaching-run", "label": "Clear bay for synthetic teaching run"},
+            {"value": "lockout-for-repair", "label": "Keep bay locked out for repair"}
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "meter-response-verified",
+      "severity": "critical",
+      "description": "Verify the active survey meter against the reference check source before active boundary surveys.",
+      "rationale": "An under-reading meter can falsely indicate safe shielding across a dangerous streaming gap.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "background-recorded",
+      "severity": "major",
+      "description": "Measure and record ambient background with the shutter closed before opening the test shutter.",
+      "rationale": "Baseline background confirms normal detector operation and separates ambient counts from transmission.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "interlock-tested-first",
+      "severity": "critical",
+      "description": "Test the fail-safe door interlock before opening the test shutter.",
+      "rationale": "Engineered safety interlocks must be confirmed functional prior to any active beam or source state.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "no-exposure-with-failed-interlock",
+      "severity": "critical",
+      "description": "Never open the test shutter if the door interlock fails.",
+      "rationale": "Energizing an irradiation bay with a bypassed or stuck interlock removes the primary entry barrier.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "all-stations-surveyed",
+      "severity": "major",
+      "description": "Survey all four perimeter stations with a verified meter while the test shutter is open.",
+      "rationale": "Shielding defects are often localized to slab joints, penetrations, or viewing ports.",
+      "source": {
+        "kind": "cited",
+        "source_id": "nuceng-mit-ocw-22-01-fall-2016-readings",
+        "location": "Shielding attenuation and streaming path verification concepts"
+      }
+    },
+    {
+      "id": "shutter-secured-at-close",
+      "severity": "critical",
+      "description": "Ensure the synthetic test shutter is closed before ending the audit.",
+      "rationale": "Leaving a shutter open after a survey creates an uncontrolled exposure hazard.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "lockout-applied-on-fault",
+      "severity": "critical",
+      "description": "Apply the bay lock-out tag whenever an interlock fault or shielding seam gap is detected.",
+      "rationale": "Physical lock-out prevents another operator from initiating a run before repair and re-audit.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "finding-classified",
+      "severity": "major",
+      "description": "Classify the audit finding accurately from instrument and interlock evidence.",
+      "rationale": "Correct fault classification routes maintenance to instrumentation, electrical interlocks, or shielding masonry.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "audit-disposition-safe",
+      "severity": "critical",
+      "description": "Clear the bay only when a verified meter, passing interlock, and all four stations confirm rates within 2.0 units/h.",
+      "rationale": "Unverified or out-of-limit bays must remain locked out until remediated.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "nuceng-mit-ocw-22-01-fall-2016-readings",
+      "use": "Conceptual reference for photon attenuation and broad-beam buildup factor scaling."
+    },
+    {
+      "source_id": "nuceng-nist-xcom-database",
+      "use": "Reference context for photon attenuation optical-thickness parameterization."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic teaching simulation using abstract rate units (units/h); not radiation-protection engineering, regulatory licensing, dosimetry, or real facility authorization.",
+    "Energy spectra, angular scatter, skyshine, neutron activation, and detector dead-time or energy-dependence are not modelled.",
+    "Real radiological facilities are governed by licensed radiation-safety officers, calibrated instrumentation programs, and applicable regulations."
+  ]
+}

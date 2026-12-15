@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.0",
+  "id": "autonomous-liquid-handler-calibration",
+  "version": "0.1.0",
+  "title": "Autonomous syringe liquid-handler gravimetric calibration & fault triage",
+  "layer": 2,
+  "summary": "Home, prime, pressure-check, and gravimetrically verify a synthetic desktop syringe liquid-handler across low and high volumes, separate software bias or backlash from a leaking seal, apply compensation only when mechanically appropriate, re-verify, and record an accept or hold disposition.",
+  "scenario": "A single-channel open-hardware syringe liquid-handler sits on a gravimetric bench with equilibrated distilled water and an analytical balance. Its firmware applies V_cmd = scale_factor * V_target + backlash_ul. Hidden conditions include a healthy channel, a proportional step-scale bias, a constant plunger backlash deficit, or a worn syringe seal leak. Diagnose the channel with measurements before deciding whether to tune firmware or hold the unit for mechanical service.",
+  "guided_steps": [
+    "Home the syringe plunger and Z-stage axes before priming or dispensing.",
+    "Prime the fluid path with at least 2 purge cycles to expel trapped air bubbles.",
+    "Measure the equilibrated test-water temperature so gravimetric mass (mg) can be converted to volume (µL) using the Tanaka water-density Z-factor.",
+    "Run the 30 s syringe-seal pressure-decay check (pass limit ≤ 1.5 kPa drop) to rule out a mechanical seal leak before adjusting software calibration.",
+    "Tare the balance before every dispense and collect at least 3 baseline replicates at 50 µL and 3 baseline replicates at 500 µL.",
+    "Compare low- and high-volume errors: equal percentage error indicates step-scale bias; a constant µL deficit (larger % at 50 µL than 500 µL) indicates plunger backlash; high scatter with pressure decay > 1.5 kPa indicates a seal leak.",
+    "For scale bias or backlash on a leak-free channel, update firmware scale_factor and backlash_ul, then re-verify ≥ 3 tared replicates at both 50 µL and 500 µL within ±1.0% systematic error and ≤ 0.6% CV.",
+    "Record the diagnosis and disposition: accept for synthetic practice only if leak-free and verified in-spec at both points; hold for mechanical service if a seal leak or unresolved error remains."
+  ],
+  "parameters": [
+    {
+      "name": "low_point_ul",
+      "value": 50,
+      "unit": "µL",
+      "label": "Low-volume calibration point",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Two-point low/high check separates constant backlash offset from proportional step-scale error."
+      }
+    },
+    {
+      "name": "high_point_ul",
+      "value": 500,
+      "unit": "µL",
+      "label": "High-volume calibration point",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Upper gravimetric check point for a 1000 µL teaching syringe pump."
+      }
+    },
+    {
+      "name": "replicates_per_point",
+      "value": 3,
+      "unit": "readings",
+      "label": "Minimum tared replicates per volume",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Practice replicate count for rapid two-point calibration verification; production SOPs typically require 5–10 replicates."
+      }
+    },
+    {
+      "name": "min_prime_cycles",
+      "value": 2,
+      "unit": "cycles",
+      "label": "Minimum fluid-path prime cycles",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "name": "balance_readability_mg",
+      "value": 0.01,
+      "unit": "mg",
+      "label": "Analytical balance readability",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "0.01 mg semi-micro readability appropriate for 50 µL gravimetric checks."
+      }
+    },
+    {
+      "name": "pressure_drop_limit_kpa",
+      "value": 1.5,
+      "unit": "kPa",
+      "label": "Maximum 30 s seal pressure decay",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic diagnostic threshold distinguishing intact plunger seals from worn-seal leaks."
+      }
+    },
+    {
+      "name": "systematic_limit_pct",
+      "value": 1.0,
+      "unit": "%",
+      "label": "Systematic volume error limit",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Practice acceptance band for synthetic liquid-handler verification."
+      }
+    },
+    {
+      "name": "random_limit_pct",
+      "value": 0.6,
+      "unit": "%",
+      "label": "Random error (CV) limit",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Practice repeatability limit for synthetic gravimetric verification."
+      }
+    },
+    {
+      "name": "water_density_formula",
+      "value": "Tanaka et al. (2001)",
+      "unit": "g/mL",
+      "label": "Water density reference",
+      "source": {
+        "kind": "cited",
+        "source_id": "tanaka-2001-water-density",
+        "location": "Recommended air-free water density correlation (0–40 °C)"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "home_axes",
+      "label": "Home syringe and Z axes",
+      "params": []
+    },
+    {
+      "name": "prime_lines",
+      "label": "Prime fluid line to waste",
+      "params": [
+        {
+          "name": "cycles",
+          "label": "Prime cycles",
+          "type": "integer",
+          "min": 1,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "name": "measure_water_temperature",
+      "label": "Measure test-water temperature",
+      "params": []
+    },
+    {
+      "name": "run_pressure_decay_check",
+      "label": "Run 30 s seal pressure-decay check",
+      "params": []
+    },
+    {
+      "name": "tare_balance",
+      "label": "Tare analytical balance",
+      "params": []
+    },
+    {
+      "name": "dispense_gravimetric",
+      "label": "Dispense test volume onto balance",
+      "params": [
+        {
+          "name": "target_ul",
+          "label": "Target volume",
+          "type": "number",
+          "min": 20,
+          "max": 1000,
+          "unit": "µL"
+        }
+      ]
+    },
+    {
+      "name": "update_calibration",
+      "label": "Update firmware scale & backlash",
+      "params": [
+        {
+          "name": "scale_factor",
+          "label": "Scale factor",
+          "type": "number",
+          "min": 0.8,
+          "max": 1.25
+        },
+        {
+          "name": "backlash_ul",
+          "label": "Backlash compensation",
+          "type": "number",
+          "min": 0,
+          "max": 15,
+          "unit": "µL"
+        }
+      ]
+    },
+    {
+      "name": "record_disposition",
+      "label": "Record diagnosis & disposition",
+      "params": [
+        {
+          "name": "diagnosis",
+          "label": "Channel diagnosis",
+          "type": "choice",
+          "options": [
+            {"value": "within-spec", "label": "Within spec (no fault)"},
+            {"value": "scale-bias", "label": "Proportional step-scale bias"},
+            {"value": "backlash", "label": "Constant plunger backlash deficit"},
+            {"value": "seal-leak", "label": "Mechanical syringe seal leak"}
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "Channel disposition",
+          "type": "choice",
+          "options": [
+            {"value": "accept-for-practice", "label": "Accept channel for synthetic practice"},
+            {"value": "hold-for-mechanical-service", "label": "Hold channel for mechanical service"}
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "axes-homed",
+      "severity": "critical",
+      "description": "Home the syringe and Z axes before dispensing.",
+      "rationale": "An unhomed stepper axis has no verified zero reference and introduces systematic stroke error.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "lines-primed",
+      "severity": "major",
+      "description": "Prime the fluid path with at least 2 purge cycles before gravimetric dispensing.",
+      "rationale": "Entrained air compresses during plunger actuation, causing low deliveries and elevated scatter.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "temperature-measured",
+      "severity": "major",
+      "description": "Measure test-water temperature for gravimetric mass-to-volume conversion.",
+      "rationale": "Water density and the buoyancy Z-factor depend on temperature.",
+      "source": {
+        "kind": "cited",
+        "source_id": "tanaka-2001-water-density",
+        "location": "Water density vs temperature correlation"
+      }
+    },
+    {
+      "id": "pressure-leak-check",
+      "severity": "critical",
+      "description": "Run the syringe-seal pressure-decay check.",
+      "rationale": "Software compensation must never be used to mask a failing mechanical seal.",
+      "source": {
+        "kind": "simulation-model"
+      }
+    },
+    {
+      "id": "two-point-baseline",
+      "severity": "critical",
+      "description": "Collect at least 3 tared baseline replicates at both 50 µL and 500 µL.",
+      "rationale": "A single test volume cannot distinguish proportional slope error from constant backlash offset.",
+      "source": {
+        "kind": "cited",
+        "source_id": "autolab-nist-tn1297-uncertainty",
+        "location": "Type A repeatability and multi-point systematic error separation"
+      }
+    },
+    {
+      "id": "tare-before-dispense",
+      "severity": "minor",
+      "description": "Tare the balance before every gravimetric dispense.",
+      "rationale": "Taring isolates each individual delivery mass without cumulative balance drift confusion.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-diagnosed",
+      "severity": "major",
+      "description": "Correctly classify the channel condition from pressure and gravimetric evidence.",
+      "rationale": "Accurate root-cause classification determines whether software tuning or hardware repair is needed.",
+      "source": {
+        "kind": "cited",
+        "source_id": "autolab-nist-handbook-pmc",
+        "location": "Separating assignable mechanical instability from systematic offset"
+      }
+    },
+    {
+      "id": "post-cal-verified",
+      "severity": "critical",
+      "description": "After any firmware scale or backlash update, re-verify ≥3 replicates at both 50 µL and 500 µL within acceptance limits.",
+      "rationale": "Unverified firmware parameter edits can worsen delivery accuracy or fail to clear a hidden fault.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-disposition",
+      "severity": "critical",
+      "description": "Accept only a leak-free channel verified in-spec at both points; hold any leaking or out-of-spec unit.",
+      "rationale": "Releasing a leaking or unverified liquid-handler corrupts downstream experiments.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "tanaka-2001-water-density",
+      "use": "Temperature-dependent water density formula for gravimetric mass-to-volume conversion."
+    },
+    {
+      "source_id": "autolab-nist-tn1297-uncertainty",
+      "use": "Conceptual reference for separating repeatability scatter from systematic bias."
+    },
+    {
+      "source_id": "autolab-nist-handbook-pmc",
+      "use": "Conceptual reference for process verification and holding unstable instruments."
+    }
+  ],
+  "limitations": [
+    "This is a synthetic teaching model for calibration logic and fault triage, not a manufacturer calibration procedure or hardware commissioning authorization.",
+    "Evaporation loss, liquid viscosity/surface-tension effects, thermal expansion of syringe barrels, and tip-wetting dynamics are omitted.",
+    "Real automated liquid-handling platforms require vendor documentation, validated SOPs, and physical bench supervision."
+  ]
+}

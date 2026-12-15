@@ -384,4 +384,27 @@ describe("catalog maturity and filtering", () => {
       screen.queryByRole("heading", { name: "Goal-Driven Degree Tracks" }),
     ).not.toBeInTheDocument();
   });
+
+  it("filters by Level inside a search landmark and shows linked study tool tags", async () => {
+    const { container } = render(
+      <CourseCatalog courses={courses} enrollments={[]} bookmarks={[]} />,
+    );
+    const searchLandmark = container.querySelector(
+      'search[aria-label="Filter courses"]',
+    ) as HTMLElement | null;
+    expect(searchLandmark).not.toBeNull();
+    expect(screen.getAllByText("4 study tools")).toHaveLength(2);
+    await userEvent.selectOptions(
+      within(searchLandmark!).getByLabelText("Level"),
+      "Year 2",
+    );
+    expect(
+      screen.getByRole("link", { name: "Circuits I" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", {
+        name: "Foundations of Cell and Molecular Biology",
+      }),
+    ).not.toBeInTheDocument();
+  });
 });

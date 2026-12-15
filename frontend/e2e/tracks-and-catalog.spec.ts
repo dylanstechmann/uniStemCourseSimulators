@@ -180,5 +180,39 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
   await expect(statusBanner).toBeHidden();
   await expect(trackSelect).toHaveValue("all");
 
+  // Filter catalog by Level inside the semantic <search> landmark.
+  const searchRegion = page.getByRole("search", { name: "Filter courses" });
+  const levelSelect = searchRegion.getByRole("combobox", { name: "Level" });
+  await levelSelect.selectOption("Year 4");
+  await expect(
+    page.locator(".course-grid").getByRole("link", { name: "Biophysics" }),
+  ).toBeHidden();
+  await levelSelect.selectOption("all");
+
+  // Navigate to a Wave 4 course overview and jump to a linked Study Tool.
+  await page
+    .locator(".course-grid")
+    .getByRole("link", { name: "Biophysics", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Interactive study tools" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Worm-like chain (WLC) force" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Worm-like chain (WLC) force" }),
+  ).toBeVisible();
+
+  // Filter study tools by track and calculate a Wave 4 nuclear calculator.
+  await page
+    .getByRole("button", { name: /Facilities, Energy & Nuclear/ })
+    .click();
+  await page
+    .getByRole("link", { name: "Six-factor neutron multiplication" })
+    .click();
+  await page.getByRole("button", { name: "Calculate" }).click();
+  await expect(page.getByText("1.00071", { exact: true })).toBeVisible();
+
+  await expectBasicAccessibility(page);
+
   expect(writes).toEqual([]);
 });

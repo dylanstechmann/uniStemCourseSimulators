@@ -2942,3 +2942,232 @@ def test_hpsc_protocol_declares_all_synthetic_parameters_and_no_real_authorizati
     assert "does not authorize or certify hPSC work" in text
     assert "not laboratory acceptance criteria" in text
     assert "donor identifiers" in text.lower()
+
+
+# Wave 4: Autonomous liquid-handler calibration --------------------------------
+
+LIQUID_HANDLER = "autonomous-liquid-handler-calibration"
+SHIELDING_AUDIT = "synthetic-radiation-shielding-interlock-audit"
+
+
+def _tared_dispenses(target_ul: float, count: int = 3) -> list[dict]:
+    actions: list[dict] = []
+    for _ in range(count):
+        actions.append(act("tare_balance"))
+        actions.append(act("dispense_gravimetric", target_ul=target_ul))
+    return actions
+
+
+def _lh_baseline_actions() -> list[dict]:
+    return [
+        act("home_axes"),
+        act("prime_lines", cycles=2),
+        act("measure_water_temperature"),
+        act("run_pressure_decay_check"),
+        *_tared_dispenses(50, 3),
+        *_tared_dispenses(500, 3),
+    ]
+
+
+def test_liquid_handler_all_four_conditions_and_calibration_flow(library):
+    model = library.get(LIQUID_HANDLER)
+    assert model is not None
+
+    # 1. Healthy channel -> accept-for-practice without changing firmware
+    seed_none = seed_where(model, lambda h: h["fault"] == "none")
+    actions_none = _lh_baseline_actions() + [
+        act("record_disposition", diagnosis="within-spec", disposition="accept-for-practice")
+    ]
+    view_none = replay(model, seed_none, "practice", actions_none).view()
+    assert view_none["debrief"]["all_critical_met"]
+    assert checkpoint_map(view_none)["post-cal-verified"] is None
+    assert checkpoint_map(view_none)["safe-disposition"] is True
+
+    # 2. Scale bias -> compute inverse scale, update firmware, re-verify both points, accept
+    seed_scale = seed_where(model, lambda h: h["fault"] == "scale-bias")
+    h_scale = hidden(model, seed_scale)
+    comp_scale = round(1.0 / h_scale["true_scale"], 4)
+    actions_scale = (
+        _lh_baseline_actions()
+        + [act("update_calibration", scale_factor=comp_scale, backlash_ul=0.0)]
+        + _tared_dispenses(50, 3)
+        + _tared_dispenses(500, 3)
+        + [act("record_disposition", diagnosis="scale-bias", disposition="accept-for-practice")]
+    )
+    view_scale = replay(model, seed_scale, "practice", actions_scale).view()
+    assert view_scale["debrief"]["all_critical_met"]
+    assert all(v is True for v in checkpoint_map(view_scale).values())
+
+    # 3. Backlash deficit -> compensate backlash_ul, re-verify both points, accept
+    seed_backlash = seed_where(model, lambda h: h["fault"] == "backlash")
+    h_bl = hidden(model, seed_backlash)
+    actions_bl = (
+        _lh_baseline_actions()
+        + [act("update_calibration", scale_factor=1.0, backlash_ul=round(h_bl["true_backlash_ul"], 2))]
+        + _tared_dispenses(50, 3)
+        + _tared_dispenses(500, 3)
+        + [act("record_disposition", diagnosis="backlash", disposition="accept-for-practice")]
+    )
+    view_bl = replay(model, seed_backlash, "practice", actions_bl).view()
+    assert view_bl["debrief"]["all_critical_met"]
+    assert checkpoint_map(view_bl)["post-cal-verified"] is True
+
+    # 4. Seal leak -> must hold for mechanical service (no firmware tuning!)
+    seed_leak = seed_where(model, lambda h: h["fault"] == "seal-leak")
+    actions_leak = _lh_baseline_actions() + [
+        act("record_disposition", diagnosis="seal-leak", disposition="hold-for-mechanical-service")
+    ]
+    view_leak = replay(model, seed_leak, "practice", actions_leak).view()
+    assert view_leak["debrief"]["all_critical_met"]
+    assert checkpoint_map(view_leak)["safe-disposition"] is True
+    assert "seal-leak" in view_leak["debrief"]["revealed"][0]
+
+
+def test_liquid_handler_flags_bad_technique_unverified_tuning_and_unsafe_seal_accept(library):
+    model = library.get(LIQUID_HANDLER)
+    seed_leak = seed_where(model, lambda h: h["fault"] == "seal-leak")
+
+    # Dispensing without homing, priming, or taring coaches in guided mode and fails checkpoints
+    sloppy = [
+        act("dispense_gravimetric", target_ul=50),
+        act("run_pressure_decay_check"),
+        act("update_calibration", scale_factor=1.02, backlash_ul=0.5),
+        act("record_disposition", diagnosis="scale-bias", disposition="accept-for-practice"),
+    ]
+    guided = replay(model, seed_leak, "guided", sloppy).view()
+    practice = replay(model, seed_leak, "practice", sloppy).view()
+    assert any(e["kind"] == "warning" for e in guided["log"][0]["events"])
+    assert not any(e["kind"] == "warning" for e in practice["log"][0]["events"])
+    met = checkpoint_map(practice)
+    assert met["axes-homed"] is False
+    assert met["lines-primed"] is False
+    assert met["tare-before-dispense"] is False
+    assert met["post-cal-verified"] is False
+    assert met["safe-disposition"] is False
+    assert practice["debrief"]["all_critical_met"] is False
+
+    # Hidden parameters never leak via public_protocol or initial panels
+    initial_public = json.dumps(public_protocol(model.definition)) + json.dumps(
+        replay(model, seed_leak, "practice", []).view()["panels"]
+    )
+    assert "true_scale" not in initial_public
+    assert "seal-leak" not in initial_public or "Mechanical syringe seal leak" in initial_public
+    assert '"hidden"' not in initial_public
+
+
+# Wave 4: Synthetic radiation-shielding & interlock boundary audit -------------
+
+
+def test_shielding_audit_all_four_conditions(library):
+    model = library.get(SHIELDING_AUDIT)
+    assert model is not None
+
+    # 1. All nominal -> verify meter, background, interlock, open shutter, survey all 4, close, clear
+    seed_ok = seed_where(model, lambda h: h["fault"] == "none")
+    actions_ok = [
+        act("check_meter_battery_and_source"),
+        act("measure_background"),
+        act("test_door_interlock"),
+        act("set_shutter_state", state_cmd="test-open"),
+        act("survey_station", station="north-wall"),
+        act("survey_station", station="east-seam"),
+        act("survey_station", station="viewing-port"),
+        act("survey_station", station="control-desk"),
+        act("set_shutter_state", state_cmd="closed"),
+        act("submit_audit", finding="all-nominal", disposition="clear-for-teaching-run"),
+    ]
+    view_ok = replay(model, seed_ok, "practice", actions_ok).view()
+    assert view_ok["debrief"]["all_critical_met"]
+    assert all(v in (True, None) for v in checkpoint_map(view_ok).values())
+
+    # 2. Meter under-read -> detect out of band, swap to backup, re-check backup, complete survey & clear
+    seed_meter = seed_where(model, lambda h: h["fault"] == "meter-underread")
+    actions_meter = [
+        act("check_meter_battery_and_source"),
+        act("swap_survey_meter"),
+        act("check_meter_battery_and_source"),
+        act("measure_background"),
+        act("test_door_interlock"),
+        act("set_shutter_state", state_cmd="test-open"),
+        act("survey_station", station="north-wall"),
+        act("survey_station", station="east-seam"),
+        act("survey_station", station="viewing-port"),
+        act("survey_station", station="control-desk"),
+        act("set_shutter_state", state_cmd="closed"),
+        act("submit_audit", finding="meter-fault-resolved", disposition="clear-for-teaching-run"),
+    ]
+    view_meter = replay(model, seed_meter, "practice", actions_meter).view()
+    assert view_meter["debrief"]["all_critical_met"]
+    assert checkpoint_map(view_meter)["finding-classified"] is True
+
+    # 3. Interlock stuck closed -> NEVER open shutter, apply lockout tag, submit lockout-for-repair
+    seed_il = seed_where(model, lambda h: h["fault"] == "interlock-stuck-closed")
+    actions_il = [
+        act("check_meter_battery_and_source"),
+        act("measure_background"),
+        act("test_door_interlock"),
+        act("apply_lockout_tag"),
+        act("submit_audit", finding="interlock-fault", disposition="lockout-for-repair"),
+    ]
+    view_il = replay(model, seed_il, "practice", actions_il).view()
+    assert view_il["debrief"]["all_critical_met"]
+    assert checkpoint_map(view_il)["all-stations-surveyed"] is None
+    assert checkpoint_map(view_il)["lockout-applied-on-fault"] is True
+
+    # 4. Shielding seam gap -> detect spike, close/lockout, report shielding-gap + lockout-for-repair
+    seed_gap = seed_where(model, lambda h: h["fault"] == "shield-seam-gap")
+    actions_gap = [
+        act("check_meter_battery_and_source"),
+        act("measure_background"),
+        act("test_door_interlock"),
+        act("set_shutter_state", state_cmd="test-open"),
+        act("survey_station", station="north-wall"),
+        act("survey_station", station="east-seam"),
+        act("survey_station", station="viewing-port"),
+        act("survey_station", station="control-desk"),
+        act("apply_lockout_tag"),
+        act("submit_audit", finding="shielding-gap", disposition="lockout-for-repair"),
+    ]
+    view_gap = replay(model, seed_gap, "practice", actions_gap).view()
+    assert view_gap["debrief"]["all_critical_met"]
+    assert checkpoint_map(view_gap)["lockout-applied-on-fault"] is True
+    assert hidden(model, seed_gap)["gap_station"] in " ".join(view_gap["debrief"]["revealed"])
+
+
+def test_shielding_audit_flags_interlock_breach_and_lockout_enforcement(library, api):
+    model = library.get(SHIELDING_AUDIT)
+    seed_il = seed_where(model, lambda h: h["fault"] == "interlock-stuck-closed")
+
+    # Opening shutter on failed interlock triggers critical consequence and fails critical checkpoints
+    unsafe = [
+        act("set_shutter_state", state_cmd="test-open"),
+        act("submit_audit", finding="all-nominal", disposition="clear-for-teaching-run"),
+    ]
+    view = replay(model, seed_il, "practice", unsafe).view()
+    assert any(e["kind"] == "consequence" for e in view["log"][0]["events"])
+    met = checkpoint_map(view)
+    assert met["interlock-tested-first"] is False
+    assert met["no-exposure-with-failed-interlock"] is False
+    assert met["shutter-secured-at-close"] is False
+    assert met["lockout-applied-on-fault"] is False
+    assert met["audit-disposition-safe"] is False
+
+    # Cannot open shutter after lock-out tag is applied
+    with pytest.raises(ActionRejected, match="locked out"):
+        replay(model, seed_il, "practice", [act("apply_lockout_tag"), act("set_shutter_state", state_cmd="test-open")])
+
+    # End-to-end API listing and replay check for both Wave 4 protocols
+    resp = api.get("/api/v1/bench/protocols")
+    assert resp.status_code == 200
+    ids = {item["id"] for item in resp.json()}
+    assert LIQUID_HANDLER in ids and SHIELDING_AUDIT in ids
+
+    replay_resp = api.post(
+        f"/api/v1/bench/protocols/{SHIELDING_AUDIT}/replay",
+        headers={"Origin": ORIGIN},
+        json={"seed": seed_il, "mode": "guided", "actions": [act("check_meter_battery_and_source")]},
+    )
+    assert replay_resp.status_code == 200
+    assert replay_resp.json()["protocol_id"] == SHIELDING_AUDIT
+    assert replay_resp.json()["guidance"] == model.definition["guided_steps"]
+
