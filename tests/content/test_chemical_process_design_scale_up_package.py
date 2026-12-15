@@ -424,8 +424,6 @@ def test_verified_comparator_reused_owner_case_and_resource_links():
         assert old_course in source["mapped_courses"] and CID in source["mapped_courses"]
         assert new_module in source["mapped_modules"]
     for sid, repo in [
-        ("owner-open-perfusion-rig", "open-perfusion-rig"),
-        ("owner-perfusion-calibration-lab", "perfusion-calibration-lab"),
         ("owner-habitat-resource-sandbox", "habitat-resource-sandbox"),
         ("owner-rural-florida-agriculture", "rural-florida-agriculture"),
     ]:

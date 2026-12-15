@@ -1,6 +1,6 @@
 # Signals, Systems & Feedback Control
 
-**Maturity: partial. Version: 0.6.0.**
+**Maturity: partial. Version: 0.6.1.**
 
 Continuous and discrete signals, linear systems, frequency response, feedback, stability, and controller design for sensors, actuators, and biological regulation.
 

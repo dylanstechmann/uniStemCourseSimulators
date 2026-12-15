@@ -27,7 +27,7 @@ The requested MIT 10.490 Fall 2005 course URL returned **HTTP 404**. The verifie
 
 ## Additional link-only application references
 
-The owner’s [open-perfusion-rig](https://github.com/dylanstechmann/open-perfusion-rig), [perfusion-calibration-lab](https://github.com/dylanstechmann/perfusion-calibration-lab), [habitat-resource-sandbox](https://github.com/dylanstechmann/habitat-resource-sandbox) and [rural-florida-agriculture](https://github.com/dylanstechmann/rural-florida-agriculture) repositories are personal hobby and learning projects. They provide only application context for modeled actuation versus measurement, independent-run uncertainty, resource ledgers and scenario governance. No repository prose, code, parameters, datasets, CAD or validation claims are copied, and no owner review is implied.
+The owner’s [habitat-resource-sandbox](https://github.com/dylanstechmann/habitat-resource-sandbox) and [rural-florida-agriculture](https://github.com/dylanstechmann/rural-florida-agriculture) repositories are personal hobby and learning projects. They provide only application context for resource ledgers and scenario governance (former draft repositories `open-perfusion-rig` and `perfusion-calibration-lab` were retired/deleted by the owner and removed from active links). No repository prose, code, parameters, datasets, CAD or validation claims are copied, and no owner review is implied.
 
 ## Remaining gaps and human review
 

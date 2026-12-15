@@ -17,7 +17,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | biomaterials | 0.6.0 | partial | unreviewed | formative-only | 0 |
 | biomedical-engineering-design | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | biophysics | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| bioreactors | 0.7.1 | partial | unreviewed | formative-only | 0 |
+| bioreactors | 0.7.2 | partial | unreviewed | formative-only | 0 |
 | biotherapeutic-manufacturing | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | calculus-1 | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | calculus-2 | 0.7.0 | partial | unreviewed | formative-only | 0 |
@@ -43,7 +43,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | feedback-control | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | fluid-mechanics | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | gene-therapy | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| general-chemistry-1 | 0.7.0 | partial | unreviewed | formative-only | 0 |
+| general-chemistry-1 | 0.7.1 | partial | unreviewed | formative-only | 0 |
 | general-chemistry-2 | 0.6.0 | partial | unreviewed | formative-only | 0 |
 | genetics | 0.10.1 | partial | unreviewed | formative-only | 0 |
 | geroscience | 0.12.0 | partial | unreviewed | formative-only | 0 |
@@ -78,7 +78,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | robotics | 0.8.1 | partial | unreviewed | formative-only | 0 |
 | robotics-mechatronics | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | signals-and-systems | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| signals-control | 0.6.0 | partial | unreviewed | formative-only | 0 |
+| signals-control | 0.6.1 | partial | unreviewed | formative-only | 0 |
 | statics | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | statics-materials | 0.9.0 | partial | unreviewed | formative-only | 0 |
 | statistical-quantum-physics | 0.1.0 | partial | unreviewed | formative-only | 0 |

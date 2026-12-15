@@ -204,7 +204,7 @@ def test_lessons_are_scheduled_after_their_prerequisites_and_link_them():
 
 
 def test_crosswalk_records_both_comparators_and_its_limits():
-    stated(CROSSWALK, "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/lecture-videos/", "https://ocw.uci.edu/courses/chem_1a_general_chemistry.html",
+    stated(CROSSWALK, "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/syllabus/", "https://ocw.uci.edu/courses/chem_1a_general_chemistry.html",
            "https://ocw.uci.edu/courses/chem_1b_general_chemistry.html", "https://ocw.uci.edu/courses/chem_1c_general_chemistry.html", "compiled with AI assistance", "not a review by the owner",
            "Covered in 0.7.0; previously absent", "| Black-body radiation | — | 1A Lectures 3 and 5 (topic index) | — | Absent; named only by UC Irvine |",
            "| Nuclear chemistry | Lecture 31 | — | — | Absent; named only by MIT |", "Elsewhere and shallow", "Covered in 0.7.0; previously only octet-obeying structures", "Absent by design")

@@ -322,7 +322,6 @@ def test_verified_comparator_reused_and_owner_source_links():
     module7_owners = {
         "owner-open-construction-equipment": ("open-construction-equipment", {"agriculture-construction-habitats", "robotics"}),
         "owner-follow-me-drone-agent": ("follow-me-drone-agent", {"agriculture-construction-habitats"}),
-        "owner-open-perfusion-rig": ("open-perfusion-rig", {"chemical-process-design-scale-up"}),
         "owner-bioprinting-workbench": ("bioprinting-workbench", {"biomaterials", "bioreactors"}),
     }
     for sid, (repo, preserved_courses) in module7_owners.items():
@@ -527,7 +526,6 @@ def test_original_substantive_readings_resources_cases_and_no_release_boundaries
     lesson9 = READINGS[f"{CID}-9"]
     for url in (
         "https://github.com/dylanstechmann/follow-me-drone-agent",
-        "https://github.com/dylanstechmann/open-perfusion-rig",
         "https://github.com/dylanstechmann/open-construction-equipment",
         "https://github.com/dylanstechmann/bioprinting-workbench",
         "#/course/agriculture-construction-habitats/lesson/agriculture-construction-habitats-15",

@@ -19,7 +19,7 @@ This is a personal hobby and learning project developed with substantial AI assi
 | [Biomaterials & Tissue Engineering](../content/courses/biomaterials/syllabus.md) | 0.6.0 | 14 | 12 | [Project guide](../content/courses/biomaterials/assignments/scaffold-property-project-guide.md) |
 | [Biomedical Engineering Design](../content/courses/biomedical-engineering-design/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/biomedical-engineering-design/assignments/biomedical-instrument-review-project-guide.md) |
 | [Biophysics](../content/courses/biophysics/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/biophysics/assignments/biophysics-assay-project-guide.md) |
-| [Bioreactors & Tissue Culture Engineering](../content/courses/bioreactors/syllabus.md) | 0.7.1 | 14 | 8 | [Project guide](../content/courses/bioreactors/assignments/oxygen-capacity-project-guide.md) |
+| [Bioreactors & Tissue Culture Engineering](../content/courses/bioreactors/syllabus.md) | 0.7.2 | 14 | 8 | [Project guide](../content/courses/bioreactors/assignments/oxygen-capacity-project-guide.md) |
 | [Biotherapeutic Manufacturing](../content/courses/biotherapeutic-manufacturing/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/biotherapeutic-manufacturing/assignments/purification-train-project-guide.md) |
 | [Calculus I: Differential and Integral Calculus](../content/courses/calculus-1/syllabus.md) | 0.7.0 | 14 | 12 | [Project guide](../content/courses/calculus-1/assignments/washout-model-project-guide.md) |
 | [Calculus II: Integration, Series & Applications](../content/courses/calculus-2/syllabus.md) | 0.7.0 | 14 | 13 | [Project guide](../content/courses/calculus-2/assignments/exponential-tail-project-guide.md) |
@@ -45,7 +45,7 @@ This is a personal hobby and learning project developed with substantial AI assi
 | [Feedback Control Systems](../content/courses/feedback-control/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/feedback-control/assignments/compensator-design-audit-project-guide.md) |
 | [Fluid Mechanics](../content/courses/fluid-mechanics/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/fluid-mechanics/assignments/pump-loop-audit-project-guide.md) |
 | [Gene Therapy](../content/courses/gene-therapy/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/gene-therapy/assignments/vector-qc-audit-project-guide.md) |
-| [General Chemistry I](../content/courses/general-chemistry-1/syllabus.md) | 0.7.0 | 14 | 10 | [Project guide](../content/courses/general-chemistry-1/assignments/gas-equilibrium-project-guide.md) |
+| [General Chemistry I](../content/courses/general-chemistry-1/syllabus.md) | 0.7.1 | 14 | 10 | [Project guide](../content/courses/general-chemistry-1/assignments/gas-equilibrium-project-guide.md) |
 | [General Chemistry II](../content/courses/general-chemistry-2/syllabus.md) | 0.6.0 | 11 | 8 | [Project guide](../content/courses/general-chemistry-2/assignments/redox-cell-project-guide.md) |
 | [Genetics & Genomics](../content/courses/genetics/syllabus.md) | 0.10.1 | 14 | 6 | [Project guide](../content/courses/genetics/assignments/three-point-mapping-project-guide.md) |
 | [Geroscience & Regenerative Biology](../content/courses/geroscience/syllabus.md) | 0.12.0 | 14 | 14 | [Project guide](../content/courses/geroscience/assignments/surrogate-evidence-project-guide.md) |
@@ -80,7 +80,7 @@ This is a personal hobby and learning project developed with substantial AI assi
 | [Robotics & Mechatronics](../content/courses/robotics/syllabus.md) | 0.8.1 | 15 | 13 | [Project guide](../content/courses/robotics/assignments/trajectory-margin-project-guide.md) |
 | [Robotics and Mechatronics](../content/courses/robotics-mechatronics/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/robotics-mechatronics/assignments/mechatronic-drive-audit-project-guide.md) |
 | [Signals and Systems](../content/courses/signals-and-systems/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/signals-and-systems/assignments/signal-chain-audit-project-guide.md) |
-| [Signals, Systems & Feedback Control](../content/courses/signals-control/syllabus.md) | 0.6.0 | 14 | 13 | [Project guide](../content/courses/signals-control/assignments/sampled-loop-project-guide.md) |
+| [Signals, Systems & Feedback Control](../content/courses/signals-control/syllabus.md) | 0.6.1 | 14 | 13 | [Project guide](../content/courses/signals-control/assignments/sampled-loop-project-guide.md) |
 | [Engineering Statics](../content/courses/statics/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/statics/assignments/truss-frame-rig-project-guide.md) |
 | [Statics & Mechanics of Materials](../content/courses/statics-materials/syllabus.md) | 0.9.0 | 14 | 8 | [Project guide](../content/courses/statics-materials/assignments/beam-strength-and-stiffness-project-guide.md) |
 | [Statistical Mechanics & Quantum Physics](../content/courses/statistical-quantum-physics/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/statistical-quantum-physics/assignments/cryo-bandgap-project-guide.md) |

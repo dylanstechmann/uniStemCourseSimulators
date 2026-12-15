@@ -30,7 +30,7 @@
   - **Advanced:** `numerical-methods` *(Wave 3 `0.1.0`)*, `organic-chemistry-2` *(Wave 2 `0.1.0`)*, `statics` *(Wave 3 `0.1.0`)*, `dynamics` *(Wave 3 `0.1.0`)*, `thermodynamics` *(Wave 2 `0.1.0`)*, `mechanics-of-materials` *(Wave 3 `0.1.0`)*, `statistical-quantum-physics` *(Wave 3 `0.1.0`)*.
 - **Open-Source & Cost-Reducing Hands-On Projects:**
   1. **Low-Cost Metrology & Open-Source Bench Calibration:** Reproducible volumetric, gravimetric, and spectrophotometric verification protocols using off-the-shelf balances, open-source microcontrollers, and synthetic uncertainty ledgers instead of proprietary calibration contracts (`lab-measurement`, `programming`, `statistics`).
-  2. **Open-Source Sensor & DAQ Bench Harness:** Low-cost signal-conditioning, voltage-divider, and calibration-curve acquisition harness built from commodity op-amps and microcontroller ADCs (`circuits`, `programming`; link-only context: `owner-perfusion-calibration-lab`).
+  2. **Open-Source Sensor & DAQ Bench Harness:** Low-cost signal-conditioning, voltage-divider, and calibration-curve acquisition harness built from commodity op-amps and microcontroller ADCs (`circuits`, `programming`).
 
 ---
 
@@ -44,8 +44,8 @@
   - **Advanced:** `molecular-biology` *(Wave 2 `0.1.0`)*, `immunology` *(Wave 2 `0.1.0`)*, `stem-cell-biology` *(Wave 2 `0.1.0`)*, `regenerative-medicine` *(Wave 2 `0.1.0`)*, `developmental-biology` *(Wave 3 `0.1.0`)*, `gene-therapy` *(Wave 3 `0.1.0`)*, `tissue-engineered-drug-discovery` *(Wave 3 `0.1.0`)*, `biotherapeutic-manufacturing` *(Wave 3 `0.1.0`)*, `cell-culture-stem-cell-lab` *(Wave 3 `0.1.0`)*, `bioethics` *(Wave 3 `0.1.0`)*, `medicinal-chemistry` *(Wave 3 `0.1.0`)*, `pharmacology` *(Wave 3 `0.1.0`)*, `drug-discovery-translation` *(Wave 3 `0.1.0`)*, `biomedical-engineering-design` *(Wave 3 `0.1.0`)*.
 - **Open-Source & Cost-Reducing Hands-On Projects:**
   1. **DIY Open-Source Bioprinter & Scaffold Fabrication:** Adapting commodity 3-axis motion stages, syringe pumps, and rheology-verified hydrogel formulations to fabricate porous scaffolds at a fraction of commercial bioprinter cost (`biomaterials`, `materials-engineering-fabrication`; link-only context: `owner-bioprinting-workbench`).
-  2. **Open-Source Perfusion Bioreactor & Oxygen-Probe Rig:** Modular autoclavable perfusion chambers, peristaltic flow loops, and optical/electrochemical dissolved-oxygen monitoring using open BOMs (`bioreactors`, `transport`; link-only context: `owner-open-perfusion-rig`, `owner-perfusion-calibration-lab`).
-  3. **Low-Cost Cell-Phenotyping & Regenerative Assay Pipeline:** Standardized brightfield/hemocytometer counting, viability verification, and reproducible surrogate-endpoint auditing pipelines (`cell-culture-practice`, `geroscience`; link-only context: `owner-regen-workbench`, `owner-organoid-phenotyping`).
+  2. **Open-Source Perfusion Bioreactor & Oxygen-Probe Rig:** Modular autoclavable perfusion chambers, peristaltic flow loops, and optical/electrochemical dissolved-oxygen monitoring using open BOMs (`bioreactors`, `transport`; link-only context: `owner-bioprinting-workbench`).
+  3. **Low-Cost Cell-Phenotyping & Regenerative Assay Pipeline:** Standardized brightfield/hemocytometer counting, viability verification, and reproducible surrogate-endpoint auditing pipelines (`cell-culture-practice`, `geroscience`; link-only context: `owner-regen-workbench`).
 
 ---
 
@@ -58,7 +58,7 @@
   - **Core:** `circuits`, `signals-control`, `robotics`, `materials-engineering-fabrication`, `biophysics` *(initial batch `0.1.0`)*.
   - **Advanced:** `computer-architecture-embedded-systems` *(Wave 2 `0.1.0`)*, `autonomous-labs-automation` *(Wave 2 `0.1.0`)*, `circuits-1`, `circuits-2`, `analog-electronics`, `digital-electronics`, `embedded-systems`, `signals-and-systems`, `feedback-control`, `instrumentation-and-sensors`, `mechanical-design`, `robotics-mechatronics`, `engineering-design-experimental-methods` *(all authored in Wave 3 `0.1.0`)*.
 - **Open-Source & Cost-Reducing Hands-On Projects:**
-  1. **Open-Source Liquid-Handling & Closed-Loop Assay Automation:** Commodity stepper gantries, gravimetric feedback, and sensor-verified liquid transfer replacing expensive proprietary automated workstations (`autonomous-labs-automation`, `robotics`, `circuits`; link-only context: `owner-perfusion-calibration-lab`, `owner-organoid-oxygen-lab`).
+  1. **Open-Source Liquid-Handling & Closed-Loop Assay Automation:** Commodity stepper gantries, gravimetric feedback, and sensor-verified liquid transfer replacing expensive proprietary automated workstations (`autonomous-labs-automation`, `robotics`, `circuits`; link-only context: `owner-bioprinting-workbench`, `owner-regen-workbench`).
   2. **Modular Manipulator & CAD-to-Control Benchtop Hardware:** Parameterized CAD-to-simulation mechanisms, tolerance-checked fabrication parts, and bounded trajectory controllers (`robotics`, `materials-engineering-fabrication`; link-only context: `owner-machine-cad-agent`, `owner-humanoid-robotics`).
 
 ---
