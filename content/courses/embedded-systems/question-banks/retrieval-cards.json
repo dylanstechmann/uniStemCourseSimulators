@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "embedded-systems",
+  "cards": [
+    {
+      "id": "embedded-systems-1-card-1",
+      "lesson_id": "embedded-systems-1",
+      "front": "MMIO address span & alignment",
+      "back": "A 2^k-byte aligned aperture at base A_0 spans [A_0, A_0 + 2^k - 1]; 32-bit registers sit at 4*n byte offsets.",
+      "objective_ids": [
+        "embedded-systems-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-1-card-2",
+      "lesson_id": "embedded-systems-1",
+      "front": "What `volatile` does and does not do",
+      "back": "`volatile` prevents compiler caching/elision of accesses, but emits no CPU memory-barrier instruction (`DMB`/`fence`).",
+      "objective_ids": [
+        "embedded-systems-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-1-card-3",
+      "lesson_id": "embedded-systems-1",
+      "front": "Atomic `BSRR` vs `ODR |=` hazard",
+      "back": "Read-modify-write on `ODR` races with preempting ISRs; write-only `BSRR` sets/clears pins atomically in one store.",
+      "objective_ids": [
+        "embedded-systems-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-1-card-4",
+      "lesson_id": "embedded-systems-1",
+      "front": "ABI struct padding in MMIO overlays",
+      "back": "Natural alignment inserts silent pad bytes before wider members; prefer explicit `uint32_t` slots with `_Static_assert`.",
+      "objective_ids": [
+        "embedded-systems-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-2-card-1",
+      "lesson_id": "embedded-systems-2",
+      "front": "PLL clock-tree synthesis",
+      "back": "f_vco = f_ref * (N_mul / M_div); f_sys = f_vco / P_div; timer input f_tim = (f_sys / D_bus) * K_apb.",
+      "objective_ids": [
+        "embedded-systems-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-2-card-2",
+      "lesson_id": "embedded-systems-2",
+      "front": "Edge-aligned PWM frequency",
+      "back": "f_pwm,edge = f_tim / ((PSC + 1) * (ARR + 1)), with duty cycle D = CCR / (ARR + 1).",
+      "objective_ids": [
+        "embedded-systems-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-2-card-3",
+      "lesson_id": "embedded-systems-2",
+      "front": "PWM frequency-resolution ceiling",
+      "back": "f_pwm,edge * 2^B_pwm = f_tim / (PSC + 1): doubling PWM frequency trades away 1 bit of duty resolution.",
+      "objective_ids": [
+        "embedded-systems-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-2-card-4",
+      "lesson_id": "embedded-systems-2",
+      "front": "Center-aligned PWM & shadow preload",
+      "back": "Up/down mode doubles period to 2*ARR ticks; shadow preload avoids missed compare updates until update event UEV.",
+      "objective_ids": [
+        "embedded-systems-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-3-card-1",
+      "lesson_id": "embedded-systems-3",
+      "front": "NVIC priority numbering",
+      "back": "Numerically lower priority values mean higher urgency; preemption priority nests, while sub-priority breaks ties only.",
+      "objective_ids": [
+        "embedded-systems-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-3-card-2",
+      "lesson_id": "embedded-systems-3",
+      "front": "Tail-chaining & late arrival",
+      "back": "Tail-chaining skips unstack/restack (~6 vs ~24 cycles); late arrival reuses active stacking for a higher-priority IRQ.",
+      "objective_ids": [
+        "embedded-systems-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-3-card-3",
+      "lesson_id": "embedded-systems-3",
+      "front": "Worst-case interrupt latency",
+      "back": "L_max = T_crit,max + T_bus/inst + T_higher + T_stack; release jitter J_rel = L_max - L_min.",
+      "objective_ids": [
+        "embedded-systems-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-3-card-4",
+      "lesson_id": "embedded-systems-3",
+      "front": "PRIMASK vs BASEPRI masking",
+      "back": "Global PRIMASK blocks all configurable IRQs (including real-time control), whereas BASEPRI masks only priorities >= threshold.",
+      "objective_ids": [
+        "embedded-systems-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-4-card-1",
+      "lesson_id": "embedded-systems-4",
+      "front": "DMA block offload CPU fraction",
+      "back": "U_dma = (R_s / B) * t_block_isr, cutting per-sample CPU interrupt load by ~B*(t_isr / t_block_isr).",
+      "objective_ids": [
+        "embedded-systems-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-4-card-2",
+      "lesson_id": "embedded-systems-4",
+      "front": "Ping-pong double-buffer deadline",
+      "back": "CPU half-buffer processing plus preemption must complete strictly within T_half = B / R_s.",
+      "objective_ids": [
+        "embedded-systems-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-4-card-3",
+      "lesson_id": "embedded-systems-4",
+      "front": "D-cache maintenance for DMA",
+      "back": "Invalidate D-cache lines before reading DMA RX buffers; clean/flush D-cache lines before launching DMA TX transfers.",
+      "objective_ids": [
+        "embedded-systems-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-4-card-4",
+      "lesson_id": "embedded-systems-4",
+      "front": "Lock-free SPSC memory ordering",
+      "back": "Single-producer updates payload then executes store-release `__DMB()` before advancing `head`; consumer advances `tail` only.",
+      "objective_ids": [
+        "embedded-systems-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-5-card-1",
+      "lesson_id": "embedded-systems-5",
+      "front": "UART frame structure & goodput",
+      "back": "N_frame = 1 + D + P + S bits; efficiency eta = D / N_frame (80.0% for 8N1, 72.7% for 8E1).",
+      "objective_ids": [
+        "embedded-systems-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-5-card-2",
+      "lesson_id": "embedded-systems-5",
+      "front": "Integer UART divider error",
+      "back": "f_baud,actual = f_pclk / (M_os * DIV); fractional dividers avoid large integer rounding errors at high baud.",
+      "objective_ids": [
+        "embedded-systems-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-5-card-3",
+      "lesson_id": "embedded-systems-5",
+      "front": "Cumulative UART clock drift limit",
+      "back": "Combined |delta_T| + |delta_R| <= (0.5 - 1/M_os) / N_last (~4.605% for 8N1 at 16x oversampling).",
+      "objective_ids": [
+        "embedded-systems-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-5-card-4",
+      "lesson_id": "embedded-systems-5",
+      "front": "Worst-case data patterns for drift",
+      "back": "0x00 and 0xFF provide zero mid-frame transitions, forcing drift to accumulate through the stop bit.",
+      "objective_ids": [
+        "embedded-systems-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-6-card-1",
+      "lesson_id": "embedded-systems-6",
+      "front": "SPI half-cycle round-trip ceiling",
+      "back": "T_sclk / 2 >= 2*t_prop + t_co,slave + t_su,master + t_skew caps maximum push-pull SCLK frequency.",
+      "objective_ids": [
+        "embedded-systems-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-6-card-2",
+      "lesson_id": "embedded-systems-6",
+      "front": "I2C minimum pull-up R_p,min",
+      "back": "R_p,min = (V_DD - V_OL,max) / I_OL,max prevents exceeding driver sink current and logic-low voltage.",
+      "objective_ids": [
+        "embedded-systems-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-6-card-3",
+      "lesson_id": "embedded-systems-6",
+      "front": "I2C maximum pull-up R_p,max",
+      "back": "t_r = 0.8473 * R_p * C_bus <= t_r,max gives R_p,max = t_r,max / (0.8473 * C_bus) (300 ns in Fast Mode).",
+      "objective_ids": [
+        "embedded-systems-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-6-card-4",
+      "lesson_id": "embedded-systems-6",
+      "front": "I2C byte framing overhead",
+      "back": "Every 8-bit I2C byte consumes 9 SCL clocks (8 data + 1 ACK/NACK) plus START/address/STOP framing.",
+      "objective_ids": [
+        "embedded-systems-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-7-card-1",
+      "lesson_id": "embedded-systems-7",
+      "front": "CAN bit time quanta & sample point",
+      "back": "N_tq = 1 + N_prop + N_PS1 + N_PS2; sample point SP = (1 + N_prop + N_PS1) / N_tq * 100%.",
+      "objective_ids": [
+        "embedded-systems-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-7-card-2",
+      "lesson_id": "embedded-systems-7",
+      "front": "CAN oscillator tolerance bounds",
+      "back": "df/f_0 <= min(SJW / (20*N_tq), min(PS1, PS2) / (2*(13*N_tq - PS2))).",
+      "objective_ids": [
+        "embedded-systems-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-7-card-3",
+      "lesson_id": "embedded-systems-7",
+      "front": "CAN 2.0A bit-stuffing worst case",
+      "back": "After 5 identical bits a stuff bit is inserted: L_max(D) = 47 + 8D + floor((34 + 8D - 1)/4) bits (135 for D=8).",
+      "objective_ids": [
+        "embedded-systems-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-7-card-4",
+      "lesson_id": "embedded-systems-7",
+      "front": "Non-destructive CAN arbitration",
+      "back": "Wired-AND signaling lets lowest numeric ID win cleanly while yielding nodes retry with zero data loss; B_m <= 1 frame.",
+      "objective_ids": [
+        "embedded-systems-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-8-card-1",
+      "lesson_id": "embedded-systems-8",
+      "front": "Ideal SAR ADC SNR & ENOB",
+      "back": "SNR_ideal = 6.0206*N + 1.761 dB; ENOB = (SINAD - 1.761) / 6.0206.",
+      "objective_ids": [
+        "embedded-systems-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-8-card-2",
+      "lesson_id": "embedded-systems-8",
+      "front": "Aperture jitter SNR ceiling",
+      "back": "SNR_jitter = -20*log10(2*pi*f_in*t_j), degrading 20 dB per decade of input frequency f_in.",
+      "objective_ids": [
+        "embedded-systems-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-8-card-3",
+      "lesson_id": "embedded-systems-8",
+      "front": "S/H RC settling time",
+      "back": "Settling a full-scale step within 1/2 LSB requires t_acq,min = (N + 1)*ln(2)*(R_src + R_sw)*C_sh.",
+      "objective_ids": [
+        "embedded-systems-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-8-card-4",
+      "lesson_id": "embedded-systems-8",
+      "front": "DAC Zero-Order Hold response",
+      "back": "ZOH attenuates by sinc(f*T_s) with spectral nulls at multiples of f_s and adds T_s/2 group delay.",
+      "objective_ids": [
+        "embedded-systems-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-9-card-1",
+      "lesson_id": "embedded-systems-9",
+      "front": "Signed Qm.n range & step",
+      "back": "Spans [-2^m, 2^m - 2^-n] with uniform quantization step Delta_Q = 2^-n.",
+      "objective_ids": [
+        "embedded-systems-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-9-card-2",
+      "lesson_id": "embedded-systems-9",
+      "front": "MAC accumulator guard bits",
+      "back": "Summing N full-scale fixed-point products needs ceil(log2(N)) extra integer guard bits to avoid overflow.",
+      "objective_ids": [
+        "embedded-systems-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-9-card-3",
+      "lesson_id": "embedded-systems-9",
+      "front": "Q15 saturation corner case",
+      "back": "(-1.0) * (-1.0) = +1.0 exceeds Q15 max (+1 - 2^-15) and wraps to -1.0 unless saturated.",
+      "objective_ids": [
+        "embedded-systems-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-9-card-4",
+      "lesson_id": "embedded-systems-9",
+      "front": "Control loop ZOH phase-margin loss",
+      "back": "Delta_phi = 360 deg * f_c * (T_d + T_s/2) combines compute delay T_d with ZOH half-period T_s/2.",
+      "objective_ids": [
+        "embedded-systems-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-10-card-1",
+      "lesson_id": "embedded-systems-10",
+      "front": "Liu-Layland RMS sufficient bound",
+      "back": "U = sum(C_i/T_i) <= n*(2^(1/n) - 1) (~0.7798 for n=3, ln(2) as n->inf) is sufficient, not necessary.",
+      "objective_ids": [
+        "embedded-systems-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-10-card-2",
+      "lesson_id": "embedded-systems-10",
+      "front": "Harmonic RMS exception",
+      "back": "When every task period is an integer multiple of shorter periods, RMS reaches 100% utilization.",
+      "objective_ids": [
+        "embedded-systems-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-10-card-3",
+      "lesson_id": "embedded-systems-10",
+      "front": "Exact Response-Time Analysis (RTA)",
+      "back": "Iterate R_i^(k+1) = C_i + sum_{j in hp(i)} ceil(R_i^(k)/T_j)*C_j from R_i^(0) = C_i until fixed point or > D_i.",
+      "objective_ids": [
+        "embedded-systems-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-10-card-4",
+      "lesson_id": "embedded-systems-10",
+      "front": "Cyclic executive minor frame bound",
+      "back": "Minor frame F must divide hyperperiod H = lcm(T_i) and satisfy 2F - gcd(F, T_i) <= D_i.",
+      "objective_ids": [
+        "embedded-systems-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-11-card-1",
+      "lesson_id": "embedded-systems-11",
+      "front": "EDF implicit vs constrained test",
+      "back": "U <= 1 is necessary and sufficient for D_i = T_i; D_i < T_i requires processor demand h(L) <= L.",
+      "objective_ids": [
+        "embedded-systems-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-11-card-2",
+      "lesson_id": "embedded-systems-11",
+      "front": "Unbounded priority inversion",
+      "back": "Medium-priority tasks preempting a low-priority mutex holder starve a waiting high-priority task indefinitely.",
+      "objective_ids": [
+        "embedded-systems-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-11-card-3",
+      "lesson_id": "embedded-systems-11",
+      "front": "PIP vs IPCP blocking",
+      "back": "IPCP raises priority to ceil(m) on lock, guaranteeing at most 1 blocking event and deadlock freedom.",
+      "objective_ids": [
+        "embedded-systems-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-11-card-4",
+      "lesson_id": "embedded-systems-11",
+      "front": "MSP vs PSP stack isolation",
+      "back": "Separate ISR Main Stack (MSP) prevents ISR nesting depth from multiplying across every task Process Stack (PSP).",
+      "objective_ids": [
+        "embedded-systems-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-12-card-1",
+      "lesson_id": "embedded-systems-12",
+      "front": "Windowed watchdog corner bounds",
+      "back": "Valid refresh interval requires T_kick,min > N_open/f_min and T_kick,max < N_close/f_max on an independent RC clock.",
+      "objective_ids": [
+        "embedded-systems-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-12-card-2",
+      "lesson_id": "embedded-systems-12",
+      "front": "CRC burst & parity properties",
+      "back": "Degree-r CRC detects all bursts <= r bits; factor (x+1) catches all odd-weight errors; random miss ~ 2^-r.",
+      "objective_ids": [
+        "embedded-systems-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-12-card-3",
+      "lesson_id": "embedded-systems-12",
+      "front": "SECDED Hamming check bits",
+      "back": "Find smallest r with 2^r >= k + r + 1, then add 1 overall parity bit (6 + 1 = 7 bits for k = 32).",
+      "objective_ids": [
+        "embedded-systems-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-12-card-4",
+      "lesson_id": "embedded-systems-12",
+      "front": "Safety certification exclusion",
+      "back": "Algebraic WWDG/CRC/ECC bounds are teaching models and do not confer ISO 26262 or DO-178C qualification.",
+      "objective_ids": [
+        "embedded-systems-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-13-card-1",
+      "lesson_id": "embedded-systems-13",
+      "front": "Trace latency anomaly isolation",
+      "back": "Measured latency exceeding t_stack + t_exec + t_crit signals unmodeled nested preemption or DMA bus stalls.",
+      "objective_ids": [
+        "embedded-systems-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-13-card-2",
+      "lesson_id": "embedded-systems-13",
+      "front": "Unrecorded blank channel rule",
+      "back": "Blank telemetry cells (like ES05 ADC SNR) denote missing measurements and must never be coerced to 0.",
+      "objective_ids": [
+        "embedded-systems-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-13-card-3",
+      "lesson_id": "embedded-systems-13",
+      "front": "Correlated sweep provenance",
+      "back": "Traces sharing clock/ISR baselines (`hse-crystal-sweep`, `rc-oscillator-sweep`) are non-independent sweeps.",
+      "objective_ids": [
+        "embedded-systems-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-13-card-4",
+      "lesson_id": "embedded-systems-13",
+      "front": "Lab synthetic PWM & I2C equations",
+      "back": "f_pwm = f_clk / (prescaler * arr_counts) and t_r = 0.8473 * R_p * C_bus.",
+      "objective_ids": [
+        "embedded-systems-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-14-card-1",
+      "lesson_id": "embedded-systems-14",
+      "front": "Duty-cycled average current",
+      "back": "I_avg = (I_act*t_act + Q_wake + I_sleep*t_sleep) / T_cycle; battery life T_life = eta_bat * C_nom / I_avg.",
+      "objective_ids": [
+        "embedded-systems-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-14-card-2",
+      "lesson_id": "embedded-systems-14",
+      "front": "Race-to-sleep vs DVFS",
+      "back": "At fixed V_DD, running faster cuts static overhead time; lowering V_DD via DVFS cuts dynamic energy as V_DD^2.",
+      "objective_ids": [
+        "embedded-systems-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-14-card-3",
+      "lesson_id": "embedded-systems-14",
+      "front": "Deep-sleep break-even time",
+      "back": "Sleeping saves net energy only when idle gap exceeds t_be = E_wake / (P_idle - P_sleep).",
+      "objective_ids": [
+        "embedded-systems-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-14-card-4",
+      "lesson_id": "embedded-systems-14",
+      "front": "Battery ESR brown-out droop",
+      "back": "High active pulse current across cold cell ESR can trip BOR despite ample remaining amp-hour capacity.",
+      "objective_ids": [
+        "embedded-systems-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-project-guide-card-1",
+      "lesson_id": "embedded-systems-project-guide",
+      "front": "Five coupled project thresholds",
+      "back": "U_rms <= 0.77976, L_max <= 25.0 us, t_r <= 300.0 ns, SNR_j >= 70.0 dB, and I_avg <= 1.50 mA.",
+      "objective_ids": [
+        "embedded-systems-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-project-guide-card-2",
+      "lesson_id": "embedded-systems-project-guide",
+      "front": "Rehearsal vs candidate screening",
+      "back": "Verify every unit and formula on R_NODE_1 (pass all 5) and R_NODE_2 (fail all 5) before P_E1..P_E4.",
+      "objective_ids": [
+        "embedded-systems-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-project-guide-card-3",
+      "lesson_id": "embedded-systems-project-guide",
+      "front": "Single-channel failure mode (P_E2)",
+      "back": "P_E2 clears utilization, latency, SNR, and power yet fails solely on I2C rise time (355.87 ns > 300 ns).",
+      "objective_ids": [
+        "embedded-systems-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-project-guide-card-4",
+      "lesson_id": "embedded-systems-project-guide",
+      "front": "Algebraic screening scope limit",
+      "back": "Satisfying five synthetic inequalities does not establish ISO 26262, DO-178C, IEC 62304, or EMC compliance.",
+      "objective_ids": [
+        "embedded-systems-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-15-card-1",
+      "lesson_id": "embedded-systems-15",
+      "front": "End-to-end control latency sum",
+      "back": "T_loop,wc = L_irq,max + T_bus_acq + R_ctrl + T_pwm_update aggregates hardware, bus, RTOS, and PWM delays.",
+      "objective_ids": [
+        "embedded-systems-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-15-card-2",
+      "lesson_id": "embedded-systems-15",
+      "front": "Cross-domain I2C pull-up coupling",
+      "back": "Lowering R_p improves rise time t_r but increases I_OL and active LOW bus energy.",
+      "objective_ids": [
+        "embedded-systems-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-15-card-3",
+      "lesson_id": "embedded-systems-15",
+      "front": "Cross-domain DMA coupling",
+      "back": "DMA eliminates per-sample CPU ISR load while injecting SRAM bank bus contention into interrupt latency.",
+      "objective_ids": [
+        "embedded-systems-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-15-card-4",
+      "lesson_id": "embedded-systems-15",
+      "front": "Dimensional consistency check",
+      "back": "In t_r = 0.8473*R_p*C_bus, (ohm)*(farad) = (V/A)*(A*s/V) = seconds.",
+      "objective_ids": [
+        "embedded-systems-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-16-card-1",
+      "lesson_id": "embedded-systems-16",
+      "front": "I2C rise-time product degeneracy",
+      "back": "Measuring t_r constrains only R_p * C_bus; a static V_OL/I_OL sink test separates R_p from C_bus.",
+      "objective_ids": [
+        "embedded-systems-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-16-card-2",
+      "lesson_id": "embedded-systems-16",
+      "front": "ADC noise-floor degeneracy",
+      "back": "Single-tone SINAD mixes flat thermal/quantization noise with jitter; sweeping f_in isolates -20 dB/dec jitter.",
+      "objective_ids": [
+        "embedded-systems-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-16-card-3",
+      "lesson_id": "embedded-systems-16",
+      "front": "Latency bottleneck isolation",
+      "back": "Toggling BASEPRI vs relocating DMA buffers to SRAM2 separates critical-section masking from DMA stalls.",
+      "objective_ids": [
+        "embedded-systems-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-16-card-4",
+      "lesson_id": "embedded-systems-16",
+      "front": "Non-operational identifiability",
+      "back": "Model discrimination tests algebraic parameter sensitivity and excludes regulatory or safety certification.",
+      "objective_ids": [
+        "embedded-systems-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}
