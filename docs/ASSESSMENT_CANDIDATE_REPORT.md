@@ -44,7 +44,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | fluid-mechanics | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | gene-therapy | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | general-chemistry-1 | 0.7.1 | partial | unreviewed | formative-only | 0 |
-| general-chemistry-2 | 0.6.0 | partial | unreviewed | formative-only | 0 |
+| general-chemistry-2 | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | genetics | 0.10.1 | partial | unreviewed | formative-only | 0 |
 | geroscience | 0.12.0 | partial | unreviewed | formative-only | 0 |
 | heat-mass-transfer | 0.1.0 | partial | unreviewed | formative-only | 0 |

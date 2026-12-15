@@ -1,6 +1,6 @@
 # General Chemistry II course review handoff
 
-This handoff targets General Chemistry II: Kinetics, Acid–Base Systems & Coordination Chemistry, package version 0.6.0. The [review snapshot](GENERAL_CHEMISTRY_2_REVIEW_SNAPSHOT.md) identifies the exact public files. The package remains partial, unreviewed and formative-only; no reviewer or approval is recorded. The local General Chemistry I/II boundary divides one integrated 5.111SC comparator and does not claim two independent course equivalents.
+This handoff targets General Chemistry II: Kinetics, Acid–Base Systems & Coordination Chemistry, package version 0.7.0. The [review snapshot](GENERAL_CHEMISTRY_2_REVIEW_SNAPSHOT.md) identifies the exact public files. The package remains partial, unreviewed and formative-only; no reviewer or approval is recorded. The local General Chemistry I/II boundary divides one integrated 5.111SC comparator and does not claim two independent course equivalents.
 
 ## Review scope
 
@@ -12,6 +12,7 @@ This handoff targets General Chemistry II: Kinetics, Acid–Base Systems & Coord
 - Check the week-8 project guide and its rehearsal: the restated half-reactions and inputs against the draft, the worked example on a separate fictional cell, the rehearsal's balance, free-energy, Nernst and charge keys, and the wording of the five milestone self-checks. Confirm that the guide and rehearsal do not reveal the project's own results.
 - Check the relaxation lab's dataset link, which now resolves to the package-pinned CSV.
 - Review whether the paper-only draft complements the existing synthetic relaxation lab and preserved case; assess notation, accessible alternatives, manual accessibility and likely workload.
+- Check the 0.7.0 entropy lesson against MIT 5.111SC Lecture 16, UCI Chem 1B Lectures 7–9 and OpenStax Chemistry 2e 16.2–16.3; independently recalculate every practice key, the system/surroundings sign convention, the third-law statement and the standard-entropy summation.
 
 ## Author-side evidence and its limits
 
@@ -23,4 +24,8 @@ After a review actually occurs, record reviewer name and qualifications, date, p
 
 ## Coupled speciation/coordination/evidence target (2026-10-22)
 
-Current target 0.6.0 adds three foundations and three connected reports. Check free/protonated/bound ligand and spectator-charge signs, closed versus imposed-h/free-ligand boundaries, spectral units and occupation/pair/spin-only assumptions, reduced mechanism equivalence/discrimination/time scales and full-network limits, and free-to-total redox factors/Nernst signs. Eighteen checkpoints/cards assess selected outputs; solvers, reports, proposed studies, actual chemical validity, workload and qualified review remain open. The reduced-rate CSV is analytic, not measured. Earlier evidence remains historical; the current snapshot pins the package.
+The prior 0.6.0 target added three foundations and three connected reports. Check free/protonated/bound ligand and spectator-charge signs, closed versus imposed-h/free-ligand boundaries, spectral units and occupation/pair/spin-only assumptions, reduced mechanism equivalence/discrimination/time scales and full-network limits, and free-to-total redox factors/Nernst signs. Eighteen checkpoints/cards assess selected outputs; solvers, reports, proposed studies, actual chemical validity, workload and qualified review remain open. The reduced-rate CSV is analytic, not measured. Earlier evidence remains historical; the current snapshot pins the package.
+
+## Entropy/second-law target (2026-12-11)
+
+Current target 0.7.0 adds one original week-2 foundation before the existing free-energy lesson. It develops reversible heat `ΔS=q_rev/T`, Boltzmann microstates `S=k_B ln W`, the second law `ΔS_univ=ΔS_sys+ΔS_surr`, the constant-temperature/pressure identity `ΔS_univ=−ΔG/T`, the third law and standard reaction entropy. Three objectives map to outcome 5; twelve practice items and four cards assess selected calculations and signs. The synthetic examples use 900 J at 300 K, 4.00 kJ at 320 K, a 7.20 kJ/mol fusion at 240 K, standard entropies 210.0/188.0/130.0 J/(mol·K) and a −6.00 kJ free-energy change at 300 K. No calorimetric measurement, real heat capacity, mechanism, rate or material/biological recommendation is supplied. The source pages are link-only; the package remains partial, unreviewed and formative-only.

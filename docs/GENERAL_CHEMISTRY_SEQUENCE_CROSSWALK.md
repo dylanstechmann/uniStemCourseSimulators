@@ -25,3 +25,7 @@ Chemistry I now develops normalized hydrogenic radial probability and a two-func
 ## Second-comparator pass (0.7.0)
 
 A package-level [scope crosswalk](../content/courses/general-chemistry-1/scope-crosswalk.md) now compares General Chemistry I with UC Irvine Chem 1A, 1B and 1C as well as MIT 5.111SC. It found two strands both comparators teach and the package lacked: the photoelectric effect, de Broglie wavelength, uncertainty principle and particle in a box, and the exceptions to the octet rule. Two original readings now close them. The Schrödinger equation is still named rather than solved, and hypervalent d-orbital hybrid pictures remain excluded. Entropy with the second and third laws is taught by both comparators and is recorded for General Chemistry II.
+
+## Entropy delivery in General Chemistry II 0.7.0 (2026-12-11)
+
+General Chemistry II 0.7.0 closes the entropy gap recorded at the end of the General Chemistry I 0.7.0 pass. An original week-2 lesson now precedes free energy and develops `ΔS=q_rev/T`, Boltzmann microstate counting, the second law for system plus surroundings, the constant-temperature/pressure relation to Gibbs energy, the third law and standard reaction entropies. MIT 5.111SC Lecture 16, UCI Chem 1B Lectures 7–9 and OpenStax Chemistry 2e 16.2–16.3 were checked link-only. The local I/II pair still divides one integrated MIT comparator and claims no two-course equivalence; the addition changes instructional depth, not that boundary.

@@ -1,8 +1,8 @@
 # General Chemistry II
 
-**Maturity: partial. Version: 0.6.0.** Personal hobby and learning project with substantial AI assistance; no institutional credit or university equivalence.
+**Maturity: partial. Version: 0.7.0.** Personal hobby and learning project with substantial AI assistance; no institutional credit or university equivalence.
 
-Original instruction develops equilibrium, kinetic inference, electrochemical amount accounting and coordination models through declared synthetic examples.
+Original instruction develops entropy and the second law, equilibrium, kinetic inference, electrochemical amount accounting and coordination models through declared synthetic examples.
 
 This package assumes the foundations in General Chemistry I and continues them with coupled solution equilibria, kinetics, redox, coordination and complexation. The two local packages divide one MIT OCW 5.111SC comparator; neither claims independent MIT course equivalence.
 
@@ -16,15 +16,16 @@ General Chemistry I. Manifest relationships remain provisional and establish no 
 - Interpret rate laws and activation energy.
 - Relate redox potential to electron-transfer direction.
 - Explain coordination geometry and ligand effects.
+- Analyze entropy and the second law in physical and chemical processes.
 
 ## Proposed 11-week schedule
 
-This local sequence is planning scope, not measured workload or a reviewed semester. Four compact buffer, kinetics, redox and coordination readings are grouped with their expanded treatments, and the titration-curve reading is grouped with coupled acid speciation in week 3; all lesson IDs and public assessments remain available. The final week is the synthetic relaxation lab and revisits the preserved redox/metal case. The schedule is an 11-week partial sequence, not two MIT-equivalent courses.
+This local sequence is planning scope, not measured workload or a reviewed semester. An entropy and second-law foundation precedes free energy in week 2; four compact buffer, kinetics, redox and coordination readings are grouped with their expanded treatments, and the titration-curve reading is grouped with coupled acid speciation in week 3. All lesson IDs and public assessments remain available. The final week is the synthetic relaxation lab and revisits the preserved redox/metal case. The schedule is an 11-week partial sequence, not two MIT-equivalent courses.
 
 | Week | Readings and activities |
 | --- | --- |
 | 1 | [Acid-base equilibria and buffers](modules/01-acid-base-equilibria-and-buffers.md); [Buffers by design: Henderson–Hasselbalch, capacity and the ionization of weak acids and bases](modules/05-buffers-capacity-and-ionization.md) |
-| 2 | [Free energy, equilibrium and reaction direction](modules/08-free-energy-and-equilibrium.md) |
+| 2 | [Entropy, the second and third laws, and spontaneous change](modules/22-entropy-second-and-third-laws.md); [Free energy, equilibrium and reaction direction](modules/08-free-energy-and-equilibrium.md) |
 | 3 | [Coupled acid speciation and charge balance](modules/09-coupled-acid-speciation-and-charge-balance.md); [Acid–base titration curves: equivalence, buffer regions and indicators](modules/15-acid-base-titration-curves-and-equivalence.md); [Proton-coupled complexation with finite ligand pools](modules/proton-coupled-complexation.md) |
 | 4 | [Kinetics and reaction mechanisms](modules/02-kinetics-and-reaction-mechanisms.md); [Rate laws in practice: integrated forms, half-lives, Arrhenius temperature dependence and how to tell the order](modules/06-rate-laws-half-lives-and-arrhenius.md) |
 | 5 | [Rate laws and mechanism inference](modules/10-rate-laws-and-mechanism-inference.md); [Assignment 1: closed-solution equilibrium ledger](assignments/coursework-01-closed-solution-ledger.md) |
@@ -37,7 +38,7 @@ This local sequence is planning scope, not measured workload or a reviewed semes
 
 ## Assessment policy
 
-The 11-week sequence contains 23 reading/activity routes, 132 public practice items and 77 retrieval cards, plus the preserved self-assessment case and five project-milestone self-checks. Numeric, single-choice, CSV-upload, structured-choice and multiple-select checks provide selected feedback with unlimited retries. New numeric items request a bare number in an explicit scale; ten preserved items require units. Numeric fields in the project rehearsal and new depth checkpoints check significant figures; dimensions and written derivations are not scored. Points are study feedback, not an institutional grade. Outcome lists reflect the objectives their items assess; these associations still require subject-matter review.
+The 11-week sequence contains 24 reading/activity routes, 144 public practice items and 81 retrieval cards, plus the preserved self-assessment case and five project-milestone self-checks. Numeric, single-choice, CSV-upload, structured-choice and multiple-select checks provide selected feedback with unlimited retries. New numeric items request a bare number in an explicit scale; ten preserved items require units. Numeric fields in the project rehearsal and new depth checkpoints check significant figures; dimensions and written derivations are not scored. Points are study feedback, not an institutional grade. Outcome lists reflect the objectives their items assess; these associations still require subject-matter review.
 
 ## Connected equilibrium/evidence coursework (open, ungraded)
 
@@ -53,10 +54,10 @@ The [fictional redox-cell portfolio](assessment-specs/fictional-redox-cell-proje
 
 ## Current limitations
 
-All four original compact prototype readings now have expanded instruction, but this is still a partial course. One constructed data lab is not a laboratory sequence. Graded homework and exams are absent; the optional project guide and its rehearsal are ungraded practice, and the project draft remains inactive. Workload, accessibility and chemical quality await qualified review. New parameters and observations are synthetic and provide no chemical handling procedure or biological recommendation. The package remains unreviewed and formative-only.
+All four original compact prototype readings now have expanded instruction, and the 0.7.0 entropy lesson supplies the microstate, second-law and third-law foundation that the earlier free-energy reading used only briefly. This is still a partial course. One constructed data lab is not a laboratory sequence. Graded homework and exams are absent; the optional project guide and its rehearsal are ungraded practice, and the project draft remains inactive. Workload, accessibility and chemical quality await qualified review. New parameters and observations are synthetic and provide no chemical handling procedure or biological recommendation. The package remains unreviewed and formative-only.
 
 ## Sources and licensing
 
-MIT OCW 5.111SC Fall 2014 is one integrated undergraduate comparator for these local Chemistry I/II packages. The local split and topic regrouping do not claim equivalence to two separate MIT courses. Existing MIT chemistry/biochemistry sources remain scope comparators. Eleven OpenStax Chemistry 2e section pages are registered as link-only factual references for kinetics, electrochemistry, free energy and coordination properties. No teaching prose, problem, figure or dataset was copied. No new paper identifier was introduced. Original instruction and synthetic data are CC BY 4.0 with substantial AI assistance. See source-map.json and content/SOURCES_AND_LICENSES.md for rights and the software/content boundary. Links establish no endorsement or review.
+MIT OCW 5.111SC Fall 2014 is one integrated undergraduate comparator for these local Chemistry I/II packages. The local split and topic regrouping do not claim equivalence to two separate MIT courses. Existing MIT chemistry/biochemistry sources remain scope comparators. Thirteen OpenStax Chemistry 2e section pages are registered as link-only factual references for kinetics, electrochemistry, entropy, free energy and coordination properties. No teaching prose, problem, figure or dataset was copied. No new paper identifier was introduced. Original instruction and synthetic data are CC BY 4.0 with substantial AI assistance. See source-map.json and content/SOURCES_AND_LICENSES.md for rights and the software/content boundary. Links establish no endorsement or review.
 
-The 0.6.0 expansion checks actual acid, ligand and coordination readings against the [5.111SC Fall 2014 syllabus](https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/syllabus/) and selected coordination/exchange strands in the [5.112 Fall 2005 calendar](https://ocw.mit.edu/courses/5-112-principles-of-chemical-science-fall-2005/pages/calendar/). OpenStax Chemistry 2e 19.3 was rechecked as link-only concept support. New explanations, derivations, problems and analytic tables are original; no source asset was imported. The local I/II split remains partial and does not claim two-course equivalence.
+The 0.6.0 expansion checks actual acid, ligand and coordination readings against the [5.111SC Fall 2014 syllabus](https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/syllabus/) and selected coordination/exchange strands in the [5.112 Fall 2005 calendar](https://ocw.mit.edu/courses/5-112-principles-of-chemical-science-fall-2005/pages/calendar/). For 0.7.0, [5.111SC Lecture 16](https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/unit-iii-thermodynamics-chemical-equilibrium/lecture-16/), [UCI Chem 1B Lectures 7–9](https://ocw.uci.edu/courses/chem_1b_general_chemistry.html), and OpenStax Chemistry 2e sections [16.2](https://openstax.org/books/chemistry-2e/pages/16-2-entropy) and [16.3](https://openstax.org/books/chemistry-2e/pages/16-3-the-second-and-third-laws-of-thermodynamics) were checked link-only. OpenStax Chemistry 2e 19.3 was rechecked as link-only concept support. New explanations, derivations, problems and analytic tables are original; no source asset was imported. The local I/II split remains partial and does not claim two-course equivalence.

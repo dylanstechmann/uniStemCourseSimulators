@@ -327,11 +327,11 @@ def test_reduced_curves_reference_rounding_and_full_network_limits():
 
 def test_connected_reports_and_analytic_resource_deliver_as_open_practice():
     assert len(NEW) == 18
-    assert MANIFEST["version"] == "0.6.0" and MANIFEST["maturity"] == "partial"
+    assert MANIFEST["version"] == "0.7.0" and MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed"
     scheduled = [lid for w in MANIFEST["duration"]["weeks"] for lid in w["lesson_ids"]]
     assert (
-        len(scheduled) == len(set(scheduled)) == 23
+        len(scheduled) == len(set(scheduled)) == 24
         and len(MANIFEST["duration"]["weeks"]) == 11
     )
     repository = ContentRepository(ROOT / "content")

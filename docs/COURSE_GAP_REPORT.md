@@ -42,7 +42,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | fluid-mechanics | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | gene-therapy | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | general-chemistry-1 | partial | 24 | 69 | 160 | 87 | 0 | 0 | 0 | 4 | 0 | 0 |
-| general-chemistry-2 | partial | 23 | 62 | 132 | 77 | 0 | 0 | 0 | 4 | 0 | 0 |
+| general-chemistry-2 | partial | 24 | 65 | 144 | 81 | 0 | 0 | 0 | 5 | 0 | 0 |
 | genetics | partial | 31 | 91 | 165 | 110 | 0 | 0 | 0 | 8 | 0 | 0 |
 | geroscience | partial | 28 | 81 | 135 | 99 | 0 | 0 | 0 | 4 | 0 | 0 |
 | heat-mass-transfer | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -87,7 +87,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | tissue-engineered-drug-discovery | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | transport | partial | 25 | 68 | 150 | 85 | 0 | 0 | 0 | 7 | 0 | 0 |
 
-Totals: 80 packages, 1575 lessons, 4529 objectives, 9426 practice items, 0 lesson objectives with no assessment mapping, 2 with no practice item, 0 linked to no course outcome; 0 of 495 course outcomes that no lesson objective links to, 0 that no assessment lists.
+Totals: 80 packages, 1576 lessons, 4532 objectives, 9438 practice items, 0 lesson objectives with no assessment mapping, 2 with no practice item, 0 linked to no course outcome; 0 of 496 course outcomes that no lesson objective links to, 0 that no assessment lists.
 
 Each assessment with items lists the course outcomes its own items assess (item, then its tagged lesson objective,
 then that objective's outcome links), and `tools/validate_content.py` rejects an outcome that none of the

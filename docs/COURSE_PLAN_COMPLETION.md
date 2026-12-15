@@ -46,7 +46,7 @@ This is a personal hobby and learning project developed with substantial AI assi
 | [Fluid Mechanics](../content/courses/fluid-mechanics/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/fluid-mechanics/assignments/pump-loop-audit-project-guide.md) |
 | [Gene Therapy](../content/courses/gene-therapy/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/gene-therapy/assignments/vector-qc-audit-project-guide.md) |
 | [General Chemistry I](../content/courses/general-chemistry-1/syllabus.md) | 0.7.1 | 14 | 10 | [Project guide](../content/courses/general-chemistry-1/assignments/gas-equilibrium-project-guide.md) |
-| [General Chemistry II](../content/courses/general-chemistry-2/syllabus.md) | 0.6.0 | 11 | 8 | [Project guide](../content/courses/general-chemistry-2/assignments/redox-cell-project-guide.md) |
+| [General Chemistry II](../content/courses/general-chemistry-2/syllabus.md) | 0.7.0 | 11 | 8 | [Project guide](../content/courses/general-chemistry-2/assignments/redox-cell-project-guide.md) |
 | [Genetics & Genomics](../content/courses/genetics/syllabus.md) | 0.10.1 | 14 | 6 | [Project guide](../content/courses/genetics/assignments/three-point-mapping-project-guide.md) |
 | [Geroscience & Regenerative Biology](../content/courses/geroscience/syllabus.md) | 0.12.0 | 14 | 14 | [Project guide](../content/courses/geroscience/assignments/surrogate-evidence-project-guide.md) |
 | [Heat and Mass Transfer](../content/courses/heat-mass-transfer/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/heat-mass-transfer/assignments/thermal-mass-audit-project-guide.md) |
