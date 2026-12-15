@@ -1,0 +1,4832 @@
+{
+  "schema_version": "1.0",
+  "course_id": "statistical-quantum-physics",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "statistical-quantum-physics-1:paramagnet-entropy",
+      "type": "numeric",
+      "prompt": "An idealized two-state paramagnet contains N = 12 distinguishable lattice sites with n_up = 4 spins aligned parallel to the magnetic field. Using Boltzmann's formula S = k_B * ln(Omega) (k_B = 1.380649e-23 J/K), calculate the exact entropy S in J/K.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 8.5663164703327e-23,
+        "unit": "J/K",
+        "tolerance": 8.566316470332701e-25,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2,
+          "temperature": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute Omega = 12! / (4! * 8!) = 495, then multiply k_B by ln(495).",
+        "solution": "Omega = C(12, 4) = 495; S = 1.380649e-23 * ln(495) = 8.5663e-23 J/K.",
+        "lesson_ids": [
+          "statistical-quantum-physics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "s-02",
+            "prompt": "In a smaller synthetic two-state lattice of N = 10 distinguishable sites with n_up = 3 aligned spins, calculate the exact Boltzmann entropy S = k_B * ln(Omega) in J/K.",
+            "solution_spec": {
+              "answer": 6.60984568718029e-23,
+              "unit": "J/K",
+              "tolerance": 6.60984568718029e-25,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -2,
+                "temperature": -1
+              }
+            },
+            "feedback": {
+              "hint": "Compute Omega = C(10, 3) = 120, then evaluate k_B * ln(120).",
+              "solution": "Omega = C(10, 3) = 120; S = 1.380649e-23 * ln(120) = 6.6098e-23 J/K.",
+              "lesson_ids": [
+                "statistical-quantum-physics-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-1:einstein-temp",
+      "type": "numeric",
+      "prompt": "A large synthetic Einstein crystal has M = 100 independent 1D harmonic oscillator modes sharing q = 50 energy quanta of size hbar*omega = 2.00e-21 J. Using the large-N Stirling Einstein temperature formula T = (hbar*omega) / [k_B * ln(1 + M/q)], calculate T in K.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 131.85671762002323,
+        "unit": "K",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate hbar*omega/k_B first, then divide by ln(1 + 100/50) = ln(3).",
+        "solution": "T = (2.00e-21 / 1.380649e-23) / ln(3) = 131.86 K.",
+        "lesson_ids": [
+          "statistical-quantum-physics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-1:multiplicity-stirling-table",
+      "type": "data_interpretation",
+      "prompt": "Consider a synthetic two-state system of N = 200 distinguishable spins with n_up = 60 aligned spins (x = 0.30) and an Einstein model of M = 6 independent 1D oscillators sharing q = 4 quanta. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-1-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "omega_ein",
+          "type": "numeric",
+          "prompt": "Exact Einstein solid multiplicity Omega(6, 4) = C(6 + 4 - 1, 4).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "s_per_spin",
+          "type": "numeric",
+          "prompt": "Stirling dimensionless entropy per spin S / (N * k_B) at x = 0.30.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "temp_sign",
+          "type": "single_choice",
+          "prompt": "If the two-state paramagnet is inverted to n_up < N/2 (with aligned spins having lower energy -mu*B), what is the sign of its formal absolute temperature T = (dS/dU)^(-1)?",
+          "options": [
+            "Negative absolute temperature (T < 0), because multiplicity decreases as energy increases above U = 0",
+            "Zero temperature (T = 0), because entropy vanishes at half-filling",
+            "Strictly positive temperature (T > 0), because all spin energies are unbounded above"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "omega_ein",
+            "type": "numeric",
+            "answer": 126.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "s_per_spin",
+            "type": "numeric",
+            "answer": 0.6108643020548935,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "temp_sign",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use C(q + M - 1, q) for the Einstein solid and -[x*ln(x) + (1-x)*ln(1-x)] for Stirling spin entropy.",
+        "solution": "Omega(6,4) = C(9,4) = 126; S/(N*k_B) = 0.61086; inverted bounded spin systems exhibit dS/dU < 0 (negative T).",
+        "lesson_ids": [
+          "statistical-quantum-physics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-1:microcanonical-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding microcanonical multiplicity, Stirling's approximation, and Boltzmann entropy.",
+      "options": [
+        "Under the fundamental postulate, an isolated equilibrium macrostate occupies each of its Omega accessible microstates with equal probability 1/Omega.",
+        "Taking S = k_B * ln(Omega) converts multiplicative subsystem multiplicities (Omega_AB = Omega_A * Omega_B) into additive entropies.",
+        "Thermal equilibrium between two weakly coupled subsystems maximizes Omega_A * Omega_B, which equates (d ln Omega_A / dU_A) = (d ln Omega_B / dU_B).",
+        "For macroscopic N ~ 10^23, the fractional width of the energy-exchange multiplicity peak scales as N^(+1/2), invalidating average values."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how the fractional width of a Gaussian peak scales with N.",
+        "solution": "Options 0, 1, and 2 are true; the fractional width scales as 1/sqrt(N) ~ 10^-11, making equilibrium averages extremely sharp.",
+        "lesson_ids": [
+          "statistical-quantum-physics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-1:negative-temp-meaning",
+      "type": "single_choice",
+      "prompt": "When two systems are placed in thermal contact\u2014one at negative absolute temperature T_A = -200 K (inverted bounded spin system) and one at positive temperature T_B = +300 K\u2014which direction does heat flow spontaneously?",
+      "options": [
+        "From system A (-200 K) to system B (+300 K), because 1/T_A < 1/T_B",
+        "From system B (+300 K) to system A (-200 K), because +300 > -200 algebraically",
+        "No heat flows because negative temperature implies zero internal energy",
+        "Heat oscillates periodically without reaching maximum total entropy"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Heat flows from smaller 1/T (lower dS/dU) to larger 1/T (higher dS/dU) so total entropy increases.",
+        "solution": "Since 1/T_A = -0.005 K^-1 < 1/T_B = +0.00333 K^-1, dS_total = (1/T_B - 1/T_A) dQ > 0 requires dQ > 0 into B; negative T is hotter than +infinity.",
+        "lesson_ids": [
+          "statistical-quantum-physics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-1:stirling-truncation",
+      "type": "single_choice",
+      "prompt": "Which approximation correctly retains the leading two terms of ln(n!) for large integers n >> 1?",
+      "options": [
+        "n * ln(n) - n",
+        "n * ln(n) + n",
+        "(n - 1) * ln(n)",
+        "n^2 / 2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Integrate ln(x) from 1 to n as the leading approximation to sum_{k=1}^n ln(k).",
+        "solution": "Stirling's two-term formula is ln(n!) ~ n*ln(n) - n (with next correction +0.5*ln(2*pi*n)).",
+        "lesson_ids": [
+          "statistical-quantum-physics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-2:helmholtz-three-level",
+      "type": "numeric",
+      "prompt": "One mole (N = N_A) of distinguishable three-level defect centers has E_0 = 0 (g_0 = 1), E_1/k_B = 100 K (g_1 = 2), and E_2/k_B = 200 K (g_2 = 1). At T = 100 K, calculate the molar Helmholtz free energy F = -R*T*ln(z_1) in J/mol. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": -520.9205181139731,
+        "unit": "",
+        "tolerance": 3.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute z_1 = 1 + 2*exp(-1) + exp(-2), then evaluate F = -R*T*ln(z_1) with R = 8.31446 J/(mol*K).",
+        "solution": "z_1 = 1.871094; F = -8.31446 * 100 * ln(1.871094) = -520.92 J/mol.",
+        "lesson_ids": [
+          "statistical-quantum-physics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "f-02",
+            "prompt": "Using the same three-level defect model (E_1/k_B = 100 K with g_1 = 2; E_2/k_B = 200 K with g_2 = 1), calculate the molar Helmholtz free energy F in J/mol at T = 200 K. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": -1576.6781452369287,
+              "unit": "",
+              "tolerance": 5.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "At T = 200 K, beta*E_1 = 0.50 and beta*E_2 = 1.00.",
+              "solution": "z_1 = 1 + 2*exp(-0.5) + exp(-1) = 2.580941; F = -8.31446 * 200 * ln(2.580941) = -1576.68 J/mol.",
+              "lesson_ids": [
+                "statistical-quantum-physics-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-2:schottky-cv",
+      "type": "numeric",
+      "prompt": "One mole of distinguishable non-degenerate two-level centers (g_0 = g_1 = 1) has level gap theta = epsilon/k_B = 200 K. Calculate the molar Schottky heat capacity C_V at T = 100 K in J/(mol*K).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3.491860963933338,
+        "unit": "J/(mol*K)",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2,
+          "temperature": -1,
+          "amount": -1
+        }
+      },
+      "feedback": {
+        "hint": "Apply C_V = R * (theta/T)^2 * exp(-theta/T) / (1 + exp(-theta/T))^2 with theta/T = 2.00.",
+        "solution": "C_V = 8.31446 * 4 * exp(-2) / (1 + exp(-2))^2 = 3.4919 J/(mol*K).",
+        "lesson_ids": [
+          "statistical-quantum-physics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-2:canonical-moments-table",
+      "type": "data_interpretation",
+      "prompt": "A single non-degenerate two-level system has energies E_0 = 0 and E_1/k_B = 300 K in canonical equilibrium at T = 150 K (so beta*E_1 = 2.00). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-2-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "z1",
+          "type": "numeric",
+          "prompt": "Single-site canonical partition function z_1 = 1 + exp(-beta*E_1).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_excited",
+          "type": "numeric",
+          "prompt": "Excited-state occupation probability P_1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fluct_law",
+          "type": "single_choice",
+          "prompt": "Which exact canonical identity relates energy variance sigma_E^2 to constant-volume heat capacity C_V?",
+          "options": [
+            "sigma_E^2 = k_B * T^2 * C_V",
+            "sigma_E^2 = C_V / (k_B * T^2)",
+            "sigma_E^2 = k_B * T * C_V^2"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "z1",
+            "type": "numeric",
+            "answer": 1.1353352832366128,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_excited",
+            "type": "numeric",
+            "answer": 0.11920292202211755,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fluct_law",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate exp(-2) = 0.135335 and remember d^2(ln Z)/d(beta)^2 = sigma_E^2 = k_B * T^2 * C_V.",
+        "solution": "z_1 = 1.13534, P_1 = 0.11920, and sigma_E^2 = k_B * T^2 * C_V.",
+        "lesson_ids": [
+          "statistical-quantum-physics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-2:canonical-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about canonical partition functions and two-level Schottky thermodynamics.",
+      "options": [
+        "Degenerate energy levels must be summed with their multiplicity weight g_i in Z = sum_i g_i * exp(-beta*E_i).",
+        "For N distinguishable non-interacting sites, the total partition function factorizes as Z_N = z_1^N.",
+        "In a two-level Schottky system, C_V peaks near k_B*T ~ 0.417*epsilon and decays toward zero at both T -> 0 and T -> infinity.",
+        "In the canonical ensemble, a non-degenerate ground state always has lower occupation probability than a single higher-energy state at positive T."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Compare exp(-beta*E_0) against exp(-beta*E_1) when E_1 > E_0 and beta > 0.",
+        "solution": "Options 0, 1, and 2 are correct; at T > 0, individual higher-energy microstates always have strictly smaller Boltzmann factor exp(-beta*E_s) than lower-energy microstates.",
+        "lesson_ids": [
+          "statistical-quantum-physics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-2:energy-derivative",
+      "type": "single_choice",
+      "prompt": "Which expression computes the canonical average internal energy U = <E> directly from Z?",
+      "options": [
+        "-d(ln Z)/d(beta), where beta = 1/(k_B*T)",
+        "-dZ/d(beta)",
+        "-k_B * T * ln(Z)",
+        "k_B * T * d(ln Z)/dT"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall Z = sum exp(-beta*E_s), so differentiating Z with respect to beta pulls down -E_s.",
+        "solution": "U = -(1/Z) dZ/d(beta) = -d(ln Z)/d(beta) = k_B * T^2 * d(ln Z)/dT.",
+        "lesson_ids": [
+          "statistical-quantum-physics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-2:high-t-schottky",
+      "type": "single_choice",
+      "prompt": "Why does the heat capacity C_V = dU/dT of a two-level system approach zero as T -> infinity?",
+      "options": [
+        "Upper and lower level populations saturate near equal Boltzmann weights, so U approaches a constant ceiling and dU/dT vanishes",
+        "Quantum tunneling freezes out all transitions at high temperature",
+        "Boltzmann's constant vanishes when k_B*T >> epsilon",
+        "The partition function Z drops to zero at high temperature"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check the high-T limit of U = N*epsilon*g*exp(-beta*epsilon)/(1 + g*exp(-beta*epsilon)).",
+        "solution": "As T -> infinity, exp(-beta*epsilon) -> 1, so U saturates at N*epsilon*g/(1+g) and C_V = dU/dT -> 0.",
+        "lesson_ids": [
+          "statistical-quantum-physics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-3:maxwell-vmp",
+      "type": "numeric",
+      "prompt": "A synthetic diatomic gas has molecular mass m = 4.6517e-26 kg at T = 600 K. Calculate its most probable Maxwell-Boltzmann molecular speed v_mp = sqrt(2*k_B*T/m) in m/s.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 596.7967030671304,
+        "unit": "m/s",
+        "tolerance": 2.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate sqrt(2 * 1.380649e-23 * 600 / 4.6517e-26).",
+        "solution": "v_mp = sqrt(3.5618e5) = 596.80 m/s.",
+        "lesson_ids": [
+          "statistical-quantum-physics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "vmp-02",
+            "prompt": "For the same synthetic gas (m = 4.6517e-26 kg) heated to T = 900 K, calculate the most probable Maxwell-Boltzmann speed v_mp in m/s.",
+            "solution_spec": {
+              "answer": 730.9237013448769,
+              "unit": "m/s",
+              "tolerance": 3.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1,
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Scale by sqrt(900/600) or recompute sqrt(2*k_B*900/m).",
+              "solution": "v_mp = 730.92 m/s.",
+              "lesson_ids": [
+                "statistical-quantum-physics-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-3:vibrational-cv",
+      "type": "numeric",
+      "prompt": "A synthetic diatomic molecule has vibrational temperature Theta_vib = 3000 K. Calculate its molar quantum vibrational heat capacity C_V,vib at T = 600 K in J/(mol*K).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.4196264964142955,
+        "unit": "J/(mol*K)",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2,
+          "temperature": -1,
+          "amount": -1
+        }
+      },
+      "feedback": {
+        "hint": "Let u = Theta_vib / T = 5.00 and evaluate R * u^2 * exp(u) / (exp(u) - 1)^2.",
+        "solution": "u = 5.00; C_V,vib = 8.31446 * 25 * exp(5)/(exp(5)-1)^2 = 1.4196 J/(mol*K).",
+        "lesson_ids": [
+          "statistical-quantum-physics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-3:speeds-equipartition-table",
+      "type": "data_interpretation",
+      "prompt": "For a synthetic ideal gas with molecular mass m = 4.6517e-26 kg at T = 600 K (v_mp = 596.81 m/s) and Theta_rot = 2.88 K, Theta_vib = 3000 K, compute the following quantities as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-3-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "v_mean",
+          "type": "numeric",
+          "prompt": "Mean molecular speed <v> in m/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "v_rms",
+          "type": "numeric",
+          "prompt": "Root-mean-square speed v_rms in m/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "active_dof",
+          "type": "single_choice",
+          "prompt": "Which classical equipartition degree-of-freedom count f best describes translation + rotation at T = 600 K (assuming vibration is nearly frozen)?",
+          "options": [
+            "f = 5 (3 translational + 2 rotational quadratic terms, giving C_V ~ 2.5*R)",
+            "f = 3 (translation only, because rotation freezes out above 10 K)",
+            "f = 7 (full vibrational equipartition already active at T = 0.2*Theta_vib)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "v_mean",
+            "type": "numeric",
+            "answer": 673.4129667322364,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "v_rms",
+            "type": "numeric",
+            "answer": 730.9237013448769,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "active_dof",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use <v> = sqrt(8*k_B*T/(pi*m)) and v_rms = sqrt(3*k_B*T/m); compare T against Theta_rot and Theta_vib.",
+        "solution": "<v> = 673.4 m/s, v_rms = 730.9 m/s, and f = 5 since Theta_rot << 600 K << Theta_vib.",
+        "lesson_ids": [
+          "statistical-quantum-physics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-3:mb-equipartition-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about the Maxwell-Boltzmann speed distribution and classical equipartition.",
+      "options": [
+        "At any temperature T > 0, the three speeds strictly satisfy v_mp < <v> < v_rms.",
+        "Each independent quadratic coordinate or momentum term in the Hamiltonian contributes (1/2)*k_B*T per particle in the high-T classical limit.",
+        "At T << Theta_vib, vibrational heat capacity freezes out exponentially rather than staying equal to R.",
+        "The Maxwell-Boltzmann speed density f(v) peaks at v = 0 because zero-momentum states have the lowest kinetic energy."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall the 3D phase-space Jacobian factor 4*pi*v^2 in f(v).",
+        "solution": "Options 0, 1, and 2 are accurate; f(v) vanishes at v = 0 because the spherical momentum shell area 4*pi*v^2 vanishes at the origin.",
+        "lesson_ids": [
+          "statistical-quantum-physics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-3:high-t-vib-limit",
+      "type": "single_choice",
+      "prompt": "As T / Theta_vib -> infinity, what limit does the quantum harmonic vibrational molar heat capacity C_V,vib approach?",
+      "options": [
+        "R (two quadratic degrees of freedom: kinetic plus potential)",
+        "R / 2 (one kinetic degree of freedom)",
+        "3 * R / 2",
+        "0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Expand exp(u) ~ 1 + u for small u = Theta_vib/T.",
+        "solution": "For u << 1, u^2 * (1+u) / u^2 -> 1, so C_V,vib -> R = 8.3145 J/(mol*K), recovering classical harmonic equipartition.",
+        "lesson_ids": [
+          "statistical-quantum-physics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-3:rms-scaling",
+      "type": "single_choice",
+      "prompt": "If absolute temperature T of an ideal gas is quadrupled at fixed molecular mass m, how does v_rms change?",
+      "options": [
+        "It doubles (multiplies by 2)",
+        "It quadruples (multiplies by 4)",
+        "It increases by a factor of sqrt(2)",
+        "It remains unchanged"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Examine the power of T inside v_rms = sqrt(3*k_B*T/m).",
+        "solution": "v_rms scales as T^(1/2), so quadrupling T doubles v_rms.",
+        "lesson_ids": [
+          "statistical-quantum-physics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-4:thermal-wavelength",
+      "type": "numeric",
+      "prompt": "Calculate the thermal de Broglie wavelength lambda_th = h / sqrt(2*pi*m*k_B*T) in meters for a monatomic particle of mass m = 6.6465e-27 kg at T = 300 K.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5.0381062476469776e-11,
+        "unit": "m",
+        "tolerance": 5.038106247646977e-13,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute sqrt(2*pi*m*k_B*T) first, then divide h = 6.62607e-34 J*s by that momentum scale.",
+        "solution": "lambda_th = 5.0381e-11 m.",
+        "lesson_ids": [
+          "statistical-quantum-physics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "lam-02",
+            "prompt": "For the same atomic mass m = 6.6465e-27 kg cooled to T = 75.0 K, calculate the thermal de Broglie wavelength lambda_th in meters.",
+            "solution_spec": {
+              "answer": 1.0076212495293955e-10,
+              "unit": "m",
+              "tolerance": 1.0076212495293954e-12,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Cooling T by a factor of 4 doubles lambda_th.",
+              "solution": "lambda_th = 1.0076e-10 m.",
+              "lesson_ids": [
+                "statistical-quantum-physics-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-4:sackur-tetrode-sm",
+      "type": "numeric",
+      "prompt": "Using lambda_th = 5.0378e-11 m and number density n = 2.414e25 m^-3 for a spinless (g_s = 1) ideal monatomic gas at T = 300 K, calculate the molar Sackur-Tetrode entropy S_m = R * [ln(1/(n*lambda_th^3)) + 5/2] in J/(mol*K).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 126.28259266232942,
+        "unit": "J/(mol*K)",
+        "tolerance": 0.3,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2,
+          "temperature": -1,
+          "amount": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate n*lambda_th^3 = 3.0867e-6, take -ln(n*lambda_th^3) + 2.5, and multiply by R.",
+        "solution": "n*lambda_th^3 = 3.0867e-6; S_m = 8.31446 * (12.6884 + 2.5) = 126.28 J/(mol*K).",
+        "lesson_ids": [
+          "statistical-quantum-physics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-4:grand-canonical-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate a spinless ideal gas (n = 2.414e25 m^-3, lambda_th = 5.0378e-11 m, T = 300 K) and separately a Langmuir adsorption surface at fugacity exp(beta*(mu + epsilon_b)) = 3.00. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-4-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "mu_ev",
+          "type": "numeric",
+          "prompt": "Ideal-gas chemical potential mu in eV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "theta_lang",
+          "type": "numeric",
+          "prompt": "Langmuir fractional site occupancy theta = x / (1 + x) at x = 3.00.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "gibbs_fix",
+          "type": "single_choice",
+          "prompt": "Which correction resolves the classical Gibbs mixing paradox for N identical ideal gas particles?",
+          "options": [
+            "Dividing Z_N = z_1^N by N! to account for quantum particle indistinguishability",
+            "Multiplying Z_N by N! so entropy grows faster than volume",
+            "Setting thermal de Broglie wavelength equal to container length L"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mu_ev",
+            "type": "numeric",
+            "answer": -0.3280180535016742,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "theta_lang",
+            "type": "numeric",
+            "answer": 0.75,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "gibbs_fix",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use mu = k_B*T*ln(n*lambda_th^3) with k_B = 8.61733e-5 eV/K, and theta = 3/(1+3).",
+        "solution": "mu = -0.3280 eV, theta = 0.75, and 1/N! restores extensive entropy.",
+        "lesson_ids": [
+          "statistical-quantum-physics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-4:grand-canonical-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about the grand canonical ensemble and quantum concentration.",
+      "options": [
+        "Grand canonical particle-number variance obeys sigma_N^2 = (k_B*T)^2 * (d^2 ln Z_G / d mu^2) = k_B*T*<N>^2*kappa_T / V.",
+        "In the classical dilute regime (n*lambda_th^3 << 1), ideal-gas chemical potential mu is strictly negative.",
+        "In the Langmuir lattice-gas model, each independent site has grand partition sum 1 + exp(beta*(mu + epsilon_b)).",
+        "The Sackur-Tetrode entropy remains physically valid down to T = 0 K without needing Bose or Fermi statistics."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check what happens to ln(T^(3/2)) inside Sackur-Tetrode as T -> 0.",
+        "solution": "Options 0, 1, and 2 are accurate; Sackur-Tetrode diverges unphysically to -infinity as T -> 0 because quantum degeneracy invalidates Boltzmann counting.",
+        "lesson_ids": [
+          "statistical-quantum-physics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-4:grand-potential-pv",
+      "type": "single_choice",
+      "prompt": "For an extensive homogeneous fluid in the grand canonical ensemble, how does the grand potential Phi_G = -k_B * T * ln(Z_G) relate to pressure P and volume V?",
+      "options": [
+        "Phi_G = -P * V",
+        "Phi_G = +P * V",
+        "Phi_G = U - T * S",
+        "Phi_G = mu * N"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall Phi_G = U - T*S - mu*N and the Euler relation U - T*S + P*V = mu*N.",
+        "solution": "Substituting G = mu*N = U - T*S + P*V gives Phi_G = U - T*S - mu*N = -P*V.",
+        "lesson_ids": [
+          "statistical-quantum-physics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-4:quantum-crossover-condition",
+      "type": "single_choice",
+      "prompt": "When do quantum exchange statistics (Bose-Einstein or Fermi-Dirac) become mandatory instead of the classical Sackur-Tetrode / Boltzmann limit?",
+      "options": [
+        "When the dimensionless degeneracy parameter n * lambda_th^3 approaches or exceeds order unity (~1)",
+        "Only when particle speeds exceed the speed of light c",
+        "Whenever chemical potential mu is large and negative (-10 * k_B * T)",
+        "Only when container volume V exceeds 1 m^3"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare mean interparticle spacing n^(-1/3) against thermal de Broglie wavelength lambda_th.",
+        "solution": "Wavefunctions overlap when n^(-1/3) ~ lambda_th, i.e., n*lambda_th^3 ~ 1.",
+        "lesson_ids": [
+          "statistical-quantum-physics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-5:blackbody-cavity-energy",
+      "type": "numeric",
+      "prompt": "A blackbody cavity of volume V = 2.00e-4 m^3 is held in thermal equilibrium at T = 1500 K. Using a_rad = 7.565733e-16 J/(m^3*K^4), calculate the total electromagnetic radiant energy U_rad = a_rad * V * T^4 in Joules.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 7.660304915908503e-07,
+        "unit": "J",
+        "tolerance": 7.660304915908503e-09,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Multiply a_rad * 2.00e-4 * 1500^4.",
+        "solution": "U_rad = 7.565733e-16 * 2.00e-4 * 5.0625e12 = 7.6603e-07 J.",
+        "lesson_ids": [
+          "statistical-quantum-physics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "urad-02",
+            "prompt": "If the same 2.00e-4 m^3 blackbody cavity is raised to T = 2000 K, calculate its total electromagnetic radiant energy U_rad in Joules.",
+            "solution_spec": {
+              "answer": 2.421034640089601e-06,
+              "unit": "J",
+              "tolerance": 2.421034640089601e-08,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Energy scales as T^4, increasing by (2000/1500)^4 = 256/81.",
+              "solution": "U_rad = 2.4210e-06 J.",
+              "lesson_ids": [
+                "statistical-quantum-physics-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-5:debye-t3-cv",
+      "type": "numeric",
+      "prompt": "One mole of an insulating crystal with Debye temperature Theta_D = 300 K is held at T = 10.0 K (T << Theta_D). Calculate the low-temperature Debye molar heat capacity C_V = (12*pi^4/5)*R*(T/Theta_D)^3 in J/(mol*K).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.0719914885395999,
+        "unit": "J/(mol*K)",
+        "tolerance": 0.001,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2,
+          "temperature": -1,
+          "amount": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate (12*pi^4/5)*8.31446 = 1943.79 J/(mol*K), then multiply by (10.0/300)^3 = 1/27000.",
+        "solution": "C_V = 1943.79 / 27000 = 0.07199 J/(mol*K).",
+        "lesson_ids": [
+          "statistical-quantum-physics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-5:planck-debye-table",
+      "type": "data_interpretation",
+      "prompt": "For the T = 1500 K blackbody cavity (V = 2.00e-4 m^3, U_rad = 7.6603e-7 J) and a crystal with Theta_D = 300 K, evaluate the following quantities as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-5-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "wien_um",
+          "type": "numeric",
+          "prompt": "Wien peak wavelength lambda_peak in micrometers (b_Wien = 2.89777e-3 m*K).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rad_press_mpa",
+          "type": "numeric",
+          "prompt": "Photon radiation pressure P = (1/3) * (U_rad / V) in millipascals (mPa).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dulong_petit",
+          "type": "single_choice",
+          "prompt": "What molar heat capacity does the Debye model approach in the high-temperature limit T >> Theta_D?",
+          "options": [
+            "3 * R = 24.94 J/(mol*K) (Dulong-Petit limit)",
+            "3 * R / 2 = 12.47 J/(mol*K)",
+            "Uncapped T^3 divergence without saturation"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "wien_um",
+            "type": "numeric",
+            "answer": 1.93184797,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rad_press_mpa",
+            "type": "numeric",
+            "answer": 1.2767174859847503,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dulong_petit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use lambda_peak = b_Wien/T (convert m to um) and P = u_tot/3 (convert Pa to mPa).",
+        "solution": "lambda_peak = 1.9318 um, P = 1.2767 mPa, and high-T Debye recovers Dulong-Petit 3R.",
+        "lesson_ids": [
+          "statistical-quantum-physics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-5:planck-debye-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about Planck photon gases and Debye crystal phonons.",
+      "options": [
+        "Because photon and phonon numbers are not conserved inside a cavity or lattice, their equilibrium chemical potential is mu = 0.",
+        "A blackbody photon gas satisfies P = u_tot / 3 and entropy S = (4/3)*a_rad*V*T^3.",
+        "Unlike the Einstein model's exponential low-T freeze-out, the Debye acoustic cutoff yields C_V proportional to T^3 at T << Theta_D.",
+        "Planck's radiation law predicts that monochromatic energy density u(lambda, T) decreases monotonically as T increases at fixed wavelength."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how 1/(exp(hc/(lambda*k_B*T)) - 1) behaves when T increases.",
+        "solution": "Options 0, 1, and 2 are accurate; raising T strictly increases u(lambda, T) at every wavelength.",
+        "lesson_ids": [
+          "statistical-quantum-physics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-5:ultraviolet-catastrophe",
+      "type": "single_choice",
+      "prompt": "How does Planck's quantum oscillator hypothesis prevent the classical Rayleigh-Jeans ultraviolet catastrophe?",
+      "options": [
+        "Modes with hbar*omega >> k_B*T are exponentially suppressed by 1/(exp(hbar*omega/(k_B*T)) - 1) instead of each receiving k_B*T",
+        "High-frequency modes carry negative kinetic energy",
+        "The speed of light vanishes at short wavelengths",
+        "Cavity walls reflect only infrared wavelengths"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare equipartition k_B*T against hbar*omega / (exp(hbar*omega/(k_B*T)) - 1) as omega -> infinity.",
+        "solution": "Quantum energy quantization suppresses modes with hbar*omega >> k_B*T exponentially, making the frequency integral converge.",
+        "lesson_ids": [
+          "statistical-quantum-physics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-5:debye-exponent-dimension",
+      "type": "single_choice",
+      "prompt": "Why does the low-temperature Debye heat capacity scale as T^3 in 3D crystals?",
+      "options": [
+        "In 3D, linear acoustic dispersion omega = v_s*k gives phonon density of states g(omega) ~ omega^2, so U ~ T^4 and C_V = dU/dT ~ T^3",
+        "Optical phonons have zero frequency at the Brillouin-zone center",
+        "Each atom contributes three independent Einstein oscillators of identical frequency",
+        "Lattice anharmonicity cancels the linear T term"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Integrate omega^3 / (exp(hbar*omega/(k_B*T)) - 1) d(omega) by substituting x = hbar*omega/(k_B*T).",
+        "solution": "In D = 3 with linear dispersion, g(omega) ~ omega^2 gives U ~ T^4 and C_V ~ T^3.",
+        "lesson_ids": [
+          "statistical-quantum-physics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-6:bec-critical-temp",
+      "type": "numeric",
+      "prompt": "Calculate the 3D ideal Bose-Einstein condensation critical temperature T_c in Kelvin for spinless bosons of mass m = 1.443e-25 kg at number density n = 1.00e20 m^-3 (zeta(3/2) = 2.61238).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3.9837510605811957e-07,
+        "unit": "K",
+        "tolerance": 3.9837510605811955e-09,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate T_c = [h^2 / (2*pi*m*k_B)] * (n / 2.61238)^(2/3).",
+        "solution": "T_c = 3.9838e-07 K.",
+        "lesson_ids": [
+          "statistical-quantum-physics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "tc-02",
+            "prompt": "If the number density of the same spinless boson gas (m = 1.443e-25 kg) increases eightfold to n = 8.00e20 m^-3, calculate the new BEC critical temperature T_c in Kelvin.",
+            "solution_spec": {
+              "answer": 1.5935004242324783e-06,
+              "unit": "K",
+              "tolerance": 1.5935004242324782e-08,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "temperature": 1
+              }
+            },
+            "feedback": {
+              "hint": "T_c scales as n^(2/3), so multiplying n by 8 multiplies T_c by 8^(2/3) = 4.",
+              "solution": "T_c = 4 * 3.9838e-07 = 1.5935e-06 K.",
+              "lesson_ids": [
+                "statistical-quantum-physics-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-6:fermi-energy-ev",
+      "type": "numeric",
+      "prompt": "A synthetic monovalent metal has conduction electron density n = 8.49e28 m^-3 with free-electron mass m_e = 9.10938e-31 kg. Calculate the Fermi energy E_F in eV. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 7.043827807103909,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute E_F = (hbar^2 / (2*m_e)) * (3*pi^2*n)^(2/3) in Joules, then divide by 1.602177e-19 J/eV.",
+        "solution": "E_F = 1.1285e-18 J = 7.044 eV.",
+        "lesson_ids": [
+          "statistical-quantum-physics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-6:bec-fermi-table",
+      "type": "data_interpretation",
+      "prompt": "Using the BEC model (T_c = 3.986e-7 K) and the degenerate Fermi metal (E_F = 7.052 eV, T_F = 81,840 K), compute the following quantities as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-6-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "cond_frac",
+          "type": "numeric",
+          "prompt": "BEC ground-state condensate fraction N_0 / N at T = 0.50 * T_c.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sommerfeld_cv",
+          "type": "numeric",
+          "prompt": "Molar Sommerfeld electronic heat capacity C_V,el = (pi^2/2)*R*(T/T_F) at T = 300 K in J/(mol*K).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mu_shift",
+          "type": "single_choice",
+          "prompt": "As temperature rises slightly above zero (0 < T << T_F) in a 3D Fermi gas, how does chemical potential mu(T) shift relative to E_F?",
+          "options": [
+            "mu(T) decreases quadratically as E_F * [1 - (pi^2/12)*(T/T_F)^2]",
+            "mu(T) increases linearly as E_F * [1 + (T/T_F)]",
+            "mu(T) stays pinned identically at zero for all T"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cond_frac",
+            "type": "numeric",
+            "answer": 0.6464466094067263,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sommerfeld_cv",
+            "type": "numeric",
+            "answer": 0.15058764715904382,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mu_shift",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use N_0/N = 1 - (T/T_c)^(3/2) and C_V,el = (pi^2/2)*R*(T/T_F).",
+        "solution": "N_0/N = 0.6464, C_V,el(300 K) = 0.1504 J/(mol*K), and mu(T) drops quadratically from E_F.",
+        "lesson_ids": [
+          "statistical-quantum-physics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-6:quantum-gases-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement contrasting conserved Bose-Einstein and Fermi-Dirac ideal gases.",
+      "options": [
+        "For conserved ideal bosons, chemical potential must satisfy mu <= 0 and pins at mu = 0 for all T <= T_c in the thermodynamic limit.",
+        "At T = 0, a 3D Fermi gas retains nonzero internal energy U_0 = (3/5)*N*E_F and nonzero degeneracy pressure P_0 = (2/5)*n*E_F.",
+        "Only electrons within roughly k_B*T of E_F can thermally excite at T << T_F, suppressing C_V,el by a factor ~ T/T_F relative to (3/2)*R.",
+        "Ideal 3D Fermi gases undergo macroscopic ground-state condensation into the p = 0 state below T_F."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember Pauli exclusion restricts each fermionic spin-orbital to at most one particle.",
+        "solution": "Options 0, 1, and 2 are accurate; Pauli exclusion forbids macroscopic condensation of fermions into a single state.",
+        "lesson_ids": [
+          "statistical-quantum-physics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-6:fermi-occupation-half",
+      "type": "single_choice",
+      "prompt": "At any finite temperature T > 0, what is the exact Fermi-Dirac occupation probability <n(epsilon)> when single-particle energy equals the chemical potential (epsilon = mu)?",
+      "options": [
+        "0.50 (1/2)",
+        "1.00",
+        "1 / e = 0.368",
+        "0.00"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Substitute epsilon = mu into 1 / (exp((epsilon - mu)/(k_B*T)) + 1).",
+        "solution": "exp(0) = 1, so <n(mu)> = 1 / (1 + 1) = 0.50 at every T > 0.",
+        "lesson_ids": [
+          "statistical-quantum-physics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-6:bec-pressure-below-tc",
+      "type": "single_choice",
+      "prompt": "In an ideal 3D Bose-Einstein condensate for T < T_c, which particles contribute to the gas pressure P(T)?",
+      "options": [
+        "Only the thermally excited particles (N_ex), so pressure depends solely on T (P proportional to T^(5/2)) and not on total density n",
+        "Only the ground-state condensate particles (N_0), because they have maximum density",
+        "Pressure jumps discontinuously to infinity at T = T_c",
+        "Pressure vanishes identically for all T < T_c"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Ground-state particles with p = 0 carry zero kinetic momentum; only excited states exert pressure.",
+        "solution": "Condensed particles have zero momentum and exert zero pressure, so P(T) scales as T^(5/2) independently of volume for T < T_c.",
+        "lesson_ids": [
+          "statistical-quantum-physics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-7:compton-wavelength",
+      "type": "numeric",
+      "prompt": "An X-ray photon of initial wavelength lambda = 0.0500 nm Compton-scatters off a stationary free electron at theta = 90 degrees. Calculate the scattered photon wavelength lambda' in nm.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.0524263102386831,
+        "unit": "nm",
+        "tolerance": 0.0002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Add Delta_lambda = (h / (m_e * c)) * (1 - cos(theta)) = 0.0024263 nm * (1 - 0) to 0.0500 nm.",
+        "solution": "lambda' = 0.0500 + 0.0024263 = 0.05243 nm.",
+        "lesson_ids": [
+          "statistical-quantum-physics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "comp-02",
+            "prompt": "If the same 0.0500 nm photon backscatters at theta = 180 degrees off a stationary free electron, calculate the scattered wavelength lambda' in nm.",
+            "solution_spec": {
+              "answer": 0.054852620477366186,
+              "unit": "nm",
+              "tolerance": 0.0002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "At 180 degrees, 1 - cos(180) = 2, so Delta_lambda = 2 * lambda_C.",
+              "solution": "lambda' = 0.0500 + 2 * 0.0024263 = 0.05485 nm.",
+              "lesson_ids": [
+                "statistical-quantum-physics-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-7:de-broglie-electron",
+      "type": "numeric",
+      "prompt": "Calculate the non-relativistic de Broglie wavelength lambda_dB = h / sqrt(2*m_e*K) in nanometers (nm) of an electron accelerated from rest to kinetic energy K = 150 eV.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.10013726081291119,
+        "unit": "nm",
+        "tolerance": 0.001,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Convert 150 eV to Joules (150 * 1.602177e-19 J), compute p = sqrt(2*m_e*K), and evaluate h/p in nm.",
+        "solution": "p = 6.6170e-24 kg*m/s; lambda_dB = 0.1001 nm.",
+        "lesson_ids": [
+          "statistical-quantum-physics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-7:duality-uncertainty-table",
+      "type": "data_interpretation",
+      "prompt": "An electron wave packet has initial position standard deviation sigma_x(0) = 0.200 nm, and separately a metal surface has work function phi = 4.20 eV illuminated by 6.50 eV photons. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-7-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "sigma_p_min_1e25",
+          "type": "numeric",
+          "prompt": "Minimum momentum spread sigma_p,min = hbar / (2 * sigma_x(0)) in units of 1e-25 kg*m/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "k_max_ev",
+          "type": "numeric",
+          "prompt": "Maximum photoelectron kinetic energy K_max in eV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dispersion_role",
+          "type": "single_choice",
+          "prompt": "Why does a localized free-particle Gaussian wave packet spread in position over time?",
+          "options": [
+            "Quadratic dispersion omega(k) = hbar*k^2/(2m) causes different k-components to travel at different phase/group speeds",
+            "Energy is continuously lost to vacuum friction",
+            "The total integrated probability decreases below unity"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "sigma_p_min_1e25",
+            "type": "numeric",
+            "answer": 2.636429544115391,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "k_max_ev",
+            "type": "numeric",
+            "answer": 2.3,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dispersion_role",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use sigma_x * sigma_p >= hbar/2 and Einstein's K_max = h*nu - phi.",
+        "solution": "sigma_p,min = 2.6364e-25 kg*m/s (enter 2.6364), K_max = 2.30 eV, and quadratic dispersion drives wave-packet spreading.",
+        "lesson_ids": [
+          "statistical-quantum-physics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-7:duality-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about wave-particle duality, wave packets, and Heisenberg uncertainty.",
+      "options": [
+        "A free non-relativistic wave packet propagates at group velocity v_g = d(omega)/dk = p_0/m, matching particle velocity.",
+        "Compton wavelength shift Delta_lambda = (h/(m_e*c))*(1 - cos theta) is independent of incident photon wavelength.",
+        "Position-momentum uncertainty sigma_x * sigma_p >= hbar/2 arises from Fourier reciprocity between psi(x) and phi(p), not instrument imperfection.",
+        "Increasing incident monochromatic light intensity above the photoelectric threshold raises the maximum kinetic energy K_max of emitted electrons."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how light intensity vs. photon frequency enters K_max = h*nu - phi.",
+        "solution": "Options 0, 1, and 2 are accurate; intensity increases photon flux (current), whereas only frequency nu raises K_max.",
+        "lesson_ids": [
+          "statistical-quantum-physics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-7:gaussian-saturation",
+      "type": "single_choice",
+      "prompt": "Which wavefunction profile uniquely achieves equality in the Heisenberg uncertainty bound sigma_x * sigma_p = hbar / 2?",
+      "options": [
+        "A Gaussian wave packet with linear phase exp(i*k_0*x)",
+        "A square boxcar function of width a",
+        "An infinite sinusoidal plane wave",
+        "A decaying exponential exp(-|x|/a)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "The Fourier transform of a Gaussian is another Gaussian, saturating the Cauchy-Schwarz inequality.",
+        "solution": "Only a Gaussian envelope with linear spatial phase saturates sigma_x * sigma_p = hbar/2.",
+        "lesson_ids": [
+          "statistical-quantum-physics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-7:compton-max-angle",
+      "type": "single_choice",
+      "prompt": "At which photon scattering angle theta does a Compton photon transfer the maximum possible kinetic energy to an initially stationary electron?",
+      "options": [
+        "theta = 180 degrees (direct backscattering)",
+        "theta = 90 degrees",
+        "theta = 45 degrees",
+        "theta = 0 degrees (forward scattering)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Maximize Delta_lambda = lambda_C * (1 - cos theta).",
+        "solution": "1 - cos(theta) reaches its maximum of 2 at theta = 180 degrees.",
+        "lesson_ids": [
+          "statistical-quantum-physics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-8:infinite-well-e1",
+      "type": "numeric",
+      "prompt": "An electron of effective mass m* = 0.20 * m_e is confined in a 1D infinite square well of width L = 6.00 nm. Calculate the ground-state energy E_1 in meV. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 52.226411474546865,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate E_1 = h^2 / (8 * 0.20 * m_e * L^2) in Joules, then convert to meV (1 meV = 1.602177e-22 J).",
+        "solution": "E_1 = 52.23 meV.",
+        "lesson_ids": [
+          "statistical-quantum-physics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "e1-02",
+            "prompt": "An electron of effective mass m* = 0.25 * m_e is confined in a narrower 1D infinite well of width L = 5.00 nm. Calculate the ground-state energy E_1 in meV. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 60.164826018677985,
+              "unit": "",
+              "tolerance": 0.3,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply E_1 = h^2 / (8 * 0.25 * m_e * (5.00e-9)^2) and convert to meV.",
+              "solution": "E_1 = 60.16 meV.",
+              "lesson_ids": [
+                "statistical-quantum-physics-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-8:probability-current",
+      "type": "numeric",
+      "prompt": "A free electron (m = m_e) is represented by the 1D plane wave psi(x) = A * exp(i*k*x) with |A|^2 = 1.00e9 m^-1 and wavenumber k = 5.00e9 m^-1. Calculate the probability current J = |A|^2 * (hbar*k/m_e) in s^-1 (enter as Hz).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 578838180607380.1,
+        "unit": "Hz",
+        "tolerance": 5788381806073.802,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate J = 1.00e9 * (1.054572e-34 * 5.00e9) / 9.10938e-31.",
+        "solution": "J = 5.7884e+14 s^-1.",
+        "lesson_ids": [
+          "statistical-quantum-physics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-8:wells-table",
+      "type": "data_interpretation",
+      "prompt": "For the 6.00 nm infinite quantum well (m* = 0.20*m_e, E_1 = 52.226 meV), compute the following stationary-state properties as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-8-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "e3_mev",
+          "type": "numeric",
+          "prompt": "Third energy eigenvalue E_3 = 9 * E_1 in meV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "x2_n1_nm2",
+          "type": "numeric",
+          "prompt": "Ground-state position second moment <x^2>_1 = L^2 * (1/3 - 1/(2*pi^2)) in nm^2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "finite_shift",
+          "type": "single_choice",
+          "prompt": "If the infinite walls of width L = 6.00 nm are replaced by finite barrier height V_0, how does the ground-state energy compare with E_1?",
+          "options": [
+            "It is strictly lower than E_1 because evanescent tails extend the effective wavelength",
+            "It is strictly higher than E_1 because barrier reflection compresses the wavefunction",
+            "It remains identically equal to E_1 for all V_0 > E_1"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "e3_mev",
+            "type": "numeric",
+            "answer": 470.0377032709218,
+            "unit": "",
+            "tolerance": 1.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "x2_n1_nm2",
+            "type": "numeric",
+            "answer": 10.17621869443792,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "finite_shift",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use E_n = n^2 * E_1 and note that wavefunction penetration into finite walls reduces curvature.",
+        "solution": "E_3 = 470.04 meV, <x^2>_1 = 10.176 nm^2, and finite walls lower bound energies.",
+        "lesson_ids": [
+          "statistical-quantum-physics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-8:tise-wells-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about 1D stationary states and square-well potentials.",
+      "options": [
+        "Every normalizable real stationary eigenstate carries identically zero probability current (J = 0).",
+        "In a 1D infinite well, the n-th eigenstate (n = 1, 2, ...) has exactly n - 1 interior nodes.",
+        "Any symmetric 1D finite attractive square well supports at least one even-parity bound state regardless of how shallow V_0 is.",
+        "Odd-parity bound states exist in a symmetric finite well for arbitrarily small well depth V_0 -> 0."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the threshold z_0 > pi/2 for odd-parity solutions of -cot(z) = sqrt(z_0^2 - z^2)/z.",
+        "solution": "Options 0, 1, and 2 are true; odd-parity bound states require z_0 = (a/hbar)*sqrt(2*m*V_0) > pi/2.",
+        "lesson_ids": [
+          "statistical-quantum-physics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-8:boundary-continuity",
+      "type": "single_choice",
+      "prompt": "Across a finite jump discontinuity in potential V(x) (such as a finite square-well wall), which continuity conditions must psi(x) satisfy?",
+      "options": [
+        "Both psi(x) and its first derivative d(psi)/dx must be continuous",
+        "psi(x) is continuous, while d(psi)/dx jumps discontinuously",
+        "Both psi(x) and d(psi)/dx jump in proportion to V_0",
+        "psi(x) must vanish at the step location"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Integrate the TISE across an infinitesimal interval around the finite step.",
+        "solution": "For any finite potential step, integrating psi'' shows psi' is continuous, and hence psi is also continuous.",
+        "lesson_ids": [
+          "statistical-quantum-physics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-8:node-ordering",
+      "type": "single_choice",
+      "prompt": "If two non-degenerate 1D bound eigenstates psi_A(x) and psi_B(x) in the same smooth potential have 1 and 3 interior nodes respectively, which has higher energy?",
+      "options": [
+        "psi_B (3 interior nodes), because higher oscillation curvature increases kinetic energy",
+        "psi_A (1 interior node), because fewer nodes concentrate probability in high-V regions",
+        "Both states are degenerate",
+        "Node count is unrelated to energy ordering in 1D"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply the 1D Sturm-Liouville node theorem.",
+        "solution": "In 1D bound problems, eigenvalues strictly increase with the number of interior nodes (0, 1, 2, ...).",
+        "lesson_ids": [
+          "statistical-quantum-physics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-9:qho-zero-point",
+      "type": "numeric",
+      "prompt": "A synthetic 1D quantum harmonic oscillator has angular frequency omega = 4.00e14 rad/s. Calculate its ground-state zero-point energy E_0 = (1/2)*hbar*omega in meV. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 131.64239139018133,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply 0.5 * 1.054572e-34 * 4.00e14, then divide by 1.602177e-22 J/meV.",
+        "solution": "E_0 = 131.64 meV.",
+        "lesson_ids": [
+          "statistical-quantum-physics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "e0-02",
+            "prompt": "If the oscillator angular frequency increases to omega = 6.00e14 rad/s, calculate its ground-state zero-point energy E_0 in meV. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 197.46358708527197,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "E_0 is linear in omega.",
+              "solution": "E_0 = 197.46 meV.",
+              "lesson_ids": [
+                "statistical-quantum-physics-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-9:qho-n2-xrms",
+      "type": "numeric",
+      "prompt": "For a 1D quantum harmonic oscillator of mass m = 1.6735e-27 kg and omega = 4.00e14 rad/s in the n = 2 eigenstate, calculate the root-mean-square displacement x_rms = sqrt(<2|x^2|2>) in meters.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.984564556924923e-11,
+        "unit": "m",
+        "tolerance": 1.984564556924923e-13,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Use <n|x^2|n> = hbar*(2n+1)/(2*m*omega) with n = 2, then take the square root.",
+        "solution": "<x^2>_2 = 5*hbar/(2*m*omega) = 3.9385e-22 m^2; x_rms = 1.9846e-11 m.",
+        "lesson_ids": [
+          "statistical-quantum-physics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-9:qho-superposition-table",
+      "type": "data_interpretation",
+      "prompt": "A harmonic oscillator (m = 1.6735e-27 kg, omega = 4.00e14 rad/s, E_0 = 131.64 meV) is prepared in the equal superposition |Psi(0)> = (|0> + |1>)/sqrt(2). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-9-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "avg_e_mev",
+          "type": "numeric",
+          "prompt": "Conserved energy expectation value <H> in meV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "x_amp_pm",
+          "type": "numeric",
+          "prompt": "Oscillation amplitude of <x(t)> = x_amp * cos(omega*t) in picometers (pm).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "virial_split",
+          "type": "single_choice",
+          "prompt": "For any eigenstate |n> of the 1D harmonic oscillator, how is total energy E_n partitioned between kinetic <T> and potential <V>?",
+          "options": [
+            "<T> = <V> = E_n / 2 identically for every n >= 0",
+            "<T> = 2 * <V> for all n >= 0",
+            "<T> = 0 in the ground state n = 0"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "avg_e_mev",
+            "type": "numeric",
+            "answer": 263.28478278036266,
+            "unit": "",
+            "tolerance": 0.8,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "x_amp_pm",
+            "type": "numeric",
+            "answer": 8.875242510041756,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "virial_split",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use <H> = 0.5*(E_0 + E_1) = hbar*omega = 2*E_0 and <0|x|1> = sqrt(hbar/(2*m*omega)).",
+        "solution": "<H> = 263.28 meV, x_amp = 8.875 pm, and quantum virial theorem gives <T> = <V> = E_n/2.",
+        "lesson_ids": [
+          "statistical-quantum-physics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-9:ladder-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about harmonic-oscillator ladder operators a and a_dagger.",
+      "options": [
+        "The commutator [a, a_dagger] = 1 implies [H, a_dagger] = +hbar*omega*a_dagger and [H, a] = -hbar*omega*a.",
+        "Acting on Fock state |n>, a_dagger|n> = sqrt(n + 1)|n + 1> and a|n> = sqrt(n)|n - 1>.",
+        "The ground state |0> satisfies a|0> = 0 and saturates sigma_x * sigma_p = hbar/2.",
+        "All stationary states |n> have oscillating position expectation <n|x|n> proportional to cos(omega*t)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether diagonal expectation <n|x|n> can depend on time in an eigenstate.",
+        "solution": "Options 0, 1, and 2 are accurate; every eigenstate |n> has zero and time-independent <n|x|n> = 0.",
+        "lesson_ids": [
+          "statistical-quantum-physics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-9:qho-level-spacing",
+      "type": "single_choice",
+      "prompt": "What is the spacing Delta_E = E_{n+1} - E_n between consecutive energy levels of a 1D quantum harmonic oscillator?",
+      "options": [
+        "Constant hbar*omega independent of quantum number n",
+        "Proportional to 2n + 1 (increasing linearly with n)",
+        "Proportional to 1/n^2 (decreasing with n)",
+        "(1/2)*hbar*omega"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Subtract E_n = hbar*omega*(n + 1/2) from E_{n+1}.",
+        "solution": "E_{n+1} - E_n = hbar*omega identically for every n >= 0.",
+        "lesson_ids": [
+          "statistical-quantum-physics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-9:superposition-frequency",
+      "type": "single_choice",
+      "prompt": "If a harmonic oscillator is initialized in (|0> + |2>)/sqrt(2), at what angular frequency does the interference term in |Psi(x, t)|^2 oscillate?",
+      "options": [
+        "2 * omega (corresponding to (E_2 - E_0)/hbar)",
+        "omega",
+        "omega / 2",
+        "5 * omega / 2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Relative phase evolves at (E_2 - E_0)/hbar.",
+        "solution": "Since E_2 - E_0 = 2*hbar*omega, cross terms oscillate at angular frequency 2*omega.",
+        "lesson_ids": [
+          "statistical-quantum-physics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-10:thick-barrier-trans",
+      "type": "numeric",
+      "prompt": "An electron (m = m_e) with energy E = 1.50 eV strikes a rectangular barrier of height V_0 = 4.00 eV and width L = 0.45 nm. Calculate the thick-barrier transmission probability T_thick = [16*E*(V_0 - E)/V_0^2] * exp(-2*kappa*L) (dimensionless).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.002557720308657565,
+        "unit": "",
+        "tolerance": 3e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate kappa = sqrt(2*m_e*(V_0 - E))/hbar = 8.1003 nm^-1, then multiply 3.75 * exp(-2 * 8.1003 * 0.45).",
+        "solution": "kappa = 8.1003 nm^-1; 2*kappa*L = 7.2903; T_thick = 2.5577e-03.",
+        "lesson_ids": [
+          "statistical-quantum-physics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "tun-02",
+            "prompt": "If the width of the same 4.00 eV barrier increases from 0.45 nm to L = 0.60 nm at E = 1.50 eV, calculate the new thick-barrier transmission T_thick (dimensionless).",
+            "solution_spec": {
+              "answer": 0.00022514396658949865,
+              "unit": "",
+              "tolerance": 3e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Keep kappa = 8.1003 nm^-1 and evaluate 3.75 * exp(-2 * 8.1003 * 0.60).",
+              "solution": "2*kappa*L = 9.7204; T_thick = 2.2514e-04.",
+              "lesson_ids": [
+                "statistical-quantum-physics-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-10:fowler-nordheim-wkb",
+      "type": "numeric",
+      "prompt": "Using the triangular Fowler-Nordheim WKB integral for barrier height Phi_B = 2.50 eV and electric field E_field = 4.00e9 V/m (m = m_e), calculate T_WKB = exp(-2*gamma) where 2*gamma = 4*sqrt(2*m_e)*Phi_B^(3/2)/(3*hbar*e*E_field) (dimensionless).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.0011704517190388203,
+        "unit": "",
+        "tolerance": 2e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert Phi_B = 2.50 eV to Joules, compute 2*gamma = 6.750, and evaluate exp(-6.750).",
+        "solution": "2*gamma = 6.7504; T_WKB = 1.1705e-03.",
+        "lesson_ids": [
+          "statistical-quantum-physics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-10:tunneling-table",
+      "type": "data_interpretation",
+      "prompt": "Compare exact rectangular barrier transmission T_exact at E = 1.50 eV, V_0 = 4.00 eV, L = 0.45 nm against above-barrier transmission (V_0 = 4.00 eV, E = 5.00 eV, L = 0.45 nm). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-10-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "kappa_nm",
+          "type": "numeric",
+          "prompt": "Evanescent decay constant kappa in nm^-1 at E = 1.50 eV, V_0 = 4.00 eV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "t_above",
+          "type": "numeric",
+          "prompt": "Exact above-barrier transmission T at E = 5.00 eV, V_0 = 4.00 eV, L = 0.45 nm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "resonance_cond",
+          "type": "single_choice",
+          "prompt": "At what condition does an above-barrier rectangular step (E > V_0) achieve unit transmission T = 1 (Ramsauer-Townsend resonance)?",
+          "options": [
+            "When the barrier width holds an integer number of half-wavelengths (k_2 * L = n * pi)",
+            "Whenever E exceeds V_0 regardless of barrier width L",
+            "When exp(-2*kappa*L) = 1/2"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "kappa_nm",
+            "type": "numeric",
+            "answer": 8.100438624042491,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "t_above",
+            "type": "numeric",
+            "answer": 0.6941814085869186,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "resonance_cond",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "For E > V_0, compute k_2 = sqrt(2*m_e*(E - V_0))/hbar and substitute sin^2(k_2*L) into the exact formula.",
+        "solution": "kappa = 8.1003 nm^-1, T_above(5 eV) = 0.5944, and T = 1 whenever k_2*L = n*pi.",
+        "lesson_ids": [
+          "statistical-quantum-physics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-10:tunneling-wkb-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding quantum tunneling and WKB approximation.",
+      "options": [
+        "Inside a classically forbidden region (E < V), the wavefunction decays exponentially with real spatial constant kappa = sqrt(2*m*(V - E))/hbar.",
+        "Because T depends exponentially on -2*kappa*L, heavier particles (larger m) experience dramatically stronger tunneling suppression than electrons through identical barriers.",
+        "WKB breaks down near classical turning points where E = V(x) because the local de Broglie wavelength diverges.",
+        "When E > V_0, quantum reflection strictly vanishes (R = 0) for all energies and barrier widths."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall impedance reflection at potential steps even when E > V_0.",
+        "solution": "Options 0, 1, and 2 are true; for E > V_0, reflection vanishes only at discrete resonant widths k_2*L = n*pi.",
+        "lesson_ids": [
+          "statistical-quantum-physics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-10:thick-vs-exact-error",
+      "type": "single_choice",
+      "prompt": "How does the thick-barrier approximation T_thick = [16*E*(V_0 - E)/V_0^2]*exp(-2*kappa*L) behave when kappa*L is not large (e.g., kappa*L << 1)?",
+      "options": [
+        "It can overestimate transmission and even exceed 1, whereas exact T <= 1 always holds",
+        "It underestimates exact transmission by a factor of 16",
+        "It remains exact down to L = 0",
+        "It predicts T = 0 at L = 0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate T_thick at L -> 0 when E = V_0/2.",
+        "solution": "At L -> 0 and E = V_0/2, T_thick gives 16*(1/4) = 4 > 1, proving T_thick requires kappa*L >> 1.",
+        "lesson_ids": [
+          "statistical-quantum-physics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-10:stm-width-sensitivity",
+      "type": "single_choice",
+      "prompt": "For a barrier with kappa = 10.0 nm^-1 (2*kappa = 20.0 nm^-1), increasing the gap width L by just 0.10 nm reduces thick-barrier tunneling transmission by roughly what factor?",
+      "options": [
+        "e^(-2.0) ~ 0.135 (about a 7.4-fold drop)",
+        "A factor of 0.90 (10% drop)",
+        "e^(-0.10) ~ 0.905",
+        "A factor of 100"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute exp(-2 * kappa * Delta_L) = exp(-20.0 * 0.10).",
+        "solution": "exp(-2 * 10.0 * 0.10) = exp(-2.0) = 0.1353, explaining sub-angstrom STM sensitivity.",
+        "lesson_ids": [
+          "statistical-quantum-physics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-11:he-plus-lyman-alpha",
+      "type": "numeric",
+      "prompt": "Using the infinite-mass Rydberg scale R_y = 13.6057 eV, calculate the photon wavelength lambda in nm emitted in the n = 2 -> n = 1 transition of singly ionized helium He^+ (Z = 2).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 30.375568352746768,
+        "unit": "nm",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute Delta_E = 13.6057 * Z^2 * (1 - 1/4) = 40.817 eV, then lambda = (1239.842 eV*nm)/Delta_E.",
+        "solution": "Delta_E = 40.8171 eV; lambda = 1239.842 / 40.8171 = 30.376 nm.",
+        "lesson_ids": [
+          "statistical-quantum-physics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ly-02",
+            "prompt": "Calculate the Lyman-alpha photon wavelength lambda in nm for the n = 2 -> n = 1 transition of hydrogen H (Z = 1, R_y = 13.6057 eV).",
+            "solution_spec": {
+              "answer": 121.50227341098707,
+              "unit": "nm",
+              "tolerance": 0.15,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "For Z = 1, Delta_E = 13.6057 * (3/4) = 10.2043 eV.",
+              "solution": "lambda = 1239.842 / 10.2043 = 121.50 nm.",
+              "lesson_ids": [
+                "statistical-quantum-physics-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-11:he-plus-1s-rmp",
+      "type": "numeric",
+      "prompt": "Calculate the most probable radial distance r_mp = a_0 / Z in nm for the 1s ground state of He^+ (Z = 2, a_0 = 0.0529177 nm).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.02645886054515,
+        "unit": "nm",
+        "tolerance": 0.0005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Maximize r^2 * |R_10(r)|^2 ~ r^2 * exp(-2*Z*r/a_0) to get r_mp = a_0 / Z.",
+        "solution": "r_mp = 0.0529177 / 2 = 0.02646 nm.",
+        "lesson_ids": [
+          "statistical-quantum-physics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-11:hydrogenic-angmom-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze a hydrogenic 3d orbital (n = 3, l = 2) in neutral hydrogen (Z = 1, a_0 = 0.0529177 nm). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-11-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "l_mag_hbar",
+          "type": "numeric",
+          "prompt": "Orbital angular momentum magnitude |L|/hbar = sqrt(l*(l+1)) in units of hbar.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mean_r_a0",
+          "type": "numeric",
+          "prompt": "Mean radius <r>/a_0 = [3*n^2 - l*(l+1)] / (2*Z) in units of Bohr radius a_0.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "total_deg_n3",
+          "type": "single_choice",
+          "prompt": "What is the total non-relativistic degeneracy of the n = 3 hydrogen shell including electron spin (g = 2*n^2)?",
+          "options": [
+            "18 states (2s + 6p + 10d spin-orbitals)",
+            "9 states (orbital only)",
+            "6 states"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "l_mag_hbar",
+            "type": "numeric",
+            "answer": 2.449489742783178,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mean_r_a0",
+            "type": "numeric",
+            "answer": 10.5,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "total_deg_n3",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate sqrt(2*3) for |L|/hbar, [3*3^2 - 2*3]/2 for <r>/a_0, and 2*n^2 for degeneracy.",
+        "solution": "|L|/hbar = 2.4495, <r>/a_0 = 10.5, and 2*3^2 = 18 states.",
+        "lesson_ids": [
+          "statistical-quantum-physics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-11:central-potential-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about 3D orbital angular momentum and hydrogenic states.",
+      "options": [
+        "Because [L_x, L_y] = i*hbar*L_z is nonzero, no non-zero state with l > 0 can simultaneously be an eigenstate of L_x, L_y, and L_z.",
+        "The radial probability density for finding the electron in shell [r, r + dr] is P_nl(r) = r^2 * |R_nl(r)|^2, vanishing at r = 0 even for s orbitals.",
+        "In a 1/r Coulomb potential without spin-orbit or screening corrections, energy E_n depends only on n and not on l.",
+        "For any l > 0 state, the maximum z-component eigenvalue l*hbar equals the total angular momentum magnitude sqrt(l*(l+1))*hbar."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Compare l against sqrt(l*(l+1)) for l >= 1.",
+        "solution": "Options 0, 1, and 2 are accurate; sqrt(l*(l+1)) > l strictly for all l >= 1, so L never aligns completely with the z-axis.",
+        "lesson_ids": [
+          "statistical-quantum-physics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-11:centrifugal-barrier",
+      "type": "single_choice",
+      "prompt": "In the radial Schr\u00f6dinger equation for u(r) = r * R(r), what role does the term hbar^2 * l*(l+1) / (2*mu*r^2) play?",
+      "options": [
+        "It acts as a repulsive centrifugal barrier suppressing R_nl(r) as r^l near the origin for l >= 1",
+        "It attracts high-l electrons directly onto the nucleus at r = 0",
+        "It eliminates quantized energy levels for l > 0",
+        "It enforces parity invariance along the z-axis only"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Examine the sign and 1/r^2 singularity of +hbar^2*l*(l+1)/(2*mu*r^2).",
+        "solution": "The positive 1/r^2 term is a repulsive centrifugal barrier forcing R_nl(r) ~ r^l near r -> 0.",
+        "lesson_ids": [
+          "statistical-quantum-physics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-11:radial-nodes-count",
+      "type": "single_choice",
+      "prompt": "How many radial nodes (zeros of R_nl(r) at finite 0 < r < infinity) does a hydrogenic 3p orbital (n = 3, l = 1) possess?",
+      "options": [
+        "n - l - 1 = 1 radial node",
+        "n - 1 = 2 radial nodes",
+        "l = 1 radial node at r = 0 only",
+        "0 radial nodes"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall total nodes = n - 1 split into l angular nodes and n - l - 1 radial nodes.",
+        "solution": "A 3p state has n - l - 1 = 3 - 1 - 1 = 1 interior radial node.",
+        "lesson_ids": [
+          "statistical-quantum-physics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-12:zeeman-splitting-mev",
+      "type": "numeric",
+      "prompt": "Calculate the Zeeman energy splitting Delta_E_Z = g * mu_B * B in meV for an electron spin (g = 2.00, mu_B = 5.78838e-5 eV/T) in a magnetic field B = 10.0 T. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.1576763612147603,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply 2.00 * 5.78838e-5 eV/T * 10.0 T and convert eV to meV (* 1000).",
+        "solution": "Delta_E_Z = 1.15768e-3 eV = 1.1577 meV.",
+        "lesson_ids": [
+          "statistical-quantum-physics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "zee-02",
+            "prompt": "Calculate the electron Zeeman splitting Delta_E_Z in meV (g = 2.00) when the magnetic field increases to B = 15.0 T. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 1.7365145418221406,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Scale linearly by 15.0/10.0 = 1.5.",
+              "solution": "Delta_E_Z = 1.7365 meV.",
+              "lesson_ids": [
+                "statistical-quantum-physics-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-12:two-level-exact",
+      "type": "numeric",
+      "prompt": "A two-state Hamiltonian has diagonal entries H_11 = 0.020 eV, H_22 = 0.380 eV, and real off-diagonal coupling H_12 = H_21 = 0.060 eV. Calculate the exact lower eigenvalue E_- in eV. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.010263340389897263,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute midpoint E_bar = (0.020 + 0.380)/2 = 0.200 eV and half-splitting delta = (0.380 - 0.020)/2 = 0.180 eV, then E_- = E_bar - sqrt(delta^2 + H_12^2).",
+        "solution": "E_- = 0.200 - sqrt(0.180^2 + 0.060^2) = 0.01026 eV.",
+        "lesson_ids": [
+          "statistical-quantum-physics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-12:spin-perturbation-table",
+      "type": "data_interpretation",
+      "prompt": "For the 10.0 T electron Zeeman split (Delta_E_Z = 1.15768 meV) and the perturbed two-level system (E_1^(0) = 0, E_2^(0) = 0.400 eV, H'_11 = +0.020 eV, H'_12 = 0.060 eV), compute the following as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-12-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "larmor_ghz",
+          "type": "numeric",
+          "prompt": "Larmor precession frequency nu_L = Delta_E_Z / h in GHz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pt2_ev",
+          "type": "numeric",
+          "prompt": "Non-degenerate second-order energy correction E_1^(2) = |H'_12|^2 / (E_1^(0) - E_2^(0)) in eV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ground_pt2_sign",
+          "type": "single_choice",
+          "prompt": "What sign must the second-order non-degenerate perturbation shift E_0^(2) ALWAYS satisfy for the ground state?",
+          "options": [
+            "E_0^(2) <= 0 (always lowers or leaves unchanged the ground-state energy)",
+            "E_0^(2) >= 0 (always raises the ground-state energy)",
+            "E_0^(2) = 0 identically for all off-diagonal perturbations"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "larmor_ghz",
+            "type": "numeric",
+            "answer": 279.9248987233304,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pt2_ev",
+            "type": "numeric",
+            "answer": -0.009,
+            "unit": "",
+            "tolerance": 0.0002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ground_pt2_sign",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Divide Delta_E_Z in eV by h = 4.13567e-15 eV*s (and 1e9 for GHz); note E_0^(0) - E_m^(0) < 0.",
+        "solution": "nu_L = 279.92 GHz, E_1^(2) = -0.0090 eV, and ground-state E_0^(2) <= 0 always.",
+        "lesson_ids": [
+          "statistical-quantum-physics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-12:spin-pt-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding spin-1/2 Pauli operators and time-independent perturbation theory.",
+      "options": [
+        "Pauli matrices satisfy sigma_i^2 = I and anticommutation {sigma_i, sigma_j} = 2*delta_ij*I.",
+        "If a spin-1/2 initialized in |+_x> precesses under H_Z = (hbar*omega_L/2)*sigma_z, the probability of finding it back in |+_x> at time t is cos^2(omega_L*t/2).",
+        "Off-diagonal coupling V between two crossing unperturbed levels turns the crossing into an avoided crossing of minimum gap 2*|V|.",
+        "Non-degenerate perturbation theory remains accurate even when two strongly coupled states become exactly degenerate (E_1^(0) = E_2^(0))."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check what happens to |H'_12|^2 / (E_1^(0) - E_2^(0)) when E_1^(0) = E_2^(0).",
+        "solution": "Options 0, 1, and 2 are accurate; degenerate levels require diagonalizing H' within the degenerate subspace.",
+        "lesson_ids": [
+          "statistical-quantum-physics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-12:pauli-eigenvalues",
+      "type": "single_choice",
+      "prompt": "For a spin-1/2 state |chi> = |+_z> (eigenstate of S_z with +hbar/2), what is the probability of measuring +hbar/2 along the x-axis (S_x)?",
+      "options": [
+        "0.50 (1/2)",
+        "1.00",
+        "0.25",
+        "0.00"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Expand |+_z> = (|+_x> + |-_x>)/sqrt(2).",
+        "solution": "|<+_x|+_z>|^2 = |1/sqrt(2)|^2 = 1/2.",
+        "lesson_ids": [
+          "statistical-quantum-physics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-12:avoided-crossing-gap",
+      "type": "single_choice",
+      "prompt": "At the exact resonance crossing point (H_11 = H_22 = E_0) of a 2x2 Hermitian Hamiltonian with real off-diagonal coupling H_12 = V, what is the energy splitting E_+ - E_-?",
+      "options": [
+        "2 * |V|",
+        "|V|",
+        "V^2 / E_0",
+        "0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Set delta = 0 in E_+/- = E_0 +/- sqrt(delta^2 + V^2).",
+        "solution": "At delta = 0, E_+ - E_- = 2*|V|.",
+        "lesson_ids": [
+          "statistical-quantum-physics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-13:sq02-cv",
+      "type": "numeric",
+      "prompt": "Using labs/quantum-thermal-traces.csv, recompute the predicted low-temperature Sommerfeld + Debye molar heat capacity C_V,pred for record SQ02 in J/(mol*K).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.041171409227643715,
+        "unit": "J/(mol*K)",
+        "tolerance": 0.0005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2,
+          "temperature": -1,
+          "amount": -1
+        }
+      },
+      "feedback": {
+        "hint": "For SQ02: T = 6.0 K, Theta_D = 240.0 K, gamma_e = 1.80e-3 J/(mol*K^2).",
+        "solution": "C_V,pred(SQ02) = 0.01080 + 0.03037 = 0.04117 J/(mol*K).",
+        "lesson_ids": [
+          "statistical-quantum-physics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "sq03-cv",
+            "prompt": "Using labs/quantum-thermal-traces.csv, recompute the predicted Sommerfeld + Debye molar heat capacity C_V,pred for record SQ03 (T = 8.0 K) in J/(mol*K).",
+            "solution_spec": {
+              "answer": 0.0863914885395999,
+              "unit": "J/(mol*K)",
+              "tolerance": 0.0008,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -2,
+                "temperature": -1,
+                "amount": -1
+              }
+            },
+            "feedback": {
+              "hint": "For SQ03: T = 8.0 K, Theta_D = 240.0 K, gamma_e = 1.80e-3 J/(mol*K^2).",
+              "solution": "C_V,pred(SQ03) = 0.01440 + 0.07199 = 0.08639 J/(mol*K).",
+              "lesson_ids": [
+                "statistical-quantum-physics-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-13:sq06-tunneling",
+      "type": "numeric",
+      "prompt": "Using labs/quantum-thermal-traces.csv for record SQ06 (V_0 = 4.50 eV, E = 2.00 eV, L = 0.65 nm), calculate the predicted thick-barrier tunneling transmission scaled by 10^4 (i.e., T_pred * 1e4). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.0551068082408002,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute kappa = sqrt(2*m_e*2.50 eV)/hbar = 8.1003 nm^-1, evaluate T_pred, and multiply by 1e4.",
+        "solution": "T_pred(SQ06) = 1.05511e-04; scaled by 1e4 = 1.0551.",
+        "lesson_ids": [
+          "statistical-quantum-physics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile records SQ02 and SQ04 in labs/quantum-thermal-traces.csv against the three governing equations. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "statistical-quantum-physics-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "sq02_urad_1e7",
+          "type": "numeric",
+          "prompt": "Predicted blackbody cavity radiant energy U_rad,pred for SQ02 in units of 1e-7 J.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sq04_cv_pred",
+          "type": "numeric",
+          "prompt": "Predicted Sommerfeld + Debye heat capacity C_V,pred for SQ04 in J/(mol*K).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sq04_urad_1e7",
+          "type": "numeric",
+          "prompt": "Predicted blackbody cavity energy U_rad,pred for SQ04 in units of 1e-7 J.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sq04_diag",
+          "type": "single_choice",
+          "prompt": "Why is record SQ04 flagged heat-capacity-mismatch?",
+          "options": [
+            "Its recorded C_V (0.047997 J/(mol*K)) is 2.40x higher than the Sommerfeld + Debye prediction (0.019999 J/(mol*K)), indicating an unmodeled low-T contribution",
+            "Its cavity radiant energy violates the Stefan-Boltzmann T^4 law",
+            "Its tunneling channel is left blank"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "sq02_urad_1e7",
+            "type": "numeric",
+            "answer": 7.660304915908503,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sq04_cv_pred",
+            "type": "numeric",
+            "answer": 0.01999893606744999,
+            "unit": "",
+            "tolerance": 0.0004,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sq04_urad_1e7",
+            "type": "numeric",
+            "answer": 7.437418414355254,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sq04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare C_V,pred(SQ04) = 0.019999 J/(mol*K) with measured_cv_j_mol_k = 0.047997 J/(mol*K).",
+        "solution": "SQ02 U_rad = 7.6603e-7 J, SQ04 C_V,pred = 0.02000 J/(mol*K), SQ04 U_rad = 7.4374e-7 J.",
+        "lesson_ids": [
+          "statistical-quantum-physics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-13:lab-provenance-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about data integrity and sweep structure in labs/quantum-thermal-traces.csv.",
+      "options": [
+        "Every row is labeled synthetic-original and does not represent experimental cryostat or STM measurements.",
+        "SQ01-SQ03 (temp-sweep) and SQ04-SQ06 (barrier-sweep) are correlated parameter sweeps rather than independent statistical samples.",
+        "The blank measured_tunnel_trans entry in SQ05 represents an unrecorded measurement and must never be imputed as zero.",
+        "Substituting 0.0 for the blank tunneling cell in SQ05 accurately establishes an infinitely thick oxide barrier."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish missing data from zero transmission.",
+        "solution": "Options 0, 1, and 2 are accurate; replacing a blank unrecorded value with 0.0 fabricates zero transmission.",
+        "lesson_ids": [
+          "statistical-quantum-physics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-13:sq05-missing-rule",
+      "type": "single_choice",
+      "prompt": "How should an analyst handle the blank measured_tunnel_trans cell in record SQ05?",
+      "options": [
+        "Keep SQ05 explicitly flagged as tunneling-channel-unrecorded and exclude it from tunneling-residual averages",
+        "Replace the blank cell with 0.0 to represent zero tunneling current",
+        "Delete the entire SQ05 row including its valid C_V and U_rad channels",
+        "Copy SQ04's tunneling transmission into SQ05"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Preserve valid channels while keeping missing fields explicitly flagged.",
+        "solution": "Valid C_V and U_rad channels remain usable, while the missing tunneling cell stays flagged unrecorded.",
+        "lesson_ids": [
+          "statistical-quantum-physics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-13:sq03-vs-sq01-urad",
+      "type": "single_choice",
+      "prompt": "In the temp-sweep group (SQ01 at T_cav = 1200 K vs. SQ03 at T_cav = 1800 K, fixed V_cav), by what exact factor does blackbody radiant energy U_rad increase from SQ01 to SQ03?",
+      "options": [
+        "(1800/1200)^4 = 1.5^4 = 5.0625",
+        "(1800/1200) = 1.5",
+        "(1800/1200)^3 = 3.375",
+        "1.0 (invariant with temperature)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Use U_rad = a_rad * V_cav * T_cav^4.",
+        "solution": "(1800 / 1200)^4 = (3/2)^4 = 81/16 = 5.0625.",
+        "lesson_ids": [
+          "statistical-quantum-physics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-14:density-purity",
+      "type": "numeric",
+      "prompt": "A two-level quantum system is described by the density matrix rho = [[0.70, 0.15], [0.15, 0.30]]. Calculate its purity gamma = Tr(rho^2) (dimensionless).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.625,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate Tr(rho^2) = sum_{i,j} |rho_ij|^2 = 0.70^2 + 0.30^2 + 2*(0.15^2).",
+        "solution": "Tr(rho^2) = 0.49 + 0.09 + 0.045 = 0.625.",
+        "lesson_ids": [
+          "statistical-quantum-physics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "pur-02",
+            "prompt": "A two-level density matrix has entries rho = [[0.80, 0.10], [0.10, 0.20]]. Calculate its purity gamma = Tr(rho^2) (dimensionless).",
+            "solution_spec": {
+              "answer": 0.7000000000000002,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Sum the squares of all four entries: 0.80^2 + 0.20^2 + 2*(0.10^2).",
+              "solution": "Tr(rho^2) = 0.64 + 0.04 + 0.02 = 0.700.",
+              "lesson_ids": [
+                "statistical-quantum-physics-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-14:intrinsic-carriers",
+      "type": "numeric",
+      "prompt": "A synthetic non-degenerate semiconductor has band gap E_g = 1.12 eV and effective density prefactor sqrt(N_c * N_v) = 2.00e19 cm^-3 at T = 300 K (k_B = 8.61733e-5 eV/K). Calculate the intrinsic carrier concentration n_i in units of 1e9 cm^-3 (enter numerical value only).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 7.824273979182959,
+        "unit": "",
+        "tolerance": 0.15,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate n_i = 2.00e19 * exp(-1.12 / (2 * 8.61733e-5 * 300)) and divide by 1e9.",
+        "solution": "n_i = 2.00e19 * exp(-21.6618) = 7.824e+09 cm^-3; in 1e9 cm^-3 = 7.824.",
+        "lesson_ids": [
+          "statistical-quantum-physics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-14:density-semiconductor-table",
+      "type": "data_interpretation",
+      "prompt": "For the density matrix rho = [[0.70, 0.15], [0.15, 0.30]] and the synthetic semiconductor with n_i = 7.830e9 cm^-3 doped n-type with N_d = 1.00e16 cm^-3, compute the following as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-14-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "svn_nats",
+          "type": "numeric",
+          "prompt": "Dimensionless von Neumann entropy S_vN / k_B = -sum lambda_i ln(lambda_i) in nats.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "minority_p_1e3",
+          "type": "numeric",
+          "prompt": "Minority hole density p = n_i^2 / N_d in units of 1e3 cm^-3.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "purity_diag",
+          "type": "single_choice",
+          "prompt": "For a general d-dimensional quantum state, what values of purity Tr(rho^2) correspond to a pure state vs. a maximally mixed state?",
+          "options": [
+            "Tr(rho^2) = 1 for a pure state and Tr(rho^2) = 1/d for a maximally mixed state",
+            "Tr(rho^2) = 0 for a pure state and Tr(rho^2) = 1 for a maximally mixed state",
+            "Tr(rho^2) = d for a pure state and Tr(rho^2) = 1 for a maximally mixed state"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "svn_nats",
+            "type": "numeric",
+            "answer": 0.5623351446188083,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "minority_p_1e3",
+            "type": "numeric",
+            "answer": 6.121926330131954,
+            "unit": "",
+            "tolerance": 0.25,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "purity_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Find eigenvalues of rho (0.75 and 0.25) for S_vN/k_B, and apply mass action p = n_i^2/N_d.",
+        "solution": "S_vN/k_B = 0.5623 nats, p = 6.122e+03 cm^-3, and pure states satisfy Tr(rho^2) = 1.",
+        "lesson_ids": [
+          "statistical-quantum-physics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-14:density-carrier-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about quantum density matrices and non-degenerate semiconductor statistics.",
+      "options": [
+        "Off-diagonal elements rho_01 in a chosen basis encode quantum coherence between |0> and |1>, vanishing in an incoherent thermal mixture in the energy basis.",
+        "A pure state |psi> always satisfies rho^2 = rho, Tr(rho^2) = 1, and S_vN = 0.",
+        "In the non-degenerate Boltzmann regime, the mass-action product n * p = n_i^2(T) is independent of dopant concentration N_d.",
+        "Doubling the donor doping N_d in a non-degenerate crystal also doubles the minority hole concentration p."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how p = n_i^2 / N_d scales with N_d.",
+        "solution": "Options 0, 1, and 2 are accurate; increasing N_d suppresses minority holes inversely (p = n_i^2/N_d).",
+        "lesson_ids": [
+          "statistical-quantum-physics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-14:thermal-density-entropy",
+      "type": "single_choice",
+      "prompt": "When rho_th = exp(-beta*H)/Z is the canonical thermal density matrix, how does von Neumann entropy S_vN = -k_B*Tr(rho_th * ln(rho_th)) relate to canonical Gibbs entropy?",
+      "options": [
+        "They are identically equal: S_vN = -k_B * sum_i P_i * ln(P_i)",
+        "S_vN is strictly half the canonical entropy",
+        "S_vN vanishes at all temperatures because H is Hermitian",
+        "S_vN diverges whenever Tr(rho) = 1"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate Tr(rho_th * ln(rho_th)) in the energy eigenbasis of H.",
+        "solution": "In the eigenbasis of H, rho_th is diagonal with eigenvalues P_i = exp(-beta*E_i)/Z, so S_vN = -k_B*sum P_i ln(P_i).",
+        "lesson_ids": [
+          "statistical-quantum-physics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-14:intrinsic-fermi-shift",
+      "type": "single_choice",
+      "prompt": "In an intrinsic semiconductor where hole effective mass exceeds electron effective mass (m_h* > m_e*), where does the intrinsic Fermi level E_Fi sit at T > 0?",
+      "options": [
+        "Slightly above mid-gap by (3/4)*k_B*T*ln(m_h*/m_e*)",
+        "Slightly below mid-gap",
+        "Inside the conduction band above E_c",
+        "Pinned identically at E_v"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Equate n = N_c * exp(-(E_c - E_Fi)/(k_B*T)) and p = N_v * exp(-(E_Fi - E_v)/(k_B*T)) with N_{c,v} proportional to m^{*3/2}.",
+        "solution": "Because N_v > N_c when m_h* > m_e*, E_Fi shifts slightly upward toward E_c by (3/4)*k_B*T*ln(m_h*/m_e*) to keep n = p.",
+        "lesson_ids": [
+          "statistical-quantum-physics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-project-guide:rehearsal-r1-e1",
+      "type": "numeric",
+      "prompt": "Using assignments/cryo-bandgap-rehearsal.csv, calculate the 1D infinite quantum-well ground confinement energy E_1 in meV for rehearsal candidate R_SQ_1 (m_eff_ratio = 0.20, W = 6.00 nm). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 52.22641147454684,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply E_1 = h^2 / (8 * m_eff_ratio * m_e * W^2) and convert Joules to meV.",
+        "solution": "E_1(R_SQ_1) = 52.23 meV.",
+        "lesson_ids": [
+          "statistical-quantum-physics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "r2-e1",
+            "prompt": "Using assignments/cryo-bandgap-rehearsal.csv, calculate the ground confinement energy E_1 in meV for rehearsal candidate R_SQ_2 (m_eff_ratio = 0.80, W = 7.00 nm). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 9.592606189202483,
+              "unit": "",
+              "tolerance": 0.15,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply E_1 = h^2 / (8 * 0.80 * m_e * (7.00e-9)^2) and convert to meV.",
+              "solution": "E_1(R_SQ_2) = 9.593 meV.",
+              "lesson_ids": [
+                "statistical-quantum-physics-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-project-guide:rehearsal-r1-cv",
+      "type": "numeric",
+      "prompt": "Using assignments/cryo-bandgap-rehearsal.csv, calculate the low-T Debye lattice heat capacity C_V,lat = (12*pi^4/5)*R*(T/Theta_D)^3 for rehearsal candidate R_SQ_1 in J/(mol*K).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.056623255437609765,
+        "unit": "J/(mol*K)",
+        "tolerance": 0.001,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2,
+          "temperature": -1,
+          "amount": -1
+        }
+      },
+      "feedback": {
+        "hint": "For R_SQ_1: T = 8.0 K and Theta_D = 260.0 K.",
+        "solution": "C_V,lat(R_SQ_1) = 1943.79 * (8/260)^3 = 0.05662 J/(mol*K).",
+        "lesson_ids": [
+          "statistical-quantum-physics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Evaluate the remaining coupled metrics for rehearsal candidates R_SQ_1 and R_SQ_2 in assignments/cryo-bandgap-rehearsal.csv. Enter numeric responses as bare numbers.",
+      "points": 5,
+      "objective_ids": [
+        "statistical-quantum-physics-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_ni_1e7",
+          "type": "numeric",
+          "prompt": "Intrinsic carrier density n_i(T) for R_SQ_1 in units of 1e7 cm^-3.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_ttun_1e6",
+          "type": "numeric",
+          "prompt": "Gate-oxide tunneling transmission T_tun for R_SQ_1 scaled by 1e6 (i.e., T_tun * 1e6).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_chi_z",
+          "type": "numeric",
+          "prompt": "Dimensionless Zeeman spin-splitting margin chi_Z = 2*mu_B*B/(k_B*T) for R_SQ_1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_cv_lat",
+          "type": "numeric",
+          "prompt": "Debye lattice heat capacity C_V,lat for R_SQ_2 in J/(mol*K).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate satisfies all five screening bounds (E_1 >= 25 meV, C_V <= 0.300 J/(mol*K), n_i <= 1e10 cm^-3, T_tun <= 1e-4, chi_Z >= 1.50)?",
+          "options": [
+            "R_SQ_1 passes all five checks, whereas R_SQ_2 fails all five criteria",
+            "Both R_SQ_1 and R_SQ_2 pass all five criteria",
+            "R_SQ_2 passes all five checks, whereas R_SQ_1 fails"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_ni_1e7",
+            "type": "numeric",
+            "answer": 4.576137684409179,
+            "unit": "",
+            "tolerance": 0.25,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_ttun_1e6",
+            "type": "numeric",
+            "answer": 4.215605286012389,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_chi_z",
+            "type": "numeric",
+            "answer": 2.015141446924976,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_cv_lat",
+            "type": "numeric",
+            "answer": 1.943770190569198,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check each of the five equations carefully on R_SQ_1 and R_SQ_2 using consistent units.",
+        "solution": "R_SQ_1: n_i=4.576e+07, T_tun=4.216e-06, chi_Z=2.015; R_SQ_2 C_V=1.9438.",
+        "lesson_ids": [
+          "statistical-quantum-physics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every accurate model limitation documented for the five coupled cryogenic screening equations.",
+      "options": [
+        "The 1D infinite-wall confinement formula overestimates E_1 relative to a finite band-offset heterostructure.",
+        "Pure T^3 Debye truncation omits the linear Sommerfeld electronic contribution in metallic gates or degenerate regions.",
+        "The flat rectangular oxide barrier neglects image-charge barrier lowering and electric-field trapezoidal bending.",
+        "Passing all five algebraic screening thresholds certifies cleanroom foundry yield and clinical MRI magnet safety."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish synthetic algebraic screening from fabrication or safety certification.",
+        "solution": "Options 0, 1, and 2 accurately state physical idealizations; algebraic screening never certifies fabrication or safety.",
+        "lesson_ids": [
+          "statistical-quantum-physics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-project-guide:rehearsal-r2-tunneling",
+      "type": "single_choice",
+      "prompt": "For rehearsal candidate R_SQ_2 in assignments/cryo-bandgap-rehearsal.csv, approximately what is its gate-oxide tunneling transmission T_tun?",
+      "options": [
+        "2.24e-3 (violating the 1.00e-4 ceiling by more than 20x)",
+        "4.22e-6 (well below the 1.00e-4 ceiling)",
+        "1.00e-9",
+        "0.95"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate T_tun with V_b = 2.50 eV, E_e = 0.80 eV, L_ox = 0.55 nm.",
+        "solution": "T_tun(R_SQ_2) = 2.242e-03 > 1.00e-4.",
+        "lesson_ids": [
+          "statistical-quantum-physics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-project-guide:project-scope-boundary",
+      "type": "single_choice",
+      "prompt": "What is the bounded purpose of the optional cryogenic quantum-semiconductor screening project?",
+      "options": [
+        "Unreviewed synthetic multi-constraint mathematical trade-off analysis with zero experimental or regulatory claims",
+        "Authoritative semiconductor foundry tape-out verification",
+        "Cryogenic liquid-helium safety certification and magnet quench approval",
+        "Clinical diagnostic imaging device approval"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Review Section 6 of assignments/cryo-bandgap-project-guide.md.",
+        "solution": "The project is strictly an unreviewed synthetic mathematical modeling exercise.",
+        "lesson_ids": [
+          "statistical-quantum-physics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-15:phonon-electron-crossover",
+      "type": "numeric",
+      "prompt": "A synthetic metal has Sommerfeld coefficient gamma_e = 1.80e-3 J/(mol*K^2) and Debye temperature Theta_D = 240 K. Calculate the crossover temperature T_star = sqrt(gamma_e / beta_ph) in Kelvin where electronic and lattice heat capacities are equal.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3.577920251684372,
+        "unit": "K",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute beta_ph = (12*pi^4/5)*R / 240^3 = 1.4061e-4 J/(mol*K^4), then take sqrt(1.80e-3 / beta_ph).",
+        "solution": "beta_ph = 1.4061e-04; T_star = 3.578 K.",
+        "lesson_ids": [
+          "statistical-quantum-physics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "tstar-02",
+            "prompt": "If the Sommerfeld coefficient doubles to gamma_e = 3.60e-3 J/(mol*K^2) at fixed Theta_D = 240 K, calculate the new crossover temperature T_star in Kelvin.",
+            "solution_spec": {
+              "answer": 5.059943345021397,
+              "unit": "K",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "temperature": 1
+              }
+            },
+            "feedback": {
+              "hint": "T_star scales as sqrt(gamma_e), increasing by sqrt(2).",
+              "solution": "T_star = 5.060 K.",
+              "lesson_ids": [
+                "statistical-quantum-physics-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-15:tunnel-thermionic-crossover",
+      "type": "numeric",
+      "prompt": "For a rectangular barrier of net height Phi_B = 2.50 eV and width L = 0.45 nm (m* = m_e, kappa = 8.1003 nm^-1), calculate the tunneling-to-thermionic crossover temperature T_cross = Phi_B / (2*kappa*L*k_B) in Kelvin.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3979.3860624695126,
+        "unit": "K",
+        "tolerance": 25.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "Set Phi_B/(k_B*T_cross) = 2*kappa*L = 7.2903 and solve for T_cross using k_B = 8.61733e-5 eV/K.",
+        "solution": "T_cross = 2.50 / (7.2903 * 8.61733e-5) = 3979.4 K.",
+        "lesson_ids": [
+          "statistical-quantum-physics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-15:synth-audit-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate the coupled synthetic assembly from Week 14 (gamma_e = 1.80e-3 J/(mol*K^2), Theta_D = 240 K, E_g = 0.040 eV, N_eff = 1.00e19 cm^-3) at T = 6.0 K. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-15-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "cv_tot",
+          "type": "numeric",
+          "prompt": "Total molar heat capacity C_V = gamma_e*T + beta_ph*T^3 at T = 6.0 K in J/(mol*K).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ni_6k",
+          "type": "numeric",
+          "prompt": "Intrinsic carrier density n_i at T = 6.0 K in cm^-3.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dominant_regime",
+          "type": "single_choice",
+          "prompt": "At T = 6.0 K (above T_star = 3.578 K and far below T_cross = 3979 K), which mechanisms dominate heat capacity and barrier escape?",
+          "options": [
+            "Debye T^3 lattice phonons exceed electronic C_V,el, while quantum tunneling dominates barrier transport",
+            "Sommerfeld electrons exceed Debye phonons, while thermionic Arrhenius activation dominates barrier escape",
+            "Classical Dulong-Petit 3R dominates heat capacity"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cv_tot",
+            "type": "numeric",
+            "answer": 0.04117140922764371,
+            "unit": "",
+            "tolerance": 0.0005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ni_6k",
+            "type": "numeric",
+            "answer": 158.75937551665922,
+            "unit": "",
+            "tolerance": 10.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dominant_regime",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare T = 6.0 K against T_star = 3.578 K and T_cross = 3979 K.",
+        "solution": "C_V(6 K) = 0.04117 J/(mol*K), n_i = 159 cm^-3; phonons dominate heat capacity and tunneling dominates barrier escape.",
+        "lesson_ids": [
+          "statistical-quantum-physics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-15:synth-invariants-select",
+      "type": "multiple_select",
+      "prompt": "Select every mandatory structural invariant that valid quantum-statistical calculations must satisfy.",
+      "options": [
+        "Equilibrium density matrices must satisfy Tr(rho) = 1, 1/d <= Tr(rho^2) <= 1, and S_vN >= 0.",
+        "Quantum heat capacities (Debye, Sommerfeld, Schottky) must vanish smoothly as T -> 0, unlike classical Sackur-Tetrode entropy.",
+        "In non-degenerate semiconductors, n * p = n_i^2(T) remains invariant under donor or acceptor doping.",
+        "Thick-barrier WKB transmission T_thick remains bounded below 1 even as barrier width L -> 0."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall what happens to [16*E*(V_0 - E)/V_0^2]*exp(-2*kappa*L) at L = 0.",
+        "solution": "Options 0, 1, and 2 are invariants; T_thick breaks down and can exceed 1 as L -> 0.",
+        "lesson_ids": [
+          "statistical-quantum-physics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-15:dimensional-check",
+      "type": "single_choice",
+      "prompt": "Which combination of fundamental constants has dimensions of energy?",
+      "options": [
+        "h^2 / (m * L^2)",
+        "h / (m * L)",
+        "a_rad * T^4",
+        "k_B * T / h"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare against the 1D infinite-well ground energy E_1 = h^2/(8*m*L^2).",
+        "solution": "h^2/(m*L^2) = p^2/m has units of Joules (energy).",
+        "lesson_ids": [
+          "statistical-quantum-physics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-15:classical-crossover-order",
+      "type": "single_choice",
+      "prompt": "If temperature is raised well above T_star while staying far below Theta_D (T_star << T << Theta_D), how does metallic heat capacity scale with T?",
+      "options": [
+        "Approximately as T^3 (Debye lattice phonon dominance)",
+        "Linearly as T (Sommerfeld dominance)",
+        "Constant 3*R (Dulong-Petit limit)",
+        "Exponentially as exp(-Theta_D/T)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Above T_star, beta_ph*T^3 > gamma_e*T.",
+        "solution": "For T_star << T << Theta_D, the T^3 Debye phonon term dominates over linear Sommerfeld electrons.",
+        "lesson_ids": [
+          "statistical-quantum-physics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-16:discrim-m1-cv",
+      "type": "numeric",
+      "prompt": "Two degenerate heat-capacity models (M1: gamma_e = 1.50e-3 J/(mol*K^2), beta_ph = 1.00e-4 J/(mol*K^4); M2: gamma_e = 3.50e-3, beta_ph = 0.80e-4) both predict C_V = 0.1150 J/(mol*K) at T = 10.0 K. Calculate C_V,1 predicted by Model M1 at T = 4.0 K in J/(mol*K).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.012400000000000001,
+        "unit": "J/(mol*K)",
+        "tolerance": 0.0002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2,
+          "temperature": -1,
+          "amount": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate 1.50e-3*(4.0) + 1.00e-4*(4.0^3).",
+        "solution": "C_V,1(4.0 K) = 0.00600 + 0.00640 = 0.01240 J/(mol*K).",
+        "lesson_ids": [
+          "statistical-quantum-physics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "m1-02",
+            "prompt": "Using Model M1 (gamma_e = 1.50e-3 J/(mol*K^2), beta_ph = 1.00e-4 J/(mol*K^4)), calculate C_V,1 at T = 3.0 K in J/(mol*K).",
+            "solution_spec": {
+              "answer": 0.007200000000000001,
+              "unit": "J/(mol*K)",
+              "tolerance": 0.0002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -2,
+                "temperature": -1,
+                "amount": -1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 1.50e-3*(3.0) + 1.00e-4*(27.0).",
+              "solution": "C_V,1(3.0 K) = 0.00450 + 0.00270 = 0.00720 J/(mol*K).",
+              "lesson_ids": [
+                "statistical-quantum-physics-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-16:discrim-m2-delta",
+      "type": "numeric",
+      "prompt": "Compute the absolute separation |C_V,2(4.0 K) - C_V,1(4.0 K)| in J/(mol*K) between Model M2 (gamma_e = 3.50e-3, beta_ph = 0.80e-4) and Model M1 (gamma_e = 1.50e-3, beta_ph = 1.00e-4) at T = 4.0 K.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.00672,
+        "unit": "J/(mol*K)",
+        "tolerance": 0.0002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2,
+          "temperature": -1,
+          "amount": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute C_V,2(4.0) = 0.01400 + 0.00512 = 0.01912 J/(mol*K) and subtract C_V,1(4.0) = 0.01240.",
+        "solution": "|0.01912 - 0.01240| = 0.00672 J/(mol*K).",
+        "lesson_ids": [
+          "statistical-quantum-physics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-16:model-identifiability-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate linearized Sommerfeld-Debye diagnostics C_V/T = gamma_e + beta_ph*T^2 for Model M2 at T = 4.0 K and an Arrhenius band-gap slope check. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-16-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "m2_cv_over_t_mj",
+          "type": "numeric",
+          "prompt": "Model M2 ratio C_V,2(4.0 K) / 4.0 K in units of mJ/(mol*K^2).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "arrhenius_eg",
+          "type": "numeric",
+          "prompt": "If a synthetic plot of ln(n_i) versus 1/T has slope -600 K, extract the effective band gap E_g = 2*k_B*600 in eV (k_B = 8.61733e-5 eV/K).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tunnel_probe",
+          "type": "single_choice",
+          "prompt": "Which perturbation breaks the barrier parameter degeneracy (V_0, L) after matching a single transmission T(E_0)?",
+          "options": [
+            "Varying incident particle energy E across multiple bias voltages to separate prefactor and d(ln T)/dE curvature",
+            "Repeating the measurement at the exact same energy E_0 with identical barrier geometry",
+            "Multiplying T(E_0) by Avogadro's number"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "m2_cv_over_t_mj",
+            "type": "numeric",
+            "answer": 4.78,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "arrhenius_eg",
+            "type": "numeric",
+            "answer": 0.103407999144,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tunnel_probe",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Divide C_V,2(4.0) by 4.0 K (convert to mJ), and use slope = -E_g/(2*k_B) for Arrhenius extraction.",
+        "solution": "C_V,2/T = 4.78 mJ/(mol*K^2), E_g = 0.1034 eV, and energy-sweep spectroscopy breaks (V_0, L) degeneracy.",
+        "lesson_ids": [
+          "statistical-quantum-physics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-16:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about model discrimination and parameter identifiability in quantum-thermal systems.",
+      "options": [
+        "Plotting C_V/T against T^2 maps the Sommerfeld coefficient gamma_e to the vertical intercept and the Debye coefficient beta_ph to the linear slope.",
+        "A single-temperature observation of n_i(T_0) cannot separate effective density prefactor N_eff from band gap E_g.",
+        "Multi-temperature Arrhenius fitting separates E_g (from slope -E_g/(2*k_B)) from N_eff (from intercept) within non-degenerate validity bounds.",
+        "Matching a single scalar observable at one operating point proves that all underlying microscopic parameters are uniquely identified."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Consider why two distinct parameter pairs can lie on the same scalar level curve.",
+        "solution": "Options 0, 1, and 2 are accurate; a single scalar match leaves an entire degenerate manifold of parameters unconstrained.",
+        "lesson_ids": [
+          "statistical-quantum-physics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-16:arrhenius-validity",
+      "type": "single_choice",
+      "prompt": "Why must an Arrhenius extraction of E_g from ln(n_i) vs. 1/T be restricted to moderate temperature windows where E_g >> 2*k_B*T?",
+      "options": [
+        "At high T where 2*k_B*T approaches E_g, non-degenerate Boltzmann statistics breaks down and T^(3/2) prefactor variation curves the line",
+        "Boltzmann's constant changes sign above 100 K",
+        "Conduction electrons condense into a Bose-Einstein ground state at high T",
+        "Quantum tunneling increases the band gap linearly with 1/T"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the assumptions behind n_i = sqrt(N_c*N_v)*exp(-E_g/(2*k_B*T)).",
+        "solution": "Boltzmann carrier statistics requires E_g >> k_B*T, and N_c, N_v carry T^(3/2) temperature dependence.",
+        "lesson_ids": [
+          "statistical-quantum-physics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-16:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "Which claim remains strictly out of scope even after full multi-sweep parameter reconciliation in this course?",
+      "options": [
+        "Clinical MRI magnet safety approval, human radiation dosimetry, and semiconductor cleanroom fabrication qualification",
+        "Computing C_V/T intercepts from synthetic Sommerfeld-Debye curves",
+        "Distinguishing thick-barrier WKB exponents across variable electron energies",
+        "Checking probability conservation T + R = 1 in 1D scattering"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check the explicit scope exclusions in scope-crosswalk.md and syllabus.md.",
+        "solution": "Clinical imaging/dosimetry, magnet safety certification, and cleanroom process qualification are strictly excluded.",
+        "lesson_ids": [
+          "statistical-quantum-physics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}
