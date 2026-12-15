@@ -1,0 +1,1716 @@
+{
+  "schema_version": "1.0",
+  "id": "gene-therapy",
+  "title": "Gene Therapy",
+  "description": "Quantitative gene-therapy engineering and vector biology linking expression-cassette packaging limits, Langmuir receptor entry and Poisson MOI/VCN statistics, Negative Binomial copy-number dispersion, episomal dilution versus integrative persistence, RNAi/RISC catalysis, ionizable LNP endosomal escape, CRISPR R-loop specificity and NHEJ/HDR competition, base and prime editing yields, ddPCR/qPCR Poisson quantification, UV empty/full capsid deconvolution, innate/adaptive vector immunity concepts, off-target NGS binomial power, synthetic assay-trace reconciliation, and coupled vector-QC screening across synthetic models. Original, unreviewed, and formative-only; clinical translation, human dosing, FDA/EMA approval pathways, commercialization, and wet-lab viral packaging recipes are strictly excluded.",
+  "domain": "Biomedical science",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Gene Therapy course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV ddPCR/qPCR/UV/NGS virtual lab, 1 optional coupled vector-QC audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "molecular-biology",
+      "genetics",
+      "biochemistry"
+    ],
+    "recommended_course_ids": [],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Nucleic acid structure, transcription/translation kinetics, and double-strand break repair pathways",
+      "Mendelian/clonal allele counting, Poisson/binomial probability, and biochemical binding thermodynamics"
+    ],
+    "statement": "Recommended sequence: Molecular Biology; Genetics & Genomics; Biochemistry I: Proteins, Enzymes & Metabolism. These project-planned dependencies do not establish any university's admission or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "gene-therapy-outcome-1",
+      "description": "Quantify expression-cassette nucleotide budgets, capsid packaging truncation bounds, Langmuir receptor entry, and Poisson versus overdispersed Negative Binomial vector copy-number statistics.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "gene-therapy-outcome-2",
+      "description": "Formulate episomal mitotic dilution versus integrative persistence kinetics, thermodynamic oligonucleotide hybridization, catalytic RISC turnover, and ionizable LNP endosomal escape yields.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "gene-therapy-outcome-3",
+      "description": "Model CRISPR-Cas9 R-loop mismatch specificity, NHEJ-versus-HDR double-strand break competition, base/prime editing bystander and flap yields, Hill transcriptional circuits, and innate/adaptive vector immunity attenuation.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "gene-therapy-outcome-4",
+      "description": "Evaluate ddPCR Poisson partitioning and variance, qPCR standard-curve efficiency bias, Beer–Lambert UV empty/full capsid deconvolution, downstream recovery mass balances, and UMI-collapsed NGS binomial detection power.",
+      "bloom": "apply"
+    },
+    {
+      "id": "gene-therapy-outcome-5",
+      "description": "Reconcile synthetic ddPCR, qPCR, UV capsid, and off-target NGS assay traces while flagging efficiency mismatches and preserving blank unrecorded channels and correlated sweep provenance.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "gene-therapy-outcome-6",
+      "description": "Synthesize coupled multi-constraint vector-QC screening models and diagnose scalar assay identifiability degeneracies under strict non-clinical, non-dosing, and non-operational scope boundaries.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "gene-therapy-1-objective-1",
+      "description": "Compute total cassette base-pair budgets, ITR overhead, and packaging fill ratio f_pack = L_cassette / L_max.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-1"
+      ]
+    },
+    {
+      "id": "gene-therapy-1-objective-2",
+      "description": "Evaluate exponential over-packaging truncation penalties and bicistronic IRES vs. 2A stoichiometry.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-1"
+      ]
+    },
+    {
+      "id": "gene-therapy-1-objective-3",
+      "description": "Compare viral packaging ceilings across AAV, lentiviral, and helper-dependent adenoviral architectures.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-1"
+      ]
+    },
+    {
+      "id": "gene-therapy-2-objective-1",
+      "description": "Compute Langmuir surface-receptor fractional occupancy and receptor-limited versus saturated endocytic entry flux.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-1"
+      ]
+    },
+    {
+      "id": "gene-therapy-2-objective-2",
+      "description": "Convert nominal MOI and transduction productivity into Poisson transduced fraction F_trans and conditional VCN_pos.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-1"
+      ]
+    },
+    {
+      "id": "gene-therapy-2-objective-3",
+      "description": "Evaluate diffusive settling timescale scaling tau_diff = h^2 / (2D) in static culture geometries.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-1"
+      ]
+    },
+    {
+      "id": "gene-therapy-3-objective-1",
+      "description": "Determine Poisson single-copy peak (36.79% at lambda = 1.0) and two-sided MOI feasibility windows.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-1"
+      ]
+    },
+    {
+      "id": "gene-therapy-3-objective-2",
+      "description": "Compute Negative Binomial overdispersed variance and zero-class inflation P_NB(0) = (1 + lambda/r)^(-r).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-1"
+      ]
+    },
+    {
+      "id": "gene-therapy-3-objective-3",
+      "description": "Quantify clonal integration diversity via Shannon entropy H and Hill effective clone number D_1 = exp(H).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-1"
+      ]
+    },
+    {
+      "id": "gene-therapy-4-objective-1",
+      "description": "Combine intrinsic degradation k_deg and mitotic dilution mu = ln(2)/t_div into effective episomal half-life.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-2"
+      ]
+    },
+    {
+      "id": "gene-therapy-4-objective-2",
+      "description": "Couple DNA template persistence to steady-state mRNA/protein levels and integrated protein AUC.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-2"
+      ]
+    },
+    {
+      "id": "gene-therapy-4-objective-3",
+      "description": "Identify kinetic regimes where quasi-steady-state transcription approximations hold vs. break down.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-2"
+      ]
+    },
+    {
+      "id": "gene-therapy-5-objective-1",
+      "description": "Compute oligonucleotide–mRNA hybridization dG^o, T_m concentration dependence, and mismatch K_D fold shifts.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-2"
+      ]
+    },
+    {
+      "id": "gene-therapy-5-objective-2",
+      "description": "Apply Michaelis–Menten RISC cleavage rates in the unsaturated regime to predict steady-state mRNA knockdown.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-2"
+      ]
+    },
+    {
+      "id": "gene-therapy-5-objective-3",
+      "description": "Quantify competitive off-target seed sequestration and contrast catalytic RNAi against stoichiometric steric blockers.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-2"
+      ]
+    },
+    {
+      "id": "gene-therapy-6-objective-1",
+      "description": "Evaluate Henderson–Hasselbalch ionizable lipid protonation across neutral buffer and acidic endosomal pH.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-2"
+      ]
+    },
+    {
+      "id": "gene-therapy-6-objective-2",
+      "description": "Compute N/P molar charge stoichiometry from ssRNA nucleotide mass and Poisson cargo loading fractions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-2"
+      ]
+    },
+    {
+      "id": "gene-therapy-6-objective-3",
+      "description": "Partition internalized LNP cargo between productive cytosolic escape k_esc and lysosomal degradation k_lys.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-2"
+      ]
+    },
+    {
+      "id": "gene-therapy-7-objective-1",
+      "description": "Scale genome-wide PAM search duration across PAM count, dwell time, and active RNP copy number.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-3"
+      ]
+    },
+    {
+      "id": "gene-therapy-7-objective-2",
+      "description": "Compute competing NHEJ, MMEJ, and S/G2-gated HDR branching fractions and cumulative edited allele yields.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-3"
+      ]
+    },
+    {
+      "id": "gene-therapy-7-objective-3",
+      "description": "Apply Boltzmann R-loop transition-state barriers to quantify seed mismatch specificity and irreversible indel exit.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-3"
+      ]
+    },
+    {
+      "id": "gene-therapy-8-objective-1",
+      "description": "Compute bystander-free target editing purity P_clean = p_t * prod(1 - p_b,j) in base-editor windows.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-3"
+      ]
+    },
+    {
+      "id": "gene-therapy-8-objective-2",
+      "description": "Evaluate prime-editing efficiency from reverse-transcription yield, 3'-flap equilibrium, and MMR retention.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-3"
+      ]
+    },
+    {
+      "id": "gene-therapy-8-objective-3",
+      "description": "Analyze Hill-function CRISPRa/CRISPRi transfer curves and leaky-promoter dynamic-range ceilings.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-3"
+      ]
+    },
+    {
+      "id": "gene-therapy-9-objective-1",
+      "description": "Invert ddPCR negative-droplet fractions into absolute template concentrations and delta-method precision bounds.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-4"
+      ]
+    },
+    {
+      "id": "gene-therapy-9-objective-2",
+      "description": "Calculate qPCR standard-curve amplification efficiency E = 10^(-1/slope) - 1 and naive 2^dCq multiplicative bias.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-4"
+      ]
+    },
+    {
+      "id": "gene-therapy-9-objective-3",
+      "description": "Diagnose duplex VCN normalization, droplet saturation at high lambda, and fluorescence 'rain' classification bias.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-4"
+      ]
+    },
+    {
+      "id": "gene-therapy-10-objective-1",
+      "description": "Compute empty and full capsid molecular masses from VP1:VP2:VP3 subunit stoichiometry and ssDNA length.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-4"
+      ]
+    },
+    {
+      "id": "gene-therapy-10-objective-2",
+      "description": "Deconvolve UV A_260/A_280 absorbance mixtures into exact full-capsid fraction f_full accounting for alpha.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-4"
+      ]
+    },
+    {
+      "id": "gene-therapy-10-objective-3",
+      "description": "Track cumulative genome recovery yields and empty-to-full ratio enrichment across multi-step polishing.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-4"
+      ]
+    },
+    {
+      "id": "gene-therapy-11-objective-1",
+      "description": "Evaluate cooperative CpG-TLR9 Hill activation and interferon-mediated transcriptional attenuation factors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-3"
+      ]
+    },
+    {
+      "id": "gene-therapy-11-objective-2",
+      "description": "Compute competitive Langmuir neutralizing-antibody vector depletion across serum dilution curves.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-3"
+      ]
+    },
+    {
+      "id": "gene-therapy-11-objective-3",
+      "description": "Distinguish reversible promoter silencing from cytolytic clearance using paired DNA and mRNA trajectories.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-3"
+      ]
+    },
+    {
+      "id": "gene-therapy-12-objective-1",
+      "description": "Compute binomial detection power and minimum independent sequencing depth n_min for rare off-target VAFs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-4"
+      ]
+    },
+    {
+      "id": "gene-therapy-12-objective-2",
+      "description": "Apply UMI duplicate collapsing to avoid anti-conservative rule-of-three confidence bounds and inflated Z-scores.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-4"
+      ]
+    },
+    {
+      "id": "gene-therapy-12-objective-3",
+      "description": "Contrast treated versus mock sequencing counts above sequencer background error and identify amplicon dropout risks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-4"
+      ]
+    },
+    {
+      "id": "gene-therapy-13-objective-1",
+      "description": "Recompute ddPCR Poisson copies per droplet and efficiency-corrected qPCR fold ratios across traces GT01-GT06.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-5"
+      ]
+    },
+    {
+      "id": "gene-therapy-13-objective-2",
+      "description": "Reconcile UV A_260/A_280 full-capsid purity and off-target NGS power while diagnosing GT04 qPCR bias mismatch.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-5"
+      ]
+    },
+    {
+      "id": "gene-therapy-13-objective-3",
+      "description": "Preserve blank unrecorded GT05 channels and non-independent lot-alpha/lot-beta sweep provenance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-5"
+      ]
+    },
+    {
+      "id": "gene-therapy-14-objective-1",
+      "description": "Compute coupled feasibility windows across packaging fill, Poisson transduction coverage, and conditional VCN.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-6"
+      ]
+    },
+    {
+      "id": "gene-therapy-14-objective-2",
+      "description": "Evaluate five algebraic vector-QC constraints jointly to isolate single-channel vs. coupled failures.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-6"
+      ]
+    },
+    {
+      "id": "gene-therapy-14-objective-3",
+      "description": "Select decoupled engineering levers (regulatory compaction, polishing, NGS depth) over tightly coupled MOI shifts.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-6"
+      ]
+    },
+    {
+      "id": "gene-therapy-project-guide-objective-1",
+      "description": "Compute packaging fill, Poisson F_trans/VCN_pos, and Beer–Lambert f_full across rehearsal and project candidates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-6"
+      ]
+    },
+    {
+      "id": "gene-therapy-project-guide-objective-2",
+      "description": "Evaluate off-target NGS power and VAF jointly against QC thresholds to separate passing vs. failing candidates.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-6"
+      ]
+    },
+    {
+      "id": "gene-therapy-project-guide-objective-3",
+      "description": "Separate simplified algebraic candidate screening from clinical trials, human dosing, viral packaging recipes, and FDA/EMA approval.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-6"
+      ]
+    },
+    {
+      "id": "gene-therapy-15-objective-1",
+      "description": "Chain capsid purity, antibody neutralization, Poisson transduction, editing kinetics, and NGS bounds end-to-end.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-6"
+      ]
+    },
+    {
+      "id": "gene-therapy-15-objective-2",
+      "description": "Verify asymptotic dilute, saturation, pure-capsid, and zero-read limits across coupled vector equations.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-6"
+      ]
+    },
+    {
+      "id": "gene-therapy-15-objective-3",
+      "description": "Check dimensional consistency and identify mean-field nonlinearities arising from Poisson copy-number dispersion.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-6"
+      ]
+    },
+    {
+      "id": "gene-therapy-16-objective-1",
+      "description": "Diagnose scalar non-uniqueness in bulk VCN, UV A_260/A_280 impurity confounding, qPCR efficiency, and editing survival.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-6"
+      ]
+    },
+    {
+      "id": "gene-therapy-16-objective-2",
+      "description": "Design orthogonal perturbations (F_trans pairing, MOI titration, nuclease digestion, AUC) that break parameter degeneracies.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-6"
+      ]
+    },
+    {
+      "id": "gene-therapy-16-objective-3",
+      "description": "Separate mathematical model identifiability from clinical biomarker qualification, human dosing, and regulatory approval.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "gene-therapy-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Expression cassette architecture, packaging capacity & bicistronic stoichiometry",
+        "lesson_ids": [
+          "gene-therapy-1"
+        ],
+        "assessment_ids": [
+          "gene-therapy-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Viral vector entry kinetics, Langmuir binding & multiplicity of infection (MOI)",
+        "lesson_ids": [
+          "gene-therapy-2"
+        ],
+        "assessment_ids": [
+          "gene-therapy-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Poisson vector copy number (VCN), clonal integration & overdispersion",
+        "lesson_ids": [
+          "gene-therapy-3"
+        ],
+        "assessment_ids": [
+          "gene-therapy-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Episomal mitotic dilution kinetics vs. integrative persistence",
+        "lesson_ids": [
+          "gene-therapy-4"
+        ],
+        "assessment_ids": [
+          "gene-therapy-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "RNA therapeutics, hybridization thermodynamics & RISC catalytic turnover",
+        "lesson_ids": [
+          "gene-therapy-5"
+        ],
+        "assessment_ids": [
+          "gene-therapy-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Non-viral lipid nanoparticle (LNP) biophysics & endosomal escape bottlenecks",
+        "lesson_ids": [
+          "gene-therapy-6"
+        ],
+        "assessment_ids": [
+          "gene-therapy-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "CRISPR-Cas9 R-loop energetics, PAM search & NHEJ vs. HDR competition",
+        "lesson_ids": [
+          "gene-therapy-7"
+        ],
+        "assessment_ids": [
+          "gene-therapy-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Base editing bystander windows, prime editing flaps & CRISPRi Hill circuits",
+        "lesson_ids": [
+          "gene-therapy-8"
+        ],
+        "assessment_ids": [
+          "gene-therapy-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "ddPCR Poisson partitioning, qPCR efficiency & dynamic-range precision",
+        "lesson_ids": [
+          "gene-therapy-9"
+        ],
+        "assessment_ids": [
+          "gene-therapy-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Capsid stoichiometry, Beer–Lambert UV empty/full deconvolution & mass balances",
+        "lesson_ids": [
+          "gene-therapy-10"
+        ],
+        "assessment_ids": [
+          "gene-therapy-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Innate CpG-TLR9 sensing, neutralizing antibody depletion & immune clearance",
+        "lesson_ids": [
+          "gene-therapy-11"
+        ],
+        "assessment_ids": [
+          "gene-therapy-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Off-target NGS binomial power, UMI collapsing & synthetic trace virtual lab",
+        "lesson_ids": [
+          "gene-therapy-12",
+          "gene-therapy-13"
+        ],
+        "assessment_ids": [
+          "gene-therapy-12-practice",
+          "gene-therapy-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Coupled vector design trade-offs & optional vector-QC audit project guide",
+        "lesson_ids": [
+          "gene-therapy-14",
+          "gene-therapy-project-guide"
+        ],
+        "assessment_ids": [
+          "gene-therapy-14-practice",
+          "gene-therapy-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative quantitative synthesis & model-identifiability case analysis",
+        "lesson_ids": [
+          "gene-therapy-15",
+          "gene-therapy-16"
+        ],
+        "assessment_ids": [
+          "gene-therapy-15-practice",
+          "gene-therapy-16-practice",
+          "gene-therapy-integrative-project",
+          "gene-therapy-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, virtual lab, and optional project durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "gene-therapy-module-1",
+      "title": "Expression Cassette Architecture, Packaging Capacity Limits & Promoter-Payload Stoichiometry",
+      "source_ids": [
+        "gene-therapy-ref-mit-ocw-7-28x",
+        "gene-therapy-ref-nhgri-gene-therapy",
+        "gene-therapy-ref-openstax-bio2e-17-1"
+      ],
+      "lessons": [
+        {
+          "id": "gene-therapy-1",
+          "title": "Expression Cassette Architecture, Packaging Capacity Limits & Promoter-Payload Stoichiometry",
+          "reading": "modules/01-cassette-architecture-packaging-limits.md",
+          "worked_example": "For a synthetic AAV cassette carrying two 145 bp ITRs (290 bp), a 680 bp promoter, 140 bp intron, 3050 bp dual CDS joined by a 60 bp 2A peptide (eta_skip = 0.92), 250 bp WPRE3, and 130 bp poly(A), total length is 4600 bp (f_pack = 0.9787 against 4700 bp). Replacing the 60 bp 2A linker with a 580 bp IRES pushes length to 5120 bp (dL = 420 bp), dropping intact packaging yield at L_trunc = 350 bp to exp(-420/350) = 0.3012.",
+          "objectives": [
+            "gene-therapy-1-objective-1",
+            "gene-therapy-1-objective-2",
+            "gene-therapy-1-objective-3"
+          ],
+          "question_ids": [
+            "gene-therapy-1:cassette-fill-ratio",
+            "gene-therapy-1:oversize-intact-yield",
+            "gene-therapy-1:cassette-swap-table",
+            "gene-therapy-1:cassette-design-select",
+            "gene-therapy-1:ires-attenuation",
+            "gene-therapy-1:adv-stuffer-lower-bound"
+          ],
+          "card_ids": [
+            "gene-therapy-1-card-1",
+            "gene-therapy-1-card-2",
+            "gene-therapy-1-card-3",
+            "gene-therapy-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gene-therapy-module-2",
+      "title": "Viral Vector Entry Kinetics, Receptor Binding & Multiplicity of Infection (MOI)",
+      "source_ids": [
+        "gene-therapy-ref-mit-ocw-20-320-syllabus",
+        "gene-therapy-ref-mit-ocw-20-320-calendar",
+        "gene-therapy-ref-openstax-micro-6-2"
+      ],
+      "lessons": [
+        {
+          "id": "gene-therapy-2",
+          "title": "Viral Vector Entry Kinetics, Receptor Binding & Multiplicity of Infection (MOI)",
+          "reading": "modules/02-viral-entry-kinetics-moi.md",
+          "worked_example": "A synthetic vector at [V] = 8.0 nM binding a glycan receptor with K_D = 12.0 nM gives Langmuir occupancy theta = 8.0 / 20.0 = 0.400. At nominal MOI = 120 with transduction productivity eta_trans = 0.0125, lambda = 1.500 yields transduced fraction F_trans = 1 - exp(-1.500) = 0.7769, conditional VCN_pos = 1.9308 copies/transduced cell, and multi-copy fraction P(K >= 2) = 0.4422.",
+          "objectives": [
+            "gene-therapy-2-objective-1",
+            "gene-therapy-2-objective-2",
+            "gene-therapy-2-objective-3"
+          ],
+          "question_ids": [
+            "gene-therapy-2:langmuir-occupancy",
+            "gene-therapy-2:moi-transduced-fraction",
+            "gene-therapy-2:moi-poisson-table",
+            "gene-therapy-2:entry-kinetics-select",
+            "gene-therapy-2:diffusion-timescale",
+            "gene-therapy-2:poisson-p2plus"
+          ],
+          "card_ids": [
+            "gene-therapy-2-card-1",
+            "gene-therapy-2-card-2",
+            "gene-therapy-2-card-3",
+            "gene-therapy-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gene-therapy-module-3",
+      "title": "Poisson Vector Copy Number (VCN) Statistics, Clonal Integration & Copy-Number Dispersion",
+      "source_ids": [
+        "gene-therapy-ref-mit-ocw-7-03-syllabus",
+        "gene-therapy-ref-nhgri-gene-therapy",
+        "gene-therapy-ref-openstax-micro-6-2"
+      ],
+      "lessons": [
+        {
+          "id": "gene-therapy-3",
+          "title": "Poisson Vector Copy Number (VCN) Statistics, Clonal Integration & Copy-Number Dispersion",
+          "reading": "modules/03-poisson-vcn-clonal-integration.md",
+          "worked_example": "Comparing a homogeneous Poisson population against an overdispersed Negative Binomial culture (r = 2.0) at identical bulk VCN lambda = 1.20 copies/cell: Poisson gives P(0) = 0.3012 (F_trans = 69.88%, VCN_pos = 1.7172, Var = 1.20), whereas Negative Binomial gives P_NB(0) = 1.60^-2 = 0.3906 (F_trans = 60.94%, VCN_pos = 1.9692, Var = 1.92).",
+          "objectives": [
+            "gene-therapy-3-objective-1",
+            "gene-therapy-3-objective-2",
+            "gene-therapy-3-objective-3"
+          ],
+          "question_ids": [
+            "gene-therapy-3:nb-untransduced-frac",
+            "gene-therapy-3:shannon-effective-clones",
+            "gene-therapy-3:dispersion-comparison-table",
+            "gene-therapy-3:poisson-vcn-select",
+            "gene-therapy-3:max-single-copy",
+            "gene-therapy-3:poisson-feasibility-window"
+          ],
+          "card_ids": [
+            "gene-therapy-3-card-1",
+            "gene-therapy-3-card-2",
+            "gene-therapy-3-card-3",
+            "gene-therapy-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gene-therapy-module-4",
+      "title": "Episomal Dilution Kinetics vs. Integrative Persistence in Dividing Cells",
+      "source_ids": [
+        "gene-therapy-ref-mit-ocw-20-320-syllabus",
+        "gene-therapy-ref-mit-ocw-20-320-calendar",
+        "gene-therapy-ref-mit-ocw-7-06x"
+      ],
+      "lessons": [
+        {
+          "id": "gene-therapy-4",
+          "title": "Episomal Dilution Kinetics vs. Integrative Persistence in Dividing Cells",
+          "reading": "modules/04-episomal-dilution-vs-integration.md",
+          "worked_example": "A synthetic episome with intrinsic degradation k_deg = 0.0040 h^-1 (t_1/2,deg = 173.3 h) in cells dividing every t_div = 24.0 h (mu = 0.02888 h^-1) experiences effective decay k_eff = 0.03288 h^-1 and half-life t_1/2,eff = 21.08 h, leaving only 1.93% of E_0 after 120 h while an integrated cassette avoids mitotic dilution completely.",
+          "objectives": [
+            "gene-therapy-4-objective-1",
+            "gene-therapy-4-objective-2",
+            "gene-therapy-4-objective-3"
+          ],
+          "question_ids": [
+            "gene-therapy-4:episomal-halflife",
+            "gene-therapy-4:episomal-copy-decay",
+            "gene-therapy-4:central-dogma-auc-table",
+            "gene-therapy-4:persistence-select",
+            "gene-therapy-4:postmitotic-vs-dividing",
+            "gene-therapy-4:qss-validity"
+          ],
+          "card_ids": [
+            "gene-therapy-4-card-1",
+            "gene-therapy-4-card-2",
+            "gene-therapy-4-card-3",
+            "gene-therapy-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gene-therapy-module-5",
+      "title": "RNA Therapeutics, Antisense Oligonucleotides & RNAi / RISC Catalytic Turnover",
+      "source_ids": [
+        "gene-therapy-ref-mit-ocw-20-320-calendar",
+        "gene-therapy-ref-mit-ocw-7-28x",
+        "gene-therapy-ref-openstax-micro-12-1"
+      ],
+      "lessons": [
+        {
+          "id": "gene-therapy-5",
+          "title": "RNA Therapeutics, Antisense Oligonucleotides & RNAi / RISC Catalytic Turnover",
+          "reading": "modules/05-rna-therapeutics-risc-kinetics.md",
+          "worked_example": "For a 20-mer RNA duplex (dH^o = -152.0 kcal/mol, dS^o = -0.415 kcal/(mol*K)) at 310.15 K, dG^o = -23.29 kcal/mol and a +2.60 kcal/mol mismatch raises K_D by 67.97-fold. With Ago2-RISC ([E]_T = 0.80 nM, k_cat = 1.50 min^-1, K_m = 12.0 nM), k_cleave = 0.100 min^-1 against basal mRNA decay 0.025 min^-1 yields 80.0% knockdown.",
+          "objectives": [
+            "gene-therapy-5-objective-1",
+            "gene-therapy-5-objective-2",
+            "gene-therapy-5-objective-3"
+          ],
+          "question_ids": [
+            "gene-therapy-5:duplex-delta-g",
+            "gene-therapy-5:risc-knockdown-pct",
+            "gene-therapy-5:mismatch-competition-table",
+            "gene-therapy-5:rna-therapeutics-select",
+            "gene-therapy-5:tm-concentration",
+            "gene-therapy-5:basal-turnover-sensitivity"
+          ],
+          "card_ids": [
+            "gene-therapy-5-card-1",
+            "gene-therapy-5-card-2",
+            "gene-therapy-5-card-3",
+            "gene-therapy-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gene-therapy-module-6",
+      "title": "Non-Viral Lipid Nanoparticle (LNP) Biophysical Transport & Endosomal Escape Bottlenecks",
+      "source_ids": [
+        "gene-therapy-ref-mit-ocw-20-320-syllabus",
+        "gene-therapy-ref-mit-ocw-20-320-calendar",
+        "gene-therapy-ref-mit-ocw-7-06x"
+      ],
+      "lessons": [
+        {
+          "id": "gene-therapy-6",
+          "title": "Non-Viral Lipid Nanoparticle (LNP) Biophysical Transport & Endosomal Escape Bottlenecks",
+          "reading": "modules/06-lnp-biophysics-endosomal-escape.md",
+          "worked_example": "An ionizable lipid with pK_a = 6.40 shifts protonated fraction from f_+(7.4) = 0.0909 to f_+(5.4) = 0.9091 upon endosomal acidification. Formulating 1.65 mg ssRNA (5.00 umol phosphate) at N/P = 6.0 requires 30.0 umol amine nitrogen, and competing rates k_esc = 0.030 min^-1 vs k_lys = 0.970 min^-1 yield eta_esc = 3.00% and tau_end = 1.00 min.",
+          "objectives": [
+            "gene-therapy-6-objective-1",
+            "gene-therapy-6-objective-2",
+            "gene-therapy-6-objective-3"
+          ],
+          "question_ids": [
+            "gene-therapy-6:lnp-protonation-fraction",
+            "gene-therapy-6:np-amine-micromoles",
+            "gene-therapy-6:lnp-loading-escape-table",
+            "gene-therapy-6:lnp-biophysics-select",
+            "gene-therapy-6:pka-mismatch-risk",
+            "gene-therapy-6:residence-time"
+          ],
+          "card_ids": [
+            "gene-therapy-6-card-1",
+            "gene-therapy-6-card-2",
+            "gene-therapy-6-card-3",
+            "gene-therapy-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gene-therapy-module-7",
+      "title": "CRISPR-Cas9 R-Loop Energetics, PAM Search & Double-Strand Break Repair Competition (NHEJ vs. HDR)",
+      "source_ids": [
+        "gene-therapy-ref-mit-ocw-20-320-syllabus",
+        "gene-therapy-ref-mit-ocw-7-06x",
+        "gene-therapy-ref-mit-ocw-7-28x",
+        "gene-therapy-ref-nhgri-crispr"
+      ],
+      "lessons": [
+        {
+          "id": "gene-therapy-7",
+          "title": "CRISPR-Cas9 R-Loop Energetics, PAM Search & Double-Strand Break Repair Competition (NHEJ vs. HDR)",
+          "reading": "modules/07-crispr-rloop-nhej-hdr-kinetics.md",
+          "worked_example": "In an asynchronous culture with k_NHEJ = 0.65 h^-1, k_MMEJ = 0.15 h^-1, and S/G2 HDR rate k_HDR,max = 0.80 h^-1 (phi_S/G2 = 0.40, p_donor = 0.625), k_HDR,eff = 0.20 h^-1 gives f_HDR = 0.200. Over T = 24 h at k_cut = 0.080 h^-1, 85.34% of alleles are edited (17.07% HDR, 68.27% indels), while a 3.20 kcal/mol seed mismatch slows off-target cleavage 180-fold.",
+          "objectives": [
+            "gene-therapy-7-objective-1",
+            "gene-therapy-7-objective-2",
+            "gene-therapy-7-objective-3"
+          ],
+          "question_ids": [
+            "gene-therapy-7:pam-search-time",
+            "gene-therapy-7:hdr-branching-fraction",
+            "gene-therapy-7:cas9-repair-table",
+            "gene-therapy-7:crispr-repair-select",
+            "gene-therapy-7:hdr-postmitotic",
+            "gene-therapy-7:nhej-indel-fraction"
+          ],
+          "card_ids": [
+            "gene-therapy-7-card-1",
+            "gene-therapy-7-card-2",
+            "gene-therapy-7-card-3",
+            "gene-therapy-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gene-therapy-module-8",
+      "title": "Base Editing, Prime Editing & Synthetic Transcriptional / Epigenetic Circuits",
+      "source_ids": [
+        "gene-therapy-ref-mit-ocw-20-320-calendar",
+        "gene-therapy-ref-mit-ocw-7-28x",
+        "gene-therapy-ref-nhgri-crispr",
+        "gene-therapy-ref-openstax-micro-12-1"
+      ],
+      "lessons": [
+        {
+          "id": "gene-therapy-8",
+          "title": "Base Editing, Prime Editing & Synthetic Transcriptional / Epigenetic Circuits",
+          "reading": "modules/08-base-prime-editing-synthetic-circuits.md",
+          "worked_example": "In an ABE window with target p_t = 0.64 and two independent bystanders at p_b = 0.25, clean editing is P_clean = 0.64 * 0.75^2 = 0.3600 (28.0% mixed alleles). A prime editor with eta_RT = 0.50, K_flap = 1.50, and p_MMR = 0.60 yields eta_PE = 0.1800, while a CRISPRi circuit (alpha = 95, beta_leak = 5, n = 2) gives 6.90-fold repression at [R] = 3 K_d.",
+          "objectives": [
+            "gene-therapy-8-objective-1",
+            "gene-therapy-8-objective-2",
+            "gene-therapy-8-objective-3"
+          ],
+          "question_ids": [
+            "gene-therapy-8:base-editor-clean-edit",
+            "gene-therapy-8:crispri-fold-repression",
+            "gene-therapy-8:prime-editing-table",
+            "gene-therapy-8:base-prime-circuits-select",
+            "gene-therapy-8:bystander-mixed-alleles",
+            "gene-therapy-8:hill-steepness"
+          ],
+          "card_ids": [
+            "gene-therapy-8-card-1",
+            "gene-therapy-8-card-2",
+            "gene-therapy-8-card-3",
+            "gene-therapy-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gene-therapy-module-9",
+      "title": "ddPCR & qPCR Titer Quantification: Poisson Partitioning, Amplification Efficiency & Dynamic Range",
+      "source_ids": [
+        "gene-therapy-ref-nhgri-pcr",
+        "gene-therapy-ref-openstax-bio2e-17-1"
+      ],
+      "lessons": [
+        {
+          "id": "gene-therapy-9",
+          "title": "ddPCR & qPCR Titer Quantification: Poisson Partitioning, Amplification Efficiency & Dynamic Range",
+          "reading": "modules/09-ddpcr-qpcr-poisson-titer.md",
+          "worked_example": "Duplex ddPCR across 20000 droplets (V_d = 0.85 nL) with N_neg,vec = 7358 and N_neg,ref = 12130 gives lambda_vec = 0.9999 (1176.4 copies/uL, RSE = 0.93%) and lambda_ref = 0.5000, yielding VCN = 4.00 copies/diploid cell. A qPCR slope of -3.585 gives E = 0.9008, so naive 2^5.0 = 32.00 overestimates true fold 1.9008^5.0 = 24.81 by 29.0%.",
+          "objectives": [
+            "gene-therapy-9-objective-1",
+            "gene-therapy-9-objective-2",
+            "gene-therapy-9-objective-3"
+          ],
+          "question_ids": [
+            "gene-therapy-9:ddpcr-concentration",
+            "gene-therapy-9:qpcr-efficiency-pct",
+            "gene-therapy-9:ddpcr-vcn-table",
+            "gene-therapy-9:ddpcr-qpcr-select",
+            "gene-therapy-9:naive-ddcq-bias",
+            "gene-therapy-9:ddpcr-rain-bias"
+          ],
+          "card_ids": [
+            "gene-therapy-9-card-1",
+            "gene-therapy-9-card-2",
+            "gene-therapy-9-card-3",
+            "gene-therapy-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gene-therapy-module-10",
+      "title": "Capsid Stoichiometry, Empty/Full Mass Balances & UV A_260/A_280 Deconvolution",
+      "source_ids": [
+        "gene-therapy-ref-mit-ocw-20-380j-syllabus",
+        "gene-therapy-ref-openstax-micro-6-2",
+        "gene-therapy-ref-libretexts-biotech"
+      ],
+      "lessons": [
+        {
+          "id": "gene-therapy-10",
+          "title": "Capsid Stoichiometry, Empty/Full Mass Balances & UV A_260/A_280 Deconvolution",
+          "reading": "modules/10-capsid-stoichiometry-empty-full-mass-balance.md",
+          "worked_example": "A 60-mer capsid (5 VP1 at 82 kDa, 5 VP2 at 66 kDa, 50 VP3 at 60 kDa) has empty mass 3740 kDa and full mass 5192 kDa with a 4400 nt genome. An observed UV ratio R_obs = 1.150 (R_E = 0.600, R_F = 1.350, alpha = 1.250) gives exact f_full = 0.6875 (vs naive linear 0.7333); polishing at r_full = 0.80, r_empty = 0.16 enriches purity to 91.67%.",
+          "objectives": [
+            "gene-therapy-10-objective-1",
+            "gene-therapy-10-objective-2",
+            "gene-therapy-10-objective-3"
+          ],
+          "question_ids": [
+            "gene-therapy-10:uv-full-fraction",
+            "gene-therapy-10:full-capsid-mass-kda",
+            "gene-therapy-10:polishing-mass-balance-table",
+            "gene-therapy-10:capsid-purity-select",
+            "gene-therapy-10:uv-naive-error",
+            "gene-therapy-10:step-yield-cascade"
+          ],
+          "card_ids": [
+            "gene-therapy-10-card-1",
+            "gene-therapy-10-card-2",
+            "gene-therapy-10-card-3",
+            "gene-therapy-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gene-therapy-module-11",
+      "title": "Innate & Adaptive Vector Immunity Concepts: TLR Sensing, Neutralizing Antibodies & Clearance Coupling",
+      "source_ids": [
+        "gene-therapy-ref-mit-ocw-hst-176-syllabus",
+        "gene-therapy-ref-openstax-micro-6-2"
+      ],
+      "lessons": [
+        {
+          "id": "gene-therapy-11",
+          "title": "Innate & Adaptive Vector Immunity Concepts: TLR Sensing, Neutralizing Antibodies & Clearance Coupling",
+          "reading": "modules/11-innate-adaptive-vector-immunity-models.md",
+          "worked_example": "Reducing CpG load from C_CpG = 30 to 6.0 (K_CpG = 15.0, n = 2, rho_max = 0.80) lifts relative transcription from 36.0% to 89.0%. At serum dilution D = 20.0 with D_50 = 80.0, unbound vector drops to f_free = 0.200, reducing nominal lambda_0 = 2.00 to lambda = 0.400 and transduced fraction from 86.47% to 32.97%.",
+          "objectives": [
+            "gene-therapy-11-objective-1",
+            "gene-therapy-11-objective-2",
+            "gene-therapy-11-objective-3"
+          ],
+          "question_ids": [
+            "gene-therapy-11:cpg-transcription-factor",
+            "gene-therapy-11:nab-attenuated-transduction",
+            "gene-therapy-11:immune-clearance-table",
+            "gene-therapy-11:immunity-concepts-select",
+            "gene-therapy-11:empty-capsid-antigen-load",
+            "gene-therapy-11:dilution-50"
+          ],
+          "card_ids": [
+            "gene-therapy-11-card-1",
+            "gene-therapy-11-card-2",
+            "gene-therapy-11-card-3",
+            "gene-therapy-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gene-therapy-module-12",
+      "title": "Off-Target Editing Detection: Binomial Sequencing Sensitivity, UMI Collapsing & Statistical Power",
+      "source_ids": [
+        "gene-therapy-ref-mit-ocw-7-03-syllabus",
+        "gene-therapy-ref-nhgri-crispr",
+        "gene-therapy-ref-openstax-bio2e-17-1"
+      ],
+      "lessons": [
+        {
+          "id": "gene-therapy-12",
+          "title": "Off-Target Editing Detection: Binomial Sequencing Sensitivity, UMI Collapsing & Statistical Power",
+          "reading": "modules/12-off-target-ngs-binomial-power.md",
+          "worked_example": "Achieving 95% power (alpha = 0.05) at p_true = 0.0015 requires n_min = ln(0.05)/ln(0.9985) = 1996 independent molecules. Collapsing 24000 raw reads with PCR duplication c_dup = 8.0 leaves n_UMI = 3000 molecules and exact 95% upper bound 1 - 0.05^(1/3000) = 9.981e-4, whereas raw reads falsely report 1.248e-4.",
+          "objectives": [
+            "gene-therapy-12-objective-1",
+            "gene-therapy-12-objective-2",
+            "gene-therapy-12-objective-3"
+          ],
+          "question_ids": [
+            "gene-therapy-12:ngs-depth-power",
+            "gene-therapy-12:umi-upper-bound",
+            "gene-therapy-12:ngs-zscore-table",
+            "gene-therapy-12:ngs-power-select",
+            "gene-therapy-12:rule-of-three-screen",
+            "gene-therapy-12:deletion-dropout"
+          ],
+          "card_ids": [
+            "gene-therapy-12-card-1",
+            "gene-therapy-12-card-2",
+            "gene-therapy-12-card-3",
+            "gene-therapy-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gene-therapy-module-13",
+      "title": "Virtual Lab: Synthetic ddPCR Titer, Empty/Full Capsid & Off-Target NGS Reconciliation",
+      "source_ids": [
+        "gene-therapy-ref-nhgri-pcr",
+        "gene-therapy-ref-openstax-bio2e-17-1",
+        "gene-therapy-ref-libretexts-biotech"
+      ],
+      "lessons": [
+        {
+          "id": "gene-therapy-13",
+          "title": "Virtual Lab: Synthetic ddPCR Titer, Empty/Full Capsid & Off-Target NGS Reconciliation",
+          "reading": "labs/vector-assay-traces-lab.md",
+          "worked_example": "For GT01 in vector-assay-traces.csv (lot-alpha-sweep), ddPCR gives lambda_hat = -ln(12130/20000) = 0.50005, qPCR slope -3.321928 gives E = 1.000 and R_pred = 4.000, UV A_260/A_280 = 1.210 yields f_full = 0.77707, and NGS gives VAF = 8.00e-4. GT04 flags a 2.40x qPCR fold mismatch, while GT05 keeps ngs_alt_reads blank (unrecorded).",
+          "objectives": [
+            "gene-therapy-13-objective-1",
+            "gene-therapy-13-objective-2",
+            "gene-therapy-13-objective-3"
+          ],
+          "question_ids": [
+            "gene-therapy-13:gt02-ddpcr-lambda",
+            "gene-therapy-13:gt06-full-fraction",
+            "gene-therapy-13:lab-reconciliation",
+            "gene-therapy-13:lab-provenance-select",
+            "gene-therapy-13:gt05-missing-rule",
+            "gene-therapy-13:gt06-power-check"
+          ],
+          "card_ids": [
+            "gene-therapy-13-card-1",
+            "gene-therapy-13-card-2",
+            "gene-therapy-13-card-3",
+            "gene-therapy-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gene-therapy-module-14",
+      "title": "Coupled Vector Design Trade-Offs: Packaging, MOI/VCN Window, Capsid Purity & Off-Target Constraints",
+      "source_ids": [
+        "gene-therapy-ref-mit-ocw-20-320-syllabus",
+        "gene-therapy-ref-mit-ocw-20-380j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "gene-therapy-14",
+          "title": "Coupled Vector Design Trade-Offs: Packaging, MOI/VCN Window, Capsid Purity & Off-Target Constraints",
+          "reading": "modules/13-coupled-vector-design-tradeoffs.md",
+          "worked_example": "A synthetic candidate (4935 bp, MOI = 150, eta = 0.0090, R_obs = 1.180, N_reads = 2500, n_alt = 2) passes F_trans = 0.7408, VCN_pos = 1.8225, f_full = 0.7319, and VAF = 8.0e-4, but fails packaging (f_pack = 1.050) and NGS power (P_det = 0.9180). Decoupled poly(A) compaction and raising N_reads to 4000 restore feasibility.",
+          "objectives": [
+            "gene-therapy-14-objective-1",
+            "gene-therapy-14-objective-2",
+            "gene-therapy-14-objective-3"
+          ],
+          "question_ids": [
+            "gene-therapy-14:coupled-vcn-pos",
+            "gene-therapy-14:coupled-full-purity",
+            "gene-therapy-14:coupled-constraints-table",
+            "gene-therapy-14:tradeoffs-select",
+            "gene-therapy-14:moi-window-lower",
+            "gene-therapy-14:coupling-decoupled"
+          ],
+          "card_ids": [
+            "gene-therapy-14-card-1",
+            "gene-therapy-14-card-2",
+            "gene-therapy-14-card-3",
+            "gene-therapy-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gene-therapy-module-15",
+      "title": "Coupled Vector-QC & Synthetic Cassette Screening Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "gene-therapy-ref-mit-ocw-20-320-syllabus",
+        "gene-therapy-ref-mit-ocw-20-380j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "gene-therapy-project-guide",
+          "title": "Coupled Vector-QC & Synthetic Cassette Screening Project Guide (Optional, Ungraded)",
+          "reading": "assignments/vector-qc-audit-project-guide.md",
+          "worked_example": "Separate candidate X_VEC (4277 bp, MOI = 135, eta = 0.010, R_obs = 1.200, N_reads = 4200, n_alt = 3) yields f_pack = 0.9100 <= 1.000, F_trans = 0.7408 >= 0.600, VCN_pos = 1.8225 <= 2.00, f_full = 0.7619 >= 0.700, P_det = 0.9850 >= 0.950, and VAF = 7.143e-4 <= 0.0020. Rehearsal R_VEC_1 passes all checks while R_VEC_2 fails.",
+          "objectives": [
+            "gene-therapy-project-guide-objective-1",
+            "gene-therapy-project-guide-objective-2",
+            "gene-therapy-project-guide-objective-3"
+          ],
+          "question_ids": [
+            "gene-therapy-project-guide:rehearsal-r1-vcn-pos",
+            "gene-therapy-project-guide:rehearsal-r1-full",
+            "gene-therapy-project-guide:rehearsal-full-reconcile",
+            "gene-therapy-project-guide:rehearsal-assumptions",
+            "gene-therapy-project-guide:rehearsal-r2-pdet",
+            "gene-therapy-project-guide:project-scope-boundary"
+          ],
+          "card_ids": [
+            "gene-therapy-project-guide-card-1",
+            "gene-therapy-project-guide-card-2",
+            "gene-therapy-project-guide-card-3",
+            "gene-therapy-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gene-therapy-module-16",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Vector Mass Balance, Editing Partition & Assay Power",
+      "source_ids": [
+        "gene-therapy-ref-mit-ocw-20-320-syllabus",
+        "gene-therapy-ref-mit-ocw-20-380j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "gene-therapy-15",
+          "title": "Cumulative Quantitative Synthesis: End-to-End Vector Mass Balance, Editing Partition & Assay Power",
+          "reading": "modules/14-cumulative-quantitative-synthesis.md",
+          "worked_example": "Chaining capsid purity (R_obs = 1.230 -> f_full = 0.8077 on 2.00e12 capsids/mL -> 1.615e12 vg/mL), antibody attenuation (D = 120, D_50 = 40 -> f_free = 0.750), MOI_vg = 200 (eta = 0.0080 -> lambda = 1.200, F_trans = 0.6988), and Cas9 HDR (k_cut = 0.10 h^-1, T = 20 h, f_HDR = 0.25) gives 15.11% population HDR and 9.981e-4 off-target upper bound.",
+          "objectives": [
+            "gene-therapy-15-objective-1",
+            "gene-therapy-15-objective-2",
+            "gene-therapy-15-objective-3"
+          ],
+          "question_ids": [
+            "gene-therapy-15:synth-vg-titer",
+            "gene-therapy-15:synth-pop-hdr-pct",
+            "gene-therapy-15:synth-audit-table",
+            "gene-therapy-15:synth-limits-select",
+            "gene-therapy-15:dimensional-check",
+            "gene-therapy-15:coupled-uncertainty"
+          ],
+          "card_ids": [
+            "gene-therapy-15-card-1",
+            "gene-therapy-15-card-2",
+            "gene-therapy-15-card-3",
+            "gene-therapy-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gene-therapy-module-17",
+      "title": "Case Analysis: Model Identifiability & Confounding in Synthetic Gene-Delivery Assays",
+      "source_ids": [
+        "gene-therapy-ref-mit-ocw-20-320-syllabus",
+        "gene-therapy-ref-mit-ocw-20-380j-syllabus",
+        "gene-therapy-ref-libretexts-biotech"
+      ],
+      "lessons": [
+        {
+          "id": "gene-therapy-16",
+          "title": "Case Analysis: Model Identifiability & Confounding in Synthetic Gene-Delivery Assays",
+          "reading": "modules/15-model-identifiability-case-analysis.md",
+          "worked_example": "Cultures C1 (Poisson) and C2 (Negative Binomial, r = 1.50) share identical bulk ddPCR VCN = 1.50 copies/cell, yet orthogonal flow cytometry separates C1 (F_trans = 77.69%, VCN_pos = 1.9308) from C2 (F_trans = 64.64%, VCN_pos = 2.3204). Doubling MOI reduces P(0) 4.48x in C1 vs 1.84x in C2.",
+          "objectives": [
+            "gene-therapy-16-objective-1",
+            "gene-therapy-16-objective-2",
+            "gene-therapy-16-objective-3"
+          ],
+          "question_ids": [
+            "gene-therapy-16:identifiability-nb-vcn",
+            "gene-therapy-16:identifiability-ftrans-gap",
+            "gene-therapy-16:model-identifiability-table",
+            "gene-therapy-16:identifiability-select",
+            "gene-therapy-16:moi-titration-probe",
+            "gene-therapy-16:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "gene-therapy-16-card-1",
+            "gene-therapy-16-card-2",
+            "gene-therapy-16-card-3",
+            "gene-therapy-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "gene-therapy-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Expression Cassette Architecture, Packaging Capacity Limits & Promoter-Payload Stoichiometry practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "gene-therapy-1-objective-1",
+        "gene-therapy-1-objective-2",
+        "gene-therapy-1-objective-3",
+        "gene-therapy-outcome-1"
+      ],
+      "question_ids": [
+        "gene-therapy-1:cassette-fill-ratio",
+        "gene-therapy-1:oversize-intact-yield",
+        "gene-therapy-1:cassette-swap-table",
+        "gene-therapy-1:cassette-design-select",
+        "gene-therapy-1:ires-attenuation",
+        "gene-therapy-1:adv-stuffer-lower-bound"
+      ],
+      "points": 9
+    },
+    {
+      "id": "gene-therapy-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Viral Vector Entry Kinetics, Receptor Binding & Multiplicity of Infection (MOI) practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "gene-therapy-2-objective-1",
+        "gene-therapy-2-objective-2",
+        "gene-therapy-2-objective-3",
+        "gene-therapy-outcome-1"
+      ],
+      "question_ids": [
+        "gene-therapy-2:langmuir-occupancy",
+        "gene-therapy-2:moi-transduced-fraction",
+        "gene-therapy-2:moi-poisson-table",
+        "gene-therapy-2:entry-kinetics-select",
+        "gene-therapy-2:diffusion-timescale",
+        "gene-therapy-2:poisson-p2plus"
+      ],
+      "points": 9
+    },
+    {
+      "id": "gene-therapy-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Poisson Vector Copy Number (VCN) Statistics, Clonal Integration & Copy-Number Dispersion practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "gene-therapy-3-objective-1",
+        "gene-therapy-3-objective-2",
+        "gene-therapy-3-objective-3",
+        "gene-therapy-outcome-1"
+      ],
+      "question_ids": [
+        "gene-therapy-3:nb-untransduced-frac",
+        "gene-therapy-3:shannon-effective-clones",
+        "gene-therapy-3:dispersion-comparison-table",
+        "gene-therapy-3:poisson-vcn-select",
+        "gene-therapy-3:max-single-copy",
+        "gene-therapy-3:poisson-feasibility-window"
+      ],
+      "points": 9
+    },
+    {
+      "id": "gene-therapy-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Episomal Dilution Kinetics vs. Integrative Persistence in Dividing Cells practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "gene-therapy-4-objective-1",
+        "gene-therapy-4-objective-2",
+        "gene-therapy-4-objective-3",
+        "gene-therapy-outcome-2"
+      ],
+      "question_ids": [
+        "gene-therapy-4:episomal-halflife",
+        "gene-therapy-4:episomal-copy-decay",
+        "gene-therapy-4:central-dogma-auc-table",
+        "gene-therapy-4:persistence-select",
+        "gene-therapy-4:postmitotic-vs-dividing",
+        "gene-therapy-4:qss-validity"
+      ],
+      "points": 9
+    },
+    {
+      "id": "gene-therapy-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "RNA Therapeutics, Antisense Oligonucleotides & RNAi / RISC Catalytic Turnover practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "gene-therapy-5-objective-1",
+        "gene-therapy-5-objective-2",
+        "gene-therapy-5-objective-3",
+        "gene-therapy-outcome-2"
+      ],
+      "question_ids": [
+        "gene-therapy-5:duplex-delta-g",
+        "gene-therapy-5:risc-knockdown-pct",
+        "gene-therapy-5:mismatch-competition-table",
+        "gene-therapy-5:rna-therapeutics-select",
+        "gene-therapy-5:tm-concentration",
+        "gene-therapy-5:basal-turnover-sensitivity"
+      ],
+      "points": 9
+    },
+    {
+      "id": "gene-therapy-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Non-Viral Lipid Nanoparticle (LNP) Biophysical Transport & Endosomal Escape Bottlenecks practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "gene-therapy-6-objective-1",
+        "gene-therapy-6-objective-2",
+        "gene-therapy-6-objective-3",
+        "gene-therapy-outcome-2"
+      ],
+      "question_ids": [
+        "gene-therapy-6:lnp-protonation-fraction",
+        "gene-therapy-6:np-amine-micromoles",
+        "gene-therapy-6:lnp-loading-escape-table",
+        "gene-therapy-6:lnp-biophysics-select",
+        "gene-therapy-6:pka-mismatch-risk",
+        "gene-therapy-6:residence-time"
+      ],
+      "points": 9
+    },
+    {
+      "id": "gene-therapy-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "CRISPR-Cas9 R-Loop Energetics, PAM Search & Double-Strand Break Repair Competition (NHEJ vs. HDR) practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "gene-therapy-7-objective-1",
+        "gene-therapy-7-objective-2",
+        "gene-therapy-7-objective-3",
+        "gene-therapy-outcome-3"
+      ],
+      "question_ids": [
+        "gene-therapy-7:pam-search-time",
+        "gene-therapy-7:hdr-branching-fraction",
+        "gene-therapy-7:cas9-repair-table",
+        "gene-therapy-7:crispr-repair-select",
+        "gene-therapy-7:hdr-postmitotic",
+        "gene-therapy-7:nhej-indel-fraction"
+      ],
+      "points": 9
+    },
+    {
+      "id": "gene-therapy-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Base Editing, Prime Editing & Synthetic Transcriptional / Epigenetic Circuits practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "gene-therapy-8-objective-1",
+        "gene-therapy-8-objective-2",
+        "gene-therapy-8-objective-3",
+        "gene-therapy-outcome-3"
+      ],
+      "question_ids": [
+        "gene-therapy-8:base-editor-clean-edit",
+        "gene-therapy-8:crispri-fold-repression",
+        "gene-therapy-8:prime-editing-table",
+        "gene-therapy-8:base-prime-circuits-select",
+        "gene-therapy-8:bystander-mixed-alleles",
+        "gene-therapy-8:hill-steepness"
+      ],
+      "points": 9
+    },
+    {
+      "id": "gene-therapy-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "ddPCR & qPCR Titer Quantification: Poisson Partitioning, Amplification Efficiency & Dynamic Range practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "gene-therapy-9-objective-1",
+        "gene-therapy-9-objective-2",
+        "gene-therapy-9-objective-3",
+        "gene-therapy-outcome-4"
+      ],
+      "question_ids": [
+        "gene-therapy-9:ddpcr-concentration",
+        "gene-therapy-9:qpcr-efficiency-pct",
+        "gene-therapy-9:ddpcr-vcn-table",
+        "gene-therapy-9:ddpcr-qpcr-select",
+        "gene-therapy-9:naive-ddcq-bias",
+        "gene-therapy-9:ddpcr-rain-bias"
+      ],
+      "points": 9
+    },
+    {
+      "id": "gene-therapy-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Capsid Stoichiometry, Empty/Full Mass Balances & UV A_260/A_280 Deconvolution practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "gene-therapy-10-objective-1",
+        "gene-therapy-10-objective-2",
+        "gene-therapy-10-objective-3",
+        "gene-therapy-outcome-4"
+      ],
+      "question_ids": [
+        "gene-therapy-10:uv-full-fraction",
+        "gene-therapy-10:full-capsid-mass-kda",
+        "gene-therapy-10:polishing-mass-balance-table",
+        "gene-therapy-10:capsid-purity-select",
+        "gene-therapy-10:uv-naive-error",
+        "gene-therapy-10:step-yield-cascade"
+      ],
+      "points": 9
+    },
+    {
+      "id": "gene-therapy-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Innate & Adaptive Vector Immunity Concepts: TLR Sensing, Neutralizing Antibodies & Clearance Coupling practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "gene-therapy-11-objective-1",
+        "gene-therapy-11-objective-2",
+        "gene-therapy-11-objective-3",
+        "gene-therapy-outcome-3"
+      ],
+      "question_ids": [
+        "gene-therapy-11:cpg-transcription-factor",
+        "gene-therapy-11:nab-attenuated-transduction",
+        "gene-therapy-11:immune-clearance-table",
+        "gene-therapy-11:immunity-concepts-select",
+        "gene-therapy-11:empty-capsid-antigen-load",
+        "gene-therapy-11:dilution-50"
+      ],
+      "points": 9
+    },
+    {
+      "id": "gene-therapy-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Off-Target Editing Detection: Binomial Sequencing Sensitivity, UMI Collapsing & Statistical Power practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "gene-therapy-12-objective-1",
+        "gene-therapy-12-objective-2",
+        "gene-therapy-12-objective-3",
+        "gene-therapy-outcome-4"
+      ],
+      "question_ids": [
+        "gene-therapy-12:ngs-depth-power",
+        "gene-therapy-12:umi-upper-bound",
+        "gene-therapy-12:ngs-zscore-table",
+        "gene-therapy-12:ngs-power-select",
+        "gene-therapy-12:rule-of-three-screen",
+        "gene-therapy-12:deletion-dropout"
+      ],
+      "points": 9
+    },
+    {
+      "id": "gene-therapy-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic ddPCR titer, empty/full capsid, and off-target NGS reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "gene-therapy-13-objective-1",
+        "gene-therapy-13-objective-2",
+        "gene-therapy-13-objective-3",
+        "gene-therapy-outcome-5"
+      ],
+      "question_ids": [
+        "gene-therapy-13:gt02-ddpcr-lambda",
+        "gene-therapy-13:gt06-full-fraction",
+        "gene-therapy-13:lab-reconciliation",
+        "gene-therapy-13:lab-provenance-select",
+        "gene-therapy-13:gt05-missing-rule",
+        "gene-therapy-13:gt06-power-check"
+      ],
+      "points": 10
+    },
+    {
+      "id": "gene-therapy-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coupled Vector Design Trade-Offs: Packaging, MOI/VCN Window, Capsid Purity & Off-Target Constraints practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "gene-therapy-14-objective-1",
+        "gene-therapy-14-objective-2",
+        "gene-therapy-14-objective-3",
+        "gene-therapy-outcome-6"
+      ],
+      "question_ids": [
+        "gene-therapy-14:coupled-vcn-pos",
+        "gene-therapy-14:coupled-full-purity",
+        "gene-therapy-14:coupled-constraints-table",
+        "gene-therapy-14:tradeoffs-select",
+        "gene-therapy-14:moi-window-lower",
+        "gene-therapy-14:coupling-decoupled"
+      ],
+      "points": 9
+    },
+    {
+      "id": "gene-therapy-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Coupled vector-QC project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "gene-therapy-project-guide-objective-1",
+        "gene-therapy-project-guide-objective-2",
+        "gene-therapy-project-guide-objective-3",
+        "gene-therapy-outcome-6"
+      ],
+      "question_ids": [
+        "gene-therapy-project-guide:rehearsal-r1-vcn-pos",
+        "gene-therapy-project-guide:rehearsal-r1-full",
+        "gene-therapy-project-guide:rehearsal-full-reconcile",
+        "gene-therapy-project-guide:rehearsal-assumptions",
+        "gene-therapy-project-guide:rehearsal-r2-pdet",
+        "gene-therapy-project-guide:project-scope-boundary"
+      ],
+      "points": 10
+    },
+    {
+      "id": "gene-therapy-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Vector Mass Balance, Editing Partition & Assay Power practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "gene-therapy-15-objective-1",
+        "gene-therapy-15-objective-2",
+        "gene-therapy-15-objective-3",
+        "gene-therapy-outcome-6"
+      ],
+      "question_ids": [
+        "gene-therapy-15:synth-vg-titer",
+        "gene-therapy-15:synth-pop-hdr-pct",
+        "gene-therapy-15:synth-audit-table",
+        "gene-therapy-15:synth-limits-select",
+        "gene-therapy-15:dimensional-check",
+        "gene-therapy-15:coupled-uncertainty"
+      ],
+      "points": 9
+    },
+    {
+      "id": "gene-therapy-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Identifiability & Confounding in Synthetic Gene-Delivery Assays practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "gene-therapy-16-objective-1",
+        "gene-therapy-16-objective-2",
+        "gene-therapy-16-objective-3",
+        "gene-therapy-outcome-6"
+      ],
+      "question_ids": [
+        "gene-therapy-16:identifiability-nb-vcn",
+        "gene-therapy-16:identifiability-ftrans-gap",
+        "gene-therapy-16:model-identifiability-table",
+        "gene-therapy-16:identifiability-select",
+        "gene-therapy-16:moi-titration-probe",
+        "gene-therapy-16:scope-exclusion-check"
+      ],
+      "points": 9
+    },
+    {
+      "id": "gene-therapy-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Coupled vector-QC audit project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "gene-therapy-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Gene therapy integrative model-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/vector-assay-traces.csv",
+    "assignments/vector-qc-rehearsal.csv",
+    "assessment-specs/vector-qc-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Gene Therapy course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded variants, 68 retrieval cards, synthetic CSV vector-assay virtual lab, optional vector-QC audit project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All vector lots, packaging thresholds, droplet counts, UV ratios, immune attenuation curves, and NGS read tables are synthetic teaching models rather than experimental measurements.",
+    "Clinical translation protocols, clinical trials, FDA/EMA IND or BLA regulatory approval pathways, GMP product release, commercialization, wet-lab viral packaging recipes, and human or patient vector dosing are explicitly out of scope.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "Clinical translation protocols, human clinical trials, and patient eligibility or efficacy extrapolation.",
+    "FDA, EMA, IND, NDA, and BLA regulatory approval pathways and GMP manufacturing batch release.",
+    "Drug distribution, commercialization, and wet-lab viral vector packaging, transfection, or purification recipes.",
+    "Theoretical or practical human/patient vector dosing calculations, clinical immunosuppression, and adverse-event management.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}
