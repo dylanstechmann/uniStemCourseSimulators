@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "analog-electronics",
+  "cards": [
+    {
+      "id": "analog-electronics-1-card-1",
+      "lesson_id": "analog-electronics-1",
+      "front": "PN junction built-in potential",
+      "back": "V_bi = V_T * ln(N_A * N_D / n_i^2), where V_T = k_B*T/q ~ 25.85 mV at 300 K.",
+      "objective_ids": [
+        "analog-electronics-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-1-card-2",
+      "lesson_id": "analog-electronics-1",
+      "front": "Reverse-bias depletion capacitance",
+      "back": "C_j(V_R) = C_j0 / (1 + V_R / V_bi)^m, with m = 1/2 for abrupt step junctions.",
+      "objective_ids": [
+        "analog-electronics-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-1-card-3",
+      "lesson_id": "analog-electronics-1",
+      "front": "Shockley diode equation",
+      "back": "I_D = I_S * (exp(V_D / (n*V_T)) - 1), with forward voltage thermal drift ~ -2 mV/K at fixed I_D.",
+      "objective_ids": [
+        "analog-electronics-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-1-card-4",
+      "lesson_id": "analog-electronics-1",
+      "front": "Diode small-signal resistance",
+      "back": "r_d = n * V_T / I_DQ; forward minority storage also adds diffusion capacitance C_d = tau_T / r_d.",
+      "objective_ids": [
+        "analog-electronics-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-2-card-1",
+      "lesson_id": "analog-electronics-2",
+      "front": "Full-wave bridge ripple voltage",
+      "back": "delta_V_r ~ I_L / (f_r * C) with f_r = 2*f_line and peak output V_p - 2*V_gamma.",
+      "objective_ids": [
+        "analog-electronics-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-2-card-2",
+      "lesson_id": "analog-electronics-2",
+      "front": "Zener line & load regulation",
+      "back": "Line ratio = r_z / (R_S + r_z) and small-signal output resistance R_out = R_S || r_z.",
+      "objective_ids": [
+        "analog-electronics-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-2-card-3",
+      "lesson_id": "analog-electronics-2",
+      "front": "Zener dropout & worst-case stress",
+      "back": "Check I_Z_min = (V_S_min - V_O)/R_S - I_L_max >= I_ZK; peak heating occurs at (V_S_max, I_L_min).",
+      "objective_ids": [
+        "analog-electronics-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-2-card-4",
+      "lesson_id": "analog-electronics-2",
+      "front": "Precision op-amp super-diode",
+      "back": "Placing a diode inside negative feedback shrinks effective turn-on voltage to V_gamma / A_OL.",
+      "objective_ids": [
+        "analog-electronics-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-3-card-1",
+      "lesson_id": "analog-electronics-3",
+      "front": "BJT forward-active currents",
+      "back": "I_C = I_S*exp(V_BE/V_T)*(1 + V_CE/V_A), I_B = I_C/beta_F, I_E = ((beta_F+1)/beta_F)*I_C.",
+      "objective_ids": [
+        "analog-electronics-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-3-card-2",
+      "lesson_id": "analog-electronics-3",
+      "front": "Four-resistor emitter-degenerated bias",
+      "back": "I_E = (V_BB - V_BE) / [R_E + R_B / (beta_F + 1)], desensitizing I_C when R_E >> R_B/(beta_F+1).",
+      "objective_ids": [
+        "analog-electronics-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-3-card-3",
+      "lesson_id": "analog-electronics-3",
+      "front": "BJT saturation verification",
+      "back": "Solve assuming active mode first; if V_CE <= V_CE_sat (~0.2 V), the BC junction is forward biased and I_C < beta_F*I_B.",
+      "objective_ids": [
+        "analog-electronics-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-3-card-4",
+      "lesson_id": "analog-electronics-3",
+      "front": "Bias stability vs. headroom",
+      "back": "Larger emitter drop I_E*R_E stabilizes Q-point against beta_F and temperature but reduces V_CE swing headroom.",
+      "objective_ids": [
+        "analog-electronics-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-4-card-1",
+      "lesson_id": "analog-electronics-4",
+      "front": "BJT hybrid-pi parameters",
+      "back": "g_m = I_CQ / V_T, r_pi = beta_0 / g_m, and Early resistance r_o = (V_A + V_CEQ) / I_CQ.",
+      "objective_ids": [
+        "analog-electronics-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-4-card-2",
+      "lesson_id": "analog-electronics-4",
+      "front": "Emitter-degenerated CE gain",
+      "back": "A_v ~ -beta_0 * R_C' / [r_pi + (beta_0 + 1)*R_E] ~ -R_C'/R_E when g_m*R_E >> 1 (r_o -> inf).",
+      "objective_ids": [
+        "analog-electronics-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-4-card-3",
+      "lesson_id": "analog-electronics-4",
+      "front": "Emitter follower port impedances",
+      "back": "R_ib = r_pi + (beta_0+1)*R_E' and R_out_e = (R_sig' + r_pi) / (beta_0 + 1) for low-impedance buffering.",
+      "objective_ids": [
+        "analog-electronics-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-4-card-4",
+      "lesson_id": "analog-electronics-4",
+      "front": "Common-base (CB) properties",
+      "back": "Input into emitter gives low R_ie ~ r_e = alpha_0/g_m, current gain alpha_0 ~ 1, and no Miller C_mu boost.",
+      "objective_ids": [
+        "analog-electronics-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-5-card-1",
+      "lesson_id": "analog-electronics-5",
+      "front": "MOSFET triode current",
+      "back": "For V_GS > V_th and V_DS < V_ov: I_D = k_n * [(V_GS - V_th)*V_DS - 0.5*V_DS^2].",
+      "objective_ids": [
+        "analog-electronics-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-5-card-2",
+      "lesson_id": "analog-electronics-5",
+      "front": "MOSFET saturation current",
+      "back": "For V_DS >= V_ov = V_GS - V_th: I_D = 0.5 * k_n * V_ov^2 * (1 + lambda*V_DS).",
+      "objective_ids": [
+        "analog-electronics-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-5-card-3",
+      "lesson_id": "analog-electronics-5",
+      "front": "MOSFET body effect",
+      "back": "V_th = V_th0 + gamma * (sqrt(2*phi_f + V_SB) - sqrt(2*phi_f)) raises threshold when source sits above bulk.",
+      "objective_ids": [
+        "analog-electronics-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-5-card-4",
+      "lesson_id": "analog-electronics-5",
+      "front": "Diode-connected MOSFET",
+      "back": "Tying drain to gate (V_DS = V_GS) guarantees saturation for all I_D > 0 when V_th > 0.",
+      "objective_ids": [
+        "analog-electronics-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-6-card-1",
+      "lesson_id": "analog-electronics-6",
+      "front": "MOSFET small-signal g_m and r_o",
+      "back": "g_m = k_n*V_ov = sqrt(2*k_n*I_D) = 2*I_D/V_ov; r_o ~ 1/(lambda*I_D); intrinsic gain A_0 = 2/(lambda*V_ov).",
+      "objective_ids": [
+        "analog-electronics-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-6-card-2",
+      "lesson_id": "analog-electronics-6",
+      "front": "Source follower with body effect",
+      "back": "A_v = g_m*R_L'' / [1 + (g_m + g_mb)*R_L''] and R_out = 1/(g_m + g_mb) || R_S || r_o.",
+      "objective_ids": [
+        "analog-electronics-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-6-card-3",
+      "lesson_id": "analog-electronics-6",
+      "front": "Common-gate input resistance",
+      "back": "Looking into the source with gate AC-grounded and large r_o gives R_in = 1 / (g_m + g_mb).",
+      "objective_ids": [
+        "analog-electronics-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-6-card-4",
+      "lesson_id": "analog-electronics-6",
+      "front": "Telescopic cascode output resistance",
+      "back": "R_out_cas = r_o2 + r_o1 + (g_m2 + g_mb2)*r_o2*r_o1 ~ g_m2*r_o2*r_o1, requiring V_ov1 + V_ov2 headroom.",
+      "objective_ids": [
+        "analog-electronics-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-7-card-1",
+      "lesson_id": "analog-electronics-7",
+      "front": "Simple BJT mirror beta error",
+      "back": "I_out = I_ref / (1 + 2/beta_F) for a 1:1 pair; a beta-helper drops error to O(1/beta_F^2).",
+      "objective_ids": [
+        "analog-electronics-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-7-card-2",
+      "lesson_id": "analog-electronics-7",
+      "front": "MOS current mirror lambda error",
+      "back": "I_out = I_ref * [(W/L)_2/(W/L)_1] * (1 + lambda*V_DS2)/(1 + lambda*V_GS1).",
+      "objective_ids": [
+        "analog-electronics-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-7-card-3",
+      "lesson_id": "analog-electronics-7",
+      "front": "Widlar current source",
+      "back": "V_T * ln(I_ref / I_out) = I_out * R_2 yields microampere currents using practical resistor values.",
+      "objective_ids": [
+        "analog-electronics-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-7-card-4",
+      "lesson_id": "analog-electronics-7",
+      "front": "Active-loaded stage open-circuit gain",
+      "back": "A_v0 = -g_m1 * (r_on || r_op) = -g_m1 / (g_ds1 + g_ds2) without large DC resistor drops.",
+      "objective_ids": [
+        "analog-electronics-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-8-card-1",
+      "lesson_id": "analog-electronics-8",
+      "front": "BJT differential pair steering",
+      "back": "I_C1 - I_C2 = I_SS * tanh(v_id / (2*V_T)), saturating above |v_id| ~ 4*V_T; MOSFET saturates at sqrt(2)*V_ov0.",
+      "objective_ids": [
+        "analog-electronics-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-8-card-2",
+      "lesson_id": "analog-electronics-8",
+      "front": "Differential half-circuit gain",
+      "back": "Tail virtual AC ground gives |A_dm| = g_m*(R_D || r_o) differentially, or 0.5*g_m*(R_D || r_o) single-ended.",
+      "objective_ids": [
+        "analog-electronics-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-8-card-3",
+      "lesson_id": "analog-electronics-8",
+      "front": "Single-ended CMRR",
+      "back": "A_cm ~ -R_D / (1/g_m + 2*R_SS); CMRR = |A_dm_se / A_cm| ~ g_m * R_SS.",
+      "objective_ids": [
+        "analog-electronics-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-8-card-4",
+      "lesson_id": "analog-electronics-8",
+      "front": "CMOS differential input offset",
+      "back": "V_OS ~ delta_V_th + (V_ov/2) * [delta(W/L)/(W/L) + delta_R_D/R_D].",
+      "objective_ids": [
+        "analog-electronics-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-9-card-1",
+      "lesson_id": "analog-electronics-9",
+      "front": "Transition frequency f_T",
+      "back": "Unity short-circuit current gain occurs at f_T = g_m / [2*pi*(C_pi + C_mu)] (or C_gs + C_gd).",
+      "objective_ids": [
+        "analog-electronics-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-9-card-2",
+      "lesson_id": "analog-electronics-9",
+      "front": "Miller input capacitance & RHP zero",
+      "back": "C_M = C_f*(1 - A_v0) at the input, while direct feedthrough creates an RHP zero at omega_z = +g_m/C_f.",
+      "objective_ids": [
+        "analog-electronics-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-9-card-3",
+      "lesson_id": "analog-electronics-9",
+      "front": "Open-circuit time constants (OCTC)",
+      "back": "tau_OCTC = sum(R_i0 * C_i) = sum(1/omega_pk) gives f_-3dB ~ 1 / (2*pi*tau_OCTC) for dominant-pole stages.",
+      "objective_ids": [
+        "analog-electronics-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-9-card-4",
+      "lesson_id": "analog-electronics-9",
+      "front": "Cascode Miller suppression",
+      "back": "Clamping stage-1 drain load to ~1/g_m2 holds stage-1 gain near -1, removing Miller boost on C_gd1.",
+      "objective_ids": [
+        "analog-electronics-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-10-card-1",
+      "lesson_id": "analog-electronics-10",
+      "front": "Multistage interstage loading",
+      "back": "Multiply open-circuit gains by voltage dividers R_i,k+1 / (R_ok + R_i,k+1) and R_L / (R_on + R_L).",
+      "objective_ids": [
+        "analog-electronics-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-10-card-2",
+      "lesson_id": "analog-electronics-10",
+      "front": "Class A vs. Class B efficiency",
+      "back": "Class A sinusoidal peak efficiency is 25%; Class B efficiency is (pi/4)*(V_p/V_CC) <= 78.54%.",
+      "objective_ids": [
+        "analog-electronics-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-10-card-3",
+      "lesson_id": "analog-electronics-10",
+      "front": "Class B peak dissipation & Class AB",
+      "back": "Peak per-device dissipation V_CC^2/(pi^2*R_L) occurs at V_p = 2*V_CC/pi; Class AB bias eliminates crossover dead-zone.",
+      "objective_ids": [
+        "analog-electronics-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-10-card-4",
+      "lesson_id": "analog-electronics-10",
+      "front": "Steady-state thermal resistance",
+      "back": "T_J = T_A + P_D * theta_JA, where package series thermal resistances sum as theta_JC + theta_CS + theta_SA.",
+      "objective_ids": [
+        "analog-electronics-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-11-card-1",
+      "lesson_id": "analog-electronics-11",
+      "front": "Negative feedback sensitivity & scaling",
+      "back": "A_CL = a/(1+T); sensitivity drops by (1+T); series raises impedance by (1+T) while shunt divides by (1+T).",
+      "objective_ids": [
+        "analog-electronics-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-11-card-2",
+      "lesson_id": "analog-electronics-11",
+      "front": "Blackman impedance theorem",
+      "back": "Closed-loop port impedance Z_port = Z_0 * (1 + T_SC) / (1 + T_OC).",
+      "objective_ids": [
+        "analog-electronics-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-11-card-3",
+      "lesson_id": "analog-electronics-11",
+      "front": "Phase margin stability criterion",
+      "back": "PM = 180 deg + angle(T(j*omega_u)) ~ 90 - arctan(f_u / f_p2); PM >= 60 deg needs f_p2 >= sqrt(3)*f_u.",
+      "objective_ids": [
+        "analog-electronics-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-11-card-4",
+      "lesson_id": "analog-electronics-11",
+      "front": "Miller compensation & nulling resistor",
+      "back": "C_c splits poles (omega_p1 down, omega_p2 up) with f_u ~ f*g_m1/(2*pi*C_c); R_z = 1/g_m2 cancels the RHP zero.",
+      "objective_ids": [
+        "analog-electronics-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-12-card-1",
+      "lesson_id": "analog-electronics-12",
+      "front": "Gain-bandwidth & slew rate limits",
+      "back": "f_CL = GBW / (1 + R_f/R_1), while full-power slew limit is f_FP = SR / (2*pi*V_p) with SR = I_tail/C_c.",
+      "objective_ids": [
+        "analog-electronics-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-12-card-2",
+      "lesson_id": "analog-electronics-12",
+      "front": "Input bias current cancellation",
+      "back": "Matching R_c = R_1 || R_f at the + input cancels common-mode I_B, leaving only offset current I_OS*R_p.",
+      "objective_ids": [
+        "analog-electronics-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-12-card-3",
+      "lesson_id": "analog-electronics-12",
+      "front": "Johnson-Nyquist & 1/f noise",
+      "back": "Resistor thermal PSD is 4*k_B*T*R; 1/f PSD e_nw^2*(f_ce/f) integrates logarithmically as ln(f_c/f_L).",
+      "objective_ids": [
+        "analog-electronics-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-12-card-4",
+      "lesson_id": "analog-electronics-12",
+      "front": "Brickwall equivalent noise bandwidth",
+      "back": "For a single-pole LPF with -3 dB cutoff f_c, Delta_f_n = (pi/2)*f_c ~ 1.571*f_c.",
+      "objective_ids": [
+        "analog-electronics-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-13-card-1",
+      "lesson_id": "analog-electronics-13",
+      "front": "Common-source OCTC trace formula",
+      "back": "tau_OCTC = R_sig*[C_gs + C_gd*(1 + g_m*R_D)] + R_D*(C_gd + C_L), f_-3dB = 1/(2*pi*tau_OCTC).",
+      "objective_ids": [
+        "analog-electronics-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-13-card-2",
+      "lesson_id": "analog-electronics-13",
+      "front": "Lab trace noise integration",
+      "back": "v_n_out_rms = |A_v| * e_n_in * sqrt((pi/2)*f_-3dB_pred) across brickwall noise bandwidth.",
+      "objective_ids": [
+        "analog-electronics-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-13-card-3",
+      "lesson_id": "analog-electronics-13",
+      "front": "Correlated sweep provenance",
+      "back": "bias-sweep (AE01-AE03) and cap-sweep (AE04-AE06) share fixed parameters and are not independent replicates.",
+      "objective_ids": [
+        "analog-electronics-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-13-card-4",
+      "lesson_id": "analog-electronics-13",
+      "front": "Unrecorded trace field rule",
+      "back": "Blank measured_vn_out_rms_mv in AE05 denotes missing data and must never be replaced with 0.0 mV.",
+      "objective_ids": [
+        "analog-electronics-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-14-card-1",
+      "lesson_id": "analog-electronics-14",
+      "front": "Compensation capacitance C_c trade-off",
+      "back": "Increasing C_c raises PM and lowers white noise v_n_in_rms, while reducing both f_CL and SR.",
+      "objective_ids": [
+        "analog-electronics-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-14-card-2",
+      "lesson_id": "analog-electronics-14",
+      "front": "Tail current I_tail coupling",
+      "back": "Increasing I_tail raises SR and g_m1 (lowering noise) at the expense of higher P_Q and reduced swing headroom.",
+      "objective_ids": [
+        "analog-electronics-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-14-card-3",
+      "lesson_id": "analog-electronics-14",
+      "front": "Decoupled output-stage lever g_m2",
+      "back": "Raising g_m2 increases f_p2 = g_m2/(2*pi*C_L) to restore PM without changing f_CL, SR, or input noise.",
+      "objective_ids": [
+        "analog-electronics-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-14-card-4",
+      "lesson_id": "analog-electronics-14",
+      "front": "Feedback gain G_CL trade-off",
+      "back": "Lowering G_CL raises f_CL, which simultaneously reduces PM and raises integrated white noise by sqrt(f_CL).",
+      "objective_ids": [
+        "analog-electronics-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-project-guide-card-1",
+      "lesson_id": "analog-electronics-project-guide",
+      "front": "Project AFE bandwidth & slew checks",
+      "back": "f_CL = g_m1/(2*pi*C_c*G_CL) >= 100 kHz and f_FP = (I_tail/C_c)/(2*pi*V_out_p) >= 100 kHz.",
+      "objective_ids": [
+        "analog-electronics-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-project-guide-card-2",
+      "lesson_id": "analog-electronics-project-guide",
+      "front": "Project AFE stability, noise & power",
+      "back": "PM = 90 - arctan(f_CL/f_p2) >= 60 deg, v_n_in_rms <= 10.0 uV, and P_Q = V_DD*I_Q <= 12.0 mW.",
+      "objective_ids": [
+        "analog-electronics-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-project-guide-card-3",
+      "lesson_id": "analog-electronics-project-guide",
+      "front": "Project vs. rehearsal separation",
+      "back": "Verify formulas on R_AFE_1/R_AFE_2 first; then screen P_AE1..P_AE4 (only P_AE1 and P_AE4 pass all five).",
+      "objective_ids": [
+        "analog-electronics-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-project-guide-card-4",
+      "lesson_id": "analog-electronics-project-guide",
+      "front": "AFE project scope boundary",
+      "back": "Clearing five algebraic inequalities does not establish silicon yield, EMC compliance, or clinical isolation safety.",
+      "objective_ids": [
+        "analog-electronics-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-15-card-1",
+      "lesson_id": "analog-electronics-15",
+      "front": "End-to-end AFE parameter chain",
+      "back": "Bias I_SS sets g_m1 and r_o, C_c and G_CL set f_CL and noise, while g_m2 and C_L set f_p2 and PM.",
+      "objective_ids": [
+        "analog-electronics-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-15-card-2",
+      "lesson_id": "analog-electronics-15",
+      "front": "Asymptotic verification checks",
+      "back": "Check beta -> 0 (T -> 0), a_0 -> inf (A_CL -> 1/f), C_gd -> 0 (no Miller), and T -> 0 K (zero thermal noise).",
+      "objective_ids": [
+        "analog-electronics-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-15-card-3",
+      "lesson_id": "analog-electronics-15",
+      "front": "Analog unit conversion identities",
+      "back": "1 uA / 1 pF = 1 V/us; 1 mS * 1 kOhm = 1; 1 kOhm * 1 pF = 1 ns.",
+      "objective_ids": [
+        "analog-electronics-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-15-card-4",
+      "lesson_id": "analog-electronics-15",
+      "front": "Square-law gain vs. current scaling",
+      "back": "At fixed W/L, g_m ~ sqrt(I_D) and r_o ~ 1/I_D, so intrinsic gain g_m*r_o scales as 1/sqrt(I_D).",
+      "objective_ids": [
+        "analog-electronics-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-16-card-1",
+      "lesson_id": "analog-electronics-16",
+      "front": "Gain-load degeneracy",
+      "back": "Fixed-R_D gain |A_v| = g_m*(R_D || r_o) leaves (g_m, r_o) non-unique until R_D is stepped at constant DC bias.",
+      "objective_ids": [
+        "analog-electronics-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-16-card-2",
+      "lesson_id": "analog-electronics-16",
+      "front": "Linear 1/|A_v| vs. 1/R_D regression",
+      "back": "1/|A_v| = 1/(g_m*r_o) + (1/g_m)*(1/R_D) cleanly separates slope 1/g_m from intercept 1/(g_m*r_o).",
+      "objective_ids": [
+        "analog-electronics-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-16-card-3",
+      "lesson_id": "analog-electronics-16",
+      "front": "Orthogonal capacitance & noise probes",
+      "back": "Step R_sig to isolate input Miller capacitance; step R_s and frequency bands to separate e_n, i_n, and 1/f noise.",
+      "objective_ids": [
+        "analog-electronics-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-16-card-4",
+      "lesson_id": "analog-electronics-16",
+      "front": "Identifiability scope boundary",
+      "back": "Mathematical observability of synthetic parameters provides no fabrication yield or clinical safety certification.",
+      "objective_ids": [
+        "analog-electronics-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

@@ -1,0 +1,4862 @@
+{
+  "schema_version": "1.0",
+  "course_id": "analog-electronics",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "analog-electronics-1:junction-vbi",
+      "type": "numeric",
+      "prompt": "An abrupt silicon pn junction at 300 K (V_T = 25.85 mV, n_i = 1.0 x 10^10 cm^-3) has doping N_A = 2.0 x 10^17 cm^-3 and N_D = 5.0 x 10^15 cm^-3. Compute the built-in potential V_bi. Enter the value and unit (V).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.7737837205006491,
+        "unit": "V",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Use V_bi = V_T * ln(N_A * N_D / n_i^2).",
+        "solution": "V_bi = 0.02585 * ln(1.0e33 / 1.0e20) = 0.7738 V.",
+        "lesson_ids": [
+          "analog-electronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "vbi-02",
+            "prompt": "An alternate abrupt silicon pn junction at 300 K (V_T = 25.85 mV, n_i = 1.0 x 10^10 cm^-3) has N_A = 5.0 x 10^17 cm^-3 and N_D = 2.0 x 10^16 cm^-3. Compute the built-in potential V_bi. Enter the value and unit (V).",
+            "solution_spec": {
+              "answer": 0.8333055451545452,
+              "unit": "V",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Use V_bi = V_T * ln(N_A * N_D / n_i^2).",
+              "solution": "V_bi = 0.8333 V.",
+              "lesson_ids": [
+                "analog-electronics-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-1:diode-rd",
+      "type": "numeric",
+      "prompt": "A synthetic forward-biased silicon diode (n = 1.25, V_T = 25.85 mV) carries quiescent current I_DQ = 1.50 mA. Compute its small-signal incremental resistance r_d. Enter the value and unit (\u03a9).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 21.541666666666668,
+        "unit": "\u03a9",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate r_d = n * V_T / I_DQ.",
+        "solution": "r_d = (1.25 * 0.02585) / 0.00150 = 21.542 \u03a9.",
+        "lesson_ids": [
+          "analog-electronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-1:junction-table",
+      "type": "data_interpretation",
+      "prompt": "An abrupt silicon diode has C_j0 = 20.0 pF, V_bi = 0.780 V (m = 0.5), n = 1.10, I_S = 4.0 x 10^-14 A, and V_T = 25.85 mV.",
+      "points": 3,
+      "objective_ids": [
+        "analog-electronics-1-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "cj5",
+          "type": "numeric",
+          "prompt": "Depletion capacitance C_j at reverse bias V_R = 5.00 V, in pF (enter number only).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "vdq",
+          "type": "numeric",
+          "prompt": "Forward voltage V_DQ at I_DQ = 2.50 mA, in V (enter value and unit V).",
+          "unit": "V",
+          "points": 1
+        },
+        {
+          "id": "temp_coeff",
+          "type": "single_choice",
+          "prompt": "At constant forward current I_D, how does V_D shift as temperature increases?",
+          "options": [
+            "V_D decreases by roughly -2 mV/K because n_i^2 grows rapidly with temperature.",
+            "V_D increases linearly by +2 mV/K because V_T increases.",
+            "V_D stays strictly invariant because I_D is fixed."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cj5",
+            "type": "numeric",
+            "answer": 7.347056468703998,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "vdq",
+            "type": "numeric",
+            "answer": 0.7068495251145401,
+            "unit": "V",
+            "tolerance": 0.005,
+            "unit_required": true,
+            "significant_figures": null,
+            "dimensions": {
+              "length": 2,
+              "mass": 1,
+              "time": -3,
+              "current": -1
+            }
+          },
+          {
+            "id": "temp_coeff",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use C_j(V_R) = C_j0 / sqrt(1 + V_R/V_bi) and V_DQ = n * V_T * ln(I_DQ / I_S).",
+        "solution": "C_j(5 V) = 7.347 pF, V_DQ = 0.7068 V, and dV_D/dT is about -2 mV/K.",
+        "lesson_ids": [
+          "analog-electronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-1:diode-models-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding silicon pn-junction electrostatics and small-signal diode models.",
+      "options": [
+        "Widening the reverse-bias voltage V_R increases depletion width W and lowers depletion capacitance C_j.",
+        "Small-signal dynamic resistance r_d = n * V_T / I_DQ decreases inversely as DC forward bias current grows.",
+        "Forward-bias minority carrier storage creates diffusion capacitance C_d = tau_T * I_DQ / (n * V_T).",
+        "Ideal Shockley exponential scaling remains exact up to arbitrarily high currents regardless of bulk series resistance."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analog-electronics-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check reverse depletion width, incremental conductance, diffusion charge, and high-current R_S limits.",
+        "solution": "Reverse bias lowers C_j, forward bias lowers r_d and adds diffusion capacitance C_d, whereas series resistance bends high-current curves.",
+        "lesson_ids": [
+          "analog-electronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-1:diffusion-cap",
+      "type": "single_choice",
+      "prompt": "Which mechanism dominates the small-signal capacitance of a silicon pn junction under strong forward conduction?",
+      "options": [
+        "Minority-carrier diffusion capacitance C_d proportional to forward current I_DQ",
+        "Reverse-bias depletion capacitance C_j proportional to V_R^(-1/2)",
+        "Package lead inductance independent of carrier transit time",
+        "Constant oxide parallel-plate capacitance independent of bias"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Forward injection stores excess minority charge Q_F = tau_T * I_D.",
+        "solution": "Diffusion capacitance C_d = tau_T / r_d dominates under strong forward bias.",
+        "lesson_ids": [
+          "analog-electronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-1:series-resistance-limit",
+      "type": "single_choice",
+      "prompt": "At very large forward diode currents, why does measured V_D exceed the ideal Shockley logarithmic prediction?",
+      "options": [
+        "Ohmic voltage drop I_D * R_S across neutral bulk and contact resistance plus high-level injection effects",
+        "Reverse avalanche multiplication reducing barrier height",
+        "Depletion region expansion blocking majority carrier drift",
+        "Temperature cooling caused by minority-carrier extraction"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider resistive drops outside the space-charge layer.",
+        "solution": "Ohmic series resistance I_D * R_S and high-level injection cause V_D to exceed the low-injection Shockley line.",
+        "lesson_ids": [
+          "analog-electronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-2:bridge-ripple",
+      "type": "numeric",
+      "prompt": "A 60.0 Hz full-wave bridge rectifier (ripple frequency f_r = 120.0 Hz) feeds a 1200 uF reservoir capacitor supplying I_L = 45.0 mA. Estimate the peak-to-peak ripple voltage delta_V_r. Enter the value and unit (V).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.3125,
+        "unit": "V",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Use delta_V_r = I_L / (f_r * C) with f_r = 120 Hz.",
+        "solution": "delta_V_r = 0.045 / (120 * 1.20e-3) = 0.3125 V.",
+        "lesson_ids": [
+          "analog-electronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ripple-02",
+            "prompt": "An alternate 60.0 Hz full-wave bridge rectifier (f_r = 120.0 Hz) uses C = 1000 uF supplying I_L = 60.0 mA. Estimate the peak-to-peak ripple voltage delta_V_r. Enter the value and unit (V).",
+            "solution_spec": {
+              "answer": 0.5,
+              "unit": "V",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Use delta_V_r = I_L / (f_r * C).",
+              "solution": "delta_V_r = 0.5000 V.",
+              "lesson_ids": [
+                "analog-electronics-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-2:zener-rout",
+      "type": "numeric",
+      "prompt": "A Zener shunt regulator uses series dropping resistor R_S = 120.0 \u03a9 and a diode with dynamic resistance r_z = 9.00 \u03a9 in breakdown. Compute the small-signal Thevenin output resistance R_out seen by the load. Enter the value and unit (\u03a9).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 8.372093023255815,
+        "unit": "\u03a9",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "In the small-signal Norton/Thevenin model, V_S and V_Z0 are shorted so R_out = R_S || r_z.",
+        "solution": "R_out = (120 * 9.00) / 129.0 = 8.3721 \u03a9.",
+        "lesson_ids": [
+          "analog-electronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-2:zener-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic Zener shunt regulator has R_S = 120.0 \u03a9, r_z = 9.00 \u03a9, nominal V_O = 5.10 V, minimum supply V_S_min = 10.8 V, and maximum load current I_L_max = 25.0 mA.",
+      "points": 3,
+      "objective_ids": [
+        "analog-electronics-2-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "line_reg",
+          "type": "numeric",
+          "prompt": "Small-signal line regulation ratio delta_V_O / delta_V_S (dimensionless, bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "iz_min",
+          "type": "numeric",
+          "prompt": "Worst-case minimum Zener current I_Z_min at (V_S_min, I_L_max), in mA (enter value and unit mA).",
+          "unit": "mA",
+          "points": 1
+        },
+        {
+          "id": "surge_rule",
+          "type": "single_choice",
+          "prompt": "In a capacitive rectifier filter, how does shrinking ripple delta_V_r affect peak diode current I_D_peak at fixed I_L?",
+          "options": [
+            "I_D_peak increases because the same DC charge must enter through a narrower conduction angle.",
+            "I_D_peak decreases proportionally with delta_V_r.",
+            "I_D_peak remains strictly equal to I_L regardless of capacitance."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "line_reg",
+            "type": "numeric",
+            "answer": 0.06976744186046512,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "iz_min",
+            "type": "numeric",
+            "answer": 22.500000000000007,
+            "unit": "mA",
+            "tolerance": 0.2,
+            "unit_required": true,
+            "significant_figures": null,
+            "dimensions": {
+              "current": 1
+            }
+          },
+          {
+            "id": "surge_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate r_z / (R_S + r_z) and (V_S_min - V_O)/R_S - I_L_max.",
+        "solution": "Line regulation = 0.06977, I_Z_min = 22.50 mA, and narrower conduction pulses raise I_D_peak.",
+        "lesson_ids": [
+          "analog-electronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-2:rectifier-zener-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about rectifiers, capacitive filters, Zener regulators, and diode limiters.",
+      "options": [
+        "A full-wave bridge drops two diode thresholds (2*V_gamma) per cycle while doubling ripple frequency to 2*f_line.",
+        "Worst-case Zener power dissipation occurs at maximum unregulated supply V_S_max and minimum load current I_L_min.",
+        "Placing a rectifier diode inside an op-amp feedback loop reduces its effective threshold to V_gamma / A_OL.",
+        "A Zener shunt regulator maintains constant V_O even when I_Z drops to zero below knee current I_ZK."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analog-electronics-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify bridge drops, worst-case Zener current, precision super-diodes, and knee-current dropout.",
+        "solution": "Bridge rectifiers drop 2*V_gamma at 2*f_line, max Zener stress is at (V_S_max, I_L_min), and op-amp feedback shrinks turn-on threshold; below I_ZK regulation fails.",
+        "lesson_ids": [
+          "analog-electronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-2:bridge-vs-halfwave",
+      "type": "single_choice",
+      "prompt": "Compared with a half-wave rectifier feeding the same load current I_L and capacitor C, a full-wave bridge rectifier reduces peak-to-peak ripple voltage by approximately:",
+      "options": [
+        "A factor of 2 because capacitor discharge time halves from 1/f_line to 1/(2*f_line)",
+        "A factor of 4 because diode forward drop doubles",
+        "No change because average load current I_L is identical",
+        "A factor of pi because average sinusoidal voltage scales by 2/pi"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare f_r in delta_V_r = I_L / (f_r * C).",
+        "solution": "Doubling ripple frequency from f_line to 2*f_line halves the discharge time and halves delta_V_r.",
+        "lesson_ids": [
+          "analog-electronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-2:super-diode",
+      "type": "single_choice",
+      "prompt": "Why does a passive diode limiter fail to rectify a 50 mV sensor sinusoid cleanly, whereas an op-amp precision rectifier succeeds?",
+      "options": [
+        "50 mV lies far below the ~0.7 V silicon barrier, while op-amp loop gain scales the effective threshold to V_gamma / A_OL.",
+        "The op-amp raises the diode ideality factor n above 10.",
+        "Op-amp feedback eliminates the need for power-supply rails.",
+        "Passive silicon diodes cannot conduct negative currents above 1 kHz."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Think about feedback division of diode turn-on voltage.",
+        "solution": "Negative feedback divides the forward diode drop by open-loop gain A_OL, allowing millivolt rectification.",
+        "lesson_ids": [
+          "analog-electronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-3:bjt-divider-ic",
+      "type": "numeric",
+      "prompt": "An NPN BJT is biased from V_CC = 15.0 V with R_1 = 40.0 k\u03a9, R_2 = 10.0 k\u03a9, R_E = 1.20 k\u03a9, V_BE = 0.700 V, and beta_F = 100 (neglecting V_A). Assuming forward-active operation, compute collector current I_C. Enter the value and unit (mA).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.7801857585139318,
+        "unit": "mA",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute Thevenin V_BB, R_B = R_1 || R_2, I_E = (V_BB - V_BE)/(R_E + R_B/(beta_F+1)), and I_C = (beta_F/(beta_F+1))*I_E.",
+        "solution": "V_BB = 3.00 V, R_B = 8.00 k\u03a9, I_C = 1.7802 mA.",
+        "lesson_ids": [
+          "analog-electronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ic-02",
+            "prompt": "In the same four-resistor NPN bias circuit (V_CC = 15.0 V, R_1 = 40.0 k\u03a9, R_2 = 10.0 k\u03a9, R_E = 1.20 k\u03a9, V_BE = 0.700 V), beta_F increases to 250. Compute the new active-mode collector current I_C. Enter the value and unit (mA).",
+            "solution_spec": {
+              "answer": 1.8596377749029753,
+              "unit": "mA",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "current": 1
+              }
+            },
+            "feedback": {
+              "hint": "Re-evaluate with beta_F = 250.",
+              "solution": "I_C = 1.8596 mA.",
+              "lesson_ids": [
+                "analog-electronics-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-3:bjt-vce",
+      "type": "numeric",
+      "prompt": "A forward-active NPN transistor with beta_F = 90 operates from V_CC = 12.0 V with I_C = 1.80 mA, R_C = 3.00 k\u03a9, and R_E = 1.00 k\u03a9. Compute collector-emitter voltage V_CE (accounting for I_E = (beta_F+1)/beta_F * I_C). Enter the value and unit (V).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4.779999999999999,
+        "unit": "V",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Use V_CE = V_CC - I_C*R_C - I_E*R_E with I_E = 1.80 * (91/90) mA.",
+        "solution": "I_E = 1.820 mA, so V_CE = 12.0 - 5.400 - 1.820 = 4.780 V.",
+        "lesson_ids": [
+          "analog-electronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-3:bjt-regime-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic NPN bias stage has V_CC = 10.0 V, Thevenin base V_BB = 2.70 V, R_B = 5.00 k\u03a9, R_E = 1.00 k\u03a9, R_C = 4.50 k\u03a9, V_BE = 0.700 V, and beta_F = 100 (V_CE_sat = 0.20 V).",
+      "points": 3,
+      "objective_ids": [
+        "analog-electronics-3-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "ic_try",
+          "type": "numeric",
+          "prompt": "Trial active-mode collector current I_C_try in mA (enter value and unit mA).",
+          "unit": "mA",
+          "points": 1
+        },
+        {
+          "id": "vce_try",
+          "type": "numeric",
+          "prompt": "Resulting trial V_CE_try = V_CC - I_C_try*R_C - I_E_try*R_E in V (enter value and unit V).",
+          "unit": "V",
+          "points": 1
+        },
+        {
+          "id": "regime",
+          "type": "single_choice",
+          "prompt": "Based on V_CE_try vs. V_CE_sat = 0.20 V, which operating region actually holds?",
+          "options": [
+            "Saturation: V_CE_try falls below 0.20 V, so the collector-base junction is forward biased and I_C < beta_F * I_B.",
+            "Forward-active: the transistor remains linear because I_C_try > 0.",
+            "Cutoff: base-emitter voltage is reversed."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ic_try",
+            "type": "numeric",
+            "answer": 1.8867924528301887,
+            "unit": "mA",
+            "tolerance": 0.01,
+            "unit_required": true,
+            "significant_figures": null,
+            "dimensions": {
+              "current": 1
+            }
+          },
+          {
+            "id": "vce_try",
+            "type": "numeric",
+            "answer": -0.39622641509434,
+            "unit": "V",
+            "tolerance": 0.02,
+            "unit_required": true,
+            "significant_figures": null,
+            "dimensions": {
+              "length": 2,
+              "mass": 1,
+              "time": -3,
+              "current": -1
+            }
+          },
+          {
+            "id": "regime",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Solve the active loop first, compute V_CE_try, and compare against 0.20 V.",
+        "solution": "I_C_try = 1.8868 mA gives unphysical V_CE_try = -0.396 V < 0.20 V, proving saturation.",
+        "lesson_ids": [
+          "analog-electronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-3:bjt-bias-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about BJT operating regimes and DC bias stabilization.",
+      "options": [
+        "In saturation, both the base-emitter and base-collector junctions are forward biased and I_C < beta_F * I_B.",
+        "Increasing emitter resistor R_E relative to R_B/(beta_F + 1) reduces Q-point sensitivity to beta_F variation.",
+        "The Early effect models finite slope in I_C vs. V_CE caused by collector depletion widening shrinking effective base width.",
+        "Fixed single-resistor base bias keeps I_C constant across beta_F swaps because I_B is fixed."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analog-electronics-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall saturation junction polarities, emitter degeneration, Early base-width modulation, and fixed-base sensitivity.",
+        "solution": "Saturation forward-biases both junctions, R_E desensitizes I_C to beta_F, and Early effect reflects base-width modulation; fixed base bias scales I_C linearly with beta_F.",
+        "lesson_ids": [
+          "analog-electronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-3:early-mechanism",
+      "type": "single_choice",
+      "prompt": "What physical mechanism causes collector current I_C in a forward-active BJT to increase slightly with V_CE?",
+      "options": [
+        "Widening of the collector-base depletion layer narrows the neutral base width W_B (Early effect).",
+        "Avalanche breakdown in the emitter-base junction increases emitter doping.",
+        "Base resistance r_b decreases to zero at high collector voltages.",
+        "Thermal voltage V_T doubles as V_CE rises."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Think about how collector reverse bias alters neutral base thickness.",
+        "solution": "Base-width modulation (Early effect) steepens the minority-carrier gradient across the narrower neutral base.",
+        "lesson_ids": [
+          "analog-electronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-3:re-headroom-tradeoff",
+      "type": "single_choice",
+      "prompt": "What primary design penalty arises if a designer allocates too much voltage drop I_E * R_E to emitter degeneration?",
+      "options": [
+        "Reduced collector-emitter voltage headroom V_CE, compressing available positive/negative output swing before saturation.",
+        "Higher sensitivity of collector current I_C to beta_F.",
+        "Elimination of small-signal transconductance g_m in the collector.",
+        "Inversion of the base-collector diode polarity at zero signal."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply KVL along the collector-emitter output branch.",
+        "solution": "Larger I_E * R_E consumes supply headroom, shrinking available V_CE swing before saturation.",
+        "lesson_ids": [
+          "analog-electronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-4:ce-degen-gain",
+      "type": "numeric",
+      "prompt": "A degenerated common-emitter BJT amplifier (V_T = 25.0 mV, beta_0 = 100, r_o -> infinity) is biased at I_CQ = 1.25 mA with unbypassed R_E = 150 \u03a9 and effective collector load R_C' = 2.50 k\u03a9. Compute the midband voltage gain magnitude |v_o / v_b| (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 14.577259475218659,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find g_m = I_CQ/V_T, r_pi = beta_0/g_m, and |A_v| = beta_0 * R_C' / (r_pi + (beta_0+1)*R_E).",
+        "solution": "g_m = 50.0 mS, r_pi = 2.00 k\u03a9, |A_v| = 14.577.",
+        "lesson_ids": [
+          "analog-electronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "av-02",
+            "prompt": "If the bias current of the same degenerated CE stage (V_T = 25.0 mV, beta_0 = 100, R_E = 150 \u03a9, R_C' = 2.50 k\u03a9) doubles to I_CQ = 2.50 mA, compute the new voltage gain magnitude |v_o / v_b| (enter bare number).",
+            "solution_spec": {
+              "answer": 15.479876160990711,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute r_pi at I_CQ = 2.50 mA and apply the degenerated gain formula.",
+              "solution": "|A_v| = 15.480.",
+              "lesson_ids": [
+                "analog-electronics-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-4:cc-rout",
+      "type": "numeric",
+      "prompt": "An emitter follower (V_T = 25.0 mV, beta_0 = 100, r_o -> infinity) is biased at I_CQ = 1.00 mA and driven from effective source resistance R_sig' = 1.50 k\u03a9. Compute the small-signal output resistance looking into the emitter R_out_e. Enter the value and unit (\u03a9).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 39.603960396039604,
+        "unit": "\u03a9",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute r_pi = beta_0 * V_T / I_CQ and divide (R_sig' + r_pi) by (beta_0 + 1).",
+        "solution": "r_pi = 2.50 k\u03a9, so R_out_e = (1500 + 2500) / 101 = 39.60 \u03a9.",
+        "lesson_ids": [
+          "analog-electronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-4:hybrid-pi-table",
+      "type": "data_interpretation",
+      "prompt": "A forward-active NPN transistor operates at I_CQ = 2.00 mA and V_CEQ = 5.00 V with V_T = 25.0 mV, beta_0 = 120, and Early voltage V_A = 95.0 V.",
+      "points": 3,
+      "objective_ids": [
+        "analog-electronics-4-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "gm_ms",
+          "type": "numeric",
+          "prompt": "Hybrid-pi transconductance g_m in mS (enter bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ro_kohm",
+          "type": "numeric",
+          "prompt": "Exact Early output resistance r_o = (V_A + V_CEQ) / I_CQ in k\u03a9 (enter bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cb_input",
+          "type": "single_choice",
+          "prompt": "How does a common-base (CB) stage compare to a common-emitter (CE) stage in input resistance?",
+          "options": [
+            "CB has much lower input resistance (~r_e = alpha_0 / g_m) because the signal drives the emitter directly.",
+            "CB has beta_0 times higher input resistance than CE.",
+            "Both CB and CE have identical input resistance r_pi."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "gm_ms",
+            "type": "numeric",
+            "answer": 80.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ro_kohm",
+            "type": "numeric",
+            "answer": 50.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cb_input",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate g_m = I_CQ/V_T and r_o = (V_A + V_CEQ)/I_CQ.",
+        "solution": "g_m = 80.0 mS, r_o = 50.0 k\u03a9, and CB presents low input resistance ~r_e.",
+        "lesson_ids": [
+          "analog-electronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-4:bjt-amp-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about hybrid-pi small-signal BJT amplifiers.",
+      "options": [
+        "Emitter degeneration R_E increases base input resistance to r_pi + (beta_0 + 1)*R_E when r_o is large.",
+        "An emitter follower delivers non-inverting voltage gain slightly below unity while buffering low-resistance loads.",
+        "BJT transconductance g_m = I_CQ / V_T is independent of transistor emitter area at fixed collector current.",
+        "Bypassing R_E with a large capacitor reduces midband CE voltage gain because R_E no longer adds to R_C."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analog-electronics-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check emitter reflection, follower buffering, g_m area independence, and bypass capacitor gain effect.",
+        "solution": "Degeneration raises R_ib, CC buffers with gain < 1, and g_m depends only on I_CQ/V_T; bypassing R_E increases (not reduces) midband gain.",
+        "lesson_ids": [
+          "analog-electronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-4:reflection-rule",
+      "type": "single_choice",
+      "prompt": "Why does an impedance Z_E connected to the emitter appear multiplied by (beta_0 + 1) when viewed from the base (with r_o -> infinity)?",
+      "options": [
+        "Because emitter current i_e = (beta_0 + 1)*i_b flows through Z_E for each unit of base test current i_b.",
+        "Because collector voltage drops by (beta_0 + 1)*i_b*Z_E.",
+        "Because Early resistance r_o shorts the emitter to ground.",
+        "Because base-emitter voltage v_be is amplified by beta_0."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply KCL at the emitter node: i_e = i_b + i_c.",
+        "solution": "Since i_e = (beta_0 + 1)*i_b, v_e = (beta_0 + 1)*i_b*Z_E, reflecting Z_E by (beta_0 + 1) into the base loop.",
+        "lesson_ids": [
+          "analog-electronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-4:small-signal-bound",
+      "type": "single_choice",
+      "prompt": "For an un-degenerated common-emitter BJT stage, what amplitude limit on |v_be| preserves reasonable small-signal linearity?",
+      "options": [
+        "|v_be| << V_T (typically under 5\u201310 mV at room temperature)",
+        "|v_be| << V_A (up to several volts)",
+        "|v_be| >= 0.70 V peak",
+        "|v_be| equal to V_CC / 2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Expand e^(v_be/V_T) in Taylor series and compare quadratic term to linear term.",
+        "solution": "Exponential collector current stays approximately linear only when |v_be| << V_T.",
+        "lesson_ids": [
+          "analog-electronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-5:nmos-degen-vov",
+      "type": "numeric",
+      "prompt": "An NMOS transistor (V_th = 0.700 V, k_n = 2.50 mA/V^2, lambda = 0) has gate fixed at V_G = 3.60 V and source resistor R_S = 1.20 k\u03a9 to ground. Assuming saturation, solve the quadratic equation for the overdrive voltage V_ov = V_GS - V_th. Enter the value and unit (V).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.0965073726351477,
+        "unit": "V",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Solve 0.5 * k_n * R_S * V_ov^2 + V_ov - (V_G - V_th) = 0 taking the positive root.",
+        "solution": "1.50 * V_ov^2 + V_ov - 2.900 = 0 gives V_ov = 1.0965 V.",
+        "lesson_ids": [
+          "analog-electronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "vov-02",
+            "prompt": "If the same NMOS stage (V_G = 3.60 V, V_th = 0.700 V, R_S = 1.20 k\u03a9, lambda = 0) uses a wider device with k_n = 4.00 mA/V^2, solve for the overdrive voltage V_ov. Enter the value and unit (V).",
+            "solution_spec": {
+              "answer": 0.9104767985081296,
+              "unit": "V",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Solve 2.40 * V_ov^2 + V_ov - 2.900 = 0.",
+              "solution": "V_ov = 0.9105 V.",
+              "lesson_ids": [
+                "analog-electronics-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-5:mos-triode-id",
+      "type": "numeric",
+      "prompt": "An NMOS device (k_n = 3.00 mA/V^2, V_th = 0.70 V) operates in the triode region at V_GS = 2.20 V and V_DS = 0.400 V. Calculate the drain current I_D. Enter the value and unit (mA).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.56,
+        "unit": "mA",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "Use I_D = k_n * [(V_GS - V_th)*V_DS - 0.5*V_DS^2].",
+        "solution": "I_D = 3.00 * (1.50*0.400 - 0.080) = 1.5600 mA.",
+        "lesson_ids": [
+          "analog-electronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-5:mos-qpoint-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate channel-length modulation and body effect for synthetic NMOS devices: Device A has k_n = 2.00 mA/V^2, V_ov = 1.00 V, lambda = 0.050 V^-1, V_DS = 4.00 V; Device B has V_th0 = 0.70 V, gamma = 0.45 V^(1/2), 2*phi_f = 0.60 V, and V_SB = 1.50 V.",
+      "points": 3,
+      "objective_ids": [
+        "analog-electronics-5-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "id_sat",
+          "type": "numeric",
+          "prompt": "Device A saturation drain current I_D in mA (enter value and unit mA).",
+          "unit": "mA",
+          "points": 1
+        },
+        {
+          "id": "vth_body",
+          "type": "numeric",
+          "prompt": "Device B body-shifted threshold voltage V_th in V (enter value and unit V).",
+          "unit": "V",
+          "points": 1
+        },
+        {
+          "id": "diode_conn",
+          "type": "single_choice",
+          "prompt": "Why is a diode-connected enhancement NMOS (drain tied to gate, V_th > 0) always saturated whenever I_D > 0?",
+          "options": [
+            "Because V_DS = V_GS > V_GS - V_th holds automatically for V_th > 0.",
+            "Because gate current forces channel pinch-off at the source.",
+            "Because lambda forces triode conduction above V_th."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "id_sat",
+            "type": "numeric",
+            "answer": 1.2,
+            "unit": "mA",
+            "tolerance": 0.005,
+            "unit_required": true,
+            "significant_figures": null,
+            "dimensions": {
+              "current": 1
+            }
+          },
+          {
+            "id": "vth_body",
+            "type": "numeric",
+            "answer": 1.0035434524198572,
+            "unit": "V",
+            "tolerance": 0.005,
+            "unit_required": true,
+            "significant_figures": null,
+            "dimensions": {
+              "length": 2,
+              "mass": 1,
+              "time": -3,
+              "current": -1
+            }
+          },
+          {
+            "id": "diode_conn",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 0.5*k_n*V_ov^2*(1 + lambda*V_DS) and V_th0 + gamma*(sqrt(2*phi_f+V_SB) - sqrt(2*phi_f)).",
+        "solution": "I_D = 1.2000 mA, V_th = 1.0035 V, and V_DS = V_GS > V_ov guarantees saturation.",
+        "lesson_ids": [
+          "analog-electronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-5:mos-physics-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding MOSFET operating regimes and biasing.",
+      "options": [
+        "Channel pinch-off at the drain boundary occurs when V_DS = V_GS - V_th = V_ov.",
+        "Channel-length modulation parameter lambda decreases as channel length L increases.",
+        "In weak inversion (subthreshold, V_GS < V_th), drain current depends exponentially on V_GS.",
+        "In deep triode (V_DS << V_ov), the MOSFET behaves as an open circuit with infinite resistance."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analog-electronics-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check pinch-off boundary, 1/L scaling of lambda, subthreshold diffusion, and triode R_on.",
+        "solution": "Pinch-off occurs at V_ov, longer L shrinks lambda, and subthreshold current is exponential; in deep triode the channel acts as a voltage-controlled resistor R_on = 1/(k_n*V_ov).",
+        "lesson_ids": [
+          "analog-electronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-5:pinch-off-boundary",
+      "type": "single_choice",
+      "prompt": "An NMOS transistor with V_th = 0.65 V has V_GS = 1.85 V. Above what minimum V_DS does the device enter saturation?",
+      "options": [
+        "1.20 V (= V_GS - V_th)",
+        "1.85 V (= V_GS)",
+        "0.65 V (= V_th)",
+        "2.50 V (= V_GS + V_th)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Saturation requires V_DS >= V_ov = V_GS - V_th.",
+        "solution": "V_ov = 1.85 - 0.65 = 1.20 V.",
+        "lesson_ids": [
+          "analog-electronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-5:velocity-sat",
+      "type": "single_choice",
+      "prompt": "How does carrier velocity saturation modify the drain current of a short-channel MOSFET at large overdrive V_ov?",
+      "options": [
+        "I_D transitions from quadratic V_ov^2 scaling toward linear V_ov scaling.",
+        "I_D increases cubically with V_ov^3.",
+        "V_th drops to zero volts.",
+        "Gate current equals drain current."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Drift velocity caps at v_sat instead of mu * E.",
+        "solution": "Velocity saturation caps carrier speed at v_sat, turning quadratic V_ov^2 growth into linear V_ov scaling.",
+        "lesson_ids": [
+          "analog-electronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-6:cascode-rout",
+      "type": "numeric",
+      "prompt": "An NMOS telescopic cascode (M_1 driving M_2, g_mb2 = 0) has g_m2 = 2.50 mS, r_o2 = 40.0 k\u03a9, and r_o1 = 30.0 k\u03a9. Compute the exact cascode output resistance R_out_cas in k\u03a9 (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3070.0,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use R_out_cas = r_o2 + r_o1 + g_m2 * r_o2 * r_o1.",
+        "solution": "R_out_cas = 3070.0 k\u03a9.",
+        "lesson_ids": [
+          "analog-electronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "cas-02",
+            "prompt": "If M_1's output resistance improves to r_o1 = 50.0 k\u03a9 while g_m2 = 2.50 mS and r_o2 = 40.0 k\u03a9 remain fixed (g_mb2 = 0), compute the exact cascode output resistance R_out_cas in k\u03a9 (enter bare number).",
+            "solution_spec": {
+              "answer": 5090.0,
+              "unit": "",
+              "tolerance": 1.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute r_o2 + r_o1 + g_m2*r_o2*r_o1.",
+              "solution": "R_out_cas = 5090.0 k\u03a9.",
+              "lesson_ids": [
+                "analog-electronics-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-6:source-follower-av",
+      "type": "numeric",
+      "prompt": "An NMOS source follower (common-drain) with body tied to ground has g_m = 4.00 mS, body transconductance g_mb = 0.80 mS, and parallel source load R_L'' = R_L || R_S || r_o = 2.00 k\u03a9. Compute the midband voltage gain A_v (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.7547169811320755,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply A_v = g_m * R_L'' / [1 + (g_m + g_mb) * R_L''].",
+        "solution": "A_v = 8.00 / 10.60 = 0.7547.",
+        "lesson_ids": [
+          "analog-electronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-6:mos-intrinsic-table",
+      "type": "data_interpretation",
+      "prompt": "A saturated MOSFET operates at I_D = 0.600 mA with overdrive V_ov = 0.240 V and channel-length modulation lambda = 0.040 V^-1.",
+      "points": 3,
+      "objective_ids": [
+        "analog-electronics-6-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "gm_ms",
+          "type": "numeric",
+          "prompt": "Small-signal transconductance g_m = 2*I_D / V_ov in mS (enter bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "a0",
+          "type": "numeric",
+          "prompt": "Intrinsic open-circuit voltage gain A_0 = g_m * r_o = 2 / (lambda * V_ov) (dimensionless, bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "headroom",
+          "type": "single_choice",
+          "prompt": "What minimum output drain voltage (relative to source of M_1) keeps both M_1 and M_2 in saturation in a two-FET NMOS cascode?",
+          "options": [
+            "V_ov1 + V_ov2 (two overdrive drops)",
+            "V_th1 + V_th2",
+            "V_ov1 only"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "gm_ms",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "a0",
+            "type": "numeric",
+            "answer": 208.33333333333334,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "headroom",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute g_m = 2*I_D/V_ov and A_0 = 2/(lambda*V_ov).",
+        "solution": "g_m = 5.00 mS, A_0 = 208.33, and cascode requires V_ov1 + V_ov2.",
+        "lesson_ids": [
+          "analog-electronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-6:mos-amp-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about MOSFET single-stage and cascode amplifiers.",
+      "options": [
+        "In a source follower with source-bulk bias V_SB != 0, body effect g_mb lowers voltage gain below g_m*R_L''/(1 + g_m*R_L'').",
+        "A common-gate stage provides low input impedance ~1/(g_m + g_mb) and non-inverting voltage gain.",
+        "Stacking a cascode transistor increases output impedance from r_o toward g_m*r_o^2 while keeping G_m ~ g_m1.",
+        "Lowering overdrive V_ov at fixed I_D shrinks intrinsic gain g_m * r_o because g_m drops."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analog-electronics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify body effect on CD, CG input impedance, cascode boost, and g_m/I_D = 2/V_ov scaling.",
+        "solution": "Body effect reduces CD gain, CG gives low R_in and non-inverting gain, and cascodes multiply R_out by ~g_m*r_o; lowering V_ov at fixed I_D actually increases g_m and intrinsic gain.",
+        "lesson_ids": [
+          "analog-electronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-6:cg-rin",
+      "type": "single_choice",
+      "prompt": "With r_o approximated as infinite, what small-signal input resistance is seen looking into the source of a common-gate MOSFET stage?",
+      "options": [
+        "1 / (g_m + g_mb)",
+        "g_m * r_o^2",
+        "1 / (g_m * R_D)",
+        "Infinity, because gate DC current is zero"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply a test voltage v_x at the source with gate AC-grounded and bulk grounded.",
+        "solution": "Test current into the source is (g_m + g_mb)*v_x, giving R_in = 1/(g_m + g_mb).",
+        "lesson_ids": [
+          "analog-electronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-6:gm-id-tradeoff",
+      "type": "single_choice",
+      "prompt": "Holding drain bias current I_D constant while doubling MOSFET aspect ratio W/L (staying in square-law saturation):",
+      "options": [
+        "Overdrive V_ov shrinks by sqrt(2) and transconductance g_m increases by sqrt(2).",
+        "Overdrive V_ov doubles and g_m drops by half.",
+        "Both V_ov and g_m remain unchanged because I_D is fixed.",
+        "Output resistance r_o = 1/(lambda*I_D) doubles even at fixed L."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Use I_D = 0.5*k_n*V_ov^2 and g_m = sqrt(2*k_n*I_D).",
+        "solution": "Doubling k_n at fixed I_D raises g_m = sqrt(2*k_n*I_D) by sqrt(2) and lowers V_ov by sqrt(2).",
+        "lesson_ids": [
+          "analog-electronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-7:bjt-mirror-error",
+      "type": "numeric",
+      "prompt": "A simple 1:1 NPN current mirror (Early voltage neglected) has I_ref = 2.00 mA and transistor current gain beta_F = 50. Compute the output collector current I_out. Enter the value and unit (mA).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.923076923076923,
+        "unit": "mA",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "Include both base currents in I_ref = I_out * (1 + 2 / beta_F).",
+        "solution": "I_out = 2.00 / 1.04 = 1.9231 mA.",
+        "lesson_ids": [
+          "analog-electronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "mir-02",
+            "prompt": "If the same 1:1 BJT mirror uses lateral PNP transistors with beta_F = 25 at I_ref = 2.00 mA (Early voltage neglected), compute I_out. Enter the value and unit (mA).",
+            "solution_spec": {
+              "answer": 1.8518518518518516,
+              "unit": "mA",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "current": 1
+              }
+            },
+            "feedback": {
+              "hint": "Use I_out = I_ref / (1 + 2 / beta_F).",
+              "solution": "I_out = 1.8519 mA.",
+              "lesson_ids": [
+                "analog-electronics-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-7:active-load-av",
+      "type": "numeric",
+      "prompt": "An active-loaded NMOS common-source amplifier with a PMOS current-source load is biased at I_D = 0.500 mA with g_m1 = 3.50 mS, lambda_n = 0.040 V^-1, and lambda_p = 0.060 V^-1. Compute the open-circuit voltage gain magnitude |A_v0| (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 70.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute r_on = 1/(lambda_n*I_D), r_op = 1/(lambda_p*I_D), and |A_v0| = g_m1*(r_on || r_op).",
+        "solution": "r_on||r_op = 20.0 k\u03a9, |A_v0| = 70.00.",
+        "lesson_ids": [
+          "analog-electronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-7:mirror-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate two mirror circuits: (1) a 1:3 NMOS mirror with I_ref = 0.500 mA, lambda = 0.050 V^-1, V_GS1 = 1.20 V, V_DS2 = 2.80 V; (2) a BJT Widlar source at V_T = 25.85 mV stepping I_ref = 1.00 mA down to I_out = 20.0 uA.",
+      "points": 3,
+      "objective_ids": [
+        "analog-electronics-7-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "mos_iout",
+          "type": "numeric",
+          "prompt": "Output current I_out of the 1:3 NMOS mirror in mA (enter value and unit mA).",
+          "unit": "mA",
+          "points": 1
+        },
+        {
+          "id": "widlar_r2",
+          "type": "numeric",
+          "prompt": "Required Widlar emitter resistor R_2 in k\u03a9 (enter bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "beta_helper",
+          "type": "single_choice",
+          "prompt": "What fractional base-current error remains when adding an emitter-follower beta-helper transistor to a 1:1 BJT mirror?",
+          "options": [
+            "Approximately 2 / [beta_F * (beta_F + 1)], reducing error by ~beta_F.",
+            "Exactly 2 / beta_F, identical to the simple mirror.",
+            "50% error because the helper steals half the reference current."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mos_iout",
+            "type": "numeric",
+            "answer": 1.6132075471698113,
+            "unit": "mA",
+            "tolerance": 0.005,
+            "unit_required": true,
+            "significant_figures": null,
+            "dimensions": {
+              "current": 1
+            }
+          },
+          {
+            "id": "widlar_r2",
+            "type": "numeric",
+            "answer": 5.056289734515879,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "beta_helper",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply MOS lambda scaling and R_2 = (V_T / I_out) * ln(I_ref / I_out).",
+        "solution": "MOS I_out = 1.6132 mA, Widlar R_2 = 5.056 k\u03a9.",
+        "lesson_ids": [
+          "analog-electronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-7:mirror-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding current mirrors and active loads.",
+      "options": [
+        "In a CMOS mirror, mismatch between V_DS2 and V_DS1 induces output error proportional to lambda*(V_DS2 - V_DS1).",
+        "A cascode current mirror shields M_2's drain near a fixed voltage, boosting output resistance to ~g_m_cas * r_o_cas * r_o2.",
+        "A Widlar current source uses logarithmic emitter degeneration to generate microampere currents with kilohm resistors.",
+        "Replacing a passive resistor load R_D with an active current-mirror load lowers small-signal voltage gain."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analog-electronics-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check MOS lambda error, cascode shielding, Widlar logarithmic scaling, and active-load gain.",
+        "solution": "V_DS mismatch causes lambda error, cascodes boost R_out, and Widlar scales down current logarithmically; active loads dramatically raise voltage gain.",
+        "lesson_ids": [
+          "analog-electronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-7:wide-swing-compliance",
+      "type": "single_choice",
+      "prompt": "What is the minimum output voltage compliance of an optimized wide-swing (low-voltage) NMOS cascode current mirror?",
+      "options": [
+        "2 * V_ov (one overdrive per stacked FET)",
+        "V_th + 2 * V_ov",
+        "2 * V_th + V_ov",
+        "V_DD / 2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Biasing the cascode gate at V_th + 2*V_ov lets the bottom FET sit at V_DS1 = V_ov.",
+        "solution": "Wide-swing biasing reduces minimum output voltage from V_th + 2*V_ov down to 2*V_ov.",
+        "lesson_ids": [
+          "analog-electronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-7:wilson-mirror",
+      "type": "single_choice",
+      "prompt": "How does a three-transistor BJT Wilson current mirror compare to a simple two-transistor BJT mirror?",
+      "options": [
+        "It simultaneously reduces base-current mismatch to O(1/beta_F^2) and boosts output resistance by ~beta_F/2 via negative series-shunt feedback.",
+        "It doubles the base-current error to 4/beta_F while halving output resistance.",
+        "It requires only one PN junction drop across the output branch.",
+        "It eliminates the need for any reference current branch."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the negative feedback loop formed by Q_3 in a Wilson mirror.",
+        "solution": "Wilson feedback cuts beta error to O(1/beta_F^2) and raises R_out to ~beta_F * r_o2 / 2.",
+        "lesson_ids": [
+          "analog-electronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-8:diff-cmrr-db",
+      "type": "numeric",
+      "prompt": "A matched NMOS differential pair with resistive loads R_D = 4.00 k\u03a9 has g_m = 2.50 mS per transistor (r_o -> infinity) and tail source resistance R_SS = 80.0 k\u03a9. Compute the single-ended common-mode rejection ratio CMRR in dB (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 46.042287539124025,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute |A_dm_se| = 0.5*g_m*R_D, |A_cm| = R_D / (1/g_m + 2*R_SS), and 20*log10(|A_dm_se / A_cm|).",
+        "solution": "CMRR = 46.04 dB.",
+        "lesson_ids": [
+          "analog-electronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "cmrr-02",
+            "prompt": "If the tail source resistance increases to R_SS = 200.0 k\u03a9 (with g_m = 2.50 mS, R_D = 4.00 k\u03a9), compute the single-ended CMRR in dB (enter bare number).",
+            "solution_spec": {
+              "answer": 53.98808163630675,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute |A_cm| with R_SS = 200 k\u03a9.",
+              "solution": "CMRR = 53.99 dB.",
+              "lesson_ids": [
+                "analog-electronics-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-8:bjt-tanh-steering",
+      "type": "numeric",
+      "prompt": "A BJT differential pair (V_T = 25.85 mV, negligible base current) has tail current I_SS = 1.20 mA and differential input v_id = 20.0 mV. Calculate the differential collector current I_C1 - I_C2. Enter the value and unit (mA).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.44236685342510157,
+        "unit": "mA",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate I_SS * tanh(v_id / (2 * V_T)).",
+        "solution": "I_C1 - I_C2 = 0.4424 mA.",
+        "lesson_ids": [
+          "analog-electronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-8:diff-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze a differential pair with g_m = 2.00 mS, R_D = 6.00 k\u03a9, r_o = 30.0 k\u03a9, overdrive V_ov = 300 mV, threshold mismatch delta_V_th = 1.50 mV, and drain-resistor mismatch delta_R_D / R_D = 2.0%.",
+      "points": 3,
+      "objective_ids": [
+        "analog-electronics-8-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "adm_diff",
+          "type": "numeric",
+          "prompt": "Differential-output voltage gain magnitude |A_dm| = g_m * (R_D || r_o) (bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "vos_mv",
+          "type": "numeric",
+          "prompt": "Worst-case input-referred DC offset voltage |V_OS| in mV (enter value and unit mV).",
+          "unit": "mV",
+          "points": 1
+        },
+        {
+          "id": "tail_sym",
+          "type": "single_choice",
+          "prompt": "Why does the tail node act as a virtual AC ground under pure differential excitation?",
+          "options": [
+            "One device increases current by delta_i while the matched partner decreases by delta_i, summing to zero tail AC current.",
+            "The tail current source acts as a short circuit to V_DD at all frequencies.",
+            "Common-mode gain equals differential gain at the tail."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "adm_diff",
+            "type": "numeric",
+            "answer": 10.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "vos_mv",
+            "type": "numeric",
+            "answer": 4.5,
+            "unit": "mV",
+            "tolerance": 0.05,
+            "unit_required": true,
+            "significant_figures": null,
+            "dimensions": {
+              "length": 2,
+              "mass": 1,
+              "time": -3,
+              "current": -1
+            }
+          },
+          {
+            "id": "tail_sym",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use R_D || r_o = 5.00 k\u03a9 and |V_OS| = delta_V_th + (V_ov/2)*(delta_R_D/R_D).",
+        "solution": "|A_dm| = 10.00, |V_OS| = 4.50 mV.",
+        "lesson_ids": [
+          "analog-electronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-8:diff-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about differential pairs, CMRR, and offset voltage.",
+      "options": [
+        "In a matched differential output (v_o1 - v_o2), ideal common-mode rejection fails once R_D or g_m mismatch converts v_ic into differential error.",
+        "Replacing resistive loads with a current-mirror active load converts differential signal current into a single-ended output with gain g_m*(r_on || r_op).",
+        "In a CMOS differential pair, V_OS from fractional load mismatch scales directly with V_ov / 2.",
+        "Increasing tail resistance R_SS increases common-mode gain |A_cm|."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analog-electronics-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check mismatch conversion, active-load diff-to-single conversion, V_ov/2 offset scaling, and R_SS role.",
+        "solution": "Mismatch breaks differential CMRR, active mirrors preserve full g_m*r_o gain, and CMOS offset scales with V_ov/2; larger R_SS suppresses |A_cm|.",
+        "lesson_ids": [
+          "analog-electronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-8:mos-steering-limit",
+      "type": "single_choice",
+      "prompt": "In a square-law MOSFET differential pair with balanced quiescent overdrive V_ov0 = sqrt(I_SS / k_n), at what differential input |v_id| does one transistor shut off completely?",
+      "options": [
+        "sqrt(2) * V_ov0",
+        "V_ov0 / 2",
+        "4 * V_T",
+        "2 * V_ov0^2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "At complete steering, the conducting FET carries I_SS = 0.5*k_n*V_GS_on^2 while the other sits at V_th.",
+        "solution": "Full steering occurs at sqrt(2)*V_ov0.",
+        "lesson_ids": [
+          "analog-electronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-8:bjt-vs-mos-vos",
+      "type": "single_choice",
+      "prompt": "For equal fractional load mismatch delta_R/R = 1%, why does a BJT differential pair typically suffer much smaller input offset V_OS than a MOSFET pair biased at V_ov = 250 mV?",
+      "options": [
+        "Because BJT offset scales with V_T ~ 25.85 mV whereas MOSFET offset scales with V_ov/2 = 125 mV.",
+        "Because BJTs have zero base current.",
+        "Because MOSFET threshold voltage V_th never varies across a die.",
+        "Because BJT transconductance is independent of collector current."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare V_T vs. V_ov/2 in V_OS.",
+        "solution": "BJT g_m/I_C = 1/V_T is ~5x larger than MOSFET g_m/I_D = 2/V_ov, making BJT V_OS proportionally smaller.",
+        "lesson_ids": [
+          "analog-electronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-9:octc-f3db",
+      "type": "numeric",
+      "prompt": "A common-source NMOS amplifier (r_o -> infinity) has g_m = 5.00 mS, R_sig = 1.50 k\u03a9, R_D = 4.00 k\u03a9, C_gs = 2.50 pF, C_gd = 0.50 pF, and C_L = 3.00 pF. Compute the OCTC-estimated -3 dB bandwidth f_-3dB in MHz (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 4.750893823638666,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum tau_OCTC = R_sig*(C_gs + C_gd*(1 + g_m*R_D)) + R_D*(C_gd + C_L), then f_-3dB = 1/(2*pi*tau_OCTC).",
+        "solution": "tau_OCTC = 33.50 ns, f_-3dB = 4.751 MHz.",
+        "lesson_ids": [
+          "analog-electronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "octc-02",
+            "prompt": "If C_gd increases to 1.20 pF in the same CS stage (g_m = 5.00 mS, R_sig = 1.50 k\u03a9, R_D = 4.00 k\u03a9, C_gs = 2.50 pF, C_L = 3.00 pF), compute the new OCTC -3 dB bandwidth in MHz (enter bare number).",
+            "solution_spec": {
+              "answer": 2.7275911412492775,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute tau_OCTC with C_gd = 1.20 pF.",
+              "solution": "f_-3dB = 2.728 MHz.",
+              "lesson_ids": [
+                "analog-electronics-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-9:bjt-ft",
+      "type": "numeric",
+      "prompt": "A forward-active BJT biased at g_m = 40.0 mS has C_pi = 12.0 pF and C_mu = 2.00 pF. Calculate its unity-current-gain transition frequency f_T in MHz (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 454.72840883398663,
+        "unit": "",
+        "tolerance": 2.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use f_T = g_m / [2*pi*(C_pi + C_mu)].",
+        "solution": "f_T = 454.73 MHz.",
+        "lesson_ids": [
+          "analog-electronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-9:miller-table",
+      "type": "data_interpretation",
+      "prompt": "For a common-source stage with g_m = 5.00 mS, R_D = 4.00 k\u03a9, and C_gd = 0.50 pF:",
+      "points": 3,
+      "objective_ids": [
+        "analog-electronics-9-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "cm_pf",
+          "type": "numeric",
+          "prompt": "Miller-multiplied input capacitance C_M = C_gd*(1 + g_m*R_D) in pF (enter bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fz_ghz",
+          "type": "numeric",
+          "prompt": "Right-half-plane feedthrough zero frequency f_z = g_m / (2*pi*C_gd) in GHz (enter bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cascode_bw",
+          "type": "single_choice",
+          "prompt": "Why does inserting a cascode device M_2 above M_1 sharply improve high-frequency bandwidth?",
+          "options": [
+            "M_2 clamps M_1's drain load to ~1/g_m2, keeping stage-1 gain near -1 and eliminating Miller boost on C_gd1.",
+            "M_2 cancels C_gs1 completely using negative inductance.",
+            "M_2 forces C_gd1 into the triode region."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cm_pf",
+            "type": "numeric",
+            "answer": 10.5,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fz_ghz",
+            "type": "numeric",
+            "answer": 1.5915494309189535,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cascode_bw",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute C_gd*(1 + g_m*R_D) and g_m/(2*pi*C_gd).",
+        "solution": "C_M = 10.50 pF, f_z = 1.592 GHz.",
+        "lesson_ids": [
+          "analog-electronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-9:hf-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding transistor high-frequency dynamics and OCTC analysis.",
+      "options": [
+        "For any non-inductive RC network, sum(R_i0 * C_i) equals the exact sum of inverse pole frequencies sum(1/omega_pk).",
+        "Capacitor C_gd introduces a right-half-plane zero at +g_m / C_gd because signal feeds forward directly to the drain.",
+        "Miller input approximation C_M = C_f*(1 - A_v0) captures input loading accurately but neglects the output-side feedthrough pole/zero.",
+        "Transition frequency f_T represents the frequency where open-circuit voltage gain drops to unity."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analog-electronics-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall OCTC b_1 exactness, RHP zero origin, Miller approximation limits, and f_T definition.",
+        "solution": "OCTC equals sum(1/omega_pk), C_gd creates an RHP zero, and Miller drops forward feedthrough; f_T is unity short-circuit current gain.",
+        "lesson_ids": [
+          "analog-electronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-9:octc-b1",
+      "type": "single_choice",
+      "prompt": "When is the open-circuit time constant estimate omega_-3dB ~ 1 / sum(R_i0 * C_i) closest to the exact -3 dB frequency?",
+      "options": [
+        "When one pole is widely separated and dominant (omega_p1 << omega_p2) and zeros sit far above omega_p1.",
+        "When two complex-conjugate poles have high quality factor Q >> 1.",
+        "When a right-half-plane zero sits below the dominant pole.",
+        "Only when every capacitor has identical time constant R_i0*C_i."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider 1/omega_p1 + 1/omega_p2 + ... when omega_p1 dominates.",
+        "solution": "When one dominant pole governs roll-off without nearby zeros, 1/sum(R_i0*C_i) tightly bounds omega_-3dB.",
+        "lesson_ids": [
+          "analog-electronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-9:cl-effect",
+      "type": "single_choice",
+      "prompt": "In the exact open-circuit time-constant formula tau_OCTC = R_sig*(C_gs + C_gd*(1 + g_m*R_D)) + R_D*(C_gd + C_L), increasing output load C_L:",
+      "options": [
+        "Increases only the output-node time constant R_D * C_L without changing Miller input resistance R_gd0.",
+        "Multiplies C_L by (1 + g_m * R_D) at the input node.",
+        "Increases transition frequency f_T.",
+        "Eliminates the RHP zero at g_m / C_gd."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect R_L0 seen by C_L with C_gs and C_gd open-circuited.",
+        "solution": "With C_gd open, C_L sees only R_D, so C_L is not Miller-multiplied.",
+        "lesson_ids": [
+          "analog-electronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-10:class-b-eff",
+      "type": "numeric",
+      "prompt": "An ideal complementary Class B output stage operates from +/-15.0 V rails driving a resistive load at sinusoidal peak V_p = 12.0 V. Compute the conversion efficiency eta in percent (enter value and unit %).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 62.83185307179587,
+        "unit": "%",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate eta = (pi / 4) * (V_p / V_CC) * 100%.",
+        "solution": "eta = 62.83%.",
+        "lesson_ids": [
+          "analog-electronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "eff-02",
+            "prompt": "At reduced sinusoidal peak V_p = 9.00 V on the same +/-15.0 V Class B stage, compute the conversion efficiency eta in percent (enter value and unit %).",
+            "solution_spec": {
+              "answer": 47.1238898038469,
+              "unit": "%",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use eta = (pi/4)*(V_p/V_CC)*100%.",
+              "solution": "eta = 47.12%.",
+              "lesson_ids": [
+                "analog-electronics-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-10:class-b-tj",
+      "type": "numeric",
+      "prompt": "Each output transistor in a +/-15.0 V Class B stage driving R_L = 8.00 \u03a9 has junction-to-ambient thermal resistance theta_JA = 15.0 K/W at ambient T_A = 25.0 degC. Using worst-case per-transistor dissipation P_D_max = V_CC^2 / (pi^2 * R_L), compute the maximum junction temperature T_J in degC (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 67.74487434911126,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute P_D_max = 15^2 / (pi^2 * 8.00) and T_J = T_A + P_D_max * theta_JA.",
+        "solution": "P_D_max = 2.850 W, T_J = 67.74 degC.",
+        "lesson_ids": [
+          "analog-electronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-10:output-table",
+      "type": "data_interpretation",
+      "prompt": "A two-stage amplifier cascades Stage 1 (A_v10 = -40.0, R_o1 = 10.0 k\u03a9) into an output buffer (R_i2 = 40.0 k\u03a9, A_v20 = 1.00, R_o2 = 20.0 \u03a9) driving R_L = 80.0 \u03a9; separately, a +/-15.0 V Class B stage drives R_L = 8.00 \u03a9.",
+      "points": 3,
+      "objective_ids": [
+        "analog-electronics-10-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "av_tot",
+          "type": "numeric",
+          "prompt": "Overall loaded midband voltage gain A_v_tot (signed bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pd_max",
+          "type": "numeric",
+          "prompt": "Worst-case per-transistor Class B dissipation P_D_max in W (enter value and unit W).",
+          "unit": "W",
+          "points": 1
+        },
+        {
+          "id": "class_ab",
+          "type": "single_choice",
+          "prompt": "How does Class AB biasing suppress Class B crossover distortion?",
+          "options": [
+            "A small quiescent bias (via V_BE-multiplier or diode pair) keeps both output devices conducting near zero crossing.",
+            "It increases supply rails above V_CC at every zero crossing.",
+            "It disconnects the load resistor whenever |v_out| < 0.7 V."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "av_tot",
+            "type": "numeric",
+            "answer": -25.6,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pd_max",
+            "type": "numeric",
+            "answer": 2.84965828994075,
+            "unit": "W",
+            "tolerance": 0.02,
+            "unit_required": true,
+            "significant_figures": null,
+            "dimensions": {
+              "length": 2,
+              "mass": 1,
+              "time": -3
+            }
+          },
+          {
+            "id": "class_ab",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Multiply A_v10 * [R_i2/(R_o1+R_i2)] * A_v20 * [R_L/(R_o2+R_L)], and use V_CC^2/(pi^2 * R_L).",
+        "solution": "A_v_tot = -25.60, P_D_max = 2.850 W.",
+        "lesson_ids": [
+          "analog-electronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-10:output-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about multistage coupling, output stages, and thermal limits.",
+      "options": [
+        "Interstage voltage division R_i2 / (R_o1 + R_i2) degrades overall gain if a high-R_o gain stage directly drives a low-R_L load.",
+        "An ideal resistively or current-source biased Class A follower has maximum sinusoidal efficiency of 25%.",
+        "Class B peak power dissipation per transistor occurs at V_p = 2 * V_CC / pi rather than at full rail swing V_p = V_CC.",
+        "Series thermal resistance theta_JA adds in parallel as 1/theta_JA = 1/theta_JC + 1/theta_SA."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analog-electronics-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check interstage loading, Class A 25% ceiling, Class B peak dissipation point, and series thermal path.",
+        "solution": "Loading divides gain, Class A peaks at 25%, and Class B dissipation peaks at 2*V_CC/pi; thermal resistances along one heat-flow path add in series.",
+        "lesson_ids": [
+          "analog-electronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-10:class-a-eff",
+      "type": "single_choice",
+      "prompt": "What is the theoretical maximum sinusoidal efficiency of a Class A emitter-follower output stage biased with a constant current sink between +/-V_CC rails?",
+      "options": [
+        "25%",
+        "50%",
+        "78.5%",
+        "100%"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "At V_p = V_CC, I_Q = V_CC/R_L, P_L = V_CC^2/(2R_L), and P_S = 2*V_CC^2/R_L.",
+        "solution": "P_L / P_S = (1/2) / 2 = 25%.",
+        "lesson_ids": [
+          "analog-electronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-10:class-b-peak-vp",
+      "type": "single_choice",
+      "prompt": "Why does maximum transistor heating in a Class B push-pull stage occur at V_p = (2/pi)*V_CC (~64% of rail) rather than at full output swing V_p = V_CC?",
+      "options": [
+        "Because dissipation P_D = P_S - P_L is a quadratic function of V_p (linear P_S minus quadratic P_L) peaking inside the interval.",
+        "Because load resistance R_L increases at full swing.",
+        "Because Class B turns into Class A above V_CC/2.",
+        "Because collector current vanishes at V_p = V_CC."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Differentiate P_D(V_p) = 2*V_CC*V_p/(pi*R_L) - V_p^2/(2*R_L) with respect to V_p.",
+        "solution": "Setting dP_D/dV_p = 0 gives V_p = 2*V_CC/pi.",
+        "lesson_ids": [
+          "analog-electronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-11:two-pole-pm",
+      "type": "numeric",
+      "prompt": "A two-pole feedback loop (f_p1 << f_u) has unity loop-gain crossover f_u = 1.20 MHz and non-dominant pole f_p2 = 2.40 MHz (RHP zero cancelled). Compute the phase margin PM in degrees (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 63.43494882292201,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use PM = 90 - arctan(f_u / f_p2) in degrees.",
+        "solution": "PM = 63.43 deg.",
+        "lesson_ids": [
+          "analog-electronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "pm-02",
+            "prompt": "If dominant-pole compensation lowers crossover to f_u = 0.800 MHz while f_p2 = 2.40 MHz stays unchanged, compute the new phase margin PM in degrees (enter bare number).",
+            "solution_spec": {
+              "answer": 71.56505117707799,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use PM = 90 - arctan(f_u / f_p2).",
+              "solution": "PM = 71.57 deg.",
+              "lesson_ids": [
+                "analog-electronics-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-11:blackman-zport",
+      "type": "numeric",
+      "prompt": "In a feedback amplifier, a port has zero-loop impedance Z_0 = 2.00 k\u03a9 (2000 \u03a9). Shorting the port disables feedback (T_SC = 0), while opening the port yields loop transmission T_OC = 99.0. Using Blackman's theorem, compute closed-loop port impedance Z_port. Enter the value and unit (\u03a9).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 20.0,
+        "unit": "\u03a9",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "Apply Z_port = Z_0 * (1 + T_SC) / (1 + T_OC).",
+        "solution": "Z_port = 20.0 \u03a9.",
+        "lesson_ids": [
+          "analog-electronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-11:feedback-table",
+      "type": "data_interpretation",
+      "prompt": "A Miller-compensated feedback amplifier has open-loop DC gain a_0 = 2000, feedback factor f = 0.050, input transconductance g_m1 = 1.20 mS, and loop crossover f_u = 1.20 MHz.",
+      "points": 3,
+      "objective_ids": [
+        "analog-electronics-11-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "acl",
+          "type": "numeric",
+          "prompt": "Exact closed-loop DC gain A_CL = a_0 / (1 + a_0 * f) (enter bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cc_pf",
+          "type": "numeric",
+          "prompt": "Required Miller compensation capacitance C_c = f * g_m1 / (2*pi*f_u) in pF (enter bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fb_topo",
+          "type": "single_choice",
+          "prompt": "How does shunt-shunt (transresistance) negative feedback modify input and output port resistances?",
+          "options": [
+            "Shunt mixing divides R_in by (1 + T) and shunt sampling divides R_out by (1 + T).",
+            "Both R_in and R_out increase by (1 + T).",
+            "R_in increases by (1 + T) while R_out decreases by (1 + T)."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "acl",
+            "type": "numeric",
+            "answer": 19.801980198019802,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cc_pf",
+            "type": "numeric",
+            "answer": 7.957747154594766,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fb_topo",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute a_0/(1 + a_0*f) and f*g_m1/(2*pi*f_u).",
+        "solution": "A_CL = 19.802, C_c = 7.96 pF.",
+        "lesson_ids": [
+          "analog-electronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-11:feedback-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about feedback topologies, Blackman's theorem, and loop stability.",
+      "options": [
+        "Series input mixing multiplies port input resistance by (1 + T(0)), whereas shunt input mixing divides it by (1 + T(0)).",
+        "Negative feedback divides midband gain sensitivity to open-loop variation da/a by (1 + T(0)).",
+        "Pole splitting via Miller capacitor C_c pushes the dominant pole lower in frequency while pushing the non-dominant output pole higher.",
+        "A phase margin of 0 degrees guarantees critical damping with zero overshoot."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analog-electronics-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify port impedance scaling, sensitivity reduction, Miller pole splitting, and PM = 0 instability.",
+        "solution": "Series raises impedance, feedback cuts sensitivity by (1+T), and Miller splits poles; PM = 0 degrees corresponds to oscillation.",
+        "lesson_ids": [
+          "analog-electronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-11:pm60-ratio",
+      "type": "single_choice",
+      "prompt": "For a two-pole minimum-phase loop with f_p1 << f_u and cancelled RHP zero, what minimum pole separation f_p2 / f_u achieves a phase margin of at least 60 degrees?",
+      "options": [
+        "sqrt(3) (~1.732)",
+        "0.50",
+        "1.00",
+        "10.0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve 90 - arctan(f_u / f_p2) = 60 deg.",
+        "solution": "f_p2 / f_u = cot(30 deg) = sqrt(3) ~ 1.732.",
+        "lesson_ids": [
+          "analog-electronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-11:pole-splitting",
+      "type": "single_choice",
+      "prompt": "What is the primary role of a series nulling resistor R_z = 1 / g_m2 placed in series with Miller compensation capacitor C_c?",
+      "options": [
+        "Eliminates the destabilizing right-half-plane zero caused by forward feedthrough through C_c.",
+        "Doubles the DC open-loop gain a_0.",
+        "Eliminates input offset voltage V_OS.",
+        "Converts series-shunt feedback into shunt-series feedback."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Remember the RHP zero at s = +g_m2 / C_c when R_z = 0.",
+        "solution": "R_z = 1/g_m2 shifts the feedthrough zero from +g_m2/C_c to infinity.",
+        "lesson_ids": [
+          "analog-electronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-12:full-power-bw",
+      "type": "numeric",
+      "prompt": "An operational amplifier with slew rate SR = 5.00 V/us drives a sinusoidal output of peak amplitude V_p = 4.00 V. Compute the distortion-free full-power bandwidth f_FP. Enter the value and unit (kHz).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 198.94367886486918,
+        "unit": "kHz",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Use f_FP = SR / (2 * pi * V_p) with SR = 5.00 x 10^6 V/s.",
+        "solution": "f_FP = 198.94 kHz.",
+        "lesson_ids": [
+          "analog-electronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "fpbw-02",
+            "prompt": "If the output amplitude drops to V_p = 2.00 V on the same SR = 5.00 V/us op-amp, compute the new full-power bandwidth f_FP. Enter the value and unit (kHz).",
+            "solution_spec": {
+              "answer": 397.88735772973837,
+              "unit": "kHz",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Use f_FP = SR / (2*pi*V_p).",
+              "solution": "f_FP = 397.89 kHz.",
+              "lesson_ids": [
+                "analog-electronics-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-12:opamp-noise-rms",
+      "type": "numeric",
+      "prompt": "A single-pole non-inverting amplifier has noise gain G_n = 10.0, closed-loop bandwidth f_CL = 500.0 kHz, input white voltage noise e_nw = 6.00 nV/sqrt(Hz), and parallel feedback resistance R_p = R_1 || R_f = 1.80 k\u03a9 at T = 300 K (k_B = 1.380649 x 10^-23 J/K, neglect i_n and 1/f noise). Compute total output RMS noise v_n_out_rms in uV (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 71.90027285238425,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum PSD e_nw^2 + 4*k_B*T*R_p, multiply by (pi/2)*f_CL, take sqrt, and scale by G_n.",
+        "solution": "v_n_out_rms = 71.90 uV.",
+        "lesson_ids": [
+          "analog-electronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-12:opamp-nonideal-table",
+      "type": "data_interpretation",
+      "prompt": "An op-amp with GBW = 8.00 MHz, |V_OS| = 0.50 mV, and input offset current I_OS = 20.0 nA is configured with noise gain G_n = 16.0 and parallel feedback resistance R_p = R_1 || R_f = 5.00 k\u03a9 (bias-compensated with R_c = R_p at the non-inverting terminal).",
+      "points": 3,
+      "objective_ids": [
+        "analog-electronics-12-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "fcl_khz",
+          "type": "numeric",
+          "prompt": "Closed-loop -3 dB bandwidth f_CL = GBW / G_n in kHz (enter value and unit kHz).",
+          "unit": "kHz",
+          "points": 1
+        },
+        {
+          "id": "vo_err_mv",
+          "type": "numeric",
+          "prompt": "Worst-case DC output error G_n*(|V_OS| + I_OS*R_p) in mV (enter value and unit mV).",
+          "unit": "mV",
+          "points": 1
+        },
+        {
+          "id": "bias_comp",
+          "type": "single_choice",
+          "prompt": "Why does inserting R_c = R_1 || R_f at the non-inverting input reduce DC output error?",
+          "options": [
+            "It creates an equal common-mode bias drop I_B*R_p on the + input, leaving only the much smaller difference I_OS*R_p.",
+            "It shorts both op-amp inputs together at DC.",
+            "It increases open-loop GBW by cancelling C_c."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "fcl_khz",
+            "type": "numeric",
+            "answer": 500.0,
+            "unit": "kHz",
+            "tolerance": 1.0,
+            "unit_required": true,
+            "significant_figures": null,
+            "dimensions": {
+              "time": -1
+            }
+          },
+          {
+            "id": "vo_err_mv",
+            "type": "numeric",
+            "answer": 9.6,
+            "unit": "mV",
+            "tolerance": 0.05,
+            "unit_required": true,
+            "significant_figures": null,
+            "dimensions": {
+              "length": 2,
+              "mass": 1,
+              "time": -3,
+              "current": -1
+            }
+          },
+          {
+            "id": "bias_comp",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate GBW / G_n and G_n*(|V_OS| + I_OS*R_p).",
+        "solution": "f_CL = 500.0 kHz, |V_O_err| = 9.60 mV.",
+        "lesson_ids": [
+          "analog-electronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-12:opamp-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding op-amp GBW, slewing, offset, and noise.",
+      "options": [
+        "For a single-pole internally compensated op-amp, closed-loop bandwidth shrinks inversely with noise gain G_n = 1 + R_f/R_1.",
+        "Brickwall equivalent noise bandwidth of a first-order low-pass filter equals (pi / 2) * f_-3dB ~ 1.571 * f_-3dB.",
+        "Flicker (1/f) noise power spectral density scales inversely with frequency and is integrated logarithmically as ln(f_c / f_L).",
+        "Thermal Johnson-Nyquist noise voltage PSD 4*k_B*T*R is independent of resistance R."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analog-electronics-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check GBW conservation, (pi/2)*f_c integral, 1/f log integral, and 4*k_B*T*R.",
+        "solution": "Bandwidth scales as GBW/G_n, white noise BW is (pi/2)*f_c, and 1/f noise integrates logarithmically; resistor thermal PSD scales linearly with R.",
+        "lesson_ids": [
+          "analog-electronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-12:noise-bw-factor",
+      "type": "single_choice",
+      "prompt": "Integrating |1 / (1 + j*f/f_c)|^2 from f = 0 to infinity yields what equivalent brickwall noise bandwidth Delta_f_n?",
+      "options": [
+        "(pi / 2) * f_c (~1.571 * f_c)",
+        "f_c exactly",
+        "2 * f_c",
+        "f_c / sqrt(2)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate integral_0^inf df / (1 + (f/f_c)^2).",
+        "solution": "arctan(infinity) = pi/2, giving Delta_f_n = (pi/2)*f_c.",
+        "lesson_ids": [
+          "analog-electronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-12:slew-vs-gbw",
+      "type": "single_choice",
+      "prompt": "What happens when a non-inverting op-amp stage (f_CL = 1.0 MHz, f_FP = 250 kHz at V_p = 3.0 V) receives a 500 kHz input producing V_p = 3.0 V at the output?",
+      "options": [
+        "The output slews into a triangle-like distorted waveform because 2*pi*f*V_p exceeds SR.",
+        "The output remains a pure undistorted sinusoid because f < f_CL.",
+        "Closed-loop gain doubles automatically.",
+        "Input bias current drops to zero."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare 2*pi*f*V_p against SR = 2*pi*f_FP*V_p.",
+        "solution": "Because 500 kHz > f_FP = 250 kHz at 3.0 V peak, tail-current saturation forces nonlinear slewing.",
+        "lesson_ids": [
+          "analog-electronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-13:ae02-f3db",
+      "type": "numeric",
+      "prompt": "Using record AE02 in labs/amplifier-trace-sweep.csv, recompute the predicted OCTC -3 dB bandwidth f_-3dB_pred. Enter the value and unit (kHz).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1979.5390931827776,
+        "unit": "kHz",
+        "tolerance": 2.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate g_m = k'*V_ov, |A_v| = g_m*R_D, tau_OCTC = R_sig*(C_gs + C_gd*(1+|A_v|)) + R_D*(C_gd + C_L), and 1/(2*pi*tau_OCTC).",
+        "solution": "AE02 f_-3dB = 1979.539 kHz.",
+        "lesson_ids": [
+          "analog-electronics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ae06-f3db",
+            "prompt": "Using record AE06 in labs/amplifier-trace-sweep.csv, recompute the predicted OCTC -3 dB bandwidth f_-3dB_pred. Enter the value and unit (kHz).",
+            "solution_spec": {
+              "answer": 1093.848406129865,
+              "unit": "kHz",
+              "tolerance": 2.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Apply the OCTC formula to AE06 parameters.",
+              "solution": "AE06 f_-3dB = 1093.848 kHz.",
+              "lesson_ids": [
+                "analog-electronics-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-13:ae03-vn-out",
+      "type": "numeric",
+      "prompt": "Using record AE03 in labs/amplifier-trace-sweep.csv, recompute the predicted output RMS noise v_n_out_rms in mV (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.4522245484861709,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute |A_v| = g_m*R_D, f_-3dB_pred, and |A_v| * e_n_in * sqrt((pi/2)*f_-3dB_pred).",
+        "solution": "AE03 v_n_out = 0.4522 mV.",
+        "lesson_ids": [
+          "analog-electronics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile records AE04, AE06, and AE01 in labs/amplifier-trace-sweep.csv against the analytic CS OCTC and noise equations.",
+      "points": 4,
+      "objective_ids": [
+        "analog-electronics-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "ae04_f3db_pred",
+          "type": "numeric",
+          "prompt": "Predicted single-pole OCTC bandwidth f_-3dB_pred for AE04 in kHz (enter value and unit kHz).",
+          "unit": "kHz",
+          "points": 1
+        },
+        {
+          "id": "ae06_gm",
+          "type": "numeric",
+          "prompt": "Predicted small-signal transconductance g_m = k'*V_ov for AE06 in mS (enter bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ae01_vn_out",
+          "type": "numeric",
+          "prompt": "Predicted output RMS noise v_n_out_rms for AE01 in mV (enter bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ae04_diag",
+          "type": "single_choice",
+          "prompt": "What does comparing AE04's predicted OCTC bandwidth against measured_f3db_khz = 823.215 kHz reveal?",
+          "options": [
+            "Measured bandwidth is 0.45x the OCTC prediction, flagging an unmodeled parasitic pole (miller-bandwidth-mismatch).",
+            "Measured bandwidth exactly matches OCTC within 0.1%.",
+            "AE04's noise channel is blank and unrecorded."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ae04_f3db_pred",
+            "type": "numeric",
+            "answer": 1829.3671619758084,
+            "unit": "kHz",
+            "tolerance": 2.0,
+            "unit_required": true,
+            "significant_figures": null,
+            "dimensions": {
+              "time": -1
+            }
+          },
+          {
+            "id": "ae06_gm",
+            "type": "numeric",
+            "answer": 0.8,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ae01_vn_out",
+            "type": "numeric",
+            "answer": 0.27277236279499056,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ae04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Recompute AE04 OCTC, AE06 g_m, and AE01 output noise directly from CSV inputs.",
+        "solution": "AE04 pred = 1829.367 kHz, AE06 g_m = 0.800 mS, AE01 noise = 0.2728 mV.",
+        "lesson_ids": [
+          "analog-electronics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-13:lab-provenance-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate provenance and data-hygiene statement about labs/amplifier-trace-sweep.csv.",
+      "options": [
+        "Records AE01-AE03 belong to one correlated bias-sweep and must not be treated as independent statistical samples.",
+        "All values carry data_status = synthetic-original and represent algebraic teaching traces rather than silicon wafer measurements.",
+        "The blank measured_vn_out_rms_mv field in AE05 indicates an unrecorded noise channel that must stay flagged as missing.",
+        "Blank noise cells should be replaced with 0.0 mV before plotting noise floors."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analog-electronics-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check correlated sweep grouping, synthetic status, and missing-channel preservation.",
+        "solution": "AE01-AE03 are correlated, data are synthetic-original, and AE05 is unrecorded.",
+        "lesson_ids": [
+          "analog-electronics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-13:ae05-missing-rule",
+      "type": "single_choice",
+      "prompt": "Why is coercing AE05's blank measured_vn_out_rms_mv entry to 0.0 mV scientifically invalid?",
+      "options": [
+        "0.0 mV falsely asserts noiseless amplification (zero thermal/shot noise), whereas blank indicates an unrecorded measurement.",
+        "0.0 mV violates Kirchhoff's current law at the gate.",
+        "AE05 actually has infinite bandwidth so its noise is infinite.",
+        "Replacing blanks with zero converts bias-sweep into cap-sweep."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish unrecorded data from zero physical noise.",
+        "solution": "Blank denotes missing observation; substituting zero asserts impossible noiseless electronics.",
+        "lesson_ids": [
+          "analog-electronics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-13:cap-sweep-trend",
+      "type": "single_choice",
+      "prompt": "Across AE04, AE05, and AE06 (cap-sweep) at fixed bias g_m = 0.800 mS and R_D = 8.0 k\u03a9, why does predicted f_-3dB drop by 40% from AE04 to AE06?",
+      "options": [
+        "Doubling C_gd (from 1.00 to 2.00 pF) and increasing C_L (from 6.0 to 10.0 pF) enlarges both Miller input capacitance and output RC delay.",
+        "Transconductance g_m drops by half across cap-sweep.",
+        "Input noise density e_n_in increases by 40%.",
+        "Drain resistor R_D doubles from AE04 to AE06."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect columns c_gd_pf and c_load_pf for AE04-AE06.",
+        "solution": "Higher C_gd and higher C_L expand tau_OCTC and compress f_-3dB.",
+        "lesson_ids": [
+          "analog-electronics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-14:coupled-pm",
+      "type": "numeric",
+      "prompt": "A two-stage Miller-compensated AFE has g_m1 = 0.400 mS, C_c = 25.0 pF, closed-loop gain G_CL = 8.00, g_m2 = 1.50 mS, and load C_L = 100.0 pF (RHP zero cancelled). Compute its phase margin PM in degrees (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 82.40535663140855,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute f_CL = g_m1/(2*pi*C_c*G_CL), f_p2 = g_m2/(2*pi*C_L), and PM = 90 - arctan(f_CL / f_p2).",
+        "solution": "PM = 82.41 deg.",
+        "lesson_ids": [
+          "analog-electronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "pm-coupled-02",
+            "prompt": "If output load capacitance doubles to C_L = 200.0 pF in the same stage (g_m1 = 0.400 mS, C_c = 25.0 pF, G_CL = 8.00, g_m2 = 1.50 mS), compute the new phase margin PM in degrees (enter bare number).",
+            "solution_spec": {
+              "answer": 75.06858282186245,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute f_p2 at C_L = 200.0 pF and evaluate PM.",
+              "solution": "PM = 75.07 deg.",
+              "lesson_ids": [
+                "analog-electronics-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-14:coupled-vn-in",
+      "type": "numeric",
+      "prompt": "An AFE stage with input-referred white noise density e_n_in = 8.50 nV/sqrt(Hz) operates at closed-loop bandwidth f_CL = 250.0 kHz. Compute total input-referred RMS noise v_n_in_rms in uV (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5.326585083590876,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate v_n_in_rms = e_n_in * sqrt((pi/2) * f_CL).",
+        "solution": "v_n_in_rms = 5.327 uV.",
+        "lesson_ids": [
+          "analog-electronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-14:coupled-afe-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate coupled scaling for an AFE with g_m1 = 0.400 mS, C_c = 25.0 pF, G_CL = 8.00, I_tail = 50.0 uA, and V_out_p = 1.25 V.",
+      "points": 3,
+      "objective_ids": [
+        "analog-electronics-14-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "fcl_khz",
+          "type": "numeric",
+          "prompt": "Closed-loop -3 dB bandwidth f_CL in kHz (enter value and unit kHz).",
+          "unit": "kHz",
+          "points": 1
+        },
+        {
+          "id": "ffp_khz",
+          "type": "numeric",
+          "prompt": "Full-power slew bandwidth f_FP in kHz (enter value and unit kHz).",
+          "unit": "kHz",
+          "points": 1
+        },
+        {
+          "id": "lever",
+          "type": "single_choice",
+          "prompt": "Which design change restores phase margin PM under heavy C_L without changing f_CL, SR, or v_n_in_rms?",
+          "options": [
+            "Increasing second-stage transconductance g_m2 to push f_p2 upward.",
+            "Doubling closed-loop gain G_CL.",
+            "Halving tail current I_tail."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "fcl_khz",
+            "type": "numeric",
+            "answer": 318.3098861837907,
+            "unit": "kHz",
+            "tolerance": 1.0,
+            "unit_required": true,
+            "significant_figures": null,
+            "dimensions": {
+              "time": -1
+            }
+          },
+          {
+            "id": "ffp_khz",
+            "type": "numeric",
+            "answer": 254.64790894703256,
+            "unit": "kHz",
+            "tolerance": 1.0,
+            "unit_required": true,
+            "significant_figures": null,
+            "dimensions": {
+              "time": -1
+            }
+          },
+          {
+            "id": "lever",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute f_CL = g_m1/(2*pi*C_c*G_CL) and f_FP = (I_tail/C_c)/(2*pi*V_out_p).",
+        "solution": "f_CL = 318.31 kHz, f_FP = 254.65 kHz.",
+        "lesson_ids": [
+          "analog-electronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-14:tradeoffs-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding coupled AFE trade-offs.",
+      "options": [
+        "Increasing compensation capacitor C_c improves phase margin PM and lowers integrated white noise v_n_in_rms while degrading f_CL and SR.",
+        "Lowering closed-loop gain G_CL increases f_CL, which raises integrated noise v_n_in_rms and reduces phase margin PM.",
+        "Raising I_tail increases SR directly without changing closed-loop gain G_CL = 1 + R_f/R_1.",
+        "Doubling C_L raises phase margin PM because the non-dominant pole f_p2 moves upward."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analog-electronics-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Trace signs of C_c, G_CL, I_tail, and C_L across the five AFE equations.",
+        "solution": "Larger C_c trades speed/SR for PM/noise, smaller G_CL trades PM/noise for bandwidth, and higher I_tail boosts SR; larger C_L lowers f_p2 and degrades PM.",
+        "lesson_ids": [
+          "analog-electronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-14:halving-cc",
+      "type": "single_choice",
+      "prompt": "If compensation capacitance C_c is halved while g_m1, I_tail, G_CL, g_m2, C_L, and e_n_in stay fixed, how do f_CL, SR, and v_n_in_rms change?",
+      "options": [
+        "f_CL doubles, SR doubles, and v_n_in_rms increases by sqrt(2).",
+        "f_CL halves, SR halves, and v_n_in_rms drops by sqrt(2).",
+        "Only SR doubles while f_CL and v_n_in_rms stay constant.",
+        "Phase margin PM increases toward 90 degrees."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check f_CL ~ 1/C_c, SR ~ 1/C_c, and v_n_in_rms ~ sqrt(f_CL).",
+        "solution": "Halving C_c doubles both f_CL and SR and multiplies integrated noise by sqrt(2).",
+        "lesson_ids": [
+          "analog-electronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-14:vout-p-effect",
+      "type": "single_choice",
+      "prompt": "Increasing the required peak sinusoidal output swing V_out_p (at fixed bias, C_c, and feedback resistors) directly constrains which metric?",
+      "options": [
+        "Full-power slew bandwidth f_FP = SR / (2*pi*V_out_p), while small-signal f_CL, PM, and P_Q remain unchanged.",
+        "Phase margin PM drops below 45 degrees immediately.",
+        "Quiescent power P_Q = V_DD * I_Q doubles.",
+        "Input-referred noise v_n_in_rms drops by half."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check where V_out_p enters the five coupled AFE metrics.",
+        "solution": "V_out_p enters f_FP directly, leaving small-signal f_CL, PM, white noise, and P_Q unchanged.",
+        "lesson_ids": [
+          "analog-electronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-project-guide:rehearsal-r1-fcl",
+      "type": "numeric",
+      "prompt": "Using rehearsal candidate R_AFE_1 in assignments/sensor-afe-rehearsal.csv, compute closed-loop -3 dB bandwidth f_CL. Enter the value and unit (kHz).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 185.6807669405446,
+        "unit": "kHz",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute G_CL = 1 + R_f/R_1 and f_CL = g_m1 / (2*pi*C_c*G_CL).",
+        "solution": "R_AFE_1 f_CL = 185.68 kHz.",
+        "lesson_ids": [
+          "analog-electronics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "r2-fcl",
+            "prompt": "Using rehearsal candidate R_AFE_2 in assignments/sensor-afe-rehearsal.csv, compute closed-loop -3 dB bandwidth f_CL. Enter the value and unit (kHz).",
+            "solution_spec": {
+              "answer": 63.66197723675815,
+              "unit": "kHz",
+              "tolerance": 1.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Apply G_CL and f_CL = g_m1/(2*pi*C_c*G_CL) to R_AFE_2.",
+              "solution": "R_AFE_2 f_CL = 63.66 kHz.",
+              "lesson_ids": [
+                "analog-electronics-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-project-guide:rehearsal-r1-pm",
+      "type": "numeric",
+      "prompt": "Using rehearsal candidate R_AFE_1 in assignments/sensor-afe-rehearsal.csv, compute the phase margin PM in degrees (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 87.32813540672741,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate f_p2 = g_m2 / (2*pi*C_L) and PM = 90 - arctan(f_CL / f_p2).",
+        "solution": "R_AFE_1 PM = 87.33 deg.",
+        "lesson_ids": [
+          "analog-electronics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Reconcile all remaining screening metrics for rehearsal candidates R_AFE_1 and R_AFE_2 in assignments/sensor-afe-rehearsal.csv (thresholds: f_CL >= 100 kHz, f_FP >= 100 kHz, PM >= 60 deg, v_n_in_rms <= 10.0 uV, P_Q <= 12.0 mW).",
+      "points": 5,
+      "objective_ids": [
+        "analog-electronics-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_ffp",
+          "type": "numeric",
+          "prompt": "Full-power bandwidth f_FP for R_AFE_1 in kHz (enter value and unit kHz).",
+          "unit": "kHz",
+          "points": 1
+        },
+        {
+          "id": "r1_vn",
+          "type": "numeric",
+          "prompt": "Input-referred RMS noise v_n_in_rms for R_AFE_1 in uV (enter bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_pm",
+          "type": "numeric",
+          "prompt": "Phase margin PM for R_AFE_2 in degrees (enter bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_pq",
+          "type": "numeric",
+          "prompt": "Quiescent power P_Q = V_DD * I_Q_total for R_AFE_2 in mW (enter bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate clears all five synthetic screening thresholds?",
+          "options": [
+            "R_AFE_1 passes all five thresholds, whereas R_AFE_2 fails all five thresholds.",
+            "R_AFE_2 passes all five thresholds, whereas R_AFE_1 fails noise.",
+            "Both R_AFE_1 and R_AFE_2 fail phase margin."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_ffp",
+            "type": "numeric",
+            "answer": 212.20659078919377,
+            "unit": "kHz",
+            "tolerance": 1.0,
+            "unit_required": true,
+            "significant_figures": null,
+            "dimensions": {
+              "time": -1
+            }
+          },
+          {
+            "id": "r1_vn",
+            "type": "numeric",
+            "answer": 4.860555523805897,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_pm",
+            "type": "numeric",
+            "answer": 54.24611274556325,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_pq",
+            "type": "numeric",
+            "answer": 13.86,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate SR, f_FP, v_n_in_rms, PM, and P_Q for R_AFE_1 and R_AFE_2.",
+        "solution": "R_AFE_1 f_FP = 212.21 kHz, v_n = 4.861 uV; R_AFE_2 PM = 54.25 deg, P_Q = 13.86 mW.",
+        "lesson_ids": [
+          "analog-electronics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every simplifying idealization embedded in the five-equation sensor AFE project screening model.",
+      "options": [
+        "The Miller right-half-plane zero is assumed fully cancelled by an ideal nulling resistor R_z = 1 / g_m2.",
+        "Input-referred noise includes only the flat white floor e_n_in, omitting 1/f flicker noise and feedback-resistor thermal noise.",
+        "Small-signal transconductances g_m1 and g_m2 are assumed constant across the full output voltage swing.",
+        "Algebraic threshold screening certifies full PCB electromagnetic compatibility (EMC) and clinical patient safety."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analog-electronics-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Identify the physical omissions in the algebraic equations vs. real hardware compliance.",
+        "solution": "The model assumes cancelled RHP zero, white-only op-amp noise, and constant g_m; it provides zero EMC or clinical safety certification.",
+        "lesson_ids": [
+          "analog-electronics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-project-guide:rehearsal-r2-vn",
+      "type": "single_choice",
+      "prompt": "In assignments/sensor-afe-rehearsal.csv, what is R_AFE_2's input-referred RMS noise v_n_in_rms relative to the 10.0 uV threshold?",
+      "options": [
+        "10.119 uV, exceeding the 10.0 uV ceiling",
+        "4.861 uV, comfortably below 10.0 uV",
+        "0.637 uV, because f_CL is 63.66 kHz",
+        "32.00 uV, equal to e_n_in numerically"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute 32.0e-9 * sqrt((pi/2) * 63.662e3) * 1e6.",
+        "solution": "R_AFE_2 yields v_n_in_rms = 10.119 uV > 10.0 uV.",
+        "lesson_ids": [
+          "analog-electronics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-project-guide:project-scope-boundary",
+      "type": "single_choice",
+      "prompt": "Which statement correctly bounds what clearing all five thresholds in assessment-specs/sensor-afe-candidates.csv establishes?",
+      "options": [
+        "It shows algebraic feasibility under simplified synthetic AFE equations, without establishing silicon yield, EMC compliance, or clinical device approval.",
+        "It certifies the circuit for FDA medical device submission and patient-contact isolation.",
+        "It guarantees zero harmonic distortion and zero temperature drift on a fabricated PCB.",
+        "It replaces SPICE corner verification and physical bench characterization."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Keep synthetic algebraic screening separate from hardware qualification and clinical regulation.",
+        "solution": "Passing synthetic inequalities demonstrates mathematical feasibility under stated idealizations only.",
+        "lesson_ids": [
+          "analog-electronics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-15:synth-diff-av1",
+      "type": "numeric",
+      "prompt": "An active-loaded NMOS differential stage (k_n = 4.00 mA/V^2, lambda_n = 0.040 V^-1, lambda_p = 0.060 V^-1) is biased at tail current I_SS = 0.800 mA. Compute the single-ended differential open-loop voltage gain magnitude |A_v1| (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 44.721359549995796,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use I_D = I_SS/2, g_m1 = sqrt(2*k_n*I_D), r_on = 1/(lambda_n*I_D), r_op = 1/(lambda_p*I_D), and g_m1*(r_on || r_op).",
+        "solution": "|A_v1| = 44.72.",
+        "lesson_ids": [
+          "analog-electronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "av1-02",
+            "prompt": "If tail current increases to I_SS = 1.200 mA on the same active-loaded differential stage (k_n = 4.00 mA/V^2, lambda_n = 0.040 V^-1, lambda_p = 0.060 V^-1), compute the new |A_v1| (enter bare number).",
+            "solution_spec": {
+              "answer": 36.51483716701107,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Note g_m scales as sqrt(I_D) while r_o scales as 1/I_D, so gain scales as 1/sqrt(I_D).",
+              "solution": "|A_v1| = 36.51.",
+              "lesson_ids": [
+                "analog-electronics-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-15:synth-vn-out",
+      "type": "numeric",
+      "prompt": "A Miller-compensated stage (g_m1 = 2.00 mS, C_c = 20.0 pF) operates in non-inverting closed-loop gain G_CL = 10.0 with input white noise e_n_in = 8.00 nV/sqrt(Hz). Compute the chained output RMS noise v_n_out_rms in uV (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 126.49110640673518,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First compute f_CL = g_m1 / (2*pi*C_c*G_CL), then v_n_out_rms = G_CL * e_n_in * sqrt((pi/2)*f_CL).",
+        "solution": "v_n_out_rms = 126.49 uV.",
+        "lesson_ids": [
+          "analog-electronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-15:synth-audit-table",
+      "type": "data_interpretation",
+      "prompt": "Complete an end-to-end audit for a Miller-compensated stage with I_tail = 80.0 uA, g_m1 = 2.00 mS, C_c = 20.0 pF, G_CL = 10.0, g_m2 = 3.00 mS, C_L = 60.0 pF, V_DD = 3.30 V, and I_Q = 2.20 mA.",
+      "points": 4,
+      "objective_ids": [
+        "analog-electronics-15-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "fcl_khz",
+          "type": "numeric",
+          "prompt": "Closed-loop bandwidth f_CL in kHz (enter value and unit kHz).",
+          "unit": "kHz",
+          "points": 1
+        },
+        {
+          "id": "pm_deg",
+          "type": "numeric",
+          "prompt": "Phase margin PM in degrees (enter bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sr_vus",
+          "type": "numeric",
+          "prompt": "Slew rate SR = I_tail / C_c in V/us (enter bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pq_mw",
+          "type": "numeric",
+          "prompt": "Quiescent power P_Q = V_DD * I_Q in mW (enter bare number).",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "fcl_khz",
+            "type": "numeric",
+            "answer": 1591.5494309189537,
+            "unit": "kHz",
+            "tolerance": 2.0,
+            "unit_required": true,
+            "significant_figures": null,
+            "dimensions": {
+              "time": -1
+            }
+          },
+          {
+            "id": "pm_deg",
+            "type": "numeric",
+            "answer": 78.69006752597979,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sr_vus",
+            "type": "numeric",
+            "answer": 4.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pq_mw",
+            "type": "numeric",
+            "answer": 7.26,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate f_CL, f_p2, PM, SR, and V_DD*I_Q.",
+        "solution": "f_CL = 1591.55 kHz, PM = 78.69 deg, SR = 4.00 V/us, P_Q = 7.26 mW.",
+        "lesson_ids": [
+          "analog-electronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-15:synth-limits-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid asymptotic limit across the chained analog electronics equations.",
+      "options": [
+        "As open-loop gain a_0 -> infinity at fixed feedback factor f, closed-loop gain converges to 1/f independent of device g_m.",
+        "As Miller capacitance C_gd -> 0, the RHP zero g_m/C_gd moves to infinity and input/output poles decouple.",
+        "As absolute temperature T -> 0 K, Johnson-Nyquist resistor noise PSD 4*k_B*T*R vanishes.",
+        "As feedback factor f -> 0, closed-loop input impedance scales up by infinity."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analog-electronics-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Test each limit mathematically in the governing equations.",
+        "solution": "a_0 -> inf gives 1/f, C_gd -> 0 decouples poles, and T -> 0 zeros thermal noise; when f -> 0, T -> 0.",
+        "lesson_ids": [
+          "analog-electronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-15:dimensional-check",
+      "type": "single_choice",
+      "prompt": "Which unit identity holds identically when evaluating transistor-level analog front-end equations?",
+      "options": [
+        "1 uA / 1 pF = 1 V/us, and 1 mS * 1 k\u03a9 = 1 (dimensionless).",
+        "1 uA / 1 pF = 1 mV/s, and 1 mS * 1 k\u03a9 = 1000.",
+        "1 k\u03a9 * 1 pF = 1 ms.",
+        "1 nV/sqrt(Hz) * sqrt(1 MHz) = 1 mV."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Substitute powers of ten: 10^-6 / 10^-12 = 10^6 V/s = 1 V/us, and 10^-3 * 10^3 = 1.",
+        "solution": "10^-6 A / 10^-12 F = 1 V/us, and 10^-3 S * 10^3 \u03a9 = 1.",
+        "lesson_ids": [
+          "analog-electronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-15:sublinear-scaling",
+      "type": "single_choice",
+      "prompt": "Why does quadrupling bias current I_D in a fixed-geometry square-law MOSFET double its transconductance g_m while cutting its intrinsic voltage gain g_m*r_o in half?",
+      "options": [
+        "Because g_m = sqrt(2*k_n*I_D) scales as I_D^(1/2) while r_o = 1/(lambda*I_D) scales as I_D^(-1).",
+        "Because k_n drops linearly with I_D.",
+        "Because lambda doubles whenever I_D quadruples.",
+        "Because V_ov drops by half at higher current."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Multiply g_m ~ I_D^(1/2) by r_o ~ I_D^(-1).",
+        "solution": "g_m * r_o scales as I_D^(-1/2), so 4x current gives 2x g_m and 0.5x intrinsic gain.",
+        "lesson_ids": [
+          "analog-electronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-16:discrim-c1-av",
+      "type": "numeric",
+      "prompt": "Two competing CS models (C1: g_m = 3.00 mS, r_o = 30.0 k\u03a9; C2: g_m = 2.50 mS, r_o = 60.0 k\u03a9) both match |A_v| = 30.0 identically at R_D = 15.0 k\u03a9. Compute |A_v| for Model C1 when load resistance is stepped to R_D = 45.0 k\u03a9 at fixed DC bias (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 54.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate |A_v| = g_m * (R_D || r_o) for C1 at R_D = 45.0 k\u03a9.",
+        "solution": "C1 at 45.0 k\u03a9 = 54.00.",
+        "lesson_ids": [
+          "analog-electronics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "c1-60k",
+            "prompt": "Compute |A_v| for Model C1 (g_m = 3.00 mS, r_o = 30.0 k\u03a9) if load resistance is stepped to R_D = 60.0 k\u03a9 at fixed DC bias (enter bare number).",
+            "solution_spec": {
+              "answer": 60.0,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use 3.00 * (60.0 || 30.0).",
+              "solution": "C1 at 60.0 k\u03a9 = 60.00.",
+              "lesson_ids": [
+                "analog-electronics-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-16:discrim-delta-av",
+      "type": "numeric",
+      "prompt": "Compute the gain separation ||A_v_C2| - |A_v_C1|| between Model C2 (g_m = 2.50 mS, r_o = 60.0 k\u03a9) and Model C1 (g_m = 3.00 mS, r_o = 30.0 k\u03a9) at the stepped load R_D = 45.0 k\u03a9 (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 10.285714285714292,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute |A_v_C2| = 2.50 * (45.0 || 60.0) and subtract |A_v_C1|.",
+        "solution": "Separation = 10.286.",
+        "lesson_ids": [
+          "analog-electronics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-16:model-identifiability-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze gain-load identifiability for Models C1 (g_m = 3.00 mS, r_o = 30.0 k\u03a9) and C2 (g_m = 2.50 mS, r_o = 60.0 k\u03a9) across R_D = 15.0 k\u03a9 and R_D = 45.0 k\u03a9.",
+      "points": 3,
+      "objective_ids": [
+        "analog-electronics-16-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "c2_high",
+          "type": "numeric",
+          "prompt": "Midband gain magnitude |A_v_C2| at R_D = 45.0 k\u03a9 (enter bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "inv_slope_c1",
+          "type": "numeric",
+          "prompt": "Slope 1/g_m1 of the linear plot 1/|A_v| vs. 1/R_D for Model C1, in k\u03a9 (enter bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cap_probe",
+          "type": "single_choice",
+          "prompt": "Which orthogonal circuit perturbation isolates input Miller capacitance C_gs + C_gd*(1+|A_v|) from output load capacitance C_L?",
+          "options": [
+            "Stepping input source resistance R_sig at fixed R_D and fixed bias, which scales only the input-node time constant.",
+            "Repeating the exact same single-frequency gain check at R_D = 15.0 k\u03a9.",
+            "Changing the DC supply label without altering R_sig or R_D."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "c2_high",
+            "type": "numeric",
+            "answer": 64.28571428571429,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "inv_slope_c1",
+            "type": "numeric",
+            "answer": 0.3333333333333333,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cap_probe",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use 1/|A_v| = 1/(g_m*r_o) + (1/g_m)*(1/R_D) and inspect R_sig vs. R_D roles in tau_OCTC.",
+        "solution": "|A_v_C2|(45 k\u03a9) = 64.286, slope 1/g_m1 = 0.3333 k\u03a9.",
+        "lesson_ids": [
+          "analog-electronics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-16:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about analog circuit parameter identifiability.",
+      "options": [
+        "A single scalar |A_v| measurement at fixed R_D leaves (g_m, r_o) non-unique along a curve.",
+        "Stepping AC load R_D at constant DC Q-point makes 1/|A_v| linear in 1/R_D, separating slope 1/g_m from intercept 1/(g_m*r_o).",
+        "Integrating total RMS noise over one bandwidth mixes thermal floor e_nw, resistor noise, and flicker corner f_ce into one number.",
+        "A single -3 dB corner frequency uniquely determines all three capacitances (C_gs, C_gd, C_L)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analog-electronics-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall collinearity at fixed R_D, linear 1/|A_v| regression, scalar noise mixing, and OCTC non-uniqueness.",
+        "solution": "Single-point gain, noise, and bandwidth observations are degenerate; stepping R_D, R_sig, and frequency bands breaks degeneracies.",
+        "lesson_ids": [
+          "analog-electronics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-16:noise-rs-probe",
+      "type": "single_choice",
+      "prompt": "How can an analog designer separate an amplifier's input-referred voltage noise e_n from its input-referred current noise i_n?",
+      "options": [
+        "Measure total input-referred noise PSD while stepping input source resistance R_s across multiple decades, separating flat e_n^2 from R_s^2 * i_n^2.",
+        "Short the output to ground and measure DC offset voltage V_OS.",
+        "Double the load capacitance C_L while holding R_s = 0.",
+        "Measure only the 1 kHz midband voltage gain."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect S_in(R_s) = e_n^2 + 4*k_B*T*R_s + i_n^2 * R_s^2.",
+        "solution": "Stepping R_s gives quadratic sensitivity to i_n^2*R_s^2 vs. constant e_n^2.",
+        "lesson_ids": [
+          "analog-electronics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-16:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "Which boundary must be maintained when reporting model-identifiability exercises on synthetic analog circuits?",
+      "options": [
+        "Keep conclusions strictly within mathematical parameter observability without claiming foundry silicon qualification, EMC compliance, or clinical device approval.",
+        "Claim that matching two synthetic resistors validates FDA medical device safety.",
+        "Assume every bench oscilloscope has zero probe capacitance.",
+        "Treat correlated sweep data as independent identically distributed random samples."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Separate algebraic identifiability from fabrication, regulatory, or clinical claims.",
+        "solution": "Synthetic parameter identifiability establishes mathematical observability only.",
+        "lesson_ids": [
+          "analog-electronics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}
