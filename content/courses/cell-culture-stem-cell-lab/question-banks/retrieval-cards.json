@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "cell-culture-stem-cell-lab",
+  "cards": [
+    {
+      "id": "cell-culture-stem-cell-lab-1-card-1",
+      "lesson_id": "cell-culture-stem-cell-lab-1",
+      "front": "Class II BSC channel Reynolds number",
+      "back": "Re = rho * v * D_h / mu; Re < 2100 indicates laminar channel baseline prior to bluff-body wakes.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-1-card-2",
+      "lesson_id": "cell-culture-stem-cell-lab-1",
+      "front": "Series HEPA penetration",
+      "back": "P_tot = prod(1 - eta_i) for intact stages, but any bypass leak f_leak adds directly and dominates intact media.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-1-card-3",
+      "lesson_id": "cell-culture-stem-cell-lab-1",
+      "front": "Stokes droplet settling velocity",
+      "back": "v_s = d_p^2 * (rho_p - rho_a) * g / (18 * mu), scaling quadratically with particle diameter.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-1-card-4",
+      "lesson_id": "cell-culture-stem-cell-lab-1",
+      "front": "Well-mixed aerosol clearance",
+      "back": "C(t) = C_0 * exp(-(Q/V)*t); 99% clearance takes (V/Q)*ln(100) and 99.9% takes 1.5 * t_99.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-2-card-1",
+      "lesson_id": "cell-culture-stem-cell-lab-2",
+      "front": "Hemocytometer concentration formula",
+      "back": "C = (N / k) * D * 10^4 cells/mL, since each 1 mm x 1 mm x 0.1 mm square holds 10^-4 mL.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-2-card-2",
+      "lesson_id": "cell-culture-stem-cell-lab-2",
+      "front": "Poisson counting precision",
+      "back": "sigma_N = sqrt(N) and CV = 1/sqrt(N); reaching target CV requires N_req = 1 / CV^2.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-2-card-3",
+      "lesson_id": "cell-culture-stem-cell-lab-2",
+      "front": "Binomial viability standard error",
+      "back": "SE(v_hat) = sqrt(v_hat * (1 - v_hat) / N_tot) conditioned on total scored cells.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-2-card-4",
+      "lesson_id": "cell-culture-stem-cell-lab-2",
+      "front": "Random vs. systematic count errors",
+      "back": "Counting more squares reduces Poisson noise, whereas cell settling, clumps, and coverglass lift create systematic bias.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-3-card-1",
+      "lesson_id": "cell-culture-stem-cell-lab-3",
+      "front": "Lag-corrected doubling time",
+      "back": "t_d = (t - t_lag) / log2(N_f / N_0) = ln(2) / mu for t > t_lag.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-3-card-2",
+      "lesson_id": "cell-culture-stem-cell-lab-3",
+      "front": "Population doubling level (PDL)",
+      "back": "Delta_PDL = log2(N_f / N_0); cumulative PDL tracks divisions rather than subculture event count P.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-3-card-3",
+      "lesson_id": "cell-culture-stem-cell-lab-3",
+      "front": "Split-ratio mass conservation",
+      "back": "S = V_susp / V_seed = N_f / N_0,next assuming homogeneous cell suspension.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-3-card-4",
+      "lesson_id": "cell-culture-stem-cell-lab-3",
+      "front": "Surface-area seeding formula",
+      "back": "V_seed,tot = (rho_seed * A_well * m) / C_harvest.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-4-card-1",
+      "lesson_id": "cell-culture-stem-cell-lab-4",
+      "front": "Humidified incubator p_CO2",
+      "back": "p_CO2 = f_CO2 * (P_atm - P_H2O), with P_H2O ~ 47.1 mmHg (0.0620 atm) at 37 C.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-4-card-2",
+      "lesson_id": "cell-culture-stem-cell-lab-4",
+      "front": "CO2-bicarbonate Henderson-Hasselbalch",
+      "back": "pH = pK_a' + log10([HCO3-] / (K_H * p_CO2)), with pK_a' = 6.10 and K_H = 30.0 mM/atm at 37 C.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-4-card-3",
+      "lesson_id": "cell-culture-stem-cell-lab-4",
+      "front": "Door-opening pH shift",
+      "back": "Delta_pH = log10(p_CO2,1 / p_CO2,2) at fixed bicarbonate concentration.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-4-card-4",
+      "lesson_id": "cell-culture-stem-cell-lab-4",
+      "front": "Van 't Hoff osmolality",
+      "back": "Pi_osm = sum(i_k * M_k); 10% v/v DMSO adds ~1408 mOsm/L above basal ~300 mOsm/kg.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-5-card-1",
+      "lesson_id": "cell-culture-stem-cell-lab-5",
+      "front": "Langmuir substrate occupancy",
+      "back": "theta = [L] / (K_d + [L]) models equilibrium integrin-ligand surface binding.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-5-card-2",
+      "lesson_id": "cell-culture-stem-cell-lab-5",
+      "front": "Parallel-plate wall shear stress",
+      "back": "tau_w = 6 * mu * Q / (w * h^2), scaling inversely with channel height squared.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-5-card-3",
+      "lesson_id": "cell-culture-stem-cell-lab-5",
+      "front": "Spherical normoxic radius limit",
+      "back": "R_max = sqrt(6 * D_O2 * (C_0 - C_crit) / q_O2); larger aggregates form hypoxic cores.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-5-card-4",
+      "lesson_id": "cell-culture-stem-cell-lab-5",
+      "front": "Thiele oxygen modulus",
+      "back": "phi^2 = q_O2 * R^2 / (D_O2 * C_0) measures reaction rate relative to diffusive supply.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-6-card-1",
+      "lesson_id": "cell-culture-stem-cell-lab-6",
+      "front": "Standard-curve PCR efficiency",
+      "back": "E = 10^(-1/m) - 1 from C_q vs. log10(template) slope m (ideal m = -3.3219).",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-6-card-2",
+      "lesson_id": "cell-culture-stem-cell-lab-6",
+      "front": "Livak vs. Pfaffl qPCR",
+      "back": "2^(-Delta_Delta_Cq) requires E_t = E_r ~ 1; Pfaffl uses (1+E_t)^dCq_t / (1+E_r)^dCq_r.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-6-card-3",
+      "lesson_id": "cell-culture-stem-cell-lab-6",
+      "front": "2-channel spillover compensation",
+      "back": "Invert I_obs = M * I_true via I_1,true = (I_1,obs - s_21*I_2,obs) / (1 - s_12*s_21).",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-6-card-4",
+      "lesson_id": "cell-culture-stem-cell-lab-6",
+      "front": "Poisson flow doublet rate",
+      "back": "f_doublet ~ 1 - exp(-2 * r * tau_laser) ~ 2 * r * tau_laser.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-7-card-1",
+      "lesson_id": "cell-culture-stem-cell-lab-7",
+      "front": "Tanabe STR similarity score",
+      "back": "S_Tanabe = 2 * N_shared / (N_query + N_ref); penalizes both missing alleles and mixture peaks.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-7-card-2",
+      "lesson_id": "cell-culture-stem-cell-lab-7",
+      "front": "Karyotype mosaic detection",
+      "back": "P_detect = 1 - (1 - p)^n; 20 spreads detect 5% mosaicism only ~64% of the time.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-7-card-3",
+      "lesson_id": "cell-culture-stem-cell-lab-7",
+      "front": "Bayesian mycoplasma PPV",
+      "back": "PPV = Se*pi / (Se*pi + (1-Sp)*(1-pi)); low prevalence pi depresses PPV even at 99% specificity.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-7-card-4",
+      "lesson_id": "cell-culture-stem-cell-lab-7",
+      "front": "Residual false-negative risk",
+      "back": "1 - NPV = (1-Se)*pi / ((1-Se)*pi + Sp*(1-pi)).",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-8-card-1",
+      "lesson_id": "cell-culture-stem-cell-lab-8",
+      "front": "Boyle-van 't Hoff equation",
+      "back": "V/V_0 = v_b + (1 - v_b) * (Pi_0 / Pi); bounds osmotic shrinkage above v_b.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-8-card-2",
+      "lesson_id": "cell-culture-stem-cell-lab-8",
+      "front": "Two-factor cooling survival",
+      "back": "S(B) = exp(-alpha/B - beta*B) balances solution effects (low B) vs. IIF (high B) with optimum B* = sqrt(alpha/beta).",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-8-card-3",
+      "lesson_id": "cell-culture-stem-cell-lab-8",
+      "front": "Stepwise DMSO wash dilution",
+      "back": "C_n = C_0 / D_step^n reduces DMSO while moderating hypotonic osmotic swelling.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-8-card-4",
+      "lesson_id": "cell-culture-stem-cell-lab-8",
+      "front": "True post-thaw recovery",
+      "back": "R_thaw = N_viable,post / N_frozen accounts for total cell loss rather than live fraction alone.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-9-card-1",
+      "lesson_id": "cell-culture-stem-cell-lab-9",
+      "front": "Cell-bank lineage DAG",
+      "back": "Directed acyclic provenance from MCB -> WCB -> vessels with unique IDs and preserved terminated branches.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-9-card-2",
+      "lesson_id": "cell-culture-stem-cell-lab-9",
+      "front": "Cumulative PDL conservation",
+      "back": "PDL_k = PDL_0 + sum(log2(N_f,j / N_0,j)); split conservation requires N_0,j+1 = N_f,j / S_j.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-9-card-3",
+      "lesson_id": "cell-culture-stem-cell-lab-9",
+      "front": "Lot attribution RR and OR",
+      "back": "RR = (a/(a+b)) / (c/(c+d)); OR = (a*d)/(b*c) from joined vessel-prep-lot contingency tables.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-9-card-4",
+      "lesson_id": "cell-culture-stem-cell-lab-9",
+      "front": "ALCOA record integrity",
+      "back": "Attributable, Legible, Contemporaneous, Original, Accurate—never silently overwrite raw entries.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-10-card-1",
+      "lesson_id": "cell-culture-stem-cell-lab-10",
+      "front": "Isoperimetric circularity",
+      "back": "C = 4*pi*A / P^2 (1.0 for ideal circle; decreases as borders roughen or fragment).",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-10-card-2",
+      "lesson_id": "cell-culture-stem-cell-lab-10",
+      "front": "Equivalent colony diameter",
+      "back": "d_eq = 2 * sqrt(A / pi) converts irregular area into effective circular diameter.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-10-card-3",
+      "lesson_id": "cell-culture-stem-cell-lab-10",
+      "front": "Annular rim area fraction",
+      "back": "f_rim = 1 - (1 - w/R)^2 ~ 2w/R for thin differentiation rims around circular colonies.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-10-card-4",
+      "lesson_id": "cell-culture-stem-cell-lab-10",
+      "front": "Multi-field miss probability",
+      "back": "P_miss = (1 - p_fov)^m for m independent random fields at local prevalence p_fov.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-11-card-1",
+      "lesson_id": "cell-culture-stem-cell-lab-11",
+      "front": "Poiseuille pipette-tip shear",
+      "back": "tau_tip = 4 * mu * Q / (pi * r_tip^3); inverse-cubic radius scaling amplifies shear in narrow tips.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-11-card-2",
+      "lesson_id": "cell-culture-stem-cell-lab-11",
+      "front": "Clump cell-count scaling",
+      "back": "N_cells/clump ~ phi_pack * (d_clump / d_cell)^3 with packing fraction ~0.64.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-11-card-3",
+      "lesson_id": "cell-culture-stem-cell-lab-11",
+      "front": "First-order attachment kinetics",
+      "back": "f_att(t) = f_inf * (1 - exp(-k_att * t)) with characteristic attachment time 1 / k_att.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-11-card-4",
+      "lesson_id": "cell-culture-stem-cell-lab-11",
+      "front": "Clump allocation balance",
+      "back": "n_wells = (V_susp * C_clump) / K_target for uniform clump suspension.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-12-card-1",
+      "lesson_id": "cell-culture-stem-cell-lab-12",
+      "front": "Assay Z'-factor",
+      "back": "Z' = 1 - 3*(sigma_p + sigma_n) / |mu_p - mu_n|; Z' >= 0.50 indicates robust screening separation.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-12-card-2",
+      "lesson_id": "cell-culture-stem-cell-lab-12",
+      "front": "Shewhart X-bar control limits",
+      "back": "UCL/LCL = X_bar_0 +/- 3*sigma / sqrt(n) for independent replicates of size n.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-12-card-3",
+      "lesson_id": "cell-culture-stem-cell-lab-12",
+      "front": "Variance quadrature",
+      "back": "CV_tot = sqrt(CV_bio^2 + CV_assay^2); reducing subdominant noise hits a biological floor.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-12-card-4",
+      "lesson_id": "cell-culture-stem-cell-lab-12",
+      "front": "Multi-rule drift sensitivity",
+      "back": "1_3s catches acute outliers (0.27% false alarm), while 2_2s catches smaller sustained lot drift.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-13-card-1",
+      "lesson_id": "cell-culture-stem-cell-lab-13",
+      "front": "Unrecorded QC channel rule",
+      "back": "Preserve blank unrecorded assay cells as missing rather than substituting 0.0.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-13-card-2",
+      "lesson_id": "cell-culture-stem-cell-lab-13",
+      "front": "Correlated series provenance",
+      "back": "Records within lot-alpha-series share reagents/stocks and are not independent statistical replicates.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-13-card-3",
+      "lesson_id": "cell-culture-stem-cell-lab-13",
+      "front": "PDL-doubling reconciliation",
+      "back": "Verify recorded_td_h against t_elapsed / log2(N_f / N_0) without overwriting discrepancies.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-13-card-4",
+      "lesson_id": "cell-culture-stem-cell-lab-13",
+      "front": "Normoxic aggregate check",
+      "back": "Compare aggregate_radius_um against R_max = 10^4 * sqrt(6 * D_O2 * C_0 / q_O2).",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-14-card-1",
+      "lesson_id": "cell-culture-stem-cell-lab-14",
+      "front": "Five-domain QC coupling",
+      "back": "Simultaneous bounds on t_d, pH, rho_O2 = R_agg/R_max, P_res = 1 - NPV, and R_thaw.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-14-card-2",
+      "lesson_id": "cell-culture-stem-cell-lab-14",
+      "front": "Orthogonal hypoxia lever",
+      "back": "Lowering R_agg or raising C_0 resolves rho_O2 > 1.00 without perturbing pH or cryo recovery.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-14-card-3",
+      "lesson_id": "cell-culture-stem-cell-lab-14",
+      "front": "High-prevalence NPV limit",
+      "back": "High incoming prevalence pi elevates 1 - NPV above 0.50% even when Se = 0.960.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-14-card-4",
+      "lesson_id": "cell-culture-stem-cell-lab-14",
+      "front": "Cryo cooling trade-off",
+      "back": "Changing B only rescues R_thaw when moving closer to B* = sqrt(alpha/beta).",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-project-guide-card-1",
+      "lesson_id": "cell-culture-stem-cell-lab-project-guide",
+      "front": "Five coupled QC thresholds",
+      "back": "16<=t_d<=28 h; 7.20<=pH<=7.45; rho_O2<=1.00; P_res<=5.0×10⁻³; R_thaw>=0.70.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-project-guide-card-2",
+      "lesson_id": "cell-culture-stem-cell-lab-project-guide",
+      "front": "Rehearsal benchmark role",
+      "back": "Verify calculation formulas on R_QC_1 (all pass) and R_QC_2 (all fail) before scoring P_C1..P_C4.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-project-guide-card-3",
+      "lesson_id": "cell-culture-stem-cell-lab-project-guide",
+      "front": "P_C2 single-channel failure",
+      "back": "P_C2 passes t_d, pH, P_res, and R_thaw yet fails only aggregate hypoxia (rho_O2 = 1.338 > 1.00).",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-project-guide-card-4",
+      "lesson_id": "cell-culture-stem-cell-lab-project-guide",
+      "front": "Non-operational project boundary",
+      "back": "Algebraic threshold satisfaction never implies wet-lab competency, commercial biologics release, or clinical safety.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-15-card-1",
+      "lesson_id": "cell-culture-stem-cell-lab-15",
+      "front": "Asymptotic model sanity checks",
+      "back": "Verify R_max -> inf as q_O2 -> 0, PPV -> 0 as pi -> 0, and V/V_0 -> v_b as Pi -> inf.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-15-card-2",
+      "lesson_id": "cell-culture-stem-cell-lab-15",
+      "front": "Dimensional check on R_max",
+      "back": "Units of (D_O2 * C_0 / q_O2) simplify to (cm^2/s * mM) / (mM/s) = cm^2.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-15-card-3",
+      "lesson_id": "cell-culture-stem-cell-lab-15",
+      "front": "Ratio error propagation",
+      "back": "Independent CV_0 and CV_f add in quadrature: CV(N_f/N_0) = sqrt(CV_0^2 + CV_f^2).",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-15-card-4",
+      "lesson_id": "cell-culture-stem-cell-lab-15",
+      "front": "Lineage & QC integration",
+      "back": "Combine counting precision, PDL conservation, buffer equilibrium, O2 diffusion, Bayes/STR QC, and cryo survival.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-16-card-1",
+      "lesson_id": "cell-culture-stem-cell-lab-16",
+      "front": "Growth-lag degeneracy",
+      "back": "Single-endpoint PDL = (t_f - t_lag)/t_d constrains only a line in (t_d, t_lag); intermediate timepoints break the tie.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-16-card-2",
+      "lesson_id": "cell-culture-stem-cell-lab-16",
+      "front": "Buffer parameter degeneracy",
+      "back": "Single pH reading constrains only [HCO3-]/p_CO2; perturbing CO2 separates formulation vs. gas drift.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-16-card-3",
+      "lesson_id": "cell-culture-stem-cell-lab-16",
+      "front": "Bulk vs. single-cell ambiguity",
+      "back": "Bulk RT-qPCR cannot separate uniform marker drop from heterogeneous lineage mixtures; flow cytometry resolves them.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-16-card-4",
+      "lesson_id": "cell-culture-stem-cell-lab-16",
+      "front": "Identifiability vs. validation",
+      "back": "Breaking mathematical parameter degeneracy is not biological validation or clinical qualification.",
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

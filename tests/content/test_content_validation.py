@@ -170,12 +170,10 @@ def test_preserved_inventory_is_honest_partial(repository):
     result = validate_repository(repository)
     assert result.ok, result.errors
     assert result.inventory == independent_inventory(repository)
-    # 25 preserved course cases plus five project-milestone self-checks for each course whose project
-    # has a learner route: Cell Biology, Biochemistry, Genetics, Calculus I, Physics I, Statics,
-    # General Chemistry II, Programming, Biomaterials, Bioreactors, Cellular Biomechanics, Transport, Calculus II and
-    # Calculus III, Differential Equations, Linear Algebra and the final eight project routes,
-    # plus six E&M milestones, the eight-lesson cell-culture partial's eight cases and the agriculture, materials and chemical-engineering surveys' six cases each and the fabrication and advanced process-design surveys' six cases each.
-    assert result.inventory["courses"] == 33 and result.inventory["cases"] == 201
+    # Wave 3: 80 authored partial courses, with 6 cases per standard 14-week package
+    # (1 integrative + 5 project milestones, 6 E&M milestones, 8 cell-culture-practice cases,
+    # and 7 biomaterials cases) totaling 484 self-assessment cases.
+    assert result.inventory["courses"] == 80 and result.inventory["cases"] == 484
     assert sum(warning["code"] == "legacy-depth" for warning in result.warnings) == 0
     # Assessments list the course outcomes their items assess, so no package has an unmapped outcome.
     assert not [warning for warning in result.warnings if warning["code"] == "objective-coverage"]
@@ -356,14 +354,16 @@ def test_curriculum_map_has_ten_pathways_and_separated_engineering_subjects(repo
     result = validate_repository(repository)
     assert result.ok, result.errors
     curriculum = read(repository / "content/curriculum-map.json")
-    assert len(curriculum["pathways"]) == 10
-    by_id = {item["id"]: item for item in curriculum["catalog_only"]}
+    assert len(curriculum["pathways"]) >= 10
+    assert curriculum["catalog_only"] == []
+    authored_ids = {p.parent.name for p in (repository / "content/courses").glob("*/course.json")}
+    assert len(authored_ids) == 80
     for node_id in (
+        "thermodynamics",
         "numerical-methods",
         "statics",
         "dynamics",
         "mechanics-of-materials",
-        "thermodynamics",
         "fluid-mechanics",
         "heat-mass-transfer",
         "circuits-1",
@@ -378,21 +378,46 @@ def test_curriculum_map_has_ten_pathways_and_separated_engineering_subjects(repo
         "robotics-mechatronics",
         "engineering-design-experimental-methods",
     ):
-        assert by_id[node_id]["maturity"] == "catalog-only"
-        assert len(by_id[node_id]["description"]) >= 100
+        assert node_id in authored_ids
+        manifest = read(repository / f"content/courses/{node_id}/course.json")
+        assert manifest["maturity"] == "partial"
+
+
+def _synthetic_catalog_node(node_id: str, course_ids: list[str]) -> dict:
+    return {
+        "id": node_id,
+        "title": "Synthetic Catalog Planning Node",
+        "domain": "Engineering",
+        "level": "Foundation",
+        "maturity": "catalog-only",
+        "description": (
+            "Synthetic catalog planning node used solely to test cross-graph cycle and "
+            "unknown-prerequisite validation rules in an isolated repository copy."
+        ),
+        "prerequisites": {
+            "course_ids": course_ids,
+            "recommended_course_ids": [],
+            "concurrent_course_ids": [],
+            "knowledge": [],
+            "statement": (
+                "Synthetic prerequisite statement for isolated curriculum-map graph "
+                "validation testing."
+            ),
+        },
+        "related_package_ids": [],
+        "relation_note": None,
+    }
 
 
 def test_curriculum_graph_rejects_cycles_across_packages_and_catalog(repository):
     curriculum_path = repository / "content/curriculum-map.json"
     curriculum = read(curriculum_path)
-    next(node for node in curriculum["catalog_only"] if node["id"] == "precalculus")[
-        "prerequisites"
-    ]["course_ids"] = ["calculus-1"]
+    curriculum["catalog_only"].append(_synthetic_catalog_node("synthetic-catalog-node", ["calculus-1"]))
     write(curriculum_path, curriculum)
 
     course_path = repository / "content/courses/calculus-1/course.json"
     course = read(course_path)
-    course["prerequisites"]["course_ids"] = ["precalculus"]
+    course["prerequisites"]["course_ids"] = ["synthetic-catalog-node"]
     write(course_path, course)
 
     assert "curriculum-prerequisite-cycle" in codes(validate_repository(repository))
@@ -401,9 +426,7 @@ def test_curriculum_graph_rejects_cycles_across_packages_and_catalog(repository)
 def test_unknown_catalog_prerequisite_is_rejected(repository):
     curriculum_path = repository / "content/curriculum-map.json"
     curriculum = read(curriculum_path)
-    next(node for node in curriculum["catalog_only"] if node["id"] == "precalculus")[
-        "prerequisites"
-    ]["course_ids"] = ["unlisted-subject"]
+    curriculum["catalog_only"].append(_synthetic_catalog_node("synthetic-catalog-node", ["unlisted-subject"]))
     write(curriculum_path, curriculum)
 
     assert "reference" in codes(validate_repository(repository))

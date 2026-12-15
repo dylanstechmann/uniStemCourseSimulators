@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "computer-architecture-embedded-systems",
+  "cases": [
+    {
+      "id": "computer-architecture-embedded-systems:case",
+      "prompt": "Synthetic controller FaultNode-X15 passes nominal RM utilization (U = 0.620 < 0.7798), yet during burst operation experiences both occasional deadline overruns under DVFS downscaling and stale sensor readings from a volatile DMA buffer. Decompose the coupled cache-WCET, Priority Ceiling, and memory-fence root causes without inventing functional-safety certification claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-15-objective-1",
+        "computer-architecture-embedded-systems-15-objective-2",
+        "computer-architecture-embedded-systems-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "comp-arch-case-criterion-1",
+          "criterion": "Quantifies how cache-thrashing CPI inflation and DVFS frequency scaling stretch C_i and tighten exact RTA margins.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "comp-arch-case-criterion-2",
+          "criterion": "Explains why Priority Ceiling Protocol caps blocking to a single critical section and why `volatile` alone fails to replace D-cache invalidation plus a hardware fence.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "comp-arch-case-criterion-3",
+          "criterion": "Explicitly distinguishes synthetic cross-layer debugging from functional-safety certification (ISO 26262, DO-178C, IEC 61508) or clinical claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems:project-m1-architecture-timing",
+      "prompt": "Real-time firmware audit project milestone 1 (suggested week 13). Compute effective pipeline CPI_eff = CPI_base + f_br * r_mispred * C_pen for candidates FW_A, FW_B, FW_C, and FW_D in assessment-specs/realtime-firmware-audit-candidates.csv and check the 1.35 ceiling (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed CPI_eff cleanly for all four project candidates without reusing rehearsal values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I identified FW_C (1.420) as violating the CPI_eff <= 1.35 budget.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted that fixed CPI_base assumes zero L1 instruction-cache stalls.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems:project-m2-memory-hierarchy",
+      "prompt": "Real-time firmware audit project milestone 2 (suggested week 13). Compute two-level cache AMAT for FW_A..FW_D and explain why FW_B violates the 5.50 ns threshold despite matching FW_A's pipeline front end (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I evaluated t_L1 + MR_L1*(t_L2 + MR_L2,local * t_mem) accurately for FW_A..FW_D.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I flagged FW_B (6.000 ns) and FW_C (7.300 ns) as exceeding 5.50 ns.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I distinguished local L2 miss rate from global L2 miss rate.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems:project-m3-bus-dma-wcet",
+      "prompt": "Real-time firmware audit project milestone 3 (suggested week 13). Compute framed bus utilization U_bus and exact fixed-point RM+PCP response time R_3 for FW_A..FW_D, tracing why FW_C jumps to 23.50 ms > 20.0 ms (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I evaluated U_bus = 100*(f_sample * b_wire)/(1000 * R_bus) for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I iterated exact RTA starting at C_3 + B_3 until fixed-point convergence.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I explained how blocking B_3 pushes FW_C across the 20.0 ms preemption boundary.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems:project-m4-schedulability-power",
+      "prompt": "Real-time firmware audit project milestone 4 (suggested week 14). Compute average power P_avg for FW_A..FW_D, apply all five feasibility thresholds jointly, and name every passing candidate (FW_A, FW_D) and every rejection reason (Project Task 4).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I calculated P_avg = V_DD * (d_act * I_act + (1 - d_act) * I_sleep) for FW_A..FW_D.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified FW_A and FW_D as passing all five thresholds, FW_B failing only AMAT, and FW_C failing all five.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my formulas on REV_ALPHA and REV_BETA first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "computer-architecture-embedded-systems:project-m5-fault-bounds-scope",
+      "prompt": "Real-time firmware audit project milestone 5 (suggested week 14). State at least two model idealizations across the five coupled equations, propose an analytical check for each without writing vendor SDK/PCB instructions, and keep screening separate from safety certification (Project Tasks 5–6).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I named coupled model simplifications (fixed miss rates, ideal bus framing, zero context-switch overhead).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational analytical sensitivity checks for each simplification.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly kept synthetic screening separate from functional-safety certification or silicon signoff.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

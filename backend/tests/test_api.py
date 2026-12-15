@@ -203,6 +203,55 @@ def test_curriculum_endpoint_labels_planned_nodes_and_prerequisite_edges(client)
     assert nodes["fixture-extension"]["package_id"] is None
     assert nodes["fixture-extension"]["prerequisites"]["course_ids"] == ["test-course"]
     assert data["pathways"][0]["course_ids"] == ["test-course", "fixture-extension"]
+    assert data["degree_tracks"] == []
+    assert "solution_spec" not in response.text and "PRIVATE_TEST_SENTINEL" not in response.text
+
+
+def test_curriculum_endpoint_exposes_degree_tracks_and_project_sources(client, content_root):
+    curriculum_path = content_root / "curriculum-map.json"
+    curriculum = json.loads(curriculum_path.read_text(encoding="utf-8"))
+    curriculum["degree_tracks"] = [
+        {
+            "id": "track-fixture",
+            "title": "Fixture Track",
+            "goal": "Organize fixture packages and cost-reducing hands-on projects for self-study.",
+            "non_credential_disclaimer": (
+                "Goal-driven self-study sequence only; not an academic degree, credit, or accredited credential."
+            ),
+            "foundation_course_ids": ["test-course"],
+            "core_course_ids": [],
+            "advanced_or_queued_course_ids": ["fixture-extension"],
+            "hands_on_projects": [
+                {
+                    "id": "fixture-project-with-sources",
+                    "title": "Fixture Project With Sources",
+                    "summary": "Build a reproducible bench test from public references.",
+                    "course_ids": ["test-course", "fixture-extension"],
+                    "cost_and_sourcing_focus": "Low-cost commodity parts without vendor lock-in.",
+                    "source_ids": ["open-fixture-guide"],
+                },
+                {
+                    "id": "fixture-project-no-sources",
+                    "title": "Fixture Project Without Sources",
+                    "summary": "Verify optional source_ids defaults cleanly to an empty list.",
+                    "course_ids": ["test-course"],
+                    "cost_and_sourcing_focus": "Reuse existing lab consumables.",
+                },
+            ],
+        }
+    ]
+    curriculum_path.write_text(json.dumps(curriculum), encoding="utf-8")
+
+    response = client.get("/api/v1/curriculum")
+    assert response.status_code == 200
+    data = response.json()
+    assert len(data["degree_tracks"]) == 1
+    track = data["degree_tracks"][0]
+    assert track["id"] == "track-fixture"
+    assert track["foundation_course_ids"] == ["test-course"]
+    assert track["advanced_or_queued_course_ids"] == ["fixture-extension"]
+    assert track["hands_on_projects"][0]["source_ids"] == ["open-fixture-guide"]
+    assert track["hands_on_projects"][1]["source_ids"] == []
     assert "solution_spec" not in response.text and "PRIVATE_TEST_SENTINEL" not in response.text
 
 

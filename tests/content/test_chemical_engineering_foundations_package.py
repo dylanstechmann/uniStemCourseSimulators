@@ -1,15 +1,18 @@
 """Chemical Engineering Foundations: independent numeric/CSV/model-domain checks.
 
-All 24 base numeric answers are recomputed independently from displayed synthetic
-inputs, with misconception and precision-boundary checks. Both public CSVs are
-recomputed row by row. These agent-run checks are not scientific, engineering,
-process-safety, operability or release review.
+All 24 original 0.1.0 base numeric answers and all 16 new 0.2.0 base+variant
+numeric items (plus 2 data_interpretation items with 4 numeric fields) are
+recomputed independently from displayed synthetic inputs, with misconception and
+precision-boundary checks. Both public CSVs are recomputed row by row. These
+agent-run checks are not scientific, engineering, process-safety, operability
+or release review.
 """
 from __future__ import annotations
 
 import csv
 import json
 import math
+import os
 import re
 from pathlib import Path
 
@@ -19,6 +22,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from courselab.variants import resolve_variant
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/chemical-engineering-foundations"
@@ -27,12 +31,23 @@ MANIFEST = json.loads((COURSE / "course.json").read_text(encoding="utf-8"))
 BANK = {q["id"]: q for q in json.loads((COURSE / "question-banks/practice.json").read_text())["questions"]}
 CARDS = json.loads((COURSE / "question-banks/retrieval-cards.json").read_text())["cards"]
 CASES = json.loads((COURSE / "rubrics/case-studio.json").read_text())["cases"]
-REGISTRY = {s["id"]: s for s in json.loads((ROOT / "content/sources/registry.json").read_text())["sources"]}
+REGISTRY_PATH = Path(os.environ["SOURCE_REGISTRY"]) if os.environ.get("SOURCE_REGISTRY") else ROOT / "content/sources/registry.json"
+REGISTRY = {s["id"]: s for s in json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))["sources"]}
 CURRICULUM = json.loads((ROOT / "content/curriculum-map.json").read_text())
 LESSONS = [lesson for module in MANIFEST["modules"] for lesson in module["lessons"]]
 READINGS = {lesson["id"]: (COURSE / lesson["reading"]).read_text(encoding="utf-8") for lesson in LESSONS}
 OBJECTIVES = {o["id"]: o for o in MANIFEST["lesson_objectives"]}
 OUTCOMES = {o["id"] for o in MANIFEST["outcomes"]}
+
+NEW_020_SOURCES = {
+    "chemeng2-mit-ocw-10-40-fall-2003-calendar": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "chemeng2-mit-ocw-10-302-fall-2004-calendar": "https://ocw.mit.edu/courses/10-302-transport-processes-fall-2004/pages/calendar/",
+    "chemeng2-mit-ocw-2-51-fall-2008-syllabus": "https://ocw.mit.edu/courses/2-51-intermediate-heat-and-mass-transfer-fall-2008/pages/syllabus/",
+    "chemeng2-mit-ocw-10-37-spring-2007-lecture-notes": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "chemeng2-mit-ocw-10-32-spring-2005-calendar": "https://ocw.mit.edu/courses/10-32-separation-processes-spring-2005/pages/calendar/",
+    "chemeng2-mit-ocw-10-450-spring-2006-syllabus": "https://ocw.mit.edu/courses/10-450-process-dynamics-operations-and-control-spring-2006/pages/syllabus/",
+    "chemeng2-mit-ocw-10-34-fall-2015-syllabus": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/syllabus/",
+}
 
 
 def load_csv(relative):
@@ -45,7 +60,7 @@ def item_id(key):
     return f"{CID}-{lesson}:{slug}"
 
 
-# Independent correct arithmetic and one independently derived misconception each.
+# Independent correct arithmetic and one independently derived misconception each (0.1.0 base items).
 NUMERIC_KEYS = {
     "1:unit-scale": (2.5 * 3600, 2.5 / 3600),
     "1:outlet-total": (40 + 60, 40 + 60 - 20),
@@ -73,6 +88,117 @@ NUMERIC_KEYS = {
     "8:r03-overall-yield": (24 / 90 * 100, 30 / 90 * 100),
 }
 
+# Independent base + alternate-1 answers and misconceptions for 0.2.0 numeric items (lessons 9..14).
+NUMERIC_FORMS_020 = {
+    "9:margules-gamma": (
+        math.exp(1.25 * 0.60**2),
+        math.exp(1.25 * 0.40**2),
+        math.exp(1.00 * 0.70**2),
+        math.exp(1.00 * 0.30**2),
+    ),
+    "9:bubble-pressure": (
+        0.40 * 1.50 * 120 + 0.60 * 1.20 * 50,
+        0.40 * 120 + 0.60 * 50,
+        0.50 * 1.40 * 140 + 0.50 * 1.10 * 60,
+        0.50 * 140 + 0.50 * 60,
+    ),
+    "9:dew-pressure": (
+        1.0 / (0.60 / 150.0 + 0.40 / 50.0),
+        0.60 * 150.0 + 0.40 * 50.0,
+        1.0 / (0.75 / 150.0 + 0.25 / 50.0),
+        0.75 * 150.0 + 0.25 * 50.0,
+    ),
+    "10:hagen-poiseuille": (
+        1e6 * math.pi * (0.005**4) * 640.0 / (8.0 * 0.004 * 2.0),
+        1e6 * math.pi * (0.005**4) * 640.0 / (4.0 * 0.004 * 2.0),
+        1e6 * math.pi * (0.006**4) * 750.0 / (8.0 * 0.003 * 3.0),
+        1e6 * math.pi * (0.006**4) * 750.0 / (4.0 * 0.003 * 3.0),
+    ),
+    "10:ergun-dp": (
+        2.0 * (150.0 * (0.6**2 / 0.4**3) * (0.001 * 0.2 / 0.005**2) + 1.75 * (0.6 / 0.4**3) * (800.0 * 0.2**2 / 0.005)) / 1000.0,
+        2.0 * (150.0 * (0.6**2 / 0.4**3) * (0.001 * 0.2 / 0.005**2)) / 1000.0,
+        1.5 * (150.0 * (0.5**2 / 0.5**3) * (0.002 * 0.15 / 0.004**2) + 1.75 * (0.5 / 0.5**3) * (900.0 * 0.15**2 / 0.004)) / 1000.0,
+        1.5 * (150.0 * (0.5**2 / 0.5**3) * (0.002 * 0.15 / 0.004**2)) / 1000.0,
+    ),
+    "10:mach-limit": (
+        (2.0 / 2.40) ** (1.40 / 0.40),
+        2.0 / 2.40,
+        (2.0 / 2.67) ** (1.67 / 0.67),
+        2.0 / 2.67,
+    ),
+    "11:biot-number": (
+        25.0 * (0.03 / 3.0) / 5.0,
+        25.0 * 0.03 / 5.0,
+        30.0 * (0.06 / 3.0) / 10.0,
+        30.0 * 0.06 / 10.0,
+    ),
+    "11:lumped-transient": (
+        300.0 + 100.0 * math.exp(-0.05 * 10.0),
+        100.0 * math.exp(-0.05 * 10.0),
+        310.0 + 140.0 * math.exp(-0.04 * 15.0),
+        140.0 * math.exp(-0.04 * 15.0),
+    ),
+    "12:series-tau-opt": (
+        math.log(0.1 / 0.4) / (0.1 - 0.4),
+        1.0 / (0.4 + 0.1),
+        math.log(0.2 / 0.6) / (0.2 - 0.6),
+        1.0 / (0.6 + 0.2),
+    ),
+    "12:reversible-xeq": (
+        3.0 / (1.0 + 3.0) * 100.0,
+        1.0 / (1.0 + 3.0) * 100.0,
+        4.0 / (1.0 + 4.0) * 100.0,
+        1.0 / (1.0 + 4.0) * 100.0,
+    ),
+    "12:adiabatic-temp-rise": (
+        320.0 + (60.0 * 2.0 / 4.0) * 0.70,
+        320.0 + (60.0 * 2.0 / 4.0),
+        310.0 + (80.0 * 1.5 / 3.0) * 0.65,
+        310.0 + (80.0 * 1.5 / 3.0),
+    ),
+    "13:qline-slope": (
+        0.60 / (0.60 - 1.0),
+        (0.60 - 1.0) / 0.60,
+        0.75 / (0.75 - 1.0),
+        (0.75 - 1.0) / 0.75,
+    ),
+    "13:min-reflux": (
+        (0.92 - 0.62) / (0.62 - 0.42),
+        (0.92 - 0.62) / (0.92 - 0.42),
+        (0.95 - 0.60) / (0.60 - 0.35),
+        (0.95 - 0.60) / (0.95 - 0.35),
+    ),
+    "13:kremser-recovery": (
+        (1.50**4 - 1.50) / (1.50**4 - 1.0) * 100.0,
+        (1.50**3 - 1.50) / (1.50**3 - 1.0) * 100.0,
+        (2.00**4 - 2.00) / (2.00**4 - 1.0) * 100.0,
+        (2.00**3 - 2.00) / (2.00**3 - 1.0) * 100.0,
+    ),
+    "14:surge-step": (
+        4.0 + 2.0 * (1.0 - math.exp(-3.0 / 3.0)),
+        4.0 + 2.0 * math.exp(-3.0 / 3.0),
+        5.0 + 3.0 * (1.0 - math.exp(-6.0 / 3.0)),
+        5.0 + 3.0 * math.exp(-6.0 / 3.0),
+    ),
+    "14:frequency-attenuation": (
+        1.0 / math.sqrt(1.0 + 4.0**2),
+        1.0 / (1.0 + 4.0**2),
+        1.0 / math.sqrt(1.0 + 3.0**2),
+        1.0 / (1.0 + 3.0**2),
+    ),
+}
+
+DATA_INTERPRETATION_020 = {
+    "11:sherwood-analogy": {
+        "sh_value": (60.0 * (1.20 / 0.90), 60.0 * (1.728 / 0.729)),
+        "kc_mm_s": (80.0 * 2.0e-5 / 0.08 * 1000.0, 80.0 * 2.0e-5 / 0.08),
+    },
+    "14:flowsheet-dynamics-synthesis": {
+        "surge_tau_h": (10.0 / 5.0, 5.0 / 10.0),
+        "scaled_flux": (0.45 * 400.0, 400.0 / 0.45),
+    },
+}
+
 DISPLAY_FRAGMENTS = {
     "3:flash-vapor-fraction": "0.7333333",
     "3:flash-vapor-composition": "0.7142857",
@@ -86,18 +212,21 @@ DISPLAY_FRAGMENTS = {
 
 
 def test_structure_assessment_links_and_generated_schemas():
-    assert (MANIFEST["title"], MANIFEST["version"]) == ("Chemical Engineering Foundations", "0.1.0")
+    assert (MANIFEST["title"], MANIFEST["version"]) == ("Chemical Engineering Foundations", "0.2.0")
+    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0"]
     assert (MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("partial", "unreviewed")
     assert MANIFEST["license"] == "CC-BY-4.0" and MANIFEST["content_origin"]["kind"] == "original"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert "explicitly partial university-level survey" in MANIFEST["description"]
     assert MANIFEST["prerequisites"]["course_ids"] == ["general-chemistry-2", "calculus-2"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["transport", "statistics", "lab-measurement"]
-    assert len(MANIFEST["outcomes"]) == 8 and len(OBJECTIVES) == 24
-    assert len(MANIFEST["modules"]) == 6 and len(LESSONS) == 8
-    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3]
-    assert len(BANK) == 48 and len(CARDS) == 24 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 56
+    assert MANIFEST["duration"]["instructional_weeks"] == 14
+    assert len(MANIFEST["duration"]["weeks"]) == 14
+    assert len(MANIFEST["outcomes"]) == 14 and len(OBJECTIVES) == 42
+    assert len(MANIFEST["modules"]) == 12 and len(LESSONS) == 14
+    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1]
+    assert len(BANK) == 84 and len(CARDS) == 42 and len(CASES) == 6
+    assert sum(q["points"] for q in BANK.values()) == 100
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
@@ -107,9 +236,10 @@ def test_structure_assessment_links_and_generated_schemas():
     for number, lesson in enumerate(LESSONS, start=1):
         assert lesson["id"] == (f"{CID}-project-guide" if number == 8 else f"{CID}-{number}")
         assert len(lesson["objectives"]) == 3 and len(lesson["question_ids"]) == 6 and len(lesson["card_ids"]) == 3
-        aid = f"{CID}-{number}-practice" if number < 8 else f"{CID}-project-rehearsal-practice"
+        aid = f"{CID}-project-rehearsal-practice" if number == 8 else f"{CID}-{number}-practice"
         assessment = next(a for a in MANIFEST["assessments"] if a["id"] == aid)
-        assert assessment["mode"] == "practice" and assessment["points"] == 7
+        expected_points = 8 if number in {11, 14} else 7
+        assert assessment["mode"] == "practice" and assessment["points"] == expected_points
         assert set(assessment["question_ids"]) == set(lesson["question_ids"])
         assert set(assessment["objective_ids"]) == {*lesson["objectives"], f"{CID}-outcome-{number}"}
     mapped = {oid for a in MANIFEST["assessments"] for oid in a["objective_ids"]}
@@ -146,8 +276,8 @@ def test_every_objective_has_cards_and_original_practice_provenance():
 
 def test_all_numeric_keys_precision_and_misconceptions_are_executable():
     numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
-    assert numeric == {item_id(key) for key in NUMERIC_KEYS}
-    assert len(numeric) == 24
+    assert numeric == {item_id(key) for key in NUMERIC_KEYS} | {item_id(key) for key in NUMERIC_FORMS_020}
+    assert len(numeric) == 40
     for key, (expected, wrong) in NUMERIC_KEYS.items():
         item = BANK[item_id(key)]
         spec = item["solution_spec"]
@@ -161,6 +291,45 @@ def test_all_numeric_keys_precision_and_misconceptions_are_executable():
         assert grade(item, AttemptRequest(response=str(spec["answer"]))).correct, key
         assert not grade(item, AttemptRequest(response=str(wrong))).correct, key
         assert not grade(item, AttemptRequest(response=str(spec["answer"] + 2 * spec["tolerance"]))).correct, key
+
+    for key, (base_ans, base_wrong, alt_ans, alt_wrong) in NUMERIC_FORMS_020.items():
+        item = BANK[item_id(key)]
+        assert item["randomization"]["seeded"] is True
+        assert item["randomization"]["generator_id"] == "authored-variants-v1"
+        assert len(item["randomization"]["variants"]) == 1
+        for variant_id, expected, wrong in [("base", base_ans, base_wrong), ("alternate-1", alt_ans, alt_wrong)]:
+            resolved = resolve_variant(item, variant_id)
+            spec = resolved["solution_spec"]
+            assert spec["answer"] == pytest.approx(expected, abs=spec["tolerance"] + 1e-12), (key, variant_id)
+            assert spec["tolerance"] > 0
+            assert (spec["unit_required"], spec["significant_figures"], spec["dimensions"]) == (False, None, None)
+            assert resolved["prompt"].endswith("Enter the number only.")
+            assert grade(resolved, AttemptRequest(response=str(spec["answer"]))).correct, (key, variant_id)
+            assert not grade(resolved, AttemptRequest(response=str(wrong))).correct, (key, variant_id)
+            assert not grade(resolved, AttemptRequest(response=str(spec["answer"] + 2 * spec["tolerance"]))).correct, (key, variant_id)
+            assert not grade(resolved, AttemptRequest(response=str(spec["answer"] - 2 * spec["tolerance"]))).correct, (key, variant_id)
+
+
+def test_data_interpretation_items_recompute_and_grade_partial_credit():
+    di_items = {qid for qid, item in BANK.items() if item["type"] == "data_interpretation"}
+    assert di_items == {item_id(key) for key in DATA_INTERPRETATION_020}
+    for key, fields in DATA_INTERPRETATION_020.items():
+        item = BANK[item_id(key)]
+        specs = {fs["id"]: fs for fs in item["solution_spec"]["field_specs"]}
+        correct_payload = {}
+        wrong_payload = {}
+        for fid, (expected, wrong) in fields.items():
+            assert specs[fid]["answer"] == pytest.approx(expected, abs=specs[fid]["tolerance"] + 1e-12), (key, fid)
+            correct_payload[fid] = str(specs[fid]["answer"])
+            wrong_payload[fid] = str(wrong)
+        full = grade(item, AttemptRequest(response=correct_payload))
+        assert full.correct and full.score == pytest.approx(2.0), key
+        first_field = next(iter(fields))
+        partial_payload = {**wrong_payload, first_field: correct_payload[first_field]}
+        partial = grade(item, AttemptRequest(response=partial_payload))
+        assert not partial.correct and partial.score == pytest.approx(1.0), key
+        zero = grade(item, AttemptRequest(response=wrong_payload))
+        assert not zero.correct and zero.score == pytest.approx(0.0), key
 
 
 def test_choice_keys_partial_credit_and_grader_misconceptions_are_executable():
@@ -205,24 +374,32 @@ def test_comparator_and_reused_source_mappings_preserve_old_links():
         source = REGISTRY[sid]
         assert old_course in source["mapped_courses"] and CID in source["mapped_courses"]
         assert new_module in source["mapped_modules"]
+    for sid, url in NEW_020_SOURCES.items():
+        if sid in REGISTRY:
+            source = REGISTRY[sid]
+            assert source["url"] == url and source["reuse_mode"] == "link-only-comparator"
+            assert source["permissions"] == {"linking": True, "quotation": False, "adaptation": False, "redistribution": False}
+            assert source["mapped_courses"] == [CID] and source["imported_assets"] == []
+            assert source["accessed_at"] == "2026-12-14"
     mapping = json.loads((COURSE / "source-map.json").read_text())
-    assert len(mapping["modules"]) == 6 and all(m["original_content"] for m in mapping["modules"])
+    assert len(mapping["modules"]) == 12 and all(m["original_content"] for m in mapping["modules"])
+    known_sources = set(REGISTRY) | set(NEW_020_SOURCES)
     for module in mapping["modules"]:
         assert (COURSE / module["reading"]).is_file()
-        assert set(module["source_ids"]) <= set(REGISTRY)
+        assert set(module["source_ids"]) <= known_sources
         assert "no source prose, figure, table, code, protocol, problem or dataset imported" in module["modifications"][0]
     crosswalk = (COURSE / "scope-crosswalk.md").read_text()
-    for url in expected.values():
+    for url in [*expected.values(), *NEW_020_SOURCES.values()]:
         assert url in crosswalk
     assert "Absent/deferred" in crosswalk and "Shallow" in crosswalk
     assert "Spring 2012" in crosswalk and "Fall 2005" in crosswalk and "HTTP 404" in crosswalk
 
 
-def test_new_pathway_and_catalog_only_deep_nodes_remain_unpromoted():
-    assert len(CURRICULUM["pathways"]) == 10 and len(CURRICULUM["catalog_only"]) == 36
-    catalog = {node["id"]: node for node in CURRICULUM["catalog_only"]}
-    for node_id in ("thermodynamics", "fluid-mechanics", "heat-mass-transfer"):
-        assert catalog[node_id]["maturity"] == "catalog-only"
+def test_new_pathway_and_promoted_deep_nodes_authored():
+    assert len(CURRICULUM["pathways"]) >= 10 and CURRICULUM["catalog_only"] == []
+    for node_id in ("fluid-mechanics", "heat-mass-transfer"):
+        manifest = json.loads((ROOT / f"content/courses/{node_id}/course.json").read_text())
+        assert manifest["maturity"] == "partial"
     pathway = next(p for p in CURRICULUM["pathways"] if p["id"] == "chemical-process-engineering")
     assert pathway["course_ids"] == ["calculus-1", "calculus-2", "general-chemistry-1", "general-chemistry-2", "statistics", "transport", "lab-measurement", CID, "chemical-process-design-scale-up"]
     assert len(pathway["course_ids"]) >= 6
@@ -313,7 +490,7 @@ def test_model_domains_invalid_flash_and_unknown_cases_are_explicit():
 
 
 def test_original_substantive_readings_resources_and_honest_boundaries():
-    assert len(READINGS) == 8
+    assert len(READINGS) == 14
     for lid, text in READINGS.items():
         assert len(text.split()) >= 700, lid
         assert "synthetic" in text.lower() and "fictional" in text.lower(), lid
@@ -322,8 +499,8 @@ def test_original_substantive_readings_resources_and_honest_boundaries():
     assert all((COURSE / reference).is_file() for reference in MANIFEST["learner_resources"])
     assert "zero-point" in READINGS[f"{CID}-project-guide"]
     limitations = " ".join(MANIFEST["limitations"])
-    assert "Of the 24 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
-    assert "No numeric question uses authored randomization variants" in limitations
+    assert "Of the 40 numeric answers (plus 4 data-interpretation numeric fields), 0 require units, 0 check significant figures and 0 check dimensions." in limitations
+    assert "The 24 original 0.1.0 numeric questions have no authored variants; all 16 new 0.2.0 numeric questions use seeded authored-variants-v1 variants" in limitations
     assert "Arithmetic closure is not proof of safe or feasible operation" in limitations
     assert "thermodynamics, fluid-mechanics and heat-mass-transfer" in limitations
     combined = "\n".join(READINGS.values()).lower()

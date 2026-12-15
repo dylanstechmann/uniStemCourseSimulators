@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "analytical-chemistry",
+  "cases": [
+    {
+      "id": "analytical-chemistry:case",
+      "prompt": "Two synthetic laboratories analyze split aliquots of a single sample against the same external calibration curve (slope 5.00 sig/μM) and report identical signal S_0 = 20.0 sig (4.00 μM apparent), yet orthogonal controls show 40% matrix suppression in Lab A and a 5.00 sig unresolved co-eluting interferent in Lab B. Explain why S_0 and R^2 = 0.9999 fail to identify concentration, compute both true values, and propose two orthogonal controls without inventing clinical or GMP claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "analytical-chemistry-15-objective-1",
+        "analytical-chemistry-15-objective-2",
+        "analytical-chemistry-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "analytical-chemistry-case-criterion-1",
+          "criterion": "Explains why a scalar signal confounds multiplicative suppression and additive co-elution, recovering 6.667 μM (Lab A) and 3.00 μM (Lab B).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "analytical-chemistry-case-criterion-2",
+          "criterion": "Proposes orthogonal diagnostics such as standard additions, PDA spectral peak purity, or MS/MS qualifier ion ratios.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "analytical-chemistry-case-criterion-3",
+          "criterion": "Keeps conclusions bounded to synthetic analytical identifiability without clinical diagnostic, regulatory, or SOP claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "analytical-chemistry:project-m1-calibration",
+      "prompt": "Integrative method-screening project milestone 1 (suggested week 13). Compute signal-based LOD = 3 * sigma_blank / m and standard-addition matrix ratio MR = m_SA / m for candidates P_A, P_B, P_C, and P_D in assessment-specs/method-validation-candidates.csv (Project Tasks 1 and 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "analytical-chemistry-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I calculated LOD = 3 * sigma_blank / m and MR = m_SA / m for P_A..P_D without reusing rehearsal values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I flagged P_B and P_C for exceeding LOD <= 0.50 μM and P_C for failing 0.85 <= MR <= 1.15.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the homoscedastic blank noise and zero-additive-interferent assumptions.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "analytical-chemistry:project-m2-chromatography",
+      "prompt": "Integrative method-screening project milestone 2 (suggested week 13). Compute van Deemter plate height H, plate count N, and Purnell resolution R_s for P_A..P_D, and classify each velocity relative to u_opt = sqrt(B/C) (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "analytical-chemistry-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I converted mm/s and ms consistently to obtain H in μm and N = 1000*L_mm / H for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I computed Purnell R_s and identified P_C as failing both N >= 12000 and R_s >= 1.50.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I checked whether each candidate operates above or below u_opt = sqrt(B/C).",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "analytical-chemistry:project-m3-uncertainty",
+      "prompt": "Integrative method-screening project milestone 3 (suggested week 13). Compute combined relative standard uncertainty u_rel = sqrt(u_cal^2 + u_vol^2 + u_rep^2) for P_A..P_D and identify each candidate's dominant variance term (Project Task 4).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "analytical-chemistry-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I propagated calibration, volumetric, and replicate %RSDs in quadrature before comparing against 3.50%.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I verified that P_A, P_B, and P_D satisfy u_rel <= 3.50% while P_C exceeds 3.50% (3.852%).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I identified the largest squared variance contributor for each candidate.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "analytical-chemistry:project-m4-screening",
+      "prompt": "Integrative method-screening project milestone 4 (suggested week 14). Apply all five thresholds jointly to P_A..P_D, name every passing candidate (P_A and P_D), and state the exact binding failure reason(s) for P_B and P_C (Project Task 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "analytical-chemistry-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I confirmed my spreadsheet logic on the separate rehearsal CSV (R_ALPHA passes all 5; R_BETA fails all 5) first.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_A and P_D as passing all five screening bounds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I reported P_B's sole failure (LOD = 0.600 μM > 0.50 μM) and all five failures for P_C.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "analytical-chemistry:project-m5-limits-scope",
+      "prompt": "Integrative method-screening project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five equations, propose an orthogonal check for each without writing an instrument SOP, and separate algebraic screening from clinical or regulatory claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "analytical-chemistry-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I named at least two idealizations (homoscedastic blank noise, zero additive interference, Gaussian symmetry, independent variances).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational orthogonal diagnostics (e.g., spectral peak purity, serial dilution, paired controls).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I kept algebraic screening explicitly separate from FDA/EMA/ICH validation, clinical diagnostics, and GMP release.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

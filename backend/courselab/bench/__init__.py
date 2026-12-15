@@ -17,17 +17,19 @@ from .cryopreservation import CryopreservationRun
 from .engine import ActionRejected, ProtocolInvalid, ProtocolModel, replay
 from .exposure import ExposureResponse
 from .hpsc_maintenance import HpscMaintenance
+from .liquid_handler_calibration import AutonomousLiquidHandlerCalibration
 from .media_prep import SupplementedMediumPreparation
 from .passaging import AdherentPassage
 from .pipette import PipetteVerification
 from .plate_count import AerobicPlateCount
+from .shielding_interlock_audit import SyntheticShieldingInterlockAudit
 
 MODELS: dict[str, type[ProtocolModel]] = {
     model.protocol_id: model for model in (
         PipetteVerification, AerobicPlateCount, BiosafetyCabinetSession,
         AutoclaveValidation, ExposureResponse, HemocytometerCount, AsepticMediumChange,
         SupplementedMediumPreparation, AdherentPassage, CryopreservationRun, ContaminationDiagnosis,
-        HpscMaintenance,
+        HpscMaintenance, AutonomousLiquidHandlerCalibration, SyntheticShieldingInterlockAudit,
     )
 }
 

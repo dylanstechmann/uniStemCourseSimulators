@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "bioethics",
+  "cases": [
+    {
+      "id": "bioethics:case",
+      "prompt": "A synthetic translational literature reports PPV = 0.8000 at alpha = 0.05 and power = 0.80, while a synthetic resource allocation achieves utilitarian mean u_bar = 0.650. Explain why neither scalar match uniquely identifies (R, u) or subgroup utilities (u_1, u_2) and propose two orthogonal perturbations or checks that break these degeneracies without claiming IRB, clinical trial, or regulatory authority.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "bioethics-16-objective-1",
+        "bioethics-16-objective-2",
+        "bioethics-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "bioethics-case-criterion-1",
+          "criterion": "Explains that PPV(R, u) = c traces a non-unique level curve at fixed alpha = 0.05 and requires perturbing alpha (e.g., 0.05 -> 0.005) or auditing pre-registration to separate low-bias priors from high-bias inflation.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "bioethics-case-criterion-2",
+          "criterion": "Shows that evaluating Atkinson U_EDE across eta in {0, 1, 2} and checking minimum subgroup utility breaks equal-mean utilitarian degeneracies cleanly.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "bioethics-case-criterion-3",
+          "criterion": "Keeps conclusions bounded to synthetic model identifiability without clinical trial execution, FDA/EMA regulatory, human dosing, or IRB approval claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "bioethics:project-m1-integrity",
+      "prompt": "Coupled translational governance project milestone 1 (suggested week 13). Compute Bayesian study PPV from pre-study odds R, alpha, power, and bias u for candidates PG_1, PG_2, PG_3, and PG_4 in assessment-specs/translational-governance-candidates.csv and check PPV >= 0.650 (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "bioethics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed Ioannidis Bayesian PPV independently for all four project candidates without reusing rehearsal numbers.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I flagged PG_3 (PPV = 0.2129 < 0.650) as failing statistical integrity while PG_1, PG_2, and PG_4 pass.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the symmetric binary-threshold idealization of the Ioannidis bias parameter u.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "bioethics:project-m2-privacy",
+      "prompt": "Coupled translational governance project milestone 2 (suggested week 13). Compute cumulative epsilon-differential privacy budget eps_tot = k * eps_q for PG_1..PG_4 and compare against the 1.50 screening ceiling (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "bioethics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I computed eps_tot = k * eps_q accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I identified PG_3 (eps_tot = 2.40 > 1.50) as violating the cumulative privacy ceiling.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted that linear sequential composition is a conservative upper bound compared with Renyi DP accounting.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "bioethics:project-m3-fairness",
+      "prompt": "Coupled translational governance project milestone 3 (suggested week 13). Compute equal-opportunity sensitivity disparity |Delta TPR| = |TPR_A - TPR_B| for PG_1..PG_4 and evaluate margin below 0.050 (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "bioethics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed |TPR_A - TPR_B| across all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I flagged both PG_2 (0.110 > 0.050) and PG_3 (0.150 > 0.050) as failing equal-opportunity parity.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that TPR parity alone omits FPR/PPV Chouldechova trade-offs when subgroup base rates differ.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "bioethics:project-m4-durc-equity",
+      "prompt": "Coupled translational governance project milestone 4 (suggested week 14). Compute expected DURC harm E[L] and Atkinson equity-adjusted utility U_EDE(2) for PG_1..PG_4, apply all five thresholds jointly, and name every passing candidate and rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "bioethics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed E[L] and Atkinson U_EDE(2) accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified PG_1 and PG_4 as passing all five checks, PG_2 as failing only |Delta TPR| (0.110 > 0.050), and PG_3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation workflow on the separate rehearsal CSV (RG_ALPHA, RG_BETA) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "bioethics:project-m5-limits-scope",
+      "prompt": "Coupled translational governance project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an orthogonal analytical check for each, and separate algebraic candidate screening from clinical trial execution, regulatory approval, or IRB authorization claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "bioethics-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., symmetric bias u, linear DP composition, TPR-only fairness, linear DURC expectation, equal-weight U_EDE).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational analytical checks (e.g., alpha-tightening probes, Chouldechova FPR checks, eta-sensitivity sweeps).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from clinical trial execution, FDA/EMA regulatory approval, human dosing, commercialization, and IRB certification.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

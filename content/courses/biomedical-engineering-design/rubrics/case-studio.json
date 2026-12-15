@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "biomedical-engineering-design",
+  "cases": [
+    {
+      "id": "biomedical-engineering-design:case",
+      "prompt": "A synthetic bioinstrumentation front-end achieves effective common-mode rejection CMRR_eff = 79.17 dB at electrode impedance mismatch dZe = 2.0 kOhm, and a separate metrology check reports Gage R&R %GRR = 14.0%. Explain why neither scalar measurement uniquely identifies (CMRR_amp, Zin,cm) or (sigma_repeat, sigma_reprod), and propose two orthogonal verification perturbations that resolve the degeneracies without claiming clinical or regulatory validation.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biomedical-engineering-design-16-objective-1",
+        "biomedical-engineering-design-16-objective-2",
+        "biomedical-engineering-design-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "biomedical-engineering-design-case-criterion-1",
+          "criterion": "Explains that 1/CMRR_eff = 1/CMRR_amp + dZe/Zin,cm leaves internal amplifier rejection and common-mode input impedance confounded at a single dZe, requiring dZe = 0 and stepped series resistor sweeps.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "biomedical-engineering-design-case-criterion-2",
+          "criterion": "Explains that pooled %GRR confounds equipment repeatability (sigma_repeat) with operator reproducibility (sigma_reprod), requiring a crossed multi-operator ANOVA design.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "biomedical-engineering-design-case-criterion-3",
+          "criterion": "Keeps conclusions strictly bounded to synthetic mathematical model identifiability without clinical trial, FDA/EMA regulatory, commercialization, or human dosing claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design:project-m1-isolation-noise",
+      "prompt": "Coupled instrument verification milestone 1 (suggested week 13). Compute mains capacitive leakage current I_leak (uA) and first-order input-referred AFE RMS noise vn,rms (uV) for candidates P_B1, P_B2, P_B3, and P_B4 in assessment-specs/biomedical-instrument-candidates.csv and check against I_leak <= 10.0 uA and vn,rms <= 1.00 uV_rms (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biomedical-engineering-design-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I calculated I_leak = 2*pi*60*240*C_iso independently for P_B1..P_B4 without reusing rehearsal numbers.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I computed input-referred vn,rms using equivalent noise bandwidth Bn = (pi/2)*f_-3dB and flagged P_B3 as failing both leakage (12.67 uA) and noise (2.023 uV_rms).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the purely capacitive isolation and white-only noise idealizations.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design:project-m2-transport-thermal",
+      "prompt": "Coupled instrument verification milestone 2 (suggested week 13). Compute conceptual steady-state bioheat temperature rise dT_ss = (rho * SAR) / W_b for P_B1..P_B4 and compare against the 1.50 K screening bound (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biomedical-engineering-design-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I maintained consistent SI units (kg/m^3 * W/kg / [W/(m^3*K)] = K) across all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I identified both P_B2 (1.867 K) and P_B3 (1.983 K) as exceeding the 1.50 K conceptual thermal limit while P_B1 and P_B4 stay below 1.50 K.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I documented that uniform steady-state Pennes perfusion omits transient heating and local geometry gradients.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design:project-m3-fatigue-sterilization",
+      "prompt": "Coupled instrument verification milestone 3 (suggested week 13). Compute the modified Goodman cyclic fatigue safety factor nf for P_B1..P_B4 and evaluate margin above nf >= 1.50 (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biomedical-engineering-design-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I applied the notch factor Kf to alternating stress sigma_a while dividing mean stress sigma_m by sigma_u = 600 MPa.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I verified that P_B1 (1.933), P_B2 (1.721), and P_B4 (2.074) clear nf >= 1.50 while P_B3 (0.782) fails below 1.0.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that smooth uniaxial Goodman scoring excludes environmental corrosion-fatigue and sterilization polymer embrittlement.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design:project-m4-reliability-tolerance",
+      "prompt": "Coupled instrument verification milestone 4 (suggested week 14). Compute Gage R&R %GRR for P_B1..P_B4, apply all five screening thresholds jointly, and name every passing candidate and every rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biomedical-engineering-design-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed %GRR accurately for P_B1..P_B4 and flagged P_B3 (19.61%) as exceeding 10.0%.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_B1 and P_B4 as passing all five checks, P_B2 as failing only dT_ss (1.867 K > 1.50 K), and P_B3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation pipeline on the separate rehearsal CSV (R_BIO_1, R_BIO_2) before scoring project candidates.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design:project-m5-limits-scope",
+      "prompt": "Coupled instrument verification milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an orthogonal verification check for each, and separate algebraic candidate screening from clinical trials, FDA/EMA regulatory approval, commercialization, or human dosing claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biomedical-engineering-design-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., purely capacitive C_iso, white-only noise floor, lumped Pennes perfusion, smooth Goodman fatigue, pooled %GRR).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-clinical bench checks (e.g., dual-frequency leakage test, 1/f spectral sweep, multi-operator ANOVA).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from clinical translation, clinical trials, FDA 510(k)/PMA or EMA regulatory clearance, commercialization, and human patient dosing.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

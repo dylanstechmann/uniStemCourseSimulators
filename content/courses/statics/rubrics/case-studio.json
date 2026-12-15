@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "statics",
+  "cases": [
+    {
+      "id": "statics:case",
+      "prompt": "On a 6.00 m simply supported beam, both a uniform load w0 = 10.0 kN/m and a symmetric tent load peaking at 20.0 kN/m produce identical support reactions R_A = R_B = 30.0 kN; separately, a stationary 400 N block under a 60 N horizontal pull provides no unique mu_s. Explain why neither observation uniquely identifies load shape or static friction coefficient, and propose orthogonal checks without making PE certification or construction-approval claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "statics-16-objective-1",
+        "statics-16-objective-2",
+        "statics-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "statics-case-criterion-1",
+          "criterion": "Shows that external support reactions depend only on total load and centroid, whereas midspan internal moment separates 45.0 kN*m from 60.0 kN*m.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "statics-case-criterion-2",
+          "criterion": "Explains that static equilibrium below slip gives only the lower bound mu_s >= 0.15 and requires increasing tangential load to impending slip.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "statics-case-criterion-3",
+          "criterion": "Keeps conclusions strictly within synthetic rigid-body equilibrium identifiability without PE structural stamping, building-code compliance, or construction approval claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "statics:project-m1-reactions",
+      "prompt": "Coupled gantry-truss & friction-brake rig project milestone 1 (suggested week 13). Compute gantry vertical support reaction R_A = (w0*L + P)/2 and peak midspan bending moment M_max = w0*L^2/8 + P*L/4 for P_S1..P_S4 in assessment-specs/truss-frame-rig-candidates.csv and check R_A <= 120.0 kN and M_max <= 260.0 kN*m (Project Tasks 1 and 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "statics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed R_A and M_max independently for all four candidates P_S1..P_S4 without reusing rehearsal values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I flagged P_S3 as exceeding both R_A <= 120.0 kN (130.0 kN) and M_max <= 260.0 kN*m (462.5 kN*m).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the simply supported single-span rigid-beam idealization.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "statics:project-m2-truss-brace",
+      "prompt": "Coupled gantry-truss & friction-brake rig project milestone 2 (suggested week 13). Compute inclined brace axial force F_brace = V_b / sin(theta) for P_S1..P_S4 and check F_brace <= 110.0 kN (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "statics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I converted truss_angle_deg cleanly to radians before evaluating sin(theta) for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I verified P_S1 (90.23 kN), P_S2 (92.66 kN), and P_S4 (93.99 kN) pass <= 110.0 kN while P_S3 (149.10 kN) fails.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted that axial brace screening ignores Euler buckling and connection gusset eccentricities.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "statics:project-m3-bending-moment",
+      "prompt": "Coupled gantry-truss & friction-brake rig project milestone 3 (suggested week 13). Compute friction-brake slip utilization ratio eta_slip = F_d / (mu_s * N_s) for P_S1..P_S4 and identify single-channel slip failures against eta_slip <= 0.850 (Project Task 4).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "statics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I evaluated mu_s * N_s and eta_slip for all four candidates with consistent kN units.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified both P_S2 (eta_slip = 0.9545) and P_S3 (eta_slip = 0.9905) as exceeding the 0.850 threshold.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I explained why dry Coulomb screening neglects dynamic impact and moisture contamination.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "statics:project-m4-friction-overturning",
+      "prompt": "Coupled gantry-truss & friction-brake rig project milestone 4 (suggested week 14). Compute overturning stability factor SF_OT = (W_g * b) / (F_o * h_o) for P_S1..P_S4, apply all five thresholds jointly, and name every passing candidate and every rejection reason (Project Task 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "statics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed SF_OT accurately against the >= 1.500 stability floor for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_S1 and P_S4 as passing all five checks, P_S2 as failing only eta_slip (0.9545 > 0.850), and P_S3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation script on the rehearsal table (R_RIG_1, R_RIG_2) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "statics:project-m5-limits-scope",
+      "prompt": "Coupled gantry-truss & friction-brake rig project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an analytical check for each, and separate algebraic candidate screening from PE certification or construction approval (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "statics-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., rigid-beam support, constant dry mu_s, two-force brace pin assumption, rigid-toe overturning).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational analytical checks (e.g., section stress/deflection follow-on in mechanics-of-materials, multi-angle brace sensitivity).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from PE structural certification, building-code compliance, and construction approval.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "signals-and-systems",
+  "cases": [
+    {
+      "id": "signals-and-systems:case",
+      "prompt": "A synthetic LTI filter shows identical DC gain 1.0 and identical magnitude |H(j*omega)| across all frequencies under two candidate models H_1(s) = 100/(s + 100) and H_3(s) = (100/(s + 100))*((200 - s)/(200 + s)), while a single-rate FFT at f_s = 1000 Hz shows a single peak at 350 Hz. Explain why neither magnitude-only sweeps nor single-rate captures uniquely identify the model or tone frequency, and propose two orthogonal probes without making hardware or regulatory claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "signals-and-systems-16-objective-1",
+        "signals-and-systems-16-objective-2",
+        "signals-and-systems-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "signals-and-systems-case-criterion-1",
+          "criterion": "Explains that RHP all-pass factor (200 - s)/(200 + s) preserves |H(j*omega)| identically across all frequencies and requires phase/group-delay (10.0 ms excess DC delay) or step-undershoot probes to distinguish from H_1(s).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "signals-and-systems-case-criterion-2",
+          "criterion": "Demonstrates that single-rate sampling at f_s = 1000 Hz aliases k*1000 +/- 350 Hz identically and requires dual-rate re-sampling (e.g., f_{s,2} = 1100 Hz) to break the folding congruence.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "signals-and-systems-case-criterion-3",
+          "criterion": "Keeps conclusions bounded strictly to synthetic LTI model identifiability without FCC RF licensing, hardware calibration, or clinical ECG/EEG diagnostic claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "signals-and-systems:project-m1-droop-aliasing",
+      "prompt": "Signal-chain audit project milestone 1 (suggested week 13). Compute passband droop D_pb and first-image anti-aliasing attenuation A_AA in decibels for candidates P_S1, P_S2, P_S3, and P_S4 in assessment-specs/signal-chain-candidates.csv and check D_pb <= 0.50 dB and A_AA >= 40.0 dB (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "signals-and-systems-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed D_pb and A_AA at f_img = f_s - f_pb independently for all four project candidates without reusing rehearsal values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I flagged P_S2 as passing D_pb <= 0.50 dB yet failing A_AA >= 40.0 dB (31.8380 dB), and flagged P_S3 as failing both D_pb and A_AA.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the nominal Butterworth magnitude idealization without analog component tolerance spread.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "signals-and-systems:project-m2-group-delay",
+      "prompt": "Signal-chain audit project milestone 2 (suggested week 13). Compute total low-frequency chain group delay tau_tot (Butterworth + ZOH + symmetric FIR) in milliseconds for P_S1..P_S4 and check tau_tot <= 4.00 ms (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "signals-and-systems-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I summed Butterworth DC delay 1/(2*pi*f_c*sin(pi/(2N))), ZOH delay 0.5/f_s, and FIR delay (M_tap - 1)/(2*f_s) in consistent ms units for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I confirmed P_S1 (3.4432 ms), P_S2 (2.7309 ms), and P_S4 (2.9051 ms) satisfy tau_tot <= 4.00 ms while P_S3 (6.9322 ms) fails.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted that evaluating Butterworth delay only at omega = 0 underestimates delay peaking near f_c.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "signals-and-systems:project-m3-dft-stability",
+      "prompt": "Signal-chain audit project milestone 3 (suggested week 13). Compute DFT bin spacing delta_f = f_s / N_FFT in hertz and verify discrete IIR pole radius r_max <= 0.920 for P_S1..P_S4 (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "signals-and-systems-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed delta_f accurately for P_S1 (5.000 Hz), P_S2 (5.469 Hz), P_S3 (17.188 Hz), and P_S4 (9.375 Hz).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I flagged P_S3 as failing both delta_f <= 10.0 Hz and pole-radius margin r_max <= 0.920 (r_max = 0.960).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I explained why keeping r_max well below 1.0 preserves causal BIBO stability margin under small coefficient rounding.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "signals-and-systems:project-m4-candidate-selection",
+      "prompt": "Signal-chain audit project milestone 4 (suggested week 14). Apply all five thresholds jointly across P_S1..P_S4, identify every passing candidate and rejection reason, and analyze the f_c vs. f_s trade-off on P_S2 (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "signals-and-systems-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I identified P_S1 and P_S4 as passing all five checks, P_S2 as failing solely on A_AA (31.8380 dB < 40.0 dB), and P_S3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I quantified why simply lowering f_c on P_S2 without raising f_s would raise passband droop D_pb and Butterworth delay.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation pipeline on the separate rehearsal CSV (R_SIG_1, R_SIG_2) before evaluating P_S1..P_S4.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "signals-and-systems:project-m5-limits-scope",
+      "prompt": "Signal-chain audit project milestone 5 (suggested week 14). Document at least two idealizing assumptions across the five equations, propose an analytical check for each, and separate algebraic screening from regulatory or clinical claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "signals-and-systems-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (DC-only Butterworth delay, zero analog component tolerance, unmodeled quantization/limit cycles, zero ADC jitter).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed analytical checks (computing tau_BW(omega) across [0, f_pb], Monte Carlo/corner tolerance bounds, dual-rate aliasing checks).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from FCC RF compliance, hardware qualification, and clinical medical-device diagnosis.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

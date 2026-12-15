@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "dynamics",
+  "cases": [
+    {
+      "id": "dynamics:case",
+      "prompt": "A synthetic 20.0 kg SDOF isolator exhibits steady displacement amplitude X = 4.704 mm at excitation omega = 30.0 rad/s under harmonic force F_0 = 50.0 N, and a cylindrical roller exits an inclined drop with speed slightly below sqrt(2*g*h). Explain why neither single-point observation uniquely identifies (k, zeta) or (I_G, mu_k), and propose two orthogonal dynamical probes that break the degeneracies without claiming physical hardware qualification.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "dynamics-16-objective-1",
+        "dynamics-16-objective-2",
+        "dynamics-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "dynamics-case-criterion-1",
+          "criterion": "Explains that a single steady amplitude X(omega_1) constrains only a curve in (k, c) space and requires sweeping omega across omega_n (phi = 90 deg) plus free-decay log decrement to separate k and zeta.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "dynamics-case-criterion-2",
+          "criterion": "Shows that measuring angular rate omega alongside center speed v_G tests the no-slip relation v_G = omega*R to distinguish rotational inertia I_G from sliding friction loss.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "dynamics-case-criterion-3",
+          "criterion": "Keeps conclusions strictly within synthetic mathematical model identifiability without physical machine certification, crashworthiness, or clinical biomechanics claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "dynamics:project-m1-kinematics-inertia",
+      "prompt": "Coupled rotor-isolator project milestone 1 (suggested week 13). Compute composite pivot mass moment of inertia I_O = 0.5*M_d*R^2 + (1/3)*m_a*L^2 and startup arm-tip tangential acceleration a_t,tip = (tau_d/I_O)*L for candidates P_D1..P_D4 in assessment-specs/rotor-isolator-candidates.csv and check I_O <= 4.50 kg*m^2 and a_t,tip <= 18.0 m/s^2 (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "dynamics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed composite inertia I_O independently for P_D1..P_D4 using 0.5*M_d*R^2 + (1/3)*m_a*L^2 without reusing rehearsal values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I computed startup tip acceleration a_t,tip and flagged P_D3 as exceeding both I_O (8.168 > 4.50) and a_t,tip (23.51 > 18.0) thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the rigid-arm and rigid-shaft idealizations neglecting flexural compliance.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "dynamics:project-m2-kinetics-energy",
+      "prompt": "Coupled rotor-isolator project milestone 2 (suggested week 13). Evaluate startup torque-to-inertia scaling and steady rotational kinetic energy 0.5*I_O*omega^2 across P_D1..P_D4 to verify dynamic drive consistency (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "dynamics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I maintained consistent SI units (N*m / (kg*m^2) = rad/s^2 and 0.5*I_O*omega^2 = J) across all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I verified how increasing disk mass and arm length rapidly increases I_O as R^2 and L^2 while demanding higher startup torque.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I confirmed bearing friction and aerodynamic drag are omitted in the algebraic startup acceleration check.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "dynamics:project-m3-vibration-natural",
+      "prompt": "Coupled rotor-isolator project milestone 3 (suggested week 13). Compute total assembly mass M_tot, isolator natural frequency omega_n, damping ratio zeta, and operating frequency ratio r = omega/omega_n for P_D1..P_D4, checking r >= 2.00 (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "dynamics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed omega_n = sqrt(k/M_tot), zeta = c/(2*sqrt(M_tot*k)), and r = omega/omega_n accurately for P_D1..P_D4.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified P_D1, P_D2, and P_D4 as satisfying r >= 2.00 while P_D3 fails at r = 1.479.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that P_D2 exhibits high isolator damping zeta = 0.6723 even though its frequency ratio r = 2.050 clears 2.00.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "dynamics:project-m4-forced-isolation",
+      "prompt": "Coupled rotor-isolator project milestone 4 (suggested week 14). Compute steady-state force transmissibility T_R and housing displacement amplitude X_ss (mm) for P_D1..P_D4, apply all five thresholds jointly, and document every passing candidate and rejection cause (Project Task 4).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "dynamics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed T_R and X_ss (mm) accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_D1 and P_D4 as passing all five checks, P_D2 as failing solely T_R (0.6940 > 0.350 due to excessive high-frequency dashpot bypass), and P_D3 as failing all five bounds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation pipeline on the separate rehearsal CSV (R_DYN_1, R_DYN_2) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "dynamics:project-m5-limits-scope",
+      "prompt": "Coupled rotor-isolator project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an orthogonal check for each, and distinguish algebraic threshold screening from physical machine certification or safety approval (Project Tasks 5-6).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "dynamics-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., rigid-arm inertia, decoupled SDOF vertical translation neglecting rocking, steady-state omission of resonance startup).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational analytical checks (e.g., frequency sweep across omega_n, phase measurement, two-axis modal coupling check).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from physical machine safety certification, fatigue approval, or regulatory qualification.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

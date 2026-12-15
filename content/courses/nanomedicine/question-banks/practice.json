@@ -1,0 +1,4168 @@
+{
+  "schema_version": "1.0",
+  "course_id": "nanomedicine",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "nanomedicine-1:surface-area-mass",
+      "type": "numeric",
+      "prompt": "A synthetic polymeric sphere has radius R = 30 nm and uniform density 1200 kg/m³. Compute its specific surface area S_m = 3/(ρR) in m²/g.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 83.33333333333334,
+        "unit": "",
+        "tolerance": 0.5,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert radius to meters and divide 3/(ρR) by 1000 to convert m²/kg to m²/g.",
+        "solution": "S_m = 3 / (1200 × 3.0 × 10⁻⁸) = 8.333 × 10⁴ m²/kg = 83.33 m²/g.",
+        "lesson_ids": [
+          "nanomedicine-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-1:kelvin-ratio",
+      "type": "numeric",
+      "prompt": "Using the Kelvin equation C(R)/C_∞ = exp(2γV_m / (R_gas T R)) with γ = 0.030 J/m², V_m = 2.0 × 10⁻⁴ m³/mol, T = 310 K, R_gas = 8.314 J/(mol·K), and radius R = 25 nm, compute the dimensionless solubility ratio C(25 nm)/C_∞.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.2047095794513318,
+        "unit": "",
+        "tolerance": 0.01,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute L_K = 2γV_m/(R_gas T) in meters first, then divide by R = 25e-9 m.",
+        "solution": "L_K = 4.656 nm, so C(25 nm)/C_∞ = exp(4.656/25) = 1.2047.",
+        "lesson_ids": [
+          "nanomedicine-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-1:laplace-pressure",
+      "type": "numeric",
+      "prompt": "A synthetic nanoemulsion droplet of radius R = 50 nm has interfacial tension γ = 0.025 N/m. Compute its internal Young–Laplace overpressure ΔP = 2γ/R in MPa.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.0000000000000002,
+        "unit": "",
+        "tolerance": 0.02,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use radius R = 50e-9 m in ΔP = 2γ/R, then divide Pa by 10^6 for MPa.",
+        "solution": "ΔP = 2 × 0.025 / (5.0 × 10⁻⁸) = 1.00 × 10⁶ Pa = 1.000 MPa.",
+        "lesson_ids": [
+          "nanomedicine-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-1:shell-fraction",
+      "type": "numeric",
+      "prompt": "For a sphere of radius R = 10 nm with an outer molecular interfacial shell of thickness δ = 0.50 nm (δ ≪ R), estimate the shell volume fraction 3δ/R as a percentage.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 15.0,
+        "unit": "",
+        "tolerance": 0.3,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 3δ/R and multiply by 100 for percent.",
+        "solution": "3 × 0.50 / 10.0 = 0.15 = 15.0%.",
+        "lesson_ids": [
+          "nanomedicine-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-1:ostwald-mechanism",
+      "type": "single_choice",
+      "prompt": "In a polydisperse synthetic nanoparticle suspension spanning 15 nm to 120 nm radii, what happens over time according to Kelvin curvature thermodynamics?",
+      "options": [
+        "Smaller particles exhibit higher equilibrium surface solubility C(R) and dissolve while solute re-precipitates onto larger particles (Ostwald ripening).",
+        "Larger particles exhibit higher Laplace pressure and dissolve faster than small particles.",
+        "Both populations immediately reach identical equilibrium solubility without changing size distribution.",
+        "Specific surface area increases spontaneously as particles coalesce into larger spheres."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare C(R) for small R vs large R in the Kelvin exponent.",
+        "solution": "Because C(R) increases exponentially as R decreases, small particles dissolve and feed growth of larger particles.",
+        "lesson_ids": [
+          "nanomedicine-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-1:scaling-validity",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately reflect nanoscale scaling laws and their physical boundaries?",
+      "options": [
+        "Halving sphere radius doubles the surface-to-volume ratio A/V = 3/R.",
+        "Adding amphiphilic surfactant lowers γ and therefore reduces Young–Laplace overpressure ΔP = 2γ/R.",
+        "Continuum Kelvin equations remain exact down to single-atom radii without molecular granularity corrections.",
+        "Reducing particle radius by a factor of 10 increases specific surface area S_m tenfold at fixed density."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nanomedicine-1-objective-1",
+        "nanomedicine-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check each 1/R proportionality and remember continuum limits fail at < 1–2 nm.",
+        "solution": "A/V, S_m, and ΔP all scale inversely with R and directly with γ (for ΔP), whereas continuum surface tension breaks down at atomic dimensions.",
+        "lesson_ids": [
+          "nanomedicine-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-2:debye-divalent",
+      "type": "numeric",
+      "prompt": "Compute the ionic strength I (in mM) of an aqueous 10 mM CaCl₂ solution (Ca²⁺ and 2 Cl⁻) using I = 0.5 Σ c_i z_i².",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 30.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Include z² = 4 for Ca²⁺ at 10 mM and z² = 1 for Cl⁻ at 20 mM.",
+        "solution": "I = 0.5 × (10×2² + 20×1²) = 30.0 mM.",
+        "lesson_ids": [
+          "nanomedicine-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-2:debye-length-physio",
+      "type": "numeric",
+      "prompt": "Using λ_D (nm) ≈ 0.304 / √I_M at 298 K, calculate the Debye screening length (in nm) at physiological ionic strength I_M = 0.150 M.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.7849246248313698,
+        "unit": "",
+        "tolerance": 0.02,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 0.304 / √0.150.",
+        "solution": "λ_D ≈ 0.304 / √0.150 = 0.785 nm.",
+        "lesson_ids": [
+          "nanomedicine-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-2:dlvo-net-5mm",
+      "type": "numeric",
+      "prompt": "Two synthetic spheres (R = 50 nm, A_H = 6.0 × 10⁻²¹ J, ψ_0 = -0.030 V) sit at gap h = 2.0 nm in 5 mM 1:1 salt at 298 K (ε_0 ε_r = 6.95 × 10⁻¹⁰ F/m, k_B T = 4.11 × 10⁻²¹ J, λ_D = 4.30 nm). Compute V_tot / (k_B T) = (V_vdW + V_elec)/(k_B T).",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 26.98486541391369,
+        "unit": "",
+        "tolerance": 0.6,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute V_vdW = -A_H R/(12h) and V_elec = 2π ε_0 ε_r R ψ_0² exp(-h/λ_D), then divide sum by k_B T.",
+        "solution": "V_vdW = -3.04 k_B T and V_elec = +30.0 k_B T, giving V_tot = +27.0 k_B T.",
+        "lesson_ids": [
+          "nanomedicine-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-2:kappa-r-ratio",
+      "type": "numeric",
+      "prompt": "For a nanoparticle of radius R = 50 nm in 150 mM 1:1 salt (λ_D = 0.785 nm), compute the dimensionless double-layer ratio κR = R / λ_D.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 63.70038398367462,
+        "unit": "",
+        "tolerance": 1.0,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide particle radius R = 50 nm by λ_D = 0.785 nm.",
+        "solution": "κR = 50 / 0.785 = 63.7 (Smoluchowski limit κR ≫ 1).",
+        "lesson_ids": [
+          "nanomedicine-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-2:zeta-water-trap",
+      "type": "single_choice",
+      "prompt": "A synthetic carrier exhibits ζ = -36 mV in deionized water (I_M ≈ 0.1 mM), and a researcher claims this proves colloidal stability in 150 mM buffer. What physical factor invalidates this claim?",
+      "options": [
+        "Raising ionic strength to 150 mM compresses λ_D below 1 nm, collapsing the electrostatic DLVO energy barrier even if surface groups remain ionized.",
+        "Van der Waals attraction doubles in 150 mM salt because Hamaker constants scale inversely with ionic strength.",
+        "Deionized water corresponds to the Smoluchowski limit where ζ always underestimates surface charge.",
+        "Zeta potential automatically reverses sign from negative to positive above 50 mM NaCl."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-2-objective-2",
+        "nanomedicine-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check how λ_D depends on ionic strength I in V_elec(h) = 2π ε_0 ε_r R ψ_0² exp(-h/λ_D).",
+        "solution": "Salt compression shrinks λ_D from ~30 nm to 0.79 nm, collapsing V_elec at nanometer gaps.",
+        "lesson_ids": [
+          "nanomedicine-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-2:henry-regime-di",
+      "type": "data_interpretation",
+      "prompt": "Compare electrophoretic regimes for a tiny 5 nm radius particle in 1 mM 1:1 salt (λ_D = 9.61 nm) versus a 50 nm radius particle in 150 mM salt (λ_D = 0.785 nm).",
+      "points": 2,
+      "objective_ids": [
+        "nanomedicine-2-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "kr_small",
+          "type": "numeric",
+          "prompt": "Compute κR for the R = 5.0 nm particle in 1 mM salt (λ_D = 9.61 nm).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "regime_choice",
+          "type": "single_choice",
+          "prompt": "Which statement matches Henry's function f(κR) for the two cases?",
+          "options": [
+            "The 5 nm / 1 mM case sits near the Hückel limit (f ≈ 1.0), whereas the 50 nm / 150 mM case sits in the Smoluchowski limit (f = 1.5).",
+            "Both cases satisfy κR ≫ 1 and use f = 1.5 identically.",
+            "The 50 nm / 150 mM case sits in the Hückel limit (f = 1.0)."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "kr_small",
+            "type": "numeric",
+            "answer": 0.5202913631633715,
+            "unit": "",
+            "tolerance": 0.02,
+            "relative_tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "regime_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare κR = R/λ_D against 1 for both regimes.",
+        "solution": "For R = 5 nm in 1 mM salt, κR = 5.0/9.61 = 0.52 (near Hückel limit f ≈ 1.0), whereas κR = 63.7 is firmly in the Smoluchowski limit.",
+        "lesson_ids": [
+          "nanomedicine-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-3:liposome-lipid-count",
+      "type": "numeric",
+      "prompt": "Estimate the total lipid molecules N_lip in a spherical unilamellar liposome of outer radius R = 50 nm, bilayer thickness t_b = 4.5 nm, and mean headgroup area a_0 = 0.65 nm² using 4π[R² + (R - t_b)²]/a_0.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 88356.08507734617,
+        "unit": "",
+        "tolerance": 500.0,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum inner and outer leaflet areas before dividing by 0.65 nm².",
+        "solution": "N_lip = 4π(2500 + 2070.25)/0.65 ≈ 88356 lipids.",
+        "lesson_ids": [
+          "nanomedicine-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-3:lnp-np-ratio",
+      "type": "numeric",
+      "prompt": "A synthetic nucleic acid (330 g/mol per nucleotide phosphate) weighs 2.0 mg. How many micromoles (µmol) of mono-amine ionizable lipid are required to achieve an N/P ratio of 6.0?",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 36.36363636363637,
+        "unit": "",
+        "tolerance": 0.5,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute moles of phosphate (2.0 × 10⁻³ g / 330 g/mol), multiply by 6.0, and convert to µmol.",
+        "solution": "n_P = 6.061 µmol, so n_N = 6.0 × 6.061 = 36.36 µmol.",
+        "lesson_ids": [
+          "nanomedicine-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-3:encap-efficiency",
+      "type": "numeric",
+      "prompt": "Purification of a synthetic carrier from m_feed = 10.0 mg drug and m_carrier = 32.5 mg lipid yields m_encap = 6.5 mg and filtrate m_free = 2.0 mg. Compute Drug Loading DL (%) = m_encap / (m_encap + m_carrier) × 100%.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 16.666666666666664,
+        "unit": "",
+        "tolerance": 0.2,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide encapsulated drug mass by total loaded particle mass (drug + carrier), not by m_feed.",
+        "solution": "DL = 6.5 / (6.5 + 32.5) × 100 = 16.67% (distinct from EE = 65.0%).",
+        "lesson_ids": [
+          "nanomedicine-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-3:mass-balance-closure",
+      "type": "numeric",
+      "prompt": "For the batch above (m_feed = 10.0 mg, m_encap = 6.5 mg, m_free = 2.0 mg), compute the Mass-Balance Recovery MBR (%) = (m_encap + m_free)/m_feed × 100%.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 85.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Add encapsulated and filtrate drug masses and divide by feed mass.",
+        "solution": "MBR = (6.5 + 2.0)/10.0 × 100 = 85.0%, leaving 1.5 mg unaccounted.",
+        "lesson_ids": [
+          "nanomedicine-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-3:packing-parameter",
+      "type": "single_choice",
+      "prompt": "Which amphiphile packing parameter P = v/(a_0 l_c) range favors closed bilayer vesicles (liposomes) over spherical micelles?",
+      "options": [
+        "1/2 < P < 1, where two hydrophobic tails balance headgroup area.",
+        "P < 1/3, where bulky headgroups and single tails pack into high-curvature spheres.",
+        "P > 1, where tiny headgroups force inverted hexagonal phases.",
+        "P = 0, corresponding to completely water-soluble unimers."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall Israelachvili geometry: <1/3 sphere, 1/3–1/2 cylinder, 1/2–1 bilayer.",
+        "solution": "Bilayers require 1/2 < P < 1; P < 1/3 yields spherical micelles and P > 1 favors inverted non-lamellar phases.",
+        "lesson_ids": [
+          "nanomedicine-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-3:micelle-cmc-dilution",
+      "type": "single_choice",
+      "prompt": "A hydrophobic payload is loaded into polymeric micelles above their CMC = 0.050 mg/mL in a 1.0 mL stock at 2.0 mg/mL. If diluted 100-fold into a 100 mL synthetic sink, what happens thermodynamically?",
+      "options": [
+        "Total concentration drops to 0.020 mg/mL (< CMC), driving micelle disassembly into unimers and premature cargo release.",
+        "Micelles swell indefinitely because the dilution lowers ionic strength.",
+        "Drug-to-lipid ratio doubles automatically to compensate for the larger volume.",
+        "Encapsulation efficiency rises toward 100% because unimers repel free drug."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare post-dilution concentration 2.0/100 mg/mL to the CMC.",
+        "solution": "Because 0.020 mg/mL < 0.050 mg/mL, dynamic micelles dissociate toward unimers.",
+        "lesson_ids": [
+          "nanomedicine-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-4:flory-peg5k",
+      "type": "numeric",
+      "prompt": "Compute the good-solvent Flory radius R_F = a N^(3/5) (in nm) for PEG5k (M_w = 5000 g/mol, M_0 = 44 g/mol, monomer step length a = 0.35 nm).",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5.989332738425641,
+        "unit": "",
+        "tolerance": 0.08,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First find N = 5000 / 44, then compute 0.35 × N^0.6.",
+        "solution": "N = 113.64, so R_F = 0.35 × 113.64^0.6 = 5.989 nm.",
+        "lesson_ids": [
+          "nanomedicine-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-4:anchor-spacing",
+      "type": "numeric",
+      "prompt": "If PEG chains are grafted at surface density σ = 0.16 chains/nm², compute the mean anchor spacing D = σ^(-1/2) in nm.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.5,
+        "unit": "",
+        "tolerance": 0.03,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Take the inverse square root of σ.",
+        "solution": "D = 1 / √0.16 = 2.50 nm.",
+        "lesson_ids": [
+          "nanomedicine-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-4:brush-thickness",
+      "type": "numeric",
+      "prompt": "For PEG2k (N = 45.45, a = 0.35 nm) grafted at σ = 0.36 chains/nm² (D = 1.667 nm < R_F = 3.458 nm), estimate the Alexander–de Gennes brush height L_brush ≈ N a (a/D)^(2/3) in nm.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.620714862870231,
+        "unit": "",
+        "tolerance": 0.15,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute N = 45.45, a = 0.35 nm, and D = 1.667 nm into N a (a/D)^(2/3).",
+        "solution": "L_brush ≈ 45.45 × 0.35 × (0.35/1.667)^(2/3) = 5.62 nm.",
+        "lesson_ids": [
+          "nanomedicine-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-4:overlap-parameter",
+      "type": "numeric",
+      "prompt": "With R_F = 3.458 nm and anchor spacing D = 5.00 nm (σ = 0.040 chains/nm²), compute the dimensionless Flory coverage ratio σ π R_F².",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.5026569414304203,
+        "unit": "",
+        "tolerance": 0.05,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 0.040 × π × (3.458)².",
+        "solution": "σ π R_F² = 1.50 (near isolated mushroom boundary ~1).",
+        "lesson_ids": [
+          "nanomedicine-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-4:mushroom-vs-brush",
+      "type": "single_choice",
+      "prompt": "Why do PEG chains in the mushroom regime (D > R_F) provide weak protection against plasma protein adsorption?",
+      "options": [
+        "Wide lateral gaps between isolated coils exceed protein diameters (4–10 nm), allowing proteins to diffuse directly to the bare core.",
+        "Chains in the mushroom regime carry positive charges that electrostatically attract albumin.",
+        "Mushroom chains permanently crosslink into a rigid crystal lattice.",
+        "Anchor spacing D < R_F compresses the brush so strongly that proteins cannot bounce off."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare anchor spacing D to serum protein dimensions.",
+        "solution": "When D > R_F, bare surface patches wider than D admit proteins with minimal steric compression penalty.",
+        "lesson_ids": [
+          "nanomedicine-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-4:peg-tradeoffs",
+      "type": "multiple_select",
+      "prompt": "Which trade-offs constrain pushing PEG grafting density and chain length arbitrarily high on nanocarriers?",
+      "options": [
+        "Dense long PEG brushes can sterically bury conjugated short targeting ligands.",
+        "High PEG-lipid mole fractions (> ~8–10 mol%) can destabilize liposomal bilayers into mixed micelles.",
+        "High curvature on small nanoparticles (R < 15 nm) relaxes outer-chain crowding compared with planar brushes.",
+        "Increasing PEG density eliminates the need for colloidal charge or mass-balance controls."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nanomedicine-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Evaluate steric burial, packing parameter P < 1/3 for PEG-lipids, and spherical curvature.",
+        "solution": "Ligand burial, bilayer micellization, and curvature relaxation all limit excessive PEGylation.",
+        "lesson_ids": [
+          "nanomedicine-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-5:competitive-langmuir-b",
+      "type": "numeric",
+      "prompt": "Proteins A and B compete for identical sites with K_A C_A = 3.0 and K_B C_B = 50.0. Compute the equilibrium fractional occupancy θ_B = (K_B C_B)/(1 + K_A C_A + K_B C_B) as a percentage.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 92.5925925925926,
+        "unit": "",
+        "tolerance": 0.3,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use the shared denominator 1 + K_A C_A + K_B C_B = 54.",
+        "solution": "θ_B = 50.0 / 54.0 = 92.59%.",
+        "lesson_ids": [
+          "nanomedicine-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-5:empty-sites",
+      "type": "numeric",
+      "prompt": "For the same competitive equilibrium (K_A C_A = 3.0, K_B C_B = 50.0), what percentage of surface binding sites remain unoccupied (θ_0)?",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.8518518518518516,
+        "unit": "",
+        "tolerance": 0.1,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "θ_0 = 1 / (1 + K_A C_A + K_B C_B).",
+        "solution": "θ_0 = 1 / 54.0 = 1.85%.",
+        "lesson_ids": [
+          "nanomedicine-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-5:vroman-ratio",
+      "type": "numeric",
+      "prompt": "Abundant protein A has C_A = 6.0 × 10⁻⁴ M and k_on,A = 1.0 × 10⁴ M⁻¹s⁻¹, while scarce protein B has C_B = 1.0 × 10⁻⁶ M and k_on,B = 5.0 × 10⁵ M⁻¹s⁻¹. Compute the ratio of initial adsorption rates (k_on,A C_A)/(k_on,B C_B).",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 11.999999999999998,
+        "unit": "",
+        "tolerance": 0.2,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute k_on,i C_i for each protein on a bare surface (θ ≈ 0) and divide.",
+        "solution": "(6.0 s⁻¹) / (0.50 s⁻¹) = 12.0, so A arrives 12× faster initially.",
+        "lesson_ids": [
+          "nanomedicine-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-5:tau-relaxation",
+      "type": "numeric",
+      "prompt": "Compute the characteristic relaxation time τ_A = 1 / (k_on,A C_A + k_off,A) in seconds when k_on,A C_A = 6.0 s⁻¹ and k_off,A = 2.0 s⁻¹.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.12500000000000003,
+        "unit": "",
+        "tolerance": 0.005,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Invert the sum of forward pseudo-first-order rate and off-rate.",
+        "solution": "τ_A = 1 / (6.0 + 2.0) = 0.125 s.",
+        "lesson_ids": [
+          "nanomedicine-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-5:vroman-mechanism",
+      "type": "single_choice",
+      "prompt": "What defines the Vroman exchange effect on a synthetic nanoparticle exposed to multi-protein serum?",
+      "options": [
+        "Abundant low-affinity proteins occupy the surface rapidly at early times, then are progressively displaced by scarcer higher-affinity proteins.",
+        "High-affinity proteins adsorb instantaneously and are permanently displaced by albumin at long times.",
+        "All proteins adsorb irreversibly with zero desorption, preserving the initial t = 0 composition indefinitely.",
+        "Corona formation increases zeta potential to +40 mV regardless of core material."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-5-objective-2",
+        "nanomedicine-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Separate early kinetic flux (k_on C) from equilibrium affinity (K C).",
+        "solution": "Vroman exchange switches occupancy from fast-arriving abundant species to slow-unbinding high-affinity species.",
+        "lesson_ids": [
+          "nanomedicine-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-5:corona-masking-di",
+      "type": "data_interpretation",
+      "prompt": "A 45 nm radius ligand-targeted particle gains a corona shell of thickness ΔR_h = 8.0 nm, while ligand exposure drops to f_exposed = 0.25 and ζ shifts from +28 mV to -9 mV.",
+      "points": 2,
+      "objective_ids": [
+        "nanomedicine-5-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "new_dh_nm",
+          "type": "numeric",
+          "prompt": "Compute the new apparent hydrodynamic diameter (in nm) after corona adsorption.",
+          "unit": "nm",
+          "points": 1
+        },
+        {
+          "id": "identity_conclusion",
+          "type": "single_choice",
+          "prompt": "Which conclusion is valid regarding buffer-only targeting assays?",
+          "options": [
+            "Buffer-only receptor binding overestimates serum targeting by ignoring the 4-fold ligand masking and altered negative corona surface.",
+            "Buffer-only binding underestimates targeting because the corona increases particle diameter.",
+            "Zeta potential +28 mV in water guarantees cationic binding in serum."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "new_dh_nm",
+            "type": "numeric",
+            "answer": 106.0,
+            "unit": "nm",
+            "tolerance": 0.5,
+            "relative_tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "identity_conclusion",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Diameter is 2(R_h + ΔR_h).",
+        "solution": "New diameter is 2 × (45 + 8) = 106 nm, and buffer assays miss f_exposed = 0.25 ligand masking.",
+        "lesson_ids": [
+          "nanomedicine-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-6:stokes-einstein",
+      "type": "numeric",
+      "prompt": "At 310 K (k_B T = 4.28 × 10⁻²¹ J) in synthetic plasma (η = 1.2 × 10⁻³ Pa·s), compute the Stokes–Einstein diffusivity D (in 10⁻¹² m²/s) for a nanoparticle of R_h = 40 nm. Enter the number in units of 10⁻¹² m²/s.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4.730438586342445,
+        "unit": "",
+        "tolerance": 0.15,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute D = k_B T / (6π η R_h) in m²/s and multiply by 10¹².",
+        "solution": "D = (4.28 × 10⁻²¹) / (6π × 1.2 × 10⁻³ × 4.0 × 10⁻⁸) = 4.73 × 10⁻¹² m²/s.",
+        "lesson_ids": [
+          "nanomedicine-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-6:rms-diffusion",
+      "type": "numeric",
+      "prompt": "Using the diffusivity above (D = 4.73 × 10⁻¹² m²/s), compute the 1D root-mean-square Brownian displacement √(2 D t) in micrometers (µm) over t = 10 s.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 9.726704052599159,
+        "unit": "",
+        "tolerance": 0.2,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate √(2 × 4.73 × 10⁻¹² × 10) in meters and multiply by 10⁶.",
+        "solution": "√(2 × 4.73 × 10⁻¹² × 10) = 9.73 × 10⁻⁶ m = 9.73 µm.",
+        "lesson_ids": [
+          "nanomedicine-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-6:shear-peclet",
+      "type": "numeric",
+      "prompt": "For R_h = 40 nm and D = 4.73 × 10⁻¹² m²/s in wall shear rate γ̇_w = 400 s⁻¹, compute the particle shear Péclet number Pe_shear = γ̇_w R_h² / D.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.1352940088573997,
+        "unit": "",
+        "tolerance": 1e-05,
+        "relative_tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert R_h = 40e-9 m before squaring.",
+        "solution": "Pe_shear = 400 × (4 × 10⁻⁸)² / (4.73 × 10⁻¹²) = 0.1353.",
+        "lesson_ids": [
+          "nanomedicine-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-6:drag-scaling",
+      "type": "numeric",
+      "prompt": "Under constant wall shear rate γ̇_w, hydrodynamic detachment force on a wall-adhered sphere scales as R_h². By what factor does detachment drag increase if radius doubles from 50 nm to 100 nm?",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "F_drag ∝ R_h × y_c with y_c ≈ R_h.",
+        "solution": "Doubling R_h quadruples (4×) hydrodynamic wall drag.",
+        "lesson_ids": [
+          "nanomedicine-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-6:competing-clearance",
+      "type": "numeric",
+      "prompt": "In a linear intravascular clearance model with k_renal = 0.020 h⁻¹, k_MPS = 0.350 h⁻¹, and k_target = 0.030 h⁻¹, what percentage of cleared carriers reaches the target sink?",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 7.5,
+        "unit": "",
+        "tolerance": 0.2,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide k_target by k_renal + k_MPS + k_target.",
+        "solution": "0.030 / 0.400 × 100 = 7.5%.",
+        "lesson_ids": [
+          "nanomedicine-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-6:renal-cutoff",
+      "type": "single_choice",
+      "prompt": "Which particle size regime is most vulnerable to rapid renal glomerular filtration clearance?",
+      "options": [
+        "Ultra-small carriers below ~5–6 nm hydrodynamic diameter.",
+        "Monodisperse 80 nm PEGylated liposomes.",
+        "250 nm rigid polymeric spheres.",
+        "1000 nm microparticles marginating in the cell-free layer."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the physiological glomerular filtration threshold.",
+        "solution": "Particles below ~5–6 nm cross glomerular pores rapidly, whereas larger carriers are cleared primarily by the MPS.",
+        "lesson_ids": [
+          "nanomedicine-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-7:steric-partition",
+      "type": "numeric",
+      "prompt": "A nanoparticle with R_h = 15 nm enters a synthetic ECM pore of effective radius r_p = 50 nm (λ = 0.30). Compute the equilibrium steric partition coefficient Φ = (1 - λ)².",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.48999999999999994,
+        "unit": "",
+        "tolerance": 0.01,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate (1 - 15/50)².",
+        "solution": "Φ = (1 - 0.30)² = 0.490.",
+        "lesson_ids": [
+          "nanomedicine-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-7:renkin-pappenheimer",
+      "type": "numeric",
+      "prompt": "For λ = 0.30, compute the Renkin–Pappenheimer hindered diffusivity ratio D_eff/D_0 = (1 - λ)² (1 - 2.104λ + 2.09λ³ - 0.95λ⁵).",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.20723153499999997,
+        "unit": "",
+        "tolerance": 0.005,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply (1 - 0.30)² = 0.49 by the hydrodynamic drag polynomial evaluated at λ = 0.30.",
+        "solution": "Drag factor = 0.4229, so D_eff/D_0 = 0.49 × 0.4229 = 0.2072.",
+        "lesson_ids": [
+          "nanomedicine-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-7:darcy-velocity",
+      "type": "numeric",
+      "prompt": "A synthetic ECM hydrogel has Darcy permeability κ_ECM = 1.0 × 10⁻¹² m², fluid viscosity η = 1.0 × 10⁻³ Pa·s, and pressure gradient |dP_i/dx| = 5000 Pa/m. Compute interstitial fluid velocity v_i in µm/s.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "",
+        "tolerance": 0.1,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use v_i = (κ_ECM / η) |dP_i/dx| and multiply m/s by 10⁶.",
+        "solution": "v_i = (10⁻¹² / 10⁻³) × 5000 = 5.0 × 10⁻⁶ m/s = 5.00 µm/s.",
+        "lesson_ids": [
+          "nanomedicine-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-7:interstitial-peclet",
+      "type": "numeric",
+      "prompt": "With v_i = 5.0 µm/s, length L = 100 µm, and D_eff = 2.0 × 10⁻¹² m²/s, compute the interstitial Péclet number Pe_i = v_i L / D_eff.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 250.00000000000003,
+        "unit": "",
+        "tolerance": 3.0,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert µm to meters before multiplying.",
+        "solution": "Pe_i = (5 × 10⁻⁶ × 10⁻⁴) / (2 × 10⁻¹²) = 250.0 (convection-assisted when pressure gradient exists).",
+        "lesson_ids": [
+          "nanomedicine-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-7:binding-site-barrier",
+      "type": "single_choice",
+      "prompt": "What causes the 'binding-site barrier' (Da_b ≫ 1) in receptor-targeted tissue penetration?",
+      "options": [
+        "Extremely high receptor affinity immobilizes carriers on the first perivascular cell layer before they can diffuse deeper.",
+        "Elevated interstitial fluid pressure washes carriers too rapidly across the tissue core.",
+        "Renkin–Pappenheimer partitioning increases D_eff above bulk D_0 for large particles.",
+        "Carriers lose their payload only after reaching the lymphatic drainage system."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider what happens when reaction capture rate exceeds hindered diffusion rate (Da_b = k_on R_total L² / D_eff ≫ 1).",
+        "solution": "High-affinity capture traps carriers near blood vessels, starving deeper tissue regions.",
+        "lesson_ids": [
+          "nanomedicine-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-7:epr-heterogeneity",
+      "type": "single_choice",
+      "prompt": "Why does elevated central interstitial fluid pressure (IFP) flatten convection in idealized EPR models?",
+      "options": [
+        "High core IFP equilibrates with microvascular pressure, collapsing the pressure gradient dP_i/dx toward zero so Darcy velocity vanishes.",
+        "High IFP decreases solvent viscosity to zero.",
+        "Elevated IFP expands ECM pore radius indefinitely.",
+        "High IFP reverses the sign of Renkin–Pappenheimer partitioning."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-7-objective-2",
+        "nanomedicine-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect Darcy's law v_i = -(κ_ECM/η)(dP_i/dx).",
+        "solution": "When dP_i/dx → 0, convective transport vanishes and slow hindered diffusion limits core delivery.",
+        "lesson_ids": [
+          "nanomedicine-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-8:avidity-n3",
+      "type": "numeric",
+      "prompt": "A weak monovalent ligand has K_d,1 = 2.0 × 10⁻⁵ M (20 µM) and tethered local concentration C_eff = 1.0 × 10⁻³ M (1 mM). Using K_d,av ≈ K_d,1 (K_d,1/C_eff)^(n-1), compute K_d,av in nanomolar (nM) for n = 3 simultaneous bonds.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 8.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 2.0 × 10⁻⁵ × (0.020)² in M, then multiply by 10⁹ for nM.",
+        "solution": "K_d,av = (2.0 × 10⁻⁵) × (4.0 × 10⁻⁴) = 8.0 × 10⁻⁹ M = 8.00 nM.",
+        "lesson_ids": [
+          "nanomedicine-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-8:avidity-n4",
+      "type": "numeric",
+      "prompt": "For K_d,1 = 1.0 × 10⁻⁴ M (100 µM) and C_eff = 2.0 × 10⁻³ M (2 mM) forming n = 4 simultaneous bonds, compute K_d,av in nanomolar (nM).",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 12.500000000000004,
+        "unit": "",
+        "tolerance": 0.3,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 1.0 × 10⁻⁴ × (0.050)³ in M, then convert to nM.",
+        "solution": "K_d,av = (1.0 × 10⁻⁴) × (1.25 × 10⁻⁴) = 1.25 × 10⁻⁸ M = 12.50 nM.",
+        "lesson_ids": [
+          "nanomedicine-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-8:superselectivity-concept",
+      "type": "single_choice",
+      "prompt": "Why can a nanoparticle displaying many weak ligands (K_d,1 ~ 50 µM) achieve better selectivity over low-receptor off-target cells than a carrier bearing ultra-high-affinity antibodies (K_d,1 ~ 0.1 nM)?",
+      "options": [
+        "Weak multivalent carriers bind negligibly below a critical receptor density threshold ρ_R* and turn on sharply above it (superselectivity α > 1), whereas picomolar antibodies saturate even sparse off-target receptors.",
+        "Weak ligands permanently avoid protein corona adsorption in plasma.",
+        "Picomolar antibodies cannot form even a single bond at physiological temperature.",
+        "Monovalent binding always scales as the cube of receptor density."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare the sensitivity slope α = d(ln θ)/d(ln ρ_R) for monovalent vs multivalent binding.",
+        "solution": "Combinatorial multivalent attachment produces thresholded switching above ρ_R*.",
+        "lesson_ids": [
+          "nanomedicine-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-8:ligand-crowding-risk",
+      "type": "single_choice",
+      "prompt": "Which outcome is a documented physical failure mode when packing too many hydrophobic targeting peptides onto a PEGylated carrier?",
+      "options": [
+        "Disruption of the stealth brush, accelerated Vroman opsonization, and higher MPS clearance.",
+        "Elimination of all Brownian diffusion in microvessels.",
+        "Conversion of the lipid bilayer into an impermeable glass.",
+        "Guaranteed uniform penetration into hypoxic tissue cores."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider how exposed hydrophobic/charged ligands interact with serum proteins.",
+        "solution": "Overloading ligands breaks stealth shielding and promotes opsonization.",
+        "lesson_ids": [
+          "nanomedicine-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-8:targeting-controls",
+      "type": "multiple_select",
+      "prompt": "Which experimental or model controls are necessary before claiming receptor-specific multivalent targeting in a synthetic cell assay?",
+      "options": [
+        "Matched untargeted or scrambled-ligand carrier control to subtract non-specific uptake.",
+        "Competitive free-ligand blocking or receptor-low off-target cell comparison.",
+        "Evaluation in serum-containing media where corona ligand masking (f_exposed < 1) can occur.",
+        "Assuming total cell-associated fluorescence equals cytosolic receptor-specific delivery."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nanomedicine-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Identify valid specificity controls and corona-aware checks.",
+        "solution": "Matched non-targeted controls, receptor-blocking/density controls, and corona-media checks are required.",
+        "lesson_ids": [
+          "nanomedicine-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-8:avidity-slope-di",
+      "type": "data_interpretation",
+      "prompt": "In a synthetic binding assay, raising receptor density ρ_R by a factor of 2 increases bound monovalent carrier occupancy by 1.4-fold, whereas a multivalent weak-ligand carrier increases occupancy by 8.0-fold (2³).",
+      "points": 2,
+      "objective_ids": [
+        "nanomedicine-8-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "alpha_multi",
+          "type": "numeric",
+          "prompt": "What is the effective power-law selectivity exponent α = ln(θ_2/θ_1)/ln(ρ_2/ρ_1) for the multivalent carrier?",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "regime_label",
+          "type": "single_choice",
+          "prompt": "How is this multivalent response classified?",
+          "options": [
+            "Superselective binding (α > 1).",
+            "Sub-linear Langmuir saturation (α < 1).",
+            "Receptor-independent non-specific adsorption (α = 0)."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "alpha_multi",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "relative_tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "regime_label",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute ln(8.0)/ln(2.0).",
+        "solution": "α = ln(8)/ln(2) = 3.0 > 1, demonstrating superselective binding.",
+        "lesson_ids": [
+          "nanomedicine-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-9:escape-asymptotic",
+      "type": "numeric",
+      "prompt": "An internalized payload exits endosomes via escape (k_esc = 0.040 h⁻¹) or lysosomal degradation (k_deg = 0.760 h⁻¹). Compute the asymptotic cytosolic escape yield Y_esc,∞ (%) as t → ∞.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "",
+        "tolerance": 0.1,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute k_esc / (k_esc + k_deg) × 100%.",
+        "solution": "Y_esc,∞ = 0.040 / (0.040 + 0.760) × 100 = 5.00%.",
+        "lesson_ids": [
+          "nanomedicine-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-9:escape-at-2h",
+      "type": "numeric",
+      "prompt": "For the same rate constants (k_esc = 0.040 h⁻¹, k_deg = 0.760 h⁻¹), compute the cumulative escaped percentage Y_esc(2.0 h) at t = 2.0 h.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3.9905174100267224,
+        "unit": "",
+        "tolerance": 0.15,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply Y_esc,∞ by [1 - exp(-(k_esc + k_deg)t)].",
+        "solution": "Y_esc(2.0 h) = 5.0% × (1 - e^-1.60) = 3.99%.",
+        "lesson_ids": [
+          "nanomedicine-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-9:henderson-74",
+      "type": "numeric",
+      "prompt": "An ionizable LNP amine has apparent pKa = 6.3. Compute the percentage protonated f_BH+ = 100 / [1 + 10^(pH - pKa)] at extracellular pH 7.4.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 7.358755611757345,
+        "unit": "",
+        "tolerance": 0.2,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 10^(7.4 - 6.3) = 10^1.1.",
+        "solution": "f_BH+(7.4) = 100 / (1 + 12.589) = 7.36%.",
+        "lesson_ids": [
+          "nanomedicine-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-9:henderson-55",
+      "type": "numeric",
+      "prompt": "For the same ionizable lipid (pKa = 6.3), compute the percentage protonated at late endosomal pH 5.5.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 86.31931113967899,
+        "unit": "",
+        "tolerance": 0.5,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 10^(5.5 - 6.3) = 10^-0.8.",
+        "solution": "f_BH+(5.5) = 100 / (1 + 0.1585) = 86.32%.",
+        "lesson_ids": [
+          "nanomedicine-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-9:pka-window",
+      "type": "single_choice",
+      "prompt": "Why is an apparent pKa near 6.2–6.5 favored over pKa = 8.5 for ionizable LNP lipids?",
+      "options": [
+        "pKa ~ 6.4 keeps the carrier mostly neutral at pH 7.4 (reducing serum aggregation) while driving strong protonation inside acidic endosomes (pH 5.5–6.0).",
+        "pKa = 8.5 remains uncharged at both pH 7.4 and pH 5.5.",
+        "pKa ~ 6.4 converts endosomal membranes into hydrophilic PEG brushes.",
+        "pKa ~ 6.4 maximizes covalent peptide crosslinking in plasma."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check protonation at pH 7.4 when pKa = 8.5 vs pKa = 6.4.",
+        "solution": "At pKa 8.5, >92% of amines are cationic at pH 7.4, triggering opsonization and membrane toxicity.",
+        "lesson_ids": [
+          "nanomedicine-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-9:uptake-vs-escape",
+      "type": "single_choice",
+      "prompt": "A synthetic fluorescent carrier shows 95% cellular uptake by flow cytometry, yet a cytosolic reporter enzyme shows almost zero activity. What is the most direct kinetic explanation?",
+      "options": [
+        "Endosomal escape is rate-limiting (k_esc ≪ k_deg), so nearly all internalized cargo remains trapped and degraded in endo-lysosomes.",
+        "Stokes–Einstein diffusion inside the cell is infinite.",
+        "Fluorescence intensity scales as d⁶ and disappears inside cells.",
+        "Receptor avidity destroys mRNA before endocytosis begins."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish total cell-associated signal from cytosolic escape yield Y_esc.",
+        "solution": "Bulk uptake measurements include endo-lysosomal cargo; when k_esc ≪ k_deg, cytosolic delivery stays near zero.",
+        "lesson_ids": [
+          "nanomedicine-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-10:first-order-half",
+      "type": "numeric",
+      "prompt": "A triggered first-order release profile at pH 5.5 has rate constant k = 0.35 h⁻¹. Compute the half-release time t_50 = ln(2)/k in hours.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.9804205158855581,
+        "unit": "",
+        "tolerance": 0.03,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide ln(2) ≈ 0.69315 by 0.35 h⁻¹.",
+        "solution": "t_50 = 0.69315 / 0.35 = 1.980 h.",
+        "lesson_ids": [
+          "nanomedicine-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-10:korsmeyer-peppas",
+      "type": "numeric",
+      "prompt": "A spherical carrier follows Korsmeyer–Peppas kinetics F(t) = k_KP t^n with k_KP = 0.12 h⁻⁰·⁴⁵ and n = 0.45. Compute the cumulative percentage released at t = 9.0 h.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 32.25450455426744,
+        "unit": "",
+        "tolerance": 0.5,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 0.12 × 9.0^0.45 and multiply by 100% (verify F ≤ 0.60).",
+        "solution": "F(9.0) = 0.12 × 2.6879 = 0.3225 = 32.25%.",
+        "lesson_ids": [
+          "nanomedicine-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-10:baseline-leakage",
+      "type": "numeric",
+      "prompt": "During circulation at pH 7.4, a stimulus-responsive carrier has baseline leakage rate k_off = 0.0050 h⁻¹. What percentage of payload leaks over 24 h?",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 11.307956328284252,
+        "unit": "",
+        "tolerance": 0.2,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute [1 - exp(-0.0050 × 24)] × 100%.",
+        "solution": "1 - exp(-0.12) = 11.31%.",
+        "lesson_ids": [
+          "nanomedicine-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-10:switching-ratio",
+      "type": "numeric",
+      "prompt": "If target-triggered release at pH 5.5 proceeds at k_on = 0.50 h⁻¹ compared to k_off = 0.0050 h⁻¹ at pH 7.4, compute the kinetic switching ratio S = k_on / k_off.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 100.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide k_on by k_off.",
+        "solution": "S = 0.50 / 0.0050 = 100.0.",
+        "lesson_ids": [
+          "nanomedicine-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-10:higuchi-domain",
+      "type": "single_choice",
+      "prompt": "When is the Higuchi relation F(t) = k_H t^(1/2) physically invalid?",
+      "options": [
+        "Above F ≈ 0.60, where core depletion violates the semi-infinite matrix boundary condition.",
+        "At early times F < 0.20 when matrix diffusion dominates.",
+        "Whenever release is measured in sink buffer.",
+        "Only when particle diameter is smaller than 500 nm."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the early-time semi-infinite assumption of Higuchi and Korsmeyer–Peppas.",
+        "solution": "Higuchi and Korsmeyer–Peppas hold only over F ≤ 0.60; beyond that, exponential depletion invalidates t^(1/2) scaling.",
+        "lesson_ids": [
+          "nanomedicine-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-10:burst-audit",
+      "type": "single_choice",
+      "prompt": "A formulation releases 30% of its drug within 15 minutes in pH 7.4 buffer before reaching a target tissue, while the remaining 70% follows a pH-gated switch. How should this burst be audited?",
+      "options": [
+        "Report f_burst = 0.30 separately so only (1 - f_burst) = 0.70 enters the targeted carrier delivery budget, and subtract burst before fitting Korsmeyer–Peppas slopes.",
+        "Include the 30% burst inside the Korsmeyer–Peppas fit so the exponent drops to n ≈ 0.15 and call it Fickian.",
+        "Ignore the 15-minute point and rescale the 70% curve to 100%.",
+        "Assume the 30% burst stays bound to the nanoparticle during circulation."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Think about mass conservation and log-log slope distortion.",
+        "solution": "Uncoupling f_burst prevents false exponent fits and accurately reflects the lost fraction in plasma.",
+        "lesson_ids": [
+          "nanomedicine-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-11:biexp-auc",
+      "type": "numeric",
+      "prompt": "In a synthetic preclinical model, plasma concentration follows C_1(t) = 24.0 exp(-1.20 t) + 16.0 exp(-0.10 t) µg/mL (t in h). Compute AUC_0→∞ = A/α + B/β in µg·h/mL.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 180.0,
+        "unit": "",
+        "tolerance": 1.0,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Integrate each exponential term separately: A/α + B/β.",
+        "solution": "AUC = 24.0/1.20 + 16.0/0.10 = 20.0 + 160.0 = 180.0 µg·h/mL.",
+        "lesson_ids": [
+          "nanomedicine-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-11:clearance-cl",
+      "type": "numeric",
+      "prompt": "If the synthetic bolus input for the curve above is M_0 = 90.0 µg, compute systemic clearance CL = M_0 / AUC_0→∞ in mL/h.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.5,
+        "unit": "",
+        "tolerance": 0.01,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide M_0 = 90.0 µg by AUC = 180.0 µg·h/mL.",
+        "solution": "CL = 90.0 / 180.0 = 0.500 mL/h.",
+        "lesson_ids": [
+          "nanomedicine-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-11:terminal-auc-share",
+      "type": "numeric",
+      "prompt": "What percentage of total AUC_0→∞ (180.0 µg·h/mL) is contributed by the slow terminal β phase (B/β = 160.0 µg·h/mL)?",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 88.88888888888889,
+        "unit": "",
+        "tolerance": 0.3,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide B/β by total AUC and multiply by 100%.",
+        "solution": "160.0 / 180.0 × 100 = 88.89%.",
+        "lesson_ids": [
+          "nanomedicine-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-11:targeting-efficiency",
+      "type": "numeric",
+      "prompt": "Using V_1 = 2.25 mL, CL = 0.500 mL/h, k_12 = 0.050 h⁻¹, k_21 = 0.075 h⁻¹, and k_20 = 0.025 h⁻¹, compute net target delivery efficiency η_target = [k_12 k_20 / (k_21 + k_20)] × (V_1 / CL) as a percentage.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.625000000000001,
+        "unit": "",
+        "tolerance": 0.1,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate k_12 k_20 / (k_21 + k_20) = 0.0125 and multiply by V_1/CL = 4.5.",
+        "solution": "η_target = 0.0125 × 4.5 × 100 = 5.625%.",
+        "lesson_ids": [
+          "nanomedicine-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-11:nonclinical-boundary",
+      "type": "single_choice",
+      "prompt": "Which conclusion is strictly forbidden when interpreting a synthetic two-compartment preclinical mass-balance calculation in this course?",
+      "options": [
+        "Using the synthetic clearance CL to calculate a human Phase I starting dose or claim clinical therapeutic efficacy.",
+        "Checking whether M_0 / V_1 equals A + B at t = 0.",
+        "Comparing A/α against B/β to see whether distribution or elimination dominates exposure.",
+        "Verifying mass conservation across eliminated and retained sinks."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Review the strict non-clinical, non-dosing, non-regulatory guardrails.",
+        "solution": "Synthetic preclinical bookkeeping models cannot establish human dosing, trial design, or clinical efficacy.",
+        "lesson_ids": [
+          "nanomedicine-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-11:auc-misconception",
+      "type": "single_choice",
+      "prompt": "Why does evaluating (A + B)/(α + β) give the wrong AUC for a biexponential plasma profile?",
+      "options": [
+        "Integration is linear over sums, not ratios of sums: ∫(A e^(-αt) + B e^(-βt))dt = A/α + B/β.",
+        "Because α must equal β for all two-compartment systems.",
+        "Because AUC depends only on t = 0 concentration A + B.",
+        "Because clearance equals (A + B) × V_1."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Integrate each exponential term independently from 0 to ∞.",
+        "solution": "The integral of a sum equals the sum of the integrals: A/α + B/β.",
+        "lesson_ids": [
+          "nanomedicine-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-12:rayleigh-skew",
+      "type": "numeric",
+      "prompt": "A synthetic Rayleigh suspension contains 999 particles of diameter 50 nm and 1 aggregate of diameter 250 nm (0.1% by number). Using I_i ∝ N_i d_i⁶, what percentage of total scattered light comes from the single 250 nm aggregate?",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 93.99061597690087,
+        "unit": "",
+        "tolerance": 0.5,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 1×250⁶ and divide by (999×50⁶ + 1×250⁶).",
+        "solution": "250⁶ / (999×50⁶ + 250⁶) = 5⁶ / (999 + 5⁶) = 15625 / 16624 = 93.99%.",
+        "lesson_ids": [
+          "nanomedicine-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-12:pdi-variance",
+      "type": "numeric",
+      "prompt": "For a narrow Gaussian dispersion with mean diameter d_z = 100 nm and standard deviation σ_d = 30 nm, estimate the approximate cumulant polydispersity index PDI ≈ (σ_d / d_z)².",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.09,
+        "unit": "",
+        "tolerance": 0.005,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Square the coefficient of variation (30/100).",
+        "solution": "PDI ≈ (0.30)² = 0.0900.",
+        "lesson_ids": [
+          "nanomedicine-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-12:mbr-theory",
+      "type": "numeric",
+      "prompt": "An assay starts with 10.0 mg feed drug and recovers 7.20 mg encapsulated and 1.80 mg in the filtrate. Compute the Mass-Balance Recovery MBR (%).",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 90.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "MBR (%) = (m_encap + m_free) / m_feed × 100%.",
+        "solution": "MBR = (7.20 + 1.80) / 10.0 × 100 = 90.0% (10.0% unrecovered).",
+        "lesson_ids": [
+          "nanomedicine-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-12:dz-vs-dnum",
+      "type": "single_choice",
+      "prompt": "When DLS reports d_z = 260 nm with PDI = 0.42 while number-weighted inversion reports d_num = 84 nm, what is the physically consistent diagnosis?",
+      "options": [
+        "A small number fraction of large aggregates dominates Rayleigh d⁶ intensity scattering, distorting d_z far above the primary particle mode.",
+        "The number distribution is impossible because d_z must always equal d_num.",
+        "Stokes–Einstein breaks down so all particles diffuse faster than solvent molecules.",
+        "Zeta potential must be exactly 0 mV whenever PDI exceeds 0.30."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-12-objective-1",
+        "nanomedicine-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall d⁶ scaling in Rayleigh light scattering.",
+        "solution": "Trace aggregates generate huge d⁶ scattering, inflating intensity-weighted d_z and cumulant PDI.",
+        "lesson_ids": [
+          "nanomedicine-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-12:missing-zeta-rule",
+      "type": "single_choice",
+      "prompt": "An electrophoretic mobility run fails cell validation and leaves ζ blank for Batch X. How must an auditable metrology table record this field?",
+      "options": [
+        "Preserve the field as blank or explicitly 'unknown' / unvalidated, never coercing it to 0.0 mV.",
+        "Enter 0.0 mV so automated spreadsheet averages continue working.",
+        "Copy the zeta potential from the previous batch.",
+        "Delete the entire batch row including valid DLS and mass columns."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Remember 0.0 mV represents neutral surface charge, not missing data.",
+        "solution": "Blank unvalidated measurements must remain unknown rather than fabricated as 0.0 mV.",
+        "lesson_ids": [
+          "nanomedicine-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-12:metrology-interpretation",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately characterize DLS cumulant metrology and encapsulation accounting?",
+      "options": [
+        "Cumulant PDI > 0.30 signals broad polydispersity or multimodal populations where a single z-average diameter is insufficient.",
+        "Rayleigh scattering intensity per particle scales with the sixth power of diameter.",
+        "Mass-balance closure requires measuring both encapsulated and unencapsulated filtrate fractions against feed mass.",
+        "Intensity-weighted d_z always underestimates particle size relative to number-weighted d_num in bimodal mixtures."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nanomedicine-12-objective-1",
+        "nanomedicine-12-objective-2",
+        "nanomedicine-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify d⁶ directionality: larger particles weigh more heavily in intensity, so d_z >= d_num.",
+        "solution": "d_z overweights larger aggregates; PDI > 0.30 flags polydispersity; mass balance closes retentate + filtrate against feed.",
+        "lesson_ids": [
+          "nanomedicine-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-lab1:metrology-summary-upload",
+      "type": "file_upload",
+      "prompt": "Using labs/nanoparticle-metrology.csv, upload a summary CSV with key column `batch_id` (nm-b01, nm-b02, nm-b03, nm-b04) and columns `replicates`, `d_h_nm`, `pdi`, `zeta_mv`, and `encap_drug_mg` reporting replicate counts and arithmetic means. Exclude nm-b05 because its zeta record is unvalidated.",
+      "points": 20,
+      "objective_ids": [
+        "nanomedicine-lab-01-objective-1"
+      ],
+      "solution_spec": {
+        "accepted_media_types": [
+          "text/csv"
+        ],
+        "max_bytes": 32768,
+        "validation_spec": {
+          "format": "csv-numeric-table-v1",
+          "delimiter": ",",
+          "key_column": "batch_id",
+          "columns": [
+            "batch_id",
+            "replicates",
+            "d_h_nm",
+            "pdi",
+            "zeta_mv",
+            "encap_drug_mg"
+          ],
+          "checks": [
+            {
+              "id": "nm-b01-replicates",
+              "row_id": "nm-b01",
+              "column": "replicates",
+              "type": "numeric",
+              "answer": 3.0,
+              "unit": "",
+              "tolerance": 0,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "count",
+                "values": [
+                  98.4,
+                  100.2,
+                  101.4
+                ]
+              }
+            },
+            {
+              "id": "nm-b01-d_h_nm",
+              "row_id": "nm-b01",
+              "column": "d_h_nm",
+              "type": "numeric",
+              "answer": 100.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "mean",
+                "values": [
+                  98.4,
+                  100.2,
+                  101.4
+                ]
+              }
+            },
+            {
+              "id": "nm-b01-pdi",
+              "row_id": "nm-b01",
+              "column": "pdi",
+              "type": "numeric",
+              "answer": 0.08,
+              "unit": "",
+              "tolerance": 0.005,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "mean",
+                "values": [
+                  0.072,
+                  0.08,
+                  0.088
+                ]
+              }
+            },
+            {
+              "id": "nm-b01-zeta_mv",
+              "row_id": "nm-b01",
+              "column": "zeta_mv",
+              "type": "numeric",
+              "answer": -19.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "mean",
+                "values": [
+                  -18.6,
+                  -19.2,
+                  -19.2
+                ]
+              }
+            },
+            {
+              "id": "nm-b01-encap_drug_mg",
+              "row_id": "nm-b01",
+              "column": "encap_drug_mg",
+              "type": "numeric",
+              "answer": 7.8,
+              "unit": "",
+              "tolerance": 0.05,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "mean",
+                "values": [
+                  7.84,
+                  7.76,
+                  7.8
+                ]
+              }
+            },
+            {
+              "id": "nm-b02-replicates",
+              "row_id": "nm-b02",
+              "column": "replicates",
+              "type": "numeric",
+              "answer": 3.0,
+              "unit": "",
+              "tolerance": 0,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "count",
+                "values": [
+                  74.5,
+                  75.0,
+                  75.5
+                ]
+              }
+            },
+            {
+              "id": "nm-b02-d_h_nm",
+              "row_id": "nm-b02",
+              "column": "d_h_nm",
+              "type": "numeric",
+              "answer": 75.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "mean",
+                "values": [
+                  74.5,
+                  75.0,
+                  75.5
+                ]
+              }
+            },
+            {
+              "id": "nm-b02-pdi",
+              "row_id": "nm-b02",
+              "column": "pdi",
+              "type": "numeric",
+              "answer": 0.12,
+              "unit": "",
+              "tolerance": 0.005,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "mean",
+                "values": [
+                  0.115,
+                  0.12,
+                  0.125
+                ]
+              }
+            },
+            {
+              "id": "nm-b02-zeta_mv",
+              "row_id": "nm-b02",
+              "column": "zeta_mv",
+              "type": "numeric",
+              "answer": -4.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "mean",
+                "values": [
+                  -4.2,
+                  -3.8,
+                  -4.0
+                ]
+              }
+            },
+            {
+              "id": "nm-b02-encap_drug_mg",
+              "row_id": "nm-b02",
+              "column": "encap_drug_mg",
+              "type": "numeric",
+              "answer": 6.9,
+              "unit": "",
+              "tolerance": 0.05,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "mean",
+                "values": [
+                  6.88,
+                  6.92,
+                  6.9
+                ]
+              }
+            },
+            {
+              "id": "nm-b03-replicates",
+              "row_id": "nm-b03",
+              "column": "replicates",
+              "type": "numeric",
+              "answer": 3.0,
+              "unit": "",
+              "tolerance": 0,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "count",
+                "values": [
+                  138.0,
+                  140.0,
+                  142.0
+                ]
+              }
+            },
+            {
+              "id": "nm-b03-d_h_nm",
+              "row_id": "nm-b03",
+              "column": "d_h_nm",
+              "type": "numeric",
+              "answer": 140.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "mean",
+                "values": [
+                  138.0,
+                  140.0,
+                  142.0
+                ]
+              }
+            },
+            {
+              "id": "nm-b03-pdi",
+              "row_id": "nm-b03",
+              "column": "pdi",
+              "type": "numeric",
+              "answer": 0.21,
+              "unit": "",
+              "tolerance": 0.005,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "mean",
+                "values": [
+                  0.205,
+                  0.21,
+                  0.215
+                ]
+              }
+            },
+            {
+              "id": "nm-b03-zeta_mv",
+              "row_id": "nm-b03",
+              "column": "zeta_mv",
+              "type": "numeric",
+              "answer": 32.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "mean",
+                "values": [
+                  31.5,
+                  32.0,
+                  32.5
+                ]
+              }
+            },
+            {
+              "id": "nm-b03-encap_drug_mg",
+              "row_id": "nm-b03",
+              "column": "encap_drug_mg",
+              "type": "numeric",
+              "answer": 6.6,
+              "unit": "",
+              "tolerance": 0.05,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "mean",
+                "values": [
+                  6.6,
+                  6.66,
+                  6.54
+                ]
+              }
+            },
+            {
+              "id": "nm-b04-replicates",
+              "row_id": "nm-b04",
+              "column": "replicates",
+              "type": "numeric",
+              "answer": 3.0,
+              "unit": "",
+              "tolerance": 0,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "count",
+                "values": [
+                  255.0,
+                  260.0,
+                  265.0
+                ]
+              }
+            },
+            {
+              "id": "nm-b04-d_h_nm",
+              "row_id": "nm-b04",
+              "column": "d_h_nm",
+              "type": "numeric",
+              "answer": 260.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "mean",
+                "values": [
+                  255.0,
+                  260.0,
+                  265.0
+                ]
+              }
+            },
+            {
+              "id": "nm-b04-pdi",
+              "row_id": "nm-b04",
+              "column": "pdi",
+              "type": "numeric",
+              "answer": 0.42,
+              "unit": "",
+              "tolerance": 0.005,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "mean",
+                "values": [
+                  0.415,
+                  0.42,
+                  0.425
+                ]
+              }
+            },
+            {
+              "id": "nm-b04-zeta_mv",
+              "row_id": "nm-b04",
+              "column": "zeta_mv",
+              "type": "numeric",
+              "answer": -12.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "mean",
+                "values": [
+                  -11.5,
+                  -12.0,
+                  -12.5
+                ]
+              }
+            },
+            {
+              "id": "nm-b04-encap_drug_mg",
+              "row_id": "nm-b04",
+              "column": "encap_drug_mg",
+              "type": "numeric",
+              "answer": 5.2,
+              "unit": "",
+              "tolerance": 0.05,
+              "relative_tolerance": 0,
+              "unit_required": false,
+              "calculation": {
+                "operation": "mean",
+                "values": [
+                  5.15,
+                  5.2,
+                  5.25
+                ]
+              }
+            }
+          ]
+        },
+        "rubric": [
+          {
+            "id": "nm-b01-replicates",
+            "criterion": "Reports exact replicate count for nm-b01 from CSV rows",
+            "points": 1,
+            "evidence": [
+              "replicates"
+            ]
+          },
+          {
+            "id": "nm-b01-d_h_nm",
+            "criterion": "Reports mean d_h_nm for nm-b01 across replicates",
+            "points": 1,
+            "evidence": [
+              "d_h_nm"
+            ]
+          },
+          {
+            "id": "nm-b01-pdi",
+            "criterion": "Reports mean PDI for nm-b01 across replicates",
+            "points": 1,
+            "evidence": [
+              "pdi"
+            ]
+          },
+          {
+            "id": "nm-b01-zeta_mv",
+            "criterion": "Reports mean zeta_mv for nm-b01 across replicates",
+            "points": 1,
+            "evidence": [
+              "zeta_mv"
+            ]
+          },
+          {
+            "id": "nm-b01-encap_drug_mg",
+            "criterion": "Reports mean encap_drug_mg for nm-b01 across replicates",
+            "points": 1,
+            "evidence": [
+              "encap_drug_mg"
+            ]
+          },
+          {
+            "id": "nm-b02-replicates",
+            "criterion": "Reports exact replicate count for nm-b02 from CSV rows",
+            "points": 1,
+            "evidence": [
+              "replicates"
+            ]
+          },
+          {
+            "id": "nm-b02-d_h_nm",
+            "criterion": "Reports mean d_h_nm for nm-b02 across replicates",
+            "points": 1,
+            "evidence": [
+              "d_h_nm"
+            ]
+          },
+          {
+            "id": "nm-b02-pdi",
+            "criterion": "Reports mean PDI for nm-b02 across replicates",
+            "points": 1,
+            "evidence": [
+              "pdi"
+            ]
+          },
+          {
+            "id": "nm-b02-zeta_mv",
+            "criterion": "Reports mean zeta_mv for nm-b02 across replicates",
+            "points": 1,
+            "evidence": [
+              "zeta_mv"
+            ]
+          },
+          {
+            "id": "nm-b02-encap_drug_mg",
+            "criterion": "Reports mean encap_drug_mg for nm-b02 across replicates",
+            "points": 1,
+            "evidence": [
+              "encap_drug_mg"
+            ]
+          },
+          {
+            "id": "nm-b03-replicates",
+            "criterion": "Reports exact replicate count for nm-b03 from CSV rows",
+            "points": 1,
+            "evidence": [
+              "replicates"
+            ]
+          },
+          {
+            "id": "nm-b03-d_h_nm",
+            "criterion": "Reports mean d_h_nm for nm-b03 across replicates",
+            "points": 1,
+            "evidence": [
+              "d_h_nm"
+            ]
+          },
+          {
+            "id": "nm-b03-pdi",
+            "criterion": "Reports mean PDI for nm-b03 across replicates",
+            "points": 1,
+            "evidence": [
+              "pdi"
+            ]
+          },
+          {
+            "id": "nm-b03-zeta_mv",
+            "criterion": "Reports mean zeta_mv for nm-b03 across replicates",
+            "points": 1,
+            "evidence": [
+              "zeta_mv"
+            ]
+          },
+          {
+            "id": "nm-b03-encap_drug_mg",
+            "criterion": "Reports mean encap_drug_mg for nm-b03 across replicates",
+            "points": 1,
+            "evidence": [
+              "encap_drug_mg"
+            ]
+          },
+          {
+            "id": "nm-b04-replicates",
+            "criterion": "Reports exact replicate count for nm-b04 from CSV rows",
+            "points": 1,
+            "evidence": [
+              "replicates"
+            ]
+          },
+          {
+            "id": "nm-b04-d_h_nm",
+            "criterion": "Reports mean d_h_nm for nm-b04 across replicates",
+            "points": 1,
+            "evidence": [
+              "d_h_nm"
+            ]
+          },
+          {
+            "id": "nm-b04-pdi",
+            "criterion": "Reports mean PDI for nm-b04 across replicates",
+            "points": 1,
+            "evidence": [
+              "pdi"
+            ]
+          },
+          {
+            "id": "nm-b04-zeta_mv",
+            "criterion": "Reports mean zeta_mv for nm-b04 across replicates",
+            "points": 1,
+            "evidence": [
+              "zeta_mv"
+            ]
+          },
+          {
+            "id": "nm-b04-encap_drug_mg",
+            "criterion": "Reports mean encap_drug_mg for nm-b04 across replicates",
+            "points": 1,
+            "evidence": [
+              "encap_drug_mg"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Group rows by batch_id for NM-B01 through NM-B04 and average all three replicates per batch.",
+        "solution": "Means: NM-B01 (3, 100.0, 0.080, -19.0, 7.80), NM-B02 (3, 75.0, 0.120, -4.0, 6.90), NM-B03 (3, 140.0, 0.210, 32.0, 6.60), NM-B04 (3, 260.0, 0.420, -12.0, 5.20).",
+        "lesson_ids": [
+          "nanomedicine-lab-01"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-lab1:b02-ee",
+      "type": "numeric",
+      "prompt": "From nanoparticle-metrology.csv, compute the mean Encapsulation Efficiency EE (%) for batch NM-B02 (feed_drug_mg = 8.00 mg).",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-lab-01-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 86.25,
+        "unit": "",
+        "tolerance": 0.2,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide NM-B02 mean encap_drug_mg by 8.00 mg and multiply by 100.",
+        "solution": "EE = 6.90 / 8.00 × 100 = 86.25%.",
+        "lesson_ids": [
+          "nanomedicine-lab-01"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-lab1:b03-dl-ratio",
+      "type": "numeric",
+      "prompt": "From nanoparticle-metrology.csv, compute the mean Drug-to-Lipid mass ratio D/L = encap_drug_mg / lipid_mg for batch NM-B03.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-lab-01-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.15000000000000002,
+        "unit": "",
+        "tolerance": 0.005,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Average encap_drug_mg and lipid_mg across the three NM-B03 replicates and divide.",
+        "solution": "D/L = 6.60 / 44.00 = 0.150.",
+        "lesson_ids": [
+          "nanomedicine-lab-01"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-lab1:b05-deficit-audit",
+      "type": "data_interpretation",
+      "prompt": "Audit batch NM-B05 in nanoparticle-metrology.csv (feed_drug_mg = 10.00 mg, blank zeta_mv with evidence_status = zeta-probe-unvalidated-mass-deficit).",
+      "points": 3,
+      "objective_ids": [
+        "nanomedicine-lab-01-objective-2",
+        "nanomedicine-lab-01-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "b05_mbr_pct",
+          "type": "numeric",
+          "prompt": "Compute the Mass-Balance Recovery MBR (%) for NM-B05 from mean encap_drug_mg and free_drug_mg.",
+          "unit": "%",
+          "points": 1
+        },
+        {
+          "id": "b05_unrecovered_mg",
+          "type": "numeric",
+          "prompt": "Compute the unrecovered drug mass (in mg) missing from NM-B05.",
+          "unit": "mg",
+          "points": 1
+        },
+        {
+          "id": "b05_zeta_handling",
+          "type": "single_choice",
+          "prompt": "How should NM-B05's blank zeta_mv field be handled?",
+          "options": [
+            "Keep zeta_mv flagged as unknown/unvalidated and do not replace it with 0.0 mV.",
+            "Replace blank zeta_mv with 0.0 mV because an uncharged particle produces zero signal.",
+            "Copy -19.0 mV from NM-B01."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "b05_mbr_pct",
+            "type": "numeric",
+            "answer": 70.0,
+            "unit": "%",
+            "tolerance": 0.2,
+            "relative_tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "b05_unrecovered_mg",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "mg",
+            "tolerance": 0.05,
+            "relative_tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "b05_zeta_handling",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average encap_drug_mg (4.50 mg) and free_drug_mg (2.50 mg) against 10.00 mg feed.",
+        "solution": "NM-B05 recovers 7.00 mg of 10.00 mg (70.0% MBR, 3.00 mg missing) and must retain zeta_mv as unknown.",
+        "lesson_ids": [
+          "nanomedicine-lab-01"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-lab1:b04-vs-b01",
+      "type": "single_choice",
+      "prompt": "Why is NM-B04 (d_h_nm = 260.0 nm, d_number_nm = 84.0 nm, PDI = 0.420) disqualified as a monodisperse carrier even though its number-weighted diameter is near 84 nm?",
+      "options": [
+        "Trace large aggregates dominate Rayleigh d⁶ scattering, inflating z-average size more than 3-fold above d_number_nm and raising PDI to 0.420.",
+        "NM-B04 has a negative zeta potential (-12.0 mV), which violates colloidal physics.",
+        "Its drug-to-lipid ratio is 0.100, which proves the number-weighted DLS is zero.",
+        "A PDI of 0.420 indicates zero variance in particle diameter."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-lab-01-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect evidence_status and the ratio d_h_nm / d_number_nm.",
+        "solution": "Bimodal aggregation drives both the 260 nm vs 84 nm split and PDI = 0.420.",
+        "lesson_ids": [
+          "nanomedicine-lab-01"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-lab1:supported-conclusions",
+      "type": "multiple_select",
+      "prompt": "Which conclusions are directly supported by nanoparticle-metrology.csv without overclaiming biological or clinical performance?",
+      "options": [
+        "NM-B01 exhibits the narrowest dispersity (PDI = 0.080) and high mass-balance recovery (98.0%).",
+        "NM-B04 exhibits bimodal Rayleigh intensity skew (d_h_nm = 260.0 nm vs d_number_nm = 84.0 nm).",
+        "NM-B05 has a 30.0% mass-balance deficit and an unvalidated zeta record.",
+        "NM-B01 is certified safe and effective for human intravenous dosing."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nanomedicine-lab-01-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Separate verified CSV metrology findings from out-of-scope clinical claims.",
+        "solution": "NM-B01, NM-B04, and NM-B05 metrology findings are supported by the synthetic CSV; no clinical safety or dosing claim can be made.",
+        "lesson_ids": [
+          "nanomedicine-lab-01"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-13:serial-yield-c1",
+      "type": "numeric",
+      "prompt": "A synthetic carrier has f_burst = 0.10, f_circ = 0.60, f_extr = 0.50, f_exposed = 0.80, and Y_esc = 0.15. Compute net serial cytosolic delivery yield Y_net (%) = (1 - f_burst) f_circ f_extr f_exposed Y_esc × 100.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3.2400000000000007,
+        "unit": "",
+        "tolerance": 0.05,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply (1 - 0.10) = 0.90 by the four downstream fractions and convert to percent.",
+        "solution": "Y_net = 0.90 × 0.60 × 0.50 × 0.80 × 0.15 × 100 = 3.240%.",
+        "lesson_ids": [
+          "nanomedicine-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-13:serial-yield-c2",
+      "type": "numeric",
+      "prompt": "A second candidate has f_burst = 0.15, f_circ = 0.50, f_extr = 0.45, f_exposed = 0.75, and Y_esc = 0.30. Compute its Y_net (%).",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4.303125,
+        "unit": "",
+        "tolerance": 0.08,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 0.85 × 0.50 × 0.45 × 0.75 × 0.30 × 100.",
+        "solution": "Y_net = 4.3031%.",
+        "lesson_ids": [
+          "nanomedicine-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-13:relative-gain",
+      "type": "numeric",
+      "prompt": "Compute the ratio Y_net,2 / Y_net,1 comparing the second candidate (4.303%) to the first candidate (3.240%).",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-13-objective-1",
+        "nanomedicine-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.3281249999999996,
+        "unit": "",
+        "tolerance": 0.03,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide 4.303125 by 3.240.",
+        "solution": "Ratio = 1.328 (higher escape more than compensates for slightly worse circulation/burst).",
+        "lesson_ids": [
+          "nanomedicine-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-13:hard-constraint-logic",
+      "type": "single_choice",
+      "prompt": "Candidate Z achieves an exceptional D/L ratio of 0.30 and high |ζ| = 28 mV, yet its PEG grafting ratio is D/R_F = 1.40 (mushroom regime, failing the stealth criterion D/R_F ≤ 0.65). Under non-compensatory screening, how is Candidate Z classified?",
+      "options": [
+        "Disqualified because failing a mandatory physical barrier threshold cannot be averaged away by high D/L.",
+        "Accepted because its high D/L raises its linear weighted average score above 80%.",
+        "Accepted if its burst release is reported in mg instead of percent.",
+        "Treated as immune to Vroman protein adsorption due to |ζ| = 28 mV."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply hard non-compensatory constraint logic.",
+        "solution": "A failed mandatory constraint disqualifies the candidate regardless of high D/L.",
+        "lesson_ids": [
+          "nanomedicine-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-13:radius-conflict",
+      "type": "single_choice",
+      "prompt": "How does increasing nanoparticle radius R from 15 nm to 80 nm create a coupled transport trade-off?",
+      "options": [
+        "It prevents rapid renal clearance (< 6 nm) and boosts internal payload capacity, while worsening Renkin–Pappenheimer ECM hindrance and increasing wall drag (~R²).",
+        "It increases both ECM diffusivity and renal filtration simultaneously.",
+        "It eliminates MPS sequestration while collapsing surface area to zero.",
+        "It forces PEG chains from the brush regime into the mushroom regime at constant σ."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare renal cutoff, internal volume R³, ECM hindrance λ = R/r_p, and F_drag ∝ R².",
+        "solution": "Larger R avoids renal clearance and increases payload volume at the cost of stronger ECM hindrance and shear drag.",
+        "lesson_ids": [
+          "nanomedicine-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-13:coupled-tradeoffs",
+      "type": "multiple_select",
+      "prompt": "Which parameter couplings accurately represent physical trade-offs in synthetic nanocarrier design?",
+      "options": [
+        "Raising PEG grafting density improves steric stealth while risking steric burial of short targeting ligands.",
+        "Raising monovalent receptor affinity increases capture while risking a perivascular binding-site barrier (Da_b ≫ 1).",
+        "Raising D/L ratio reduces excipient load while risking higher burst leakage or crystallization instability.",
+        "Increasing burst release f_burst increases cytosolic delivery yield Y_net linearly."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nanomedicine-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember higher f_burst reduces (1 - f_burst), shrinking Y_net.",
+        "solution": "Stealth/ligand burial, affinity/binding-site barrier, and D/L/burst stability are genuine design trade-offs.",
+        "lesson_ids": [
+          "nanomedicine-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-project:rehearsal-nr01-brush",
+      "type": "numeric",
+      "prompt": "For rehearsal candidate NR-01 in nanocarrier-candidates.csv (peg_sigma_nm2 = 0.25 nm⁻², flory_rf_nm = 4.0 nm), compute the PEG brush ratio D/R_F where D = σ^(-1/2).",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-project-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.5,
+        "unit": "",
+        "tolerance": 0.01,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute D = 0.25^(-1/2) = 2.0 nm and divide by 4.0 nm.",
+        "solution": "D = 2.00 nm, so D/R_F = 0.500 (satisfies rehearsal threshold ≤ 0.70).",
+        "lesson_ids": [
+          "nanomedicine-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-project:rehearsal-nr01-escape",
+      "type": "numeric",
+      "prompt": "For rehearsal candidate NR-01 (k_escape_h_inv = 0.05 h⁻¹, k_deg_h_inv = 0.45 h⁻¹), compute the endosomal escape yield Y_esc = k_esc / (k_esc + k_deg) as a percentage.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-project-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 10.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide 0.05 by (0.05 + 0.45) and multiply by 100%.",
+        "solution": "Y_esc = 0.05 / 0.50 × 100 = 10.0% (fails rehearsal threshold ≥ 20%).",
+        "lesson_ids": [
+          "nanomedicine-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-project:rehearsal-nr02-brush",
+      "type": "numeric",
+      "prompt": "For rehearsal candidate NR-02 (peg_sigma_nm2 = 0.36 nm⁻², flory_rf_nm = 4.0 nm), compute D/R_F.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-project-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.4166666666666667,
+        "unit": "",
+        "tolerance": 0.01,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute D = 0.36^(-1/2) = 1.6667 nm and divide by 4.0 nm.",
+        "solution": "D = 1.6667 nm, so D/R_F = 0.4167.",
+        "lesson_ids": [
+          "nanomedicine-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-project:rehearsal-nr02-net-yield",
+      "type": "numeric",
+      "prompt": "For rehearsal candidate NR-02 (f_burst = 0.10, f_circ = 0.50, f_extr = 0.50, f_exposed = 0.80, k_escape = 0.25 h⁻¹, k_deg = 0.75 h⁻¹), compute net serial cytosolic delivery yield Y_net as a percentage.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-project-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4.500000000000001,
+        "unit": "",
+        "tolerance": 0.1,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First find Y_esc = 0.25/(0.25+0.75) = 0.25, then multiply (1-0.10)×0.50×0.50×0.80×0.25 × 100.",
+        "solution": "Y_net = 0.90 × 0.50 × 0.50 × 0.80 × 0.25 × 100 = 4.50%.",
+        "lesson_ids": [
+          "nanomedicine-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-project:rehearsal-screening-decision",
+      "type": "single_choice",
+      "prompt": "Applying the rehearsal screening rules (radius ≤ 60 nm, D/R_F ≤ 0.70, |ζ| ≥ 15 mV, D/L ≥ 0.12, Y_esc ≥ 20%, Y_net ≥ 3.0%), how do NR-01 and NR-02 classify?",
+      "options": [
+        "NR-02 passes every rehearsal constraint (Y_esc = 25%, Y_net = 4.5%), whereas NR-01 fails on endosomal escape (Y_esc = 10% < 20%) and net yield (Y_net = 2.16% < 3.0%).",
+        "NR-01 passes because its D/L ratio (0.18) exceeds NR-02's (0.15).",
+        "Both candidates fail because |ζ| is negative.",
+        "Both candidates pass once D/L is weighted double."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-project-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check NR-01's Y_esc and Y_net against the rehearsal minimums.",
+        "solution": "NR-01 fails Y_esc and Y_net; NR-02 satisfies all six rehearsal thresholds.",
+        "lesson_ids": [
+          "nanomedicine-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-project:rehearsal-evidence-limits",
+      "type": "structured",
+      "prompt": "Complete the structured evidence-boundary audit for rehearsal candidate NR-02 before writing the private Case studio milestones.",
+      "points": 2,
+      "objective_ids": [
+        "nanomedicine-project-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "missing_data",
+          "type": "single_choice",
+          "prompt": "Which critical uncertainty remains unverified by the CSV table alone?",
+          "options": [
+            "Serum-specific Vroman corona kinetics, cytosolic reporter escape kinetics, and variance across batches.",
+            "Whether 0.36^(-1/2) equals 1.6667.",
+            "Whether NR-02's synthetic CSV row is present in the repository."
+          ],
+          "points": 1
+        },
+        {
+          "id": "scope_limit",
+          "type": "single_choice",
+          "prompt": "What non-clinical scope limit applies to a passing candidate in this guide?",
+          "options": [
+            "Passing synthetic thresholds authorizes zero animal dosing, human clinical trials, regulatory filings, or GMP release.",
+            "Passing the rehearsal authorizes Phase I human dose escalation.",
+            "Passing the rehearsal establishes FDA CMC equivalence."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "missing_data",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "scope_limit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "missing_data",
+            "criterion": "Identifies unmeasured serum corona, escape kinetics, and batch variance gaps",
+            "points": 1,
+            "evidence": [
+              "corona",
+              "escape"
+            ]
+          },
+          {
+            "id": "scope_limit",
+            "criterion": "Enforces strict exclusion of human dosing, clinical trials, regulatory filings, and GMP release",
+            "points": 1,
+            "evidence": [
+              "non-clinical",
+              "scope"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Separate mathematical verification on synthetic inputs from real physical/clinical boundaries.",
+        "solution": "The CSV screens synthetic numbers only; experimental kinetics, corona stability, and all clinical/regulatory claims remain strictly out of scope.",
+        "lesson_ids": [
+          "nanomedicine-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-14:nominal-cascade",
+      "type": "numeric",
+      "prompt": "Compute the nominal serial cytosolic yield Y_net (%) when f_burst = 0.10, f_circ = 0.60, f_extr = 0.50, f_exposed = 0.85, and Y_esc = 0.25.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5.7375,
+        "unit": "",
+        "tolerance": 0.1,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply 0.90 × 0.60 × 0.50 × 0.85 × 0.25 × 100.",
+        "solution": "Nominal Y_net = 5.737%.",
+        "lesson_ids": [
+          "nanomedicine-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-14:degraded-cascade",
+      "type": "numeric",
+      "prompt": "Simultaneous defects shift parameters to f_burst = 0.35, f_circ = 0.42, f_extr = 0.50, f_exposed = 0.35, and Y_esc = 0.08. Compute the degraded Y_net (%).",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.3822,
+        "unit": "",
+        "tolerance": 0.02,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply (1 - 0.35) × 0.42 × 0.50 × 0.35 × 0.08 × 100.",
+        "solution": "Degraded Y_net = 0.3822%.",
+        "lesson_ids": [
+          "nanomedicine-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-14:collapse-factor",
+      "type": "numeric",
+      "prompt": "By what fold factor (Y_net,nominal / Y_net,degraded) did net delivery collapse across the four concurrent shifts?",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 15.01177394034537,
+        "unit": "",
+        "tolerance": 0.3,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide nominal Y_net (5.7375%) by degraded Y_net (0.3822%).",
+        "solution": "Collapse factor = 15.01×.",
+        "lesson_ids": [
+          "nanomedicine-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-14:evidence-classification",
+      "type": "single_choice",
+      "prompt": "Which statement is 'mathematically verified within the stated model' rather than 'unmeasured biological assumption' or 'out-of-scope clinical claim'?",
+      "options": [
+        "Checking whether A/α + B/β matches reported AUC_0→∞ and whether MBR closes above 95% for a synthetic dataset.",
+        "Inferring human Phase II efficacy from a mouse two-compartment AUC.",
+        "Assuming PBS buffer ligand binding predicts full receptor exposure in serum.",
+        "Treating bulk flow-cytometry cell fluorescence as proof of cytosolic mRNA translation."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Separate arithmetic checks on stated equations from empirical assumptions and excluded clinical claims.",
+        "solution": "AUC integration and MBR conservation are verified arithmetic identities within the model.",
+        "lesson_ids": [
+          "nanomedicine-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-14:nonscope-audit",
+      "type": "single_choice",
+      "prompt": "During an evidence audit, a collaborator proposes adding a GMP sterile fill-finish release limit and FDA regulatory filing roadmap to this course's synthetic carrier report. How must the audit respond?",
+      "options": [
+        "Reject both additions as strictly out of scope: clinical trials, human dosing, regulatory pathways, GMP release, distribution, and commercialization are excluded.",
+        "Include GMP limits only for batches with PDI < 0.10.",
+        "Convert synthetic preclinical CL directly into FDA Phase I dosing tables.",
+        "Approve the carrier provisionally if its zeta potential exceeds 20 mV."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply the strict non-scope boundaries of nanomedicine 0.1.0.",
+        "solution": "All clinical, regulatory, GMP manufacturing release, distribution, and commercialization claims are explicitly excluded.",
+        "lesson_ids": [
+          "nanomedicine-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-14:audit-checks",
+      "type": "multiple_select",
+      "prompt": "Which diagnostic checks belong in a rigorous Week 14 cumulative failure & evidence audit?",
+      "options": [
+        "Tracing whether trace aggregate tails inflated DLS d_z and diverted mass to MPS clearance.",
+        "Auditing burst release f_burst separately from sustained release exponents.",
+        "Checking whether corona masking (f_exposed) was omitted in buffer-only binding tests.",
+        "Interpolating missing zeta-potential cells as 0.0 mV to complete spreadsheets."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nanomedicine-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Identify authentic diagnostic checks and reject zero-filling of missing data.",
+        "solution": "Aggregate skew, burst separation, and corona masking are essential checks; blank fields must never be zero-filled.",
+        "lesson_ids": [
+          "nanomedicine-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-15:fail09-mbr",
+      "type": "numeric",
+      "prompt": "In Assignment 1 (Lot NM-FAIL-09: m_feed = 20.0 mg, m_encap = 11.0 mg, m_free = 4.0 mg), compute the actual Mass-Balance Recovery MBR (%).",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 75.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Add 11.0 + 4.0 mg and divide by 20.0 mg.",
+        "solution": "MBR = 15.0 / 20.0 × 100 = 75.0% (25.0% unaccounted).",
+        "lesson_ids": [
+          "nanomedicine-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-15:fail09-dl",
+      "type": "numeric",
+      "prompt": "For Lot NM-FAIL-09 (m_encap = 11.0 mg, m_lipid = 55.0 mg), compute the Drug-to-Lipid ratio D/L.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.2,
+        "unit": "",
+        "tolerance": 0.005,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide encapsulated drug mass by lipid mass.",
+        "solution": "D/L = 11.0 / 55.0 = 0.200.",
+        "lesson_ids": [
+          "nanomedicine-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-15:fail09-peg-spacing",
+      "type": "numeric",
+      "prompt": "For Lot NM-FAIL-09 PEG2k grafted at σ = 0.0625 chains/nm² (R_F = 3.458 nm), compute the anchor spacing D = σ^(-1/2) in nm.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 0.0625^(-1/2).",
+        "solution": "D = 4.00 nm > R_F = 3.458 nm (mushroom regime, disproving the 'full brush' claim).",
+        "lesson_ids": [
+          "nanomedicine-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-15:fail09-renkin",
+      "type": "numeric",
+      "prompt": "For 240 nm aggregates (R_h = 120 nm) in synthetic ECM pores of r_p = 150 nm (λ = 0.80), compute the Renkin–Pappenheimer hindered diffusivity ratio D_eff / D_0.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.003023359999999991,
+        "unit": "",
+        "tolerance": 0.0002,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate (1 - 0.80)² (1 - 2.104×0.80 + 2.09×0.80³ - 0.95×0.80⁵).",
+        "solution": "D_eff/D_0 = 0.040 × 0.07558 = 0.00302 (0.30% of bulk diffusivity).",
+        "lesson_ids": [
+          "nanomedicine-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-15:fail09-auc-cl",
+      "type": "numeric",
+      "prompt": "For Lot NM-FAIL-09's synthetic curve C_1(t) = 40.0 exp(-2.0 t) + 10.0 exp(-0.20 t) µg/mL with M_0 = 100 µg, compute the true systemic clearance CL (in mL/h) from the corrected AUC_0→∞.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.4285714285714286,
+        "unit": "",
+        "tolerance": 0.03,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First compute AUC = 40.0/2.0 + 10.0/0.20 = 70.0 µg·h/mL, then CL = 100 / AUC.",
+        "solution": "AUC = 70.0 µg·h/mL, so CL = 100 / 70.0 = 1.429 mL/h.",
+        "lesson_ids": [
+          "nanomedicine-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-15:fail09-refutations",
+      "type": "multiple_select",
+      "prompt": "Which flawed claims in the Lot NM-FAIL-09 dossier must be explicitly refuted in the integrative failure audit?",
+      "options": [
+        "Replacing an unreadable zeta cell with 0.0 mV rather than preserving it as unknown.",
+        "Claiming full PEG brush stealth at D = 4.00 nm > R_F = 3.458 nm and ignoring serum corona masking.",
+        "Computing D/L = 0.200 from 11.0 mg encapsulated drug and 55.0 mg lipid while flagging missing zeta values as unknown.",
+        "Fitting Higuchi diffusion kinetics up to F = 0.92 beyond its F ≤ 0.60 boundary and proposing human clinical trial dosing from synthetic parameters."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nanomedicine-15-objective-2",
+        "nanomedicine-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check which statements violate quantitative modeling rules or non-clinical boundaries versus valid D/L arithmetic and missing-data preservation.",
+        "solution": "Zero-filling zeta (0), claiming a PEG brush at D > R_F while ignoring corona masking (1), and extrapolating Higuchi past F = 0.60 or proposing human dosing (3) are flawed; computing D/L = 0.200 while keeping missing zeta unknown (2) is valid.",
+        "lesson_ids": [
+          "nanomedicine-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "autonomous-labs-automation",
+  "cases": [
+    {
+      "id": "autonomous-labs-automation:case",
+      "prompt": "A synthetic closed-loop assay plate reports mean optical absorbance 50% below nominal target while triggering a CUSUM alarm. Explain why absorbance alone cannot distinguish a clogged pipette tip, an air-cushion seal leak, a plate-barcode swap, and missing-channel zero imputation, and specify how orthogonal pressure, gravimetric, and raw-CSV provenance channels uniquely resolve the failure without claiming regulatory or clinical certification.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "autonomous-labs-automation-16-objective-1",
+        "autonomous-labs-automation-16-objective-2",
+        "autonomous-labs-automation-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "autolab-case-criterion-1",
+          "criterion": "Explains why scalar absorbance drop is non-identifiable across fluidic, hardware-swap, and software-imputation defects.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "autolab-case-criterion-2",
+          "criterion": "Uses pressure waveform |p_min| sign, gravimetric V_grav reconciliation, and raw-vs-summary CSV inspection to separate all four mechanisms.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "autolab-case-criterion-3",
+          "criterion": "Explicitly excludes FDA/GLP/GMP/21 CFR Part 11 compliance, physical safety certification, and clinical claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation:project-m1-kinematics-fluidics",
+      "prompt": "Closed-loop workcell project milestone 1 (suggested week 13). Compute RSS positioning error sigma_xy and relative Boyle aspiration deficit delta_boyle for candidates C_A, C_B, C_C, and C_D in assessment-specs/autolab-workcell-candidates.csv and flag any violations of sigma_xy <= 0.150 mm or delta_boyle <= 2.50% (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "autonomous-labs-automation-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed sigma_xy = sqrt(sigma_stage^2 + sigma_fid^2 + (L_arm * sigma_theta)^2) for C_A..C_D using project CSV values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I computed delta_boyle (%) using P0 = 101325 Pa and checked every candidate against the 2.50% ceiling.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I identified C_C as exceeding both the 0.150 mm RSS error bound and the 2.50% Boyle deficit bound.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation:project-m2-metrology-fsm",
+      "prompt": "Closed-loop workcell project milestone 2 (suggested week 13). Calculate Hagen-Poiseuille aspiration pressure drop delta_P_HP for C_A..C_D in assessment-specs/autolab-workcell-candidates.csv and explain why tip radius r_tip = 0.20 mm drives C_B past the 8000 Pa threshold (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "autonomous-labs-automation-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I converted viscosity to Pa*s, lengths to meters, and flow rate to m^3/s before computing delta_P_HP.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I identified r_tip^-4 scaling as the cause pushing C_B (11029.4 Pa) and C_C (15123.2 Pa) above 8000 Pa.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I checked Newtonian laminar cylinder assumptions and cavitation pressure bounds.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation:project-m3-scheduling-bo",
+      "prompt": "Closed-loop workcell project milestone 3 (suggested week 13). Compute bottleneck cycle T_bn, steady-state throughput TP (plates/h), and watchdog latency margin delta_t_margin for C_A..C_D, naming the binding station bottleneck in each candidate (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "autonomous-labs-automation-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I evaluated max(t_pipette, t_reader, t_inc / N_slots) and converted to plates/h via 3600 / T_bn.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I computed delta_t_margin = T_wd - (t_poll + t_actuate) and checked against the 0.250 s threshold.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I confirmed C_C fails both TP >= 12.0 plates/h (8.00 plates/h) and delta_t_margin >= 0.250 s (0.120 s).",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation:project-m4-interlocks-reconciliation",
+      "prompt": "Closed-loop workcell project milestone 4 (suggested week 14). Apply all five screening thresholds jointly to C_A..C_D, name every passing candidate and every rejection reason, and propose a bounded GP stopping and missing-channel provenance policy (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "autonomous-labs-automation-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I verified my arithmetic workflow on R_ALPHA and R_BETA in the rehearsal CSV first.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified C_A and C_D as passing all five thresholds, C_B failing solely delta_P_HP, and C_C failing all five.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I specified GP sigma_n >= sigma_metrology clamping and strict blank preservation for unrecorded reads.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "autonomous-labs-automation:project-m5-provenance-scope",
+      "prompt": "Closed-loop workcell project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five screening equations, propose an orthogonal check for each without writing live hardware SOPs, and separate algebraic selection from safety certification or regulatory compliance (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "autonomous-labs-automation-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I documented model idealizations (cylindrical Newtonian tip, independent RSS, zero CCF, deterministic stage times).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed orthogonal model-level checks (e.g., gravimetric vs Boyle comparison, LOO GP residuals).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly kept synthetic screening separate from physical robot safety certification, FDA/GLP/21 CFR Part 11, and commercialization.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

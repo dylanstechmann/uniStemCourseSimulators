@@ -1,0 +1,4225 @@
+{
+  "schema_version": "1.0",
+  "course_id": "biophysics",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "biophysics-1:folded-fraction",
+      "type": "numeric",
+      "prompt": "A synthetic two-state protein has an unfolding standard free energy dG_unfold = +5.00 kJ/mol at T = 300.0 K (R = 8.31446 × 10⁻³ kJ/(mol*K)). Calculate the equilibrium folded fraction f_F. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.8812728469895061,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert dG_unfold to units of RT and evaluate 1 / (1 + exp(-dG_unfold / RT)).",
+        "solution": "RT = 2.4943 kJ/mol, so dG_unfold/(RT) = 2.0045 and f_F = 1 / (1 + exp(-2.0045)) = 0.8813.",
+        "lesson_ids": [
+          "biophysics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-1:melting-temp",
+      "type": "numeric",
+      "prompt": "A synthetic two-state domain with negligible heat-capacity change has unfolding enthalpy dH = 144.0 kJ/mol and unfolding entropy dS = 0.450 kJ/(mol*K). Calculate the melting midpoint temperature Tm in kelvin. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 320.0,
+        "unit": "K",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "At Tm, dG_unfold = dH - Tm * dS = 0.",
+        "solution": "Tm = dH / dS = 144.0 / 0.450 = 320.00 K.",
+        "lesson_ids": [
+          "biophysics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-1:vant-hoff-table",
+      "type": "data_interpretation",
+      "prompt": "Synthetic two-state mutant SynthMut-1B has dH = 108.0 kJ/mol and dS = 0.320 kJ/(mol*K) (constant over 290-330 K). Evaluate its stability at T = 310.0 K (R = 8.31446 × 10⁻³ kJ/(mol*K)). Enter numeric responses as bare numbers in the requested units.",
+      "points": 3,
+      "objective_ids": [
+        "biophysics-1-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "dg",
+          "type": "numeric",
+          "prompt": "Unfolding free energy dG_unfold at 310.0 K in kJ/mol.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "keq",
+          "type": "numeric",
+          "prompt": "Unfolding equilibrium constant K_eq = P_U / P_F at 310.0 K (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "interp",
+          "type": "single_choice",
+          "prompt": "Which statement best describes two-state thermodynamic validity?",
+          "options": [
+            "Agreement of van 't Hoff enthalpy and calorimetric enthalpy is consistent with a two-state transition, though aggregation must still be ruled out.",
+            "A positive melting temperature proves that no folding intermediate exists at any temperature.",
+            "If dCp > 0, the protein cannot undergo cold denaturation even in a simplified model."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "dg",
+            "type": "numeric",
+            "answer": 8.799999999999997,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "keq",
+            "type": "numeric",
+            "answer": 0.03290327829595713,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "interp",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute dG = dH - T dS first, then K_eq = exp(-dG / RT).",
+        "solution": "dG = 108.0 - 310.0*0.320 = 8.80 kJ/mol; K_eq = exp(-8.80/2.5775) = 0.03290.",
+        "lesson_ids": [
+          "biophysics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-1:boltzmann-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every statement that holds accurately for canonical Boltzmann two-state macromolecular ensembles at physiological temperature (~298 K).",
+      "options": [
+        "One thermal energy unit kB T corresponds to roughly 4.11 pN*nm (about 2.48 kJ/mol).",
+        "Noncovalent stabilizing interactions of a few kB T allow reversible thermal switching between macrostates.",
+        "In a two-state system with dCp > 0, cold denaturation is impossible even in principle.",
+        "A calorimetric-to-van 't Hoff enthalpy ratio below 1 signals populated intermediate states rather than a strict two-state jump."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biophysics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the energy scale kB T, the effect of positive dCp on dG(T) curvature, and enthalpy ratio diagnostics.",
+        "solution": "kB T ~ 4.11 pN*nm, weak noncovalent contacts allow thermal fluctuations, and dH_cal / dH_vH > 1 (i.e., dH_vH / dH_cal < 1) indicates populated intermediates; positive dCp produces downward curvature that permits cold denaturation.",
+        "lesson_ids": [
+          "biophysics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-1:degeneracy-shift",
+      "type": "single_choice",
+      "prompt": "In a canonical two-level macromolecular model, raising the unfolded state's conformational degeneracy g_U fourfold at fixed energy separation dE shifts the unfolding entropy by:",
+      "options": [
+        "+kB ln(4), stabilizing the unfolded state as temperature rises",
+        "-kB ln(4), stabilizing the folded state as temperature rises",
+        "Zero, because entropy depends only on enthalpy",
+        "A factor of 4 in the melting enthalpy dH"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall S = kB ln(g) and how -T dS enters free energy.",
+        "solution": "Increasing unfolded degeneracy g_U by 4 increases dS by kB ln(4), lowering G_U - G_F = dE - T dS at positive T.",
+        "lesson_ids": [
+          "biophysics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-1:kbt-ratio-check",
+      "type": "single_choice",
+      "prompt": "A hydrogen bond contributes net stabilization of 2.0 kB T in water, whereas a covalent C-C bond requires ~140 kB T to dissociate. Why does thermal noise readily break the hydrogen bond but not the covalent bond at 298 K?",
+      "options": [
+        "The Boltzmann factor exp(-140) is ~10^-61, making spontaneous covalent barrier crossing astronomically rare compared with exp(-2) ~ 0.135.",
+        "Covalent bonds do not couple to solvent temperature.",
+        "Boltzmann weighting applies only to ionic solutions, not covalent backbones.",
+        "Thermal energy kB T equals 140 kJ/mol at room temperature."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare exp(-dE / kB T) for dE = 2 kB T versus 140 kB T.",
+        "solution": "Because probability scales exponentially with -dE/(kB T), exp(-2) ~ 0.135 permits frequent fluctuations while exp(-140) ~ 1.6 × 10⁻⁶¹ suppresses spontaneous thermal cleavage.",
+        "lesson_ids": [
+          "biophysics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-2:diff-time-3d",
+      "type": "numeric",
+      "prompt": "A synthetic solute with 3D diffusivity D = 40.0 um^2/s diffuses across a distance L = 12.0 um. Using tau = L^2 / (6D), calculate the characteristic 3D diffusive transit time in seconds. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.6,
+        "unit": "s",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Substitute L = 12.0 um and D = 40.0 um^2/s into L^2 / (6D).",
+        "solution": "tau = 144 / (6 * 40.0) = 0.60 s.",
+        "lesson_ids": [
+          "biophysics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-2:stokes-einstein-d",
+      "type": "numeric",
+      "prompt": "Calculate the Stokes-Einstein translational diffusivity D (in um^2/s) of a synthetic 4.00 nm radius sphere in buffer of viscosity 1.00 mPa*s at T = 298.0 K (kB = 1.38065 × 10⁻²³ J/K). Enter the number only, in um^2/s.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 54.568049734512414,
+        "unit": "",
+        "tolerance": 0.8,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use D = kB T / (6 pi eta a) in SI units, then multiply m^2/s by 10¹² to obtain um^2/s.",
+        "solution": "D = (1.38065 × 10⁻²³ * 298.0) / (6 pi * (1.00 × 10⁻³) * (4.00 × 10⁻⁹)) = 5.4568 × 10⁻¹¹ m^2/s = 54.57 um^2/s.",
+        "lesson_ids": [
+          "biophysics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-2:reynolds-smoluchowski",
+      "type": "data_interpretation",
+      "prompt": "A synthetic 1.0 um radius microsphere moves at v = 20 um/s in water (rho = 1000 kg/m^3, eta = 1.00 × 10⁻³ Pa*s). Separately, two synthetic proteins have relative diffusivity D_rel = 1.20 × 10⁻¹⁰ m^2/s and capture radius R_cap = 5.00 nm. Enter numeric responses as bare numbers in the requested units.",
+      "points": 3,
+      "objective_ids": [
+        "biophysics-2-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "reynolds",
+          "type": "numeric",
+          "prompt": "Reynolds number Re = rho * v * a / eta (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "kon",
+          "type": "numeric",
+          "prompt": "Smoluchowski upper-bound association rate k_on in M^-1 s^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "regime",
+          "type": "single_choice",
+          "prompt": "Why are experimental macromolecular association rates typically 10^5 to 10^8 M^-1 s^-1 rather than reaching k_on_max?",
+          "options": [
+            "Orientational binding-site constraints, conformational gating, and electrostatic barriers reduce successful reaction probability per collision.",
+            "Because inertia dominates over viscous drag at the nanometer scale (Re >> 1).",
+            "Because the Smoluchowski equation omits temperature entirely."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "reynolds",
+            "type": "numeric",
+            "answer": 2e-05,
+            "unit": "",
+            "tolerance": 1e-06,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "kon",
+            "type": "numeric",
+            "answer": 4540587160.919917,
+            "unit": "",
+            "tolerance": 50000000.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "regime",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Remember 1 M = 1000 * N_A molecules/m^3 in k_on = 4 pi D_rel R_cap (1000 N_A).",
+        "solution": "Re = 1000 * (2 × 10⁻⁵) * 10⁻⁶ / 10⁻³ = 2.0 × 10⁻⁵; k_on = 4 pi (1.2 × 10⁻¹⁰)(5.0 × 10⁻⁹)(6.02214 × 10²⁶) = 4.541 × 10⁹ M^-1 s^-1.",
+        "lesson_ids": [
+          "biophysics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-2:diffusion-scaling-facts",
+      "type": "multiple_select",
+      "prompt": "Which statements are true consequences of isotropic 3D Brownian diffusion and Stokes-Einstein hydrodynamics?",
+      "options": [
+        "Doubling the diffusion distance quadruples the characteristic diffusive transit time.",
+        "Increasing a compact globular protein's mass eightfold reduces its Stokes-Einstein diffusivity by roughly a factor of two.",
+        "In a low-Reynolds-number aqueous fluid (Re << 1), a particle coasts several body lengths after force stops.",
+        "The mean displacement <x(t)> of an unbiased random walk remains zero while <x^2(t)> grows linearly with time."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biophysics-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check L^2 time scaling, D ~ M^(-1/3), and overdamped viscous stopping.",
+        "solution": "Transit time scales as L^2, globular radius scales as M^(1/3) so D ~ M^(-1/3), and unbiased <x> = 0 while <x^2> = 2Dt. Inertia is negligible at Re << 1, so particles do not coast.",
+        "lesson_ids": [
+          "biophysics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-2:mass-scaling",
+      "type": "single_choice",
+      "prompt": "Assuming constant density and spherical geometry in a uniform Newtonian solvent, if synthetic protein B has 27 times the molecular mass of protein A, the ratio D_B / D_A is approximately:",
+      "options": [
+        "1/3",
+        "1/9",
+        "1/27",
+        "3"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Volume scales as a^3 and D scales as 1/a.",
+        "solution": "Radius scales as M^(1/3) = 27^(1/3) = 3, so diffusivity D = kB T / (6 pi eta a) decreases by a factor of 3.",
+        "lesson_ids": [
+          "biophysics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-2:smoluchowski-trap",
+      "type": "single_choice",
+      "prompt": "In deriving Smoluchowski's steady-state diffusive capture flux Phi = 4 pi D_rel R_cap c_inf, which boundary condition is imposed at r = R_cap?",
+      "options": [
+        "Perfect absorption (c(R_cap) = 0), assuming every collision reacts immediately",
+        "Zero flux (dc/dr = 0) at the target surface",
+        "Ballistic velocity conservation without solvent friction",
+        "Exponential Debye screening with zero bulk concentration"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Smoluchowski's upper bound assumes an infinitely fast surface reaction.",
+        "solution": "Setting c(R_cap) = 0 represents an ideal diffusion-limited sink where every contact binds instantaneously.",
+        "lesson_ids": [
+          "biophysics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-3:wlc-force",
+      "type": "numeric",
+      "prompt": "A synthetic worm-like chain with persistence length Lp = 40.0 nm and contour length L = 200.0 nm is stretched to x = 150.0 nm at kB T = 4.114 pN*nm. Using the Marko-Siggia formula, compute the entropic restoring force in pN. Enter the number only, in pN.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.462825,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute x/L = 0.75, then evaluate (kB T / Lp) * [1/(4(1 - x/L)^2) - 1/4 + x/L].",
+        "solution": "F = (4.114/40.0)*(1/(4*0.25^2) - 0.25 + 0.75) = 0.10285 * (4.0 - 0.25 + 0.75) = 0.4628 pN.",
+        "lesson_ids": [
+          "biophysics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-3:kratky-porod-rms",
+      "type": "numeric",
+      "prompt": "Calculate the exact Kratky-Porod RMS end-to-end distance (in nm) of a synthetic worm-like chain with contour length L = 200.0 nm and persistence length Lp = 50.0 nm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 122.84778465419582,
+        "unit": "nm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate <R^2> = 2 Lp L [1 - (Lp/L)(1 - exp(-L/Lp))] and take the square root.",
+        "solution": "<R^2> = 2(50)(200)[1 - 0.25(1 - exp(-4))] = 15091.58 nm^2, so R_rms = 122.85 nm.",
+        "lesson_ids": [
+          "biophysics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-3:wlc-parameters",
+      "type": "data_interpretation",
+      "prompt": "A synthetic biopolymer has persistence length Lp = 60.0 nm at kB T = 4.114 pN*nm and is pulled at F = 1.50 pN. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "biophysics-3-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "kappa",
+          "type": "numeric",
+          "prompt": "Bending rigidity kappa = kB T * Lp in pN*nm^2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "kuhn",
+          "type": "numeric",
+          "prompt": "Equivalent long-chain Kuhn length b_K in nm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ftilde",
+          "type": "numeric",
+          "prompt": "Dimensionless force F * Lp / (kB T) at F = 1.50 pN.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "temp_effect",
+          "type": "single_choice",
+          "prompt": "If temperature T increases at fixed small extension x << L in a purely entropic WLC, how does the restoring force F change?",
+          "options": [
+            "Restoring force increases approximately linearly with T because entropic spring stiffness scales as kB T.",
+            "Restoring force decreases to zero because polymers melt at higher T.",
+            "Restoring force stays strictly constant because bending rigidity kappa is temperature-independent."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "kappa",
+            "type": "numeric",
+            "answer": 246.84,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "kuhn",
+            "type": "numeric",
+            "answer": 120.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ftilde",
+            "type": "numeric",
+            "answer": 21.876519202722413,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "temp_effect",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use kappa = kB T * Lp and b_K = 2 Lp.",
+        "solution": "kappa = 246.8 pN*nm^2, b_K = 120.0 nm, f_tilde = 21.88; entropic spring force increases with T.",
+        "lesson_ids": [
+          "biophysics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-3:polymer-regime-checks",
+      "type": "multiple_select",
+      "prompt": "Select all accurate statements comparing the Freely Jointed Chain (FJC) and Worm-Like Chain (WLC) models.",
+      "options": [
+        "In the flexible limit L >> Lp, the WLC mean-squared end-to-end distance matches an FJC with Kuhn length b_K = 2 Lp.",
+        "In the rigid-rod limit L << Lp, the Kratky-Porod formula reduces to <R^2> ~ L^2.",
+        "Marko-Siggia predicts force diverges as (1 - x/L)^(-2) as x approaches contour length L.",
+        "An inextensible WLC accounts explicitly for backbone covalent stretch modulus K0 above 50 pN."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biophysics-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify asymptotic limits and the inextensibility assumption of Marko-Siggia.",
+        "solution": "b_K = 2 Lp in the flexible limit, <R^2> -> L^2 when L << Lp, and Marko-Siggia diverges as (1 - x/L)^-2; standard inextensible WLC neglects enthalpic backbone stretching.",
+        "lesson_ids": [
+          "biophysics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-3:low-force-spring",
+      "type": "single_choice",
+      "prompt": "At tiny relative extensions (x/L << 1), expanding the Marko-Siggia interpolation gives a linear Hookean spring constant k_ent equal to:",
+      "options": [
+        "3 kB T / (2 Lp L)",
+        "kB T / (4 Lp L)",
+        "6 kB T Lp / L^2",
+        "kB T / L^2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Expand (1 - z)^(-2) ~ 1 + 2z + 3z^2 and keep the linear z = x/L term.",
+        "solution": "Since (1/4)(1 + 2z) - 1/4 + z = (3/2) z, F ~ (3 kB T / (2 Lp L)) x, matching 3 kB T / (b_K L) with b_K = 2 Lp.",
+        "lesson_ids": [
+          "biophysics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-3:wlc-extension-limit",
+      "type": "single_choice",
+      "prompt": "In a synthetic pulling curve, increasing fractional extension x/L from 0.80 to 0.90 increases the dominant nonlinear term (1/4)(1 - x/L)^(-2) by a factor of:",
+      "options": [
+        "4.0",
+        "2.0",
+        "1.125",
+        "16.0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare (1 - 0.80)^2 versus (1 - 0.90)^2.",
+        "solution": "Halving the remaining slack (1 - x/L) from 0.20 to 0.10 quadruples (1 - x/L)^(-2) from 25 to 100.",
+        "lesson_ids": [
+          "biophysics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-4:debye-length-mix",
+      "type": "numeric",
+      "prompt": "A synthetic aqueous buffer at 298 K contains 80.0 mM NaCl and 20.0 mM CaCl2. Using lambda_D = 0.304 / sqrt(I) nm, compute the Debye screening length in nm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.8124741754137702,
+        "unit": "nm",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute I = 0.5 * sum(c_i z_i^2) first, remembering z^2 = 4 for Ca2+.",
+        "solution": "I = 0.5*(0.080 + 0.080 + 0.020*4 + 0.040) = 0.140 M; lambda_D = 0.304/sqrt(0.140) = 0.8125 nm.",
+        "lesson_ids": [
+          "biophysics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-4:donnan-ratio",
+      "type": "numeric",
+      "prompt": "A synthetic membrane compartment contains 90.0 mM fixed negative charge equivalents (c_fix = 90.0 mM) equilibrated against an external 100.0 mM KCl reservoir. Calculate the Donnan cation ratio r_D = [K+]_in / [K+]_out. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.5465856099730655,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Solve r_D = (c_fix / (2 c0)) + sqrt((c_fix / (2 c0))^2 + 1).",
+        "solution": "c_fix/(2 c0) = 0.45, so r_D = 0.45 + sqrt(0.45^2 + 1) = 1.5466.",
+        "lesson_ids": [
+          "biophysics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-4:donnan-partition",
+      "type": "data_interpretation",
+      "prompt": "Using the compartment above (c_fix = 90.0 mM fixed negative charge, external c0 = 100.0 mM KCl, RT/F = 25.693 mV), compute the equilibrium ion concentrations and Donnan potential. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "biophysics-4-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "k_in",
+          "type": "numeric",
+          "prompt": "Equilibrium internal [K+]_in in mM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "a_in",
+          "type": "numeric",
+          "prompt": "Equilibrium internal [Cl-]_in in mM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dphi",
+          "type": "numeric",
+          "prompt": "Transmembrane Donnan potential (in minus out) in mV at 298.15 K (RT/F = 25.693 mV).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "osmotic",
+          "type": "single_choice",
+          "prompt": "How does total mobile ion concentration inside ([K+]_in + [Cl-]_in) compare with external 2 c0 = 200 mM?",
+          "options": [
+            "It exceeds 200 mM, generating an inward Donnan osmotic driving pressure.",
+            "It equals exactly 200 mM by electroneutrality.",
+            "It is strictly less than 200 mM because fixed charges repel both cations and anions equally."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "k_in",
+            "type": "numeric",
+            "answer": 154.65856099730655,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "a_in",
+            "type": "numeric",
+            "answer": 64.65856099730654,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dphi",
+            "type": "numeric",
+            "answer": -11.203424141807771,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "osmotic",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Verify electroneutrality [K+]_in - [Cl-]_in = c_fix and [K+]_in * [Cl-]_in = c0^2.",
+        "solution": "[K+]_in = 154.66 mM, [Cl-]_in = 64.66 mM, dPhi = -25.693*ln(1.5466) = -11.20 mV.",
+        "lesson_ids": [
+          "biophysics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-4:screening-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select all valid statements about Debye-Huckel and Gouy-Chapman electrostatics in aqueous solution.",
+      "options": [
+        "At 298 K in water, the Bjerrum length l_B is approximately 0.71 nm.",
+        "Linearized Debye-Huckel theory assumes |z e psi| << kB T (~25.7 mV for monovalent ions).",
+        "In the Gouy-Chapman nonlinear surface regime, surface potential psi_0 grows linearly without bound as charge density sigma increases.",
+        "Poisson-Boltzmann theory neglects finite ion size and multivalent ion-ion correlations."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biophysics-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall sinh(z e psi_0 / 2 kB T) scaling at high charge density and mean-field assumptions.",
+        "solution": "Bjerrum length in water is ~0.714 nm, Debye-Huckel linearizes for |ze psi| << kB T, and Poisson-Boltzmann ignores steric ion size and correlations; Gouy-Chapman potential grows logarithmically, not linearly, at high sigma.",
+        "lesson_ids": [
+          "biophysics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-4:valence-effect",
+      "type": "single_choice",
+      "prompt": "Replacing 100 mM monovalent NaCl with 100 mM divalent MgSO4 (2:2 electrolyte) changes the ionic strength I and Debye length lambda_D by factors of:",
+      "options": [
+        "I increases 4-fold; lambda_D halves",
+        "I increases 2-fold; lambda_D halves",
+        "I increases 4-fold; lambda_D decreases 4-fold",
+        "I is unchanged; lambda_D is unchanged"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute I = 0.5*(c*2^2 + c*(-2)^2) versus 0.5*(c*1^2 + c*(-1)^2).",
+        "solution": "A 100 mM 2:2 salt has I = 0.40 M (4x higher than 0.10 M), so lambda_D ~ 1/sqrt(I) drops by a factor of 2.",
+        "lesson_ids": [
+          "biophysics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-4:gc-linear-limit",
+      "type": "single_choice",
+      "prompt": "For a weakly charged planar membrane (|e psi_0| << 2 kB T) in a 1:1 electrolyte, the Gouy-Chapman relation reduces to a planar double-layer capacitance per unit area equal to:",
+      "options": [
+        "epsilon_0 epsilon_r / lambda_D",
+        "epsilon_0 epsilon_r * lambda_D",
+        "lambda_D / (epsilon_0 epsilon_r)",
+        "e^2 / (4 pi lambda_D)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Linearize sigma = (2 eps kB T / (e lambda_D)) * sinh(e psi_0 / (2 kB T)).",
+        "solution": "Since sinh(u) ~ u for small u, sigma ~ (eps / lambda_D) psi_0, giving double-layer capacitance C_dl = sigma / psi_0 = eps / lambda_D.",
+        "lesson_ids": [
+          "biophysics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-5:packing-parameter",
+      "type": "numeric",
+      "prompt": "A synthetic single-chain surfactant has tail volume v = 0.420 nm^3, headgroup area a0 = 0.850 nm^2, and critical length lc = 1.60 nm. Compute the dimensionless critical packing parameter P. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.30882352941176466,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute P = v / (a0 * lc).",
+        "solution": "P = 0.420 / (0.850 * 1.60) = 0.3088 (< 1/3, spherical micelle regime).",
+        "lesson_ids": [
+          "biophysics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-5:tether-radius",
+      "type": "numeric",
+      "prompt": "A synthetic membrane tether is pulled from a vesicle of bending modulus kappa_b = 90.0 pN*nm at fixed tension sigma = 0.050 pN/nm (c0 = 0). Compute the equilibrium tether radius R_t in nm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 30.0,
+        "unit": "nm",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Use R_t = sqrt(kappa_b / (2 sigma)).",
+        "solution": "R_t = sqrt(90.0 / (2 * 0.050)) = sqrt(900) = 30.00 nm.",
+        "lesson_ids": [
+          "biophysics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-5:helfrich-tether",
+      "type": "data_interpretation",
+      "prompt": "For the synthetic bilayer above (kappa_b = 90.0 pN*nm, sigma = 0.050 pN/nm, Gaussian modulus kappa_bar = -50.0 pN*nm, c0 = 0), compute tether force, closed-sphere energy, and parameter identifiability. Enter numeric responses as bare numbers in the requested units.",
+      "points": 3,
+      "objective_ids": [
+        "biophysics-5-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "ft",
+          "type": "numeric",
+          "prompt": "Equilibrium tether pulling force F_t in pN.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "esphere",
+          "type": "numeric",
+          "prompt": "Total Helfrich bending energy of a symmetric sphere (c0 = 0, kappa_bar = -50.0 pN*nm) in pN*nm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "degen",
+          "type": "single_choice",
+          "prompt": "If a second synthetic bilayer has kappa_b' = 180 pN*nm and sigma' = 0.025 pN/nm, how do F_t and R_t compare?",
+          "options": [
+            "F_t is unchanged while R_t doubles, so force alone cannot resolve kappa_b and sigma.",
+            "Both F_t and R_t double.",
+            "F_t halves while R_t stays constant."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ft",
+            "type": "numeric",
+            "answer": 18.84955592153876,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "esphere",
+            "type": "numeric",
+            "answer": 1633.6281798666923,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "degen",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use F_t = 2 pi sqrt(2 kappa_b sigma) and E_sphere = 4 pi (2 kappa_b + kappa_bar).",
+        "solution": "F_t = 2*pi*3.0 = 18.850 pN; E_sphere = 4*pi*(180 - 50) = 1633.6 pN*nm.",
+        "lesson_ids": [
+          "biophysics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-5:membrane-thermo-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about lipid assembly and Helfrich curvature elasticity.",
+      "options": [
+        "Amphiphiles with P < 1/3 favor spherical micelles, whereas P between 1/2 and 1 favors planar bilayers.",
+        "The Helfrich bending energy of a closed symmetric (c0 = 0) spherical vesicle is independent of its radius R.",
+        "The hydrophobic effect at 298 K is driven primarily by maximizing water entropy around nonpolar acyl chains.",
+        "Measuring membrane tether force F_t uniquely determines kappa_b without needing radius or tension data."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biophysics-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the packing parameter regimes, R-cancellation in E_sphere, and tether force degeneracy.",
+        "solution": "P < 1/3 gives spherical micelles, R^2 cancels 1/R^2 in E_sphere, and water-cage release is entropically favorable; F_t determines only the product kappa_b * sigma.",
+        "lesson_ids": [
+          "biophysics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-5:area-expansion",
+      "type": "single_choice",
+      "prompt": "A synthetic lipid vesicle with area compressibility modulus K_A = 200 mN/m (200 pN/nm) undergoes a 1.5% elastic fractional area expansion (dA / A0 = 0.015). What lateral membrane tension sigma is induced?",
+      "options": [
+        "3.0 pN/nm",
+        "0.30 pN/nm",
+        "30 pN/nm",
+        "13.3 pN/nm"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply sigma = K_A * (dA / A0).",
+        "solution": "sigma = 200 * 0.015 = 3.0 pN/nm (3.0 mN/m).",
+        "lesson_ids": [
+          "biophysics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-5:coop-melting",
+      "type": "single_choice",
+      "prompt": "During a cooperative gel-to-fluid lipid bilayer transition, a measured van 't Hoff enthalpy 50 times larger than the calorimetric enthalpy per lipid molecule implies:",
+      "options": [
+        "A cooperative melting unit (domain cluster) of roughly 50 lipid molecules switching together",
+        "A 50-fold error in lipid molecular weight",
+        "That lipids are covalently crosslinked",
+        "That bending modulus kappa_b is zero"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall dH_vH = N_coop * dH_monomer for cooperative domain transitions.",
+        "solution": "Cooperative cluster size N_coop equals dH_vH / dH_cal_per_molecule = 50.",
+        "lesson_ids": [
+          "biophysics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-6:nernst-calcium",
+      "type": "numeric",
+      "prompt": "At T = 298.15 K (RT/F = 25.693 mV), a synthetic membrane separates [Ca2+]_out = 2.00 mM from [Ca2+]_in = 0.200 uM (2.00 × 10⁻⁴ mM). Compute the Nernst equilibrium potential E_Ca in mV. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 118.32063758859205,
+        "unit": "mV",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Use E_X = (RT / (z F)) ln([X]_out / [X]_in) with z = +2.",
+        "solution": "E_Ca = (25.693 / 2) * ln(10^4) = 12.8465 * 9.21034 = 118.32 mV.",
+        "lesson_ids": [
+          "biophysics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-6:ghk-potential",
+      "type": "numeric",
+      "prompt": "At 298.15 K (RT/F = 25.693 mV), synthetic concentrations are [K+]_o = 4.0 mM, [K+]_i = 150 mM, [Na+]_o = 140 mM, [Na+]_i = 12 mM, [Cl-]_o = 120 mM, [Cl-]_i = 12 mM, with P_K : P_Na : P_Cl = 1.0 : 0.05 : 0.40. Compute the GHK potential V_m in mV. Enter the number only, in mV.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": -65.03624927787743,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Remember Cl- concentrations invert (intracellular in numerator, extracellular in denominator).",
+        "solution": "Numerator = 15.80, denominator = 198.60, V_m = 25.693 * ln(15.80/198.60) = -65.04 mV.",
+        "lesson_ids": [
+          "biophysics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-6:channel-flux-pnp",
+      "type": "data_interpretation",
+      "prompt": "A synthetic monovalent channel with conductance gamma = 30.0 pS and E_rev = -20.0 mV is held at V_m = -80.0 mV (RT/F = 25.693 mV). Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "biophysics-6-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "current",
+          "type": "numeric",
+          "prompt": "Unitary open-channel current i in pA (signed, inward negative).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ions_s",
+          "type": "numeric",
+          "prompt": "Magnitude of monovalent ion flux in ions/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "vnorm",
+          "type": "numeric",
+          "prompt": "Dimensionless voltage bias |e dV / (kB T)| at |dV| = 80 mV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pnp",
+          "type": "single_choice",
+          "prompt": "When pore radius a_pore is much smaller than the Debye length lambda_D (a_pore << lambda_D) with negative pore-wall charges, what does PNP theory predict?",
+          "options": [
+            "Electric double layers overlap across the lumen, excluding anions and enriching cations inside the pore.",
+            "Bulk electroneutrality holds uniformly at the pore centerline with zero charge selectivity.",
+            "Cations and anions permeate at strictly identical concentrations regardless of wall charge."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "current",
+            "type": "numeric",
+            "answer": -1.8,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ions_s",
+            "type": "numeric",
+            "answer": 11234716.334029373,
+            "unit": "",
+            "tolerance": 200000.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "vnorm",
+            "type": "numeric",
+            "answer": 3.1136885533024556,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pnp",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use i = gamma*(V_m - E_rev) and divide |i| in amperes by elementary charge e = 1.60218 × 10⁻¹⁹ C.",
+        "solution": "i = 30 pS * (-60 mV) = -1.80 pA; flux = 1.123 × 10⁷ ions/s; |e dV/kBT| = 3.114.",
+        "lesson_ids": [
+          "biophysics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-6:ghk-pnp-select",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately describe Nernst, GHK, and PNP electrodiffusion models?",
+      "options": [
+        "Multiplying all three permeabilities (P_K, P_Na, P_Cl) by 10 leaves the GHK resting voltage unchanged.",
+        "A negative-valence ion (z = -1) flips the intracellular/extracellular ratio inside the GHK logarithm relative to cations.",
+        "GHK assumes a constant electric field across the membrane and omits active electrogenic pump current.",
+        "Continuum PNP remains exact in a 0.2 nm single-file selectivity filter without discrete hydration effects."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biophysics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check scale invariance of GHK permeabilities, anion sign flip, and continuum breakdown.",
+        "solution": "GHK depends only on permeability ratios, flips Cl- terms due to z = -1, and assumes a constant field with zero net current; continuum PNP fails at sub-nanometer single-file hydration scales.",
+        "lesson_ids": [
+          "biophysics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-6:chloride-sign",
+      "type": "single_choice",
+      "prompt": "At 298.15 K, if [Cl-]_out = 100 mM and [Cl-]_in = 10 mM (z = -1), the Nernst equilibrium potential E_Cl is approximately:",
+      "options": [
+        "-59.2 mV",
+        "+59.2 mV",
+        "-29.6 mV",
+        "0 mV"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Include z = -1 in E_Cl = (RT / (z F)) ln([Cl-]_out / [Cl-]_in).",
+        "solution": "E_Cl = -59.16 * log10(100/10) = -59.2 mV (negative inside keeps higher external Cl- at equilibrium).",
+        "lesson_ids": [
+          "biophysics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-6:driving-force-zero",
+      "type": "single_choice",
+      "prompt": "In a single-channel I-V curve, when membrane potential V_m equals the channel's reversal potential E_rev:",
+      "options": [
+        "Net macroscopic ionic current through the open pore is zero even though bidirectional ion crossings continue",
+        "The channel must be in a closed conformational state",
+        "Both individual ion fluxes drop to zero",
+        "Membrane capacitance C_m drops to zero"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish net current from zero microscopic crossing.",
+        "solution": "At V_m = E_rev, opposing inward and outward fluxes balance so net current i = gamma(V_m - E_rev) = 0 while the pore remains open.",
+        "lesson_ids": [
+          "biophysics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-7:mean-open-time",
+      "type": "numeric",
+      "prompt": "A synthetic two-state Markov ion channel (C <-> O) has opening rate k_o = 50.0 s^-1 and closing rate k_c = 250.0 s^-1 at fixed voltage. Calculate its mean open dwell time in milliseconds (ms). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4.0,
+        "unit": "ms",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Mean open dwell time depends solely on the rate of leaving the open state: 1 / k_c.",
+        "solution": "<tau_O> = 1 / 250.0 s^-1 = 0.00400 s = 4.00 ms.",
+        "lesson_ids": [
+          "biophysics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-7:binomial-std",
+      "type": "numeric",
+      "prompt": "A membrane patch contains N = 500 independent two-state channels, each with open probability P_O = 0.400 and unitary current i = 2.00 pA. Calculate the standard deviation sigma_I of the stationary macroscopic current in pA. Enter the number only, in pA.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 21.908902300206645,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute variance sigma_I^2 = N i^2 P_O (1 - P_O), then take the square root.",
+        "solution": "sigma_I^2 = 500 * 4.0 * 0.40 * 0.60 = 480.0 pA^2, so sigma_I = 21.909 pA.",
+        "lesson_ids": [
+          "biophysics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-7:cable-capacitance",
+      "type": "data_interpretation",
+      "prompt": "A synthetic cylindrical axon of radius a = 2.00 um has specific membrane resistance R_m = 2.00 ohm*m^2, C_m = 0.010 F/m^2, and axial resistivity R_i = 1.00 ohm*m, undergoing an 80.0 mV voltage swing. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "biophysics-7-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "taum",
+          "type": "numeric",
+          "prompt": "Membrane RC time constant tau_m = R_m * C_m in ms.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "lam_m",
+          "type": "numeric",
+          "prompt": "Passive cable length constant lambda_m in mm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ions",
+          "type": "numeric",
+          "prompt": "Net monovalent ions transferred per um^2 for an 80 mV swing.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "conc",
+          "type": "single_choice",
+          "prompt": "In a 2.0 um radius cylindrical axon with 15 mM internal Na+ (~9 × 10⁶ ions/um^3), how does one 80 mV action-potential charge transfer affect bulk [Na+]_in?",
+          "options": [
+            "Bulk [Na+]_in changes by well under 1%, because membrane capacitance charges only a nanometer-thin boundary.",
+            "Bulk [Na+]_in doubles on every single spike.",
+            "Bulk [Na+]_in drops to zero immediately unless pumps act faster than 10 microseconds."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "taum",
+            "type": "numeric",
+            "answer": 20.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "lam_m",
+            "type": "numeric",
+            "answer": 1.414213562373095,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ions",
+            "type": "numeric",
+            "answer": 4993.207259568611,
+            "unit": "",
+            "tolerance": 50.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "conc",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use tau_m = R_m C_m, lambda_m = sqrt(a R_m / (2 R_i)), and dN/A = C_m dV / e.",
+        "solution": "tau_m = 20.0 ms, lambda_m = 1.414 mm, dN/A = 4993 ions/um^2 (<0.1% bulk shift).",
+        "lesson_ids": [
+          "biophysics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-7:markov-gating-select",
+      "type": "multiple_select",
+      "prompt": "Select all true statements regarding memoryless two-state Markov channel gating and noise analysis.",
+      "options": [
+        "Open dwell times follow an exponential density p_O(t) = k_c exp(-k_c t) whose mean is 1/k_c.",
+        "Macroscopic relaxation to a voltage step occurs with time constant tau_gate = 1 / (k_o + k_c).",
+        "A single-exponential closed-time histogram rules out multiple kinetically distinct closed sub-states under that observation bandwidth.",
+        "In binomial noise analysis, variance sigma_I^2 is maximized when open probability P_O equals 1.0."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biophysics-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check where P_O(1 - P_O) peaks and how exponential dwell times reflect Markov state counts.",
+        "solution": "Dwell times are exponential with mean 1/k_c, macroscopic relaxation goes as 1/(k_o+k_c), and single-exponential histograms indicate one resolved closed state; binomial variance peaks at P_O = 0.5 and vanishes at P_O = 1.0.",
+        "lesson_ids": [
+          "biophysics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-7:noise-parabola-slope",
+      "type": "single_choice",
+      "prompt": "When plotting stationary current variance sigma_I^2 against mean current <I> as P_O varies from 0 to 1, the initial slope d(sigma_I^2)/d<I> as <I> -> 0 equals:",
+      "options": [
+        "The unitary single-channel current i",
+        "The total number of channels N",
+        "The closing rate k_c",
+        "The membrane capacitance C_m"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Differentiate sigma_I^2 = i <I> - <I>^2 / N with respect to <I> at <I> = 0.",
+        "solution": "Because sigma_I^2 = i <I> - <I>^2/N, the tangent slope at <I> = 0 is directly i.",
+        "lesson_ids": [
+          "biophysics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-7:multi-exponential-dwell",
+      "type": "single_choice",
+      "prompt": "If a single-channel recording exhibits a bi-exponential closed-time distribution while open times remain single-exponential, the minimal Markov topology required is:",
+      "options": [
+        "At least two distinct closed states and one open state (e.g., C1 <-> C2 <-> O)",
+        "A two-state model (C <-> O) with larger sample size",
+        "Zero closed states and two open states",
+        "Purely Ohmic resistors without gating"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Each resolved exponential component in a dwell histogram reflects at least one distinct kinetic state.",
+        "solution": "Two exponential decay components in closed dwells require at least two closed kinetic states.",
+        "lesson_ids": [
+          "biophysics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-8:bell-koff",
+      "type": "numeric",
+      "prompt": "A synthetic slip bond has zero-force off-rate k0 = 0.050 s^-1 and transition distance x_dagger = 0.60 nm at kB T = 4.114 pN*nm. Calculate its Bell dissociation rate k_off under constant force F = 10.0 pN in s^-1. Enter the number only, in s^-1.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.21496121552393485,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute k_off = k0 * exp(F * x_dagger / (kB T)).",
+        "solution": "F*x_dagger/(kB T) = 6.0 / 4.114 = 1.4584, so k_off = 0.050 * exp(1.4584) = 0.2150 s^-1.",
+        "lesson_ids": [
+          "biophysics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-8:motor-stall",
+      "type": "numeric",
+      "prompt": "A synthetic reversible two-state molecular motor takes discrete steps of delta = 8.00 nm with zero-load forward-to-backward rate ratio k_+^0 / k_-^0 = 2.00 × 10⁴ at kB T = 4.114 pN*nm. Calculate its stall force F_stall in pN. Enter the number only, in pN.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.092868473891703,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "At stall, forward and backward rates balance: F_stall = (kB T / delta) ln(k_+^0 / k_-^0).",
+        "solution": "F_stall = (4.114 / 8.00) * ln(2.00 × 10⁴) = 0.51425 * 9.9035 = 5.093 pN.",
+        "lesson_ids": [
+          "biophysics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-8:bell-motor-analysis",
+      "type": "data_interpretation",
+      "prompt": "A synthetic slip bond has x_dagger = 0.50 nm at kB T = 4.114 pN*nm. Separately, a tightly coupled motor moves delta = 8.0 nm per ATP (dmu_ATP = 90.0 pN*nm) against a 6.0 pN load. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "biophysics-8-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "fb",
+          "type": "numeric",
+          "prompt": "Characteristic Bell thermal force scale F_b = kB T / x_dagger in pN.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fhalf",
+          "type": "numeric",
+          "prompt": "Force F_1/2 required to halve the zero-force bond lifetime in pN.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "eta",
+          "type": "numeric",
+          "prompt": "Motor mechanical efficiency eta = F_load * delta / dmu_ATP at F_load = 6.0 pN, delta = 8.0 nm, dmu_ATP = 90.0 pN*nm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "catch",
+          "type": "single_choice",
+          "prompt": "How does a catch bond differ from a pure Bell slip bond at low tensile forces?",
+          "options": [
+            "Its mean lifetime initially increases with increasing force (dk_off/dF < 0) before slipping at higher force.",
+            "Its mean lifetime is strictly independent of temperature and force.",
+            "It unbinds instantaneously at zero force."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "fb",
+            "type": "numeric",
+            "answer": 8.228,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fhalf",
+            "type": "numeric",
+            "answer": 5.70321500164723,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "eta",
+            "type": "numeric",
+            "answer": 0.5333333333333333,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "catch",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use F_b = kB T / x_dagger and exp(F_1/2 / F_b) = 2.",
+        "solution": "F_b = 8.228 pN, F_1/2 = F_b ln(2) = 5.703 pN, efficiency = 48/90 = 0.5333.",
+        "lesson_ids": [
+          "biophysics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-8:mechanochem-select",
+      "type": "multiple_select",
+      "prompt": "Select all accurate principles of overdamped mechanochemistry and molecular motors.",
+      "options": [
+        "No tightly coupled 1-ATP-per-step motor can produce steady forward work exceeding dmu_ATP / delta.",
+        "A molecular motor's stall force depends on the thermodynamic chemical bias, whereas unloaded velocity depends on absolute rate prefactors.",
+        "Raising solvent viscosity gamma leaves Kramers barrier height dG_dagger unchanged while slowing the prefactor k_a.",
+        "Molecular motors rely on inertial momentum between ATP cycles to push across sub-nanometer energy barriers."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biophysics-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall Re << 1 inertia suppression and Kramers prefactor scaling.",
+        "solution": "Second law caps stall force at dmu_ATP/delta, stall is thermodynamic while v(0) is kinetic, and viscosity scales Kramers prefactor; inertia is negligible at Re << 1.",
+        "lesson_ids": [
+          "biophysics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-8:kramers-viscosity",
+      "type": "single_choice",
+      "prompt": "In overdamped Kramers barrier-crossing theory (k = k_a exp(-dG_dagger / kB T)), doubling the solvent viscosity gamma at fixed temperature and barrier shape:",
+      "options": [
+        "Halves the barrier-crossing rate k by halving the prefactor k_a",
+        "Doubles the barrier-crossing rate k",
+        "Leaves k strictly unchanged because viscosity cancels out",
+        "Halves the thermodynamic free-energy difference between initial and final states"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall k_a ~ 1 / gamma in overdamped Kramers escape.",
+        "solution": "In the overdamped regime, diffusion over the barrier top scales inversely with friction gamma, halving k_a and k.",
+        "lesson_ids": [
+          "biophysics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-8:slip-vs-catch-high-f",
+      "type": "single_choice",
+      "prompt": "Why can pulling a complex only at high forces (F >> F_b) fail to distinguish a pure slip bond from a catch-slip bond?",
+      "options": [
+        "Both exhibit exponential slip-like acceleration at high forces, hiding any low-force catch turnover.",
+        "High forces convert Bell kinetics into diffusion-limited Smoluchowski capture.",
+        "Temperature drops to zero at high forces.",
+        "Transition distance x_dagger is zero in every catch bond."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider where catch behavior (dk_off/dF < 0) occurs.",
+        "solution": "Catch behavior appears at low-to-moderate force; probing only high forces sees only the slip branch.",
+        "lesson_ids": [
+          "biophysics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-9:peclet-number",
+      "type": "numeric",
+      "prompt": "In a synthetic microfluidic channel of length L = 150.0 um, buffer flows at v = 0.80 um/s carrying a solute of diffusivity D = 24.0 um^2/s. Calculate the dimensionless Peclet number Pe. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Pe = v * L / D in consistent um and s units.",
+        "solution": "Pe = (0.80 * 150.0) / 24.0 = 5.00.",
+        "lesson_ids": [
+          "biophysics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-9:morphogen-lambda",
+      "type": "numeric",
+      "prompt": "A synthetic morphogen diffuses with D = 36.0 um^2/s and clears with first-order rate constant k = 0.090 s^-1 in a stationary 1D tissue. Calculate its steady exponential decay length lambda in micrometers. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 20.0,
+        "unit": "\u03bcm",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate lambda = sqrt(D / k).",
+        "solution": "lambda = sqrt(36.0 / 0.090) = sqrt(400) = 20.00 um.",
+        "lesson_ids": [
+          "biophysics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-9:rd-gradient-table",
+      "type": "data_interpretation",
+      "prompt": "Using the synthetic morphogen above (D = 36.0 um^2/s, k = 0.090 s^-1, c(0) = 50.0 nM) across domain length L = 100.0 um with v = 0, evaluate the dimensionless reaction-diffusion ratios and profile. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "biophysics-9-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "daii",
+          "type": "numeric",
+          "prompt": "Diffusive Damkohler number Da_II = k L^2 / D across L = 100.0 um.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "thiele",
+          "type": "numeric",
+          "prompt": "Thiele modulus phi = sqrt(Da_II) (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cx",
+          "type": "numeric",
+          "prompt": "Concentration c(x = 60.0 um) in nM if c(0) = 50.0 nM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "flux_scale",
+          "type": "single_choice",
+          "prompt": "If diffusivity D increases fourfold while keeping clearance rate k and boundary flux J_0 fixed, how do decay length lambda and boundary amplitude c_0 = J_0 / sqrt(D k) change?",
+          "options": [
+            "Decay length lambda doubles while boundary concentration c_0 halves.",
+            "Both lambda and c_0 double.",
+            "Decay length lambda quadruples while c_0 remains unchanged."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "daii",
+            "type": "numeric",
+            "answer": 25.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "thiele",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cx",
+            "type": "numeric",
+            "answer": 2.4893534183931973,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "flux_scale",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use Da_II = k L^2 / D, phi = sqrt(Da_II), and c(x) = c0 exp(-x/lambda).",
+        "solution": "Da_II = 25.0, phi = 5.00, c(60 um) = 50*exp(-3) = 2.489 nM.",
+        "lesson_ids": [
+          "biophysics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-9:rd-scaling-select",
+      "type": "multiple_select",
+      "prompt": "Select all valid interpretations of dimensionless reaction-diffusion numbers.",
+      "options": [
+        "Da_II << 1 implies diffusion smooths concentration rapidly compared with reaction decay.",
+        "Pe << 1 indicates diffusive transport dominates over advective drift across length L.",
+        "The identity Da_II = Pe * Da_I links diffusive, advective, and reaction timescales.",
+        "Michaelis-Menten receptor saturation guarantees a steeper exponential decay than linear clearance."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biophysics-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the definition of Pe, Da_I, Da_II, and nonlinear saturation.",
+        "solution": "Da_II << 1 is reaction-limited (nearly uniform), Pe << 1 is diffusion-dominated, and Da_II = (vL/D)(kL/v) = Pe * Da_I; saturation slows clearance at high c, yielding slower power-law tails rather than steeper exponentials.",
+        "lesson_ids": [
+          "biophysics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-9:thiele-regime",
+      "type": "single_choice",
+      "prompt": "A synthetic spherical organoid model has Thiele modulus phi = R sqrt(k / D) = 8.0. What does this dimensionless value indicate?",
+      "options": [
+        "Strong diffusion limitation: solute decays sharply inside an outer shell of thickness ~R/8, leaving the core depleted.",
+        "Reaction limitation: concentration is uniform within 1% from surface to center.",
+        "Advective turbulence dominates inside the organoid.",
+        "Diffusivity is 64 times faster than reaction uptake."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Remember lambda = R / phi.",
+        "solution": "Because phi = R / lambda = 8, decay length lambda is R/8, depleting the interior.",
+        "lesson_ids": [
+          "biophysics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-9:scale-invariance",
+      "type": "single_choice",
+      "prompt": "To preserve a relative morphogen pattern c(x/L) across embryos whose length L doubles, if D stays constant, the first-order clearance rate k must:",
+      "options": [
+        "Decrease by a factor of 4 (k ~ 1 / L^2)",
+        "Double (k ~ L)",
+        "Increase by a factor of 4 (k ~ L^2)",
+        "Stay unchanged"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Set lambda / L = sqrt(D / (k L^2)) = constant.",
+        "solution": "Keeping lambda / L constant with fixed D requires k L^2 = constant, so k must decrease fourfold when L doubles.",
+        "lesson_ids": [
+          "biophysics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-10:abbe-limit",
+      "type": "numeric",
+      "prompt": "Calculate the Abbe lateral diffraction limit (in nm) for green fluorescence at wavelength lambda = 488.0 nm imaged through an objective of numerical aperture NA = 1.22. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 200.0,
+        "unit": "nm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate d_Abbe = lambda / (2 * NA).",
+        "solution": "d_Abbe = 488.0 / (2 * 1.22) = 200.0 nm.",
+        "lesson_ids": [
+          "biophysics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-10:fret-distance",
+      "type": "numeric",
+      "prompt": "Under idealized FRET assumptions (gamma_FRET = 1, kappa^2 = 2/3) with Forster radius R0 = 5.40 nm, a synthetic construct exhibits corrected FRET efficiency E = 0.200. Calculate the donor-acceptor separation r in nm. Enter the number only, in nm.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 6.803573669432316,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Invert E = 1 / (1 + (r/R0)^6) to r = R0 * ((1 - E)/E)^(1/6).",
+        "solution": "r = 5.40 * (0.800 / 0.200)^(1/6) = 5.40 * 4^(1/6) = 6.804 nm.",
+        "lesson_ids": [
+          "biophysics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-10:optics-snr-bl",
+      "type": "data_interpretation",
+      "prompt": "A synthetic ROI records N_s = 1600 signal photons, N_b = 360 background photons, and read-noise variance sigma_read^2 = 40. Separately, a 20.0 uM dye solution (eps = 25000 M^-1 cm^-1) sits in a 1.00 cm cuvette. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "biophysics-10-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "snr",
+          "type": "numeric",
+          "prompt": "Single-frame ROI signal-to-noise ratio (SNR, dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "abs",
+          "type": "numeric",
+          "prompt": "Beer-Lambert decadic absorbance A = eps * c * l.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "trans",
+          "type": "numeric",
+          "prompt": "Transmitted light fraction I / I0 = 10^(-A).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "loc_vs_res",
+          "type": "single_choice",
+          "prompt": "How does single-molecule localization precision differ from the Abbe diffraction limit?",
+          "options": [
+            "Localization precision scales as PSF width divided by sqrt(N_photons) for an isolated emitter, beating 200 nm without resolving two overlapping emitters simultaneously.",
+            "Localization precision is identical to Abbe resolution regardless of photon count.",
+            "Raising excitation photons degrades localization precision as 1/N."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "snr",
+            "type": "numeric",
+            "answer": 35.77708763999664,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "abs",
+            "type": "numeric",
+            "answer": 0.5,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "trans",
+            "type": "numeric",
+            "answer": 0.31622776601683794,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "loc_vs_res",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use SNR = N_s / sqrt(N_s + N_b + sigma_read^2) and A = eps c l.",
+        "solution": "SNR = 1600/sqrt(2000) = 35.78; A = 0.500; I/I0 = 10^(-0.50) = 0.3162.",
+        "lesson_ids": [
+          "biophysics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-10:optics-fret-select",
+      "type": "multiple_select",
+      "prompt": "Select all accurate statements about shot noise, Beer-Lambert absorption, and FRET.",
+      "options": [
+        "In the shot-noise limit (N_s >> N_b + sigma_read^2), quadrupling detected signal photons doubles SNR.",
+        "At r = R0, idealized FRET efficiency equals 0.50.",
+        "FRET efficiency scales inversely as 1 + (r / R0)^6, giving sharpest sensitivity between ~0.5 R0 and 1.5 R0.",
+        "A rigid dipole orientation shift in kappa^2 leaves R0 strictly unchanged."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biophysics-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check sqrt(N_s) shot-noise scaling and dependence of R0^6 on kappa^2.",
+        "solution": "Shot-noise SNR grows as sqrt(N_s), E = 0.5 at r = R0, and the sixth-power law focuses sensitivity near R0; however, R0^6 is directly proportional to kappa^2.",
+        "lesson_ids": [
+          "biophysics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-10:inner-filter",
+      "type": "single_choice",
+      "prompt": "A dye sample with Beer-Lambert absorbance A = 2.0 transmits what fraction I / I0 of incident monochromatic light?",
+      "options": [
+        "0.010 (1.0%)",
+        "0.10 (10%)",
+        "0.50 (50%)",
+        "0.020 (2.0%)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall A = -log10(I / I0).",
+        "solution": "I / I0 = 10^(-2.0) = 0.010 (1%).",
+        "lesson_ids": [
+          "biophysics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-10:axial-resolution",
+      "type": "single_choice",
+      "prompt": "In classical widefield optics, why does axial resolution d_z ~ 2 n lambda / NA^2 degrade faster than lateral resolution d_Abbe ~ lambda / (2 NA) when NA is reduced?",
+      "options": [
+        "Because axial diffraction width scales inversely with NA^2 rather than NA^1",
+        "Because wavelength doubles along the optical axis",
+        "Because refractive index n drops to zero axially",
+        "Because shot noise only affects axial pixels"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare the exponent of NA in d_Abbe versus d_z.",
+        "solution": "Halving NA doubles d_Abbe but quadruples axial PSF extent d_z due to the NA^2 denominator.",
+        "lesson_ids": [
+          "biophysics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-11:trap-equipartition",
+      "type": "numeric",
+      "prompt": "A trapped bead exhibits thermal position variance <dx^2> = 64.0 nm^2 at kB T = 4.114 pN*nm. Using the equipartition theorem, compute the optical trap stiffness k_equip in pN/nm. Enter the number only, in pN/nm.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.06428125,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use k_equip = kB T / <dx^2>.",
+        "solution": "k_equip = 4.114 / 64.0 = 0.06428 pN/nm.",
+        "lesson_ids": [
+          "biophysics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-11:fcs-diffusivity",
+      "type": "numeric",
+      "prompt": "An FCS measurement with radial beam waist w_xy = 0.300 um records a characteristic diffusion lag time tau_D = 0.450 ms. Calculate the solute translational diffusivity D in um^2/s. Enter the number only, in um^2/s.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 50.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use tau_D = w_xy^2 / (4 D), converting ms to s.",
+        "solution": "D = (0.300^2) / (4 * 4.50 × 10⁻⁴) = 0.090 / 0.00180 = 50.0 um^2/s.",
+        "lesson_ids": [
+          "biophysics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-11:trap-msd-fcs-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate three synthetic fluctuation channels: (i) 2D MSD grows from 0.50 um^2 at tau = 0.10 s to 2.50 um^2 at tau = 1.00 s; (ii) FCS zero-lag intercept G(0) = 0.125; (iii) PSD corner frequency f_c = 1218 Hz with drag gamma = 8.388 × 10⁻⁶ pN*s/nm. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "biophysics-11-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "alpha",
+          "type": "numeric",
+          "prompt": "Anomalous MSD scaling exponent alpha from 0.50 um^2 at 0.10 s to 2.50 um^2 at 1.00 s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "nfcs",
+          "type": "numeric",
+          "prompt": "Mean number of fluorescent molecules <N> in the FCS volume if G(0) = 0.125.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "kpsd",
+          "type": "numeric",
+          "prompt": "PSD trap stiffness k_PSD = 2 pi gamma f_c in pN/nm for gamma = 8.388 × 10⁻⁶ pN*s/nm and f_c = 1218 Hz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mismatch",
+          "type": "single_choice",
+          "prompt": "If k_equip is significantly smaller than k_PSD on the same optical trap trace, what artifact is most consistent?",
+          "options": [
+            "Low-frequency mechanical stage drift or acoustic vibration inflating total position variance <dx^2>.",
+            "Camera motion blur artificially shrinking position variance <dx^2>.",
+            "The bead's radius is zero."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "alpha",
+            "type": "numeric",
+            "answer": 0.6989700043360187,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "nfcs",
+            "type": "numeric",
+            "answer": 8.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "kpsd",
+            "type": "numeric",
+            "answer": 0.06419269047836605,
+            "unit": "",
+            "tolerance": 0.0005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mismatch",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use alpha = d log(MSD)/d log(tau), <N> = 1/G(0), and k_PSD = 2 pi gamma f_c.",
+        "solution": "alpha = log10(5) = 0.699 (subdiffusive), <N> = 8.0, k_PSD = 0.06419 pN/nm.",
+        "lesson_ids": [
+          "biophysics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-11:spectroscopy-select",
+      "type": "multiple_select",
+      "prompt": "Select all valid physical principles in optical traps, MSD analysis, and FCS.",
+      "options": [
+        "Camera exposure averaging acts as a low-pass filter that shrinks apparent variance <dx^2>, biasing k_equip upward.",
+        "In FCS, increasing fluorophore concentration lowers the zero-lag autocorrelation amplitude G(0).",
+        "An MSD scaling exponent alpha < 1 indicates subdiffusive motion, whereas directed ballistic drift approaches alpha = 2.",
+        "Corner frequency f_c of an overdamped optical trap is independent of solvent viscosity eta."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biophysics-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall f_c = k / (2 pi gamma) and G(0) = 1 / <N>.",
+        "solution": "Exposure blur biases k_equip high, G(0) = 1/<N> falls as concentration rises, and alpha < 1 vs 2 classify subdiffusion vs drift; f_c = k/(2 pi gamma) depends inversely on viscosity.",
+        "lesson_ids": [
+          "biophysics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-11:fcs-concentration-trap",
+      "type": "single_choice",
+      "prompt": "Comparing two synthetic FCS curves with identical diffusion lag tau_D = 0.40 ms, Sample A has G(0) = 0.50 while Sample B has G(0) = 0.10. Which sample has the higher fluorophore concentration?",
+      "options": [
+        "Sample B (5 times higher concentration, <N> = 10 vs. <N> = 2)",
+        "Sample A (5 times higher concentration)",
+        "Both have identical concentration because tau_D is equal",
+        "Concentration cannot be related to G(0)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Remember G(0) = 1 / <N>.",
+        "solution": "Because G(0) = 1/<N>, Sample B has <N> = 10 molecules in the focal volume versus <N> = 2 for Sample A.",
+        "lesson_ids": [
+          "biophysics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-11:trap-corner-scaling",
+      "type": "single_choice",
+      "prompt": "Doubling the laser power (doubling trap stiffness k_trap) while halving the bead radius a changes the Lorentzian corner frequency f_c = k_trap / (12 pi^2 eta a) by a factor of:",
+      "options": [
+        "4.0",
+        "2.0",
+        "1.0",
+        "0.5"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check how f_c scales with k_trap and 1/a.",
+        "solution": "Doubling k_trap and halving a multiplies k_trap / a by 2 / (1/2) = 4.",
+        "lesson_ids": [
+          "biophysics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-12:sm02-kequip",
+      "type": "numeric",
+      "prompt": "From labs/single-molecule-traces.csv record SM02 (kBT = 4.114 pN*nm, trap_var_nm2 = 41.14 nm^2), compute the equipartition trap stiffness k_equip in pN/nm. Enter the number only, in pN/nm.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.09999999999999999,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute k_equip = kBT / trap_var_nm2.",
+        "solution": "k_equip = 4.114 / 41.14 = 0.1000 pN/nm.",
+        "lesson_ids": [
+          "biophysics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-12:sm06-fret-r",
+      "type": "numeric",
+      "prompt": "From labs/single-molecule-traces.csv record SM06 (donor_photons = 320, acceptor_photons = 680, R0 = 5.80 nm), compute the idealized inter-dye separation r in nm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.115265395690056,
+        "unit": "nm",
+        "tolerance": 0.03,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "First compute E = I_A / (I_D + I_A) = 0.680, then r = R0 * ((1 - E)/E)^(1/6).",
+        "solution": "E = 680/1000 = 0.680; r = 5.80 * (0.320/0.680)^(1/6) = 5.115 nm.",
+        "lesson_ids": [
+          "biophysics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-12:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile records SM04 and SM03 in labs/single-molecule-traces.csv (1 mPa*s = 10⁻⁹ pN*s/nm^2, kBT = 4.114 pN*nm). Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "biophysics-12-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "sm04_keq",
+          "type": "numeric",
+          "prompt": "Record SM04 equipartition stiffness k_equip in pN/nm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sm04_kpsd",
+          "type": "numeric",
+          "prompt": "Record SM04 PSD corner-frequency stiffness k_PSD in pN/nm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sm03_tau",
+          "type": "numeric",
+          "prompt": "Record SM03 Bell mean bond lifetime tau(F) in seconds.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sm04_diag",
+          "type": "single_choice",
+          "prompt": "Why does record SM04 carry evidence_status = variance-psd-mismatch?",
+          "options": [
+            "k_equip (0.040 pN/nm) is 2.5x lower than k_PSD (0.100 pN/nm), indicating excess low-frequency variance such as drift or tether compliance.",
+            "Donor and acceptor photon counts are unrecorded in SM04.",
+            "Its corner frequency exceeds the speed of light."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "sm04_keq",
+            "type": "numeric",
+            "answer": 0.04,
+            "unit": "",
+            "tolerance": 0.001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sm04_kpsd",
+            "type": "numeric",
+            "answer": 0.09999997666594791,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sm03_tau",
+            "type": "numeric",
+            "answer": 3.151800238436954,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sm04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Convert viscosity to pN*s/nm^2 before computing gamma = 6 pi eta a and k_PSD = 2 pi gamma f_c.",
+        "solution": "SM04: k_equip = 0.0400 pN/nm vs k_PSD = 0.1000 pN/nm; SM03: k_off = 0.3173 /s -> tau = 3.152 s.",
+        "lesson_ids": [
+          "biophysics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-12:lab-bounds-select",
+      "type": "multiple_select",
+      "prompt": "Select all valid quality-control rules when auditing labs/single-molecule-traces.csv.",
+      "options": [
+        "Record SM05 must retain missing donor/acceptor photon fields as unrecorded rather than imputing zero counts.",
+        "Confirming k_equip matches k_PSD on SM01, SM02, SM03, SM05, and SM06 verifies internal calibration consistency under the Langevin model.",
+        "FRET distance inversion in SM01-SM04 and SM06 assumes gamma_FRET = 1 and isotropic kappa^2 = 2/3.",
+        "Agreement of k_equip and k_PSD proves the synthetic data represent real laboratory measurements."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biophysics-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check missing-data discipline and synthetic provenance.",
+        "solution": "SM05's blank FRET fields remain unrecorded, k_equip vs k_PSD checks Langevin consistency, and FRET relies on idealized photophysical constants; all rows remain synthetic.",
+        "lesson_ids": [
+          "biophysics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-12:sm05-missing-rule",
+      "type": "single_choice",
+      "prompt": "In record SM05 of labs/single-molecule-traces.csv, donor_photons and acceptor_photons are blank with evidence_status = fret-channel-unrecorded. How should an analyst handle FRET efficiency E for SM05?",
+      "options": [
+        "Report FRET efficiency and distance as unrecorded/unknown without substituting zero or copying another row",
+        "Set acceptor_photons = 0 so E = 0.00",
+        "Interpolate photon counts by averaging SM04 and SM06",
+        "Delete SM05's optical trap and Bell rupture columns"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Do not fabricate missing measurements.",
+        "solution": "Blank channels remain explicitly unknown; SM05's trap and Bell channels can still be analyzed independently.",
+        "lesson_ids": [
+          "biophysics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-12:sm03-relaxation-time",
+      "type": "single_choice",
+      "prompt": "For record SM03 (f_c = 7589.6 Hz, k_off = 0.3173 s^-1, tau_bond = 3.152 s), how does the trap relaxation time tau_trap = 1/(2 pi f_c) compare with tau_bond?",
+      "options": [
+        "tau_trap (~21 us) is more than 10^5 times shorter than tau_bond, so the bead equilibrates fully prior to bond rupture.",
+        "tau_trap exceeds tau_bond, making force clamp impossible.",
+        "tau_trap equals tau_bond identically.",
+        "tau_trap is infinite because the bead is spherical."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate 1 / (2 pi * 7589.6 Hz).",
+        "solution": "tau_trap = 1 / (2 pi * 7589.6) = 2.10 × 10⁻⁵ s << 3.152 s, providing wide timescale separation.",
+        "lesson_ids": [
+          "biophysics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-13:cycle-affinity",
+      "type": "numeric",
+      "prompt": "A synthetic 3-state nonequilibrium cycle (1->2->3->1) has forward rates (80, 150, 100) s^-1 and reverse rates (8, 5, 1) s^-1 at kB T = 4.114 pN*nm. Calculate the cycle affinity A in pN*nm. Enter the number only, in pN*nm.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 42.41103124589062,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute A = kB T * ln((k12 k23 k31) / (k21 k32 k13)).",
+        "solution": "Product ratio = 30000.0; A = 4.114 * ln(30000.0) = 42.411 pN*nm.",
+        "lesson_ids": [
+          "biophysics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-13:tur-cv-min",
+      "type": "numeric",
+      "prompt": "A steady-state molecular clock dissipates Sigma_tau = 400.0 kB of total entropy over observation interval tau. According to the Thermodynamic Uncertainty Relation (TUR), what is the minimum possible coefficient of variation (CV = sqrt(Var)/<J>) of any integrated current? Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.07071067811865475,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use CV^2 * (Sigma_tau / kB) >= 2.",
+        "solution": "CV_min = sqrt(2 / 400.0) = sqrt(0.005) = 0.07071.",
+        "lesson_ids": [
+          "biophysics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-13:ness-fdt-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic NESS cycle has forward/reverse rate product ratio 5000 and steady current J_C = 12.0 cycles/s at T = 298.0 K (kB T = 4.114 pN*nm). Separately, FDT analysis yields T_eff(omega) = 620 K. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "biophysics-13-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "diss_kbt",
+          "type": "numeric",
+          "prompt": "Entropy production rate sigma_dot / kB in s^-1 (in kB T units per second).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "diss_power",
+          "type": "numeric",
+          "prompt": "Heat dissipation power T * sigma_dot in pN*nm/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "teff_ratio",
+          "type": "numeric",
+          "prompt": "Dimensionless FDT-violation ratio T_eff / T when T_eff = 620 K and T = 298 K.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fdt_meaning",
+          "type": "single_choice",
+          "prompt": "What does observing T_eff(omega) / T > 1 on a mechanical coordinate prove in a stationary biophysical model?",
+          "options": [
+            "Active nonequilibrium energy injection breaks detailed balance on that mode.",
+            "The bath temperature T has literally boiled above 600 K.",
+            "Kolmogorov's equilibrium cycle product equals exactly 1.0."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "diss_kbt",
+            "type": "numeric",
+            "answer": 102.20631829699485,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "diss_power",
+            "type": "numeric",
+            "answer": 420.4767934738368,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "teff_ratio",
+            "type": "numeric",
+            "answer": 2.0805369127516777,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fdt_meaning",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use sigma_dot / kB = J_C * ln(rate_ratio) and T * sigma_dot = kB T * (sigma_dot / kB).",
+        "solution": "sigma_dot/kB = 12*ln(5000) = 102.21 /s; power = 420.5 pN*nm/s; T_eff/T = 2.081.",
+        "lesson_ids": [
+          "biophysics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-13:ness-tur-select",
+      "type": "multiple_select",
+      "prompt": "Select all true statements about detailed balance, NESS entropy production, and the TUR.",
+      "options": [
+        "At thermodynamic equilibrium, Kolmogorov's cycle criterion sets forward and reverse rate products around every closed loop equal.",
+        "In a NESS, steady current J_C and cycle affinity A always share the same sign so entropy production >= 0.",
+        "Under the TUR, halving a current's coefficient of variation over fixed time tau requires at least four times the minimum entropy production.",
+        "Effective temperature T_eff(omega) is a true state-function thermodynamic temperature identical across all observables."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biophysics-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the 1/CV^2 scaling in the TUR and properties of T_eff(omega).",
+        "solution": "Equilibrium satisfies Kolmogorov's cycle criterion, J_C * A >= 0, and CV^-2 scales linearly with dissipation; T_eff(omega) is observable- and frequency-dependent, not a thermodynamic state temperature.",
+        "lesson_ids": [
+          "biophysics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-13:kolmogorov-check",
+      "type": "single_choice",
+      "prompt": "If a 3-state Markov loop has forward product k12*k23*k31 = 2.4 × 10⁴ s^-3 and reverse product k21*k32*k13 = 2.4 × 10⁴ s^-3, what is its steady-state cycle current J_C?",
+      "options": [
+        "Zero (the loop satisfies detailed balance at equilibrium)",
+        "2.4 × 10⁴ cycles/s",
+        "1.0 cycle/s",
+        "Negative infinity"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute A = kB T * ln(product_ratio).",
+        "solution": "A product ratio of 1 gives cycle affinity A = 0 and zero net steady cycle current.",
+        "lesson_ids": [
+          "biophysics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-13:tur-precision-cost",
+      "type": "single_choice",
+      "prompt": "To reduce the relative fluctuation (CV) of a biochemical timing readout threefold over the same observation window tau while obeying the TUR, minimum required dissipation Sigma_tau must increase by a factor of at least:",
+      "options": [
+        "9",
+        "3",
+        "6",
+        "27"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall Sigma_min proportional to 1 / CV^2.",
+        "solution": "Because Sigma_tau >= 2 kB / CV^2, cutting CV by 3 increases minimum dissipation by 3^2 = 9.",
+        "lesson_ids": [
+          "biophysics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-project-guide:rehearsal-debye",
+      "type": "numeric",
+      "prompt": "Rehearsal check (assignments/biophysics-assay-rehearsal.csv): calculate the Debye screening length lambda_D in nm for rehearsal candidate R_ALPHA (I = 0.160 M at 298 K). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.7599999999999999,
+        "unit": "nm",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Use lambda_D = 0.304 / sqrt(I) nm.",
+        "solution": "lambda_D = 0.304 / sqrt(0.160) = 0.304 / 0.400 = 0.7600 nm.",
+        "lesson_ids": [
+          "biophysics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-project-guide:rehearsal-wlc",
+      "type": "numeric",
+      "prompt": "Rehearsal check (assignments/biophysics-assay-rehearsal.csv): calculate the Marko-Siggia WLC tension F_WLC (in pN) for rehearsal candidate R_BETA (L = 200 nm, Lp = 40 nm, x = 175 nm, kBT = 4.114 pN*nm). Enter the number only, in pN.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.70988125,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute x/L = 0.875 first, then apply Marko-Siggia.",
+        "solution": "F_WLC = (4.114/40.0)*(1/(4*0.125^2) - 0.25 + 0.875) = 0.10285 * 16.625 = 1.7099 pN.",
+        "lesson_ids": [
+          "biophysics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Reconcile rehearsal candidates R_ALPHA and R_BETA from assignments/biophysics-assay-rehearsal.csv at kBT = 4.114 pN*nm. Enter numeric responses as bare numbers in the requested units.",
+      "points": 5,
+      "objective_ids": [
+        "biophysics-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "alpha_tau",
+          "type": "numeric",
+          "prompt": "R_ALPHA Bell mean bond lifetime tau_bond in seconds.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "beta_tau",
+          "type": "numeric",
+          "prompt": "R_BETA Bell mean bond lifetime tau_bond in seconds.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "alpha_e",
+          "type": "numeric",
+          "prompt": "R_ALPHA FRET efficiency E (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "beta_rd",
+          "type": "numeric",
+          "prompt": "R_BETA reaction-diffusion decay length lambda_RD in um.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Under rehearsal thresholds (lambda_D <= 1.00 nm, F_WLC <= 1.50 pN, tau_bond >= 2.00 s, E >= 0.50, lambda_RD >= 10.0 um), which rehearsal candidate passes?",
+          "options": [
+            "Only R_ALPHA passes all five thresholds; R_BETA fails every threshold.",
+            "Both R_ALPHA and R_BETA pass all five thresholds.",
+            "Only R_BETA passes all five thresholds."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "alpha_tau",
+            "type": "numeric",
+            "answer": 4.6520019788809535,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "beta_tau",
+            "type": "numeric",
+            "answer": 0.868764124529836,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "alpha_e",
+            "type": "numeric",
+            "answer": 0.6391924983790723,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "beta_rd",
+            "type": "numeric",
+            "answer": 6.324555320336759,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute k_off = k0 exp(F x_dagger / kBT), tau = 1/k_off, E = 1/(1 + (r/R0)^6), and lambda_RD = sqrt(D/k).",
+        "solution": "R_ALPHA: tau=4.652 s, E=0.6392, lam_RD=11.18 um (passes all); R_BETA: tau=0.869 s, lam_RD=6.32 um (fails all).",
+        "lesson_ids": [
+          "biophysics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every model boundary that applies to the integrative biophysical assay project.",
+      "options": [
+        "Passing all five algebraic screening inequalities does not validate a real construct or clinical assay.",
+        "Rehearsal parameters (R_ALPHA, R_BETA) differ from project candidates (P_A..P_D), so rehearsal answers must not be reused as project values.",
+        "Debye-Huckel screening, inextensible WLC, constant kappa^2 = 2/3, and single-barrier Bell rupture are coupled idealizations.",
+        "Because Case studio milestones save privately, they automatically award university transfer credit."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biophysics-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify synthetic limits and non-credentialing status.",
+        "solution": "All calculations are algebraic model checks on fictional inputs with zero grading or credit.",
+        "lesson_ids": [
+          "biophysics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-project-guide:rehearsal-fret-beta",
+      "type": "single_choice",
+      "prompt": "For rehearsal candidate R_BETA (R0 = 5.5 nm, r_dye = 6.2 nm), why does its FRET efficiency E = 0.328 fail the rehearsal contrast threshold (E >= 0.50)?",
+      "options": [
+        "Because r_dye > R0 drops E below 0.50 sharply via the sixth-power Forster dependence.",
+        "Because R0 > r_dye always forces E below 0.50.",
+        "Because Debye length exceeds 10 nm.",
+        "Because WLC contour length is 200 nm."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall E = 0.50 occurs exactly at r_dye = R0.",
+        "solution": "When r_dye exceeds R0 (6.2 > 5.5 nm), E falls below 0.50 (to 0.328).",
+        "lesson_ids": [
+          "biophysics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-project-guide:rehearsal-scope-boundary",
+      "type": "single_choice",
+      "prompt": "Which conclusion is strictly unwarranted even if a candidate passes all five algebraic thresholds in the integrative assay project?",
+      "options": [
+        "Concluding that the construct is clinically safe, biologically functional, or experimentally verified in a wet lab.",
+        "Reporting the exact mathematical margin between each calculated metric and its stated screening threshold.",
+        "Naming which simplifying assumptions (e.g., Debye-Huckel linearization or kappa^2 = 2/3) could fail under measurement.",
+        "Separating rehearsal candidate arithmetic from project candidate arithmetic."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Keep algebraic model feasibility separate from empirical or clinical claims.",
+        "solution": "Algebraic threshold screening cannot establish wet-lab validity, biological behavior, or clinical safety.",
+        "lesson_ids": [
+          "biophysics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-14:trap-relax-ms",
+      "type": "numeric",
+      "prompt": "A synthetic bead (Stokes drag gamma = 8.388 × 10⁻⁶ pN*s/nm) sits in an optical trap of stiffness k_trap = 0.100 pN/nm. Calculate the trap relaxation time tau_trap = gamma / k_trap in milliseconds (ms). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.08388,
+        "unit": "ms",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute gamma / k_trap in seconds, then multiply by 1000 for ms.",
+        "solution": "tau_trap = (8.388 × 10⁻⁶) / 0.100 = 8.388 × 10⁻⁵ s = 0.0839 ms.",
+        "lesson_ids": [
+          "biophysics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-14:coupled-ftilde",
+      "type": "numeric",
+      "prompt": "A synthetic polyelectrolyte tether of persistence length Lp = 45.0 nm is held at tensile force F = 2.50 pN at kBT = 4.114 pN*nm. Calculate the dimensionless force ratio f_tilde = F * Lp / (kBT). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 27.345649003403015,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply F by Lp in pN*nm and divide by kBT.",
+        "solution": "f_tilde = (2.50 * 45.0) / 4.114 = 27.35 (>> 1, strong nonlinear WLC stretching).",
+        "lesson_ids": [
+          "biophysics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-14:multiscale-ratios",
+      "type": "data_interpretation",
+      "prompt": "Evaluate dimensionless ratios in a synthetic coupled assembly: bead radius a = 250 nm, lambda_D = 0.760 nm, tau_trap = 0.08388 ms, and a Bell bond (k0 = 0.040 /s, x_dagger = 0.40 nm) pulled at F = 12.0 pN (kBT = 4.114 pN*nm). Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "biophysics-14-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "a_lam",
+          "type": "numeric",
+          "prompt": "Dimensionless electrostatic bead size ratio a / lambda_D for a = 250 nm, lambda_D = 0.760 nm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tau_b",
+          "type": "numeric",
+          "prompt": "Bell bond lifetime tau_bond at F = 12.0 pN (k0 = 0.040 /s, x_dagger = 0.40 nm, kBT = 4.114 pN*nm) in seconds.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "timescale_ratio",
+          "type": "numeric",
+          "prompt": "Timescale separation ratio tau_bond / tau_trap (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "salt_coupling",
+          "type": "single_choice",
+          "prompt": "Why is changing bulk salt concentration I in a charged biopolymer assay NOT an orthogonal single-parameter perturbation?",
+          "options": [
+            "Lowering I expands lambda_D, simultaneously increasing electrostatic persistence length, Donnan swelling, and Debye-Huckel repulsion.",
+            "Changing I alters only FRET photon shot noise and leaves all electrostatic lengths fixed.",
+            "Ionic strength affects divalent ions only and leaves monovalent screening unchanged."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "a_lam",
+            "type": "numeric",
+            "answer": 328.9473684210526,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tau_b",
+            "type": "numeric",
+            "answer": 7.784449843917716,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "timescale_ratio",
+            "type": "numeric",
+            "answer": 92804.59995133185,
+            "unit": "",
+            "tolerance": 1000.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "salt_coupling",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute each ratio consistently in matching units (s for timescale ratio).",
+        "solution": "a/lambda_D = 328.9, tau_bond = 7.784 s, tau_bond/tau_trap = 92805.",
+        "lesson_ids": [
+          "biophysics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-14:synthesis-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate multi-scale regime boundary statement.",
+      "options": [
+        "When tau_bond < tau_trap, the optical trap bead cannot equilibrate mechanically before the tether ruptures.",
+        "When a / lambda_D >> 1, electrostatic double layers are thin relative to particle radius.",
+        "When Da_II >> 1 and Pe << 1, diffusive supply creates steep spatial depletion gradients.",
+        "When L / Lp << 1, a polymer coils up into a flexible isotropic Gaussian sphere."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biophysics-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check L << Lp (rigid rod) versus L >> Lp (flexible coil).",
+        "solution": "Fast rupture relative to trap relaxation causes aliasing, a >> lambda_D means thin double layers, and Da_II >> 1 with Pe << 1 creates diffusion-limited depletion; L << Lp is a rigid rod, not a Gaussian coil.",
+        "lesson_ids": [
+          "biophysics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-14:aliasing-bottleneck",
+      "type": "single_choice",
+      "prompt": "If a camera integrates frames at 50 ms exposure while a synthetic tethered bond under high force has mean lifetime tau_bond = 12 ms, what happens to the observed rupture statistics?",
+      "options": [
+        "Fast unbinding events are temporally blurred/missed, biasing apparent lifetime estimates.",
+        "Photon shot-noise SNR becomes infinite automatically.",
+        "The Abbe diffraction limit shrinks below 1 nm.",
+        "Stokes drag drops to zero."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare exposure duration (50 ms) against event lifetime (12 ms).",
+        "solution": "Sampling slower than the kinetic lifetime causes missed short events and temporal aliasing.",
+        "lesson_ids": [
+          "biophysics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-14:coupled-error",
+      "type": "single_choice",
+      "prompt": "Why can numerical agreement among several simplified algebraic equations on synthetic parameters never prove biological truth?",
+      "options": [
+        "Algebraic consistency checks arithmetic under stipulated idealizations (e.g., Debye-Huckel, inextensible WLC, constant kappa^2), not physical validity.",
+        "Because dimensionless numbers are only valid in vacuum.",
+        "Because Boltzmann constants vary unpredictably across laboratories.",
+        "Because optical traps violate the first law of thermodynamics."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Separate mathematical self-consistency from empirical model validation.",
+        "solution": "Internal arithmetic checks verify calculations within the assumed model equations rather than proving those assumptions hold in real biological matter.",
+        "lesson_ids": [
+          "biophysics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-15:discrim-radius",
+      "type": "numeric",
+      "prompt": "Compete two Helfrich membrane models producing identical tether force F_t = 12.566 pN: Model A has kappa_b = 50.0 pN*nm, sigma = 0.040 pN/nm; Model B has kappa_b = 200.0 pN*nm, sigma = 0.010 pN/nm. Calculate Model A's equilibrium tether radius R_t in nm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 25.0,
+        "unit": "nm",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Use R_t = sqrt(kappa_b / (2 sigma)).",
+        "solution": "R_t(A) = sqrt(50.0 / 0.080) = 25.00 nm (versus 100.0 nm for Model B).",
+        "lesson_ids": [
+          "biophysics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-15:discrim-ratio",
+      "type": "numeric",
+      "prompt": "For the two force-degenerate membrane models above (Model A: kappa_b = 50, sigma = 0.040; Model B: kappa_b = 200, sigma = 0.010), calculate the predicted tether radius ratio R_t(B) / R_t(A). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4.0,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute R_t = sqrt(kappa_b / (2 sigma)) for both models and divide.",
+        "solution": "R_t(B) = 100.0 nm and R_t(A) = 25.0 nm, so R_t(B)/R_t(A) = 4.0.",
+        "lesson_ids": [
+          "biophysics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-15:model-identifiability",
+      "type": "data_interpretation",
+      "prompt": "Evaluate parameter identifiability between Model A (kappa_b = 50.0 pN*nm, sigma = 0.040 pN/nm) and Model B (kappa_b = 200.0 pN*nm, sigma = 0.010 pN/nm). Enter numeric responses as bare numbers in the requested units.",
+      "points": 3,
+      "objective_ids": [
+        "biophysics-15-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "ft_common",
+          "type": "numeric",
+          "prompt": "Common tether pulling force F_t = 2 pi sqrt(2 kappa_b sigma) in pN.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rt_b_val",
+          "type": "numeric",
+          "prompt": "Model B predicted tether radius R_t(B) in nm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ident",
+          "type": "single_choice",
+          "prompt": "Which experimental design resolves Model A vs. Model B?",
+          "options": [
+            "Combining tether force F_t with an independent radius measurement R_t or varying membrane tension sigma independently.",
+            "Repeating the exact same single-force measurement 1000 times to shrink statistical standard error.",
+            "Assuming both models have zero bending rigidity."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ft_common",
+            "type": "numeric",
+            "answer": 12.566370614359172,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rt_b_val",
+            "type": "numeric",
+            "answer": 100.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ident",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Increasing sample size on a confounded observable cannot separate factors that enter only as a product.",
+        "solution": "Both give F_t = 4*pi = 12.566 pN, whereas R_t(B) = 100.0 nm vs R_t(A) = 25.0 nm breaks the degeneracy.",
+        "lesson_ids": [
+          "biophysics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-15:discrimination-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid method for resolving competing biophysical hypotheses.",
+      "options": [
+        "Testing force-extension at multiple temperatures separates entropic WLC elasticity from enthalpic rod stretching.",
+        "Alternating-laser excitation (ALEX) separates true FRET distance shifts from acceptor photobleaching.",
+        "Comparing displacement distributions and multiple lag decades separates two-component normal diffusion from anomalous subdiffusion.",
+        "A high R^2 fit over one narrow parameter window uniquely proves one microscopic mechanism."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biophysics-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check orthogonal probes across temperature, photophysics, and multi-decade scaling.",
+        "solution": "Temperature dependence, ALEX stoichiometry, and multi-decade displacement distributions discriminate mechanisms; single-curve R^2 leaves competing models degenerate.",
+        "lesson_ids": [
+          "biophysics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-15:alex-artifact",
+      "type": "single_choice",
+      "prompt": "In a single-molecule FRET trace, acceptor intensity drops abruptly to baseline while donor intensity jumps up, then later acceptor recovers. Which test best prevents misinterpreting this photophysical blinking as a conformational distance jump?",
+      "options": [
+        "Direct acceptor excitation (ALEX) to verify whether the acceptor fluorophore is photoactive",
+        "Increasing exposure time tenfold",
+        "Ignoring donor counts completely",
+        "Assuming kappa^2 equals zero"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Directly probe whether the acceptor chromophore is still emissive.",
+        "solution": "Direct acceptor excitation in ALEX checks acceptor stoichiometry/activity independently of energy transfer.",
+        "lesson_ids": [
+          "biophysics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-15:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "Which claim stays strictly outside the scope of this synthetic Biophysics course package?",
+      "options": [
+        "Clinical diagnostic decision thresholds, therapeutic dosing protocols, or regulatory device approval",
+        "Evaluating dimensionless numbers across coupled synthetic polymer and diffusion equations",
+        "Identifying confounded parameters in idealized Helfrich tether equations",
+        "Checking whether k_equip matches k_PSD on a synthetic optical-trap trace"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biophysics-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Review the non-clinical educational simulation boundaries.",
+        "solution": "Clinical protocols, diagnostic claims, and regulatory approval are explicitly excluded.",
+        "lesson_ids": [
+          "biophysics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}

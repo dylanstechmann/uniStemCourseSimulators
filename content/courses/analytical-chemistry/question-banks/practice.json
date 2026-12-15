@@ -1,0 +1,4799 @@
+{
+  "schema_version": "1.0",
+  "course_id": "analytical-chemistry",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "analytical-chemistry-1:lod-calc",
+      "type": "numeric",
+      "prompt": "In a synthetic UV analytical method, the procedural blank standard deviation is 0.0060 AU and the linear calibration slope is 3.00 AU/μM. Calculate the IUPAC signal-based limit of detection (LOD = 3 * sigma_blank / m) in μM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.006000000000000001,
+        "unit": "μM",
+        "tolerance": 0.0005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Divide 3 times the blank standard deviation by the calibration slope m.",
+        "solution": "LOD = 3 * 0.0060 / 3.00 = 0.00600 μM.",
+        "lesson_ids": [
+          "analytical-chemistry-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a synthetic fluorescence method variant, the blank standard deviation is 0.0120 counts and the calibration slope is 4.00 counts/μM. Calculate the IUPAC limit of detection (LOD = 3 * sigma_blank / m) in μM. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.009000000000000001,
+              "unit": "μM",
+              "tolerance": 0.0005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "amount": 1,
+                "length": -3
+              }
+            },
+            "feedback": {
+              "hint": "Apply LOD = 3 * sigma_blank / m.",
+              "solution": "LOD = 3 * 0.0120 / 4.00 = 0.00900 μM."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-1:combined-rel-unc",
+      "type": "numeric",
+      "prompt": "A synthetic concentration is computed as C = (S_net / m) * D_vol, with independent relative standard uncertainties: u_rel(S_net) = 1.50%, u_rel(m) = 2.00%, and u_rel(D_vol) = 1.00%. Calculate the combined relative standard uncertainty u_c(C)/C in percent (%). Enter the bare number only (in %).",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.692582403567252,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Combine independent relative standard uncertainties in quadrature: sqrt(1.50^2 + 2.00^2 + 1.00^2).",
+        "solution": "u_rel = sqrt(2.25 + 4.00 + 1.00) = sqrt(7.25) = 2.693%.",
+        "lesson_ids": [
+          "analytical-chemistry-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In an analytical dilution variant C = (S_net / m) * D_vol, independent relative uncertainties are u_rel(S_net) = 2.40%, u_rel(m) = 1.80%, and u_rel(D_vol) = 0.80%. Calculate the combined relative standard uncertainty in percent (%). Enter the bare number only (in %).",
+            "solution_spec": {
+              "answer": 3.104834939252005,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Add the squared percentage uncertainties and take the square root.",
+              "solution": "u_rel = sqrt(5.76 + 3.24 + 0.64) = sqrt(9.64) = 3.105%."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-1:blank-subtraction-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic sample gives gross signal S_meas = 0.850 AU (u = 0.0040 AU) and mean blank S_blank = 0.050 AU (u = 0.0030 AU) with calibration slope m = 2.00 AU/μM (assumed exact here) and no dilution. Evaluate the blank-subtracted results as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "analytical-chemistry-1-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "s_net",
+          "type": "numeric",
+          "prompt": "Net signal S_net = S_meas - S_blank in AU.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "u_net",
+          "type": "numeric",
+          "prompt": "Combined standard uncertainty u(S_net) in AU.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "loq",
+          "type": "numeric",
+          "prompt": "Limit of quantification LOQ = 10 * u(S_blank) / m in μM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bias_vs_prec",
+          "type": "single_choice",
+          "prompt": "Which diagnostic conclusion holds when 10 replicate readings show RSD = 0.5% around 4.50 μM against a true synthetic value of 4.00 μM?",
+          "options": [
+            "The method exhibits high precision (0.5% RSD) alongside a +12.5% systematic positive bias.",
+            "Increasing replicate count from 10 to 100 will eliminate the +0.50 μM offset.",
+            "The method is unbiased because RSD is below 1%."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "s_net",
+            "type": "numeric",
+            "answer": 0.7999999999999999,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "u_net",
+            "type": "numeric",
+            "answer": 0.005,
+            "unit": "",
+            "tolerance": 0.0003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "loq",
+            "type": "numeric",
+            "answer": 0.015,
+            "unit": "",
+            "tolerance": 0.001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bias_vs_prec",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "For subtraction, absolute variances add: u(S_net) = sqrt(u_meas^2 + u_blank^2).",
+        "solution": "S_net = 0.800 AU, u(S_net) = sqrt(0.004^2 + 0.003^2) = 0.0050 AU, LOQ = 10 * 0.0030 / 2.00 = 0.0150 μM.",
+        "lesson_ids": [
+          "analytical-chemistry-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-1:merit-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding analytical figures of merit and uncertainty propagation.",
+      "options": [
+        "Analytical sensitivity gamma_A = m / s_S accounts for signal noise, whereas calibration sensitivity m alone ignores noise.",
+        "Subtracting a noisy blank reduces the absolute standard deviation of the net signal compared with the gross signal.",
+        "At LOQ = 10 * sigma_blank / m, the ideal signal relative standard deviation is 10%.",
+        "Positive covariance between two measured inputs increases the combined variance of their sum X1 + X2 above independent quadrature."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analytical-chemistry-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how subtraction affects variance and how gamma_A normalizes slope by noise.",
+        "solution": "gamma_A divides m by noise s_S; LOQ gives 10% signal RSD; positive covariance adds +2 cov(X1,X2) to sum variance. Subtracting a blank increases variance.",
+        "lesson_ids": [
+          "analytical-chemistry-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-1:lod-type-errors",
+      "type": "single_choice",
+      "prompt": "Why does the IUPAC signal-based LOD use approximately 3 * sigma_blank / m rather than the 1.645 * sigma_blank / m critical decision threshold?",
+      "options": [
+        "At 1.645 * sigma_blank / m, a sample truly at the detection limit falls below the decision cutoff 50% of the time (50% false-negative rate), whereas ~3.3 * sigma_blank / m limits both Type I and Type II errors near 5%.",
+        "Multiplying by 3 guarantees zero false positives even when blank drift is non-Gaussian.",
+        "1.645 * sigma_blank / m is defined only for nonlinear calibration curves.",
+        "The factor of 3 converts molarity into mass percent automatically."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare Type I (false positive) and Type II (false negative) probabilities for a shifted Gaussian.",
+        "solution": "At the critical cutoff L_C = 1.645 sigma, half of true signals at L_C fall below L_C (beta = 50%); doubling to ~3.3 sigma keeps both alpha and beta near 5%.",
+        "lesson_ids": [
+          "analytical-chemistry-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-1:shared-systematic-ratio",
+      "type": "single_choice",
+      "prompt": "If two synthetic analytes C1 and C2 share the identical uncertain dilution factor D_vol in their calibration, how does that shared D_vol uncertainty behave in the concentration ratio C1 / C2?",
+      "options": [
+        "It cancels out in the first-order ratio because positive covariance enters with a negative cross-term in quotients.",
+        "It doubles the relative variance of C1 / C2 compared with independent dilutions.",
+        "It creates a systematic offset equal to D_vol^2.",
+        "It converts random error into calibration curvature."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply the GUM covariance rule to f(X, Y) = X / Y when X and Y share a multiplicative factor.",
+        "solution": "For a ratio (a*D)/(b*D), the common multiplicative factor D cancels identically, eliminating its contribution to ratio variance.",
+        "lesson_ids": [
+          "analytical-chemistry-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-2:std-add-conc",
+      "type": "numeric",
+      "prompt": "In a constant-volume standard-addition analysis of synthetic matrix sample SynthMatrix-2, the unspiked blank-corrected signal is S0 = 30.0 counts and spiking with Delta_C = 5.00 μM raises the signal to S1 = 50.0 counts. Calculate the unknown concentration C0 in μM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 7.5,
+        "unit": "μM",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Use C0 = S0 * Delta_C / (S1 - S0).",
+        "solution": "m_SA = (50.0 - 30.0)/5.00 = 4.00 counts/μM, so C0 = 30.0 / 4.00 = 7.50 μM.",
+        "lesson_ids": [
+          "analytical-chemistry-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a standard-addition variant for SynthMatrix-2B, unspiked signal is S0 = 27.0 counts and a constant-volume spike of Delta_C = 6.00 μM produces S1 = 45.0 counts. Calculate C0 in μM. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 9.0,
+              "unit": "μM",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "amount": 1,
+                "length": -3
+              }
+            },
+            "feedback": {
+              "hint": "Compute C0 = S0 * Delta_C / (S1 - S0).",
+              "solution": "m_SA = (45.0 - 27.0)/6.00 = 3.00 counts/μM, so C0 = 27.0 / 3.00 = 9.00 μM."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-2:internal-std-conc",
+      "type": "numeric",
+      "prompt": "An internal standard (IS) added at C_IS = 20.0 μM produces S_IS = 4000 counts while a calibration standard with C_A = 10.0 μM produces S_A = 3000 counts. In a synthetic unknown containing C_IS = 20.0 μM, signals are S_A = 4500 counts and S_IS = 3000 counts (due to 25% lower injection volume). Calculate C_A in the unknown in μM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 20.0,
+        "unit": "μM",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Compute the response factor F_resp = (S_A / S_IS) / (C_A / C_IS) from the standard, then invert for the unknown.",
+        "solution": "F_resp = (3000/4000)/(10/20) = 1.50. In the unknown, (4500/3000) = 1.50 = 1.50 * (C_A / 20.0), giving C_A = 20.0 μM.",
+        "lesson_ids": [
+          "analytical-chemistry-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-2:matrix-suppression-di",
+      "type": "data_interpretation",
+      "prompt": "Neat external calibration gives slope m_neat = 8.00 sig/μM. A synthetic matrix sample yields unspiked signal S0 = 28.0 sig, and a constant-volume spike Delta_C = 5.00 μM yields S1 = 56.0 sig. Evaluate the comparison below (bare numbers).",
+      "points": 4,
+      "objective_ids": [
+        "analytical-chemistry-2-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "m_sa",
+          "type": "numeric",
+          "prompt": "Standard-addition slope m_SA in sig/μM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "c_sa",
+          "type": "numeric",
+          "prompt": "Standard-addition concentration C_SA in μM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "c_naive",
+          "type": "numeric",
+          "prompt": "Naive external calibration estimate C_naive = S0 / m_neat in μM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "limit",
+          "type": "single_choice",
+          "prompt": "Which interference cannot be corrected by standard additions alone?",
+          "options": [
+            "An additive co-eluting background signal S_int present even when analyte concentration is zero.",
+            "Multiplicative sensitivity suppression from dissolved matrix salts.",
+            "Proportional matrix enhancement affecting both native analyte and spike identically."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "m_sa",
+            "type": "numeric",
+            "answer": 5.6,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "c_sa",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "c_naive",
+            "type": "numeric",
+            "answer": 3.5,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "limit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare m_SA = (S1 - S0)/Delta_C against m_neat = 8.00.",
+        "solution": "m_SA = 5.60 sig/μM (30% suppression), C_SA = 5.00 μM, whereas naive external calibration yields 3.50 μM. Standard additions fixes slope, not additive offsets.",
+        "lesson_ids": [
+          "analytical-chemistry-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-2:wls-ols-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid statement comparing ordinary least squares (OLS) and weighted least squares (WLS) calibration.",
+      "options": [
+        "When measurement standard deviation scales proportionally with concentration (constant RSD), optimal WLS weights scale as 1 / x_i^2.",
+        "A high OLS R^2 (such as 0.999) guarantees low relative prediction error at the lowest nonzero calibration standard.",
+        "In inverse prediction x_0 = (y_0 - b0)/b1, replicating the unknown m_rep -> infinity removes the calibration uncertainty contribution 1/n.",
+        "Extrapolating y_0 far outside the calibration standard range inflates inverse prediction variance quadratically with (y_0 - y_bar)^2."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analytical-chemistry-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the heteroscedastic WLS weighting rule and the inverse regression variance equation.",
+        "solution": "Constant RSD implies sigma_i ~ x_i so w_i ~ 1/x_i^2; extrapolation inflates (y_0 - y_bar)^2. High R^2 can still hide huge low-end % bias, and 1/n remains when m_rep -> infinity.",
+        "lesson_ids": [
+          "analytical-chemistry-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-2:variable-vol-std-add",
+      "type": "single_choice",
+      "prompt": "In a variable-volume standard addition where aliquots V_x = 10.0 mL of unknown are spiked with variable volumes of standard and each diluted to V_f = 50.0 mL, plotting signal versus added final concentration C_add yields intercept/slope ratio b/m = 2.40 μM. What is the original undiluted sample concentration C_x?",
+      "options": [
+        "12.0 μM, because b/m equals the diluted concentration C_x * (V_x / V_f).",
+        "0.480 μM, because b/m must be divided by V_f / V_x.",
+        "2.40 μM, because standard additions cancels dilution factors automatically.",
+        "24.0 μM, because V_x = 10.0 mL."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "At C_add = 0, the concentration inside the 50.0 mL flask is C_x * (10.0 / 50.0).",
+        "solution": "b/m = C_x (V_x / V_f) = 2.40 μM, so C_x = 2.40 * (50.0 / 10.0) = 12.0 μM.",
+        "lesson_ids": [
+          "analytical-chemistry-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-2:is-failure",
+      "type": "single_choice",
+      "prompt": "Under what condition does an added internal standard fail to correct matrix-induced sensitivity drift?",
+      "options": [
+        "When an interferent co-elutes with the analyte and selectively suppresses analyte response without affecting the non-coeluting internal standard.",
+        "When injection volume fluctuates randomly by +/- 10% across runs.",
+        "When detector lamp intensity drifts slowly across all analytes equally.",
+        "When the analyte and internal standard share identical response factor F_resp = 1."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Internal standardization requires the multiplicative factor phi_k to act identically on analyte and IS.",
+        "solution": "If a co-eluting matrix species alters phi_analyte without altering phi_IS, the ratio S_A / S_IS no longer cancels matrix suppression.",
+        "lesson_ids": [
+          "analytical-chemistry-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-3:edta-log-kf-prime",
+      "type": "numeric",
+      "prompt": "Synthetic metal M^2+ has log10(K_f) = 16.50 with EDTA. At buffered pH 8.5, alpha_Y4- = 0.0120, and auxiliary buffer ligand leaves uncomplexed metal fraction alpha_M = 0.400. Calculate log10(K_f') for the conditional formation constant K_f' = alpha_Y4- * alpha_M * K_f. Enter the dimensionless log10 value only.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 14.181241237375588,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute log10(K_f') = log10(alpha_Y4-) + log10(alpha_M) + log10(K_f).",
+        "solution": "log10(0.0120) + log10(0.400) + 16.50 = -1.9208 - 0.3979 + 16.50 = 14.181.",
+        "lesson_ids": [
+          "analytical-chemistry-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a variant EDTA system, metal N^2+ has log10(K_f) = 15.20, alpha_Y4- = 0.00500, and auxiliary fraction alpha_M = 0.500. Calculate log10(K_f'). Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 12.597940008672037,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Add log10(alpha_Y4-) + log10(alpha_M) + log10(K_f).",
+              "solution": "log10(0.00250) + 15.20 = -2.6021 + 15.20 = 12.598."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-3:redox-eq-potential",
+      "type": "numeric",
+      "prompt": "In a synthetic redox titration, 2-electron analyte Red1 (E1_formal = +0.200 V) is titrated with 1-electron oxidant Ox2 (E2_formal = +0.800 V) at 298 K (no pH dependence). Calculate the equivalence-point potential E_eq in volts (V). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.4000000000000001,
+        "unit": "V",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "At equivalence, E_eq = (n1 * E1 + n2 * E2) / (n1 + n2).",
+        "solution": "E_eq = (2 * 0.200 + 1 * 0.800) / 3 = 1.200 / 3 = 0.400 V (asymmetric toward the 2-electron couple).",
+        "lesson_ids": [
+          "analytical-chemistry-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-3:gran-plot-di",
+      "type": "data_interpretation",
+      "prompt": "Two pre-equivalence points in a monoprotic weak-acid titration with strong base are (Vb = 4.00 mL, pH = 4.20) and (Vb = 8.00 mL, pH = 4.65). Compute the Gran function G(Vb) = Vb * 10^(-pH) (in mL*M units) and extract K_a and equivalence volume V_e as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "analytical-chemistry-3-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "g1",
+          "type": "numeric",
+          "prompt": "Gran value G1 at Vb = 4.00 mL (use 4.00 * 10^(-4.20), enter in 10^-4 mL*M units, i.e., multiply G1 by 10000).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ka_scaled",
+          "type": "numeric",
+          "prompt": "Weak acid dissociation constant K_a (enter multiplied by 10^5, i.e., K_a in 10^-5 M units).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ve",
+          "type": "numeric",
+          "prompt": "Equivalence volume V_e in mL.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "gran_advantage",
+          "type": "single_choice",
+          "prompt": "Why do Gran plots outperform numerical derivative inflection points for dilute weak-acid titrations?",
+          "options": [
+            "Gran plots linearize buffered pre-equivalence points far from V_e where electrode response is stable and water autoionization is small.",
+            "Gran plots eliminate the need to calibrate pH electrodes against slope or offset.",
+            "Gran plots work even if base is added after V_e without changing the sign of slope."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "g1",
+            "type": "numeric",
+            "answer": 2.5238293779207717,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ka_scaled",
+            "type": "numeric",
+            "answer": 1.8321311676652534,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ve",
+            "type": "numeric",
+            "answer": 17.775374942924927,
+            "unit": "",
+            "tolerance": 0.15,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "gran_advantage",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute G1 = 4.00 * 10^(-4.20), G2 = 8.00 * 10^(-4.65); slope = -K_a = (G2 - G1)/4.00; V_e = 4.00 + G1/K_a.",
+        "solution": "G1 = 2.524 × 10⁻⁴, G2 = 1.791 × 10⁻⁴, K_a = 1.832 × 10⁻⁵ M, V_e = 17.78 mL.",
+        "lesson_ids": [
+          "analytical-chemistry-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-3:equilibria-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about gravimetric precipitation and complexometric/polyprotic equilibria.",
+      "options": [
+        "Keeping relative supersaturation (Q - S)/S small favors particle growth over burst nucleation, reducing surface coprecipitation.",
+        "Raising pH always decreases alpha_Y4- in EDTA titrations because hydroxide precipitates EDTA.",
+        "In a diprotic acid H2A, the intermediate species fraction alpha_1 reaches its maximum at pH = (pKa1 + pKa2)/2.",
+        "A sharp visual or photometric EDTA end-point requires conditional K_f' * C_M,eq to be sufficiently large (typically >= 10^6)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analytical-chemistry-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how deprotonation of H4Y responds to higher pH and when alpha_1 peaks.",
+        "solution": "Low (Q-S)/S improves crystal size; alpha_1 peaks at (pKa1+pKa2)/2; sharp EDTA endpoints require large K_f' * C_M. Raising pH increases alpha_Y4- (though excess OH- can precipitate metal hydroxides).",
+        "lesson_ids": [
+          "analytical-chemistry-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-3:diprotic-alpha",
+      "type": "single_choice",
+      "prompt": "For a synthetic diprotic acid H2A with Ka1 = 1.0 × 10⁻³ and Ka2 = 1.0 × 10⁻⁷, which species dominates at pH = 5.00?",
+      "options": [
+        "HA-, because pH = 5.00 lies midway between pKa1 = 3.00 and pKa2 = 7.00, giving alpha_1 = 0.980.",
+        "H2A, because pH 5.00 is acidic.",
+        "A^2-, because Ka1 * Ka2 = 10^-10 exceeds [H+]^2.",
+        "Equal molar amounts of H2A and A^2- with negligible HA-."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate [H+]^2, Ka1[H+], and Ka1*Ka2 at [H+] = 10^-5 M.",
+        "solution": "At pH 5.00, [H+]^2 = 10^-10, Ka1[H+] = 10^-8, Ka1*Ka2 = 10^-10, so alpha_1 = 10^-8 / (1.02 × 10^-8) = 0.9804.",
+        "lesson_ids": [
+          "analytical-chemistry-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-3:asymmetric-redox",
+      "type": "single_choice",
+      "prompt": "Why is the potentiometric equivalence point of a 5-electron oxidant (such as MnO4-) titrating a 1-electron reductant (such as Fe^2+) NOT halfway between their two formal potentials?",
+      "options": [
+        "Stoichiometric electron balance weights the equivalence potential as (n1 E1 + n2 E2)/(n1 + n2), shifting it toward the higher-n couple (plus any pH terms).",
+        "Because the Nernst slope is zero at the equivalence point.",
+        "Because the 1-electron species always precipitates prior to equivalence.",
+        "Because standard potentials cannot be combined with different electron counts."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the stoichiometric weighting n1 and n2 in E_eq.",
+        "solution": "Charge balance requires n1 Red1 = n2 Ox2, weighting the Nernst average by n1 and n2.",
+        "lesson_ids": [
+          "analytical-chemistry-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-4:stray-light-app",
+      "type": "numeric",
+      "prompt": "A synthetic dye solution has true Beer-Lambert absorbance A_true = 2.000 in a spectrophotometer with stray-light fraction rho_s = P_s / P_0 = 0.0150 (1.50%). Calculate the apparent measured absorbance A_app = -log10((10^(-A_true) + rho_s)/(1 + rho_s)). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.608526033577194,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate (0.0100 + 0.0150) / 1.0150 and take -log10.",
+        "solution": "T_app = 0.0250 / 1.0150 = 0.02463, so A_app = -log10(0.02463) = 1.6085.",
+        "lesson_ids": [
+          "analytical-chemistry-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a stray-light variant, true absorbance is A_true = 1.800 with stray-light fraction rho_s = 0.0200 (2.00%). Calculate apparent absorbance A_app. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 1.4541239508419936,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute (10^-1.8 + 0.0200)/1.0200 and take -log10.",
+              "solution": "10^-1.8 = 0.015849, T_app = 0.035849/1.0200 = 0.035146, A_app = 1.4541."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-4:stern-volmer-kq",
+      "type": "numeric",
+      "prompt": "A synthetic fluorophore with unquenched lifetime tau_0 = 5.00 ns exhibits I_0 / I = 2.50 at quencher concentration [Q] = 0.0200 M (confirmed pure dynamic quenching). Calculate the bimolecular quenching rate constant k_q in 10^9 M^-1 s^-1 units (divide k_q by 10^9). Enter the bare number only.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 15.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First find K_SV = (I_0/I - 1)/[Q], then divide by tau_0 = 5.00 × 10⁻⁹ s.",
+        "solution": "K_SV = 1.50 / 0.0200 = 75.0 M^-1; k_q = 75.0 / (5.00 × 10⁻⁹ s) = 1.50 × 10¹⁰ M^-1 s^-1 = 15.0 in 10^9 M^-1 s^-1 units.",
+        "lesson_ids": [
+          "analytical-chemistry-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-4:two-comp-uvvis",
+      "type": "data_interpretation",
+      "prompt": "Two synthetic chromophores X and Y (b = 1.00 cm) have molar absorptivities (eps_X1 = 10000, eps_Y1 = 2000) M^-1 cm^-1 at lambda_1 and (eps_X2 = 1000, eps_Y2 = 8000) M^-1 cm^-1 at lambda_2. A mixture measures A1 = 0.500 and A2 = 0.420. Solve for concentrations (enter in μM as bare numbers).",
+      "points": 4,
+      "objective_ids": [
+        "analytical-chemistry-4-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "cx_um",
+          "type": "numeric",
+          "prompt": "Concentration of component X in μM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cy_um",
+          "type": "numeric",
+          "prompt": "Concentration of component Y in μM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ife_factor",
+          "type": "numeric",
+          "prompt": "For a separate fluorescence cell with A_ex = 0.200 and A_em = 0.100, compute the centered inner-filter correction multiplier 10^((A_ex + A_em)/2).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cls_warn",
+          "type": "single_choice",
+          "prompt": "When does classical least squares (CLS) deconvolution fail even if matrix K is well-conditioned?",
+          "options": [
+            "When an unmodeled background absorber is present in the sample and omitted from K.",
+            "When more than two wavelengths are measured for two analytes.",
+            "When Beer-Lambert holds across all wavelengths."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cx_um",
+            "type": "numeric",
+            "answer": 40.51282051282051,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cy_um",
+            "type": "numeric",
+            "answer": 47.43589743589744,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ife_factor",
+            "type": "numeric",
+            "answer": 1.4125375446227544,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cls_warn",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Invert the 2x2 matrix [[10000, 2000], [1000, 8000]] on [0.500, 0.420] and convert M to μM.",
+        "solution": "det = 7.8 × 10⁷; c_X = (4000 - 840)/(7.8 × 10⁷) = 40.51 μM; c_Y = (4200 - 500)/(7.8 × 10⁷) = 47.44 μM; IFE multiplier = 10^0.15 = 1.413.",
+        "lesson_ids": [
+          "analytical-chemistry-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-4:uvvis-fluor-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about spectrophotometric and fluorescence nonlinearities.",
+      "options": [
+        "Polychromatic bandpass across a steep absorption edge causes negative (downward) curvature in apparent absorbance versus concentration.",
+        "Pure static quenching lowers I_0 / I proportionally to [Q] while leaving the fluorescence lifetime tau unchanged (tau_0 / tau = 1).",
+        "An isosbestic point occurs where two interconverting species share identical molar absorptivity, preserving linear total-concentration response.",
+        "Inner-filter absorption artificially increases observed fluorescence intensity at high sample absorbance."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analytical-chemistry-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check what happens to tau under static quenching and how inner-filter absorption attenuates photons.",
+        "solution": "Bandpass averaging bends A_app downward; static quenching leaves uncomplexed fluorophore lifetime unchanged; isosbestic points equalize eps. Inner-filter absorption decreases fluorescence.",
+        "lesson_ids": [
+          "analytical-chemistry-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-4:static-vs-dynamic",
+      "type": "single_choice",
+      "prompt": "Addition of quencher Q to a synthetic fluorophore increases I_0 / I from 1.00 to 3.00, while time-resolved lifetime ratio tau_0 / tau remains 1.00 across all [Q]. Which mechanism is consistent with these observations?",
+      "options": [
+        "Pure static quenching via ground-state non-fluorescent complexation.",
+        "Pure dynamic collisional quenching.",
+        "Combined static and dynamic quenching with k_q > 0.",
+        "Stray light saturation inside the emission monochromator."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Dynamic quenching alters excited-state decay rate k_r + k_nr + k_q[Q], lowering tau.",
+        "solution": "Because tau_0 / tau = 1.00 while I_0 / I = 3.00, uncomplexed excited fluorophores decay at their native rate—diagnostic of static ground-state complexation.",
+        "lesson_ids": [
+          "analytical-chemistry-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-4:fluor-dilute-limit",
+      "type": "single_choice",
+      "prompt": "Why does fluorescence intensity scale linearly with concentration only when total absorbance satisfies A < 0.05?",
+      "options": [
+        "Because 1 - 10^(-A) = 1 - exp(-2.3026 A) approximates 2.3026 A accurately only in the optically thin small-A limit.",
+        "Because fluorophores stop absorbing photons completely above A = 0.05.",
+        "Because quantum yield Phi_F doubles whenever concentration doubles.",
+        "Because Rayleigh scattering exceeds absorption below A = 0.05."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Expand 1 - 10^(-A) in a Maclaurin series in A.",
+        "solution": "Linearizing 1 - exp(-2.3026 A) requires 2.3026 A << 1; above A ~ 0.05, primary and secondary inner-filter losses curve intensity downward.",
+        "lesson_ids": [
+          "analytical-chemistry-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-5:boltzmann-ratio",
+      "type": "numeric",
+      "prompt": "A synthetic atomic emission line at wavelength 300.0 nm (photon energy E_j = 1239.84 / 300.0 eV) has degeneracy ratio g_j / g_0 = 2.0. At ICP plasma temperature T = 6200 K (k_B = 8.61733 × 10⁻⁵ eV/K), compute the Boltzmann population ratio N_j / N_0 multiplied by 10^4 (i.e., in units of 10^-4). Enter the bare number only.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 8.741986463734271,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate E_j = 4.1328 eV, k_B T = 0.53427 eV, then (g_j/g_0)*exp(-E_j / k_B T) * 10^4.",
+        "solution": "E_j / (k_B T) = 7.7354; N_j / N_0 = 2.0 * exp(-7.7354) = 8.738 × 10⁻⁴ -> 8.738 in 10^-4 units.",
+        "lesson_ids": [
+          "analytical-chemistry-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a higher-temperature plasma variant at T = 7000 K, an emission line at 310.0 nm (g_j / g_0 = 3.0) is monitored. Compute N_j / N_0 multiplied by 10^3 (in units of 10^-3). Enter the bare number only.",
+            "solution_spec": {
+              "answer": 3.959300934801539,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute E_j = 1239.84 / 310.0 eV and 3.0 * exp(-E_j / (k_B * 7000)) * 10^3.",
+              "solution": "E_j = 3.9995 eV, k_B T = 0.60321 eV, ratio = 3.0 * exp(-6.6303) = 3.961 × 10⁻³ -> 3.961."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-5:ms-resolving-power",
+      "type": "numeric",
+      "prompt": "In ICP-MS, synthetic analyte ion ^75As^+ has exact mass 74.9216 Da while polyatomic interferent ^40Ar^35Cl^+ has exact mass 74.9312 Da. Calculate the minimum mass resolving power R = m / Delta_m needed to separate this doublet. Enter the bare dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 7804.833333328416,
+        "unit": "",
+        "tolerance": 25.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide nominal mass (~74.926 Da) by mass difference Delta_m = 74.9312 - 74.9216 Da.",
+        "solution": "Delta_m = 0.0096 Da, so R = 74.9264 / 0.0096 = 7805.",
+        "lesson_ids": [
+          "analytical-chemistry-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-5:saha-isobar-di",
+      "type": "data_interpretation",
+      "prompt": "In a synthetic ICP plasma, element X has Saha constant S(T) = 9.00 × 10¹⁵ cm^-3 at electron density n_e = 1.00 × 10¹⁵ cm^-3. Separately, isotope monitor M2 reads I(M2) = 30000 cps while overlapped M1 reads I(M1) = 54600 cps (interferent abundance ratio B_M1 / B_M2 = 0.150). Evaluate as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "analytical-chemistry-5-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "alpha_ion",
+          "type": "numeric",
+          "prompt": "Ionized fraction alpha_ion = S(T) / (S(T) + n_e) (dimensionless between 0 and 1).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "alpha_eie",
+          "type": "numeric",
+          "prompt": "New ionized fraction if an easily ionizable element (EIE) raises n_e to 3.00 × 10¹⁵ cm^-3.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "i_corr",
+          "type": "numeric",
+          "prompt": "Isobar-corrected analyte signal at M1 in cps.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "aas_vs_icp",
+          "type": "single_choice",
+          "prompt": "Why is flame AAS much less sensitive to +/- 50 K temperature fluctuations than ICP-OES?",
+          "options": [
+            "AAS probes the > 99.99% ground-state N0 population, whereas ICP-OES measures the tiny Boltzmann-excited N_j population that varies exponentially with T.",
+            "Flame AAS operates at 8000 K where all atoms are completely ionized.",
+            "AAS uses broadband continuum lamps that average out temperature."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "alpha_ion",
+            "type": "numeric",
+            "answer": 0.9,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "alpha_eie",
+            "type": "numeric",
+            "answer": 0.75,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "i_corr",
+            "type": "numeric",
+            "answer": 50100.0,
+            "unit": "",
+            "tolerance": 50.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "aas_vs_icp",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply alpha_ion = S/(S + n_e) and subtract 0.150 * I(M2) from I(M1).",
+        "solution": "alpha_ion = 0.900 initially and drops to 0.750 when n_e triples; corrected signal = 54600 - 4500 = 50100 cps.",
+        "lesson_ids": [
+          "analytical-chemistry-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-5:atomic-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid statement regarding AAS, ICP-OES, and ICP-MS.",
+      "options": [
+        "Adding an excess easily ionizable element (EIE) increases plasma electron density n_e and shifts M -> M+ + e- backward toward neutral M.",
+        "Standard quadrupole ICP-MS (unit mass resolution) resolves 56Fe+ (55.9349 Da) from 40Ar16O+ (55.9573 Da) without collision/reaction cells or sector optics.",
+        "Because atomic absorption linewidths are ~0.002-0.005 nm, AAS uses narrow-line sources (hollow-cathode lamps) to maintain Beer-Lambert sensitivity.",
+        "In ICP-OES, pairing emission lines with an internal standard compensates fluctuations in nebulizer uptake and excitation temperature."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analytical-chemistry-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether unit-mass quadrupoles achieve R ~ 2500 needed to split 0.0224 Da at m/z 56.",
+        "solution": "EIE suppresses ionization via Saha; HCL narrow lines match atomic Doppler widths; IS corrects plasma/nebulizer drift. Standard quadrupoles lack R ~ 2500.",
+        "lesson_ids": [
+          "analytical-chemistry-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-5:saha-eie-effect",
+      "type": "single_choice",
+      "prompt": "If an excess alkali matrix (EIE) enters a flame AAS sample without an ionization suppressant in standards, how does the neutral-atom AAS absorbance of a low-ionization-energy analyte respond?",
+      "options": [
+        "It increases (positive bias) because elevated free-electron density suppresses analyte ionization, boosting ground-state neutral N0.",
+        "It drops to zero because alkali atoms absorb the hollow-cathode line.",
+        "It remains identically constant because Saha equilibrium ignores n_e.",
+        "It shifts the absorption wavelength by 10 nm."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Trace M^+ + e^- -> M when n_e rises in flame AAS (which measures neutral M).",
+        "solution": "Higher n_e shifts ionization backward toward neutral atoms, raising N0 and increasing AAS absorbance relative to neat standards.",
+        "lesson_ids": [
+          "analytical-chemistry-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-5:icp-oes-temperature",
+      "type": "single_choice",
+      "prompt": "Why does increasing plasma temperature from 2500 K to 6500 K boost emission intensity for a 300 nm line by orders of magnitude?",
+      "options": [
+        "Because the Boltzmann exponential exp(-E_j / k_B T) grows steeply as k_B T approaches a larger fraction of E_j.",
+        "Because the ground-state atom count N0 increases by 10^5-fold.",
+        "Because photon wavelength shifts from UV to radio frequencies.",
+        "Because Planck's constant decreases at plasma temperatures."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect the exponential dependence of N_j / N_0 on 1/T.",
+        "solution": "At 4.13 eV, changing T from 2500 K to 6500 K decreases E_j/(k_B T) from ~19.2 to ~7.38, multiplying N_j/N_0 by ~10^5.",
+        "lesson_ids": [
+          "analytical-chemistry-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-6:atr-penetration",
+      "type": "numeric",
+      "prompt": "An ATR-FTIR crystal (n1 = 2.40) interfaces with a synthetic polymer (n2 = 1.44) at incidence angle 45.0 deg (sin^2(45) = 0.5000). Calculate the evanescent penetration depth d_p in μm at wavenumber 2000 cm^-1 (wavelength lambda = 5.00 μm). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.8861655780675245,
+        "unit": "μm",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Use d_p = lambda / (2 * pi * n1 * sqrt(sin^2(theta) - (n2/n1)^2)).",
+        "solution": "(1.44/2.40)^2 = 0.3600; sqrt(0.5000 - 0.3600) = 0.37417; d_p = 5.00 / (2*pi*2.40*0.37417) = 0.8861 μm.",
+        "lesson_ids": [
+          "analytical-chemistry-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In an ATR-FTIR variant with n1 = 2.40, n2 = 1.44, theta = 45.0 deg, calculate penetration depth d_p in μm at 1000 cm^-1 (wavelength lambda = 10.0 μm). Enter the value and unit.",
+            "solution_spec": {
+              "answer": 1.772331156135049,
+              "unit": "μm",
+              "tolerance": 0.03,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Penetration depth d_p scales linearly with wavelength lambda.",
+              "solution": "Doubling lambda from 5.00 to 10.0 μm doubles d_p to 1.772 μm."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-6:qnmr-conc",
+      "type": "numeric",
+      "prompt": "In a fully relaxed 1H qNMR spectrum (T_R >= 7 T_1,max), synthetic analyte `SynthNMR-6` (N_A = 3 equivalent protons) gives integral area A_A = 450.0, while internal standard `IS-6` (C_IS = 8.00 mM, N_IS = 2 protons) gives integral area A_IS = 200.0. Calculate C_A in mM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 12.0,
+        "unit": "mM",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Apply C_A = C_IS * (A_A / A_IS) * (N_IS / N_A).",
+        "solution": "C_A = 8.00 * (450/200) * (2/3) = 12.00 mM.",
+        "lesson_ids": [
+          "analytical-chemistry-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-6:ftir-qnmr-di",
+      "type": "data_interpretation",
+      "prompt": "An FTIR scan has maximum optical retardation delta_max = 0.250 cm. Separately, a qNMR pulse sequence uses 90-deg excitation with repetition time T_R = 8.00 s on an analyte resonance having T1 = 3.20 s and an internal standard having T1 = 0.80 s. Evaluate as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "analytical-chemistry-6-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "ftir_res",
+          "type": "numeric",
+          "prompt": "Nominal FTIR spectral resolution 1 / delta_max in cm^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "f_rec_a",
+          "type": "numeric",
+          "prompt": "Fractional longitudinal recovery 1 - exp(-T_R / T1) for the analyte (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "t_r_5t1",
+          "type": "numeric",
+          "prompt": "Minimum repetition time T_R = 5 * T1_max (in s) required for >= 99.3% analyte recovery.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "atr_distortion",
+          "type": "single_choice",
+          "prompt": "Why do raw ATR-FTIR absorbance spectra show stronger bands at 1000 cm^-1 than at 3000 cm^-1 relative to transmission spectra?",
+          "options": [
+            "Because evanescent penetration depth d_p scales inversely with wavenumber (1 / nu_tilde), probing 3x deeper at 1000 cm^-1.",
+            "Because diamond absorbs strongly at 3000 cm^-1 and amplifies 1000 cm^-1 emission.",
+            "Because Raman scattering dominates at 1000 cm^-1."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ftir_res",
+            "type": "numeric",
+            "answer": 4.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "f_rec_a",
+            "type": "numeric",
+            "answer": 0.9179150013761012,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "t_r_5t1",
+            "type": "numeric",
+            "answer": 16.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "atr_distortion",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 1/delta_max, 1 - exp(-8.00/3.20), and 5 * 3.20 s.",
+        "solution": "Resolution = 4.00 cm^-1; f_rec = 1 - exp(-2.50) = 0.9179; 5 * T1_max = 16.0 s.",
+        "lesson_ids": [
+          "analytical-chemistry-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-6:vib-qnmr-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding FTIR, Raman, and qNMR quantification.",
+      "options": [
+        "Improving FTIR spectral resolution by 2x (halving Delta nu_tilde) requires 2x larger maximum mirror retardation delta_max.",
+        "In centrosymmetric molecules, the rule of mutual exclusion prevents any vibrational mode from being both IR-active and Raman-active.",
+        "Non-resonant Raman scattering intensity scales inversely with the fourth power of excitation frequency (nu_0^-4).",
+        "Using T_R < 5 * T1,max in 90-deg qNMR systematically underestimates slow-relaxing analyte resonances relative to faster-relaxing standards."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analytical-chemistry-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall how spontaneous Raman scattering cross-section scales with laser frequency nu_0.",
+        "solution": "Delta nu ~ 1/delta_max; centrosymmetric mutual exclusion holds; short T_R biases slow-T1 peaks low. Raman scales as nu_0^+4 (not nu_0^-4).",
+        "lesson_ids": [
+          "analytical-chemistry-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-6:ftir-snr-scans",
+      "type": "single_choice",
+      "prompt": "To double the signal-to-noise ratio (SNR) of a synthetic FTIR spectrum at fixed resolution and detector noise, by what factor must the number of co-added interferogram scans N_scans increase?",
+      "options": [
+        "4x, because SNR improves as sqrt(N_scans).",
+        "2x, because SNR improves linearly with N_scans.",
+        "8x, because optical retardation cubes noise.",
+        "1.41x, because the Fellgett advantage halves noise."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Use SNR ~ sqrt(N_scans).",
+        "solution": "Co-adding N_scans averages random white noise down by 1/sqrt(N_scans), requiring 2^2 = 4x scans for 2x SNR.",
+        "lesson_ids": [
+          "analytical-chemistry-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-6:qnmr-primary-advantage",
+      "type": "single_choice",
+      "prompt": "Why is 1H qNMR valued as a primary ratio method compared with UV-Vis absorbance?",
+      "options": [
+        "Under full T1 relaxation and uniform excitation, integrated peak area per proton is independent of molecular chromophore or molar absorptivity.",
+        "1H qNMR achieves sub-picomolar LOQ in single scans without signal averaging.",
+        "1H qNMR requires no internal standard or gravimetric reference at all for absolute molarity.",
+        "Spin-lattice relaxation T1 is identical (1.0 s) across all organic functional groups."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Contrast Beer-Lambert compound-specific epsilon with NMR nuclear spin proportionality.",
+        "solution": "Every proton integrates equally under full relaxation, allowing quantification against a chemically unrelated internal standard.",
+        "lesson_ids": [
+          "analytical-chemistry-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-7:ppm-mass-error",
+      "type": "numeric",
+      "prompt": "A synthetic Orbitrap spectrum measures an analyte ion at m/z = 400.18440, while its exact calculated formula mass is 400.18240 Da. Calculate the mass error in parts per million (ppm). Enter the signed bare number only (in ppm).",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4.997721039229986,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use ppm = ((m_meas - m_calc) / m_calc) * 10^6.",
+        "solution": "(0.00200 / 400.18240) * 10^6 = +4.998 ppm.",
+        "lesson_ids": [
+          "analytical-chemistry-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a mass-accuracy variant, an ion with theoretical exact mass 500.22000 Da is measured at 500.21750 Da. Calculate the signed mass error in ppm. Enter the bare number only.",
+            "solution_spec": {
+              "answer": -4.997800967683359,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute ((m_meas - m_calc) / m_calc) * 10^6, retaining the negative sign.",
+              "solution": "(-0.00250 / 500.22000) * 10^6 = -4.998 ppm."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-7:esi-matrix-factor",
+      "type": "numeric",
+      "prompt": "In a synthetic LC-ESI-MS matrix test, a neat solvent standard produces peak area 1.20 × 10⁶ counts while a post-extraction spiked matrix sample at the same nominal concentration produces 7.80 × 10⁵ counts. Calculate the Matrix Factor (MF = A_post / A_neat). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.65,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide A_post by A_neat.",
+        "solution": "MF = 7.80 × 10⁵ / 1.20 × 10⁶ = 0.650 (35.0% ESI ion suppression).",
+        "lesson_ids": [
+          "analytical-chemistry-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-7:ms-isotope-di",
+      "type": "data_interpretation",
+      "prompt": "Consider a synthetic dibromo analyte (n_Br = 2, natural abundances 79Br = 0.5069, 81Br = 0.4931, neglecting minor 13C overlap). Also consider an isobaric doublet at m/z 250 differing by Delta_m = 0.0250 Da. Evaluate as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "analytical-chemistry-7-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "p_m2",
+          "type": "numeric",
+          "prompt": "Binomial probability P(k = 1) for the M+2 peak containing one 79Br and one 81Br.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "m4_to_m",
+          "type": "numeric",
+          "prompt": "Intensity ratio I(M+4) / I(M) = (p_81 / p_79)^2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "res_req",
+          "type": "numeric",
+          "prompt": "Minimum resolving power R = m / Delta_m needed to separate Delta_m = 0.0250 Da at m/z 250.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "esi_fix",
+          "type": "single_choice",
+          "prompt": "Which strategy directly compensates multiplicative ESI droplet suppression?",
+          "options": [
+            "Adding a co-eluting stable-isotope-labeled (13C or D) internal standard of the analyte.",
+            "Doubling the injection volume without changing calibration.",
+            "Reducing mass analyzer resolving power from 30000 to 1000."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "p_m2",
+            "type": "numeric",
+            "answer": 0.49990478,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "m4_to_m",
+            "type": "numeric",
+            "answer": 0.9462925535676319,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "res_req",
+            "type": "numeric",
+            "answer": 10000.0,
+            "unit": "",
+            "tolerance": 50.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "esi_fix",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "For two Br atoms, P(1) = 2 * 0.5069 * 0.4931 and R = 250 / 0.0250.",
+        "solution": "P(1) = 0.4999 (~50%), I(M+4)/I(M) = (0.4931/0.5069)^2 = 0.9463 (~1:2:1 triplet), R = 10000.",
+        "lesson_ids": [
+          "analytical-chemistry-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-7:ms-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about mass defects, isotopic envelopes, and soft ionization.",
+      "options": [
+        "By definition, neutral 12C has exact atomic mass 12.000000 Da (zero mass defect).",
+        "For a hydrocarbon/organic ion with n_C carbons, the M+1 / M intensity ratio scales approximately as 0.0108 * n_C.",
+        "ESI ion suppression arises when co-eluting salts or surfactants compete for excess surface charge on shrinking electrospray droplets.",
+        "A mass error within 5 ppm at m/z 400 uniquely identifies the exact 3D stereoisomer without MS/MS or chromatography."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analytical-chemistry-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether exact molecular mass distinguishes structural isomers or enantiomers.",
+        "solution": "12C is exact 12.0 Da; 13C gives ~1.08% per carbon; ESI competition causes suppression. Exact mass cannot distinguish isomers sharing the same formula.",
+        "lesson_ids": [
+          "analytical-chemistry-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-7:mass-defect-isobars",
+      "type": "single_choice",
+      "prompt": "Why do CO+ (nominal 28) and N2+ (nominal 28) separate cleanly in high-resolution mass spectrometry?",
+      "options": [
+        "16O has a negative nuclear mass defect (-0.005085 Da) whereas 14N has a positive mass defect (+0.003074 Da), separating CO+ (27.9949 Da) from N2+ (28.0061 Da) by 0.0112 Da.",
+        "Nitrogen carries a +2 charge in electron ionization.",
+        "CO+ undergoes Rayleigh fission inside the quadrupole.",
+        "12C has a +0.012 Da mass defect relative to 14N."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the exact isotopic masses of 12C, 14N, and 16O.",
+        "solution": "Opposite nuclear binding mass defects of 16O and 14N create a 0.01123 Da gap separable at R ~ 2500.",
+        "lesson_ids": [
+          "analytical-chemistry-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-7:maldi-vs-esi-charge",
+      "type": "single_choice",
+      "prompt": "How does an analyte's charge-state appearance typically differ between ESI and MALDI for a large macromolecule?",
+      "options": [
+        "ESI characteristically produces multiply charged envelopes ([M + nH]^n+), whereas MALDI predominantly yields singly charged ions ([M + H]^+).",
+        "MALDI yields only negative ions while ESI yields only radical cations.",
+        "ESI cannot ionize polar analytes dissolved in aqueous-organic solvents.",
+        "MALDI requires continuous high-flow liquid chromatography coupling directly into the laser target."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Contrast droplet-fission charge accumulation in ESI with laser matrix proton transfer in MALDI.",
+        "solution": "ESI generates multi-charge state distributions that bring high-mass macromolecules into quadrupole/Orbitrap m/z windows, whereas MALDI favors z = 1.",
+        "lesson_ids": [
+          "analytical-chemistry-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-8:u-opt-calc",
+      "type": "numeric",
+      "prompt": "A packed synthetic HPLC column has van Deemter coefficients A = 2.00 μm, B = 3200 μm^2/s, and C = 2.00 ms (2.00 × 10⁻³ s). Calculate the optimal linear velocity u_opt = sqrt(B / C) in mm/s. Enter the bare number only (in mm/s).",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.2649110640673518,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute u_opt in μm/s using B in μm^2/s and C in s, then divide by 1000 to get mm/s.",
+        "solution": "u_opt = sqrt(3200 / 0.00200) = sqrt(1.60 × 10⁶) = 1264.9 μm/s = 1.265 mm/s.",
+        "lesson_ids": [
+          "analytical-chemistry-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a van Deemter variant, A = 1.80 μm, B = 2500 μm^2/s, and C = 2.50 ms (2.50 × 10⁻³ s). Calculate u_opt in mm/s. Enter the bare number only (in mm/s).",
+            "solution_spec": {
+              "answer": 1.0,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate sqrt(B / C) in μm/s and convert to mm/s.",
+              "solution": "u_opt = sqrt(2500 / 0.00250) = 1000 μm/s = 1.000 mm/s."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-8:plates-from-peak",
+      "type": "numeric",
+      "prompt": "A synthetic analyte elutes at t_R = 12.00 min with Gaussian peak width at half-height W_1/2 = 0.240 min. Calculate the number of theoretical plates N = 5.545 * (t_R / W_1/2)^2. Enter the bare number only.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 13862.5,
+        "unit": "",
+        "tolerance": 20.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute t_R = 12.00 and W_1/2 = 0.240 into 5.545 * (t_R / W_1/2)^2.",
+        "solution": "N = 5.545 * (50.0)^2 = 5.545 * 2500 = 13862.5 plates.",
+        "lesson_ids": [
+          "analytical-chemistry-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-8:purnell-di",
+      "type": "data_interpretation",
+      "prompt": "A 150.0 mm column (A = 2.00 μm, B = 2000 μm^2/s, C = 4.00 ms) operates at u = 1.00 mm/s (1000 μm/s) for two analytes with k2' = 3.00 and selectivity alpha = 1.10. Evaluate the column metrics as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "analytical-chemistry-8-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "h_um",
+          "type": "numeric",
+          "prompt": "Plate height H in μm at u = 1.00 mm/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "n_plates",
+          "type": "numeric",
+          "prompt": "Theoretical plate count N = L / H (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rs",
+          "type": "numeric",
+          "prompt": "Purnell resolution R_s between the two peaks.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "best_lever",
+          "type": "single_choice",
+          "prompt": "If R_s = 1.10 and you want R_s >= 1.50 without doubling backpressure, which Purnell parameter yields the largest gain for modest change?",
+          "options": [
+            "Increasing selectivity alpha (e.g., 1.05 -> 1.10) via stationary/mobile phase chemistry.",
+            "Increasing column length L by 15%.",
+            "Raising k2' from 10 to 20."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "h_um",
+            "type": "numeric",
+            "answer": 8.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "n_plates",
+            "type": "numeric",
+            "answer": 18750.0,
+            "unit": "",
+            "tolerance": 50.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rs",
+            "type": "numeric",
+            "answer": 2.334044989368606,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "best_lever",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute H = 2.00 + 2000/1000 + 4.00*1.00 = 8.00 μm, N = 150000/H, and Purnell R_s.",
+        "solution": "H = 8.00 μm, N = 18750, R_s = (sqrt(18750)/4)*(0.10/1.10)*(3/4) = 2.332.",
+        "lesson_ids": [
+          "analytical-chemistry-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-8:chrom-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about van Deemter, Golay, and Purnell chromatography theory.",
+      "options": [
+        "In open-tubular capillary columns (GC or capillary LC), the multipath eddy-diffusion term A vanishes (Golay equation).",
+        "Operating well below u_opt causes band broadening dominated by the B/u longitudinal axial diffusion term.",
+        "Doubling column length L at fixed plate height H doubles chromatographic resolution R_s.",
+        "Retention factor k' = (t_R - t_0)/t_0 measures the equilibrium mass ratio of analyte in stationary phase vs. mobile phase."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analytical-chemistry-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall how R_s scales with N in Purnell's equation.",
+        "solution": "A = 0 in open tubes; slow u suffers B/u; k' = n_S / n_M. Doubling L doubles N, which increases R_s only by sqrt(2) = 1.414x.",
+        "lesson_ids": [
+          "analytical-chemistry-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-8:golay-no-eddy",
+      "type": "single_choice",
+      "prompt": "Why is the A term absent in Golay's plate-height equation for open-tubular capillary columns?",
+      "options": [
+        "An open capillary has no packed particle bed, eliminating tortuous multipath flow channels around beads.",
+        "Gas-phase analytes undergo zero longitudinal diffusion in capillaries.",
+        "Resistance to mass transfer in the stationary film is infinite.",
+        "Mobile-phase velocity u equals zero in open tubes."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the physical origin of the A term in packed beds.",
+        "solution": "Eddy diffusion A arises from heterogeneous flow paths around packing particles; open tubes have a single flow channel so A = 0.",
+        "lesson_ids": [
+          "analytical-chemistry-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-8:k-diminishing-return",
+      "type": "single_choice",
+      "prompt": "Why does increasing retention factor k2' from 10 to 30 yield minimal resolution improvement at high time cost?",
+      "options": [
+        "The Purnell retention factor k2'/(1 + k2') rises only from 0.909 to 0.968 (+6.5%) while run time and peak dilution nearly triple.",
+        "Theoretical plates N drop to zero when k' exceeds 10.",
+        "Selectivity alpha automatically equals 1.00 above k' = 10.",
+        "Mobile-phase velocity drops to zero at high k'."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate k'/(1 + k') at k' = 10 and k' = 30.",
+        "solution": "k'/(1 + k') saturates near 1 above k' ~ 5–10, yielding tiny resolution gain for huge time and dilution penalties.",
+        "lesson_ids": [
+          "analytical-chemistry-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-9:gradient-k-star",
+      "type": "numeric",
+      "prompt": "A synthetic RP-HPLC gradient ramps organic fraction by Delta_phi = 0.60 over t_G = 18.0 min on a column with dead time t_0 = 1.50 min for an analyte with LSS slope S_LSS = 4.00. Calculate the effective gradient retention factor k* = t_G / (t_0 * Delta_phi * S_LSS). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5.000000000000001,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide 18.0 by (1.50 * 0.60 * 4.00).",
+        "solution": "k* = 18.0 / 3.60 = 5.00.",
+        "lesson_ids": [
+          "analytical-chemistry-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a gradient variant with t_0 = 1.20 min, Delta_phi = 0.50, S_LSS = 5.00, and gradient time t_G = 12.0 min, calculate k*. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 4.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate t_G / (t_0 * Delta_phi * S_LSS).",
+              "solution": "k* = 12.0 / 3.00 = 4.00."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-9:peak-apex-cmax",
+      "type": "numeric",
+      "prompt": "Injecting 0.300 nmol of synthetic analyte onto an isocratic column (void volume V_M = 0.750 mL, plates N = 14400, k' = 3.00) yields Gaussian peak-apex concentration C_max = (n_inj * sqrt(N)) / (sqrt(2*pi) * V_M * (1 + k')). Calculate C_max in μM (= nmol/mL). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 4.787307364817193,
+        "unit": "μM",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Compute 0.300 * 120 / (2.5066 * 0.750 * 4.00).",
+        "solution": "C_max = 36.0 / 7.5199 = 4.787 nmol/mL = 4.787 μM.",
+        "lesson_ids": [
+          "analytical-chemistry-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-9:lss-ic-di",
+      "type": "data_interpretation",
+      "prompt": "Synthetic analyte `SynthRP-9B` obeys LSS log10(k') = 3.80 - 5.00 * phi on an RP-HPLC column with t_0 = 1.00 min. Separately, a gradient of t_G = 20.0 min yields compressed baseline peak width W_g = 0.250 min. Evaluate as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "analytical-chemistry-9-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "k_iso",
+          "type": "numeric",
+          "prompt": "Isocratic retention factor k' at organic fraction phi = 0.56.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "nc",
+          "type": "numeric",
+          "prompt": "Gradient peak capacity n_c = 1 + t_G / W_g (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ic_ratio",
+          "type": "numeric",
+          "prompt": "In ion chromatography, if monovalent eluent concentration [E^-] doubles, by what factor does a divalent analyte (x = 2) retention factor k' decrease?",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "overlap_rule",
+          "type": "single_choice",
+          "prompt": "According to Giddings statistical overlap theory, why can a gradient with peak capacity n_c = 80 rarely resolve 75 random components cleanly?",
+          "options": [
+            "Random peak positions follow Poisson spacing, so resolving m components with high probability typically requires n_c >= 10 * m.",
+            "Gradient compression stops working above 20 components.",
+            "Detector baseline noise scales as n_c^2."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "k_iso",
+            "type": "numeric",
+            "answer": 9.99999999999999,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "nc",
+            "type": "numeric",
+            "answer": 81.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ic_ratio",
+            "type": "numeric",
+            "answer": 4.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "overlap_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "log10(k') = 3.80 - 2.80 = 1.00; n_c = 1 + 20/0.25; divalent IC scales as [E^-]^(-2/1).",
+        "solution": "k' = 10.0; n_c = 81.0; doubling [E^-] reduces divalent k' by 2^2 = 4x; Giddings requires n_c >> m.",
+        "lesson_ids": [
+          "analytical-chemistry-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-9:gc-lc-ic-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement comparing GC, RP-HPLC, and Ion Chromatography.",
+      "options": [
+        "Gas-phase analyte diffusivities exceed liquid-phase diffusivities by ~10^4x, giving open-tubular GC much faster radial mass transfer.",
+        "In gradient RP-HPLC, trailing bands experience higher organic fraction phi and accelerate, compressing peak widths relative to late isocratic peaks.",
+        "In ion chromatography with monovalent eluent E-, divalent analyte retention scales inversely with [E-]^2 while monovalent retention scales as [E-]^-1.",
+        "Concentration-sensitive UV detectors respond proportionally to volumetric flow rate F at fixed injected mass, independent of dilution."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analytical-chemistry-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish concentration-sensitive UV detectors from mass-flow-sensitive detectors (like FID).",
+        "solution": "GC benefits from high D_G; gradients compress bands; IC stoichiometry gives [E-]^-x/y. UV responds to C_max (diluted by V_M), unlike mass-flow FID.",
+        "lesson_ids": [
+          "analytical-chemistry-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-9:gc-temp-prog",
+      "type": "single_choice",
+      "prompt": "Why does temperature programming solve the general elution problem in GC for mixtures spanning wide boiling points?",
+      "options": [
+        "Raising column temperature decreases partition coefficient K exponentially via delta_H_vap / (RT), accelerating strongly retained high-boiling analytes.",
+        "Raising temperature increases carrier-gas solvation power like an organic modifier in HPLC.",
+        "Higher temperature converts open-tubular columns into packed columns.",
+        "Temperature programming reduces detector shot noise to zero."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall that inert carrier gases lack solvation effects; volatility depends on T.",
+        "solution": "In GC, K is controlled by vapor pressure; ramping T increases vapor pressure exponentially so high-boilers elute as sharp peaks.",
+        "lesson_ids": [
+          "analytical-chemistry-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-9:ic-selectivity-eluent",
+      "type": "single_choice",
+      "prompt": "In anion-exchange IC using carbonate/hydroxide eluent, if a monovalent analyte (x = 1) and divalent analyte (x = 2) co-elute at [E^-] = 10 mM, what happens when [E^-] is increased to 20 mM?",
+      "options": [
+        "Both k' drop, but the divalent analyte drops 4x while the monovalent drops 2x, altering relative selectivity.",
+        "Both k' increase by the same factor so selectivity never changes.",
+        "Only the monovalent analyte changes retention.",
+        "Both peaks merge permanently because IC has zero selectivity."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply log k' proportional to -(x/y) log [E^-].",
+        "solution": "Different valence slopes (-2 vs -1) cause divalent k' to fall faster than monovalent k', shifting peak order/spacing.",
+        "lesson_ids": [
+          "analytical-chemistry-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-10:ce-migration-time",
+      "type": "numeric",
+      "prompt": "In a synthetic capillary (L_t = 0.550 m, L_d = 0.450 m) at V = 15000 V, EOF mobility is 1.00 × 10⁻⁷ m^2/(V*s) and an anionic analyte has electrophoretic mobility -2.00 × 10⁻⁸ m^2/(V*s) (apparent mobility = 8.00 × 10⁻⁸ m^2/(V*s)). Calculate its migration time t_m in seconds. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 206.25,
+        "unit": "s",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Use t_m = (L_d * L_t) / (mu_app * V).",
+        "solution": "t_m = 0.2475 / (8.00 × 10⁻⁸ * 15000) = 0.2475 / 0.00120 = 206.25 s.",
+        "lesson_ids": [
+          "analytical-chemistry-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a capillary electrophoresis variant (L_t = 0.600 m, L_d = 0.500 m, V = 20000 V), a cation has apparent mobility 1.25 × 10⁻⁷ m^2/(V*s). Calculate migration time t_m in seconds. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 120.0,
+              "unit": "s",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute (L_d * L_t) / (mu_app * V).",
+              "solution": "t_m = 0.300 / (1.25 × 10⁻⁷ * 20000) = 0.300 / 0.00250 = 120.0 s."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-10:taylor-deff",
+      "type": "numeric",
+      "prompt": "Pressure-driven water flows at mean velocity u_bar = 3.00 mm/s through a cylindrical microchannel of radius R_c = 40.0 μm for a solute with molecular diffusivity D = 6.00 × 10⁻¹⁰ m^2/s. Calculate the Taylor-Aris effective dispersion coefficient D_eff = D*(1 + Pe^2 / 48) in units of 10^-7 m^2/s (multiply D_eff by 10^7). Enter the bare number only.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 5.006000000000001,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Pe = u_bar * R_c / D = (0.00300 * 4.00 × 10⁻⁵) / (6.00 × 10⁻¹⁰) = 200, then D_eff = D*(1 + 200^2 / 48).",
+        "solution": "Pe = 200.0; D_eff = 6.00 × 10⁻¹⁰ * (1 + 40000/48) = 5.006 × 10⁻⁷ m^2/s -> 5.006.",
+        "lesson_ids": [
+          "analytical-chemistry-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-10:ce-eof-di",
+      "type": "data_interpretation",
+      "prompt": "In the capillary from Lesson 10 (L_t = 0.550 m, L_d = 0.450 m, V = 15000 V), a neutral EOF marker arrives at t_eo = 165.0 s. Synthetic anion X has mu_ep = -2.00 × 10⁻⁸ m^2/(V*s) and diffusivity D = 5.00 × 10⁻¹⁰ m^2/s. Evaluate as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "analytical-chemistry-10-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "mu_eo_scaled",
+          "type": "numeric",
+          "prompt": "Electroosmotic mobility mu_eo in units of 10^-8 m^2/(V*s) (multiply mu_eo by 10^8).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tm_x",
+          "type": "numeric",
+          "prompt": "Migration time t_m of anion X in seconds.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "n_ideal",
+          "type": "numeric",
+          "prompt": "Ideal diffusion-limited plate count N = (mu_app * V / (2 D)) * (L_d / L_t) in thousands of plates (divide N by 1000).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "joule_diag",
+          "type": "single_choice",
+          "prompt": "How does an Ohm's law plot (current I vs. voltage V) detect the onset of excessive Joule heating?",
+          "options": [
+            "Measured current bends upward superlinearly above the Ohm's law straight line because buffer heating lowers viscosity and raises conductivity.",
+            "Measured current drops abruptly to zero at high voltage.",
+            "Neutral EOF marker slows down to zero velocity."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mu_eo_scaled",
+            "type": "numeric",
+            "answer": 10.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tm_x",
+            "type": "numeric",
+            "answer": 206.25,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "n_ideal",
+            "type": "numeric",
+            "answer": 981.8181818181818,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "joule_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "mu_eo = (0.450 * 0.550) / (165.0 * 15000); mu_app = mu_eo - 2.00 × 10⁻⁸.",
+        "solution": "mu_eo = 10.00 × 10⁻⁸ m^2/(V*s); mu_app = 8.00 × 10⁻⁸; t_m = 206.25 s; N = 981.8 thousand plates.",
+        "lesson_ids": [
+          "analytical-chemistry-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-10:ce-micro-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about capillary electrophoresis and microfluidic dispersion.",
+      "options": [
+        "Flat plug-like EOF flow eliminates radial parabolic velocity dispersion under isothermal conditions.",
+        "Because radial temperature rise scales with r_c^2, shrinking capillary inner radius mitigates Joule heating.",
+        "In pressure-driven Taylor-Aris dispersion, hydrodynamic plate height scales proportionally with channel radius squared (R_c^2).",
+        "Neutral analytes in CE at pH 8 fail to migrate toward the cathode because EOF only carries charged ions."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analytical-chemistry-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how neutral solutes travel under bulk electroosmotic flow.",
+        "solution": "EOF is bulk plug flow (carrying neutrals at v_eo); Joule delta_T scales as r_c^2; Taylor plate height scales as u_bar * R_c^2 / (24 D).",
+        "lesson_ids": [
+          "analytical-chemistry-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-10:ce-elution-order",
+      "type": "single_choice",
+      "prompt": "In normal-polarity CE (anode at inlet, cathode at detector) at pH 8.0 where bulk EOF exceeds all anionic mobilities, in what order do small cations, neutral markers, and small anions reach the detector?",
+      "options": [
+        "Cations first (mu_eo + |mu_ep|), neutrals second (mu_eo), and anions last (mu_eo - |mu_ep|).",
+        "Anions first, neutrals second, and cations last.",
+        "Neutrals first, then cations and anions co-eluting together.",
+        "Only cations reach the detector; anions migrate backward out the inlet."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Add signed mu_ep to positive mu_eo.",
+        "solution": "Cations add to EOF (+), neutrals ride purely at EOF (0), and anions oppose EOF (-) while still being swept toward the cathode.",
+        "lesson_ids": [
+          "analytical-chemistry-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-10:taylor-radius-scaling",
+      "type": "single_choice",
+      "prompt": "Halving the radius R_c of a pressure-driven microfluidic channel at constant average velocity u_bar and diffusivity D reduces the Taylor dispersion enhancement term Pe^2 / 48 by what factor?",
+      "options": [
+        "4x, because Pe = u_bar * R_c / D scales linearly with R_c so Pe^2 scales as R_c^2.",
+        "2x, because Pe enters linearly.",
+        "8x, because channel volume scales as R_c^3.",
+        "16x, because Poiseuille pressure drop scales as R_c^-4."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect the power of R_c in Pe^2 / 48.",
+        "solution": "(R_c / 2)^2 = R_c^2 / 4, cutting the Taylor dispersion term fourfold.",
+        "lesson_ids": [
+          "analytical-chemistry-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-11:randles-sevcik-ip",
+      "type": "numeric",
+      "prompt": "A reversible 1-electron synthetic redox couple (n = 1, C* = 1.50 mM = 1.50 × 10⁻⁶ mol/cm^3, D = 9.00 × 10⁻⁶ cm^2/s) is scanned on a planar electrode of area A = 0.0400 cm^2 at nu = 0.160 V/s at 298.15 K. Using Randles-Sevcik i_p = (2.686 × 10⁵) n^(3/2) A D^(1/2) C* nu^(1/2), calculate i_p in μA. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 19.339199999999998,
+        "unit": "μA",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "Convert C* to mol/cm^3 (1.50 × 10⁻⁶) and multiply by 10^6 to convert A to μA.",
+        "solution": "D^(1/2) = 3.00 × 10⁻³, nu^(1/2) = 0.400; i_p = (2.686 × 10⁵) * 0.0400 * (3.00 × 10⁻³) * (1.50 × 10⁻⁶) * 0.400 = 19.34 μA.",
+        "lesson_ids": [
+          "analytical-chemistry-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a cyclic voltammetry variant with the same couple (n = 1, C* = 1.50 mM, D = 9.00 × 10⁻⁶ cm^2/s, A = 0.0400 cm^2), scan rate is quadrupled to nu = 0.640 V/s. Calculate peak current i_p in μA. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 38.678399999999996,
+              "unit": "μA",
+              "tolerance": 0.3,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "current": 1
+              }
+            },
+            "feedback": {
+              "hint": "Diffusion-controlled i_p scales with sqrt(nu); quadrupling nu doubles i_p.",
+              "solution": "sqrt(0.640 / 0.160) = 2.0, so i_p = 38.68 μA."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-11:nicolsky-bias",
+      "type": "numeric",
+      "prompt": "A synthetic K+-selective electrode (z_A = +1) has selectivity coefficient K_K,Na^pot = 5.00 × 10⁻³. In a solution containing a_K+ = 2.00 × 10⁻⁴ and interfering Na+ (z_B = +1) at a_Na+ = 1.00 × 10⁻², calculate the percentage positive bias 100 * (K_K,Na^pot * a_Na+ / a_K+) in apparent potassium activity. Enter the bare number only (in %).",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 25.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 100 * (K_pot * a_B / a_A).",
+        "solution": "Interference term = 5.00 × 10⁻⁵ vs a_K = 2.00 × 10⁻⁴ -> +25.0% apparent bias.",
+        "lesson_ids": [
+          "analytical-chemistry-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-11:cottrell-cv-di",
+      "type": "data_interpretation",
+      "prompt": "Using the same synthetic couple from Lesson 11 (n = 1, C* = 1.50 × 10⁻⁶ mol/cm^3, D = 9.00 × 10⁻⁶ cm^2/s, A = 0.0400 cm^2, F = 96485.3 C/mol), analyze both Cottrell chronoamperometry and CV diagnostics (enter bare numbers).",
+      "points": 4,
+      "objective_ids": [
+        "analytical-chemistry-11-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "i_cott",
+          "type": "numeric",
+          "prompt": "Cottrell diffusion current i(t) at t = 1.00 s in μA.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "de_p",
+          "type": "numeric",
+          "prompt": "Ideal reversible CV peak-to-peak separation Delta_E_p = 59.16 / n in mV at 298.15 K.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "i_cott_4s",
+          "type": "numeric",
+          "prompt": "Cottrell diffusion current i(t) at t = 4.00 s in μA.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ads_diag",
+          "type": "single_choice",
+          "prompt": "If plotting log(i_p) vs. log(nu) yields a slope of 1.00 instead of 0.50, what does that indicate?",
+          "options": [
+            "The redox response arises from a surface-adsorbed species rather than semi-infinite solution diffusion.",
+            "The couple is controlled purely by semi-infinite planar diffusion.",
+            "Supporting electrolyte concentration is too high."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "i_cott",
+            "type": "numeric",
+            "answer": 9.798480220586459,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "de_p",
+            "type": "numeric",
+            "answer": 59.16,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "i_cott_4s",
+            "type": "numeric",
+            "answer": 4.8992401102932295,
+            "unit": "",
+            "tolerance": 0.15,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ads_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply i(t) = n F A D^(1/2) C* / sqrt(pi t) and convert amperes to μA.",
+        "solution": "At 1.00 s, i = 9.796 μA; at 4.00 s, i halves to 4.898 μA; reversible n=1 Delta_E_p = 59.16 mV.",
+        "lesson_ids": [
+          "analytical-chemistry-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-11:electro-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid statement regarding potentiometry, Cottrell steps, and cyclic voltammetry.",
+      "options": [
+        "Adding a Total Ionic Strength Adjustment Buffer (TISAB) locks activity coefficients gamma_i nearly constant across standards and samples.",
+        "In a planar Cottrell step under pure diffusion control, the product i(t) * sqrt(t) remains constant over the diffusion window.",
+        "Uncompensated solution resistance R_u widens observed Delta_E_p as scan rate (and peak current) increases, mimicking slow electron-transfer kinetics.",
+        "For a reversible 2-electron couple at 298.15 K, ideal CV peak separation Delta_E_p is 118.3 mV."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analytical-chemistry-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how 59.16 mV / n scales when n = 2.",
+        "solution": "TISAB fixes ionic strength; Cottrell i*sqrt(t) is constant; iR_u widens Delta_E_p. For n = 2, Delta_E_p = 59.16/2 = 29.6 mV (not 118.3 mV).",
+        "lesson_ids": [
+          "analytical-chemistry-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-11:ise-valence-exponent",
+      "type": "single_choice",
+      "prompt": "In the Nicolsky-Eisenman equation for primary divalent ion Ca^2+ (z_A = +2) interfered by monovalent ion Na+ (z_B = +1), what exponent acts on a_Na+ inside the logarithm?",
+      "options": [
+        "2 (= z_A / z_B), meaning doubling Na+ activity quadruples its interference contribution.",
+        "0.5 (= z_B / z_A).",
+        "1, regardless of ionic charges.",
+        "-2, suppressing interference at higher Na+."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the power z_A / z_B on interfering activity a_B.",
+        "solution": "With z_A = 2 and z_B = 1, a_B^(z_A/z_B) = a_Na+^2.",
+        "lesson_ids": [
+          "analytical-chemistry-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-11:cottrell-short-long",
+      "type": "single_choice",
+      "prompt": "On an experimental Cottrell i(t)*t^(1/2) vs. t plot, what causes deviations at very short times (microseconds-milliseconds) versus very long times (tens of seconds)?",
+      "options": [
+        "Short times include double-layer capacitive charging spikes; long times suffer natural convection or radial edge diffusion.",
+        "Short times suffer convection; long times suffer nuclear decay.",
+        "Short times measure bulk activity; long times convert planar electrodes into reference electrodes.",
+        "Both short and long times obey i(t) * t^(1/2) = 0 identically."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider RC double-layer charging immediately after a potential step vs. thermal convection over long waits.",
+        "solution": "Capacitive charging decays rapidly as exp(-t/R_u C_dl) at short times, while density-driven convection perturbs planar diffusion layers at long times.",
+        "lesson_ids": [
+          "analytical-chemistry-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-12:gy-mass-scaling",
+      "type": "numeric",
+      "prompt": "Under Gy's fundamental sampling scaling (sigma_FSE^2 proportional to d^3 / m_s), a synthetic granular lot with top particle size d_1 = 3.00 mm requires m_s1 = 540 g for 1.0% relative sampling error. If the lot is milled to d_2 = 1.00 mm, calculate the required sample mass m_s2 in grams (g) for the same 1.0% error. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 20.0,
+        "unit": "g",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1
+        }
+      },
+      "feedback": {
+        "hint": "Scale m_s by (d_2 / d_1)^3.",
+        "solution": "Cutting particle diameter by 3x reduces required sample mass by 3^3 = 27x: 540 / 27 = 20.0 g.",
+        "lesson_ids": [
+          "analytical-chemistry-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a particulate sampling variant, d_1 = 2.00 mm requires m_s1 = 320 g for 1.0% FSE. Milling particles to d_2 = 0.500 mm, calculate required mass m_s2 in grams (g). Enter the value and unit.",
+            "solution_spec": {
+              "answer": 5.0,
+              "unit": "g",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "mass": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute 320 * (0.500 / 2.00)^3.",
+              "solution": "Reducing diameter 4x cuts required mass by 64x: 320 / 64 = 5.00 g."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-12:spike-recovery",
+      "type": "numeric",
+      "prompt": "A synthetic matrix extract measures C_unspiked = 8.40 μM before spiking and C_spiked = 17.50 μM after a volume-corrected spike of Delta_C = 10.00 μM. Calculate the percent spike recovery %R = 100 * (C_spiked - C_unspiked) / Delta_C. Enter the bare number only (in %).",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 91.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 100 * (17.50 - 8.40) / 10.00.",
+        "solution": "%R = 100 * 9.10 / 10.00 = 91.0%.",
+        "lesson_ids": [
+          "analytical-chemistry-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-12:sampling-variance-di",
+      "type": "data_interpretation",
+      "prompt": "A synthetic bulk lot has field sampling standard deviation sigma_s = 8.00% and analytical method repeatability sigma_a = 2.00%. Separately, a Shewhart QC control chart has baseline mean mu_0 = 50.00 μM and within-run standard deviation sigma_0 = 1.20 μM. Evaluate as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "analytical-chemistry-12-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "se_1x8",
+          "type": "numeric",
+          "prompt": "Relative standard error of the mean (%) when collecting n_s = 1 field sample and running n_a = 8 analytical injections.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "se_4x2",
+          "type": "numeric",
+          "prompt": "Relative standard error of the mean (%) when collecting n_s = 4 independent field samples and running n_a = 2 injections per sample.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ucl_3s",
+          "type": "numeric",
+          "prompt": "Upper Shewhart action limit (mu_0 + 3 * sigma_0) in μM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tost_logic",
+          "type": "single_choice",
+          "prompt": "In a synthetic method-transfer check against pre-specified equivalence bounds +/- 2.0%, why does a non-significant paired t-test (p = 0.25) with n = 3 samples NOT prove equivalence?",
+          "options": [
+            "An underpowered t-test fails to reject zero difference when noise is wide; equivalence requires showing the difference confidence interval falls strictly inside [-2.0%, +2.0%] (TOST).",
+            "Paired t-tests automatically assume the two methods have identical calibration slopes.",
+            "A p-value of 0.25 proves the bias is exactly 0.25%."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "se_1x8",
+            "type": "numeric",
+            "answer": 8.031189202104505,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "se_4x2",
+            "type": "numeric",
+            "answer": 4.06201920231798,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ucl_3s",
+            "type": "numeric",
+            "answer": 53.6,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tost_logic",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply sqrt(sigma_s^2 / n_s + sigma_a^2 / (n_s * n_a)) and mu_0 + 3*sigma_0.",
+        "solution": "n_s=1, n_a=8 gives 8.031%; n_s=4, n_a=2 gives 4.062%; UCL = 53.60 μM.",
+        "lesson_ids": [
+          "analytical-chemistry-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-12:qaqc-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about sampling statistics, spike recovery, and control charts.",
+      "options": [
+        "Pseudo-replicating 10 injections from 1 field sample leaves field sampling variance sigma_s^2 completely unreduced.",
+        "Because Gy's fundamental sampling error scales with d^3, reducing particle size via grinding sharply lowers required sample mass.",
+        "Seven consecutive QC points falling on one side of the centerline mu_0 signal systematic drift even if none crosses +/- 3 sigma_0.",
+        "A 100% post-extraction spike recovery proves that endogenous matrix-bound analyte was extracted with 100% efficiency."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analytical-chemistry-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall what a soluble spike tests versus tightly bound native analyte.",
+        "solution": "Replicating 1 vial leaves sigma_s^2 intact; Gy scales as d^3; run rules catch drift early. Spiked free analyte can recover 100% even when native analyte remains unextracted.",
+        "lesson_ids": [
+          "analytical-chemistry-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-12:qaqc-structured",
+      "type": "structured",
+      "prompt": "A synthetic QC chart shows eight consecutive points drifting from +0.8 sigma_0 to +2.4 sigma_0 while spike recovery drops from 99% to 74%. Identify the statistical signal and analytical limitation.",
+      "points": 2,
+      "objective_ids": [
+        "analytical-chemistry-12-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "chart_rule",
+          "type": "single_choice",
+          "prompt": "Which Shewhart diagnosis best matches eight consecutive drifting points reaching +2.4 sigma_0?",
+          "options": [
+            "Warning limit (+2 sigma_0) breach plus a systematic positive run trend, requiring drift investigation before +3 sigma_0 failure.",
+            "Normal random Gaussian scatter because no point exceeded +3 sigma_0.",
+            "Proof of zero analytical bias."
+          ],
+          "points": 1
+        },
+        {
+          "id": "rec_cause",
+          "type": "single_choice",
+          "prompt": "Which physical error cannot be diagnosed by an unextracted solvent standard alone?",
+          "options": [
+            "Matrix-induced suppression or extraction loss revealed by the 74% matrix spike recovery.",
+            "A change in Avogadro's constant.",
+            "Exact stoichiometry of pure water."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "chart_rule",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "rec_cause",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "chart_rule",
+            "criterion": "Identifies warning-limit and run-rule drift before action limit failure.",
+            "points": 1,
+            "evidence": [
+              "+2 sigma warning",
+              "run trend"
+            ]
+          },
+          {
+            "id": "rec_cause",
+            "criterion": "Connects low matrix spike recovery (74%) to matrix/extraction loss missed by neat standards.",
+            "points": 1,
+            "evidence": [
+              "matrix suppression",
+              "74% recovery"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate both the Shewhart warning/run rules and the 74% matrix spike recovery.",
+        "solution": "Consecutive one-sided points crossing +2 sigma_0 show systematic drift; 74% recovery exposes matrix loss invisible to neat standards.",
+        "lesson_ids": [
+          "analytical-chemistry-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-12:ingamells-cost",
+      "type": "single_choice",
+      "prompt": "If sampling relative standard deviation R_samp = 4.0% at sample mass m_s = 10.0 g, what sample mass is required to lower R_samp to 1.0% according to Ingamells' relation m_s * R_samp^2 = K_s?",
+      "options": [
+        "160 g, because lowering R_samp by 4x requires 4^2 = 16x more sample mass.",
+        "40.0 g, because sample mass scales inversely with R_samp.",
+        "20.0 g, because 10.0 * 2 = 20.0.",
+        "640 g, because sample mass scales with 4^3."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve m_2 = m_1 * (R_1 / R_2)^2.",
+        "solution": "m_s * R_samp^2 = constant -> 10.0 * 16 = m_2 * 1 -> m_2 = 160 g.",
+        "lesson_ids": [
+          "analytical-chemistry-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-13:ac02-lod",
+      "type": "numeric",
+      "prompt": "Using record AC02 in labs/calibration-chromatography-qc.csv, compute the signal-based limit of detection LOD = 3 * blank_sd_signal / calib_slope_sig_per_um in μM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.24000000000000005,
+        "unit": "μM",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Read blank_sd_signal = 0.40 and calib_slope_sig_per_um = 5.00 from row AC02.",
+        "solution": "LOD = 3 * 0.40 / 5.00 = 0.240 μM.",
+        "lesson_ids": [
+          "analytical-chemistry-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Using record AC06 in labs/calibration-chromatography-qc.csv, calculate LOD = 3 * blank_sd_signal / calib_slope_sig_per_um in μM. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.24999999999999997,
+              "unit": "μM",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "amount": 1,
+                "length": -3
+              }
+            },
+            "feedback": {
+              "hint": "Read blank_sd_signal = 0.30 and calib_slope = 3.60 from row AC06.",
+              "solution": "LOD = 3 * 0.30 / 3.60 = 0.250 μM."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-13:ac06-csa",
+      "type": "numeric",
+      "prompt": "Using record AC06 in labs/calibration-chromatography-qc.csv, calculate the constant-volume standard-addition analyte concentration C_SA = (unspiked_signal / (spiked_signal - unspiked_signal)) * spike_conc_um in μM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 6.0,
+        "unit": "μM",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Read unspiked_signal = 22.032, spiked_signal = 44.064, spike_conc_um = 6.00 from AC06.",
+        "solution": "C_SA = (22.032 / (44.064 - 22.032)) * 6.00 = 1.000 * 6.00 = 6.00 μM.",
+        "lesson_ids": [
+          "analytical-chemistry-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-13:lab-reconcile-di",
+      "type": "data_interpretation",
+      "prompt": "Reconcile records AC04 and AC05 in labs/calibration-chromatography-qc.csv (enter bare numbers in the requested units).",
+      "points": 5,
+      "objective_ids": [
+        "analytical-chemistry-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "ac04_csa",
+          "type": "numeric",
+          "prompt": "AC04 standard-addition concentration C_SA in μM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ac04_mr",
+          "type": "numeric",
+          "prompt": "AC04 matrix sensitivity ratio m_SA / calib_slope (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ac05_h",
+          "type": "numeric",
+          "prompt": "AC05 van Deemter plate height H in μm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ac05_rs",
+          "type": "numeric",
+          "prompt": "AC05 Purnell chromatographic resolution R_s (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ac04_diag",
+          "type": "single_choice",
+          "prompt": "Why does AC04 carry evidence_status = matrix-suppression-drift?",
+          "options": [
+            "AC04 shows 40% matrix suppression (m_SA = 2.40 vs m = 4.00), causing external calibration (3.60 μM) to underestimate true concentration (6.00 μM).",
+            "AC04 has a missing spiked_signal channel.",
+            "AC04 has zero chromatographic resolution."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ac04_csa",
+            "type": "numeric",
+            "answer": 6.000000000000002,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ac04_mr",
+            "type": "numeric",
+            "answer": 0.5999999999999999,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ac05_h",
+            "type": "numeric",
+            "answer": 6.3,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ac05_rs",
+            "type": "numeric",
+            "answer": 2.6913374993388146,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ac04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "For AC04: m_SA = (26.40 - 14.40)/5.00 = 2.40. For AC05: H = 1.80 + 2000/1000 + 2.50*1.00 = 6.30 μm.",
+        "solution": "AC04: C_SA = 6.00 μM, m_SA/m = 0.600; AC05: H = 6.30 μm, N = 23809.5, R_s = 2.695.",
+        "lesson_ids": [
+          "analytical-chemistry-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-13:lab-bounds-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid reconciliation conclusion from labs/calibration-chromatography-qc.csv.",
+      "options": [
+        "Record AC02 (u = 2.00 mm/s) and AC03 (u = 0.40 mm/s) produce identical plate height H = 9.20 μm from opposite sides of u_opt = 0.8944 mm/s.",
+        "In AC05, leaving spiked_signal blank preserves an unrecorded spike channel rather than falsely imputing 0 signal.",
+        "Rows AC01 through AC06 represent six independent replicate injections of one identical vial and should be averaged into one RSD.",
+        "Comparing m_SA against neat calib_slope detects multiplicative matrix suppression even when unspiked signal appears well above LOQ."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analytical-chemistry-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the data-status boundary warning on pooling scenario rows AC01..AC06.",
+        "solution": "AC02 and AC03 both give H = 9.20 μm; AC05 blank means unknown; m_SA/m detects suppression. AC01..AC06 are distinct scenarios, never replicates.",
+        "lesson_ids": [
+          "analytical-chemistry-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-13:ac05-missing-rule",
+      "type": "single_choice",
+      "prompt": "In labs/calibration-chromatography-qc.csv, record AC05 has an empty spiked_signal cell (`spike-channel-unrecorded`). What is the mathematically sound handling rule?",
+      "options": [
+        "Report standard-addition C_SA as unrecorded/undetermined while still computing valid chromatographic H, N, and R_s from the populated column columns.",
+        "Substitute spiked_signal = 0 so standard addition yields a negative slope.",
+        "Copy AC04's spiked_signal into AC05.",
+        "Delete the entire row AC05 including its valid chromatographic parameters."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Never impute zero for a blank unrecorded measurement channel.",
+        "solution": "Preserving missingness avoids corrupting C_SA while retaining valid chromatographic calculations.",
+        "lesson_ids": [
+          "analytical-chemistry-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-13:ac02-vs-ac03-regime",
+      "type": "single_choice",
+      "prompt": "Comparing AC02 (u = 2.00 mm/s) and AC03 (u = 0.40 mm/s) in labs/calibration-chromatography-qc.csv, which van Deemter term dominates plate height H = 9.20 μm in each row?",
+      "options": [
+        "Resistance to mass transfer (Cu = 6.00 μm) dominates AC02, whereas longitudinal axial diffusion (B/u = 6.00 μm) dominates AC03.",
+        "Eddy diffusion A = 9.20 μm dominates both rows.",
+        "Axial diffusion dominates AC02 and mass transfer dominates AC03.",
+        "Both rows sit exactly at u_opt = 0.8944 mm/s."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate B/u and Cu separately at u = 2.00 and u = 0.40 mm/s.",
+        "solution": "At u = 2.00, B/u = 1.20 and Cu = 6.00; at u = 0.40, B/u = 6.00 and Cu = 1.20.",
+        "lesson_ids": [
+          "analytical-chemistry-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-project-guide:rehearsal-lod",
+      "type": "numeric",
+      "prompt": "Using rehearsal candidate R_ALPHA in assignments/method-validation-rehearsal.csv, calculate LOD = 3 * blank_sd_signal / calib_slope_sig_per_um in μM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.30000000000000004,
+        "unit": "μM",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Read blank_sd_signal = 0.40 and calib_slope = 4.00 for R_ALPHA.",
+        "solution": "LOD = 3 * 0.40 / 4.00 = 0.300 μM (<= 0.50 μM pass threshold).",
+        "lesson_ids": [
+          "analytical-chemistry-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-project-guide:rehearsal-urel",
+      "type": "numeric",
+      "prompt": "Using rehearsal candidate R_ALPHA in assignments/method-validation-rehearsal.csv, calculate combined relative standard uncertainty u_rel = sqrt(u_cal_pct^2 + u_vol_pct^2 + u_rep_pct^2) in percent (%). Enter the bare number only (in %).",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.1656407827707715,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Combine 1.50%, 1.00%, and 1.20% in quadrature.",
+        "solution": "u_rel = sqrt(2.25 + 1.00 + 1.44) = sqrt(4.69) = 2.166% (<= 3.50% pass threshold).",
+        "lesson_ids": [
+          "analytical-chemistry-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Evaluate both rehearsal candidates R_ALPHA and R_BETA in assignments/method-validation-rehearsal.csv against the 5 screening criteria (enter bare numbers).",
+      "points": 5,
+      "objective_ids": [
+        "analytical-chemistry-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "alpha_rs",
+          "type": "numeric",
+          "prompt": "R_ALPHA Purnell resolution R_s (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "beta_lod",
+          "type": "numeric",
+          "prompt": "Rehearsal candidate R_BETA LOD in μM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "beta_mr",
+          "type": "numeric",
+          "prompt": "R_BETA matrix sensitivity ratio sa_slope / calib_slope (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "beta_rs",
+          "type": "numeric",
+          "prompt": "R_BETA Purnell resolution R_s (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate satisfies all five screening thresholds (LOD <= 0.50, MR in [0.85, 1.15], N >= 12000, R_s >= 1.50, u_rel <= 3.50%)?",
+          "options": [
+            "Only R_ALPHA passes all five criteria; R_BETA fails all five.",
+            "Both R_ALPHA and R_BETA pass all five criteria.",
+            "Only R_BETA passes all five criteria."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "alpha_rs",
+            "type": "numeric",
+            "answer": 2.860185924700613,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "beta_lod",
+            "type": "numeric",
+            "answer": 0.8999999999999999,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "beta_mr",
+            "type": "numeric",
+            "answer": 0.7,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "beta_rs",
+            "type": "numeric",
+            "answer": 0.7125124740254913,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute H, N, and Purnell R_s for R_ALPHA (H = 7.40 μm, N = 20270.3) and R_BETA (H = 14.20 μm, N = 7042.3).",
+        "solution": "R_ALPHA: R_s = 2.860 (passes all 5). R_BETA: LOD = 0.900 μM, MR = 0.700, N = 7042.3, R_s = 0.713, u_rel = 4.387% (fails all 5).",
+        "lesson_ids": [
+          "analytical-chemistry-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every simplifying assumption embedded in the five algebraic screening inequalities of the project guide.",
+      "options": [
+        "Signal-based LOD assumes homoscedastic, independent Gaussian blank fluctuations.",
+        "Standard-addition matrix ratio MR assumes zero additive background interferents.",
+        "Purnell resolution assumes symmetric Gaussian peaks of comparable width.",
+        "van Deemter plate height H = A + B/(1000 u) + C_ms u assumes zero longitudinal diffusion (B = 0) across all flow velocities."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analytical-chemistry-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check which stated assumptions actually underlie the simplified LOD, MR, and Purnell equations versus an invented simplification of van Deemter.",
+        "solution": "Options 1–3 state genuine idealizations embedded in the LOD, standard-addition MR, and Purnell equations; the van Deemter equation explicitly retains the longitudinal-diffusion B/(1000 u) term rather than setting B = 0.",
+        "lesson_ids": [
+          "analytical-chemistry-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-project-guide:rehearsal-beta-n",
+      "type": "single_choice",
+      "prompt": "In assignments/method-validation-rehearsal.csv, what is R_BETA's plate height H and plate count N?",
+      "options": [
+        "H = 14.20 μm and N = 7042 plates (failing N >= 12000).",
+        "H = 7.40 μm and N = 20270 plates.",
+        "H = 10.00 μm and N = 15000 plates.",
+        "H = 4.00 μm and N = 25000 plates."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate H = 4.00 + 3600/(1.20*1000) + 6.00*1.20 = 4.00 + 3.00 + 7.20.",
+        "solution": "H = 14.20 μm on L = 100 mm (100000 μm) gives N = 7042.3 plates.",
+        "lesson_ids": [
+          "analytical-chemistry-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-project-guide:rehearsal-scope-boundary",
+      "type": "single_choice",
+      "prompt": "If a synthetic method candidate in method-validation-candidates.csv satisfies all five algebraic screening thresholds, what does that establish?",
+      "options": [
+        "Algebraic feasibility within the synthetic model only—not FDA/EMA/ICH regulatory method validation, clinical suitability, or GMP release.",
+        "Automatic regulatory approval for pharmaceutical batch release.",
+        "Verified laboratory performance without experimental controls.",
+        "Clinical diagnostic cutoff certification."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish synthetic model screening from regulatory or clinical validation.",
+        "solution": "Algebraic screening tests synthetic inequalities only and conveys zero regulatory, clinical, or operational validation.",
+        "lesson_ids": [
+          "analytical-chemistry-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-14:stage-budget-conc",
+      "type": "numeric",
+      "prompt": "In a multi-stage synthetic assay C_sample = (S_net / (m * R_ext)) * D_net, measured net signal is S_net = 36.0 sig, slope m = 4.50 sig/μM, extraction recovery R_ext = 0.800, and dilution factor D_net = 4.00. Calculate C_sample in μM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 40.0,
+        "unit": "μM",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Divide S_net by (m * R_ext) and multiply by D_net.",
+        "solution": "C_sample = (36.0 / 3.60) * 4.00 = 40.0 μM.",
+        "lesson_ids": [
+          "analytical-chemistry-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a multi-stage variant, S_net = 28.8 sig, m = 4.00 sig/μM, R_ext = 0.900, and D_net = 5.00. Calculate C_sample in μM. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 40.0,
+              "unit": "μM",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "amount": 1,
+                "length": -3
+              }
+            },
+            "feedback": {
+              "hint": "Compute (S_net / (m * R_ext)) * D_net.",
+              "solution": "C_sample = (28.8 / 3.60) * 5.00 = 40.0 μM."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-14:dominant-variance-share",
+      "type": "numeric",
+      "prompt": "An error budget has independent stage RSDs: sampling 5.00%, extraction 3.00%, signal 2.00%, and calibration 1.00%. What percentage (%) of total combined variance does sampling alone account for? Enter the bare number only (in %).",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 64.1025641025641,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 100 * 5.00^2 / (5.00^2 + 3.00^2 + 2.00^2 + 1.00^2).",
+        "solution": "Total variance sum = 25 + 9 + 4 + 1 = 39; sampling share = 25 / 39 = 64.10%.",
+        "lesson_ids": [
+          "analytical-chemistry-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-14:coupled-budget-di",
+      "type": "data_interpretation",
+      "prompt": "Compare intervention levers on the 4-stage uncertainty budget (sampling 5.00%, extraction 3.00%, signal 2.00%, calibration 1.00%). Enter bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "analytical-chemistry-14-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "u_base",
+          "type": "numeric",
+          "prompt": "Baseline combined relative standard uncertainty (%) across all 4 stages.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "u_ns4",
+          "type": "numeric",
+          "prompt": "New combined RSD (%) after taking n_s = 4 independent field samples (cutting sampling variance by 4x).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "u_zero_sig",
+          "type": "numeric",
+          "prompt": "New combined RSD (%) if instrumental signal noise is reduced all the way to 0.00% while leaving sampling at n_s = 1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bottleneck",
+          "type": "single_choice",
+          "prompt": "Which improvement strategy yields the largest reduction in total uncertainty?",
+          "options": [
+            "Increasing independent field samples to n_s = 4 (targeting the 64.1% dominant variance bottleneck).",
+            "Eliminating instrumental signal noise completely at n_s = 1.",
+            "Increasing replicate injections from 1 to 10 on the single field sample."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "u_base",
+            "type": "numeric",
+            "answer": 6.244997998398398,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "u_ns4",
+            "type": "numeric",
+            "answer": 4.5,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "u_zero_sig",
+            "type": "numeric",
+            "answer": 5.916079783099616,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bottleneck",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare sqrt(25+9+4+1) = 6.245%, sqrt(6.25+9+4+1) = 4.500%, and sqrt(25+9+1) = 5.916%.",
+        "solution": "Cutting sampling variance 4x drops total RSD from 6.245% to 4.500%, beating total elimination of signal noise (5.916%).",
+        "lesson_ids": [
+          "analytical-chemistry-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-14:instrument-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about coupled instrument selection and multi-analyte error budgeting.",
+      "options": [
+        "ICP-OES tolerates higher total dissolved solids than ICP-MS while sacrificing ICP-MS's lowest sub-ppb detection limits.",
+        "qNMR achieves primary stoichiometric ratio quantification without authentic analyte standards, though at much higher LOQ than LC-MS/MS.",
+        "When two UV-Vis chromophores have nearly collinear spectra (high condition number kappa(K)), measurement noise amplifies into negatively correlated concentration errors.",
+        "Running duplicate LC-MS/MS injections always reduces field sampling variance sigma_s^2 by a factor of 2."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analytical-chemistry-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check physical tolerance/LOQ trade-offs and condition-number error amplification.",
+        "solution": "ICP-OES vs ICP-MS TDS/LOQ trade-off, qNMR primary ratio vs LOQ, and high kappa(K) noise amplification all hold. Replicate injections never reduce sigma_s^2.",
+        "lesson_ids": [
+          "analytical-chemistry-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-14:condition-number",
+      "type": "single_choice",
+      "prompt": "Why does adding chromatographic separation (R_s >= 1.50) before UV detection dramatically stabilize multi-analyte quantification?",
+      "options": [
+        "Temporal separation decouples overlapping spectra so each analyte is measured independently, collapsing the calibration matrix condition number toward 1.",
+        "Chromatography eliminates Beer-Lambert stray light inside the flow cell.",
+        "Chromatographic columns double molar absorptivity epsilon.",
+        "Separation converts concentration-sensitive detection into mass-spectrometric exact mass."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Connect peak resolution to matrix conditioning of A = K c.",
+        "solution": "Resolving peaks in time eliminates spectral cross-talk, turning ill-conditioned K inversion into independent 1-component calibrations.",
+        "lesson_ids": [
+          "analytical-chemistry-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-14:isotope-is-covariance",
+      "type": "single_choice",
+      "prompt": "Why does spiking an isotope-labeled internal standard before sample extraction improve total multi-stage uncertainty beyond instrumental drift alone?",
+      "options": [
+        "Positive covariance between analyte and isotope-labeled IS across both extraction recovery and ESI ionization causes correlated multiplicative errors to cancel in their ratio.",
+        "Isotope labeling eliminates all particulate sampling variance in heterogeneous solids.",
+        "Deuterated standards increase chromatographic plate count N by 10x.",
+        "Isotope-labeled standards reduce procedural blank noise to zero."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Trace which stages share the common multiplicative loss factor R_ext * phi_ESI.",
+        "solution": "Adding an isotope-labeled IS prior to extraction tracks both extraction yield and ESI matrix suppression simultaneously.",
+        "lesson_ids": [
+          "analytical-chemistry-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-15:case-suppression-conc",
+      "type": "numeric",
+      "prompt": "In Case Analysis 14, an unknown sample reads S_0 = 25.0 sig against neat slope m_neat = 5.00 sig/μM. A constant-volume standard addition of Delta_C = 5.00 μM produces S_1 = 40.0 sig. Calculate the matrix-corrected concentration C_SA in μM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 8.333333333333334,
+        "unit": "μM",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Compute m_SA = (40.0 - 25.0)/5.00 = 3.00 sig/μM, then C_SA = S_0 / m_SA.",
+        "solution": "C_SA = 25.0 / 3.00 = 8.333 μM (vs naive external 5.00 μM, a 40% bias).",
+        "lesson_ids": [
+          "analytical-chemistry-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a case-analysis variant, S_0 = 30.0 sig, Delta_C = 4.00 μM yields S_1 = 42.0 sig, while neat slope is m_neat = 5.00 sig/μM. Calculate matrix-corrected C_SA in μM. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 10.0,
+              "unit": "μM",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "amount": 1,
+                "length": -3
+              }
+            },
+            "feedback": {
+              "hint": "Compute m_SA = (42.0 - 30.0)/4.00 = 3.00 sig/μM and divide S_0 by m_SA.",
+              "solution": "C_SA = 30.0 / 3.00 = 10.00 μM."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-15:case-additive-bias",
+      "type": "numeric",
+      "prompt": "Suppose a co-eluting interferent contributes an unmodeled additive signal S_int = 6.00 sig beneath an analyte peak whose total unspiked signal is S_0 = 24.0 sig and true matrix slope is m_SA = 4.00 sig/μM. Calculate the true interference-corrected analyte concentration in μM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4.5,
+        "unit": "μM",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Subtract S_int from S_0 before dividing by m_SA.",
+        "solution": "C_true = (24.0 - 6.00) / 4.00 = 4.50 μM (whereas uncorrected standard addition would overreport 6.00 μM).",
+        "lesson_ids": [
+          "analytical-chemistry-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-15:identifiability-di",
+      "type": "data_interpretation",
+      "prompt": "Two synthetic laboratories measure S_0 = 20.0 sig with neat calibration slope m_neat = 5.00 sig/μM. Lab A finds standard-addition slope m_SA = 2.50 sig/μM (zero additive blank). Lab B finds m_SA = 5.00 sig/μM, while PDA peak-purity reveals an unresolved co-eluting interferent contributing S_int = 5.00 sig. Evaluate as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "analytical-chemistry-15-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "c_lab_a",
+          "type": "numeric",
+          "prompt": "True concentration in Lab A (μM).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "c_lab_b",
+          "type": "numeric",
+          "prompt": "True concentration in Lab B (μM).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ratio_ab",
+          "type": "numeric",
+          "prompt": "Concentration ratio C_Lab_A / C_Lab_B (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "degen_rule",
+          "type": "single_choice",
+          "prompt": "Why could neither Lab A nor Lab B diagnose the true concentration from S_0 = 20.0 sig and external R^2 = 0.9999 alone?",
+          "options": [
+            "A single scalar signal leaves multiplicative matrix suppression, additive co-elution, and true concentration change confounded without orthogonal controls.",
+            "External R^2 = 0.9999 guarantees zero matrix suppression.",
+            "Replicate injections resolve co-eluting chromatographic peaks automatically."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "c_lab_a",
+            "type": "numeric",
+            "answer": 8.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "c_lab_b",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ratio_ab",
+            "type": "numeric",
+            "answer": 2.6666666666666665,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "degen_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Lab A: 20.0 / 2.50 = 8.00 μM. Lab B: (20.0 - 5.0) / 5.00 = 3.00 μM.",
+        "solution": "Identical S_0 = 20.0 sig hides a 2.67x factor between Lab A (8.00 μM) and Lab B (3.00 μM).",
+        "lesson_ids": [
+          "analytical-chemistry-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-15:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every orthogonal control that breaks an analytical degeneracy.",
+      "options": [
+        "Checking Beer-Lambert slope after 2x dilution or halving path length b distinguishes stray-light saturation from true linear absorbance.",
+        "Measuring excited-state lifetime tau alongside steady-state intensity I distinguishes dynamic collisional quenching from static complexation.",
+        "Comparing MS/MS quantifier-to-qualifier ion ratios across sample and neat standard flags unresolved co-eluting interferences.",
+        "Increasing the number of decimal digits reported on a single unspiked reading eliminates multiplicative matrix bias."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "analytical-chemistry-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Evaluate which physical checks probe an independent observable vs. mere numerical formatting.",
+        "solution": "Path-length/dilution tests stray light; tau tests dynamic vs static quenching; qualifier ratios detect co-elution.",
+        "lesson_ids": [
+          "analytical-chemistry-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-15:case-structured",
+      "type": "structured",
+      "prompt": "An analytical report claims a synthetic sample contains 4.00 μM analyte based on R^2 = 0.9998 external UV calibration, single-wavelength monitoring, and 6 replicate injections of 1 vial. Identify the primary identifiability gaps and non-regulatory boundary.",
+      "points": 2,
+      "objective_ids": [
+        "analytical-chemistry-15-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "gap_1",
+          "type": "single_choice",
+          "prompt": "Which claim remains unsupported by 6 replicate injections of 1 vial at 1 wavelength?",
+          "options": [
+            "Peak purity against co-eluting UV interferents, absence of matrix bias, and field sampling variability sigma_s^2.",
+            "Instrumental repeatability of that single vial at that wavelength.",
+            "Arithmetic division of signal by external slope."
+          ],
+          "points": 1
+        },
+        {
+          "id": "scope_bound",
+          "type": "single_choice",
+          "prompt": "What boundary governs this synthetic analytical claim?",
+          "options": [
+            "It is an unreviewed synthetic model analysis, not a clinical diagnostic decision, forensic conclusion, or regulatory GMP release.",
+            "Six replicates automatically satisfy FDA/EMA validation guidelines.",
+            "R^2 >= 0.9998 certifies clinical accuracy."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "gap_1",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "scope_bound",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "gap_1",
+            "criterion": "Identifies co-elution, matrix suppression, and sampling-variance pseudo-replication.",
+            "points": 1,
+            "evidence": [
+              "co-eluting",
+              "sampling"
+            ]
+          },
+          {
+            "id": "scope_bound",
+            "criterion": "States explicit non-clinical, non-regulatory, synthetic-only scope boundary.",
+            "points": 1,
+            "evidence": [
+              "non-clinical",
+              "GMP"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check what 6 injections of 1 vial at 1 wavelength actually measure vs. what remains unidentifiable.",
+        "solution": "Single-vial, single-wavelength replicates cannot test sampling variance, co-elution, or matrix suppression, and convey no clinical/regulatory status.",
+        "lesson_ids": [
+          "analytical-chemistry-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-15:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "Which statement accurately reflects the scope boundary of the Analytical Chemistry 0.1.0 package?",
+      "options": [
+        "All models, parameters, and datasets are synthetic educational tools; clinical diagnostic cutoffs, human dosing, FDA/EMA regulatory validation, GMP release, commercialization, and instrument SOPs are excluded.",
+        "Passing the virtual lab qualifies learners to sign off GMP pharmaceutical lot releases.",
+        "The project guide establishes official EPA/FDA compliance methods.",
+        "Control chart limits here serve as medical laboratory reference ranges."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Review R4 scope exclusions in syllabus.md and course.json.",
+        "solution": "All datasets and equations are synthetic educational models with strict non-clinical, non-regulatory, non-SOP boundaries.",
+        "lesson_ids": [
+          "analytical-chemistry-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}

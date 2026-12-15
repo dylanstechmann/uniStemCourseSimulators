@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "feedback-control",
+  "cards": [
+    {
+      "id": "feedback-control-1-card-1",
+      "lesson_id": "feedback-control-1",
+      "front": "DC motor effective electromechanical damping",
+      "back": "b_eff = b + (K_t * K_e) / R_a; mechanical time constant tau_m = J / b_eff.",
+      "objective_ids": [
+        "feedback-control-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-1-card-2",
+      "lesson_id": "feedback-control-1",
+      "front": "Mason's gain formula",
+      "back": "T = (1 / Delta) * sum(P_k * Delta_k), where Delta = 1 - sum(L_i) + sum(L_i*L_j nontouching) - ...",
+      "objective_ids": [
+        "feedback-control-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-1-card-3",
+      "lesson_id": "feedback-control-1",
+      "front": "Mason cofactor Delta_k",
+      "back": "Graph determinant evaluated after removing all feedback loops that touch any node along forward path P_k.",
+      "objective_ids": [
+        "feedback-control-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-1-card-4",
+      "lesson_id": "feedback-control-1",
+      "front": "Buffered vs. loaded cascade stages",
+      "back": "Transfer functions multiply as G_2(s)*G_1(s) only when downstream loading impedance does not alter upstream node voltage or velocity.",
+      "objective_ids": [
+        "feedback-control-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-2-card-1",
+      "lesson_id": "feedback-control-2",
+      "front": "Canonical second-order poles",
+      "back": "s = -zeta*w_n +/- j*w_n*sqrt(1 - zeta^2) for 0 < zeta < 1, with decay rate sigma = zeta*w_n and damped frequency w_d.",
+      "objective_ids": [
+        "feedback-control-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-2-card-2",
+      "lesson_id": "feedback-control-2",
+      "front": "Underdamped percent overshoot and peak time",
+      "back": "%OS = 100 * exp(-pi*zeta / sqrt(1 - zeta^2)); t_p = pi / (w_n * sqrt(1 - zeta^2)).",
+      "objective_ids": [
+        "feedback-control-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-2-card-3",
+      "lesson_id": "feedback-control-2",
+      "front": "Inverting overshoot for damping ratio",
+      "back": "zeta = -ln(M_p) / sqrt(pi^2 + ln^2(M_p)), where fractional overshoot M_p = %OS / 100.",
+      "objective_ids": [
+        "feedback-control-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-2-card-4",
+      "lesson_id": "feedback-control-2",
+      "front": "LHP vs. RHP extra zero step effects",
+      "back": "An LHP zero adds positive derivative kick increasing overshoot; an RHP zero subtracts derivative kick causing initial inverse undershoot.",
+      "objective_ids": [
+        "feedback-control-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-3-card-1",
+      "lesson_id": "feedback-control-3",
+      "front": "Static error constants K_p, K_v, K_a",
+      "back": "K_p = lim_{s->0} L(s), K_v = lim_{s->0} s*L(s), K_a = lim_{s->0} s^2*L(s); errors are 1/(1+K_p), 1/K_v, 1/K_a.",
+      "objective_ids": [
+        "feedback-control-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-3-card-2",
+      "lesson_id": "feedback-control-3",
+      "front": "Internal Model Principle for tracking",
+      "back": "Asymptotically zero error to a reference or disturbance requires embedding its unstable/j*w poles (e.g., 1/s) inside the forward loop.",
+      "objective_ids": [
+        "feedback-control-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-3-card-3",
+      "lesson_id": "feedback-control-3",
+      "front": "Upstream vs. downstream integrator for disturbance",
+      "back": "Rejecting a constant plant-input load disturbance requires an integrator inside G_c(s) upstream of the disturbance entry point.",
+      "objective_ids": [
+        "feedback-control-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-3-card-4",
+      "lesson_id": "feedback-control-3",
+      "front": "Logarithmic sensitivity to plant vs. sensor",
+      "back": "S_{G_p}^T = 1/(1 + L) shrinks with high loop gain, whereas S_H^T = -L/(1 + L) approaches -1 in the passband.",
+      "objective_ids": [
+        "feedback-control-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-4-card-1",
+      "lesson_id": "feedback-control-4",
+      "front": "Internal stability vs. BIBO of T_yr",
+      "back": "Internal stability requires all four Gang-of-Four maps from (r, d) to (y, u) to be BIBO stable, forbidding unstable pole-zero cancellations.",
+      "objective_ids": [
+        "feedback-control-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-4-card-2",
+      "lesson_id": "feedback-control-4",
+      "front": "Cubic Routh-Hurwitz criterion",
+      "back": "s^3 + a_2*s^2 + a_1*s + a_0 is Hurwitz iff a_2 > 0, a_0 > 0, and a_2*a_1 > a_0.",
+      "objective_ids": [
+        "feedback-control-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-4-card-3",
+      "lesson_id": "feedback-control-4",
+      "front": "Routh zero-pivot epsilon rule",
+      "back": "When only column 1 of a row is zero, substitute epsilon > 0, finish the array, and take epsilon -> 0+ to count column-1 sign changes.",
+      "objective_ids": [
+        "feedback-control-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-4-card-4",
+      "lesson_id": "feedback-control-4",
+      "front": "Routh all-zero row auxiliary polynomial",
+      "back": "Form A(s) from the preceding nonzero row, replace the zero row with dA/ds, and solve A(s) = 0 for symmetric/j*w boundary roots.",
+      "objective_ids": [
+        "feedback-control-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-5-card-1",
+      "lesson_id": "feedback-control-5",
+      "front": "Root locus angle and magnitude conditions",
+      "back": "Angle(GH(s)) = (2k+1)*180 deg defines the locus; K = prod|s - p_i| / prod|s - z_j| assigns gain along the locus.",
+      "objective_ids": [
+        "feedback-control-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-5-card-2",
+      "lesson_id": "feedback-control-5",
+      "front": "Real-axis root locus rule",
+      "back": "A real-axis point lies on the K > 0 locus iff the total count of real open-loop poles and zeros strictly to its right is odd.",
+      "objective_ids": [
+        "feedback-control-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-5-card-3",
+      "lesson_id": "feedback-control-5",
+      "front": "Root locus asymptotes",
+      "back": "Centroid sigma_a = (sum p_i - sum z_j) / (n - m); angles theta_k = (2k+1)*180 deg / (n - m) for n - m excess poles.",
+      "objective_ids": [
+        "feedback-control-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-5-card-4",
+      "lesson_id": "feedback-control-5",
+      "front": "Breakaway and break-in condition",
+      "back": "Real-axis coalescing roots satisfy dK/ds = 0 where K(s) = -D(s)/N(s), keeping only points on valid locus segments.",
+      "objective_ids": [
+        "feedback-control-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-6-card-1",
+      "lesson_id": "feedback-control-6",
+      "front": "Parallel vs. series PID conversion",
+      "back": "G_series = K_c*(1 + 1/(tau_i*s))*(tau_d*s + 1) maps to K_P = K_c*(1 + tau_d/tau_i), K_I = K_c/tau_i, K_D = K_c*tau_d.",
+      "objective_ids": [
+        "feedback-control-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-6-card-2",
+      "lesson_id": "feedback-control-6",
+      "front": "Band-limited derivative filter",
+      "back": "D_filt(s) = K_D*s / (1 + (T_d/N)*s) caps high-frequency derivative gain at K_P*N, bounding sensor-noise amplification.",
+      "objective_ids": [
+        "feedback-control-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-6-card-3",
+      "lesson_id": "feedback-control-6",
+      "front": "Two-DOF derivative-on-measurement",
+      "back": "Applying derivative action solely to -y(t) removes impulsive setpoint derivative kick without changing closed-loop poles.",
+      "objective_ids": [
+        "feedback-control-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-6-card-4",
+      "lesson_id": "feedback-control-6",
+      "front": "Back-calculation integrator anti-windup",
+      "back": "dx_I/dt = K_I*e + (1/T_t)*(u_sat - v) discharges excess integral state whenever actuator saturation creates u_sat != v.",
+      "objective_ids": [
+        "feedback-control-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-7-card-1",
+      "lesson_id": "feedback-control-7",
+      "front": "Phase-lead maximum phase formula",
+      "back": "For C(s) = K_c*(s+z_c)/(s+p_c) with alpha = z_c/p_c < 1, sin(phi_m) = (1 - alpha)/(1 + alpha) occurs at w_m = sqrt(z_c*p_c).",
+      "objective_ids": [
+        "feedback-control-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-7-card-2",
+      "lesson_id": "feedback-control-7",
+      "front": "Lead high-frequency gain penalty",
+      "back": "A lead compensator boosts high-frequency gain by 1/alpha relative to DC, magnifying sensor noise if alpha is overly small.",
+      "objective_ids": [
+        "feedback-control-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-7-card-3",
+      "lesson_id": "feedback-control-7",
+      "front": "Angle-deficiency root-locus design",
+      "back": "Required lead phase at target pole s_d is phi_req = 180 deg - angle(G_p(s_d)); gain K_c follows from |C(s_d)*G_p(s_d)| = 1.",
+      "objective_ids": [
+        "feedback-control-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-7-card-4",
+      "lesson_id": "feedback-control-7",
+      "front": "Phase-lag near-origin placement",
+      "back": "Placing z_lag > p_lag very close to s = 0 multiplies static error constant by beta = z_lag/p_lag with negligible angle shift at s_d.",
+      "objective_ids": [
+        "feedback-control-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-8-card-1",
+      "lesson_id": "feedback-control-8",
+      "front": "Gain crossover and phase margin",
+      "back": "At |L(j*w_gc)| = 1 (0 dB), Phase Margin is PM = 180 deg + angle(L(j*w_gc)).",
+      "objective_ids": [
+        "feedback-control-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-8-card-2",
+      "lesson_id": "feedback-control-8",
+      "front": "Phase crossover and gain margin",
+      "back": "At angle(L(j*w_pc)) = -180 deg, Gain Margin is GM = 1 / |L(j*w_pc)|, or -20*log10|L(j*w_pc)| in dB.",
+      "objective_ids": [
+        "feedback-control-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-8-card-3",
+      "lesson_id": "feedback-control-8",
+      "front": "Second-order resonant peak M_r",
+      "back": "For zeta < 1/sqrt(2), M_r = 1 / (2*zeta*sqrt(1 - zeta^2)) occurs at w_r = w_n*sqrt(1 - 2*zeta^2).",
+      "objective_ids": [
+        "feedback-control-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-8-card-4",
+      "lesson_id": "feedback-control-8",
+      "front": "PM-to-damping rule of thumb",
+      "back": "For dominant second-order dynamics up to PM ~ 65 deg, effective damping satisfies zeta ~ PM(deg) / 100.",
+      "objective_ids": [
+        "feedback-control-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-9-card-1",
+      "lesson_id": "feedback-control-9",
+      "front": "Nyquist encirclement equation",
+      "back": "Z = N + P, where P = RHP open-loop poles, N = net clockwise encirclements of -1+j0, and Z = RHP closed-loop poles.",
+      "objective_ids": [
+        "feedback-control-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-9-card-2",
+      "lesson_id": "feedback-control-9",
+      "front": "Nyquist stability condition",
+      "back": "Closed-loop internal stability (Z = 0) requires N = -P, i.e., exactly P net counter-clockwise encirclements of -1+j0.",
+      "objective_ids": [
+        "feedback-control-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-9-card-3",
+      "lesson_id": "feedback-control-9",
+      "front": "Indented contour at origin poles",
+      "back": "A small RHP semicircle around m origin poles causes L(s) to sweep m*180 deg clockwise at infinite radius.",
+      "objective_ids": [
+        "feedback-control-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-9-card-4",
+      "lesson_id": "feedback-control-9",
+      "front": "Nyquist sensitivity peak geometry",
+      "back": "Minimum distance d_min = inf_w |1 + L(jw)| from the Nyquist locus to -1+j0 equals 1 / M_s = 1 / ||S||_infty.",
+      "objective_ids": [
+        "feedback-control-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-10-card-1",
+      "lesson_id": "feedback-control-10",
+      "front": "Sensitivity algebraic identity",
+      "back": "S(s) = 1/(1 + L(s)) and T(s) = L(s)/(1 + L(s)) satisfy S(s) + T(s) = 1 identically at every frequency.",
+      "objective_ids": [
+        "feedback-control-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-10-card-2",
+      "lesson_id": "feedback-control-10",
+      "front": "Guaranteed margins from M_s",
+      "back": "A peak sensitivity M_s = ||S||_infty guarantees GM >= M_s/(M_s - 1) and PM >= 2*arcsin(1/(2*M_s)).",
+      "objective_ids": [
+        "feedback-control-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-10-card-3",
+      "lesson_id": "feedback-control-10",
+      "front": "Multiplicative robust stability bound",
+      "back": "For G_tilde = G_p*(1 + Delta_m) with |Delta_m(jw)| <= W_m(w), robust stability holds iff |T(jw)|*W_m(w) < 1.",
+      "objective_ids": [
+        "feedback-control-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-10-card-4",
+      "lesson_id": "feedback-control-10",
+      "front": "Pure time-delay phase cost",
+      "back": "Delay e^{-s*tau_d} leaves |L(jw)| unchanged but cuts PM by (180/pi)*w_gc*tau_d deg; max delay is tau_max = PM_0(rad)/w_gc.",
+      "objective_ids": [
+        "feedback-control-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-11-card-1",
+      "lesson_id": "feedback-control-11",
+      "front": "State-space transfer matrix",
+      "back": "G(s) = C*(sI - A)^{-1}*B + D; poles of G(s) are eigenvalues of A unless cancelled by uncontrollability or unobservability.",
+      "objective_ids": [
+        "feedback-control-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-11-card-2",
+      "lesson_id": "feedback-control-11",
+      "front": "Kalman controllability matrix",
+      "back": "C = [B, A*B, ..., A^{n-1}*B] has rank n iff every initial state can be steered arbitrarily in finite time.",
+      "objective_ids": [
+        "feedback-control-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-11-card-3",
+      "lesson_id": "feedback-control-11",
+      "front": "Kalman observability matrix",
+      "back": "O = [C; C*A; ...; C*A^{n-1}] has rank n iff x(0) is uniquely reconstructible from input-output traces.",
+      "objective_ids": [
+        "feedback-control-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-11-card-4",
+      "lesson_id": "feedback-control-11",
+      "front": "Hidden mode vs. stabilizability",
+      "back": "Uncontrollable/unobservable modes cancel out of G(s); stabilizability requires all unstable modes (Re >= 0) to be controllable.",
+      "objective_ids": [
+        "feedback-control-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-12-card-1",
+      "lesson_id": "feedback-control-12",
+      "front": "State-feedback pole placement",
+      "back": "With u = -K*x + N_r*r, closed-loop dynamics dx/dt = (A - B*K)*x + B*N_r*r allow arbitrary pole placement iff (A, B) is controllable.",
+      "objective_ids": [
+        "feedback-control-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-12-card-2",
+      "lesson_id": "feedback-control-12",
+      "front": "Step reference precompensator N_r",
+      "back": "N_r = -1 / (C*(A - B*K)^{-1}*B) sets zero-error steady-state step gain using exact plant parameters (sensitive to drift).",
+      "objective_ids": [
+        "feedback-control-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-12-card-3",
+      "lesson_id": "feedback-control-12",
+      "front": "Luenberger observer error dynamics",
+      "back": "State estimate error e = x - x_hat obeys de/dt = (A - L*C)*e, assignable arbitrarily iff (A, C) is observable.",
+      "objective_ids": [
+        "feedback-control-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-12-card-4",
+      "lesson_id": "feedback-control-12",
+      "front": "Separation Principle",
+      "back": "Because the (x, e) closed-loop matrix is block upper-triangular, eigenvalues equal eig(A - B*K) union eig(A - L*C).",
+      "objective_ids": [
+        "feedback-control-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-13-card-1",
+      "lesson_id": "feedback-control-13",
+      "front": "Lab overshoot and settling checks",
+      "back": "%OS = 100*exp(-pi*zeta/sqrt(1-zeta^2)) and T_s = 4/(zeta*w_n) reconcile time-domain traces.",
+      "objective_ids": [
+        "feedback-control-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-13-card-2",
+      "lesson_id": "feedback-control-13",
+      "front": "Lab delay-adjusted phase margin",
+      "back": "PM_pred = PM_0 - (180/pi)*w_gc*tau_d flags unmodeled phase lag when measured_pm_deg drops well below PM_pred (FC04).",
+      "objective_ids": [
+        "feedback-control-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-13-card-3",
+      "lesson_id": "feedback-control-13",
+      "front": "Blank missing channel preservation",
+      "back": "Unrecorded measured_pm_deg in FC05 must remain flagged missing; substituting 0 deg falsely implies zero stability margin.",
+      "objective_ids": [
+        "feedback-control-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-13-card-4",
+      "lesson_id": "feedback-control-13",
+      "front": "Correlated sweep provenance",
+      "back": "lead-sweep (FC01..FC03) and delay-sweep (FC04..FC06) vary single parameters on fixed loops and are not independent statistical samples.",
+      "objective_ids": [
+        "feedback-control-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-14-card-1",
+      "lesson_id": "feedback-control-14",
+      "front": "Exact s-to-z pole mapping",
+      "back": "z = exp(s*T_s) maps the open left half-plane strictly inside the open unit disk |z| < 1.",
+      "objective_ids": [
+        "feedback-control-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-14-card-2",
+      "lesson_id": "feedback-control-14",
+      "front": "ZOH equivalent first-order plant",
+      "back": "G_ZOH(z) = (1 - z^{-1})*Z{G_p(s)/s}; for K_p/(s+a), G_ZOH(z) = (K_p/a)*(1 - e^{-a*T_s}) / (z - e^{-a*T_s}).",
+      "objective_ids": [
+        "feedback-control-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-14-card-3",
+      "lesson_id": "feedback-control-14",
+      "front": "Pre-warped Tustin bilinear transform",
+      "back": "s <- K_w*(z - 1)/(z + 1) with K_w = w_0 / tan(w_0*T_s/2) maps continuous frequency w_0 to itself without warping.",
+      "objective_ids": [
+        "feedback-control-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-14-card-4",
+      "lesson_id": "feedback-control-14",
+      "front": "Second-order Jury/Schur stability triangle",
+      "back": "z^2 + a_1*z + a_2 has all roots inside |z| < 1 iff 1 + a_1 + a_2 > 0, 1 - a_1 + a_2 > 0, and |a_2| < 1.",
+      "objective_ids": [
+        "feedback-control-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-project-guide-card-1",
+      "lesson_id": "feedback-control-project-guide",
+      "front": "Project PI closed-loop damping & settling",
+      "back": "w_n = sqrt(K_p*K_I), zeta = (a_p + K_p*K_P)/(2*w_n) >= 0.550, and T_s = 8/(a_p + K_p*K_P) <= 2.00 s.",
+      "objective_ids": [
+        "feedback-control-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-project-guide-card-2",
+      "lesson_id": "feedback-control-project-guide",
+      "front": "Project ramp error constant",
+      "back": "K_v = K_p*K_I / a_p gives unit-ramp error e_ss_ramp = a_p/(K_p*K_I) <= 0.080 s.",
+      "objective_ids": [
+        "feedback-control-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-project-guide-card-3",
+      "lesson_id": "feedback-control-project-guide",
+      "front": "Project combined delay and ZOH phase margin",
+      "back": "PM_eff = PM_0 - (180/pi)*w_gc*(tau_d + T_samp/2) >= 40.0 deg with initial step effort u_0 = K_P <= 6.00.",
+      "objective_ids": [
+        "feedback-control-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-project-guide-card-4",
+      "lesson_id": "feedback-control-project-guide",
+      "front": "Project screening vs. qualification boundary",
+      "back": "Clearing five synthetic inequalities screens candidate tables only and never establishes hardware commissioning or clinical safety.",
+      "objective_ids": [
+        "feedback-control-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-15-card-1",
+      "lesson_id": "feedback-control-15",
+      "front": "Coupled PI gain trade-offs",
+      "back": "Raising K_P cuts T_s and increases zeta but raises u_0; raising K_I lowers ramp error but lowers zeta.",
+      "objective_ids": [
+        "feedback-control-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-15-card-2",
+      "lesson_id": "feedback-control-15",
+      "front": "Asymptotic limit checks",
+      "back": "Verify tau_d -> 0, T_samp -> 0, s -> 0, and high-gain root-locus limits before accepting numerical loop results.",
+      "objective_ids": [
+        "feedback-control-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-15-card-3",
+      "lesson_id": "feedback-control-15",
+      "front": "Hold-lag validity bound",
+      "back": "The half-sample ZOH phase approximation (180/pi)*w_gc*T_samp/2 degrades if w_gc*T_samp approaches or exceeds 1 rad.",
+      "objective_ids": [
+        "feedback-control-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-15-card-4",
+      "lesson_id": "feedback-control-15",
+      "front": "Gain-vs-stability discrete bound",
+      "back": "ZOH sampling caps stable proportional gain at a finite K_max even when the continuous first-order loop is stable for all K > 0.",
+      "objective_ids": [
+        "feedback-control-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-16-card-1",
+      "lesson_id": "feedback-control-16",
+      "front": "Closed-loop direct identification failure",
+      "back": "In an unexcited loop u = -K*y, regressing y on u identifies -1/K (inverse controller) instead of plant G_p.",
+      "objective_ids": [
+        "feedback-control-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-16-card-2",
+      "lesson_id": "feedback-control-16",
+      "front": "Delay vs. filter-pole degeneracy",
+      "back": "At a single crossover w_gc, delay e^{-s*tau_d} and filter pole (1 + s/p_f)^{-1} can produce the exact same phase margin.",
+      "objective_ids": [
+        "feedback-control-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-16-card-3",
+      "lesson_id": "feedback-control-16",
+      "front": "Multi-frequency Bode discrimination",
+      "back": "Probing frequencies above w_gc separates linear-in-w delay phase (dropping past -180 deg) from saturating -90 deg filter lag.",
+      "objective_ids": [
+        "feedback-control-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-16-card-4",
+      "lesson_id": "feedback-control-16",
+      "front": "Indirect closed-loop identification",
+      "back": "Injecting an external excitation r uncorrelated with disturbance v recovers G_p(s) = T_yr(s) / T_ur(s) cleanly.",
+      "objective_ids": [
+        "feedback-control-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "engineering-design-experimental-methods",
+  "cases": [
+    {
+      "id": "engineering-design-experimental-methods:case",
+      "prompt": "A synthetic Resolution IV 2^(4-1) experiment (I = +ABCD) observes a large aliased contrast [AB]_1 = E_AB + E_CD = +10.0, while a single-operator repeatability check reports sigma_repeat = 0.015 mm without testing multiple operators. Explain why neither dataset uniquely identifies (E_AB, E_CD) or (sigma_repeat, sigma_reprod) and propose two orthogonal experimental perturbations that break the degeneracies without making clinical, regulatory, or commercial claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "engineering-design-experimental-methods-16-objective-1",
+        "engineering-design-experimental-methods-16-objective-2",
+        "engineering-design-experimental-methods-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "engineering-design-experimental-methods-case-criterion-1",
+          "criterion": "Explains that I = +ABCD constrains only the sum E_AB + E_CD and requires reversing an odd subset of letters (e.g., D -> -D, yielding I = -ABCD) rather than full all-factor foldover.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "engineering-design-experimental-methods-case-criterion-2",
+          "criterion": "Identifies that single-operator replicates measure repeatability only and proposes a crossed multi-operator blind measurement study to separate sigma_reprod.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "engineering-design-experimental-methods-case-criterion-3",
+          "criterion": "Keeps conclusions bounded to synthetic experimental model identifiability without clinical trials, FDA/EMA regulatory approval, human dosing, or commercial release claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "engineering-design-experimental-methods:project-m1-utility",
+      "prompt": "Prototype V&V project milestone 1 (suggested week 13). Compute weighted design utility U_des = 0.40*s_1 + 0.35*s_2 + 0.25*s_3 for candidates P_D1, P_D2, P_D3, and P_D4 in assessment-specs/prototype-vv-candidates.csv and check U_des >= 0.750 (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "engineering-design-experimental-methods-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed U_des independently for all four project candidates without reusing rehearsal values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified P_D1 (0.834), P_D2 (0.816), and P_D4 (0.866) clear >= 0.750 while P_D3 (0.628) fails.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the linear additive utility assumption and fixed-anchor normalization scope.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "engineering-design-experimental-methods:project-m2-gum",
+      "prompt": "Prototype V&V project milestone 2 (suggested week 13). Compute GUM combined uncertainty u_c, expanded uncertainty U_95 = 2.00*u_c, and margin ratio r_U = U_95 / delta_allow for P_D1..P_D4 and compare against r_U <= 0.250 (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "engineering-design-experimental-methods-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I evaluated u_c = sqrt(u_typeA^2 + u_typeB^2) and U_95 = 2.00*u_c accurately in mm for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I verified P_D1, P_D2, and P_D4 achieve r_U = 0.200 <= 0.250 while P_D3 fails at r_U = 0.330.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted the uncorrelated Type A/B assumption and how positive correlation would raise r_U.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "engineering-design-experimental-methods:project-m3-grr",
+      "prompt": "Prototype V&V project milestone 3 (suggested week 13). Compute Gage R&R sigma_GRR and %Tolerance = 100 * 3 * sigma_GRR / delta_allow for P_D1..P_D4 and evaluate margin below 15.0% (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "engineering-design-experimental-methods-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I maintained consistent mm units and two-sided width 2*delta_allow when computing %Tolerance for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified P_D2 (18.00%) and P_D3 (21.34%) as failing <= 15.0% while P_D1 (12.50%) and P_D4 (12.44%) pass.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that omitting operator-by-part interaction can understate sigma_reprod.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "engineering-design-experimental-methods:project-m4-capability-life",
+      "prompt": "Prototype V&V project milestone 4 (suggested week 14). Compute C_pk and Weibull B_10 life for P_D1..P_D4, apply all five thresholds jointly, and name every passing candidate and every rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "engineering-design-experimental-methods-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed C_pk and Weibull B_10 life accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_D1 and P_D4 as passing all five checks, P_D2 as failing only Gage R&R %Tolerance (18.00% > 15.0%), and P_D3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation workflow on the separate rehearsal CSV (R_DES_1, R_DES_2) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "engineering-design-experimental-methods:project-m5-limits-scope",
+      "prompt": "Prototype V&V project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled V&V equations, propose an orthogonal analytical or experimental check for each, and separate algebraic screening from clinical trials, regulatory approval, or commercial release claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "engineering-design-experimental-methods-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., additive utility weights, uncorrelated GUM components, zero operator-part interaction, normal stationary C_pk, single-mode Weibull).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational analytical checks (e.g., weight-sensitivity bounds, multi-operator crossed ANOVA, normality/control-chart audits, multi-stress ALT).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from clinical trials, FDA/EMA regulatory approval, human dosing, and commercialization claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

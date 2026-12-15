@@ -8,7 +8,7 @@
 
 ## The state and the question
 
-An enthalpy change alone does not determine reaction direction at fixed temperature and pressure. Entropy also enters the Gibbs state function G=H−TS. Under a common constant-temperature comparison, ΔG=ΔH−TΔS. Identify the system, reaction equation and state conditions before assigning signs. A negative reaction free energy means forward reaction is thermodynamically favored at the current composition under the model; it does not specify how quickly that reaction proceeds.
+The [entropy lesson](22-entropy-second-and-third-laws.md) developed the second-law comparison between a system and its surroundings. At fixed temperature and pressure, that comparison can be repackaged into the Gibbs state function G=H−TS. Under this common constant-temperature comparison, ΔG=ΔH−TΔS. Identify the system, reaction equation and state conditions before assigning signs. A negative reaction free energy means forward reaction is thermodynamically favored at the current composition under the model; it does not specify how quickly that reaction proceeds.
 
 The [OpenStax free-energy section](https://openstax.org/books/chemistry-2e/pages/16-4-free-energy) provides a link-only reference for the standard relations. The worked values here are independently constructed paper examples, with no copied problem or measured material property. We will use R=8.314 J/(mol·K), a rounded teaching value. Energies are expressed per mole of reaction extent for the exact equation being discussed.
 

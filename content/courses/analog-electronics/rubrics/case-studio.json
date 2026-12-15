@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "analog-electronics",
+  "cases": [
+    {
+      "id": "analog-electronics:case",
+      "prompt": "A synthetic common-source stage at load resistance R_D = 10.0 kOhm matches midband gain |A_v| = 19.20, and a single-pole noise measurement reports total output RMS noise v_n_out = 105.7 uV_rms at closed-loop bandwidth f_CL = 2.847 MHz. Explain why neither scalar observation uniquely identifies (g_m, r_o) or (e_nw, f_ce, C_gd) and propose two orthogonal external circuit probes that break the degeneracies without claiming foundry silicon yield or clinical device qualification.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "analog-electronics-16-objective-1",
+        "analog-electronics-16-objective-2",
+        "analog-electronics-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "analog-electronics-case-criterion-1",
+          "criterion": "Identifies that |A_v| = g_m*(R_D || r_o) constrains only a single curve at fixed R_D and requires stepping R_D at fixed DC bias so 1/|A_v| = 1/(g_m*r_o) + 1/(g_m*R_D) separates slope 1/g_m from intercept 1/(g_m*r_o).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "analog-electronics-case-criterion-2",
+          "criterion": "Explains that stepping input source resistance R_sig separates input-node Miller capacitance from output load capacitance, while octave-band PSD splitting or R_s variation separates white thermal floor from 1/f corner and current noise.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "analog-electronics-case-criterion-3",
+          "criterion": "Keeps conclusions bounded to synthetic mathematical circuit identifiability without silicon tape-out, EMC compliance, or clinical patient-isolation claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "analog-electronics:project-m1-bandwidth",
+      "prompt": "Sensor AFE design project milestone 1 (suggested week 13). Compute closed-loop gain G_CL = 1 + R_f/R_1, open-loop GBW = g_m1 / (2*pi*C_c), and closed-loop bandwidth f_CL = GBW / G_CL for candidates P_AE1, P_AE2, P_AE3, and P_AE4 in assessment-specs/sensor-afe-candidates.csv and check f_CL >= 100.0 kHz (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "analog-electronics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I calculated G_CL, GBW, and f_CL independently for all four project candidates without reusing rehearsal values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I checked every candidate against f_CL >= 100.0 kHz and flagged P_AE3 (68.21 kHz) as failing the closed-loop bandwidth threshold.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the single-pole dominant-compensation idealization underlying GBW = g_m1 / (2*pi*C_c).",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "analog-electronics:project-m2-slew",
+      "prompt": "Sensor AFE design project milestone 2 (suggested week 13). Compute slew rate SR = I_tail / C_c and full-power bandwidth f_FP = SR / (2*pi*V_out_peak) for P_AE1..P_AE4 and verify f_FP >= 100.0 kHz (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "analog-electronics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I maintained consistent units (uA / pF = V/us) when computing SR and converting to full-power bandwidth f_FP in kHz.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I identified P_AE3 (f_FP = 42.10 kHz) as slewing below 100.0 kHz while P_AE1, P_AE2, and P_AE4 clear the threshold.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I explained why large-signal tail saturation caps f_FP independently of small-signal GBW.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "analog-electronics:project-m3-stability",
+      "prompt": "Sensor AFE design project milestone 3 (suggested week 13). Compute the non-dominant output pole f_p2 = g_m2 / (2*pi*C_L) and phase margin PM = 90 deg - arctan(f_CL / f_p2) for P_AE1..P_AE4 and evaluate margin above 60.0 deg (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "analog-electronics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I evaluated f_p2 and PM accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I flagged both P_AE2 (PM = 54.66 deg) and P_AE3 (PM = 53.92 deg) as failing the 60.0 deg stability bound while P_AE1 and P_AE4 exceed 87 deg.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that PM = 90 - arctan(f_CL/f_p2) assumes exact RHP-zero cancellation via nulling resistor R_z = 1/g_m2.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "analog-electronics:project-m4-noise-power",
+      "prompt": "Sensor AFE design project milestone 4 (suggested week 14). Compute input-referred RMS noise v_n_in_rms = e_n_in * sqrt((pi/2)*f_CL) and quiescent power P_Q = V_DD * I_Q_total for P_AE1..P_AE4, apply all five thresholds jointly, and name every passing candidate and every rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "analog-electronics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed v_n_in_rms in uV and P_Q in mW accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_AE1 and P_AE4 as passing all five checks, P_AE2 as failing only phase margin (54.66 deg < 60.0 deg), and P_AE3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation pipeline on the separate rehearsal CSV (R_AFE_1, R_AFE_2) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "analog-electronics:project-m5-limits-scope",
+      "prompt": "Sensor AFE design project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled AFE equations, propose an orthogonal analytical check for each, and separate algebraic candidate screening from silicon qualification, EMC compliance, or clinical device claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "analog-electronics-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., cancelled RHP zero, white-only noise neglecting 1/f corner and resistor thermal noise, constant g_m2 across output swing).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational analytical checks (e.g., adding 4*k_B*T*(R_1||R_f) noise terms, checking uncompensated RHP zero f_z = g_m2/(2*pi*C_c)).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from IC tape-out, EMC/ESD testing, clinical medical-device approval, and human patient-isolation claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

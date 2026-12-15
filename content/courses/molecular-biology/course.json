@@ -1,0 +1,1696 @@
+{
+  "schema_version": "1.0",
+  "id": "molecular-biology",
+  "title": "Molecular Biology",
+  "description": "Quantitative molecular biology connecting nucleic acid hybridization thermodynamics and supercoiling, chromatin nucleosome occupancy, DNA replication and repair kinetics, statistical-mechanical transcription control, pre-mRNA splicing and mRNA decay, non-coding RNA RISC turnover, ribosome kinetic proofreading, gene regulatory networks, stochastic expression bursting, non-clinical CRISPR-Cas targeting energetics, and quantitative assay reconciliation across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Life sciences",
+  "level": "Year 2",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Molecular Biology course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, 1 synthetic transcriptional/CRISPRi CSV virtual lab, 1 optional integrative gene-circuit audit project guide with rehearsal CSV and candidate CSV, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "cell-biology",
+      "biochemistry"
+    ],
+    "recommended_course_ids": [],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Cellular organelles, membrane compartments, and macromolecular structure",
+      "Protein catalysis, enzyme kinetics, and biochemical free-energy coupling"
+    ],
+    "statement": "Foundations of Cell and Molecular Biology (cell-biology) and Biochemistry I: Proteins, Enzymes & Metabolism (biochemistry) are required prerequisites. These planned relationships establish no university equivalency."
+  },
+  "outcomes": [
+    {
+      "id": "molecular-biology-outcome-1",
+      "description": "Quantify nucleic acid duplex hybridization stability (Tm), DNA superhelical topology (Lk = Tw + Wr), and nucleosome site-exposure thermodynamics across synthetic genomic models.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "molecular-biology-outcome-2",
+      "description": "Evaluate DNA replication fork timing, polymerase and ribosome kinetic proofreading error floors, spontaneous lesion balances, and NHEJ-versus-HR double-strand break pathway partitioning.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "molecular-biology-outcome-3",
+      "description": "Derive and apply statistical-mechanical Boltzmann promoter occupancy, cooperative Hill enhancer switching, splice-site information content, mRNA turnover, and Michaelis-Menten RISC silencing balances.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "molecular-biology-outcome-4",
+      "description": "Analyze deterministic toggle-switch bistability, feed-forward pulse dynamics, two-state telegraph Fano bursting, and non-clinical CRISPR-Cas R-loop mismatch specificity ratios.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "molecular-biology-outcome-5",
+      "description": "Reconcile synthetic CRISPRi thermodynamic predictions against efficiency-corrected Pfaffl qPCR and RNA-seq TPM ratios while preserving unrecorded channels and batch correlations.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "molecular-biology-outcome-6",
+      "description": "Audit multi-scale central-dogma budgets and distinguish direct causal perturbation mechanisms from associative, compositional, or post-transcriptional confounding without clinical or operational claims.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "molecular-biology-1-objective-1",
+      "description": "Compute non-self-complementary duplex melting temperatures and hybridization free energies from nearest-neighbor enthalpy and entropy sums.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-1"
+      ]
+    },
+    {
+      "id": "molecular-biology-1-objective-2",
+      "description": "Relate linking number, helical twist, writhe, and superhelical density in covalently closed circular DNA.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-1"
+      ]
+    },
+    {
+      "id": "molecular-biology-1-objective-3",
+      "description": "Evaluate how strand concentration, salt screening, and strand unwinding shift duplex stability and supercoiling partition.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-1"
+      ]
+    },
+    {
+      "id": "molecular-biology-2-objective-1",
+      "description": "Calculate single-site Boltzmann nucleosome occupancy probabilities from effective histone concentration and wrapping free energy.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-1"
+      ]
+    },
+    {
+      "id": "molecular-biology-2-objective-2",
+      "description": "Compute site-exposure equilibrium constants and apparent transcription-factor dissociation constants on nucleosome-occluded motifs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-1"
+      ]
+    },
+    {
+      "id": "molecular-biology-2-objective-3",
+      "description": "Analyze cooperative reader-writer bistability and steric Tonks-gas phasing boundaries in chromatin models.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-1"
+      ]
+    },
+    {
+      "id": "molecular-biology-3-objective-1",
+      "description": "Calculate polymerase mean processive run lengths, minimum genome replication times, and Okazaki fragment cycle periods.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "molecular-biology-3-objective-2",
+      "description": "Combine base-selection, exonuclease proofreading, and mismatch-repair error probabilities into net per-base fidelity.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "molecular-biology-3-objective-3",
+      "description": "Quantify geometric end-replication telomere attrition and shelterin negative-feedback length homeostasis.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "molecular-biology-4-objective-1",
+      "description": "Compute steady-state spontaneous DNA lesion burdens from first-order damage and excision-repair clearance rates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "molecular-biology-4-objective-2",
+      "description": "Contrast single-step thermodynamic discrimination bounds against two-step Hopfield kinetic proofreading floors.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "molecular-biology-4-objective-3",
+      "description": "Calculate double-strand break mean persistence times and NHEJ-versus-HR pathway branching fractions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "molecular-biology-5-objective-1",
+      "description": "Compute weak-promoter simple-repression and simple-activation fold-changes from canonical Boltzmann weights.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "molecular-biology-5-objective-2",
+      "description": "Calculate effective RNA polymerase elongation speeds across transcripts interrupted by sequence-induced pauses.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "molecular-biology-5-objective-3",
+      "description": "Evaluate promoter clearance limits and weak-promoter versus saturated-RNAP model regimes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "molecular-biology-6-objective-1",
+      "description": "Quantify cooperative Hill promoter activation and 10%-to-90% concentration dynamic span.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "molecular-biology-6-objective-2",
+      "description": "Calculate phase-separated transcriptional condensate enrichment using mass-conserving partition coefficients.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "molecular-biology-6-objective-3",
+      "description": "Evaluate polymer genomic contact scaling and two-state promoter duty-cycle control.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "molecular-biology-7-objective-1",
+      "description": "Compute splice-site Shannon/KL information content in bits from aligned nucleotide frequencies.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "molecular-biology-7-objective-2",
+      "description": "Separate nascent splicing flux branching from differential nonsense-mediated decay (NMD) effects on steady-state PSI.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "molecular-biology-7-objective-3",
+      "description": "Calculate steady-state mRNA abundance, first-order half-life, and post-shutoff exponential decay trajectories.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "molecular-biology-8-objective-1",
+      "description": "Calculate unsaturated RISC steady-state mRNA repression ratios from catalytic efficiency and basal decay rate.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "molecular-biology-8-objective-2",
+      "description": "Solve exact Michaelis-Menten target steady states when mRNA concentration approaches or exceeds K_M.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "molecular-biology-8-objective-3",
+      "description": "Evaluate stoichiometric ceRNA sponge copy-number thresholds and incoherent miRNA feed-forward buffering.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-3"
+      ]
+    },
+    {
+      "id": "molecular-biology-9-objective-1",
+      "description": "Compare thermodynamic equilibrium codon-anticodon error bounds against two-step GTP-driven kinetic proofreading.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "molecular-biology-9-objective-2",
+      "description": "Compute total transcript elongation time, average speed, and polysome occupancy via Little's law.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "molecular-biology-9-objective-3",
+      "description": "Calculate TASEP steric-footprint maximum translation currents and diagnose ribosome collision bottlenecks.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-2"
+      ]
+    },
+    {
+      "id": "molecular-biology-10-objective-1",
+      "description": "Analyze mutual-repression toggle-switch nullclines and Jacobian eigenvalues to identify pitchfork bistability thresholds.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "molecular-biology-10-objective-2",
+      "description": "Calculate coherent Type-1 feed-forward loop (C1-FFL) sign-sensitive activation delays.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "molecular-biology-10-objective-3",
+      "description": "Contrast thermodynamic lambda/lac cooperativity with incoherent FFL pulse and fold-change detection motifs.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "molecular-biology-11-objective-1",
+      "description": "Compute exact steady-state mean mRNA and Fano factor from two-state telegraph switching rates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "molecular-biology-11-objective-2",
+      "description": "Distinguish burst frequency from burst size perturbations and test bursting-limit accuracy.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "molecular-biology-11-objective-3",
+      "description": "Decompose total cellular variance into intrinsic and extrinsic noise components using dual-reporter covariance.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "molecular-biology-12-objective-1",
+      "description": "Calculate mismatch-penalized R-loop dissociation constants and thermodynamic off-target specificity ratios.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "molecular-biology-12-objective-2",
+      "description": "Quantify how Cas9/dCas9 overexpression compresses effective CRISPRi specificity via target saturation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "molecular-biology-12-objective-3",
+      "description": "Evaluate active Cas9 cleavage probability from kinetic competition between HNH/RuvC cleavage and R-loop unbinding.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-4"
+      ]
+    },
+    {
+      "id": "molecular-biology-13-objective-1",
+      "description": "Convert qPCR standard-curve slopes into amplification efficiency and evaluate efficiency-corrected Pfaffl fold-changes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-5"
+      ]
+    },
+    {
+      "id": "molecular-biology-13-objective-2",
+      "description": "Contrast TPM compositional normalization against DESeq2 median-of-ratios size factors under asymmetric expression shifts.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-5"
+      ]
+    },
+    {
+      "id": "molecular-biology-13-objective-3",
+      "description": "Compute library-normalized ChIP-seq IP-over-input enrichment ratios and identify normalization limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-5"
+      ]
+    },
+    {
+      "id": "molecular-biology-14-objective-1",
+      "description": "Recompute CRISPRi mismatch dissociation constants and predicted residual transcription across synthetic trace records.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-5"
+      ]
+    },
+    {
+      "id": "molecular-biology-14-objective-2",
+      "description": "Reconcile efficiency-corrected Pfaffl fold-changes against naive 2^(-ddCq) estimates to detect inhibited qPCR amplicons.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-5"
+      ]
+    },
+    {
+      "id": "molecular-biology-14-objective-3",
+      "description": "Preserve unrecorded RNA-seq blanks and flag correlated batch rows rather than overcounting biological replicates.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-5"
+      ]
+    },
+    {
+      "id": "molecular-biology-project-guide-objective-1",
+      "description": "Reconcile duplex melting temperature and Boltzmann promoter repression across synthetic rehearsal and candidate circuits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-biology-project-guide-objective-2",
+      "description": "Evaluate mRNA turnover half-life, exact telegraph Fano factor, and CRISPRi mismatch specificity against joint thresholds.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-biology-project-guide-objective-3",
+      "description": "Identify binding failure criteria and idealizing assumptions without conflating algebraic screening with wet-lab or clinical claims.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-biology-15-objective-1",
+      "description": "Calculate coupled transcriptional-translational steady states and intrinsic protein noise variance across burst regimes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-biology-15-objective-2",
+      "description": "Quantify ATP/GTP energetic costs of replication/translation proofreading and rapid mRNA turnover.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-biology-15-objective-3",
+      "description": "Diagnose breakdown of rapid-equilibrium promoter averaging when TF/dCas9 residence time matches mRNA or cell-cycle timescales.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-biology-16-objective-1",
+      "description": "Distinguish direct transcriptional repression from post-transcriptional mRNA destabilization and TPM compositional artifacts.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-biology-16-objective-2",
+      "description": "Select orthogonal interventional controls (acute perturbation, synonymous rescue, nascent vs. steady-state RNA) to resolve confounding.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-biology-16-objective-3",
+      "description": "Maintain strict non-clinical, non-diagnostic, and non-operational boundaries when auditing molecular perturbation models.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "molecular-biology-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Nucleic Acid Structure, Nearest-Neighbor Thermodynamics & DNA Supercoiling",
+        "lesson_ids": [
+          "molecular-biology-1"
+        ],
+        "assessment_ids": [
+          "molecular-biology-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Chromatin Organization, Nucleosome Occupancy Models & Accessibility Thermodynamics",
+        "lesson_ids": [
+          "molecular-biology-2"
+        ],
+        "assessment_ids": [
+          "molecular-biology-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "DNA Replication Kinetics, Processivity, Okazaki Timing & Telomere Scaling",
+        "lesson_ids": [
+          "molecular-biology-3"
+        ],
+        "assessment_ids": [
+          "molecular-biology-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "DNA Damage Kinetics, Excision Repair, Proofreading & DSB Pathway Flux",
+        "lesson_ids": [
+          "molecular-biology-4"
+        ],
+        "assessment_ids": [
+          "molecular-biology-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Transcription Biophysics: RNAP Initiation, Boltzmann TF Occupancy & Elongation Pauses",
+        "lesson_ids": [
+          "molecular-biology-5"
+        ],
+        "assessment_ids": [
+          "molecular-biology-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Eukaryotic Transcriptional Control: Enhancers, Mediator Cooperativity & Condensates",
+        "lesson_ids": [
+          "molecular-biology-6"
+        ],
+        "assessment_ids": [
+          "molecular-biology-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Pre-mRNA Splicing, Splice-Site Information Content, Isoform Ratios & mRNA Decay",
+        "lesson_ids": [
+          "molecular-biology-7"
+        ],
+        "assessment_ids": [
+          "molecular-biology-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Non-Coding RNA, RISC Kinetic Turnover & Competitive Endogenous Sequestration",
+        "lesson_ids": [
+          "molecular-biology-8"
+        ],
+        "assessment_ids": [
+          "molecular-biology-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Translation Initiation, Ribosome Kinetic Proofreading, Codon Dwell Times & Polysome Flux",
+        "lesson_ids": [
+          "molecular-biology-9"
+        ],
+        "assessment_ids": [
+          "molecular-biology-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Quantitative Gene Regulatory Networks: Lac/Lambda Switches, Bistability & Feed-Forward Dynamics",
+        "lesson_ids": [
+          "molecular-biology-10"
+        ],
+        "assessment_ids": [
+          "molecular-biology-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Stochastic Gene Expression: Telegraph Models, Bursting, Fano Factor & Noise Decomposition",
+        "lesson_ids": [
+          "molecular-biology-11"
+        ],
+        "assessment_ids": [
+          "molecular-biology-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "CRISPR-Cas targeting thermodynamics & quantitative molecular assays",
+        "lesson_ids": [
+          "molecular-biology-12",
+          "molecular-biology-13"
+        ],
+        "assessment_ids": [
+          "molecular-biology-12-practice",
+          "molecular-biology-13-practice"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Virtual lab: transcriptional/CRISPRi reconciliation & integrative project guide",
+        "lesson_ids": [
+          "molecular-biology-14",
+          "molecular-biology-project-guide"
+        ],
+        "assessment_ids": [
+          "molecular-biology-14-lab",
+          "molecular-biology-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative central-dogma synthesis & causal-vs-associative perturbation audit",
+        "lesson_ids": [
+          "molecular-biology-15",
+          "molecular-biology-16"
+        ],
+        "assessment_ids": [
+          "molecular-biology-15-practice",
+          "molecular-biology-16-practice",
+          "molecular-biology-integrative-project",
+          "molecular-biology-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured; proposed 14-week partial scope awaiting learner timing and subject-matter review."
+  },
+  "modules": [
+    {
+      "id": "molecular-biology-module-1",
+      "title": "Nucleic Acid Structure, Nearest-Neighbor Thermodynamics & DNA Supercoiling",
+      "source_ids": [
+        "molbio-mit-ocw-7-28x-landing",
+        "molbio-openstax-bio2e-ch14-dna"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-biology-1",
+          "title": "Nucleic Acid Structure, Nearest-Neighbor Thermodynamics & DNA Supercoiling",
+          "reading": "modules/01-nucleic-acid-thermodynamics-supercoiling.md",
+          "objectives": [
+            "molecular-biology-1-objective-1",
+            "molecular-biology-1-objective-2",
+            "molecular-biology-1-objective-3"
+          ],
+          "worked_example": "For synthetic non-self-complementary probe SynthOligo-1A (dH = -168.0 kcal/mol, dS = -0.460 kcal/(mol*K), C_T = 2.0 uM), R*ln(C_T/4) = -0.02883 kcal/(mol*K), giving Tm = -168.0/(-0.48883) = 343.68 K. For a 4200 bp relaxed cccDNA (Lk0 = 400), introducing dLk = -24 yields sigma = -0.060 and Lk = 376.",
+          "question_ids": [
+            "molecular-biology-1:duplex-tm",
+            "molecular-biology-1:superhelical-density",
+            "molecular-biology-1:hybrid-topo-table",
+            "molecular-biology-1:na-thermodynamics-select",
+            "molecular-biology-1:supercoil-nick-effect",
+            "molecular-biology-1:nn-order-dependence"
+          ],
+          "card_ids": [
+            "molecular-biology-1-card-1",
+            "molecular-biology-1-card-2",
+            "molecular-biology-1-card-3",
+            "molecular-biology-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-biology-module-2",
+      "title": "Chromatin Organization, Nucleosome Occupancy Models & Accessibility Thermodynamics",
+      "source_ids": [
+        "molbio-mit-ocw-7-06x-landing",
+        "molbio-mit-ocw-7-28x-landing"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-biology-2",
+          "title": "Chromatin Organization, Nucleosome Occupancy Models & Accessibility Thermodynamics",
+          "reading": "modules/02-chromatin-nucleosome-accessibility.md",
+          "objectives": [
+            "molecular-biology-2-objective-1",
+            "molecular-biology-2-objective-2",
+            "molecular-biology-2-objective-3"
+          ],
+          "worked_example": "On synthetic promoter SynthProm-2B, a motif buried inside a nucleosome with unwrapping penalty dG_unwrap = 4.60 kB T has K_acc = exp(-4.60) = 0.01005. For a TF with K_d,naked = 2.00 nM at 50.0 nM, K_d,app rises to 2.00*(1 + 1/0.01005) = 200.97 nM, dropping occupancy from 0.9615 to 0.1992.",
+          "question_ids": [
+            "molecular-biology-2:boltzmann-nuc-occ",
+            "molecular-biology-2:apparent-kd-chromatin",
+            "molecular-biology-2:chromatin-access-table",
+            "molecular-biology-2:chromatin-models-select",
+            "molecular-biology-2:reader-writer-bistability",
+            "molecular-biology-2:nucleosome-topology"
+          ],
+          "card_ids": [
+            "molecular-biology-2-card-1",
+            "molecular-biology-2-card-2",
+            "molecular-biology-2-card-3",
+            "molecular-biology-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-biology-module-3",
+      "title": "DNA Replication Kinetics, Processivity, Okazaki Timing & Telomere Scaling",
+      "source_ids": [
+        "molbio-mit-ocw-7-28x-landing",
+        "molbio-openstax-bio2e-ch14-dna"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-biology-3",
+          "title": "DNA Replication Kinetics, Processivity, Okazaki Timing & Telomere Scaling",
+          "reading": "modules/03-dna-replication-kinetics-telomeres.md",
+          "objectives": [
+            "molecular-biology-3-objective-1",
+            "molecular-biology-3-objective-2",
+            "molecular-biology-3-objective-3"
+          ],
+          "worked_example": "For synthetic chromosome SynthChrom-3A (1.20 × 10⁸ bp, 2000 bidirectional origins, v_fork = 1500 bp/min), minimum S-phase duration is 1.20 × 10⁸ / (4000 * 1500) = 20.0 min. With 180 nt Okazaki fragments, cycle period is 180/1500 = 0.120 min (7.20 s). Starting at 9000 bp with 75 bp/division loss hits 3000 bp in 80 divisions.",
+          "question_ids": [
+            "molecular-biology-3:min-s-phase",
+            "molecular-biology-3:telomere-divisions",
+            "molecular-biology-3:replisome-fidelity-table",
+            "molecular-biology-3:replication-licensing-select",
+            "molecular-biology-3:okazaki-cycle-time",
+            "molecular-biology-3:telomerase-homeostasis"
+          ],
+          "card_ids": [
+            "molecular-biology-3-card-1",
+            "molecular-biology-3-card-2",
+            "molecular-biology-3-card-3",
+            "molecular-biology-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-biology-module-4",
+      "title": "DNA Damage Kinetics, Excision Repair, Proofreading & DSB Pathway Flux",
+      "source_ids": [
+        "molbio-mit-ocw-7-28x-landing",
+        "molbio-mit-ocw-7-03-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-biology-4",
+          "title": "DNA Damage Kinetics, Excision Repair, Proofreading & DSB Pathway Flux",
+          "reading": "modules/04-dna-damage-repair-flux.md",
+          "objectives": [
+            "molecular-biology-4-objective-1",
+            "molecular-biology-4-objective-2",
+            "molecular-biology-4-objective-3"
+          ],
+          "worked_example": "In SynthRepair-4A (1.20 × 10⁹ cytosines, k_dam = 2.00 × 10⁻¹² /s, k_rep = 4.00 × 10⁻³ /s), steady-state uracil load is 0.600 lesions/cell. For a DSB with k_NHEJ = 0.45 /h and k_HR = 0.30 /h, total clearance rate is 0.75 /h (tau_DSB = 1.333 h) and HR branching fraction is 0.400.",
+          "question_ids": [
+            "molecular-biology-4:steady-lesion-load",
+            "molecular-biology-4:dsb-hr-fraction",
+            "molecular-biology-4:proofreading-dsb-table",
+            "molecular-biology-4:repair-pathways-select",
+            "molecular-biology-4:mmr-strand-loss",
+            "molecular-biology-4:ku70-loss-flux"
+          ],
+          "card_ids": [
+            "molecular-biology-4-card-1",
+            "molecular-biology-4-card-2",
+            "molecular-biology-4-card-3",
+            "molecular-biology-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-biology-module-5",
+      "title": "Transcription Biophysics: RNAP Initiation, Boltzmann TF Occupancy & Elongation Pauses",
+      "source_ids": [
+        "molbio-mit-ocw-7-28x-landing",
+        "molbio-openstax-bio2e-ch15-genes"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-biology-5",
+          "title": "Transcription Biophysics: RNAP Initiation, Boltzmann TF Occupancy & Elongation Pauses",
+          "reading": "modules/05-transcription-biophysics-rnap-boltzmann.md",
+          "objectives": [
+            "molecular-biology-5-objective-1",
+            "molecular-biology-5-objective-2",
+            "molecular-biology-5-objective-3"
+          ],
+          "worked_example": "On synthetic weak promoter SynthProm-5A (N_NS = 4.6 × 10⁶ bp), R = 400 repressors with binding advantage 13.5 kB T give dimensionless weight 63.43 and fold-change FC_rep = 1/(1 + 63.43) = 0.01552. Across an 1800 nt gene (v0 = 60 nt/s) with 4 pause sites (p = 0.50, dwell 7.5 s), effective speed drops to 40.0 nt/s.",
+          "question_ids": [
+            "molecular-biology-5:boltzmann-repression-fc",
+            "molecular-biology-5:pause-elongation-speed",
+            "molecular-biology-5:activation-boltzmann-table",
+            "molecular-biology-5:transcription-physics-select",
+            "molecular-biology-5:footprint-queue-limit",
+            "molecular-biology-5:weak-promoter-breakdown"
+          ],
+          "card_ids": [
+            "molecular-biology-5-card-1",
+            "molecular-biology-5-card-2",
+            "molecular-biology-5-card-3",
+            "molecular-biology-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-biology-module-6",
+      "title": "Eukaryotic Transcriptional Control: Enhancers, Mediator Cooperativity & Condensates",
+      "source_ids": [
+        "molbio-mit-ocw-7-06x-landing",
+        "molbio-openstax-bio2e-ch16-regulation"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-biology-6",
+          "title": "Eukaryotic Transcriptional Control: Enhancers, Mediator Cooperativity & Condensates",
+          "reading": "modules/06-eukaryotic-transcriptional-control.md",
+          "objectives": [
+            "molecular-biology-6-objective-1",
+            "molecular-biology-6-objective-2",
+            "molecular-biology-6-objective-3"
+          ],
+          "worked_example": "For cooperative enhanceosome SynthEnh-6C (n_H = 3.0, K_0.5 = 40.0 nM), activity at [TF] = 80.0 nM is 8/9 = 0.8889 and the 10%-90% span is 81^(1/3) = 4.327-fold. With nuclear Mediator c_bar = 15.0 nM, volume fraction 0.020, and P_part = 25.0, condensate concentration is 375.0 / 1.48 = 253.38 nM.",
+          "question_ids": [
+            "molecular-biology-6:hill-dynamic-span",
+            "molecular-biology-6:condensate-c-in",
+            "molecular-biology-6:enhancer-loop-duty-table",
+            "molecular-biology-6:eukaryotic-control-select",
+            "molecular-biology-6:hill-vs-mechanism",
+            "molecular-biology-6:condensate-volume-limit"
+          ],
+          "card_ids": [
+            "molecular-biology-6-card-1",
+            "molecular-biology-6-card-2",
+            "molecular-biology-6-card-3",
+            "molecular-biology-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-biology-module-7",
+      "title": "Pre-mRNA Splicing, Splice-Site Information Content, Isoform Ratios & mRNA Decay",
+      "source_ids": [
+        "molbio-mit-ocw-7-28x-landing",
+        "molbio-openstax-bio2e-ch15-genes"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-biology-7",
+          "title": "Pre-mRNA Splicing, Splice-Site Information Content, Isoform Ratios & mRNA Decay",
+          "reading": "modules/07-pre-mrna-splicing-mrna-decay.md",
+          "objectives": [
+            "molecular-biology-7-objective-1",
+            "molecular-biology-7-objective-2",
+            "molecular-biology-7-objective-3"
+          ],
+          "worked_example": "In SynthExon-7B, a purine-only splice position (p_A = p_G = 0.50, uniform q = 0.25) carries 1.00 bit of information. When nascent inclusion k_inc = 0.30 /min competes with PTC-skipping k_skip = 0.60 /min while NMD accelerates gamma_S = 0.300 /min vs. gamma_I = 0.050 /min, steady-state PSI shifts from 0.333 to 6.00/(6.00 + 2.00) = 0.750.",
+          "question_ids": [
+            "molecular-biology-7:splice-info-bits",
+            "molecular-biology-7:mrna-decay-time",
+            "molecular-biology-7:splicing-nmd-table",
+            "molecular-biology-7:splicing-decay-select",
+            "molecular-biology-7:pwm-additivity-limit",
+            "molecular-biology-7:response-speed-cost"
+          ],
+          "card_ids": [
+            "molecular-biology-7-card-1",
+            "molecular-biology-7-card-2",
+            "molecular-biology-7-card-3",
+            "molecular-biology-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-biology-module-8",
+      "title": "Non-Coding RNA, RISC Kinetic Turnover & Competitive Endogenous Sequestration",
+      "source_ids": [
+        "molbio-mit-ocw-7-28x-landing",
+        "molbio-openstax-bio2e-ch16-regulation"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-biology-8",
+          "title": "Non-Coding RNA, RISC Kinetic Turnover & Competitive Endogenous Sequestration",
+          "reading": "modules/08-ncrna-risc-silencing-cerna.md",
+          "objectives": [
+            "molecular-biology-8-objective-1",
+            "molecular-biology-8-objective-2",
+            "molecular-biology-8-objective-3"
+          ],
+          "worked_example": "For SynthRNA-8A (alpha_m = 4.00 nM/h, gamma_m = 0.200 /h, E_T = 2.00 nM, k_cat = 3.00 /h, K_M = 10.0 nM), linear k_RISC = 0.600 /h predicts m_ss = 5.00 nM (R_miR = 0.250), whereas exact Michaelis-Menten steady state yields m_ss = 7.32 nM due to partial target saturation.",
+          "question_ids": [
+            "molecular-biology-8:risc-linear-repression",
+            "molecular-biology-8:mm-risc-steady-state",
+            "molecular-biology-8:cerna-threshold-table",
+            "molecular-biology-8:ncrna-mechanisms-select",
+            "molecular-biology-8:iff-mirna-buffering",
+            "molecular-biology-8:mirna-basal-stability"
+          ],
+          "card_ids": [
+            "molecular-biology-8-card-1",
+            "molecular-biology-8-card-2",
+            "molecular-biology-8-card-3",
+            "molecular-biology-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-biology-module-9",
+      "title": "Translation Initiation, Ribosome Kinetic Proofreading, Codon Dwell Times & Polysome Flux",
+      "source_ids": [
+        "molbio-mit-ocw-7-28x-landing",
+        "molbio-mit-ocw-7-05-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-biology-9",
+          "title": "Translation Initiation, Ribosome Kinetic Proofreading, Codon Dwell Times & Polysome Flux",
+          "reading": "modules/09-translation-proofreading-polysomes.md",
+          "objectives": [
+            "molecular-biology-9-objective-1",
+            "molecular-biology-9-objective-2",
+            "molecular-biology-9-objective-3"
+          ],
+          "worked_example": "On SynthORF-9A (300 codons, 280 fast at 0.050 s + 20 slow at 0.300 s), transit time is 20.0 s (mean speed 15.0 codons/s). At initiation flux J = 0.400 /s, polysome occupancy is 8.00 ribosomes. With footprint l = 9 and v0 = 16.0 codons/s, TASEP capacity is J_max = 16.0/(3 + 1)^2 = 1.00 /s.",
+          "question_ids": [
+            "molecular-biology-9:polysome-count",
+            "molecular-biology-9:tasep-jmax",
+            "molecular-biology-9:ribosome-proofreading-table",
+            "molecular-biology-9:translation-select",
+            "molecular-biology-9:rare-codon-collision",
+            "molecular-biology-9:init-vs-elong"
+          ],
+          "card_ids": [
+            "molecular-biology-9-card-1",
+            "molecular-biology-9-card-2",
+            "molecular-biology-9-card-3",
+            "molecular-biology-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-biology-module-10",
+      "title": "Quantitative Gene Regulatory Networks: Lac/Lambda Switches, Bistability & Feed-Forward Dynamics",
+      "source_ids": [
+        "molbio-mit-ocw-7-03-syllabus",
+        "molbio-openstax-bio2e-ch16-regulation"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-biology-10",
+          "title": "Quantitative Gene Regulatory Networks: Lac/Lambda Switches, Bistability & Feed-Forward Dynamics",
+          "reading": "modules/10-gene-regulatory-networks-switches.md",
+          "objectives": [
+            "molecular-biology-10-objective-1",
+            "molecular-biology-10-objective-2",
+            "molecular-biology-10-objective-3"
+          ],
+          "worked_example": "In symmetric toggle switch SynthToggle-10A (n = 2), alpha = 5.00 > 2 yields unstable symmetric fixed point u* = 1.515 (|f'(u*)| = 1.393 > 1) and stable memory states (4.79, 0.209). For a C1-FFL with Y_ss = 100 nM, gamma_Y = 0.100 /min, and K_YZ = 40.0 nM, delay is 10*ln(100/60) = 5.108 min.",
+          "question_ids": [
+            "molecular-biology-10:c1ffl-delay",
+            "molecular-biology-10:toggle-jacobian-slope",
+            "molecular-biology-10:grn-switch-table",
+            "molecular-biology-10:grn-motifs-select",
+            "molecular-biology-10:c1ffl-shutoff-asymmetry",
+            "molecular-biology-10:toggle-alpha-threshold"
+          ],
+          "card_ids": [
+            "molecular-biology-10-card-1",
+            "molecular-biology-10-card-2",
+            "molecular-biology-10-card-3",
+            "molecular-biology-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-biology-module-11",
+      "title": "Stochastic Gene Expression: Telegraph Models, Bursting, Fano Factor & Noise Decomposition",
+      "source_ids": [
+        "molbio-mit-ocw-7-06x-landing",
+        "molbio-mit-ocw-7-05-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-biology-11",
+          "title": "Stochastic Gene Expression: Telegraph Models, Bursting, Fano Factor & Noise Decomposition",
+          "reading": "modules/11-stochastic-gene-expression-bursts.md",
+          "objectives": [
+            "molecular-biology-11-objective-1",
+            "molecular-biology-11-objective-2",
+            "molecular-biology-11-objective-3"
+          ],
+          "worked_example": "For SynthBurst-11B (k_on = 0.020 /min, k_off = 1.20 /min, k_tx = 5.00 /min, gamma_m = 0.100 /min), mean mRNA is 0.8197 and exact Fano factor is 1 + (1.20*5.00)/(1.22*1.32) = 4.726, compared with 1 + 5.00/1.20 = 5.167 in the asymptotic burst limit.",
+          "question_ids": [
+            "molecular-biology-11:telegraph-fano",
+            "molecular-biology-11:extrinsic-fraction",
+            "molecular-biology-11:telegraph-burst-table",
+            "molecular-biology-11:stochastic-noise-select",
+            "molecular-biology-11:translational-burst-amplification",
+            "molecular-biology-11:dual-reporter-assumptions"
+          ],
+          "card_ids": [
+            "molecular-biology-11-card-1",
+            "molecular-biology-11-card-2",
+            "molecular-biology-11-card-3",
+            "molecular-biology-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-biology-module-12",
+      "title": "Genome Perturbation & CRISPR-Cas Targeting Thermodynamics (Non-Clinical Model)",
+      "source_ids": [
+        "molbio-mit-ocw-7-01sc-recombinant-dna",
+        "molbio-openstax-bio2e-ch17-biotech"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-biology-12",
+          "title": "Genome Perturbation & CRISPR-Cas Targeting Thermodynamics (Non-Clinical Model)",
+          "reading": "modules/12-crispr-cas-targeting-thermodynamics.md",
+          "objectives": [
+            "molecular-biology-12-objective-1",
+            "molecular-biology-12-objective-2",
+            "molecular-biology-12-objective-3"
+          ],
+          "worked_example": "In SynthGuide-12A (K_d0 = 0.500 nM, ddG_mm = 2.40 kcal/mol, RT = 0.616 kcal/mol), S_off = exp(2.40/0.616) = 49.21 gives K_d(off) = 24.605 nM. Raising dCas9 from 5.0 nM to 100.0 nM pushes off-target residual transcription down from 0.8311 to 0.1974.",
+          "question_ids": [
+            "molecular-biology-12:crispr-offtarget-kd",
+            "molecular-biology-12:cas9-cleavage-prob",
+            "molecular-biology-12:crispri-saturation-table",
+            "molecular-biology-12:crispr-biophysics-select",
+            "molecular-biology-12:seed-vs-distal",
+            "molecular-biology-12:nonclinical-scope-crispr"
+          ],
+          "card_ids": [
+            "molecular-biology-12-card-1",
+            "molecular-biology-12-card-2",
+            "molecular-biology-12-card-3",
+            "molecular-biology-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-biology-module-13",
+      "title": "Quantitative Molecular Assays: qPCR Efficiency Bounds, RNA-seq Normalization & ChIP-seq Enrichment",
+      "source_ids": [
+        "molbio-mit-ocw-7-01sc-molecular-biology",
+        "molbio-openstax-bio2e-ch17-biotech"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-biology-13",
+          "title": "Quantitative Molecular Assays: qPCR Efficiency Bounds, RNA-seq Normalization & ChIP-seq Enrichment",
+          "reading": "modules/13-quantitative-molecular-assays.md",
+          "objectives": [
+            "molecular-biology-13-objective-1",
+            "molecular-biology-13-objective-2",
+            "molecular-biology-13-objective-3"
+          ],
+          "worked_example": "In SynthAssay-13A, a target amplicon with E_target = 0.680 and dCq = +7.00 (ideal reference dCq = 0) yields Pfaffl fold-change 1.68^(-7.00) = 0.02652, whereas naive 2^(-7.00) = 0.007813 underestimates expression by 3.39-fold.",
+          "question_ids": [
+            "molecular-biology-13:qpcr-eff-from-slope",
+            "molecular-biology-13:chip-enrichment",
+            "molecular-biology-13:tpm-deseq-table",
+            "molecular-biology-13:assays-select",
+            "molecular-biology-13:pfaffl-vs-livak-bias",
+            "molecular-biology-13:chip-input-purpose"
+          ],
+          "card_ids": [
+            "molecular-biology-13-card-1",
+            "molecular-biology-13-card-2",
+            "molecular-biology-13-card-3",
+            "molecular-biology-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-biology-module-14",
+      "title": "Virtual Lab: Synthetic Transcriptional / CRISPRi Perturbation & qPCR / RNA-seq Reconciliation",
+      "source_ids": [
+        "molbio-mit-ocw-7-01sc-recombinant-dna",
+        "molbio-openstax-bio2e-ch17-biotech"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-biology-14",
+          "title": "Virtual Lab: Synthetic Transcriptional / CRISPRi Perturbation & qPCR / RNA-seq Reconciliation",
+          "reading": "labs/molecular-biology-perturbation-lab.md",
+          "objectives": [
+            "molecular-biology-14-objective-1",
+            "molecular-biology-14-objective-2",
+            "molecular-biology-14-objective-3"
+          ],
+          "worked_example": "In record MB01 of transcription-perturbation-traces.csv, Kd(0) = 0.500 nM gives f_tx = 1/(1 + 20/0.50) = 0.02439, matching Pfaffl qPCR 1.98^(-5.32) = 0.02639 and RNA-seq TPM ratio 10.0/400.0 = 0.0250.",
+          "question_ids": [
+            "molecular-biology-14:mb02-crispri-ftx",
+            "molecular-biology-14:mb06-pfaffl-fc",
+            "molecular-biology-14:lab-reconciliation",
+            "molecular-biology-14:lab-bounds-select",
+            "molecular-biology-14:mb05-missing-rule",
+            "molecular-biology-14:mb04-naive-ratio"
+          ],
+          "card_ids": [
+            "molecular-biology-14-card-1",
+            "molecular-biology-14-card-2",
+            "molecular-biology-14-card-3",
+            "molecular-biology-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-biology-module-15",
+      "title": "Integrative Gene-Circuit & Perturbation Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "molbio-mit-ocw-7-28x-landing",
+        "molbio-mit-ocw-7-03-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-biology-project-guide",
+          "title": "Integrative Gene-Circuit & Perturbation Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/gene-circuit-audit-project-guide.md",
+          "objectives": [
+            "molecular-biology-project-guide-objective-1",
+            "molecular-biology-project-guide-objective-2",
+            "molecular-biology-project-guide-objective-3"
+          ],
+          "worked_example": "For separate worked candidate X (dH = -162 kcal/mol, dS = -0.450 kcal/(mol*K), C_T = 2.0 uM, R_tf = 460, binding_energy = 13.0 kB T, gamma_m = 0.110 /min, k_on = 0.025, k_off = 1.00, k_tx = 4.00 /min, ddG_mm = 2.60 kcal/mol), Tm = 338.32 K, FC_rep = 0.02210, t_1/2 = 6.301 min, F_m = 4.438, and S_off = 68.09.",
+          "question_ids": [
+            "molecular-biology-project-guide:rehearsal-tm",
+            "molecular-biology-project-guide:rehearsal-fc",
+            "molecular-biology-project-guide:rehearsal-full-reconcile",
+            "molecular-biology-project-guide:rehearsal-assumptions",
+            "molecular-biology-project-guide:rehearsal-soff-beta",
+            "molecular-biology-project-guide:rehearsal-scope-boundary"
+          ],
+          "card_ids": [
+            "molecular-biology-project-guide-card-1",
+            "molecular-biology-project-guide-card-2",
+            "molecular-biology-project-guide-card-3",
+            "molecular-biology-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-biology-module-16",
+      "title": "Cumulative Quantitative Synthesis: Coupled Central-Dogma Control & Multi-Scale Budgets",
+      "source_ids": [
+        "molbio-mit-ocw-7-28x-landing",
+        "molbio-mit-ocw-7-05-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-biology-15",
+          "title": "Cumulative Quantitative Synthesis: Coupled Central-Dogma Control & Multi-Scale Budgets",
+          "reading": "modules/14-causal-perturbation-synthesis.md",
+          "objectives": [
+            "molecular-biology-15-objective-1",
+            "molecular-biology-15-objective-2",
+            "molecular-biology-15-objective-3"
+          ],
+          "worked_example": "Maintaining mean protein mu_p = 1000 (gamma_p = 0.010 /min, gamma_m = 0.100 /min) via Design-LowBurst (mu_m = 20.0, F_m = 1.50) gives intrinsic protein CV = 8.84%, whereas Design-HighBurst (mu_m = 2.00, F_m = 15.0) inflates CV to 82.6% (87-fold higher variance).",
+          "question_ids": [
+            "molecular-biology-15:coupled-protein-cv",
+            "molecular-biology-15:turnover-atp-flux",
+            "molecular-biology-15:multiscale-timescale-table",
+            "molecular-biology-15:synthesis-select",
+            "molecular-biology-15:slow-chromatin-bimodality",
+            "molecular-biology-15:cost-vs-precision"
+          ],
+          "card_ids": [
+            "molecular-biology-15-card-1",
+            "molecular-biology-15-card-2",
+            "molecular-biology-15-card-3",
+            "molecular-biology-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-biology-module-17",
+      "title": "Case Analysis: Causal Mechanism vs. Associative Confounding in Molecular Perturbation Audits",
+      "source_ids": [
+        "molbio-mit-ocw-7-01sc-molecular-biology",
+        "molbio-mit-ocw-7-03-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-biology-16",
+          "title": "Case Analysis: Causal Mechanism vs. Associative Confounding in Molecular Perturbation Audits",
+          "reading": "modules/15-causal-associative-perturbation-audit.md",
+          "objectives": [
+            "molecular-biology-16-objective-1",
+            "molecular-biology-16-objective-2",
+            "molecular-biology-16-objective-3"
+          ],
+          "worked_example": "In SynthAudit-15A, Locus-Z drops 5-fold in TPM (250 to 50) while DESeq2 normalized counts stay 1000 vs. 1020 (compositional artifact), and Locus-W drops 4-fold in steady-state mRNA (80 to 20) at constant nascent alpha_m = 8.0 /min, proving gamma_m accelerated 4-fold from 0.100 to 0.400 /min.",
+          "question_ids": [
+            "molecular-biology-16:audit-decay-gamma",
+            "molecular-biology-16:audit-tpm-inflation",
+            "molecular-biology-16:causal-audit-table",
+            "molecular-biology-16:causal-confounding-select",
+            "molecular-biology-16:splicing-vs-nmd-audit",
+            "molecular-biology-16:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "molecular-biology-16-card-1",
+            "molecular-biology-16-card-2",
+            "molecular-biology-16-card-3",
+            "molecular-biology-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "molecular-biology-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Nucleic Acid Structure, Nearest-Neighbor Thermodynamics & DNA Supercoiling practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "molecular-biology-1-objective-1",
+        "molecular-biology-1-objective-2",
+        "molecular-biology-1-objective-3",
+        "molecular-biology-outcome-1"
+      ],
+      "question_ids": [
+        "molecular-biology-1:duplex-tm",
+        "molecular-biology-1:superhelical-density",
+        "molecular-biology-1:hybrid-topo-table",
+        "molecular-biology-1:na-thermodynamics-select",
+        "molecular-biology-1:supercoil-nick-effect",
+        "molecular-biology-1:nn-order-dependence"
+      ],
+      "points": 9
+    },
+    {
+      "id": "molecular-biology-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Chromatin Organization, Nucleosome Occupancy Models & Accessibility Thermodynamics practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "molecular-biology-2-objective-1",
+        "molecular-biology-2-objective-2",
+        "molecular-biology-2-objective-3",
+        "molecular-biology-outcome-1"
+      ],
+      "question_ids": [
+        "molecular-biology-2:boltzmann-nuc-occ",
+        "molecular-biology-2:apparent-kd-chromatin",
+        "molecular-biology-2:chromatin-access-table",
+        "molecular-biology-2:chromatin-models-select",
+        "molecular-biology-2:reader-writer-bistability",
+        "molecular-biology-2:nucleosome-topology"
+      ],
+      "points": 9
+    },
+    {
+      "id": "molecular-biology-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "DNA Replication Kinetics, Processivity, Okazaki Timing & Telomere Scaling practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "molecular-biology-3-objective-1",
+        "molecular-biology-3-objective-2",
+        "molecular-biology-3-objective-3",
+        "molecular-biology-outcome-2"
+      ],
+      "question_ids": [
+        "molecular-biology-3:min-s-phase",
+        "molecular-biology-3:telomere-divisions",
+        "molecular-biology-3:replisome-fidelity-table",
+        "molecular-biology-3:replication-licensing-select",
+        "molecular-biology-3:okazaki-cycle-time",
+        "molecular-biology-3:telomerase-homeostasis"
+      ],
+      "points": 9
+    },
+    {
+      "id": "molecular-biology-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "DNA Damage Kinetics, Excision Repair, Proofreading & DSB Pathway Flux practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "molecular-biology-4-objective-1",
+        "molecular-biology-4-objective-2",
+        "molecular-biology-4-objective-3",
+        "molecular-biology-outcome-2"
+      ],
+      "question_ids": [
+        "molecular-biology-4:steady-lesion-load",
+        "molecular-biology-4:dsb-hr-fraction",
+        "molecular-biology-4:proofreading-dsb-table",
+        "molecular-biology-4:repair-pathways-select",
+        "molecular-biology-4:mmr-strand-loss",
+        "molecular-biology-4:ku70-loss-flux"
+      ],
+      "points": 9
+    },
+    {
+      "id": "molecular-biology-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Transcription Biophysics: RNAP Initiation, Boltzmann TF Occupancy & Elongation Pauses practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "molecular-biology-5-objective-1",
+        "molecular-biology-5-objective-2",
+        "molecular-biology-5-objective-3",
+        "molecular-biology-outcome-3"
+      ],
+      "question_ids": [
+        "molecular-biology-5:boltzmann-repression-fc",
+        "molecular-biology-5:pause-elongation-speed",
+        "molecular-biology-5:activation-boltzmann-table",
+        "molecular-biology-5:transcription-physics-select",
+        "molecular-biology-5:footprint-queue-limit",
+        "molecular-biology-5:weak-promoter-breakdown"
+      ],
+      "points": 9
+    },
+    {
+      "id": "molecular-biology-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Eukaryotic Transcriptional Control: Enhancers, Mediator Cooperativity & Condensates practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "molecular-biology-6-objective-1",
+        "molecular-biology-6-objective-2",
+        "molecular-biology-6-objective-3",
+        "molecular-biology-outcome-3"
+      ],
+      "question_ids": [
+        "molecular-biology-6:hill-dynamic-span",
+        "molecular-biology-6:condensate-c-in",
+        "molecular-biology-6:enhancer-loop-duty-table",
+        "molecular-biology-6:eukaryotic-control-select",
+        "molecular-biology-6:hill-vs-mechanism",
+        "molecular-biology-6:condensate-volume-limit"
+      ],
+      "points": 9
+    },
+    {
+      "id": "molecular-biology-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Pre-mRNA Splicing, Splice-Site Information Content, Isoform Ratios & mRNA Decay practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "molecular-biology-7-objective-1",
+        "molecular-biology-7-objective-2",
+        "molecular-biology-7-objective-3",
+        "molecular-biology-outcome-3"
+      ],
+      "question_ids": [
+        "molecular-biology-7:splice-info-bits",
+        "molecular-biology-7:mrna-decay-time",
+        "molecular-biology-7:splicing-nmd-table",
+        "molecular-biology-7:splicing-decay-select",
+        "molecular-biology-7:pwm-additivity-limit",
+        "molecular-biology-7:response-speed-cost"
+      ],
+      "points": 9
+    },
+    {
+      "id": "molecular-biology-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Non-Coding RNA, RISC Kinetic Turnover & Competitive Endogenous Sequestration practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "molecular-biology-8-objective-1",
+        "molecular-biology-8-objective-2",
+        "molecular-biology-8-objective-3",
+        "molecular-biology-outcome-3"
+      ],
+      "question_ids": [
+        "molecular-biology-8:risc-linear-repression",
+        "molecular-biology-8:mm-risc-steady-state",
+        "molecular-biology-8:cerna-threshold-table",
+        "molecular-biology-8:ncrna-mechanisms-select",
+        "molecular-biology-8:iff-mirna-buffering",
+        "molecular-biology-8:mirna-basal-stability"
+      ],
+      "points": 9
+    },
+    {
+      "id": "molecular-biology-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Translation Initiation, Ribosome Kinetic Proofreading, Codon Dwell Times & Polysome Flux practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "molecular-biology-9-objective-1",
+        "molecular-biology-9-objective-2",
+        "molecular-biology-9-objective-3",
+        "molecular-biology-outcome-2"
+      ],
+      "question_ids": [
+        "molecular-biology-9:polysome-count",
+        "molecular-biology-9:tasep-jmax",
+        "molecular-biology-9:ribosome-proofreading-table",
+        "molecular-biology-9:translation-select",
+        "molecular-biology-9:rare-codon-collision",
+        "molecular-biology-9:init-vs-elong"
+      ],
+      "points": 9
+    },
+    {
+      "id": "molecular-biology-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Quantitative Gene Regulatory Networks: Lac/Lambda Switches, Bistability & Feed-Forward Dynamics practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "molecular-biology-10-objective-1",
+        "molecular-biology-10-objective-2",
+        "molecular-biology-10-objective-3",
+        "molecular-biology-outcome-4"
+      ],
+      "question_ids": [
+        "molecular-biology-10:c1ffl-delay",
+        "molecular-biology-10:toggle-jacobian-slope",
+        "molecular-biology-10:grn-switch-table",
+        "molecular-biology-10:grn-motifs-select",
+        "molecular-biology-10:c1ffl-shutoff-asymmetry",
+        "molecular-biology-10:toggle-alpha-threshold"
+      ],
+      "points": 9
+    },
+    {
+      "id": "molecular-biology-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Stochastic Gene Expression: Telegraph Models, Bursting, Fano Factor & Noise Decomposition practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "molecular-biology-11-objective-1",
+        "molecular-biology-11-objective-2",
+        "molecular-biology-11-objective-3",
+        "molecular-biology-outcome-4"
+      ],
+      "question_ids": [
+        "molecular-biology-11:telegraph-fano",
+        "molecular-biology-11:extrinsic-fraction",
+        "molecular-biology-11:telegraph-burst-table",
+        "molecular-biology-11:stochastic-noise-select",
+        "molecular-biology-11:translational-burst-amplification",
+        "molecular-biology-11:dual-reporter-assumptions"
+      ],
+      "points": 9
+    },
+    {
+      "id": "molecular-biology-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Genome Perturbation & CRISPR-Cas Targeting Thermodynamics (Non-Clinical Model) practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "molecular-biology-12-objective-1",
+        "molecular-biology-12-objective-2",
+        "molecular-biology-12-objective-3",
+        "molecular-biology-outcome-4"
+      ],
+      "question_ids": [
+        "molecular-biology-12:crispr-offtarget-kd",
+        "molecular-biology-12:cas9-cleavage-prob",
+        "molecular-biology-12:crispri-saturation-table",
+        "molecular-biology-12:crispr-biophysics-select",
+        "molecular-biology-12:seed-vs-distal",
+        "molecular-biology-12:nonclinical-scope-crispr"
+      ],
+      "points": 9
+    },
+    {
+      "id": "molecular-biology-13-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Quantitative Molecular Assays: qPCR Efficiency Bounds, RNA-seq Normalization & ChIP-seq Enrichment practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "molecular-biology-13-objective-1",
+        "molecular-biology-13-objective-2",
+        "molecular-biology-13-objective-3",
+        "molecular-biology-outcome-5"
+      ],
+      "question_ids": [
+        "molecular-biology-13:qpcr-eff-from-slope",
+        "molecular-biology-13:chip-enrichment",
+        "molecular-biology-13:tpm-deseq-table",
+        "molecular-biology-13:assays-select",
+        "molecular-biology-13:pfaffl-vs-livak-bias",
+        "molecular-biology-13:chip-input-purpose"
+      ],
+      "points": 9
+    },
+    {
+      "id": "molecular-biology-14-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic transcriptional and CRISPRi perturbation reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "molecular-biology-14-objective-1",
+        "molecular-biology-14-objective-2",
+        "molecular-biology-14-objective-3",
+        "molecular-biology-outcome-5"
+      ],
+      "question_ids": [
+        "molecular-biology-14:mb02-crispri-ftx",
+        "molecular-biology-14:mb06-pfaffl-fc",
+        "molecular-biology-14:lab-reconciliation",
+        "molecular-biology-14:lab-bounds-select",
+        "molecular-biology-14:mb05-missing-rule",
+        "molecular-biology-14:mb04-naive-ratio"
+      ],
+      "points": 10
+    },
+    {
+      "id": "molecular-biology-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Integrative gene-circuit audit project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "molecular-biology-project-guide-objective-1",
+        "molecular-biology-project-guide-objective-2",
+        "molecular-biology-project-guide-objective-3",
+        "molecular-biology-outcome-6"
+      ],
+      "question_ids": [
+        "molecular-biology-project-guide:rehearsal-tm",
+        "molecular-biology-project-guide:rehearsal-fc",
+        "molecular-biology-project-guide:rehearsal-full-reconcile",
+        "molecular-biology-project-guide:rehearsal-assumptions",
+        "molecular-biology-project-guide:rehearsal-soff-beta",
+        "molecular-biology-project-guide:rehearsal-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "molecular-biology-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: Coupled Central-Dogma Control & Multi-Scale Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "molecular-biology-15-objective-1",
+        "molecular-biology-15-objective-2",
+        "molecular-biology-15-objective-3",
+        "molecular-biology-outcome-6"
+      ],
+      "question_ids": [
+        "molecular-biology-15:coupled-protein-cv",
+        "molecular-biology-15:turnover-atp-flux",
+        "molecular-biology-15:multiscale-timescale-table",
+        "molecular-biology-15:synthesis-select",
+        "molecular-biology-15:slow-chromatin-bimodality",
+        "molecular-biology-15:cost-vs-precision"
+      ],
+      "points": 9
+    },
+    {
+      "id": "molecular-biology-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Causal Mechanism vs. Associative Confounding in Molecular Perturbation Audits practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "molecular-biology-16-objective-1",
+        "molecular-biology-16-objective-2",
+        "molecular-biology-16-objective-3",
+        "molecular-biology-outcome-6"
+      ],
+      "question_ids": [
+        "molecular-biology-16:audit-decay-gamma",
+        "molecular-biology-16:audit-tpm-inflation",
+        "molecular-biology-16:causal-audit-table",
+        "molecular-biology-16:causal-confounding-select",
+        "molecular-biology-16:splicing-vs-nmd-audit",
+        "molecular-biology-16:scope-exclusion-check"
+      ],
+      "points": 9
+    },
+    {
+      "id": "molecular-biology-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Integrative gene-circuit audit project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "molecular-biology-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Molecular biology causal-vs-associative perturbation audit self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/transcription-perturbation-traces.csv",
+    "assignments/gene-circuit-rehearsal.csv",
+    "assessment-specs/gene-circuit-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "limitations": [
+    "Partial 0.1.0 package awaiting qualified subject-matter review and measured learner workload timing.",
+    "Formative-only practice items and zero-point self-assessment Case studio rubrics; no summative exams or academic credit.",
+    "All loci, thermodynamic energies, rate constants, sequencing counts, and screening candidates are original synthetic mathematical models."
+  ],
+  "intentionally_omitted": [
+    "Theoretical human dosing, therapeutic oligonucleotide/CRISPR delivery, and clinical gene-therapy translation.",
+    "Clinical trial endpoints, diagnostic cutoff calibration, and regulatory approval pathways (FDA/EMA).",
+    "Commercialization, manufacturing scale-up, and wet-lab bench protocols (cloning, PCR master mixes, transfection, or sequencing library prep)."
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Molecular Biology course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic transcriptional/CRISPRi virtual lab, optional integrative gene-circuit project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ]
+}

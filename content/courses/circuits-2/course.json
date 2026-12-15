@@ -1,0 +1,1716 @@
+{
+  "schema_version": "1.0",
+  "id": "circuits-2",
+  "title": "Electrical Circuits II",
+  "description": "Quantitative first-principles second-semester circuit analysis linking sinusoidal phasors and AC network theorems, complex power and power-factor correction, balanced three-phase Y/Delta systems and two-wattmeter power, mutual inductance and ideal/linear transformers, second-order RLC transients, unilateral Laplace-domain circuits with initial conditions, transfer functions and BIBO/Routh stability, Bode magnitude/phase asymptotes, series/parallel resonance and Q-factor, passive and active Butterworth/Sallen-Key filters, two-port Z/Y/h/ABCD cascades, and Fourier-series periodic steady state across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Electrical engineering",
+  "level": "Year 2",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Electrical Circuits II course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV three-phase/resonance/Bode virtual lab, 1 optional coupled power-transformer-filter project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "circuits-1"
+    ],
+    "recommended_course_ids": [
+      "signals-and-systems"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "DC resistive network analysis (KCL/KVL, nodal, mesh, Thevenin/Norton), first-order RC/RL transients, and complex-number arithmetic",
+      "Single-variable calculus and introductory ordinary differential equations"
+    ],
+    "statement": "Recommended sequence: Electrical Circuits I; Signals and Systems (recommended). These project-planned dependencies do not establish any university admission or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "circuits-2-outcome-1",
+      "description": "Analyze sinusoidal steady-state linear networks using complex phasors, impedance/admittance matrices, AC Thevenin/Norton equivalents, and complex power conservation with shunt power-factor correction.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "circuits-2-outcome-2",
+      "description": "Solve balanced three-phase Y/Delta networks, two-wattmeter power balances, magnetically coupled circuits with dot polarity, and ideal-transformer impedance-matching networks.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "circuits-2-outcome-3",
+      "description": "Formulate second-order RLC differential responses and unilateral Laplace-domain circuits with nonzero initial conditions to compute complete time waveforms, transfer functions, pole-zero maps, and BIBO/Routh stability.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "circuits-2-outcome-4",
+      "description": "Construct Bode magnitude/phase responses, evaluate series/parallel resonance quality factor Q and bandwidth, design passive/active Butterworth and Sallen-Key filters, and manipulate two-port Z/Y/h/ABCD cascades.",
+      "bloom": "apply"
+    },
+    {
+      "id": "circuits-2-outcome-5",
+      "description": "Compute periodic steady-state responses, Parseval harmonic power, Total Harmonic Distortion (THD), and true power factor via Fourier series, and reconcile synthetic multi-channel bench traces while preserving unrecorded channels and sweep provenance.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "circuits-2-outcome-6",
+      "description": "Synthesize coupled three-phase, transformer, active-filter, and harmonic constraints and evaluate mathematical parameter identifiability without making operational utility-grid, licensing, or clinical safety claims.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "circuits-2-1-objective-1",
+      "description": "Compute complex impedance, admittance, and phasor voltage/current division across R, L, and C branches.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-1"
+      ]
+    },
+    {
+      "id": "circuits-2-1-objective-2",
+      "description": "Reduce linear AC subnetworks to sinusoidal Thevenin and Norton equivalents at a specified angular frequency.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-1"
+      ]
+    },
+    {
+      "id": "circuits-2-1-objective-3",
+      "description": "Apply multi-frequency superposition strictly by summing time-domain partial responses rather than phasors of different frequencies.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "circuits-2-outcome-1"
+      ]
+    },
+    {
+      "id": "circuits-2-2-objective-1",
+      "description": "Calculate average power P, reactive power Q, apparent power |S|, and composite power factor from RMS phasors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-1"
+      ]
+    },
+    {
+      "id": "circuits-2-2-objective-2",
+      "description": "Size shunt power-factor correction capacitance C to raise a lagging load to a target power factor.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-1"
+      ]
+    },
+    {
+      "id": "circuits-2-2-objective-3",
+      "description": "Determine conjugate-matched vs. magnitude-constrained maximum average AC power transfer limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "circuits-2-outcome-1"
+      ]
+    },
+    {
+      "id": "circuits-2-3-objective-1",
+      "description": "Convert balanced Delta loads to equivalent Y impedances and compute line and phase currents in abc/acb sequences.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-2"
+      ]
+    },
+    {
+      "id": "circuits-2-3-objective-2",
+      "description": "Calculate balanced three-phase active, reactive, and apparent power from line or phase quantities.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-2"
+      ]
+    },
+    {
+      "id": "circuits-2-3-objective-3",
+      "description": "Reconstruct total three-phase P, Q, and load power factor from two-wattmeter readings and interpret negative readings.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "circuits-2-outcome-2"
+      ]
+    },
+    {
+      "id": "circuits-2-4-objective-1",
+      "description": "Apply the dot convention to determine mutual polarity, series aiding/opposing inductance, and coupling coefficient k <= 1.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-2"
+      ]
+    },
+    {
+      "id": "circuits-2-4-objective-2",
+      "description": "Compute stored magnetic energy and primary input impedance including reflected impedance (wM)^2/(Z2+Z_L) in linear transformers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-2"
+      ]
+    },
+    {
+      "id": "circuits-2-4-objective-3",
+      "description": "Construct T-equivalent uncoupled models and explain why primary impedance is invariant to dot reversal.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "circuits-2-outcome-2"
+      ]
+    },
+    {
+      "id": "circuits-2-5-objective-1",
+      "description": "Reflect secondary impedances across ideal transformers via Z_ref = Z_L / n^2 to match source resistance.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-2"
+      ]
+    },
+    {
+      "id": "circuits-2-5-objective-2",
+      "description": "Compute primary/secondary voltages, currents, and power conservation across two-winding and multi-winding ideal transformers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-2"
+      ]
+    },
+    {
+      "id": "circuits-2-5-objective-3",
+      "description": "Distinguish conducted vs. magnetically transformed autotransformer power and ideal transformer DC blocking.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "circuits-2-outcome-2"
+      ]
+    },
+    {
+      "id": "circuits-2-6-objective-1",
+      "description": "Compute undamped natural frequency w0, Neper frequency alpha, damping ratio zeta, and damped frequency w_d for series/parallel RLC circuits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-3"
+      ]
+    },
+    {
+      "id": "circuits-2-6-objective-2",
+      "description": "Enforce continuity of i_L(0+) and v_C(0+) and evaluate post-switching derivatives from the t = 0+ circuit.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-3"
+      ]
+    },
+    {
+      "id": "circuits-2-6-objective-3",
+      "description": "Classify overdamped, critically damped, and underdamped RLC regimes and explain series/parallel R damping duality.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "circuits-2-outcome-3"
+      ]
+    },
+    {
+      "id": "circuits-2-7-objective-1",
+      "description": "Formulate s-domain Thevenin and Norton equivalents for inductors and capacitors with nonzero initial energy.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-3"
+      ]
+    },
+    {
+      "id": "circuits-2-7-objective-2",
+      "description": "Invert rational Laplace responses via partial-fraction expansion across simple, repeated, and complex-conjugate poles.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-3"
+      ]
+    },
+    {
+      "id": "circuits-2-7-objective-3",
+      "description": "Apply Initial and Final Value Theorems while screening for strictly proper forms and open-LHP stability.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "circuits-2-outcome-3"
+      ]
+    },
+    {
+      "id": "circuits-2-8-objective-1",
+      "description": "Derive zero-state network transfer functions H(s), DC gains, pole-zero locations, and impulse responses.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-3"
+      ]
+    },
+    {
+      "id": "circuits-2-8-objective-2",
+      "description": "Evaluate BIBO stability from pole half-plane locations and Routh-Hurwitz first-column positivity.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "circuits-2-outcome-3"
+      ]
+    },
+    {
+      "id": "circuits-2-8-objective-3",
+      "description": "Identify marginal instability on the jw axis and hidden internal instability caused by RHP pole-zero cancellation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "circuits-2-outcome-3"
+      ]
+    },
+    {
+      "id": "circuits-2-9-objective-1",
+      "description": "Factor H(jw) into Bode time-constant form and compute exact vs. straight-line dB magnitudes and corner errors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-4"
+      ]
+    },
+    {
+      "id": "circuits-2-9-objective-2",
+      "description": "Evaluate quadratic resonant peaking M_r and asymptotic/exact phase angles across poles and zeros.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-4"
+      ]
+    },
+    {
+      "id": "circuits-2-9-objective-3",
+      "description": "Distinguish minimum-phase LHP zeros from non-minimum-phase RHP zeros via phase lag despite identical magnitudes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "circuits-2-outcome-4"
+      ]
+    },
+    {
+      "id": "circuits-2-10-objective-1",
+      "description": "Compute resonant frequency w0, series/parallel quality factor Q, and exact half-power bandwidth BW = w0 / Q.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-4"
+      ]
+    },
+    {
+      "id": "circuits-2-10-objective-2",
+      "description": "Convert series coil winding loss R_s into equivalent parallel tank resistance R_p = R_s(1 + Q_coil^2) and compute loaded Q.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-4"
+      ]
+    },
+    {
+      "id": "circuits-2-10-objective-3",
+      "description": "Evaluate resonant reactive voltage/current magnification Q*V_s or Q*I_s and exact geometric symmetry w0 = sqrt(w1*w2).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "circuits-2-outcome-4"
+      ]
+    },
+    {
+      "id": "circuits-2-11-objective-1",
+      "description": "Scale normalized passive LC prototypes using impedance factor k_m and frequency factor k_f.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-4"
+      ]
+    },
+    {
+      "id": "circuits-2-11-objective-2",
+      "description": "Compute n-th order Butterworth attenuation and design equal-component Sallen-Key stages with Q = 1/(3 - K).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-4"
+      ]
+    },
+    {
+      "id": "circuits-2-11-objective-3",
+      "description": "Explain why passive RC cascades satisfy Q <= 0.5 and why equal-component Sallen-Key oscillates at K >= 3.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "circuits-2-outcome-4"
+      ]
+    },
+    {
+      "id": "circuits-2-12-objective-1",
+      "description": "Compute and convert two-port Z, Y, h, and ABCD matrices for symmetric and asymmetric passive networks.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-4"
+      ]
+    },
+    {
+      "id": "circuits-2-12-objective-2",
+      "description": "Calculate terminated input impedance Z_in and loaded voltage gain V2/Vs using ABCD parameters.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-4"
+      ]
+    },
+    {
+      "id": "circuits-2-12-objective-3",
+      "description": "Verify reciprocity conditions (z12=z21, AD-BC=1), cascade ordering, and ideal-transformer Z/Y non-existence.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "circuits-2-outcome-4"
+      ]
+    },
+    {
+      "id": "circuits-2-13-objective-1",
+      "description": "Recompute balanced three-phase active power and series RLC Q-factors across synthetic bench records CK01-CK06.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-5"
+      ]
+    },
+    {
+      "id": "circuits-2-13-objective-2",
+      "description": "Diagnose parasitic resistance Q-factor mismatches in CK04 against nominal series parameters.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "circuits-2-outcome-5"
+      ]
+    },
+    {
+      "id": "circuits-2-13-objective-3",
+      "description": "Reconcile first-order Bode dB attenuations while preserving blank unrecorded CK05 fields and correlated sweep provenance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "circuits-2-outcome-5"
+      ]
+    },
+    {
+      "id": "circuits-2-14-objective-1",
+      "description": "Use waveform symmetry rules and harmonic phasor superposition to compute periodic steady-state currents.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-5"
+      ]
+    },
+    {
+      "id": "circuits-2-14-objective-2",
+      "description": "Compute Parseval RMS current, average power across harmonics, and Total Harmonic Distortion (THD).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-5"
+      ]
+    },
+    {
+      "id": "circuits-2-14-objective-3",
+      "description": "Calculate true nonsinusoidal power factor as displacement PF times distortion factor 1/sqrt(1 + THD^2).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "circuits-2-outcome-5"
+      ]
+    },
+    {
+      "id": "circuits-2-project-guide-objective-1",
+      "description": "Compute balanced three-phase power and ideal-transformer transfer efficiency across synthetic rehearsal and project candidates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-6"
+      ]
+    },
+    {
+      "id": "circuits-2-project-guide-objective-2",
+      "description": "Evaluate Sallen-Key Q, 10 kHz stopband gain, and filtered THD_3 against thresholds to isolate passing vs. failing candidates.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "circuits-2-outcome-6"
+      ]
+    },
+    {
+      "id": "circuits-2-project-guide-objective-3",
+      "description": "Distinguish simplified algebraic candidate screening from utility-grid protection, NEC/IEEE licensing, and clinical safety claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "circuits-2-outcome-6"
+      ]
+    },
+    {
+      "id": "circuits-2-15-objective-1",
+      "description": "Chain three-phase power, transformer reflection, Sallen-Key attenuation, and harmonic THD in an integrated audit.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "circuits-2-outcome-6"
+      ]
+    },
+    {
+      "id": "circuits-2-15-objective-2",
+      "description": "Verify DC, high-frequency, decoupling, and passivity asymptotic limits across coupled linear network models.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "circuits-2-outcome-6"
+      ]
+    },
+    {
+      "id": "circuits-2-15-objective-3",
+      "description": "Identify where active feedback breaks reciprocity and where lumped idealizations break down.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "circuits-2-outcome-6"
+      ]
+    },
+    {
+      "id": "circuits-2-16-objective-1",
+      "description": "Diagnose non-uniqueness in single-frequency resonance, Bode magnitude-only sweeps, and transformer primary impedance tests.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "circuits-2-outcome-6"
+      ]
+    },
+    {
+      "id": "circuits-2-16-objective-2",
+      "description": "Design orthogonal off-resonance, phase, or open-circuit voltage probes that break parameter degeneracies cleanly.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "circuits-2-outcome-6"
+      ]
+    },
+    {
+      "id": "circuits-2-16-objective-3",
+      "description": "Separate mathematical LTI model identifiability from physical instrument calibration and regulatory compliance claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "circuits-2-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Sinusoidal phasors, complex impedance, admittance & AC network theorems",
+        "lesson_ids": [
+          "circuits-2-1"
+        ],
+        "assessment_ids": [
+          "circuits-2-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "AC average, reactive & complex power, matching & power-factor correction",
+        "lesson_ids": [
+          "circuits-2-2"
+        ],
+        "assessment_ids": [
+          "circuits-2-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Balanced three-phase Y/Delta systems & two-wattmeter power",
+        "lesson_ids": [
+          "circuits-2-3"
+        ],
+        "assessment_ids": [
+          "circuits-2-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Mutual inductance, dot convention, magnetic energy & linear transformers",
+        "lesson_ids": [
+          "circuits-2-4"
+        ],
+        "assessment_ids": [
+          "circuits-2-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Ideal transformers, impedance reflection & multi-winding matching",
+        "lesson_ids": [
+          "circuits-2-5"
+        ],
+        "assessment_ids": [
+          "circuits-2-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Second-order RLC transients: natural, step & complete responses",
+        "lesson_ids": [
+          "circuits-2-6"
+        ],
+        "assessment_ids": [
+          "circuits-2-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Laplace-domain circuit analysis with nonzero initial conditions",
+        "lesson_ids": [
+          "circuits-2-7"
+        ],
+        "assessment_ids": [
+          "circuits-2-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Network transfer functions, convolution, pole-zero maps & BIBO stability",
+        "lesson_ids": [
+          "circuits-2-8"
+        ],
+        "assessment_ids": [
+          "circuits-2-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Bode magnitude and phase plots, corner errors & non-minimum-phase zeros",
+        "lesson_ids": [
+          "circuits-2-9"
+        ],
+        "assessment_ids": [
+          "circuits-2-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Series and parallel resonance, quality factor Q & bandwidth scaling",
+        "lesson_ids": [
+          "circuits-2-10"
+        ],
+        "assessment_ids": [
+          "circuits-2-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Passive LC scaling and active Butterworth / Sallen-Key filters",
+        "lesson_ids": [
+          "circuits-2-11"
+        ],
+        "assessment_ids": [
+          "circuits-2-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Two-port Z/Y/h/ABCD networks & synthetic AC/resonance/Bode virtual lab",
+        "lesson_ids": [
+          "circuits-2-12",
+          "circuits-2-13"
+        ],
+        "assessment_ids": [
+          "circuits-2-12-practice",
+          "circuits-2-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Fourier-series periodic steady state & optional coupled network project guide",
+        "lesson_ids": [
+          "circuits-2-14",
+          "circuits-2-project-guide"
+        ],
+        "assessment_ids": [
+          "circuits-2-14-practice",
+          "circuits-2-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative quantitative synthesis & parameter-identifiability case analysis",
+        "lesson_ids": [
+          "circuits-2-15",
+          "circuits-2-16"
+        ],
+        "assessment_ids": [
+          "circuits-2-15-practice",
+          "circuits-2-16-practice",
+          "circuits-2-integrative-project",
+          "circuits-2-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, virtual lab, and optional project durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "circuits-2-module-1",
+      "title": "Sinusoidal Phasors, Complex Impedance, Admittance & AC Network Theorems",
+      "source_ids": [
+        "circuits-2-ref-mit-ocw-6-002-spring-2007",
+        "circuits-2-ref-mit-ocw-6-002-syllabus",
+        "circuits-2-ref-openstax-uphy2-ch15-ac"
+      ],
+      "lessons": [
+        {
+          "id": "circuits-2-1",
+          "title": "Sinusoidal Phasors, Complex Impedance, Admittance & AC Network Theorems",
+          "reading": "modules/01-phasors-complex-impedance-network-theorems.md",
+          "worked_example": "For V_s = 24.0<0 deg V at w = 1000 rad/s driving Z_s = 3.0 + j4.0 Ohm and shunt Z_p = 10.0 - j10.0 Ohm, complex voltage division gives V_Th = 23.71<-20.22 deg V and parallel reduction gives Z_Th = 4.146 + j2.683 Ohm (|Z_Th| = 4.939 Ohm).",
+          "objectives": [
+            "circuits-2-1-objective-1",
+            "circuits-2-1-objective-2",
+            "circuits-2-1-objective-3"
+          ],
+          "question_ids": [
+            "circuits-2-1:thevenin-mag",
+            "circuits-2-1:parallel-zeq",
+            "circuits-2-1:phasor-node-table",
+            "circuits-2-1:ac-superposition-rule",
+            "circuits-2-1:susceptance-sign",
+            "circuits-2-1:phasor-laws-select"
+          ],
+          "card_ids": [
+            "circuits-2-1-card-1",
+            "circuits-2-1-card-2",
+            "circuits-2-1-card-3",
+            "circuits-2-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuits-2-module-2",
+      "title": "AC Instantaneous, Average, Reactive & Complex Power and Power-Factor Correction",
+      "source_ids": [
+        "circuits-2-ref-mit-ocw-6-061-syllabus",
+        "circuits-2-ref-openstax-uphy2-ch15-ac",
+        "circuits-2-ref-libretexts-ac-circuits"
+      ],
+      "lessons": [
+        {
+          "id": "circuits-2-2",
+          "title": "AC Instantaneous, Average, Reactive & Complex Power and Power-Factor Correction",
+          "reading": "modules/02-ac-complex-power-power-factor-correction.md",
+          "worked_example": "On a 240 V_rms, 60 Hz bus, combining a 4.80 kW (0.80 lagging) load and a 1.20 kW resistive load gives P = 6000 W, Q = 3600 var, |S| = 6997 VA (pf = 0.8575 lagging); raising pf to 0.950 lagging requires Q_C = 1628 var or C = 74.97 uF.",
+          "objectives": [
+            "circuits-2-2-objective-1",
+            "circuits-2-2-objective-2",
+            "circuits-2-2-objective-3"
+          ],
+          "question_ids": [
+            "circuits-2-2:shunt-pfc-uf",
+            "circuits-2-2:max-power-conjugate",
+            "circuits-2-2:complex-power-table",
+            "circuits-2-2:reactive-sign",
+            "circuits-2-2:magnitude-match",
+            "circuits-2-2:ac-power-select"
+          ],
+          "card_ids": [
+            "circuits-2-2-card-1",
+            "circuits-2-2-card-2",
+            "circuits-2-2-card-3",
+            "circuits-2-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuits-2-module-3",
+      "title": "Balanced Three-Phase Y- and Delta-Connected Systems & Three-Phase Power",
+      "source_ids": [
+        "circuits-2-ref-mit-ocw-6-061-syllabus",
+        "circuits-2-ref-libretexts-ac-circuits"
+      ],
+      "lessons": [
+        {
+          "id": "circuits-2-3",
+          "title": "Balanced Three-Phase Y- and Delta-Connected Systems & Three-Phase Power",
+          "reading": "modules/03-balanced-three-phase-y-delta-power.md",
+          "worked_example": "A balanced 480 V_rms abc Y-source feeding a balanced Delta load Z_Delta = 36.0 + j27.0 Ohm transforms to Z_Y = 12.0 + j9.0 Ohm, drawing line current I_L = 277.13 / 15.0 = 18.48 A_rms and delivering P_3phi = 12,288 W and Q_3phi = 9216 var.",
+          "objectives": [
+            "circuits-2-3-objective-1",
+            "circuits-2-3-objective-2",
+            "circuits-2-3-objective-3"
+          ],
+          "question_ids": [
+            "circuits-2-3:delta-to-y-line-current",
+            "circuits-2-3:three-phase-active-power",
+            "circuits-2-3:two-wattmeter-table",
+            "circuits-2-3:abc-line-phase",
+            "circuits-2-3:neutral-current-zero",
+            "circuits-2-3:three-phase-select"
+          ],
+          "card_ids": [
+            "circuits-2-3-card-1",
+            "circuits-2-3-card-2",
+            "circuits-2-3-card-3",
+            "circuits-2-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuits-2-module-4",
+      "title": "Magnetically Coupled Circuits, Mutual Inductance, Dot Convention & Stored Energy",
+      "source_ids": [
+        "circuits-2-ref-mit-ocw-6-061-syllabus",
+        "circuits-2-ref-openstax-uphy2-ch14-mutual",
+        "circuits-2-ref-libretexts-ac-circuits"
+      ],
+      "lessons": [
+        {
+          "id": "circuits-2-4",
+          "title": "Magnetically Coupled Circuits, Mutual Inductance, Dot Convention & Stored Energy",
+          "reading": "modules/04-mutual-inductance-dot-convention-energy.md",
+          "worked_example": "A linear transformer with L1 = 20.0 mH, L2 = 45.0 mH, k = 0.600 (M = 18.0 mH), R1 = 4.00 Ohm, R2 = 6.00 Ohm, and R_L = 10.0 Ohm at w = 500 rad/s reflects Z_ref = 81.0/(16.0 + j22.5) = 1.700 - j2.391 Ohm, yielding Z_in = 5.700 + j7.609 Ohm.",
+          "objectives": [
+            "circuits-2-4-objective-1",
+            "circuits-2-4-objective-2",
+            "circuits-2-4-objective-3"
+          ],
+          "question_ids": [
+            "circuits-2-4:series-aiding-opposing",
+            "circuits-2-4:linear-tx-zin",
+            "circuits-2-4:coupled-energy-table",
+            "circuits-2-4:coupling-bound",
+            "circuits-2-4:reflected-reactance-sign",
+            "circuits-2-4:mutual-select"
+          ],
+          "card_ids": [
+            "circuits-2-4-card-1",
+            "circuits-2-4-card-2",
+            "circuits-2-4-card-3",
+            "circuits-2-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuits-2-module-5",
+      "title": "Ideal Transformers, Impedance Reflection & Multi-Winding / Autotransformer Matching",
+      "source_ids": [
+        "circuits-2-ref-mit-ocw-6-061-syllabus",
+        "circuits-2-ref-openstax-uphy2-ch15-transformers",
+        "circuits-2-ref-libretexts-ac-circuits"
+      ],
+      "lessons": [
+        {
+          "id": "circuits-2-5",
+          "title": "Ideal Transformers, Impedance Reflection & Multi-Winding / Autotransformer Matching",
+          "reading": "modules/05-ideal-transformers-impedance-reflection.md",
+          "worked_example": "A 120 V_rms source with R_s = 80.0 Ohm drives an ideal transformer (n = N2/N1 = 0.250) into R_L = 5.00 Ohm; primary-referred resistance R_ref = 5.00 / 0.250^2 = 80.0 Ohm achieves exact maximum-power matching at P_L = 120^2 / (4 * 80.0) = 45.0 W.",
+          "objectives": [
+            "circuits-2-5-objective-1",
+            "circuits-2-5-objective-2",
+            "circuits-2-5-objective-3"
+          ],
+          "question_ids": [
+            "circuits-2-5:matching-turns-ratio",
+            "circuits-2-5:ideal-tx-load-power",
+            "circuits-2-5:multiwinding-tx-table",
+            "circuits-2-5:dot-polarity-ratio",
+            "circuits-2-5:autotransformer-kva",
+            "circuits-2-5:ideal-tx-select"
+          ],
+          "card_ids": [
+            "circuits-2-5-card-1",
+            "circuits-2-5-card-2",
+            "circuits-2-5-card-3",
+            "circuits-2-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuits-2-module-6",
+      "title": "Second-Order RLC Transients: Natural, Step & Complete Time-Domain Response",
+      "source_ids": [
+        "circuits-2-ref-mit-ocw-6-002-spring-2007",
+        "circuits-2-ref-mit-ocw-6-002-syllabus",
+        "circuits-2-ref-mit-ocw-6-002-notes"
+      ],
+      "lessons": [
+        {
+          "id": "circuits-2-6",
+          "title": "Second-Order RLC Transients: Natural, Step & Complete Time-Domain Response",
+          "reading": "modules/06-second-order-rlc-transients.md",
+          "worked_example": "A parallel RLC network (R = 250 Ohm, L = 10.0 mH, C = 1.00 uF) has w0 = 10,000 rad/s, alpha = 1/(2RC) = 2000 s^-1, damping ratio zeta = 0.200 (underdamped), and damped oscillation frequency w_d = 10,000*sqrt(1 - 0.04) = 9798 rad/s.",
+          "objectives": [
+            "circuits-2-6-objective-1",
+            "circuits-2-6-objective-2",
+            "circuits-2-6-objective-3"
+          ],
+          "question_ids": [
+            "circuits-2-6:parallel-rlc-wd",
+            "circuits-2-6:series-rlc-crit-r",
+            "circuits-2-6:rlc-step-table",
+            "circuits-2-6:continuity-rule",
+            "circuits-2-6:crit-damped-form",
+            "circuits-2-6:rlc-transient-select"
+          ],
+          "card_ids": [
+            "circuits-2-6-card-1",
+            "circuits-2-6-card-2",
+            "circuits-2-6-card-3",
+            "circuits-2-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuits-2-module-7",
+      "title": "Laplace-Domain Circuit Analysis with Nonzero Initial Conditions",
+      "source_ids": [
+        "circuits-2-ref-mit-ocw-6-002-spring-2007",
+        "circuits-2-ref-mit-ocw-6-002-notes",
+        "circuits-2-ref-mit-ocw-6-003-notes"
+      ],
+      "lessons": [
+        {
+          "id": "circuits-2-7",
+          "title": "Laplace-Domain Circuit Analysis with Nonzero Initial Conditions",
+          "reading": "modules/07-laplace-circuits-initial-conditions.md",
+          "worked_example": "For series R = 10.0 Ohm, L = 1.00 H, C = 0.0400 F with v_s = 24.0 u(t) V, i_L(0-) = 2.00 A, and v_C(0-) = 6.00 V, s-domain KVL gives I(s) = (2s + 18)/(s + 5)^2 = 2/(s+5) + 8/(s+5)^2, inverting to i(t) = (2 + 8t)e^(-5t) A with i(0.100 s) = 1.698 A.",
+          "objectives": [
+            "circuits-2-7-objective-1",
+            "circuits-2-7-objective-2",
+            "circuits-2-7-objective-3"
+          ],
+          "question_ids": [
+            "circuits-2-7:laplace-ic-current",
+            "circuits-2-7:laplace-fvt-limit",
+            "circuits-2-7:laplace-models-table",
+            "circuits-2-7:ivt-strict-proper",
+            "circuits-2-7:repeated-pole-inverse",
+            "circuits-2-7:laplace-select"
+          ],
+          "card_ids": [
+            "circuits-2-7-card-1",
+            "circuits-2-7-card-2",
+            "circuits-2-7-card-3",
+            "circuits-2-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuits-2-module-8",
+      "title": "Network Transfer Functions, Convolution, Pole-Zero Maps & BIBO Stability",
+      "source_ids": [
+        "circuits-2-ref-mit-ocw-6-002-notes",
+        "circuits-2-ref-mit-ocw-6-003-fall-2011",
+        "circuits-2-ref-mit-ocw-6-003-notes"
+      ],
+      "lessons": [
+        {
+          "id": "circuits-2-8",
+          "title": "Network Transfer Functions, Convolution, Pole-Zero Maps & BIBO Stability",
+          "reading": "modules/08-transfer-functions-poles-zeros-stability.md",
+          "worked_example": "The zero-state transfer function H(s) = 100(s + 10)/(s^2 + 8s + 100) has a real LHP zero at -10 rad/s, complex conjugate LHP poles at -4.0 +/- j9.165 rad/s (BIBO stable, wn = 10 rad/s, zeta = 0.40), and DC gain H(0) = 10.0.",
+          "objectives": [
+            "circuits-2-8-objective-1",
+            "circuits-2-8-objective-2",
+            "circuits-2-8-objective-3"
+          ],
+          "question_ids": [
+            "circuits-2-8:tf-dc-gain",
+            "circuits-2-8:routh-gain-limit",
+            "circuits-2-8:tf-pole-zero-table",
+            "circuits-2-8:lossless-lc-bibo",
+            "circuits-2-8:pole-zero-cancel",
+            "circuits-2-8:tf-stability-select"
+          ],
+          "card_ids": [
+            "circuits-2-8-card-1",
+            "circuits-2-8-card-2",
+            "circuits-2-8-card-3",
+            "circuits-2-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuits-2-module-9",
+      "title": "Bode Magnitude and Phase Plots: Asymptotes, Corner Corrections & RHP Zeros",
+      "source_ids": [
+        "circuits-2-ref-mit-ocw-6-003-fall-2011",
+        "circuits-2-ref-mit-ocw-6-003-notes",
+        "circuits-2-ref-mit-ocw-6-071j-notes"
+      ],
+      "lessons": [
+        {
+          "id": "circuits-2-9",
+          "title": "Bode Magnitude and Phase Plots: Asymptotes, Corner Corrections & RHP Zeros",
+          "reading": "modules/09-bode-magnitude-phase-asymptotes.md",
+          "worked_example": "For H(s) = 20(1 + s/100)/((1 + s/10)(1 + s/1000)), the DC asymptote is +26.02 dB and the corner asymptote at w = 100 rad/s is +6.02 dB, while exact evaluation yields |H(j100)| = 2.800 (+8.944 dB) and exact phase -45.0 deg.",
+          "objectives": [
+            "circuits-2-9-objective-1",
+            "circuits-2-9-objective-2",
+            "circuits-2-9-objective-3"
+          ],
+          "question_ids": [
+            "circuits-2-9:bode-exact-mag-db",
+            "circuits-2-9:bode-quad-peak-db",
+            "circuits-2-9:bode-asymptote-table",
+            "circuits-2-9:corner-error-3db",
+            "circuits-2-9:phase-slope-dec",
+            "circuits-2-9:bode-select"
+          ],
+          "card_ids": [
+            "circuits-2-9-card-1",
+            "circuits-2-9-card-2",
+            "circuits-2-9-card-3",
+            "circuits-2-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuits-2-module-10",
+      "title": "Series and Parallel Resonance, Quality Factor Q & Bandwidth Scaling",
+      "source_ids": [
+        "circuits-2-ref-mit-ocw-6-002-syllabus",
+        "circuits-2-ref-mit-ocw-6-002-notes",
+        "circuits-2-ref-openstax-uphy2-ch15-resonance",
+        "circuits-2-ref-libretexts-ac-circuits"
+      ],
+      "lessons": [
+        {
+          "id": "circuits-2-10",
+          "title": "Series and Parallel Resonance, Quality Factor Q & Bandwidth Scaling",
+          "reading": "modules/10-series-parallel-resonance-q-factor.md",
+          "worked_example": "A parallel tank with C = 100 pF, L = 25.0 uH, and series coil resistance R_s = 2.00 Ohm resonates at f0 = 3.1831 MHz with Q_coil = 250.0, equivalent parallel resistance R_p = 2.00*(1 + 250^2) = 125.002 kOhm, and bandwidth 12.73 kHz.",
+          "objectives": [
+            "circuits-2-10-objective-1",
+            "circuits-2-10-objective-2",
+            "circuits-2-10-objective-3"
+          ],
+          "question_ids": [
+            "circuits-2-10:series-res-bw-hz",
+            "circuits-2-10:coil-rp-conversion",
+            "circuits-2-10:resonance-exact-table",
+            "circuits-2-10:series-vs-parallel-q",
+            "circuits-2-10:resonant-phase",
+            "circuits-2-10:resonance-select"
+          ],
+          "card_ids": [
+            "circuits-2-10-card-1",
+            "circuits-2-10-card-2",
+            "circuits-2-10-card-3",
+            "circuits-2-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuits-2-module-11",
+      "title": "Passive and Active Butterworth & Sallen-Key Filters",
+      "source_ids": [
+        "circuits-2-ref-mit-ocw-6-002-syllabus",
+        "circuits-2-ref-mit-ocw-6-071j-notes",
+        "circuits-2-ref-libretexts-opamps"
+      ],
+      "lessons": [
+        {
+          "id": "circuits-2-11",
+          "title": "Passive and Active Butterworth & Sallen-Key Filters",
+          "reading": "modules/11-passive-active-butterworth-sallen-key-filters.md",
+          "worked_example": "An equal-component Sallen-Key low-pass filter (R = 10.0 kOhm, C = 15.915 nF, K = 1.586) achieves f0 = 1000.0 Hz and Butterworth Q = 1/(3 - 1.586) = 0.7072, attenuating a 3000 Hz tone to |H| = 0.17515 (-19.14 dB below passband gain).",
+          "objectives": [
+            "circuits-2-11-objective-1",
+            "circuits-2-11-objective-2",
+            "circuits-2-11-objective-3"
+          ],
+          "question_ids": [
+            "circuits-2-11:sallen-key-f0",
+            "circuits-2-11:butterworth-order-att",
+            "circuits-2-11:scaling-sallenkey-table",
+            "circuits-2-11:sk-oscillation-k",
+            "circuits-2-11:butterworth-poles-circle",
+            "circuits-2-11:filters-select"
+          ],
+          "card_ids": [
+            "circuits-2-11-card-1",
+            "circuits-2-11-card-2",
+            "circuits-2-11-card-3",
+            "circuits-2-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuits-2-module-12",
+      "title": "Two-Port Networks: Z, Y, h, and ABCD Parameters, Reciprocity & Interconnections",
+      "source_ids": [
+        "circuits-2-ref-mit-ocw-6-071j-notes",
+        "circuits-2-ref-libretexts-ac-circuits"
+      ],
+      "lessons": [
+        {
+          "id": "circuits-2-12",
+          "title": "Two-Port Networks: Z, Y, h, and ABCD Parameters, Reciprocity & Interconnections",
+          "reading": "modules/12-two-port-networks-z-y-h-abcd.md",
+          "worked_example": "A resistive T-network (Ra = 10 Ohm, Rb = 20 Ohm, Rc = 30 Ohm) has [Z] = [[40, 30], [30, 50]] Ohm, det[Z] = 1100 Ohm^2, and [ABCD] = [[1.333, 36.67 Ohm], [0.03333 S, 1.667]] (AD - BC = 1); terminating in R_L = 60 Ohm with R_s = 20 Ohm yields Z_in = 31.82 Ohm and V2/Vs = 0.3158.",
+          "objectives": [
+            "circuits-2-12-objective-1",
+            "circuits-2-12-objective-2",
+            "circuits-2-12-objective-3"
+          ],
+          "question_ids": [
+            "circuits-2-12:t-network-abcd-b",
+            "circuits-2-12:terminated-zin",
+            "circuits-2-12:twoport-conversion-table",
+            "circuits-2-12:ideal-tx-z-absence",
+            "circuits-2-12:cascade-order",
+            "circuits-2-12:twoport-select"
+          ],
+          "card_ids": [
+            "circuits-2-12-card-1",
+            "circuits-2-12-card-2",
+            "circuits-2-12-card-3",
+            "circuits-2-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuits-2-module-13",
+      "title": "Virtual Lab: Synthetic Three-Phase Power, Series Resonance & Bode Trace Reconciliation",
+      "source_ids": [
+        "circuits-2-ref-mit-ocw-6-061-syllabus",
+        "circuits-2-ref-mit-ocw-6-071j-notes",
+        "circuits-2-ref-openstax-uphy2-ch15-resonance"
+      ],
+      "lessons": [
+        {
+          "id": "circuits-2-13",
+          "title": "Virtual Lab: Synthetic Three-Phase Power, Series Resonance & Bode Trace Reconciliation",
+          "reading": "labs/circuits-2-bench-traces-lab.md",
+          "worked_example": "For synthetic record CK01 in circuits-2-bench-traces.csv, P_3phi = 208^2 * 12 / (12^2 + 9^2) = 2307.41 W, series Q_pred = (1/5.0)*sqrt(0.010/1×10⁻⁵) = 6.3246, and Bode gain at f = f_c = 1000 Hz is -10*log10(2) = -3.0103 dB.",
+          "objectives": [
+            "circuits-2-13-objective-1",
+            "circuits-2-13-objective-2",
+            "circuits-2-13-objective-3"
+          ],
+          "question_ids": [
+            "circuits-2-13:ck02-p3phi",
+            "circuits-2-13:ck06-q",
+            "circuits-2-13:lab-reconciliation",
+            "circuits-2-13:ck05-missing-rule",
+            "circuits-2-13:sweep-independence",
+            "circuits-2-13:lab-provenance-select"
+          ],
+          "card_ids": [
+            "circuits-2-13-card-1",
+            "circuits-2-13-card-2",
+            "circuits-2-13-card-3",
+            "circuits-2-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuits-2-module-14",
+      "title": "Fourier Series & Periodic Steady-State Circuit Response",
+      "source_ids": [
+        "circuits-2-ref-mit-ocw-6-003-fall-2011",
+        "circuits-2-ref-mit-ocw-6-003-notes"
+      ],
+      "lessons": [
+        {
+          "id": "circuits-2-14",
+          "title": "Fourier Series & Periodic Steady-State Circuit Response",
+          "reading": "modules/13-fourier-series-periodic-steady-state.md",
+          "worked_example": "Driving R = 4.00 Ohm, w0*L = 3.00 Ohm with v(t) = 10 + 12cos(w0*t) + 4cos(3w0*t) V yields I_dc = 2.50 A, I1 = 2.40 A, I3 = 0.4061 A, total Parseval power P_avg = 25.0 + 11.52 + 0.3299 = 36.85 W, and AC current THD = 16.92%.",
+          "objectives": [
+            "circuits-2-14-objective-1",
+            "circuits-2-14-objective-2",
+            "circuits-2-14-objective-3"
+          ],
+          "question_ids": [
+            "circuits-2-14:harmonic-avg-power",
+            "circuits-2-14:true-pf-thd",
+            "circuits-2-14:fourier-harmonics-table",
+            "circuits-2-14:odd-sym-coeff",
+            "circuits-2-14:parseval-cross-term",
+            "circuits-2-14:fourier-select"
+          ],
+          "card_ids": [
+            "circuits-2-14-card-1",
+            "circuits-2-14-card-2",
+            "circuits-2-14-card-3",
+            "circuits-2-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuits-2-module-15",
+      "title": "Coupled Three-Phase, Transformer & Active-Filter Network Design Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "circuits-2-ref-mit-ocw-6-002-notes",
+        "circuits-2-ref-mit-ocw-6-061-syllabus",
+        "circuits-2-ref-mit-ocw-6-071j-notes",
+        "circuits-2-ref-libretexts-opamps"
+      ],
+      "lessons": [
+        {
+          "id": "circuits-2-project-guide",
+          "title": "Coupled Three-Phase, Transformer & Active-Filter Network Design Project Guide (Optional, Ungraded)",
+          "reading": "assignments/filter-power-network-project-guide.md",
+          "worked_example": "For separate worked candidate X_NET, P_3phi = 2799.4 W (>= 2000 W), eta_tx = 0.9231 (>= 0.800), Q_SK = 0.7143 (<= 2.50), G_10k = 0.02094 (<= 0.0500), and THD_3 = 0.02486 (<= 0.0300), passing all five synthetic thresholds independently.",
+          "objectives": [
+            "circuits-2-project-guide-objective-1",
+            "circuits-2-project-guide-objective-2",
+            "circuits-2-project-guide-objective-3"
+          ],
+          "question_ids": [
+            "circuits-2-project-guide:rehearsal-r1-p3phi",
+            "circuits-2-project-guide:rehearsal-r1-g10k",
+            "circuits-2-project-guide:rehearsal-full-reconcile",
+            "circuits-2-project-guide:rehearsal-r2-eta",
+            "circuits-2-project-guide:rehearsal-assumptions",
+            "circuits-2-project-guide:project-scope-boundary"
+          ],
+          "card_ids": [
+            "circuits-2-project-guide-card-1",
+            "circuits-2-project-guide-card-2",
+            "circuits-2-project-guide-card-3",
+            "circuits-2-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuits-2-module-16",
+      "title": "Cumulative Quantitative Synthesis: Coupled AC Power, Transformer, Filter & Harmonic Limits",
+      "source_ids": [
+        "circuits-2-ref-mit-ocw-6-002-notes",
+        "circuits-2-ref-mit-ocw-6-003-notes"
+      ],
+      "lessons": [
+        {
+          "id": "circuits-2-15",
+          "title": "Cumulative Quantitative Synthesis: Coupled AC Power, Transformer, Filter & Harmonic Limits",
+          "reading": "modules/14-cumulative-quantitative-synthesis.md",
+          "worked_example": "An end-to-end audit with V_L = 208 V, Z_Y = 16 + j12 Ohm gives P_3phi = 1730.56 W and Q_3phi = 1297.92 var; an ideal transformer (n=0.40, R_src=5, R_L=2) gives eta_tx = 0.7143; a 2000 Hz, Q=1 filter gives -18.63 dB at 6000 Hz; and I3=1.5 A, I5=0.8 A over I1=10 A gives 17.0% THD.",
+          "objectives": [
+            "circuits-2-15-objective-1",
+            "circuits-2-15-objective-2",
+            "circuits-2-15-objective-3"
+          ],
+          "question_ids": [
+            "circuits-2-15:synth-p3phi",
+            "circuits-2-15:synth-sk-atten",
+            "circuits-2-15:synth-audit-table",
+            "circuits-2-15:dc-highfreq-limit",
+            "circuits-2-15:reciprocity-active",
+            "circuits-2-15:synth-limits-select"
+          ],
+          "card_ids": [
+            "circuits-2-15-card-1",
+            "circuits-2-15-card-2",
+            "circuits-2-15-card-3",
+            "circuits-2-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuits-2-module-17",
+      "title": "Case Analysis: Network Model Discrimination & Parameter Identifiability",
+      "source_ids": [
+        "circuits-2-ref-mit-ocw-6-002-notes",
+        "circuits-2-ref-mit-ocw-6-003-notes"
+      ],
+      "lessons": [
+        {
+          "id": "circuits-2-16",
+          "title": "Case Analysis: Network Model Discrimination & Parameter Identifiability",
+          "reading": "modules/15-model-identifiability-case-analysis.md",
+          "worked_example": "Two series RLC models (M1: L=10 mH, C=1.0 uF; M2: L=40 mH, C=0.25 uF; both R=10 Ohm) share identical resonance w0 = 10,000 rad/s and Z(j10k) = 10 + j0 Ohm, yet separate to |Z1| = 46.10 Ohm vs. |Z2| = 180.28 Ohm at w = 12,500 rad/s.",
+          "objectives": [
+            "circuits-2-16-objective-1",
+            "circuits-2-16-objective-2",
+            "circuits-2-16-objective-3"
+          ],
+          "question_ids": [
+            "circuits-2-16:discrim-m1-zmag",
+            "circuits-2-16:discrim-delta-z",
+            "circuits-2-16:model-identifiability-table",
+            "circuits-2-16:rhp-zero-phase",
+            "circuits-2-16:dot-polarity-zin",
+            "circuits-2-16:identifiability-select"
+          ],
+          "card_ids": [
+            "circuits-2-16-card-1",
+            "circuits-2-16-card-2",
+            "circuits-2-16-card-3",
+            "circuits-2-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "circuits-2-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Sinusoidal Phasors, Complex Impedance, Admittance & AC Network Theorems practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "circuits-2-1-objective-1",
+        "circuits-2-1-objective-2",
+        "circuits-2-1-objective-3",
+        "circuits-2-outcome-1"
+      ],
+      "question_ids": [
+        "circuits-2-1:thevenin-mag",
+        "circuits-2-1:parallel-zeq",
+        "circuits-2-1:phasor-node-table",
+        "circuits-2-1:ac-superposition-rule",
+        "circuits-2-1:susceptance-sign",
+        "circuits-2-1:phasor-laws-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "circuits-2-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "AC Instantaneous, Average, Reactive & Complex Power and Power-Factor Correction practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "circuits-2-2-objective-1",
+        "circuits-2-2-objective-2",
+        "circuits-2-2-objective-3",
+        "circuits-2-outcome-1"
+      ],
+      "question_ids": [
+        "circuits-2-2:shunt-pfc-uf",
+        "circuits-2-2:max-power-conjugate",
+        "circuits-2-2:complex-power-table",
+        "circuits-2-2:reactive-sign",
+        "circuits-2-2:magnitude-match",
+        "circuits-2-2:ac-power-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "circuits-2-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Balanced Three-Phase Y- and Delta-Connected Systems & Three-Phase Power practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "circuits-2-3-objective-1",
+        "circuits-2-3-objective-2",
+        "circuits-2-3-objective-3",
+        "circuits-2-outcome-2"
+      ],
+      "question_ids": [
+        "circuits-2-3:delta-to-y-line-current",
+        "circuits-2-3:three-phase-active-power",
+        "circuits-2-3:two-wattmeter-table",
+        "circuits-2-3:abc-line-phase",
+        "circuits-2-3:neutral-current-zero",
+        "circuits-2-3:three-phase-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "circuits-2-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Magnetically Coupled Circuits, Mutual Inductance, Dot Convention & Stored Energy practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "circuits-2-4-objective-1",
+        "circuits-2-4-objective-2",
+        "circuits-2-4-objective-3",
+        "circuits-2-outcome-2"
+      ],
+      "question_ids": [
+        "circuits-2-4:series-aiding-opposing",
+        "circuits-2-4:linear-tx-zin",
+        "circuits-2-4:coupled-energy-table",
+        "circuits-2-4:coupling-bound",
+        "circuits-2-4:reflected-reactance-sign",
+        "circuits-2-4:mutual-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "circuits-2-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Ideal Transformers, Impedance Reflection & Multi-Winding / Autotransformer Matching practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "circuits-2-5-objective-1",
+        "circuits-2-5-objective-2",
+        "circuits-2-5-objective-3",
+        "circuits-2-outcome-2"
+      ],
+      "question_ids": [
+        "circuits-2-5:matching-turns-ratio",
+        "circuits-2-5:ideal-tx-load-power",
+        "circuits-2-5:multiwinding-tx-table",
+        "circuits-2-5:dot-polarity-ratio",
+        "circuits-2-5:autotransformer-kva",
+        "circuits-2-5:ideal-tx-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "circuits-2-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Second-Order RLC Transients: Natural, Step & Complete Time-Domain Response practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "circuits-2-6-objective-1",
+        "circuits-2-6-objective-2",
+        "circuits-2-6-objective-3",
+        "circuits-2-outcome-3"
+      ],
+      "question_ids": [
+        "circuits-2-6:parallel-rlc-wd",
+        "circuits-2-6:series-rlc-crit-r",
+        "circuits-2-6:rlc-step-table",
+        "circuits-2-6:continuity-rule",
+        "circuits-2-6:crit-damped-form",
+        "circuits-2-6:rlc-transient-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "circuits-2-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Laplace-Domain Circuit Analysis with Nonzero Initial Conditions practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "circuits-2-7-objective-1",
+        "circuits-2-7-objective-2",
+        "circuits-2-7-objective-3",
+        "circuits-2-outcome-3"
+      ],
+      "question_ids": [
+        "circuits-2-7:laplace-ic-current",
+        "circuits-2-7:laplace-fvt-limit",
+        "circuits-2-7:laplace-models-table",
+        "circuits-2-7:ivt-strict-proper",
+        "circuits-2-7:repeated-pole-inverse",
+        "circuits-2-7:laplace-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "circuits-2-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Network Transfer Functions, Convolution, Pole-Zero Maps & BIBO Stability practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "circuits-2-8-objective-1",
+        "circuits-2-8-objective-2",
+        "circuits-2-8-objective-3",
+        "circuits-2-outcome-3"
+      ],
+      "question_ids": [
+        "circuits-2-8:tf-dc-gain",
+        "circuits-2-8:routh-gain-limit",
+        "circuits-2-8:tf-pole-zero-table",
+        "circuits-2-8:lossless-lc-bibo",
+        "circuits-2-8:pole-zero-cancel",
+        "circuits-2-8:tf-stability-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "circuits-2-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Bode Magnitude and Phase Plots: Asymptotes, Corner Corrections & RHP Zeros practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "circuits-2-9-objective-1",
+        "circuits-2-9-objective-2",
+        "circuits-2-9-objective-3",
+        "circuits-2-outcome-4"
+      ],
+      "question_ids": [
+        "circuits-2-9:bode-exact-mag-db",
+        "circuits-2-9:bode-quad-peak-db",
+        "circuits-2-9:bode-asymptote-table",
+        "circuits-2-9:corner-error-3db",
+        "circuits-2-9:phase-slope-dec",
+        "circuits-2-9:bode-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "circuits-2-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Series and Parallel Resonance, Quality Factor Q & Bandwidth Scaling practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "circuits-2-10-objective-1",
+        "circuits-2-10-objective-2",
+        "circuits-2-10-objective-3",
+        "circuits-2-outcome-4"
+      ],
+      "question_ids": [
+        "circuits-2-10:series-res-bw-hz",
+        "circuits-2-10:coil-rp-conversion",
+        "circuits-2-10:resonance-exact-table",
+        "circuits-2-10:series-vs-parallel-q",
+        "circuits-2-10:resonant-phase",
+        "circuits-2-10:resonance-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "circuits-2-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Passive and Active Butterworth & Sallen-Key Filters practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "circuits-2-11-objective-1",
+        "circuits-2-11-objective-2",
+        "circuits-2-11-objective-3",
+        "circuits-2-outcome-4"
+      ],
+      "question_ids": [
+        "circuits-2-11:sallen-key-f0",
+        "circuits-2-11:butterworth-order-att",
+        "circuits-2-11:scaling-sallenkey-table",
+        "circuits-2-11:sk-oscillation-k",
+        "circuits-2-11:butterworth-poles-circle",
+        "circuits-2-11:filters-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "circuits-2-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Two-Port Networks: Z, Y, h, and ABCD Parameters, Reciprocity & Interconnections practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "circuits-2-12-objective-1",
+        "circuits-2-12-objective-2",
+        "circuits-2-12-objective-3",
+        "circuits-2-outcome-4"
+      ],
+      "question_ids": [
+        "circuits-2-12:t-network-abcd-b",
+        "circuits-2-12:terminated-zin",
+        "circuits-2-12:twoport-conversion-table",
+        "circuits-2-12:ideal-tx-z-absence",
+        "circuits-2-12:cascade-order",
+        "circuits-2-12:twoport-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "circuits-2-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic three-phase, resonance, and Bode reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "circuits-2-13-objective-1",
+        "circuits-2-13-objective-2",
+        "circuits-2-13-objective-3",
+        "circuits-2-outcome-5"
+      ],
+      "question_ids": [
+        "circuits-2-13:ck02-p3phi",
+        "circuits-2-13:ck06-q",
+        "circuits-2-13:lab-reconciliation",
+        "circuits-2-13:ck05-missing-rule",
+        "circuits-2-13:sweep-independence",
+        "circuits-2-13:lab-provenance-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "circuits-2-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fourier Series & Periodic Steady-State Circuit Response practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "circuits-2-14-objective-1",
+        "circuits-2-14-objective-2",
+        "circuits-2-14-objective-3",
+        "circuits-2-outcome-5"
+      ],
+      "question_ids": [
+        "circuits-2-14:harmonic-avg-power",
+        "circuits-2-14:true-pf-thd",
+        "circuits-2-14:fourier-harmonics-table",
+        "circuits-2-14:odd-sym-coeff",
+        "circuits-2-14:parseval-cross-term",
+        "circuits-2-14:fourier-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "circuits-2-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Coupled AC-power & active-filter project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "circuits-2-project-guide-objective-1",
+        "circuits-2-project-guide-objective-2",
+        "circuits-2-project-guide-objective-3",
+        "circuits-2-outcome-6"
+      ],
+      "question_ids": [
+        "circuits-2-project-guide:rehearsal-r1-p3phi",
+        "circuits-2-project-guide:rehearsal-r1-g10k",
+        "circuits-2-project-guide:rehearsal-full-reconcile",
+        "circuits-2-project-guide:rehearsal-r2-eta",
+        "circuits-2-project-guide:rehearsal-assumptions",
+        "circuits-2-project-guide:project-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "circuits-2-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: Coupled AC Power, Transformer, Filter & Harmonic Limits practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "circuits-2-15-objective-1",
+        "circuits-2-15-objective-2",
+        "circuits-2-15-objective-3",
+        "circuits-2-outcome-6"
+      ],
+      "question_ids": [
+        "circuits-2-15:synth-p3phi",
+        "circuits-2-15:synth-sk-atten",
+        "circuits-2-15:synth-audit-table",
+        "circuits-2-15:dc-highfreq-limit",
+        "circuits-2-15:reciprocity-active",
+        "circuits-2-15:synth-limits-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "circuits-2-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Network Model Discrimination & Parameter Identifiability practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "circuits-2-16-objective-1",
+        "circuits-2-16-objective-2",
+        "circuits-2-16-objective-3",
+        "circuits-2-outcome-6"
+      ],
+      "question_ids": [
+        "circuits-2-16:discrim-m1-zmag",
+        "circuits-2-16:discrim-delta-z",
+        "circuits-2-16:model-identifiability-table",
+        "circuits-2-16:rhp-zero-phase",
+        "circuits-2-16:dot-polarity-zin",
+        "circuits-2-16:identifiability-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "circuits-2-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Coupled AC-power & active-filter project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "circuits-2-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Electrical Circuits II integrative model-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/circuits-2-bench-traces.csv",
+    "assignments/filter-power-network-rehearsal.csv",
+    "assessment-specs/filter-power-network-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Electrical Circuits II course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV virtual lab, optional coupled AC-power/filter project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All AC buses, three-phase impedances, coupled coils, filter stages, bench traces, and harmonic spectra are synthetic teaching models rather than experimental measurements.",
+    "Utility-grid protection relay coordination, NEC/IEEE electrical licensing, high-voltage switching procedures, clinical biomedical device regulatory approval (FDA/EMA/IEC 60601), patient-contact leakage current limits, human physiological stimulation or dosing, and commercial product distribution are explicitly out of scope.",
+    "Nonlinear power-electronic converter switching dynamics and distributed RF transmission-line propagation are deferred outside this lumped linear package.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "Utility-grid protection relay coordination, high-voltage switching procedures, and NEC/IEEE electrical licensing or certification.",
+    "Clinical biomedical device regulatory approval (FDA, EMA, IEC 60601), patient-contact leakage limits, human physiological stimulation, and human dosing calculations.",
+    "Nonlinear power-electronic converter switching hardware, RF microwave transmission lines, and commercial product distribution.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}

@@ -150,7 +150,7 @@ def test_lessons_are_scheduled_before_the_lessons_that_use_them():
         stated(text, "link-only scope comparators", "partial, unreviewed and formative-only", "gives no laboratory protocol", "substantial AI assistance")
     assert "medical advice" in R34 and "Nothing here describes a drug, a dose or a treatment" in R34
     assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"], MANIFEST["grading_policy"]["mode"]) == (
-        "0.7.0", "partial", "unreviewed", "formative-only")
+        "0.8.0", "partial", "unreviewed", "formative-only")
     objectives = {o["id"]: o for o in MANIFEST["lesson_objectives"]}
     outcomes = {o["id"] for o in MANIFEST["outcomes"]}
     lessons = {x["id"]: x for m in MANIFEST["modules"] for x in m["lessons"]}
@@ -169,7 +169,8 @@ def test_crosswalk_records_both_comparators_and_its_limits():
     stated(CROSSWALK, "https://ocw.mit.edu/courses/7-05-general-biochemistry-spring-2020/pages/calendar/",
            "https://www.uoguelph.ca/mcb/system/files/BIOC3560_W23_SG_Final_0.pdf", "compiled with AI assistance", "not a review by the owner",
            "| Membrane lipids, bilayer organization, membrane proteins and dynamics | Session 12 (introduction to membranes) | Part E |",
-           "Covered in 0.7.0; previously absent", "Covered in 0.7.0; previously shallow", "| The Bohr effect and O₂, H⁺ and CO₂ transport | Session 7 | Part A | [7](modules/07-binding-equilibria-and-cooperativity.md) | Shallow:",
+           "Covered in 0.7.0; previously absent", "Covered in 0.7.0; previously shallow",
+           "| The Bohr effect and O₂, H⁺ and CO₂ transport | Session 7 | Part A | [7](modules/07-binding-equilibria-and-cooperativity.md), [36](modules/36-bohr-effect-bpg-and-co2-transport.md) | Covered in 0.8.0; previously shallow",
            "| Proteolytic activation of enzymes | — | Part B | — | Absent; named only by Guelph |", "Absent by design", "third-year course")
     readings = {lesson["reading"] for module in MANIFEST["modules"] for lesson in module["lessons"]}
     local = {part.split(")")[0] for part in CROSSWALK.split("](")[1:]}
@@ -184,8 +185,8 @@ def test_crosswalk_records_both_comparators_and_its_limits():
     assert all("biochem-guelph-bioc3560" in modules[f"biochemistry-module-{n}"]["source_ids"] for n in (33, 34))
 
 
-# Lesson 7 names 2,3-bisphosphoglycerate, pH and CO2 in one sentence, so the crosswalk labels the Bohr effect shallow, not absent.
-ABSENT_TERMS = (r"\bBohr\b", r"\bzymogen", r"proteolytic activation", r"\blay summary\b")
+# Terms for topics the crosswalk still labels absent must not appear in local readings.
+ABSENT_TERMS = (r"\bzymogen", r"proteolytic activation", r"\blay summary\b")
 
 
 def test_topics_the_crosswalk_labels_absent_appear_in_no_local_reading():

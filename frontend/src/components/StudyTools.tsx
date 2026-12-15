@@ -1,6 +1,14 @@
 import { useState } from "react";
-import { calculateStudyTool, studyTools } from "../studyTools";
-import type { StudyTool, StudyToolResult } from "../studyTools";
+import {
+  calculateStudyTool,
+  studyToolCategories,
+  studyTools,
+} from "../studyTools";
+import type {
+  StudyTool,
+  StudyToolCategory,
+  StudyToolResult,
+} from "../studyTools";
 import type { CourseSummary } from "../types";
 
 export function StudyTools({
@@ -10,8 +18,21 @@ export function StudyTools({
   toolId?: string;
   courses: CourseSummary[];
 }) {
+  const [category, setCategory] = useState<StudyToolCategory | "all">("all");
   const selected =
     studyTools.find((tool) => tool.id === toolId) || studyTools[0];
+  const visibleTools =
+    category === "all"
+      ? studyTools
+      : studyTools.filter((tool) => tool.category === category);
+  const activeCategoryLabel =
+    category === "all"
+      ? "All tracks"
+      : (studyToolCategories.find((item) => item.id === category)?.label ??
+        category);
+  const selectedInVisible = visibleTools.some(
+    (tool) => tool.id === selected.id,
+  );
   return (
     <>
       <span className="eyebrow">Explore · calculate · compare</span>
@@ -20,11 +41,39 @@ export function StudyTools({
         Explore the equations behind course examples. Check the units and
         assumptions, then change an input to see how the result responds.
       </p>
+      <div
+        className="tool-category-filters"
+        role="group"
+        aria-label="Filter calculators by track"
+      >
+        <button
+          type="button"
+          aria-pressed={category === "all"}
+          onClick={() => setCategory("all")}
+        >
+          All tools ({studyTools.length})
+        </button>
+        {studyToolCategories.map((item) => {
+          const count = studyTools.filter(
+            (tool) => tool.category === item.id,
+          ).length;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={category === item.id}
+              onClick={() => setCategory(item.id)}
+            >
+              {item.label} ({count})
+            </button>
+          );
+        })}
+      </div>
       <nav
         className="tabs study-tool-navigation"
         aria-label="Scientific calculators"
       >
-        {studyTools.map((tool) => (
+        {visibleTools.map((tool) => (
           <a
             key={tool.id}
             href={`#/tools/${tool.id}`}
@@ -34,6 +83,12 @@ export function StudyTools({
           </a>
         ))}
       </nav>
+      {!selectedInVisible && (
+        <p className="muted" role="status">
+          Showing {visibleTools.length} calculators in {activeCategoryLabel}.
+          Select a calculator above to switch from {selected.title}.
+        </p>
+      )}
       <Calculator key={selected.id} tool={selected} />
       <section className="card">
         <h2>Related courses</h2>

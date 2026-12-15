@@ -1,0 +1,4797 @@
+{
+  "schema_version": "1.0",
+  "course_id": "signals-and-systems",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "signals-and-systems-1:ct-exponential-energy",
+      "type": "numeric",
+      "prompt": "Compute the normalized total signal energy E_inf = integral(|x(t)|^2 dt) for the causal signal x(t) = 6.0 * exp(-3.0 * t) * u(t). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 6.0,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Integrate 36.0 * exp(-6.0 * t) from t = 0 to infinity.",
+        "solution": "E_inf = 6.0^2 / (2 * 3.0) = 6.0.",
+        "lesson_ids": [
+          "signals-and-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "energy-02",
+            "prompt": "Compute the normalized total signal energy E_inf = integral(|x(t)|^2 dt) for the alternate causal signal x(t) = 8.0 * exp(-4.0 * t) * u(t). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 8.0,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Integrate 64.0 * exp(-8.0 * t) for t >= 0.",
+              "solution": "E_inf = 8.0^2 / (2 * 4.0) = 8.0.",
+              "lesson_ids": [
+                "signals-and-systems-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-1:dt-periodic-power",
+      "type": "numeric",
+      "prompt": "Determine the normalized average power P_inf of the discrete-time multi-tone signal x[n] = 4.0 * cos((pi/3)*n) + 3.0 * sin((pi/2)*n). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 12.5,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum individual sinusoidal powers A_k^2 / 2 over common period N = 12.",
+        "solution": "P_inf = 4.0^2 / 2 + 3.0^2 / 2 = 12.5.",
+        "lesson_ids": [
+          "signals-and-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-1:signal-decomp-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze the causal signal x(t) = 5.0 * exp(-2.0 * t) * u(t), its affine transformation y(t) = x(2.0 * t - 6.0), and the sequence z[n] = cos(0.4 * pi * n). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "signals-and-systems-1-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "y_start_s",
+          "type": "numeric",
+          "prompt": "Onset time t_0 in seconds where y(t) transitions from zero to nonzero.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "e_even",
+          "type": "numeric",
+          "prompt": "Normalized energy E_e of the even component x_e(t) = 0.5*(x(t) + x(-t)).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dt_period",
+          "type": "single_choice",
+          "prompt": "What is the fundamental period N of z[n] = cos(0.4 * pi * n)?",
+          "options": [
+            "N = 5 samples",
+            "N = 10 samples",
+            "N = 2 samples",
+            "z[n] is aperiodic"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "y_start_s",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "e_even",
+            "type": "numeric",
+            "answer": 3.125,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dt_period",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Set 2t - 6 = 0 for onset, use E_e = E_x / 2 for disjoint causal/anti-causal support, and solve 0.4*pi*N = 2*pi*m.",
+        "solution": "Onset at t = 3.0 s; E_e = 3.125; N = 5 samples.",
+        "lesson_ids": [
+          "signals-and-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-1:signal-classes-select",
+      "type": "multiple_select",
+      "prompt": "Select every true statement regarding continuous- and discrete-time signal classifications and transformations.",
+      "options": [
+        "Every periodic signal with nonzero finite energy per period has finite positive average power P_inf and infinite total energy E_inf.",
+        "Because x_e(t) * x_o^*(t) is odd over symmetric limits, total signal energy splits orthogonally as E_x = E_e + E_o.",
+        "A discrete-time sinusoid cos(Omega_0 * n) is periodic if and only if Omega_0 / (2*pi) is a rational number.",
+        "Compressing a continuous-time energy signal via y(t) = x(3*t) triples its total energy E_y = 3 * E_x."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "signals-and-systems-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check energy scaling under time compression x(a*t).",
+        "solution": "Statements 0, 1, and 2 hold; compressing x(3t) divides energy by 3.",
+        "lesson_ids": [
+          "signals-and-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-1:dt-frequency-alias",
+      "type": "single_choice",
+      "prompt": "Which discrete-time angular frequency Omega_0 in [0, pi] produces the fastest sample-to-sample sign alternation in cos(Omega_0 * n)?",
+      "options": [
+        "Omega_0 = pi",
+        "Omega_0 = 2*pi",
+        "Omega_0 = pi/2",
+        "Omega_0 = 0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate cos(Omega_0 * n) at Omega_0 = pi and 2*pi.",
+        "solution": "At Omega_0 = pi, cos(pi * n) = (-1)^n alternates sign at every sample.",
+        "lesson_ids": [
+          "signals-and-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-1:shift-scale-order",
+      "type": "single_choice",
+      "prompt": "To obtain y(t) = x(-2*t + 6) correctly from x(t) via time-shifting and time-scaling, which transformation sequence produces y(t)?",
+      "options": [
+        "Shift x(t) left by 6 to form x(t + 6), then time-reverse and compress by 2 (replace t with -2*t).",
+        "Time-reverse and compress x(t) by 2 to form x(-2*t), then shift right by 6.",
+        "Shift x(t) right by 6 to form x(t - 6), then replace t with -2*t.",
+        "Compress x(t) by 2 to form x(2*t), then shift left by 3."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Substitute t -> -2*t into the shifted intermediate signal.",
+        "solution": "Shifting left by 6 gives g(t) = x(t + 6); replacing t by -2*t yields x(-2*t + 6).",
+        "lesson_ids": [
+          "signals-and-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-2:sifting-integral",
+      "type": "numeric",
+      "prompt": "Evaluate the scaled impulse sifting integral I = integral from -2 to 5 of (3*t^2 - 4*t + 7) * delta(2*t - 4) dt. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.5,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use delta(a*t - b) = (1/|a|) * delta(t - b/a) with a = 2, b = 4.",
+        "solution": "Impulse at t = 2 with factor 1/2 gives 0.5*(12 - 8 + 7) = 5.5.",
+        "lesson_ids": [
+          "signals-and-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "sifting-02",
+            "prompt": "Evaluate the scaled impulse sifting integral I = integral from -1 to 6 of (2*t^2 + 3*t - 1) * delta(3*t - 9) dt. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 8.666666666666666,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use delta(3*t - 9) = (1/3) * delta(t - 3).",
+              "solution": "Impulse at t = 3 with factor 1/3 gives 26/3 = 8.6667.",
+              "lesson_ids": [
+                "signals-and-systems-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-2:eigenvalue-gain-mag",
+      "type": "numeric",
+      "prompt": "A continuous-time LTI system has impulse response h(t) = 6.0 * exp(-3.0 * t) * u(t) and receives eternal complex input x(t) = exp(j * 4.0 * t). Compute the output amplitude |H(j*4.0)|. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.2,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate |6.0 / (3.0 + j*4.0)|.",
+        "solution": "|H(j*4.0)| = 6.0 / 5.0 = 1.20.",
+        "lesson_ids": [
+          "signals-and-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-2:system-properties-table",
+      "type": "data_interpretation",
+      "prompt": "Inspect system A defined by y(t) = integral from -infinity to 2*t of exp(-(2*t - tau)) * x(tau) dtau, and system B defined by w[n] = x[n] - 0.6 * x[n - 1]. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "signals-and-systems-2-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "y_at_1",
+          "type": "numeric",
+          "prompt": "Output y(1.0) of system A when driven by unit step x(t) = u(t).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "inv_h_at_2",
+          "type": "numeric",
+          "prompt": "Value h_inv[2] of the causal inverse system impulse response for system B.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "causality_prop",
+          "type": "single_choice",
+          "prompt": "Which property classification holds for system A?",
+          "options": [
+            "Linear, time-varying, and non-causal",
+            "Linear, time-invariant, and causal",
+            "Nonlinear, time-invariant, and causal",
+            "Linear, time-invariant, and non-causal"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "y_at_1",
+            "type": "numeric",
+            "answer": 0.8646647167633873,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "inv_h_at_2",
+            "type": "numeric",
+            "answer": 0.36,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "causality_prop",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Integrate exp(-(2-tau)) on [0, 2] for y(1); invert w[n] as sum 0.6^k w[n-k].",
+        "solution": "y(1) = 1 - exp(-2) = 0.8647; h_inv[2] = 0.36; upper limit 2*t is non-causal and time-varying.",
+        "lesson_ids": [
+          "signals-and-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-2:lti-eigen-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about system linearity, time-invariance, and impulse representation.",
+      "options": [
+        "An affine offset system y(t) = 3*x(t) + 2 fails linearity because zero input produces nonzero output.",
+        "Any linear time-invariant system maps an eternal exponential exp(s*t) to H(s)*exp(s*t) whenever the Laplace integral converges at s.",
+        "The discrete-time accumulator y[n] = sum_{k=-infinity}^n x[k] is causal and has inverse x[n] = y[n] - y[n - 1].",
+        "Every memoryless system is automatically time-invariant."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "signals-and-systems-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Test y(t) = cos(t)*x(t).",
+        "solution": "Statements 0, 1, and 2 hold; y(t) = cos(t)*x(t) is memoryless yet time-varying.",
+        "lesson_ids": [
+          "signals-and-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-2:memory-vs-causal",
+      "type": "single_choice",
+      "prompt": "Which continuous-time system is causal yet possesses memory?",
+      "options": [
+        "y(t) = integral from t - 2 to t of x(tau) dtau",
+        "y(t) = 4 * x(t) + x(t)^2",
+        "y(t) = x(t + 1) - x(t)",
+        "y(t) = x(2*t)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Look for dependence on past tau < t without future tau > t.",
+        "solution": "Integrating over [t - 2, t] uses past memory without future inputs.",
+        "lesson_ids": [
+          "signals-and-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-2:step-derivative-impulse",
+      "type": "single_choice",
+      "prompt": "Let x(t) = 5*u(t) - 2*u(t - 3). What is its distributional derivative dx/dt?",
+      "options": [
+        "5*delta(t) - 2*delta(t - 3)",
+        "5*delta(t) + 2*delta(t - 3)",
+        "3*delta(t - 3)",
+        "0 for all t because u(t) is piecewise constant"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Differentiate each step term using d/dt u(t - t_0) = delta(t - t_0).",
+        "solution": "Linearity gives 5*delta(t) - 2*delta(t - 3).",
+        "lesson_ids": [
+          "signals-and-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-3:ct-pulse-convolution",
+      "type": "numeric",
+      "prompt": "Compute y(2.5) for the continuous-time convolution y(t) = (x * h)(t), where x(t) = 2.0*(u(t) - u(t - 3.0)) and h(t) = 4.0*(u(t) - u(t - 2.0)). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 16.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "At t = 2.5 s, h(2.5 - tau) spans [0.5, 2.5] inside [0, 3.0].",
+        "solution": "y(2.5) = 2.0 * 4.0 * 2.0 = 16.0.",
+        "lesson_ids": [
+          "signals-and-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "conv-02",
+            "prompt": "Compute y(3.0) for the continuous-time convolution y(t) = (x * h)(t), where x(t) = 3.0*(u(t) - u(t - 4.0)) and h(t) = 2.0*(u(t) - u(t - 1.5)). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 9.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "At t = 3.0 s, h(3.0 - tau) spans [1.5, 3.0] inside [0, 4.0].",
+              "solution": "y(3.0) = 3.0 * 2.0 * 1.5 = 9.0.",
+              "lesson_ids": [
+                "signals-and-systems-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-3:ct-bibo-l1-norm",
+      "type": "numeric",
+      "prompt": "Evaluate the L1 BIBO norm integral(|h(t)| dt) for the causal LTI impulse response h(t) = (5.0*exp(-2.0*t) - 3.0*exp(-6.0*t))*u(t). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Verify h(t) >= 0 for all t >= 0.",
+        "solution": "h(t) >= 0 for t >= 0, so ||h||_L1 = 5/2 - 3/6 = 2.0.",
+        "lesson_ids": [
+          "signals-and-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-3:ct-conv-exp-table",
+      "type": "data_interpretation",
+      "prompt": "Two causal LTI subsystems h_1(t) = 4.0*exp(-2.0*t)*u(t) and h_2(t) = 6.0*exp(-5.0*t)*u(t) are connected in cascade with unit step input u(t). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "signals-and-systems-3-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "h_cascade_05",
+          "type": "numeric",
+          "prompt": "Combined cascade impulse response h_eq(0.5) at t = 0.5 s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "step_steady",
+          "type": "numeric",
+          "prompt": "Steady-state cascade output y_step(infinity) for input u(t).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bibo_cond",
+          "type": "single_choice",
+          "prompt": "Why is the cascade h_eq = h_1 * h_2 guaranteed BIBO stable?",
+          "options": [
+            "Because h_1 and h_2 are both absolutely integrable (L1), and L1 convolution preserves finite L1 norm",
+            "Because h_1(0) and h_2(0) are positive numbers",
+            "Because step responses are always bounded for any causal system",
+            "Because convolution narrows impulse duration to finite support"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "h_cascade_05",
+            "type": "numeric",
+            "answer": 2.2863555403803484,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "step_steady",
+            "type": "numeric",
+            "answer": 2.4,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bibo_cond",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Convolve h_1 and h_2 to get 8*(exp(-2t) - exp(-5t))*u(t).",
+        "solution": "h_eq(0.5) = 2.2063; steady-state = 2.40; L1 convolution preserves finite L1 norm.",
+        "lesson_ids": [
+          "signals-and-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-3:ct-conv-properties-select",
+      "type": "multiple_select",
+      "prompt": "Select every true statement about continuous-time LTI convolution and BIBO stability.",
+      "options": [
+        "If x(t) is supported on [1, 4] and h(t) is supported on [-2, 3], then (x * h)(t) is zero outside [-1, 7].",
+        "Swapping the order of two cascaded LTI systems leaves the overall impulse response unchanged.",
+        "A causal LTI system is BIBO stable if and only if integral_0^infinity |h(t)| dt < infinity.",
+        "Because h(t) = 1/(t + 1) * u(t) decays to zero as t -> infinity, it defines a BIBO-stable LTI system."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "signals-and-systems-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Test integrability of 1/(t + 1) on [0, infinity).",
+        "solution": "Statements 0, 1, and 2 hold; 1/(t + 1) integrates to infinity.",
+        "lesson_ids": [
+          "signals-and-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-3:step-to-impulse",
+      "type": "single_choice",
+      "prompt": "A causal LTI system produces unit step response s(t) = (3 - 3*exp(-4*t))*u(t). What is its impulse response h(t)?",
+      "options": [
+        "12*exp(-4*t)*u(t)",
+        "(3/4)*(1 - exp(-4*t))*u(t)",
+        "12*exp(-4*t)*u(t) + 3*delta(t)",
+        "-12*exp(-4*t)*u(t)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Differentiate s(t) noting s(0^+) = 0.",
+        "solution": "ds/dt = 12*exp(-4*t)*u(t).",
+        "lesson_ids": [
+          "signals-and-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-3:conv-total-area",
+      "type": "single_choice",
+      "prompt": "Signal x(t) has total area integral x(t) dt = 5.0 and impulse response h(t) has total area integral h(t) dt = -3.0. Assuming both are in L1, what is integral (x * h)(t) dt?",
+      "options": [
+        "-15.0",
+        "2.0",
+        "15.0",
+        "0.0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Multiply the individual areas.",
+        "solution": "Area of convolution = 5.0 * (-3.0) = -15.0.",
+        "lesson_ids": [
+          "signals-and-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-4:dt-conv-value",
+      "type": "numeric",
+      "prompt": "A causal discrete-time LTI system with impulse response h[n] = (0.5)^n * u[n] is driven by x[n] = 2^n * (u[n] - u[n - 4]). Calculate y[3]. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 10.625,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum x[k]*h[3 - k] for k = 0..3.",
+        "solution": "y[3] = 10.625.",
+        "lesson_ids": [
+          "signals-and-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "dtconv-02",
+            "prompt": "A causal discrete-time LTI system with impulse response h[n] = (0.4)^n * u[n] is driven by x[n] = 3.0 * (u[n] - u[n - 3]). Calculate y[4]. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.7488000000000001,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Sum 3.0*0.4^(4 - k) for k = 0..2.",
+              "solution": "y[4] = 0.7488.",
+              "lesson_ids": [
+                "signals-and-systems-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-4:lccde-step-steady",
+      "type": "numeric",
+      "prompt": "A stable causal LTI system obeys y[n] - 0.75*y[n - 1] + 0.125*y[n - 2] = 2.0*x[n] + x[n - 1]. Calculate its steady-state response y_ss to a unit step x[n] = u[n]. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 8.0,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate H(1) = sum(b_m) / sum(a_k).",
+        "solution": "y_ss = 3.0 / 0.375 = 8.0.",
+        "lesson_ids": [
+          "signals-and-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-4:dt-lccde-trace-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze the causal first-order difference equation y[n] - 0.6*y[n - 1] = 2.0*x[n] with auxiliary condition y[-1] = 5.0 and input x[n] = 4.0*u[n]. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "signals-and-systems-4-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "y_zi_2",
+          "type": "numeric",
+          "prompt": "Zero-input response component y_zi[2] at sample n = 2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "y_zs_2",
+          "type": "numeric",
+          "prompt": "Zero-state response component y_zs[2] at sample n = 2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "linearity_diag",
+          "type": "single_choice",
+          "prompt": "Why does the total response y[n] fail pure input-output linearity when y[-1] = 5.0?",
+          "options": [
+            "Because nonzero initial state y[-1] adds a fixed y_zi[n] offset even when x[n] = 0",
+            "Because 0.6 < 1 makes the system non-causal",
+            "Because step inputs are unbounded in l1",
+            "Because difference equations cannot represent LTI systems"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "y_zi_2",
+            "type": "numeric",
+            "answer": 1.0799999999999998,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "y_zs_2",
+            "type": "numeric",
+            "answer": 15.68,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "linearity_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute y_zi[2] = 5*0.6^3 and y_zs[2] = 8*(1 + 0.6 + 0.36).",
+        "solution": "y_zi[2] = 1.08; y_zs[2] = 15.68; nonzero y[-1] violates T{0} = 0.",
+        "lesson_ids": [
+          "signals-and-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-4:dt-bibo-support-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about discrete-time convolution, FIR/IIR systems, and l1 stability.",
+      "options": [
+        "Convolving a 6-sample sequence x[n] with an 11-sample impulse response h[n] produces a sequence of support length at most 16 samples.",
+        "Every FIR filter with finite bounded coefficients is guaranteed to be BIBO stable.",
+        "A causal geometric impulse response h[n] = r^n * u[n] is BIBO stable if and only if |r| < 1.",
+        "Because h[n] = (1/n)*u[n - 1] approaches 0 as n -> infinity, it is absolutely summable in l1."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "signals-and-systems-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check harmonic series sum_{n>=1} 1/n.",
+        "solution": "Statements 0, 1, and 2 hold; sum 1/n diverges.",
+        "lesson_ids": [
+          "signals-and-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-4:dt-stability-pole-bound",
+      "type": "single_choice",
+      "prompt": "For which value of parameter alpha is the causal LTI system y[n] - alpha*y[n - 1] = x[n] BIBO stable?",
+      "options": [
+        "alpha = -0.85",
+        "alpha = 1.00",
+        "alpha = -1.00",
+        "alpha = 1.15"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check |alpha| < 1.",
+        "solution": "|alpha| = 0.85 < 1.",
+        "lesson_ids": [
+          "signals-and-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-4:fir-vs-iir-structure",
+      "type": "single_choice",
+      "prompt": "Which difference equation necessarily defines a Finite Impulse Response (FIR) LTI filter under initial rest?",
+      "options": [
+        "y[n] = 0.25*x[n] + 0.50*x[n - 1] + 0.25*x[n - 2]",
+        "y[n] - 0.5*y[n - 1] = x[n]",
+        "y[n] + 0.2*y[n - 2] = x[n] - x[n - 1]",
+        "y[n] - y[n - 1] = x[n] - x[n - 4]"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Look for non-recursive direct input weighting.",
+        "solution": "Only y[n] = 0.25*x[n] + 0.50*x[n-1] + 0.25*x[n-2] has no y[n-k] recursion.",
+        "lesson_ids": [
+          "signals-and-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-5:ctfs-square-a1",
+      "type": "numeric",
+      "prompt": "An odd periodic square wave of period T_0 = 4.0 ms takes values +5.0 V on (0, 2.0 ms) and -5.0 V on (2.0 ms, 4.0 ms). Compute the fundamental CTFS coefficient magnitude |a_1| in volts. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3.183098861837907,
+        "unit": "V",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate |a_1| = 2*A / pi.",
+        "solution": "|a_1| = 10.0 / pi = 3.1831 V.",
+        "lesson_ids": [
+          "signals-and-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ctfs-02",
+            "prompt": "An alternate odd periodic square wave of period T_0 = 4.0 ms takes values +9.0 V on (0, 2.0 ms) and -9.0 V on (2.0 ms, 4.0 ms). Compute the third-harmonic CTFS coefficient magnitude |a_3| in volts. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 1.909859317102744,
+              "unit": "V",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate |a_3| = 2*A / (3*pi).",
+              "solution": "|a_3| = 6.0 / pi = 1.9099 V.",
+              "lesson_ids": [
+                "signals-and-systems-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-5:ctfs-parseval-power",
+      "type": "numeric",
+      "prompt": "A periodic signal has nonzero CTFS coefficients a_0 = 3.0, |a_{+/-1}| = 2.0, |a_{+/-2}| = 1.0, and |a_{+/-3}| = 0.5. Calculate its total average power P_avg via Parseval's relation. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 19.5,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum |a_k|^2 over all positive, zero, and negative indices k.",
+        "solution": "P_avg = 9 + 2*(4 + 1 + 0.25) = 19.5.",
+        "lesson_ids": [
+          "signals-and-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-5:ctfs-filter-table",
+      "type": "data_interpretation",
+      "prompt": "A symmetric rectangular pulse train (period T_0 = 10.0 ms, pulse width tau = 2.5 ms, amplitude V_0 = 8.0 V centered at t = 0) passes through an ideal LPF passing |omega| <= 250*pi rad/s. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "signals-and-systems-5-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "a0_dc",
+          "type": "numeric",
+          "prompt": "DC Fourier coefficient a_0 of the input pulse train in volts.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "a1_mag",
+          "type": "numeric",
+          "prompt": "Fundamental coefficient magnitude |a_1| at omega_0 = 200*pi rad/s in volts.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "gibbs_overshoot",
+          "type": "single_choice",
+          "prompt": "If the raw N-term partial sum x_N(t) of the input square-pulse train increases from N = 25 to N = 500 harmonics, what happens to the Gibbs peak overshoot near each pulse edge?",
+          "options": [
+            "It remains roughly 8.95% of the 8.0 V jump height while compressing horizontally toward the discontinuity",
+            "It vanishes proportionally as 1/N",
+            "It grows logarithmically without bound",
+            "It shifts to the midpoint t = T_0/2"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "a0_dc",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "a1_mag",
+            "type": "numeric",
+            "answer": 1.8006326323142121,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "gibbs_overshoot",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use a_0 = V_0*tau/T_0 and a_k = (V_0/(pi*k))*sin(pi*k*tau/T_0).",
+        "solution": "a_0 = 2.0 V; |a_1| = 1.8006 V; Gibbs overshoot stays near 8.95%.",
+        "lesson_ids": [
+          "signals-and-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-5:ctfs-symmetry-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid statement about CTFS symmetry, Dirichlet convergence, and LTI filtering.",
+      "options": [
+        "For a real and even periodic signal, all CTFS coefficients a_k are purely real and satisfy a_{-k} = a_k.",
+        "At a jump discontinuity t_d of a Dirichlet-compliant signal, the infinite CTFS converges to the midpoint 0.5*(x(t_d^-) + x(t_d^+)).",
+        "Passing a periodic signal with fundamental omega_0 through a stable LTI filter scales each k-th harmonic coefficient by H(j*k*omega_0).",
+        "A square wave satisfying the Dirichlet conditions has uniformly convergent Fourier partial sums on [0, T_0]."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "signals-and-systems-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish L2/pointwise convergence from uniform convergence.",
+        "solution": "Statements 0, 1, and 2 hold; uniform convergence fails at jumps.",
+        "lesson_ids": [
+          "signals-and-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-5:half-wave-symmetry",
+      "type": "single_choice",
+      "prompt": "If a periodic signal satisfies half-wave anti-symmetry x(t - T_0/2) = -x(t), which CTFS coefficients must equal zero identically?",
+      "options": [
+        "All even-indexed coefficients a_{2m} (including DC a_0)",
+        "All odd-indexed coefficients a_{2m+1}",
+        "All imaginary parts of a_k",
+        "Only the DC coefficient a_0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Substitute t -> t + T_0/2 in the analysis integral.",
+        "solution": "Even harmonics vanish identically under half-wave anti-symmetry.",
+        "lesson_ids": [
+          "signals-and-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-5:ctfs-rolloff-smoothness",
+      "type": "single_choice",
+      "prompt": "Why do CTFS coefficients of a continuous triangular wave decay as O(1/k^2), faster than the O(1/k) decay of a square wave?",
+      "options": [
+        "Because the triangular wave is continuous everywhere and its derivative is piecewise continuous with jumps, gaining one extra factor of 1/(j*k*omega_0).",
+        "Because the triangular wave has zero DC average.",
+        "Because the triangular wave has odd symmetry.",
+        "Because triangular waves violate the Dirichlet conditions."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Relate d/dt <-> j*k*omega_0 to derivative smoothness.",
+        "solution": "One extra integration factor 1/(j*k*omega_0) gives O(1/k^2) decay.",
+        "lesson_ids": [
+          "signals-and-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-6:ctft-parseval-energy",
+      "type": "numeric",
+      "prompt": "Use Parseval's theorem to compute the normalized signal energy E_inf of x(t) = 6.0 * sin(40.0*pi*t) / (pi*t). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1440.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "X(j*omega) = 6.0 on |omega| < 40*pi.",
+        "solution": "E_inf = 1440.0.",
+        "lesson_ids": [
+          "signals-and-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ctft-02",
+            "prompt": "Use Parseval's theorem to compute the normalized signal energy E_inf of x(t) = 5.0 * sin(60.0*pi*t) / (pi*t). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 1500.0,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "X(j*omega) = 5.0 on |omega| < 60*pi.",
+              "solution": "E_inf = 1500.0.",
+              "lesson_ids": [
+                "signals-and-systems-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-6:ctft-esd-cutoff",
+      "type": "numeric",
+      "prompt": "For x(t) = 4.0 * exp(-5.0*t) * u(t), calculate the fraction of total signal energy contained in the frequency band |omega| <= 5.0*sqrt(3) rad/s. Enter a dimensionless fraction between 0 and 1.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.6666666666666666,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Integrate ESD/(2*pi) over [-5*sqrt(3), 5*sqrt(3)] and divide by E = 1.6.",
+        "solution": "Energy fraction = (2/pi)*arctan(sqrt(3)) = 2/3 = 0.6667.",
+        "lesson_ids": [
+          "signals-and-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-6:ctft-modulation-table",
+      "type": "data_interpretation",
+      "prompt": "A baseband pulse x(t) = 10.0 * exp(-4.0 * |t|) is amplitude-modulated to form y(t) = x(t) * cos(200.0*pi*t). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "signals-and-systems-6-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "x_dc",
+          "type": "numeric",
+          "prompt": "Baseband DC spectral amplitude X(j*0).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "y_peak_freq",
+          "type": "numeric",
+          "prompt": "Positive peak frequency f_0 of the modulated spectrum Y(j*2*pi*f) in hertz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "duality_pair",
+          "type": "single_choice",
+          "prompt": "By CTFT duality, what shape describes the frequency spectrum of a Lorentzian time pulse g(t) = 1 / (1 + t^2)?",
+          "options": [
+            "A two-sided exponential in frequency, pi * exp(-|omega|)",
+            "A rectangular pulse in frequency",
+            "A single Dirac impulse at omega = 0",
+            "A periodic line spectrum"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "x_dc",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "y_peak_freq",
+            "type": "numeric",
+            "answer": 100.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "duality_pair",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use exp(-a*|t|) <-> 2a/(a^2 + omega^2) and carrier shift 200*pi rad/s = 100 Hz.",
+        "solution": "X(j0) = 5.0; carrier = 100 Hz; Lorentzian dual is two-sided exponential.",
+        "lesson_ids": [
+          "signals-and-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-6:ctft-props-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate property of the continuous-time Fourier transform.",
+      "options": [
+        "Compressing a pulse in time as x(2*t) doubles its frequency bandwidth while halving peak spectral amplitude.",
+        "Delaying a signal by t_0 adds linear phase -omega*t_0 without altering |X(j*omega)|.",
+        "Time-domain convolution (x * h)(t) maps to pointwise product X(j*omega) * H(j*omega).",
+        "Time-domain multiplication x(t) * y(t) maps directly to X(j*omega) * Y(j*omega) without convolution."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "signals-and-systems-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check time multiplication property.",
+        "solution": "Statements 0, 1, and 2 hold; multiplication maps to frequency convolution/(2*pi).",
+        "lesson_ids": [
+          "signals-and-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-6:ctft-time-scaling",
+      "type": "single_choice",
+      "prompt": "If x(t) has CTFT X(j*omega), what is the CTFT of y(t) = x(-0.5 * t)?",
+      "options": [
+        "2.0 * X(-j*2.0*omega)",
+        "0.5 * X(-j*0.5*omega)",
+        "2.0 * X(j*0.5*omega)",
+        "-2.0 * X(j*2.0*omega)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply (1/|a|) * X(j*omega/a) with a = -0.5.",
+        "solution": "1/|a| = 2.0 and omega/a = -2.0*omega.",
+        "lesson_ids": [
+          "signals-and-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-6:ctft-l1-vs-generalized",
+      "type": "single_choice",
+      "prompt": "Why does the unit step u(t) require a pi*delta(omega) term in its generalized CTFT 1/(j*omega) + pi*delta(omega)?",
+      "options": [
+        "Because u(t) has nonzero average value 0.5 over (-infinity, infinity) and is not in L1(R).",
+        "Because u(t) is an odd function of time.",
+        "Because u(t) is bandlimited to 1 Hz.",
+        "Because differentiation in time divides by j*omega."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Write u(t) = 0.5 + 0.5*sgn(t).",
+        "solution": "DC offset 0.5 transforms to pi*delta(omega).",
+        "lesson_ids": [
+          "signals-and-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-7:dtft-magnitude-pi2",
+      "type": "numeric",
+      "prompt": "A causal LTI system has impulse response h[n] = 3.0 * (0.5)^n * u[n]. Evaluate its DTFT magnitude |H(e^{j*pi/2})| at omega = pi/2. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.6832815729997477,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute |3.0 / (1 + j*0.5)|.",
+        "solution": "|H(e^{j*pi/2})| = 3.0 / sqrt(1.25) = 2.6833.",
+        "lesson_ids": [
+          "signals-and-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "dtft-02",
+            "prompt": "An alternate causal LTI system has impulse response h[n] = 4.0 * (-0.5)^n * u[n]. Evaluate its DTFT magnitude |H(e^{j*pi/3})| at omega = pi/3. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 3.0237157840738176,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute |4.0 / (1 + 0.5*exp(-j*pi/3))|.",
+              "solution": "|H(e^{j*pi/3})| = 4.0 / sqrt(1.75) = 3.0237.",
+              "lesson_ids": [
+                "signals-and-systems-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-7:dtfs-parseval",
+      "type": "numeric",
+      "prompt": "A period-6 DT sequence has DTFS coefficients a_0 = 2.0, |a_1| = |a_5| = 1.5, |a_2| = |a_4| = 0.5, and a_3 = -1.0. Compute its average power (1/6)*sum_{n=0}^5 |x[n]|^2. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 10.0,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum |a_k|^2 for k = 0..5.",
+        "solution": "P_avg = 4.0 + 2*(2.25 + 0.25) + 1.0 = 10.0.",
+        "lesson_ids": [
+          "signals-and-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-7:dtft-lpf-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze an ideal zero-phase DT low-pass filter H(e^{j*omega}) = 1 for |omega| <= pi/4 and 0 for pi/4 < |omega| <= pi. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "signals-and-systems-7-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "h_zero",
+          "type": "numeric",
+          "prompt": "Center impulse response sample h[0].",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "h_two",
+          "type": "numeric",
+          "prompt": "Impulse response sample h[2] = sin(2*pi/4) / (2*pi).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dtft_periodicity",
+          "type": "single_choice",
+          "prompt": "Why is every DTFT X(e^{j*omega}) guaranteed periodic in omega with period 2*pi?",
+          "options": [
+            "Because n takes integer values only, making exp(-j*(omega + 2*pi)*n) = exp(-j*omega*n)",
+            "Because x[n] is required to be periodic with period N",
+            "Because DT systems are always causal",
+            "Because Parseval's integral only converges on [0, 1]"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "h_zero",
+            "type": "numeric",
+            "answer": 0.25,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "h_two",
+            "type": "numeric",
+            "answer": 0.15915494309189535,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dtft_periodicity",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use h[n] = sin(omega_c*n)/(pi*n) with h[0] = omega_c/pi.",
+        "solution": "h[0] = 0.25; h[2] = 0.1592; integer n forces 2*pi periodicity.",
+        "lesson_ids": [
+          "signals-and-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-7:dtft-dtfs-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate property of discrete-time Fourier representations.",
+      "options": [
+        "For any real sequence x[n], |X(e^{j*omega})| is an even function of omega and angle X(e^{j*omega}) is odd on (-pi, pi).",
+        "Multiplying x[n] by (-1)^n = exp(j*pi*n) shifts its DTFT spectrum by pi, swapping low and high discrete frequencies.",
+        "The DTFS is an exact finite N-term sum and therefore never exhibits Gibbs overshoot.",
+        "Differencing y[n] = x[n] - x[n - 1] amplifies DC (omega = 0) and attenuates omega = pi."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "signals-and-systems-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Evaluate |1 - exp(-j*omega)| at 0 and pi.",
+        "solution": "Statements 0, 1, and 2 hold; differencing nulls DC and boosts pi.",
+        "lesson_ids": [
+          "signals-and-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-7:dtft-ideal-hpf-dc",
+      "type": "single_choice",
+      "prompt": "A real DT filter has impulse response h[n] = (-1)^n * sin((pi/4)*n) / (pi * n) for n != 0 and h[0] = 1/4. What type of frequency response does it implement on (-pi, pi]?",
+      "options": [
+        "An ideal high-pass filter passing 3*pi/4 <= |omega| <= pi",
+        "An ideal low-pass filter passing |omega| <= pi/4",
+        "An ideal all-pass filter with unit gain everywhere",
+        "An ideal notch filter zeroing only omega = pi/2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Modulating by (-1)^n shifts the passband by pi.",
+        "solution": "Passband shifts from |omega| <= pi/4 to 3*pi/4 <= |omega| <= pi.",
+        "lesson_ids": [
+          "signals-and-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-7:dtfs-coeff-period",
+      "type": "single_choice",
+      "prompt": "An N = 8 periodic sequence has DTFS coefficients a_k. What is the value of a_{11} relative to a_0..a_7?",
+      "options": [
+        "a_{11} = a_3",
+        "a_{11} = -a_3",
+        "a_{11} = a_3^*",
+        "a_{11} = 0 always"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Use a_{k + 8} = a_k.",
+        "solution": "a_{11} = a_{8 + 3} = a_3.",
+        "lesson_ids": [
+          "signals-and-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-8:dft-bin-freq",
+      "type": "numeric",
+      "prompt": "A signal sampled at f_s = 12.8 kHz is analyzed with an N = 1024-point DFT. Compute the physical frequency in hertz corresponding to DFT bin k = 144. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1800.0,
+        "unit": "Hz",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate k * (f_s / N).",
+        "solution": "delta_f = 12.5 Hz; f_144 = 1800.0 Hz.",
+        "lesson_ids": [
+          "signals-and-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "dft-02",
+            "prompt": "A signal sampled at f_s = 16.0 kHz is analyzed with an N = 2048-point DFT. Compute the physical frequency in hertz corresponding to DFT bin k = 256. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 2000.0,
+              "unit": "Hz",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 256 * (16000 / 2048).",
+              "solution": "delta_f = 7.8125 Hz; f_256 = 2000.0 Hz.",
+              "lesson_ids": [
+                "signals-and-systems-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-8:fft-speedup-ratio",
+      "type": "numeric",
+      "prompt": "Compute the complex-multiplication count ratio N^2 / ((N/2)*log2(N)) comparing direct N-point DFT evaluation to a radix-2 Cooley-Tukey FFT for N = 1024. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 204.8,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 2*1024 / 10.",
+        "solution": "Speedup = 204.8.",
+        "lesson_ids": [
+          "signals-and-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-8:window-leakage-table",
+      "type": "data_interpretation",
+      "prompt": "An N = 512 capture at f_s = 10.24 kHz (delta_f = 20.0 Hz) contains an unaligned sinusoid at f_0 = 1010.0 Hz (bin index 50.5) analyzed with a periodic Hann window. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "signals-and-systems-8-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "hann_mainlobe_hz",
+          "type": "numeric",
+          "prompt": "Null-to-null main-lobe width of the Hann window in hertz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "coh_gain_hann",
+          "type": "numeric",
+          "prompt": "Coherent amplitude gain G_c = (1/N)*sum w_Hann[n] of the periodic Hann window.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "leakage_cause",
+          "type": "single_choice",
+          "prompt": "Why does bin 50.5 spread energy across all 512 bins under a rectangular window?",
+          "options": [
+            "Because non-integer cycle counts miss the zeros of the Dirichlet kernel W_rect",
+            "Because the FFT drops odd-indexed twiddle factors",
+            "Because f_0 exceeds the Nyquist frequency 5.12 kHz",
+            "Because N = 512 is a power of two"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "hann_mainlobe_hz",
+            "type": "numeric",
+            "answer": 80.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "coh_gain_hann",
+            "type": "numeric",
+            "answer": 0.5,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "leakage_cause",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Hann main lobe spans 4*delta_f with mean 0.5.",
+        "solution": "Main-lobe width = 80.0 Hz; coherent gain = 0.5; non-integer bin k=50.5 misses Dirichlet zeros.",
+        "lesson_ids": [
+          "signals-and-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-8:dft-fft-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding DFT zero-padding, circular convolution, and windowing.",
+      "options": [
+        "Zero-padding an L-sample signal to N > L interpolates finer samples along the same DTFT without narrowing its main-lobe width.",
+        "To compute exact linear convolution of an L_x = 100 sequence and L_h = 29 impulse response via N-point DFTs, N must be at least 128.",
+        "A Hann window reduces peak sidelobes from -13.3 dB to -31.5 dB at the expense of doubling main-lobe width.",
+        "Zero-padding a rectangularly truncated tone eliminates spectral leakage by forcing the true frequency onto a bin center."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "signals-and-systems-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check L_x + L_h - 1 and zero-padding behavior.",
+        "solution": "Statements 0, 1, and 2 hold; zero-padding cannot narrow the L-point main lobe.",
+        "lesson_ids": [
+          "signals-and-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-8:circular-conv-length",
+      "type": "single_choice",
+      "prompt": "Two causal sequences of lengths L_x = 45 and L_h = 20 are multiplied in the N = 64 DFT domain without further padding. How many leading output samples suffer time-domain wraparound aliasing?",
+      "options": [
+        "0 samples (exact linear convolution)",
+        "1 sample",
+        "5 samples",
+        "20 samples"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check 45 + 20 - 1 vs 64.",
+        "solution": "45 + 20 - 1 = 64 <= N, so zero wraparound aliasing occurs.",
+        "lesson_ids": [
+          "signals-and-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-8:dft-duration-resolution",
+      "type": "single_choice",
+      "prompt": "Two closely spaced equal-amplitude tones separated by 12.5 Hz must be resolved in a rectangularly windowed DFT. What minimum capture duration T_obs = N / f_s is needed for delta_f <= 12.5 Hz?",
+      "options": [
+        "0.080 s (80 ms)",
+        "0.040 s (40 ms)",
+        "0.160 s (160 ms)",
+        "0.0125 s (12.5 ms)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Use T_obs = 1 / delta_f.",
+        "solution": "T_obs = 1 / 12.5 = 0.080 s.",
+        "lesson_ids": [
+          "signals-and-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-9:aliased-frequency",
+      "type": "numeric",
+      "prompt": "An unattenuated real cosine x(t) = cos(2*pi*2150*t) is sampled uniformly at f_s = 1200 Hz. Calculate its apparent aliased frequency in [0, f_s/2] in hertz. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 250.0,
+        "unit": "Hz",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute |f_0 - k*f_s| for k = round(2150/1200) = 2.",
+        "solution": "f_alias = |2150 - 2*1200| = 250.0 Hz.",
+        "lesson_ids": [
+          "signals-and-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alias-02",
+            "prompt": "An unattenuated real cosine x(t) = cos(2*pi*3300*t) is sampled uniformly at f_s = 1400 Hz. Calculate its apparent aliased frequency in [0, f_s/2] in hertz. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 500.0,
+              "unit": "Hz",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Compute |3300 - round(3300/1400)*1400|.",
+              "solution": "f_alias = |3300 - 2*1400| = 500.0 Hz.",
+              "lesson_ids": [
+                "signals-and-systems-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-9:zoh-attenuation-db",
+      "type": "numeric",
+      "prompt": "A zero-order-hold (ZOH) DAC operates at f_s = 2000 Hz. Calculate its normalized magnitude gain |sinc(f / f_s)| = |sin(pi*f/f_s)/(pi*f/f_s)| at f = f_s / 4 = 500 Hz. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.9003163161571061,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate sinc(0.25) = sin(pi/4) / (pi/4).",
+        "solution": "sinc(0.25) = 2*sqrt(2)/pi = 0.9003.",
+        "lesson_ids": [
+          "signals-and-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-9:sampling-nyquist-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate the strictly bandlimited modulated signal x(t) = 3.0 * sinc^2(400*t) * cos(2*pi*1000*t), where sinc^2(B*t) has triangular baseband spectrum on [-B, B] Hz, and a ZOH DAC running at f_s = 4000 Hz. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "signals-and-systems-9-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "nyquist_hz",
+          "type": "numeric",
+          "prompt": "Minimum Nyquist sampling rate f_Nyquist = 2*f_max in hertz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "zoh_delay_ms",
+          "type": "numeric",
+          "prompt": "Constant ZOH group delay T_s/2 at f_s = 4000 Hz in milliseconds.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bandpass_sampling",
+          "type": "single_choice",
+          "prompt": "Why does strict oversampling f_s > 2*f_max avoid spectral overlap of impulse-train replicas?",
+          "options": [
+            "Because adjacent shifted spectral copies centered at +/- f_s stay separated by f_s - 2*f_max > 0",
+            "Because ZOH holding eliminates all spectral images above f_s/2",
+            "Because cosine modulation halves signal bandwidth",
+            "Because sinc interpolation requires f_s = f_max"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "nyquist_hz",
+            "type": "numeric",
+            "answer": 2800.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "zoh_delay_ms",
+            "type": "numeric",
+            "answer": 0.125,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bandpass_sampling",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Baseband sinc^2(400t) spans [-400, 400] Hz, shifting to f_max = 1400 Hz.",
+        "solution": "f_Nyquist = 2800 Hz; ZOH delay = 0.125 ms; strict oversampling leaves positive guard band.",
+        "lesson_ids": [
+          "signals-and-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-9:sampling-zoh-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about sampling, aliasing, and reconstruction.",
+      "options": [
+        "Sampling a pure tone right at f_0 = f_s / 2 can lose amplitude completely if samples coincide with zero crossings (such as sin(pi*f_s*t)).",
+        "Ideal Whittaker-Shannon sinc interpolation reconstructs any strictly bandlimited signal sampled above its Nyquist rate.",
+        "A zero-order hold introduces both sinc(f*T_s) passband droop and a constant T_s/2 half-sample delay.",
+        "Digital low-pass filtering after sampling removes aliasing that already folded inside [0, f_s/2] during ADC capture."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "signals-and-systems-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Can digital filtering undo aliasing after sampling?",
+        "solution": "Statements 0, 1, and 2 hold; post-sampling digital filtering cannot remove folded aliasing.",
+        "lesson_ids": [
+          "signals-and-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-9:impulse-comb-scaling",
+      "type": "single_choice",
+      "prompt": "If x(t) is sampled by an impulse train with period T_s, what scale factor multiplies the ideal low-pass reconstruction filter to restore exact original amplitude x(t)?",
+      "options": [
+        "Passband gain T_s",
+        "Passband gain 1 / T_s",
+        "Passband gain 2*pi",
+        "Passband gain T_s^2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check X_p(j*omega) = (1/T_s) * sum X(j*(omega - k*omega_s)).",
+        "solution": "Reconstruction LPF passband gain T_s cancels the 1/T_s sampling factor.",
+        "lesson_ids": [
+          "signals-and-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-9:nyquist-nonlinear-square",
+      "type": "single_choice",
+      "prompt": "A signal x(t) is bandlimited to f_max = 500 Hz. What is the Nyquist sampling rate of y(t) = x(t)^2?",
+      "options": [
+        "2000 Hz",
+        "1000 Hz",
+        "500 Hz",
+        "2500 Hz"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Squaring convolves the spectrum with itself, doubling f_max.",
+        "solution": "New f_max = 1000 Hz -> Nyquist rate = 2000 Hz.",
+        "lesson_ids": [
+          "signals-and-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-10:laplace-final-value",
+      "type": "numeric",
+      "prompt": "A causal LTI system has transfer function H(s) = 15.0*(s + 4.0) / ((s + 2.0)*(s + 5.0)) and is driven by a unit step x(t) = u(t). Compute the steady-state output y(infinity). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 6.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Verify LHP poles and compute H(0).",
+        "solution": "y(infinity) = 60.0 / 10.0 = 6.0.",
+        "lesson_ids": [
+          "signals-and-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "laplace-02",
+            "prompt": "An alternate causal LTI system has transfer function H(s) = 12.0*(s + 5.0) / ((s + 3.0)*(s + 8.0)) and is driven by a unit step x(t) = u(t). Compute y(infinity). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 2.5,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate H(0).",
+              "solution": "y(infinity) = 60.0 / 24.0 = 2.50.",
+              "lesson_ids": [
+                "signals-and-systems-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-10:bilateral-roc-impulse",
+      "type": "numeric",
+      "prompt": "A two-sided LTI system has bilateral Laplace transform H(s) = 5.0/(s + 2.0) - 3.0/(s - 4.0) with ROC -2 < Re(s) < 4. Evaluate h(-0.25) at t = -0.25 s. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.103638323514327,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "ROC < 4 flips -3/(s - 4) to anti-causal +3*exp(4*t)*u(-t).",
+        "solution": "h(-0.25) = 3.0 * exp(-1.0) = 1.1036.",
+        "lesson_ids": [
+          "signals-and-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-10:laplace-unilateral-table",
+      "type": "data_interpretation",
+      "prompt": "Solve the homogeneous IVP y''(t) + 5*y'(t) + 6*y(t) = 0 with y(0^-) = 4.0 and y'(0^-) = -1.0 via unilateral Laplace transform Y_+(s) = A/(s + 2) + B/(s + 3). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "signals-and-systems-10-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "coeff_a",
+          "type": "numeric",
+          "prompt": "Partial-fraction residue A for the 1/(s + 2) term.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "y_at_1",
+          "type": "numeric",
+          "prompt": "Solution value y(1.0) at t = 1.0 s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "roc_bibo",
+          "type": "single_choice",
+          "prompt": "When is a causal rational Laplace system H(s) BIBO stable?",
+          "options": [
+            "When every pole of H(s) has strictly negative real part Re(p_k) < 0 so the ROC contains Re(s) = 0",
+            "Whenever the number of finite zeros does not exceed the number of poles",
+            "Whenever H(0) is finite and positive",
+            "When every pole lies on the imaginary axis j*omega"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "coeff_a",
+            "type": "numeric",
+            "answer": 11.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "y_at_1",
+            "type": "numeric",
+            "answer": 1.140178637027692,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "roc_bibo",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Expand (4s + 19)/((s+2)(s+3)) = 11/(s+2) - 7/(s+3).",
+        "solution": "A = 11; y(1) = 11*e^-2 - 7*e^-3 = 1.1402; Re(p_k) < 0 puts Re(s) = 0 in causal ROC.",
+        "lesson_ids": [
+          "signals-and-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-10:laplace-roc-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate theorem regarding bilateral Laplace transforms and Regions of Convergence.",
+      "options": [
+        "The ROC of any rational X(s) consists of vertical strips in the s-plane containing no poles.",
+        "Right-sided signals have right-half-plane ROCs extending to the right of the rightmost pole.",
+        "An LTI system is BIBO stable if and only if its ROC includes the imaginary axis Re(s) = 0.",
+        "The Final-Value Theorem s*X_+(s)|_{s=0} accurately predicts the long-time limit of x(t) = cos(5*t)*u(t)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "signals-and-systems-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check poles of cos(5*t)*u(t) on the imaginary axis.",
+        "solution": "Statements 0, 1, and 2 hold; imaginary-axis poles invalidate FVT.",
+        "lesson_ids": [
+          "signals-and-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-10:laplace-pole-zero-cancel",
+      "type": "single_choice",
+      "prompt": "Why is a pole-zero cancellation (s - 2)/(s - 2) between a cascade plant and controller dangerous even though the simplified transfer function drops the right-half-plane pole?",
+      "options": [
+        "An unstable internal mode exp(2*t) remains unobservable or uncontrollable and blows up under nonzero initial state or perturbation.",
+        "Cancelation turns a causal system into an anti-causal system.",
+        "Cancelation shifts the ROC strictly to the left half-plane.",
+        "Cancelation violates linearity of the convolution integral."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish external transfer cancellation from internal stability.",
+        "solution": "Unstable internal mode exp(2t) persists and grows under any nonzero initial state or disturbance.",
+        "lesson_ids": [
+          "signals-and-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-10:laplace-ivt-check",
+      "type": "single_choice",
+      "prompt": "Apply the Initial-Value Theorem to strictly proper X_+(s) = (6*s + 10) / (s^2 + 4*s + 13). What is x(0^+)?",
+      "options": [
+        "6.0",
+        "10.0 / 13.0",
+        "0.0",
+        "1.5"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate lim_{s->infinity} s*X_+(s).",
+        "solution": "x(0^+) = 6.0.",
+        "lesson_ids": [
+          "signals-and-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-11:z-inverse-value",
+      "type": "numeric",
+      "prompt": "A causal DT system has H(z) = (1 - 0.2*z^-1) / ((1 - 0.6*z^-1)*(1 + 0.4*z^-1)) with ROC |z| > 0.6. Compute impulse response sample h[2]. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.24,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Expand into 0.4/(1 - 0.6*z^-1) + 0.6/(1 + 0.4*z^-1).",
+        "solution": "h[2] = 0.4*(0.36) + 0.6*(0.16) = 0.240.",
+        "lesson_ids": [
+          "signals-and-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "z-02",
+            "prompt": "An alternate causal DT system has H(z) = (1 - 0.1*z^-1) / ((1 - 0.5*z^-1)*(1 + 0.3*z^-1)) with ROC |z| > 0.5. Compute impulse response sample h[2]. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.16999999999999998,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Expand into 0.5/(1 - 0.5*z^-1) + 0.5/(1 + 0.3*z^-1).",
+              "solution": "h[2] = 0.5*(0.25) + 0.5*(0.09) = 0.170.",
+              "lesson_ids": [
+                "signals-and-systems-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-11:z-dc-gain",
+      "type": "numeric",
+      "prompt": "Evaluate the DC gain H(1) of the stable causal second-order IIR filter H(z) = 0.25*(1 + z^-1)^2 / (1 - 0.5*z^-1 + 0.25*z^-2). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.3333333333333333,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate at z = 1.",
+        "solution": "H(1) = 1.0 / 0.75 = 1.3333.",
+        "lesson_ids": [
+          "signals-and-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-11:z-roc-table",
+      "type": "data_interpretation",
+      "prompt": "Invert the two-sided rational Z-transform X(z) = 1/(1 - 0.5*z^-1) + 1/(1 - 2.0*z^-1) given annular ROC 0.5 < |z| < 2.0. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "signals-and-systems-11-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "x_pos2",
+          "type": "numeric",
+          "prompt": "Sequence value x[2] at n = 2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "x_neg2",
+          "type": "numeric",
+          "prompt": "Sequence value x[-2] at n = -2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "roc_stability",
+          "type": "single_choice",
+          "prompt": "Why does x[n] have a convergent DTFT X(e^{j*omega})?",
+          "options": [
+            "Because the ROC annulus 0.5 < |z| < 2.0 strictly includes the unit circle |z| = 1",
+            "Because one pole lies outside |z| = 1",
+            "Because x[n] is zero for all negative n",
+            "Because X(z) has a zero at z = 0"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "x_pos2",
+            "type": "numeric",
+            "answer": 0.25,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "x_neg2",
+            "type": "numeric",
+            "answer": -0.25,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "roc_stability",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Causal 0.5^n u[n] and anti-causal -2^n u[-n-1].",
+        "solution": "x[2] = 0.25; x[-2] = -0.25; annulus includes |z| = 1.",
+        "lesson_ids": [
+          "signals-and-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-11:z-roc-properties-select",
+      "type": "multiple_select",
+      "prompt": "Select every true statement regarding Z-transform ROCs and discrete-time stability.",
+      "options": [
+        "The ROC of a Z-transform is an annular ring centered at the origin and contains no poles.",
+        "A causal rational DT LTI system is BIBO stable if and only if all of its poles satisfy |p_k| < 1.",
+        "A finite-duration sequence supported on -3 <= n <= 5 has an ROC covering the entire z-plane except possibly z = 0 and z = infinity.",
+        "An anti-causal sequence x[n] = -(0.5)^n * u[-n - 1] is absolutely summable in l1."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "signals-and-systems-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check |0.5|^n for n -> -infinity.",
+        "solution": "Statements 0, 1, and 2 hold; 0.5^(-k) = 2^k diverges.",
+        "lesson_ids": [
+          "signals-and-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-11:z-complex-conjugate-poles",
+      "type": "single_choice",
+      "prompt": "A causal real second-order IIR filter has complex-conjugate poles at z = 0.90 * exp(+/- j*pi/4). Which statement accurately describes its stability and frequency response?",
+      "options": [
+        "It is BIBO stable (|p| = 0.90 < 1) with a resonant peak near discrete frequency omega = pi/4.",
+        "It is unstable because complex poles oscillate forever.",
+        "It has a spectral null (zero gain) at omega = pi/4.",
+        "Its impulse response has finite duration (FIR)."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare |p| = 0.90 to 1 and check angle pi/4.",
+        "solution": "|p| = 0.90 < 1 ensures stability with resonant peak near pi/4.",
+        "lesson_ids": [
+          "signals-and-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-11:z-fvt-rule",
+      "type": "single_choice",
+      "prompt": "What is the Discrete-Time Final-Value Theorem condition for lim_{n -> infinity} x[n] = lim_{z -> 1} (1 - z^-1)*X(z)?",
+      "options": [
+        "All poles of (1 - z^-1)*X(z) must lie strictly inside the unit circle |z| < 1.",
+        "All poles of X(z) must lie on the unit circle |z| = 1.",
+        "X(z) must have at least one pole at z = -1.",
+        "No pole condition is needed as long as x[n] is causal."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Only a simple pole at z = 1 (canceled by 1 - z^-1) may sit on |z| = 1.",
+        "solution": "All poles of (1 - z^-1)*X(z) must satisfy |p_k| < 1.",
+        "lesson_ids": [
+          "signals-and-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-12:butterworth-attenuation-db",
+      "type": "numeric",
+      "prompt": "A 4th-order continuous-time Butterworth low-pass filter has -3 dB cutoff f_c = 500 Hz. Compute its stopband attenuation in decibels at f = 1000 Hz. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 24.099331233312945,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 10*log10(1 + 2^8).",
+        "solution": "A_dB = 24.0993 dB.",
+        "lesson_ids": [
+          "signals-and-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "bw-02",
+            "prompt": "A 3rd-order continuous-time Butterworth low-pass filter has -3 dB cutoff f_c = 400 Hz. Compute its stopband attenuation in decibels at f = 1200 Hz. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 28.633228601204557,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 10*log10(1 + 3^6).",
+              "solution": "A_dB = 28.6332 dB.",
+              "lesson_ids": [
+                "signals-and-systems-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-12:fir-linear-phase-delay",
+      "type": "numeric",
+      "prompt": "A causal Type-I symmetric FIR filter has M = 25 taps (h[n] = h[24 - n]) operating at sample rate f_s = 2.0 kHz. Compute its constant group delay in milliseconds. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 6.0,
+        "unit": "ms",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Convert (25 - 1)/2 samples at T_s = 0.5 ms.",
+        "solution": "Group delay = 6.0 ms.",
+        "lesson_ids": [
+          "signals-and-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-12:filter-group-delay-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate phase dispersion in a first-order CT filter H(s) = 1000 / (s + 1000) and a causal DT all-pass filter H_ap(z) = (z^-1 - 0.5) / (1 - 0.5*z^-1). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "signals-and-systems-12-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "ct_tau_ms",
+          "type": "numeric",
+          "prompt": "CT filter group delay tau_g(1000) at corner omega = 1000 rad/s in milliseconds.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ap_gd_dc",
+          "type": "numeric",
+          "prompt": "DT all-pass filter group delay tau_g(0) at omega = 0 in samples.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "phase_linearity",
+          "type": "single_choice",
+          "prompt": "Why can symmetric causal FIR filters achieve exact constant group delay while nontrivial causal IIR filters cannot?",
+          "options": [
+            "FIR symmetry mirrors zeros cleanly around (M-1)/2 without needing unstable poles outside |z| = 1",
+            "FIR filters have steeper stopband roll-off than every IIR filter of equal order",
+            "Causal IIR filters always have zero phase at omega = 0",
+            "All-pass filters have zero group delay at all frequencies"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ct_tau_ms",
+            "type": "numeric",
+            "answer": 0.5,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ap_gd_dc",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "phase_linearity",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use omega_c/(omega_c^2 + omega^2) and (1 + a)/(1 - a).",
+        "solution": "CT tau_g = 0.50 ms; DT all-pass tau_g(0) = 3.0 samples.",
+        "lesson_ids": [
+          "signals-and-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-12:filter-design-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about continuous- and discrete-time filter responses.",
+      "options": [
+        "An N-th order Butterworth magnitude rolls off asymptotically at 20*N dB/decade in the deep stopband.",
+        "A causal all-pass filter (z^-1 - a)/(1 - a*z^-1) with |a| < 1 maintains |H(e^{j*omega})| = 1 for all omega while altering phase and group delay.",
+        "Every N-th order Butterworth filter is strictly causal, stable, and maximally flat in magnitude at omega = 0.",
+        "Increasing Butterworth order N flattens group delay near the cutoff frequency f_c."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "signals-and-systems-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check group-delay peaking near f_c as N grows.",
+        "solution": "Statements 0, 1, and 2 hold; larger N sharpens delay peaking near f_c.",
+        "lesson_ids": [
+          "signals-and-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-12:bw-octave-slope",
+      "type": "single_choice",
+      "prompt": "In the deep stopband (f >> f_c), how much attenuation does a 5th-order Butterworth low-pass filter gain per octave (doubling frequency)?",
+      "options": [
+        "Approximately 30.1 dB/octave",
+        "Approximately 6.02 dB/octave",
+        "Approximately 100 dB/octave",
+        "Approximately 15.0 dB/octave"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute 5 * 20*log10(2).",
+        "solution": "30.1 dB/octave.",
+        "lesson_ids": [
+          "signals-and-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-12:linear-phase-fir-symmetry",
+      "type": "single_choice",
+      "prompt": "What impulse-response symmetry guarantees exact generalized linear phase for a length-M causal FIR filter?",
+      "options": [
+        "Even symmetry h[n] = h[M - 1 - n] or odd anti-symmetry h[n] = -h[M - 1 - n]",
+        "Causal exponential decay h[n] = a^n for 0 <= n < M",
+        "All coefficients strictly positive without symmetry",
+        "Alternating signs h[n] = (-1)^n * h[n]"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Factor out exp(-j*omega*(M-1)/2) from symmetric pairs.",
+        "solution": "Even or odd symmetry around (M - 1)/2 guarantees linear phase.",
+        "lesson_ids": [
+          "signals-and-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-13:ss02-attenuation-db",
+      "type": "numeric",
+      "prompt": "Using labs/spectral-aliasing-traces.csv, recompute the predicted Butterworth attenuation A_dB in decibels at tone_freq_hz for record SS02. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 36.69195824771679,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 10*log10(1 + (1150/400)^8).",
+        "solution": "SS02 A_dB = 36.6920 dB.",
+        "lesson_ids": [
+          "signals-and-systems-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ss06-att",
+            "prompt": "Using labs/spectral-aliasing-traces.csv, recompute the predicted Butterworth attenuation A_dB in decibels at tone_freq_hz for record SS06. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 45.35261796808658,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 10*log10(1 + (2850/500)^6).",
+              "solution": "SS06 A_dB = 45.3526 dB.",
+              "lesson_ids": [
+                "signals-and-systems-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-13:ss03-alias-hz",
+      "type": "numeric",
+      "prompt": "Using labs/spectral-aliasing-traces.csv, compute the predicted baseband alias frequency in hertz for record SS03. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 350.0,
+        "unit": "Hz",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate |1950 - round(1950/1600)*1600|.",
+        "solution": "SS03 f_alias = 350.0 Hz.",
+        "lesson_ids": [
+          "signals-and-systems-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile records SS01, SS04, and SS06 in labs/spectral-aliasing-traces.csv against the theoretical folding, bin-spacing, and Butterworth equations. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "signals-and-systems-13-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "ss01_df",
+          "type": "numeric",
+          "prompt": "Predicted DFT bin spacing delta_f = f_s / N_FFT for SS01 in hertz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ss04_alias",
+          "type": "numeric",
+          "prompt": "Predicted baseband alias frequency for SS04 in hertz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ss06_att",
+          "type": "numeric",
+          "prompt": "Predicted Butterworth attenuation for SS06 in decibels.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ss04_diag",
+          "type": "single_choice",
+          "prompt": "How should record SS04 be diagnosed when comparing predicted vs. measured alias frequency?",
+          "options": [
+            "Dynamic mismatch: f_alias,pred = 550 Hz disagrees with measured 850 Hz (aliasing-frequency-mismatch)",
+            "Exact agreement across every logged column",
+            "Blank unrecorded energy channel requiring zero substitution",
+            "Unstable IIR pole radius exceeding 1.0"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ss01_df",
+            "type": "numeric",
+            "answer": 3.125,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ss04_alias",
+            "type": "numeric",
+            "answer": 550.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ss06_att",
+            "type": "numeric",
+            "answer": 45.35261796808658,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ss04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate f_s/N_FFT for SS01, folding for SS04, and Butterworth A_dB for SS06.",
+        "solution": "SS01 delta_f = 3.125 Hz; SS04 predicts 550 Hz vs logged 850 Hz; SS06 A_dB = 45.3526 dB.",
+        "lesson_ids": [
+          "signals-and-systems-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-13:lab-provenance-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate data-provenance and trace-integrity conclusion from labs/spectral-aliasing-traces.csv.",
+      "options": [
+        "Every record has data_status = synthetic-original and represents deterministic teaching outputs rather than physical oscilloscope captures.",
+        "Records SS01-SS03 (alpha-sweep) share identical (f_s, N_FFT, N, f_c, r_pole) and are correlated parameter-sweep traces, not independent replicates.",
+        "The blank channel_energy_norm cell in SS05 denotes an unrecorded observation and must remain flagged rather than replaced by 0.0.",
+        "Record SS05 proves that zero energy arrived at the channel output."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "signals-and-systems-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Blank cells indicate missing data, not zero.",
+        "solution": "Statements 0, 1, and 2 hold; SS05 is unrecorded.",
+        "lesson_ids": [
+          "signals-and-systems-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-13:ss05-missing-rule",
+      "type": "single_choice",
+      "prompt": "Why is substituting 0.0 into the blank channel_energy_norm field of SS05 scientifically invalid?",
+      "options": [
+        "It fabricates a zero-signal measurement when the channel was actually unrecorded.",
+        "It alters the Butterworth cutoff frequency f_c.",
+        "It turns the rectangular window into a Hann window.",
+        "It increases the DFT bin spacing delta_f."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Separate missingness from zero energy.",
+        "solution": "Replacing a blank cell with 0.0 fabricates a false zero measurement.",
+        "lesson_ids": [
+          "signals-and-systems-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-13:ss06-pole-stability",
+      "type": "single_choice",
+      "prompt": "Are the discrete IIR pole radii recorded across SS01 through SS06 consistent with causal BIBO stability?",
+      "options": [
+        "Yes; both 0.780 (alpha-sweep) and 0.840 (beta-sweep) lie strictly inside the unit circle |z| = 1.",
+        "No; 0.840 exceeds the Nyquist stability limit 0.500.",
+        "Only alpha-sweep is stable because it uses a Hann window.",
+        "Stability cannot be assessed without knowing the FFT size."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check |r| < 1.",
+        "solution": "Both 0.780 and 0.840 lie strictly inside |z| = 1.",
+        "lesson_ids": [
+          "signals-and-systems-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-14:coupled-aa-db",
+      "type": "numeric",
+      "prompt": "A synthetic acquisition chain uses N = 4 Butterworth anti-aliasing filter with f_c = 400 Hz, passband edge f_pb = 280 Hz, and sample rate f_s = 2000 Hz. Compute first-image anti-aliasing attenuation A_AA at f_img = f_s - f_pb in decibels. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 50.67751360286781,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 10*log10(1 + (1720/400)^8).",
+        "solution": "A_AA = 50.6775 dB.",
+        "lesson_ids": [
+          "signals-and-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "coupled-02",
+            "prompt": "An alternate chain uses N = 4 Butterworth anti-aliasing filter with f_c = 450 Hz, passband edge f_pb = 300 Hz, and sample rate f_s = 2200 Hz. Compute A_AA at f_img = f_s - f_pb in decibels. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 50.04332997271451,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 10*log10(1 + (1900/450)^8).",
+              "solution": "A_AA = 50.0433 dB.",
+              "lesson_ids": [
+                "signals-and-systems-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-14:coupled-latency-ms",
+      "type": "numeric",
+      "prompt": "For the chain f_c = 400 Hz, N = 4, f_s = 2000 Hz, and a 9-tap symmetric FIR stage, compute total low-frequency chain group delay tau_tot (Butterworth + ZOH + FIR) in milliseconds. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.2897297716043887,
+        "unit": "ms",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Sum Butterworth, ZOH, and FIR delays in ms.",
+        "solution": "tau_tot = 3.2897 ms.",
+        "lesson_ids": [
+          "signals-and-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-14:coupled-constraints-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate a coupled chain with f_c = 380 Hz, N = 4, f_pb = 250 Hz, f_s = 1920 Hz, M_tap = 7 FIR taps, and N_FFT = 256. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "signals-and-systems-14-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "d_pb",
+          "type": "numeric",
+          "prompt": "Passband droop D_pb at f_pb = 250 Hz in decibels.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tau_analog_ms",
+          "type": "numeric",
+          "prompt": "Combined analog Butterworth + ZOH delay tau_analog in milliseconds.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "df_hz",
+          "type": "numeric",
+          "prompt": "DFT bin spacing delta_f in hertz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "lever",
+          "type": "single_choice",
+          "prompt": "Which single parameter change increases A_AA while simultaneously reducing ZOH and FIR latency?",
+          "options": [
+            "Raising sample rate f_s (while scaling N_FFT if delta_f must remain fixed)",
+            "Lowering f_c without changing f_s",
+            "Increasing FIR tap count M_tap at fixed f_s",
+            "Halving N_FFT while holding f_s constant"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "d_pb",
+            "type": "numeric",
+            "answer": 0.1498041585897879,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tau_analog_ms",
+            "type": "numeric",
+            "answer": 1.3548690578291809,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "df_hz",
+            "type": "numeric",
+            "answer": 7.5,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "lever",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply the coupled equations for D_pb, tau_analog, and f_s/N_FFT.",
+        "solution": "D_pb = 0.1498 dB; tau_analog = 1.3549 ms; delta_f = 7.500 Hz.",
+        "lesson_ids": [
+          "signals-and-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-14:tradeoffs-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate sensitivity trend across the five coupled signal-chain equations.",
+      "options": [
+        "Lowering analog cutoff f_c boosts image attenuation A_AA at the cost of higher passband droop D_pb and larger analog group delay.",
+        "Doubling f_s while keeping N_FFT fixed doubles bin spacing delta_f, coarsening spectral frequency resolution.",
+        "Increasing symmetric FIR tap count M_tap adds (M_tap - 1)/(2*f_s) seconds of exact linear-phase latency.",
+        "Raising Butterworth order N reduces low-frequency analog group delay tau_BW(0) at fixed f_c."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "signals-and-systems-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check sin(pi/(2N)) in tau_BW(0).",
+        "solution": "Statements 0, 1, and 2 hold; larger N increases tau_BW(0).",
+        "lesson_ids": [
+          "signals-and-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-14:oversampling-resolution-link",
+      "type": "single_choice",
+      "prompt": "If an engineer doubles sample rate f_s from 2.0 kHz to 4.0 kHz to ease anti-aliasing, what must happen to N_FFT to maintain identical DFT bin spacing delta_f?",
+      "options": [
+        "N_FFT must also double",
+        "N_FFT must be halved",
+        "N_FFT can remain unchanged",
+        "N_FFT must quadruple"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Hold delta_f = f_s / N_FFT constant.",
+        "solution": "N_FFT must double proportionally with f_s.",
+        "lesson_ids": [
+          "signals-and-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-14:bw-delay-limitation",
+      "type": "single_choice",
+      "prompt": "Why does evaluating Butterworth group delay solely at DC (omega = 0) understate distortion near passband edge f_pb?",
+      "options": [
+        "Because Butterworth group delay peaks near the cutoff corner f_c before falling off, creating differential delay across passband frequencies.",
+        "Because DC group delay is always zero for causal filters.",
+        "Because symmetric FIR filters add nonlinear phase near f_c.",
+        "Because ZOH group delay diverges as f approaches f_c."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall delay peaking near poles at |s| = 2*pi*f_c.",
+        "solution": "High-order Butterworth delay peaks near f_c.",
+        "lesson_ids": [
+          "signals-and-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-project-guide:rehearsal-r1-aa-db",
+      "type": "numeric",
+      "prompt": "Using assignments/signal-chain-rehearsal.csv, calculate the first-image anti-aliasing attenuation A_AA in decibels for candidate R_SIG_1. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 53.520561784321856,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 10*log10(1 + ((2400-300)/450)^8).",
+        "solution": "R_SIG_1 A_AA = 53.5206 dB.",
+        "lesson_ids": [
+          "signals-and-systems-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "r2-aa-db",
+            "prompt": "Using assignments/signal-chain-rehearsal.csv, calculate the first-image anti-aliasing attenuation A_AA in decibels for candidate R_SIG_2. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 24.45618691165231,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 10*log10(1 + ((1200-220)/240)^4).",
+              "solution": "R_SIG_2 A_AA = 24.4562 dB.",
+              "lesson_ids": [
+                "signals-and-systems-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-project-guide:rehearsal-r1-delay-ms",
+      "type": "numeric",
+      "prompt": "Using assignments/signal-chain-rehearsal.csv, calculate the total chain group delay tau_tot in milliseconds for candidate R_SIG_1. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.7992042414261236,
+        "unit": "ms",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Sum Butterworth, ZOH, and FIR delays in ms.",
+        "solution": "R_SIG_1 tau_tot = 2.7992 ms.",
+        "lesson_ids": [
+          "signals-and-systems-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Complete the five-metric screening reconciliation across R_SIG_1 and R_SIG_2 in assignments/signal-chain-rehearsal.csv. Enter numeric responses as bare numbers.",
+      "points": 5,
+      "objective_ids": [
+        "signals-and-systems-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_dpb",
+          "type": "numeric",
+          "prompt": "R_SIG_1 passband droop D_pb in decibels.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_dpb",
+          "type": "numeric",
+          "prompt": "R_SIG_2 passband droop D_pb in decibels.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_df",
+          "type": "numeric",
+          "prompt": "R_SIG_1 DFT bin spacing delta_f in hertz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_tau",
+          "type": "numeric",
+          "prompt": "R_SIG_2 total group delay tau_tot in milliseconds.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate satisfies all five screening thresholds (D_pb <= 0.50 dB, A_AA >= 40.0 dB, tau_tot <= 4.00 ms, delta_f <= 10.0 Hz, r_max <= 0.920)?",
+          "options": [
+            "R_SIG_1 only (R_SIG_2 fails all five criteria)",
+            "R_SIG_2 only",
+            "Both R_SIG_1 and R_SIG_2",
+            "Neither candidate"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_dpb",
+            "type": "numeric",
+            "answer": 0.1662325624115677,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_dpb",
+            "type": "numeric",
+            "answer": 2.319960173994015,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_df",
+            "type": "numeric",
+            "answer": 9.375,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_tau",
+            "type": "numeric",
+            "answer": 5.521162829330319,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check all five metrics on R_SIG_1 and R_SIG_2.",
+        "solution": "R_SIG_1 passes all checks; R_SIG_2 fails every check.",
+        "lesson_ids": [
+          "signals-and-systems-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every simplifying idealization embedded in the five algebraic project screening equations.",
+      "options": [
+        "Butterworth delay is evaluated only at omega = 0 and omits passband delay peaking near f_c.",
+        "Analog filter components are treated as exact nominal parameters without tolerance spread.",
+        "Discrete IIR stability is summarized by the largest pole radius r_max without modeling fixed-point coefficient quantization.",
+        "The five equations account for real-time PCB trace crosstalk and FCC radiated emissions certification."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "signals-and-systems-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Identify excluded physical/regulatory factors.",
+        "solution": "Statements 0, 1, and 2 hold; PCB crosstalk and FCC certification are excluded.",
+        "lesson_ids": [
+          "signals-and-systems-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-project-guide:rehearsal-r2-df",
+      "type": "single_choice",
+      "prompt": "In assignments/signal-chain-rehearsal.csv, what is the DFT bin spacing delta_f for failing candidate R_SIG_2 (f_s = 1200 Hz, N_FFT = 64)?",
+      "options": [
+        "18.75 Hz (fails <= 10.0 Hz bound)",
+        "9.375 Hz (passes <= 10.0 Hz bound)",
+        "4.6875 Hz (passes <= 10.0 Hz bound)",
+        "37.50 Hz (fails <= 10.0 Hz bound)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute 1200 / 64.",
+        "solution": "delta_f = 18.75 Hz > 10.0 Hz.",
+        "lesson_ids": [
+          "signals-and-systems-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-project-guide:project-scope-boundary",
+      "type": "single_choice",
+      "prompt": "What does clearing all five synthetic screening thresholds for a candidate in assessment-specs/signal-chain-candidates.csv establish?",
+      "options": [
+        "Only algebraic feasibility under simplified nominal teaching equations, with no hardware qualification, RF regulatory compliance, or clinical diagnostic claim.",
+        "Complete FCC Part 15 emission certification.",
+        "Clinical medical-device approval for patient monitoring.",
+        "Exemption from passband group-delay peaking and ADC quantization noise."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Separate mathematical screening from regulatory/clinical claims.",
+        "solution": "Only simplified synthetic feasibility is established.",
+        "lesson_ids": [
+          "signals-and-systems-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-15:synth-mapped-pole",
+      "type": "numeric",
+      "prompt": "A continuous-time pole at s_p = -200 s^-1 is mapped into the z-plane via impulse invariance z_p = exp(s_p * T_s) at sampling period T_s = 1.0 ms. Calculate z_p. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.8187307530779818,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate exp(-0.2).",
+        "solution": "z_p = 0.818731.",
+        "lesson_ids": [
+          "signals-and-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "synth-pole-02",
+            "prompt": "A continuous-time pole at s_p = -350 s^-1 is mapped via impulse invariance z_p = exp(s_p * T_s) at T_s = 0.80 ms. Calculate z_p. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.7557837414557255,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate exp(-0.28).",
+              "solution": "z_p = 0.755784.",
+              "lesson_ids": [
+                "signals-and-systems-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-15:synth-bilinear-cutoff",
+      "type": "numeric",
+      "prompt": "A bilinear-transform digital filter operates at f_s = 2000 Hz (T_s = 0.50 ms) with target digital cutoff omega_d = pi/3. Compute the pre-warped analog prototype cutoff omega_a = (2/T_s)*tan(omega_d / 2) in rad/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2309.4010767585028,
+        "unit": "rad/s",
+        "tolerance": 2.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate 4000 * tan(pi/6).",
+        "solution": "omega_a = 2309.401 rad/s.",
+        "lesson_ids": [
+          "signals-and-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-15:synth-audit-table",
+      "type": "data_interpretation",
+      "prompt": "Perform a multi-domain audit on a continuous prototype h_c(t) = 100.0*exp(-100.0*t)*u(t) sampled at f_s = 1000 Hz with N_FFT = 256. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "signals-and-systems-15-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "ct_bw_hz",
+          "type": "numeric",
+          "prompt": "Continuous-time -3 dB bandwidth f_{3dB} = 100 / (2*pi) in hertz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "z_pole",
+          "type": "numeric",
+          "prompt": "Impulse-invariant Z-plane pole z_p = exp(-100 / 1000).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "df_hz",
+          "type": "numeric",
+          "prompt": "DFT bin spacing delta_f = 1000 / 256 in hertz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "nyq_att_db",
+          "type": "numeric",
+          "prompt": "First-order analog attenuation at Nyquist (500 Hz) in decibels.",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ct_bw_hz",
+            "type": "numeric",
+            "answer": 15.915494309189533,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "z_pole",
+            "type": "numeric",
+            "answer": 0.9048374180359595,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "df_hz",
+            "type": "numeric",
+            "answer": 3.90625,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "nyq_att_db",
+            "type": "numeric",
+            "answer": 29.947395549253176,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute alpha/(2*pi), exp(-0.1), 1000/256, and 10*log10(1 + (500/f_3dB)^2).",
+        "solution": "f_3dB = 15.9155 Hz; z_p = 0.904837; df = 3.90625 Hz; Nyq att = 29.9474 dB.",
+        "lesson_ids": [
+          "signals-and-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-15:synth-limits-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate invariance across continuous-to-discrete transform mappings.",
+      "options": [
+        "Both impulse invariance (z = exp(s*T_s)) and the bilinear transform map open-LHP poles (Re(s) < 0) strictly inside |z| < 1.",
+        "Impulse invariance suffers aliasing if the analog frequency response is not sufficiently bandlimited above f_s/2.",
+        "The bilinear transform maps the entire imaginary axis Re(s) = 0 onto the unit circle |z| = 1 without aliasing, at the expense of tangent frequency warping.",
+        "Under impulse invariance, discrete-time frequency omega_d matches analog omega_a only after tangent pre-warping."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "signals-and-systems-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish bilinear warping from impulse invariance.",
+        "solution": "Statements 0, 1, and 2 hold; tangent warping belongs to bilinear mapping.",
+        "lesson_ids": [
+          "signals-and-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-15:bilinear-dc-gain",
+      "type": "single_choice",
+      "prompt": "Under the bilinear transformation s = (2/T_s)*(1 - z^-1)/(1 + z^-1), what analog frequency maps to discrete Nyquist omega_d = pi?",
+      "options": [
+        "s -> j*infinity",
+        "s = 0",
+        "s = j*2/T_s",
+        "s = -2/T_s"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Substitute z = -1.",
+        "solution": "s -> j*infinity maps to z = -1.",
+        "lesson_ids": [
+          "signals-and-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-15:parseval-time-bandwidth-check",
+      "type": "single_choice",
+      "prompt": "For h_c(t) = alpha*exp(-alpha*t)*u(t) (alpha > 0), what happens to total impulse energy E = integral_0^infinity |h_c(t)|^2 dt if alpha is doubled while preserving unit DC gain?",
+      "options": [
+        "Total impulse energy doubles (E = alpha / 2) because bandwidth doubles while peak magnitude stays 1.",
+        "Total impulse energy halves.",
+        "Total impulse energy stays constant at 0.5.",
+        "Total impulse energy quadruples."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Integrate alpha^2 * exp(-2*alpha*t) on [0, inf).",
+        "solution": "E = alpha / 2 doubles when alpha doubles.",
+        "lesson_ids": [
+          "signals-and-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-16:discrim-gain-diff-db",
+      "type": "numeric",
+      "prompt": "Models H_1(s) = 100/(s + 100) and H_2(s) = 10000/(s + 100)^2 share identical DC gain 1.0. Compute their magnitude separation 20*log10(|H_1(j*200)| / |H_2(j*200)|) in decibels at omega = 200 rad/s. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 6.989700043360188,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 10*log10(5).",
+        "solution": "Separation = 6.9897 dB.",
+        "lesson_ids": [
+          "signals-and-systems-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "discrim-02",
+            "prompt": "For the same models H_1(s) = 100/(s + 100) and H_2(s) = 10000/(s + 100)^2, compute their magnitude separation 20*log10(|H_1(j*300)| / |H_2(j*300)|) in decibels at omega = 300 rad/s. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 10.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute 10*log10(10).",
+              "solution": "Separation = 10.0000 dB.",
+              "lesson_ids": [
+                "signals-and-systems-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-16:dual-rate-alias-diff",
+      "type": "numeric",
+      "prompt": "A tone at f_0 = 1350 Hz and a baseband tone at f_1 = 350 Hz both appear at 350 Hz when sampled at f_{s,1} = 1000 Hz. When re-sampled at f_{s,2} = 1100 Hz, compute the frequency separation |f_{alias,0} - f_{alias,1}| in hertz. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 100.0,
+        "unit": "Hz",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Fold 1350 Hz at 1100 Hz.",
+        "solution": "Separation = 100.0 Hz.",
+        "lesson_ids": [
+          "signals-and-systems-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-16:model-identifiability-table",
+      "type": "data_interpretation",
+      "prompt": "Compare minimum-phase H_1(s) = 100/(s + 100) against non-minimum-phase H_3(s) = (100/(s + 100)) * ((200 - s)/(200 + s)). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "signals-and-systems-16-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "mag_at_200",
+          "type": "numeric",
+          "prompt": "Shared magnitude |H_1(j*200)| = |H_3(j*200)| at omega = 200 rad/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "gd_diff_ms",
+          "type": "numeric",
+          "prompt": "Excess low-frequency group delay tau_3(0) - tau_1(0) contributed by (200 - s)/(200 + s) in milliseconds.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ident_probe",
+          "type": "single_choice",
+          "prompt": "Which measurement breaks the exact all-frequency magnitude degeneracy between H_1(s) and H_3(s)?",
+          "options": [
+            "Phase / group-delay sweep or step-response initial-undershoot check",
+            "Magnitude-only Bode sweep from 1 Hz to 10 MHz",
+            "DC steady-state step gain alone",
+            "Single-tone amplitude measurement at omega = 200 rad/s"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mag_at_200",
+            "type": "numeric",
+            "answer": 0.4472135954999579,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "gd_diff_ms",
+            "type": "numeric",
+            "answer": 10.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ident_probe",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "All-pass factor has unit magnitude everywhere and 2/a = 10 ms DC delay.",
+        "solution": "|H| = 0.4472; excess delay = 10.0 ms.",
+        "lesson_ids": [
+          "signals-and-systems-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-16:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid principle of LTI model identifiability and aliasing disambiguation.",
+      "options": [
+        "Matching DC gain and one single-frequency magnitude point does not uniquely determine system order or pole-zero placement.",
+        "Right-half-plane all-pass factors preserve |H(j*omega)| identically across all frequencies and require phase or transient probes to detect.",
+        "Dual-rate sampling at distinct sample rates f_{s,1} and f_{s,2} separates aliased high-frequency tones from true baseband tones.",
+        "If two systems produce identical outputs for a single unit impulse at a single time instant t = 0, their transfer functions are identical everywhere."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "signals-and-systems-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Matching h(0) alone does not constrain h(t) for t > 0.",
+        "solution": "Statements 0, 1, and 2 hold.",
+        "lesson_ids": [
+          "signals-and-systems-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-16:rhp-zero-step-signature",
+      "type": "single_choice",
+      "prompt": "What distinctive time-domain step-response signature indicates a causal non-minimum-phase right-half-plane zero in H_3(s) = (100/(s + 100))*((200 - s)/(200 + s))?",
+      "options": [
+        "An initial negative-going undershoot before rising toward the positive steady-state value",
+        "Infinite steady-state oscillation",
+        "Zero output for all t < 2 s",
+        "Purely monotonic exponential rise with no inflection"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check step slope at t = 0^+.",
+        "solution": "Non-minimum-phase RHP zero induces initial negative undershoot.",
+        "lesson_ids": [
+          "signals-and-systems-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-16:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "Which boundary separates synthetic LTI model identifiability from real-world deployment claims?",
+      "options": [
+        "Identifying synthetic pole-zero or aliasing degeneracies carries no claim of hardware qualification, FCC spectrum authorization, or clinical diagnostic validity.",
+        "Passing a dual-rate aliasing test certifies an RF receiver for commercial deployment.",
+        "Matching Butterworth magnitude guarantees zero PCB electromagnetic interference.",
+        "Minimum-phase verification substitutes for clinical ECG/EEG diagnostic trials."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Keep conclusions strictly bounded to synthetic math.",
+        "solution": "Synthetic identifiability makes no regulatory, hardware, or clinical claim.",
+        "lesson_ids": [
+          "signals-and-systems-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}

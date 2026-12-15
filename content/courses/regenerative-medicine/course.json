@@ -1,0 +1,1620 @@
+{
+  "schema_version": "1.0",
+  "id": "regenerative-medicine",
+  "title": "Regenerative Medicine",
+  "description": "Quantitative Year 4 regenerative medicine and tissue engineering connecting fibrotic-vs-parenchymal repair ODEs, Gibson-Ashby ECM remodeling, Krogh and Thiele oxygen transport ceilings, VEGF angiogenic sprouting, M1/M2 immune encapsulation, bioreactor shear and viscoelasticity, decellularized ECM mass transfer, power-law biofabrication printability, morphogen-depot receptor occupancy, parenchymal hepatic/renal/cardiac/neural module models, organoid necrotic-core scaling, surrogate-vs-functional endpoint pitfalls, and model-identifiability case analysis. Original, unreviewed, and formative-only; clinical translation, human dosing, regulatory pathways, GMP release, and commercialization are strictly excluded.",
+  "domain": "Biomedical engineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Regenerative Medicine course package across 14 proposed weeks (16 modules/lessons, 96 practice items with 16 authored-variants-v1 seeded variants, 64 retrieval cards, 1 synthetic construct transport/remodeling CSV virtual lab, 1 optional multi-scale construct audit project guide with rehearsal CSV and candidate CSV, and 6 zero-point Case studio self-checks). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "stem-cell-biology",
+      "biomaterials",
+      "physiology"
+    ],
+    "recommended_course_ids": [
+      "bioreactors"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Stem-cell potency hierarchies, lineage commitment, and niche dynamics",
+      "Biomaterial degradation, polymer hydrogel mechanics, and tissue interactions",
+      "Human organ physiology, microvascular transport, and excitable tissue biophysics",
+      "Bioreactor mass-transfer balances and shear conditioning (recommended)"
+    ],
+    "statement": "Recommended sequence: Stem Cell Biology; Biomaterials & Tissue Engineering; Human Physiology; Bioreactors & Tissue Culture Engineering (recommended). These project-planned dependencies do not establish any university's admission or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "regenerative-medicine-outcome-1",
+      "description": "Quantify parenchymal-vs-fibrotic repair bifurcations, Gibson-Ashby porous scaffold mechanics, and coupled polymer-degradation/neotissue-remodeling trajectories.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "regenerative-medicine-outcome-2",
+      "description": "Evaluate oxygen penetration ceilings, Michaelis-Menten Thiele hypoxia limits, Krogh tissue cylinders, VEGF reaction-diffusion gradients, and Hagen-Poiseuille microvascular resistance.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "regenerative-medicine-outcome-3",
+      "description": "Model biomaterial-immune macrophage polarization and fibrous capsule transport penalties, bioreactor fluid shear and SLS viscoelastic conditioning, and decellularized ECM mass-transfer trade-offs.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "regenerative-medicine-outcome-4",
+      "description": "Analyze power-law biofabrication rheology vs. cell survival, Higuchi and zero-order morphogen-depot receptor occupancy, and parenchymal hepatic, renal, cardiac, and neural construct models.",
+      "bloom": "apply"
+    },
+    {
+      "id": "regenerative-medicine-outcome-5",
+      "description": "Reconcile synthetic construct oxygen, modulus-retention, and VEGF traces alongside 3D organoid necrotic-core scaling while preserving unrecorded channels and correlated cohorts.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "regenerative-medicine-outcome-6",
+      "description": "Audit multi-criteria construct candidates, surrogate-vs-functional endpoint artifacts, and parameter non-identifiability under strict non-clinical, non-dosing, and non-regulatory boundaries.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "regenerative-medicine-1-objective-1",
+      "description": "Distinguish epimorphic blastema regeneration, compensatory hyperplasia, and TGF-beta/Smad fibrotic repair trajectories.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-1"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-1-objective-2",
+      "description": "Compute dimensionless fibrotic gain Lambda_F and bifurcation threshold Lambda_crit = 1/(alpha_PS - 1) in coupled P-M-S repair ODEs.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-1"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-1-objective-3",
+      "description": "Calculate compensatory hyperplasia recovery time t_rec = ln(M_target / M_0) / r_P and evaluate matrix-turnover suppression levers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-1"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-2-objective-1",
+      "description": "Apply Gibson-Ashby cellular-solid scaling E_eff = C E_s (1 - epsilon)^2 and contrast bulk hydrolysis with surface erosion kinetics.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-1"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-2-objective-2",
+      "description": "Derive and compute the transient modulus-dip time t_dip when scaffold hydrolysis outpaces neotissue deposition.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-1"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-2-objective-3",
+      "description": "Evaluate Voigt composite stiffness trajectories E_net(t) and remodeling matching ratios M_rem = k_deg / k_neo.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-1"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-3-objective-1",
+      "description": "Calculate planar oxygen penetration ceilings L_max, spherical ceilings sqrt(3)*L_max, and dimensionless hypoxia numbers Gamma_slab.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-2"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-3-objective-2",
+      "description": "Evaluate first-order Michaelis-Menten Thiele moduli Phi and effectiveness factors eta = tanh(Phi)/Phi in diffusion-limited constructs.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-2"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-3-objective-3",
+      "description": "Compute radial oxygen concentration drops in Krogh tissue cylinders and assess microchannel spacing limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-2"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-4-objective-1",
+      "description": "Compute VEGF reaction-diffusion decay length lambda_VEGF = sqrt(D_VEGF/k_VEGF), local chemotactic gradients, and ECM-sequestration scaling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-2"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-4-objective-2",
+      "description": "Explain Dll4-Notch lateral inhibition tip-stalk patterning and sprouting ingress timescales tau_angio.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-2"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-4-objective-3",
+      "description": "Evaluate Hagen-Poiseuille microvascular hydraulic resistance scaling R_hyd ~ r_v^(-4) and parallel capillary network conductance.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-2"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-5-objective-1",
+      "description": "Solve steady-state M2/M1 polarization ratios and total macrophage densities from coupled recruitment-switching ODEs.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-3"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-5-objective-2",
+      "description": "Calculate steady-state fibrous capsule thickness delta_cap* and series mass-transfer resistance flux reductions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-3"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-5-objective-3",
+      "description": "Explain Vroman protein exchange, foreign-body giant-cell fusion thresholds, and unresolved M2 profibrotic risks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-3"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-6-objective-1",
+      "description": "Calculate laminar cylindrical and parallel-plate bioreactor wall shear stresses and verify Reynolds-number bounds.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-3"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-6-objective-2",
+      "description": "Interpret cyclic strain Hill remodeling kinetics and geometric shear sensitivity to lumen radius and gap height.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-3"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-6-objective-3",
+      "description": "Evaluate Standard Linear Solid storage modulus E'(omega), loss modulus E''(omega), and Deborah number regimes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-3"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-7-objective-1",
+      "description": "Compare diffusive slab washout timescales L^2 / D_eff against vascular-perfused Krogh timescales and Peclet numbers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-3"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-7-objective-2",
+      "description": "Determine minimum detergent exposure times for residual DNA thresholds and selectivity bounds k_DNA / k_GAG.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-3"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-7-objective-3",
+      "description": "Calculate coupled collagen-plus-Donnan-GAG equilibrium compressive modulus retention and state decellularization limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-3"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-8-objective-1",
+      "description": "Compute Rabinowitsch-corrected power-law wall shear rates and shear stresses inside cylindrical biofabrication nozzles.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-4"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-8-objective-2",
+      "description": "Calculate required extrusion pressure drops Delta_P and evaluate yield-stress slumping vs. spreading fidelity bounds.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-4"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-8-objective-3",
+      "description": "Quantify multiplicative shear-exposure and photo-crosslinking survival fractions V_shear * V_photo.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-4"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-9-objective-1",
+      "description": "Calculate Higuchi t^(1/2) fractional release and instantaneous release rates and classify Korsmeyer-Peppas exponents.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-4"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-9-objective-2",
+      "description": "Solve single-compartment steady-state concentration C_ss = R_0 / (k_clr V_int) and evaluate spatial Damkohler limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-4"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-9-objective-3",
+      "description": "Compute Langmuir equilibrium receptor occupancy theta = C_ss / (C_ss + K_d) and quantify diminishing returns above K_d.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-4"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-10-objective-1",
+      "description": "Compute hepatic organ-module extraction ratios and clearances under well-stirred vs. parallel-tube bounds and distinguish flow-limited vs. capacity-limited regimes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-4"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-10-objective-2",
+      "description": "Calculate renal module ultrafiltration rates GFR_mod from Starling hydrostatic and oncotic pressures.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-4"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-10-objective-3",
+      "description": "Reconcile filtered load, tubular reabsorption T_max saturation, excretion flux, and fractional excretion FE_X.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-4"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-11-objective-1",
+      "description": "Scale syncytial cardiac conduction velocity with gap-junctional resistivity R_i and fiber diameter d to evaluate re-entry wavelengths.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-4"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-11-objective-2",
+      "description": "Quantify scaffold stiffness clamping of active cardiac twitch shortening strain and sarcomere alignment gain.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-4"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-11-objective-3",
+      "description": "Compute unmyelinated axon electrotonic space constants lambda_m and contrast sqrt(a) vs. myelinated linear diameter scaling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-4"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-12-objective-1",
+      "description": "Recompute planar oxygen ceilings L_max and dimensionless hypoxia numbers Gamma_slab across synthetic construct records, diagnosing hypoxic cores.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-5"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-12-objective-2",
+      "description": "Reconcile decaying scaffold and growing neotissue moduli E_net(t) to detect transient mechanical collapse windows.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-5"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-12-objective-3",
+      "description": "Compute VEGF decay lengths while preserving blank unrecorded channels (RC05) and distinguishing correlated longitudinal rows (RC01, RC02) from independent replicates.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-5"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-13-objective-1",
+      "description": "Calculate solid-sphere critical organoid radii R_crit and contrast R^3 metabolic scaling against R^2 surface supply.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-5"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-13-objective-2",
+      "description": "Solve the dimensionless necrotic-core cubic 1 + 2 xi^3 - 3 xi^2 = (R_crit/R)^2 for viable rim thickness and viable volume fraction.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-5"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-13-objective-3",
+      "description": "Evaluate Turing patterning-viability windows lambda_pat/2 <= R <= R_crit and internal perfusion channel spacing bounds.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-5"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-project-guide-objective-1",
+      "description": "Evaluate oxygen penetration ceilings L_max and day-28 composite moduli E_net(28) across synthetic rehearsal and candidate constructs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-6"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-project-guide-objective-2",
+      "description": "Integrate VEGF decay lengths, bioreactor wall shear tau_w, and morphogen receptor occupancy theta to classify passing vs. failing constructs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-6"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-project-guide-objective-3",
+      "description": "Audit coupled simplifying assumptions and maintain strict separation between algebraic screening and biological or clinical validation.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-6"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-14-objective-1",
+      "description": "Quantify how sub-percent pinhole defects distort apparent barrier permeability and TEER via parallel conductance.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-6"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-14-objective-2",
+      "description": "Correct histological fixation shrinkage density inflation (s_L^-2) and bulk-lysate dead-core DNA normalization biases.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-6"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-14-objective-3",
+      "description": "Calculate positive predictive value PPV of surrogate markers using sensitivity, specificity, and functional prevalence.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-6"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-15-objective-1",
+      "description": "Reconcile coupled Krogh oxygen drops, remodeling modulus trajectories, and hepatic clearance in multi-scale synthetic construct SynthOrgan-Z1.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-6"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-15-objective-2",
+      "description": "Diagnose parameter non-identifiability in scalar L_max and single-time-point E_net(t*) measurements and resolve cross-scale shear conflicts.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-6"
+      ]
+    },
+    {
+      "id": "regenerative-medicine-15-objective-3",
+      "description": "Propose orthogonal non-clinical model-discrimination checks while maintaining strict R4 boundaries excluding dosing, clinical trials, and regulation.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "regenerative-medicine-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Regenerative competence vs. fibrotic repair ODEs & hyperplasia scaling",
+        "lesson_ids": [
+          "regenerative-medicine-1"
+        ],
+        "assessment_ids": [
+          "regenerative-medicine-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "ECM remodeling, Gibson-Ashby cellular solids & modulus matching",
+        "lesson_ids": [
+          "regenerative-medicine-2"
+        ],
+        "assessment_ids": [
+          "regenerative-medicine-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Oxygen penetration ceilings, Thiele modulus & Krogh cylinders",
+        "lesson_ids": [
+          "regenerative-medicine-3"
+        ],
+        "assessment_ids": [
+          "regenerative-medicine-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "VEGF reaction-diffusion gradients, Dll4-Notch & microvascular resistance",
+        "lesson_ids": [
+          "regenerative-medicine-4"
+        ],
+        "assessment_ids": [
+          "regenerative-medicine-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "M1/M2 macrophage polarization ODEs & fibrous capsule transport penalty",
+        "lesson_ids": [
+          "regenerative-medicine-5"
+        ],
+        "assessment_ids": [
+          "regenerative-medicine-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Bioreactor Poiseuille shear, Reynolds checks & SLS viscoelasticity",
+        "lesson_ids": [
+          "regenerative-medicine-6"
+        ],
+        "assessment_ids": [
+          "regenerative-medicine-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "dECM detergent transport, DNA clearance & GAG modulus retention",
+        "lesson_ids": [
+          "regenerative-medicine-7"
+        ],
+        "assessment_ids": [
+          "regenerative-medicine-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Power-law hydrogel extrusion rheology, nozzle shear & cell survival",
+        "lesson_ids": [
+          "regenerative-medicine-8"
+        ],
+        "assessment_ids": [
+          "regenerative-medicine-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Higuchi vs. zero-order depot release, Damkohler & receptor occupancy",
+        "lesson_ids": [
+          "regenerative-medicine-9"
+        ],
+        "assessment_ids": [
+          "regenerative-medicine-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Hepatic clearance bounds & renal Starling-tubular mass balances",
+        "lesson_ids": [
+          "regenerative-medicine-10"
+        ],
+        "assessment_ids": [
+          "regenerative-medicine-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Syncytial cable velocity, stiffness clamping & axon myelination scaling",
+        "lesson_ids": [
+          "regenerative-medicine-11"
+        ],
+        "assessment_ids": [
+          "regenerative-medicine-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Virtual lab: construct oxygen, modulus & VEGF trace reconciliation",
+        "lesson_ids": [
+          "regenerative-medicine-12"
+        ],
+        "assessment_ids": [
+          "regenerative-medicine-12-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Organoid necrotic cores, Turing windows & integrative project guide",
+        "lesson_ids": [
+          "regenerative-medicine-13",
+          "regenerative-medicine-project-guide"
+        ],
+        "assessment_ids": [
+          "regenerative-medicine-13-practice",
+          "regenerative-medicine-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Endpoint verification pitfalls & cumulative identifiability case",
+        "lesson_ids": [
+          "regenerative-medicine-14",
+          "regenerative-medicine-15"
+        ],
+        "assessment_ids": [
+          "regenerative-medicine-14-practice",
+          "regenerative-medicine-15-practice",
+          "regenerative-medicine-integrative-project",
+          "regenerative-medicine-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured; proposed 14-week partial scope awaiting learner timing and subject-matter review."
+  },
+  "modules": [
+    {
+      "id": "regenerative-medicine-module-1",
+      "title": "Regenerative Competence vs. Fibrotic Repair Dynamics",
+      "source_ids": [
+        "regenmed-mit-ocw-2-787j-syllabus",
+        "regenmed-nibib-tissue-engineering"
+      ],
+      "lessons": [
+        {
+          "id": "regenerative-medicine-1",
+          "title": "Regenerative Competence vs. Fibrotic Repair Dynamics",
+          "reading": "modules/01-regeneration-vs-fibrotic-repair.md",
+          "objectives": [
+            "regenerative-medicine-1-objective-1",
+            "regenerative-medicine-1-objective-2",
+            "regenerative-medicine-1-objective-3"
+          ],
+          "worked_example": "For a synthetic repair model with k_M = 0.60 d⁻¹, phi_T = 1.50, delta_M = 0.30 d⁻¹, k_S = 0.40 d⁻¹, delta_S = 0.20 d⁻¹, and alpha_PS = 1.40, fibrotic gain is Lambda_F = (0.60*0.40*1.50)/(0.30*0.20) = 6.00 > Lambda_crit = 1/(1.40 - 1) = 2.50, yielding scar fraction S* = 6.00/7.00 = 0.8571; halving phi_T and doubling delta_S drops Lambda_F to 1.50 < 2.50.",
+          "question_ids": [
+            "regenerative-medicine-1:fibrotic-gain",
+            "regenerative-medicine-1:hyperplasia-recovery",
+            "regenerative-medicine-1:scar-partition-table",
+            "regenerative-medicine-1:blastema-vs-hyperplasia",
+            "regenerative-medicine-1:fibrotic-suppression-levers",
+            "regenerative-medicine-1:smad-signaling-role"
+          ],
+          "card_ids": [
+            "regenerative-medicine-1-card-1",
+            "regenerative-medicine-1-card-2",
+            "regenerative-medicine-1-card-3",
+            "regenerative-medicine-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regenerative-medicine-module-2",
+      "title": "ECM Remodeling & Scaffold Degradation-Neotissue Modulus Matching",
+      "source_ids": [
+        "regenmed-mit-ocw-20-441j-syllabus",
+        "regenmed-mit-ocw-3-051j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "regenerative-medicine-2",
+          "title": "ECM Remodeling & Scaffold Degradation-Neotissue Modulus Matching",
+          "reading": "modules/02-ecm-remodeling-modulus-matching.md",
+          "objectives": [
+            "regenerative-medicine-2-objective-1",
+            "regenerative-medicine-2-objective-2",
+            "regenerative-medicine-2-objective-3"
+          ],
+          "worked_example": "For an open-cell scaffold with E_s = 2000 kPa, C = 1.00, and porosity 0.80, initial modulus is E_scaf,0 = 2000*(0.20)^2 = 80.0 kPa. With k_deg = 0.120 d⁻¹, E_neo,max = 60.0 kPa, and k_neo = 0.040 d⁻¹, minimum composite modulus occurs at t_dip = ln((0.120*80)/(0.040*60))/(0.120 - 0.040) = 17.33 d, dipping to E_net = 10.00 + 30.00 = 40.00 kPa.",
+          "question_ids": [
+            "regenerative-medicine-2:gibson-ashby-modulus",
+            "regenerative-medicine-2:dip-time-days",
+            "regenerative-medicine-2:remodeling-trajectory-table",
+            "regenerative-medicine-2:bulk-vs-surface-erosion",
+            "regenerative-medicine-2:modulus-matching-failures",
+            "regenerative-medicine-2:half-life-ratio"
+          ],
+          "card_ids": [
+            "regenerative-medicine-2-card-1",
+            "regenerative-medicine-2-card-2",
+            "regenerative-medicine-2-card-3",
+            "regenerative-medicine-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regenerative-medicine-module-3",
+      "title": "Construct Mass Transport Ceilings: Krogh Cylinders & Thiele Hypoxia Bounds",
+      "source_ids": [
+        "regenmed-mit-ocw-20-430j-syllabus",
+        "regenmed-mit-ocw-2-787j-calendar"
+      ],
+      "lessons": [
+        {
+          "id": "regenerative-medicine-3",
+          "title": "Construct Mass Transport Ceilings: Krogh Cylinders & Thiele Hypoxia Bounds",
+          "reading": "modules/03-construct-oxygen-transport-ceilings.md",
+          "objectives": [
+            "regenerative-medicine-3-objective-1",
+            "regenerative-medicine-3-objective-2",
+            "regenerative-medicine-3-objective-3"
+          ],
+          "worked_example": "For D_O2 = 2000 μm²/s, C_0 = 0.200 mol/m³, C_crit = 0.020 mol/m³, and Q = 0.018 mol/(m³·s), planar ceiling is L_max = sqrt(2*2000*0.180/0.018) = 200.0 μm (spherical R_max = 346.4 μm). For a Krogh cylinder with r_c = 25 μm and R_K = 100 μm, radial drop is 0.0413 mol/m³, keeping C(R_K) = 0.1587 mol/m³ above hypoxia.",
+          "question_ids": [
+            "regenerative-medicine-3:planar-lmax",
+            "regenerative-medicine-3:thiele-effectiveness",
+            "regenerative-medicine-3:krogh-cylinder-table",
+            "regenerative-medicine-3:hypoxia-number-meaning",
+            "regenerative-medicine-3:transport-ceiling-levers",
+            "regenerative-medicine-3:effectiveness-limit"
+          ],
+          "card_ids": [
+            "regenerative-medicine-3-card-1",
+            "regenerative-medicine-3-card-2",
+            "regenerative-medicine-3-card-3",
+            "regenerative-medicine-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regenerative-medicine-module-4",
+      "title": "Vascularization & Angiogenic Sprouting Kinetics",
+      "source_ids": [
+        "regenmed-mit-ocw-2-787j-syllabus",
+        "regenmed-mit-ocw-20-430j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "regenerative-medicine-4",
+          "title": "Vascularization & Angiogenic Sprouting Kinetics",
+          "reading": "modules/04-vascularization-angiogenic-sprouting.md",
+          "objectives": [
+            "regenerative-medicine-4-objective-1",
+            "regenerative-medicine-4-objective-2",
+            "regenerative-medicine-4-objective-3"
+          ],
+          "worked_example": "With D_VEGF = 60.0 μm²/s and k_VEGF = 0.0015 s⁻¹, decay length is lambda_VEGF = sqrt(60.0/0.0015) = 200.0 μm, giving 10.0% gradient across a 20 μm cell; at sprout speed 8.0 μm/h, traversing 600 μm takes 75.0 h, while doubling capillary radius from 10 to 20 μm drops Poiseuille resistance 16-fold.",
+          "question_ids": [
+            "regenerative-medicine-4:vegf-lambda",
+            "regenerative-medicine-4:poiseuille-ratio",
+            "regenerative-medicine-4:sprouting-kinetics-table",
+            "regenerative-medicine-4:ecm-sequestration-effect",
+            "regenerative-medicine-4:network-perfusion-properties",
+            "regenerative-medicine-4:parallel-capillary-count"
+          ],
+          "card_ids": [
+            "regenerative-medicine-4-card-1",
+            "regenerative-medicine-4-card-2",
+            "regenerative-medicine-4-card-3",
+            "regenerative-medicine-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regenerative-medicine-module-5",
+      "title": "Biomaterial-Immune Host Response Dynamics: Macrophages & Encapsulation",
+      "source_ids": [
+        "regenmed-mit-ocw-20-441j-syllabus",
+        "regenmed-mit-ocw-3-051j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "regenerative-medicine-5",
+          "title": "Biomaterial-Immune Host Response Dynamics: Macrophages & Encapsulation",
+          "reading": "modules/05-biomaterial-immune-host-response.md",
+          "objectives": [
+            "regenerative-medicine-5-objective-1",
+            "regenerative-medicine-5-objective-2",
+            "regenerative-medicine-5-objective-3"
+          ],
+          "worked_example": "With u_1 = 0.70, u_2 = 0.30, k_12 = 0.25 d⁻¹, k_21 = 0.05 d⁻¹, and delta_m = 0.15 d⁻¹, steady polarization ratio is M_2*/M_1* = (0.25 + 0.045)/(0.05 + 0.105) = 1.903. A 120 μm fibrous capsule (D_cap = 800 μm²/s) in series with 80 μm tissue (D_tis = 2000 μm²/s) raises resistance from 0.040 to 0.190 s/μm, cutting flux to 21.1%.",
+          "question_ids": [
+            "regenerative-medicine-5:m2-m1-ratio",
+            "regenerative-medicine-5:capsule-flux-fraction",
+            "regenerative-medicine-5:encapsulation-audit-table",
+            "regenerative-medicine-5:fbgc-trigger",
+            "regenerative-medicine-5:host-response-ode-properties",
+            "regenerative-medicine-5:vroman-sequence"
+          ],
+          "card_ids": [
+            "regenerative-medicine-5-card-1",
+            "regenerative-medicine-5-card-2",
+            "regenerative-medicine-5-card-3",
+            "regenerative-medicine-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regenerative-medicine-module-6",
+      "title": "Mechanobiological Conditioning in Bioreactors: Shear, Strain & Viscoelasticity",
+      "source_ids": [
+        "regenmed-mit-ocw-20-430j-syllabus",
+        "regenmed-mit-ocw-2-787j-calendar"
+      ],
+      "lessons": [
+        {
+          "id": "regenerative-medicine-6",
+          "title": "Mechanobiological Conditioning in Bioreactors: Shear, Strain & Viscoelasticity",
+          "reading": "modules/06-mechanobiological-bioreactor-conditioning.md",
+          "objectives": [
+            "regenerative-medicine-6-objective-1",
+            "regenerative-medicine-6-objective-2",
+            "regenerative-medicine-6-objective-3"
+          ],
+          "worked_example": "For medium (mu = 0.85 mPa·s, rho = 1000 kg/m³) at Q = 6.00 mm³/s in a R = 0.250 mm tube, wall shear is tau_w = 0.4156 Pa and Re = 17.98 << 2100. For an SLS matrix with E_inf = 20 kPa, E_1 = 30 kPa, and tau_rel = 0.50 s at 1.0 Hz (omega*tau_rel = pi), E' = 47.24 kPa and E'' = 8.670 kPa.",
+          "question_ids": [
+            "regenerative-medicine-6:cylindrical-wall-shear",
+            "regenerative-medicine-6:sls-storage-modulus",
+            "regenerative-medicine-6:bioreactor-flow-table",
+            "regenerative-medicine-6:reynolds-laminar-check",
+            "regenerative-medicine-6:mechanotransduction-facts",
+            "regenerative-medicine-6:deborah-number-def"
+          ],
+          "card_ids": [
+            "regenerative-medicine-6-card-1",
+            "regenerative-medicine-6-card-2",
+            "regenerative-medicine-6-card-3",
+            "regenerative-medicine-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regenerative-medicine-module-7",
+      "title": "Decellularized ECM (dECM) Matrices: Mass Transfer & Integrity Trade-Offs",
+      "source_ids": [
+        "regenmed-mit-ocw-2-787j-syllabus",
+        "regenmed-mit-ocw-20-441j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "regenerative-medicine-7",
+          "title": "Decellularized ECM (dECM) Matrices: Mass Transfer & Integrity Trade-Offs",
+          "reading": "modules/07-decellularized-ecm-matrices.md",
+          "objectives": [
+            "regenerative-medicine-7-objective-1",
+            "regenerative-medicine-7-objective-2",
+            "regenerative-medicine-7-objective-3"
+          ],
+          "worked_example": "Shrinking diffusion distance from a 1200 μm slab to 60 μm Krogh spacing (D_eff = 120 μm²/s) cuts washout time from 12000 s to 30 s (400x faster). With k_DNA = 0.45 h⁻¹ and k_GAG = 0.060 h⁻¹, clearing DNA to 2.5% takes t_min = 8.198 h, retaining 61.15% GAG and 57.81 kPa composite modulus.",
+          "question_ids": [
+            "regenerative-medicine-7:diffusive-wash-scale",
+            "regenerative-medicine-7:dna-clearance-time",
+            "regenerative-medicine-7:decm-tradeoff-table",
+            "regenerative-medicine-7:peclet-decm",
+            "regenerative-medicine-7:decm-limits",
+            "regenerative-medicine-7:selectivity-bound-calc"
+          ],
+          "card_ids": [
+            "regenerative-medicine-7-card-1",
+            "regenerative-medicine-7-card-2",
+            "regenerative-medicine-7-card-3",
+            "regenerative-medicine-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regenerative-medicine-module-8",
+      "title": "Biofabrication & Cell-Laden Hydrogel Printability vs. Viability Trade-Offs",
+      "source_ids": [
+        "regenmed-mit-ocw-3-051j-syllabus",
+        "regenmed-mit-ocw-20-441j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "regenerative-medicine-8",
+          "title": "Biofabrication & Cell-Laden Hydrogel Printability vs. Viability Trade-Offs",
+          "reading": "modules/08-biofabrication-hydrogel-printability.md",
+          "objectives": [
+            "regenerative-medicine-8-objective-1",
+            "regenerative-medicine-8-objective-2",
+            "regenerative-medicine-8-objective-3"
+          ],
+          "worked_example": "For a power-law bioink (K = 12.0 Pa·s^n, n = 0.50) at Q = 4.00 mm³/s in a R = 0.200 mm, L_n = 10.0 mm nozzle, Rabinowitsch factor 1.250 lifts Newtonian shear rate 636.6 s⁻¹ to 795.8 s⁻¹, giving tau_w = 338.5 Pa, Delta_P = 33.85 kPa, residence time 0.3142 s, and V_shear = 0.8883.",
+          "question_ids": [
+            "regenerative-medicine-8:power-law-shear-rate",
+            "regenerative-medicine-8:nozzle-pressure-drop",
+            "regenerative-medicine-8:printability-viability-table",
+            "regenerative-medicine-8:rabinowitsch-direction",
+            "regenerative-medicine-8:biofabrication-tradeoffs",
+            "regenerative-medicine-8:herschel-bulkley-meaning"
+          ],
+          "card_ids": [
+            "regenerative-medicine-8-card-1",
+            "regenerative-medicine-8-card-2",
+            "regenerative-medicine-8-card-3",
+            "regenerative-medicine-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regenerative-medicine-module-9",
+      "title": "Morphogen-Releasing Depot Kinetics: Fickian vs. Zero-Order Delivery",
+      "source_ids": [
+        "regenmed-mit-ocw-20-430j-syllabus",
+        "regenmed-mit-ocw-3-051j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "regenerative-medicine-9",
+          "title": "Morphogen-Releasing Depot Kinetics: Fickian vs. Zero-Order Delivery",
+          "reading": "modules/09-morphogen-release-depot-kinetics.md",
+          "objectives": [
+            "regenerative-medicine-9-objective-1",
+            "regenerative-medicine-9-objective-2",
+            "regenerative-medicine-9-objective-3"
+          ],
+          "worked_example": "For a Higuchi depot (k_H = 0.100 h⁻¹/², M_inf = 120 pmol), release reaches 20.0% at 4.00 h (3.00 pmol/h) but decays 2.5x by 25.0 h. A zero-order depot delivering R_0 = 6.00 pmol/h into V_int = 2.00 mL (k_clr = 0.250 h⁻¹) maintains C_ss = 12.0 nM and receptor occupancy theta = 12/(12 + 8) = 0.600.",
+          "question_ids": [
+            "regenerative-medicine-9:higuchi-release",
+            "regenerative-medicine-9:steady-receptor-occupancy",
+            "regenerative-medicine-9:depot-comparison-table",
+            "regenerative-medicine-9:korsmeyer-peppas-n",
+            "regenerative-medicine-9:depot-assumptions",
+            "regenerative-medicine-9:damkohler-morphogen"
+          ],
+          "card_ids": [
+            "regenerative-medicine-9-card-1",
+            "regenerative-medicine-9-card-2",
+            "regenerative-medicine-9-card-3",
+            "regenerative-medicine-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regenerative-medicine-module-10",
+      "title": "Parenchymal Organ-Module Models I: Hepatic Clearance & Renal Filtration",
+      "source_ids": [
+        "regenmed-mit-ocw-2-787j-calendar",
+        "regenmed-openstax-ap2e-ch4"
+      ],
+      "lessons": [
+        {
+          "id": "regenerative-medicine-10",
+          "title": "Parenchymal Organ-Module Models I: Hepatic Clearance & Renal Filtration",
+          "reading": "modules/10-hepatic-renal-organ-modules.md",
+          "objectives": [
+            "regenerative-medicine-10-objective-1",
+            "regenerative-medicine-10-objective-2",
+            "regenerative-medicine-10-objective-3"
+          ],
+          "worked_example": "At Q_H = 12.0 mL/min and f_u CL_int = 12.0 mL/min, well-stirred clearance is 6.00 mL/min whereas parallel-tube clearance is 7.585 mL/min. For a renal module with K_f = 0.250 mL/(min·mmHg) and Delta_P_net = 12.0 mmHg, GFR_mod = 3.00 mL/min, filtered load at 5.00 mM is 15.0 μmol/min, and T_max = 12.0 leaves FE_X = 0.200.",
+          "question_ids": [
+            "regenerative-medicine-10:hepatic-well-stirred",
+            "regenerative-medicine-10:renal-starling-gfr",
+            "regenerative-medicine-10:organ-module-comparison",
+            "regenerative-medicine-10:ws-vs-pt-inequality",
+            "regenerative-medicine-10:renal-hepatic-principles",
+            "regenerative-medicine-10:fractional-reabsorption"
+          ],
+          "card_ids": [
+            "regenerative-medicine-10-card-1",
+            "regenerative-medicine-10-card-2",
+            "regenerative-medicine-10-card-3",
+            "regenerative-medicine-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regenerative-medicine-module-11",
+      "title": "Parenchymal Organ-Module Models II: Excitable Cardiac & Neural Constructs",
+      "source_ids": [
+        "regenmed-mit-ocw-2-787j-syllabus",
+        "regenmed-openstax-ap2e-ch4"
+      ],
+      "lessons": [
+        {
+          "id": "regenerative-medicine-11",
+          "title": "Parenchymal Organ-Module Models II: Excitable Cardiac & Neural Constructs",
+          "reading": "modules/11-cardiac-neural-tissue-constructs.md",
+          "objectives": [
+            "regenerative-medicine-11-objective-1",
+            "regenerative-medicine-11-objective-2",
+            "regenerative-medicine-11-objective-3"
+          ],
+          "worked_example": "Raising gap-junctional resistivity R_i 4-fold slows syncytial conduction velocity from 40.0 to 20.0 cm/s, halving re-entry wavelength at ERP = 0.200 s from 8.00 to 4.00 cm. Meanwhile, replacing a 20 kPa matrix with a 500 kPa scaffold clamps cardiac shortening strain 7-fold from 0.900 to 0.1286.",
+          "question_ids": [
+            "regenerative-medicine-11:cable-velocity-scaling",
+            "regenerative-medicine-11:axon-space-constant",
+            "regenerative-medicine-11:cardiac-clamping-table",
+            "regenerative-medicine-11:reentry-risk-condition",
+            "regenerative-medicine-11:excitable-construct-facts",
+            "regenerative-medicine-11:myelin-space-constant-factor"
+          ],
+          "card_ids": [
+            "regenerative-medicine-11-card-1",
+            "regenerative-medicine-11-card-2",
+            "regenerative-medicine-11-card-3",
+            "regenerative-medicine-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regenerative-medicine-12",
+      "title": "Virtual Lab: Synthetic Construct Oxygen, Modulus-Retention & Angiogenesis Reconciliation",
+      "source_ids": [
+        "regenmed-mit-ocw-20-430j-syllabus",
+        "regenmed-mit-ocw-2-787j-calendar"
+      ],
+      "lessons": [
+        {
+          "id": "regenerative-medicine-12",
+          "title": "Virtual Lab: Synthetic Construct Oxygen, Modulus-Retention & Angiogenesis Reconciliation",
+          "reading": "labs/regen-construct-transport-lab.md",
+          "objectives": [
+            "regenerative-medicine-12-objective-1",
+            "regenerative-medicine-12-objective-2",
+            "regenerative-medicine-12-objective-3"
+          ],
+          "worked_example": "For record RC01 in regen-construct-traces.csv (day 7 of chemistry-alpha-trajectory), L_max = sqrt(2*2000*0.18/0.015) = 219.09 μm exceeds L = 180 μm (Gamma_slab = 0.6750), day-7 composite modulus is 56.375 + 14.653 = 71.03 kPa, and lambda_VEGF = sqrt(64.0/0.0016) = 200.0 μm.",
+          "question_ids": [
+            "regenerative-medicine-12:rc03-hypoxia-number",
+            "regenerative-medicine-12:rc02-net-modulus",
+            "regenerative-medicine-12:lab-reconciliation",
+            "regenerative-medicine-12:correlated-cohort-check",
+            "regenerative-medicine-12:lab-failure-modes",
+            "regenerative-medicine-12:rc06-vegf-check"
+          ],
+          "card_ids": [
+            "regenerative-medicine-12-card-1",
+            "regenerative-medicine-12-card-2",
+            "regenerative-medicine-12-card-3",
+            "regenerative-medicine-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regenerative-medicine-module-13",
+      "title": "Organoid Scaling, Self-Organization & Necrotic-Core Boundaries",
+      "source_ids": [
+        "regenmed-mit-ocw-2-787j-syllabus",
+        "regenmed-nibib-tissue-engineering"
+      ],
+      "lessons": [
+        {
+          "id": "regenerative-medicine-13",
+          "title": "Organoid Scaling, Self-Organization & Necrotic-Core Boundaries",
+          "reading": "modules/12-organoid-scaling-necrotic-boundaries.md",
+          "objectives": [
+            "regenerative-medicine-13-objective-1",
+            "regenerative-medicine-13-objective-2",
+            "regenerative-medicine-13-objective-3"
+          ],
+          "worked_example": "With D_O2 = 1800 μm²/s, C_0 - C_crit = 0.180 mol/m³, and Q = 0.020 mol/(m³·s), critical radius is R_crit = sqrt(97200) = 311.8 μm. At R = 440.9 μm ((R_crit/R)^2 = 0.500), xi = 0.500 gives R_nec = 220.4 μm, viable rim 220.4 μm < R_crit, and viable volume fraction 87.5%.",
+          "question_ids": [
+            "regenerative-medicine-13:organoid-rcrit",
+            "regenerative-medicine-13:viable-volume-fraction",
+            "regenerative-medicine-13:organoid-rim-table",
+            "regenerative-medicine-13:turing-viability-window",
+            "regenerative-medicine-13:organoid-scaling-facts",
+            "regenerative-medicine-13:channel-spacing-bound"
+          ],
+          "card_ids": [
+            "regenerative-medicine-13-card-1",
+            "regenerative-medicine-13-card-2",
+            "regenerative-medicine-13-card-3",
+            "regenerative-medicine-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regenerative-medicine-module-14",
+      "title": "Multi-Scale Construct Viability, Vascularity & Mechanics Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "regenmed-mit-ocw-2-787j-syllabus",
+        "regenmed-mit-ocw-20-441j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "regenerative-medicine-project-guide",
+          "title": "Multi-Scale Construct Viability, Vascularity & Mechanics Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/regen-construct-audit-project-guide.md",
+          "objectives": [
+            "regenerative-medicine-project-guide-objective-1",
+            "regenerative-medicine-project-guide-objective-2",
+            "regenerative-medicine-project-guide-objective-3"
+          ],
+          "worked_example": "For separate worked candidate X, L_max = sqrt(2*1920*0.18/0.016) = 207.85 μm, day-28 modulus is 17.262 + 37.670 = 54.93 kPa, lambda_VEGF = sqrt(50/0.0020) = 158.11 μm, laminar wall shear is 0.3463 Pa, and receptor occupancy is 12/(12 + 8) = 0.600.",
+          "question_ids": [
+            "regenerative-medicine-project-guide:rehearsal-lmax",
+            "regenerative-medicine-project-guide:rehearsal-enet",
+            "regenerative-medicine-project-guide:rehearsal-full-reconcile",
+            "regenerative-medicine-project-guide:alpha-vegf-check",
+            "regenerative-medicine-project-guide:rehearsal-beta-failures",
+            "regenerative-medicine-project-guide:project-scope-boundary"
+          ],
+          "card_ids": [
+            "regenerative-medicine-project-guide-card-1",
+            "regenerative-medicine-project-guide-card-2",
+            "regenerative-medicine-project-guide-card-3",
+            "regenerative-medicine-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regenerative-medicine-module-15",
+      "title": "Construct Verification & Surrogate-vs-Functional Endpoint Pitfalls",
+      "source_ids": [
+        "regenmed-mit-ocw-2-787j-calendar",
+        "regenmed-nibib-tissue-engineering"
+      ],
+      "lessons": [
+        {
+          "id": "regenerative-medicine-14",
+          "title": "Construct Verification & Surrogate-vs-Functional Endpoint Pitfalls",
+          "reading": "modules/13-surrogate-vs-functional-endpoints.md",
+          "objectives": [
+            "regenerative-medicine-14-objective-1",
+            "regenerative-medicine-14-objective-2",
+            "regenerative-medicine-14-objective-3"
+          ],
+          "worked_example": "A 0.50% pinhole defect (P_defect = 10000 nm/s) in an intact sheet (P_intact = 20.0 nm/s) raises apparent permeability to 69.90 nm/s (3.50x intact). Meanwhile, 25% linear fixation shrinkage (s_L = 0.75) inflates 450 cells/mm² to 800.0 cells/mm², and a 90%-sensitive/85%-specific marker at 20% prevalence yields PPV = 0.600.",
+          "question_ids": [
+            "regenerative-medicine-14:pinhole-permeability",
+            "regenerative-medicine-14:shrinkage-density-inflation",
+            "regenerative-medicine-14:surrogate-ppv-table",
+            "regenerative-medicine-14:lysate-normalization-trap",
+            "regenerative-medicine-14:verification-pitfalls",
+            "regenerative-medicine-14:unstirred-layer-masking"
+          ],
+          "card_ids": [
+            "regenerative-medicine-14-card-1",
+            "regenerative-medicine-14-card-2",
+            "regenerative-medicine-14-card-3",
+            "regenerative-medicine-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regenerative-medicine-module-16",
+      "title": "Cumulative Synthesis: Construct-Failure Auditing & Model-Identifiability Case",
+      "source_ids": [
+        "regenmed-mit-ocw-2-787j-syllabus",
+        "regenmed-mit-ocw-20-430j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "regenerative-medicine-15",
+          "title": "Cumulative Synthesis: Construct-Failure Auditing & Model-Identifiability Case",
+          "reading": "modules/14-cumulative-synthesis-identifiability-case.md",
+          "objectives": [
+            "regenerative-medicine-15-objective-1",
+            "regenerative-medicine-15-objective-2",
+            "regenerative-medicine-15-objective-3"
+          ],
+          "worked_example": "In SynthOrgan-Z1 (R_K = 120 μm, r_c = 30 μm), Krogh oxygen drop is 0.0734 mol/m³ and day-28 modulus is 23.49 + 41.44 = 64.93 kPa, yet 1.333 mm³/s flow in 30 μm channels induces lethal 53.45 Pa shear; expanding radius 5-fold to 150 μm cuts shear 125-fold to 0.4276 Pa while well-stirred clearance holds at 5.333 mL/min.",
+          "question_ids": [
+            "regenerative-medicine-15:synthorgan-krogh-drop",
+            "regenerative-medicine-15:shear-radius-fix",
+            "regenerative-medicine-15:model-identifiability",
+            "regenerative-medicine-15:single-timepoint-degeneracy",
+            "regenerative-medicine-15:multiscale-audit-synthesis",
+            "regenerative-medicine-15:r4-final-boundary"
+          ],
+          "card_ids": [
+            "regenerative-medicine-15-card-1",
+            "regenerative-medicine-15-card-2",
+            "regenerative-medicine-15-card-3",
+            "regenerative-medicine-15-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "regenerative-medicine-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Regenerative Competence vs. Fibrotic Repair Dynamics practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "regenerative-medicine-1-objective-1",
+        "regenerative-medicine-1-objective-2",
+        "regenerative-medicine-1-objective-3",
+        "regenerative-medicine-outcome-1"
+      ],
+      "question_ids": [
+        "regenerative-medicine-1:fibrotic-gain",
+        "regenerative-medicine-1:hyperplasia-recovery",
+        "regenerative-medicine-1:scar-partition-table",
+        "regenerative-medicine-1:blastema-vs-hyperplasia",
+        "regenerative-medicine-1:fibrotic-suppression-levers",
+        "regenerative-medicine-1:smad-signaling-role"
+      ],
+      "points": 9
+    },
+    {
+      "id": "regenerative-medicine-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "ECM Remodeling & Scaffold Degradation-Neotissue Modulus Matching practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "regenerative-medicine-2-objective-1",
+        "regenerative-medicine-2-objective-2",
+        "regenerative-medicine-2-objective-3",
+        "regenerative-medicine-outcome-1"
+      ],
+      "question_ids": [
+        "regenerative-medicine-2:gibson-ashby-modulus",
+        "regenerative-medicine-2:dip-time-days",
+        "regenerative-medicine-2:remodeling-trajectory-table",
+        "regenerative-medicine-2:bulk-vs-surface-erosion",
+        "regenerative-medicine-2:modulus-matching-failures",
+        "regenerative-medicine-2:half-life-ratio"
+      ],
+      "points": 10
+    },
+    {
+      "id": "regenerative-medicine-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Construct Mass Transport Ceilings: Krogh Cylinders & Thiele Hypoxia Bounds practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "regenerative-medicine-3-objective-1",
+        "regenerative-medicine-3-objective-2",
+        "regenerative-medicine-3-objective-3",
+        "regenerative-medicine-outcome-2"
+      ],
+      "question_ids": [
+        "regenerative-medicine-3:planar-lmax",
+        "regenerative-medicine-3:thiele-effectiveness",
+        "regenerative-medicine-3:krogh-cylinder-table",
+        "regenerative-medicine-3:hypoxia-number-meaning",
+        "regenerative-medicine-3:transport-ceiling-levers",
+        "regenerative-medicine-3:effectiveness-limit"
+      ],
+      "points": 9
+    },
+    {
+      "id": "regenerative-medicine-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Vascularization & Angiogenic Sprouting Kinetics practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "regenerative-medicine-4-objective-1",
+        "regenerative-medicine-4-objective-2",
+        "regenerative-medicine-4-objective-3",
+        "regenerative-medicine-outcome-2"
+      ],
+      "question_ids": [
+        "regenerative-medicine-4:vegf-lambda",
+        "regenerative-medicine-4:poiseuille-ratio",
+        "regenerative-medicine-4:sprouting-kinetics-table",
+        "regenerative-medicine-4:ecm-sequestration-effect",
+        "regenerative-medicine-4:network-perfusion-properties",
+        "regenerative-medicine-4:parallel-capillary-count"
+      ],
+      "points": 10
+    },
+    {
+      "id": "regenerative-medicine-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Biomaterial-Immune Host Response Dynamics: Macrophages & Encapsulation practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "regenerative-medicine-5-objective-1",
+        "regenerative-medicine-5-objective-2",
+        "regenerative-medicine-5-objective-3",
+        "regenerative-medicine-outcome-3"
+      ],
+      "question_ids": [
+        "regenerative-medicine-5:m2-m1-ratio",
+        "regenerative-medicine-5:capsule-flux-fraction",
+        "regenerative-medicine-5:encapsulation-audit-table",
+        "regenerative-medicine-5:fbgc-trigger",
+        "regenerative-medicine-5:host-response-ode-properties",
+        "regenerative-medicine-5:vroman-sequence"
+      ],
+      "points": 9
+    },
+    {
+      "id": "regenerative-medicine-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Mechanobiological Conditioning in Bioreactors: Shear, Strain & Viscoelasticity practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "regenerative-medicine-6-objective-1",
+        "regenerative-medicine-6-objective-2",
+        "regenerative-medicine-6-objective-3",
+        "regenerative-medicine-outcome-3"
+      ],
+      "question_ids": [
+        "regenerative-medicine-6:cylindrical-wall-shear",
+        "regenerative-medicine-6:sls-storage-modulus",
+        "regenerative-medicine-6:bioreactor-flow-table",
+        "regenerative-medicine-6:reynolds-laminar-check",
+        "regenerative-medicine-6:mechanotransduction-facts",
+        "regenerative-medicine-6:deborah-number-def"
+      ],
+      "points": 9
+    },
+    {
+      "id": "regenerative-medicine-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Decellularized ECM (dECM) Matrices: Mass Transfer & Integrity Trade-Offs practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "regenerative-medicine-7-objective-1",
+        "regenerative-medicine-7-objective-2",
+        "regenerative-medicine-7-objective-3",
+        "regenerative-medicine-outcome-3"
+      ],
+      "question_ids": [
+        "regenerative-medicine-7:diffusive-wash-scale",
+        "regenerative-medicine-7:dna-clearance-time",
+        "regenerative-medicine-7:decm-tradeoff-table",
+        "regenerative-medicine-7:peclet-decm",
+        "regenerative-medicine-7:decm-limits",
+        "regenerative-medicine-7:selectivity-bound-calc"
+      ],
+      "points": 9
+    },
+    {
+      "id": "regenerative-medicine-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Biofabrication & Cell-Laden Hydrogel Printability vs. Viability Trade-Offs practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "regenerative-medicine-8-objective-1",
+        "regenerative-medicine-8-objective-2",
+        "regenerative-medicine-8-objective-3",
+        "regenerative-medicine-outcome-4"
+      ],
+      "question_ids": [
+        "regenerative-medicine-8:power-law-shear-rate",
+        "regenerative-medicine-8:nozzle-pressure-drop",
+        "regenerative-medicine-8:printability-viability-table",
+        "regenerative-medicine-8:rabinowitsch-direction",
+        "regenerative-medicine-8:biofabrication-tradeoffs",
+        "regenerative-medicine-8:herschel-bulkley-meaning"
+      ],
+      "points": 10
+    },
+    {
+      "id": "regenerative-medicine-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Morphogen-Releasing Depot Kinetics: Fickian vs. Zero-Order Delivery practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "regenerative-medicine-9-objective-1",
+        "regenerative-medicine-9-objective-2",
+        "regenerative-medicine-9-objective-3",
+        "regenerative-medicine-outcome-4"
+      ],
+      "question_ids": [
+        "regenerative-medicine-9:higuchi-release",
+        "regenerative-medicine-9:steady-receptor-occupancy",
+        "regenerative-medicine-9:depot-comparison-table",
+        "regenerative-medicine-9:korsmeyer-peppas-n",
+        "regenerative-medicine-9:depot-assumptions",
+        "regenerative-medicine-9:damkohler-morphogen"
+      ],
+      "points": 10
+    },
+    {
+      "id": "regenerative-medicine-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Parenchymal Organ-Module Models I: Hepatic Clearance & Renal Filtration practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "regenerative-medicine-10-objective-1",
+        "regenerative-medicine-10-objective-2",
+        "regenerative-medicine-10-objective-3",
+        "regenerative-medicine-outcome-4"
+      ],
+      "question_ids": [
+        "regenerative-medicine-10:hepatic-well-stirred",
+        "regenerative-medicine-10:renal-starling-gfr",
+        "regenerative-medicine-10:organ-module-comparison",
+        "regenerative-medicine-10:ws-vs-pt-inequality",
+        "regenerative-medicine-10:renal-hepatic-principles",
+        "regenerative-medicine-10:fractional-reabsorption"
+      ],
+      "points": 10
+    },
+    {
+      "id": "regenerative-medicine-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Parenchymal Organ-Module Models II: Excitable Cardiac & Neural Constructs practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "regenerative-medicine-11-objective-1",
+        "regenerative-medicine-11-objective-2",
+        "regenerative-medicine-11-objective-3",
+        "regenerative-medicine-outcome-4"
+      ],
+      "question_ids": [
+        "regenerative-medicine-11:cable-velocity-scaling",
+        "regenerative-medicine-11:axon-space-constant",
+        "regenerative-medicine-11:cardiac-clamping-table",
+        "regenerative-medicine-11:reentry-risk-condition",
+        "regenerative-medicine-11:excitable-construct-facts",
+        "regenerative-medicine-11:myelin-space-constant-factor"
+      ],
+      "points": 10
+    },
+    {
+      "id": "regenerative-medicine-12-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual Lab: Synthetic Construct Oxygen, Modulus-Retention & Angiogenesis Reconciliation",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "regenerative-medicine-12-objective-1",
+        "regenerative-medicine-12-objective-2",
+        "regenerative-medicine-12-objective-3",
+        "regenerative-medicine-outcome-5"
+      ],
+      "question_ids": [
+        "regenerative-medicine-12:rc03-hypoxia-number",
+        "regenerative-medicine-12:rc02-net-modulus",
+        "regenerative-medicine-12:lab-reconciliation",
+        "regenerative-medicine-12:correlated-cohort-check",
+        "regenerative-medicine-12:lab-failure-modes",
+        "regenerative-medicine-12:rc06-vegf-check"
+      ],
+      "points": 10
+    },
+    {
+      "id": "regenerative-medicine-13-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Organoid Scaling, Self-Organization & Necrotic-Core Boundaries practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "regenerative-medicine-13-objective-1",
+        "regenerative-medicine-13-objective-2",
+        "regenerative-medicine-13-objective-3",
+        "regenerative-medicine-outcome-5"
+      ],
+      "question_ids": [
+        "regenerative-medicine-13:organoid-rcrit",
+        "regenerative-medicine-13:viable-volume-fraction",
+        "regenerative-medicine-13:organoid-rim-table",
+        "regenerative-medicine-13:turing-viability-window",
+        "regenerative-medicine-13:organoid-scaling-facts",
+        "regenerative-medicine-13:channel-spacing-bound"
+      ],
+      "points": 10
+    },
+    {
+      "id": "regenerative-medicine-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Multi-scale construct audit project rehearsal",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "regenerative-medicine-project-guide-objective-1",
+        "regenerative-medicine-project-guide-objective-2",
+        "regenerative-medicine-project-guide-objective-3",
+        "regenerative-medicine-outcome-6"
+      ],
+      "question_ids": [
+        "regenerative-medicine-project-guide:rehearsal-lmax",
+        "regenerative-medicine-project-guide:rehearsal-enet",
+        "regenerative-medicine-project-guide:rehearsal-full-reconcile",
+        "regenerative-medicine-project-guide:alpha-vegf-check",
+        "regenerative-medicine-project-guide:rehearsal-beta-failures",
+        "regenerative-medicine-project-guide:project-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "regenerative-medicine-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Construct Verification & Surrogate-vs-Functional Endpoint Pitfalls practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "regenerative-medicine-14-objective-1",
+        "regenerative-medicine-14-objective-2",
+        "regenerative-medicine-14-objective-3",
+        "regenerative-medicine-outcome-6"
+      ],
+      "question_ids": [
+        "regenerative-medicine-14:pinhole-permeability",
+        "regenerative-medicine-14:shrinkage-density-inflation",
+        "regenerative-medicine-14:surrogate-ppv-table",
+        "regenerative-medicine-14:lysate-normalization-trap",
+        "regenerative-medicine-14:verification-pitfalls",
+        "regenerative-medicine-14:unstirred-layer-masking"
+      ],
+      "points": 9
+    },
+    {
+      "id": "regenerative-medicine-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis: Construct-Failure Auditing & Model-Identifiability Case practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "regenerative-medicine-15-objective-1",
+        "regenerative-medicine-15-objective-2",
+        "regenerative-medicine-15-objective-3",
+        "regenerative-medicine-outcome-6"
+      ],
+      "question_ids": [
+        "regenerative-medicine-15:synthorgan-krogh-drop",
+        "regenerative-medicine-15:shear-radius-fix",
+        "regenerative-medicine-15:model-identifiability",
+        "regenerative-medicine-15:single-timepoint-degeneracy",
+        "regenerative-medicine-15:multiscale-audit-synthesis",
+        "regenerative-medicine-15:r4-final-boundary"
+      ],
+      "points": 9
+    },
+    {
+      "id": "regenerative-medicine-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Multi-scale construct audit milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "regenerative-medicine-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Regenerative Medicine construct-failure & model-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/regen-construct-traces.csv",
+    "assignments/regen-construct-rehearsal.csv",
+    "assessment-specs/regen-construct-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Regenerative Medicine course package across 14 proposed weeks (16 modules/lessons, 96 practice items, 64 retrieval cards, synthetic construct transport/remodeling virtual lab, optional construct audit project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All construct identifiers, diffusivities, moduli, oxygen consumption rates, VEGF parameters, and screening thresholds are original synthetic teaching models rather than experimental measurements.",
+    "Theoretical human dosing, clinical trials, patient engraftment or efficacy claims, regulatory approval pathways (FDA/EMA/RMAT), GMP release, distribution, commercialization, and wet-lab or bioprinting recipes are strictly out of scope.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances; 3 items require supported SI/unit entries while others specify bare numbers in named units."
+  ],
+  "intentionally_omitted": [
+    "Theoretical human dosing, clinical trial design, patient engraftment or therapeutic efficacy claims, and regulatory approval pathways (FDA/EMA/RMAT).",
+    "GMP cell-bank or construct release testing, commercial distribution, manufacturing scale-up recipes, surgical procedures, and animal model protocols.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}

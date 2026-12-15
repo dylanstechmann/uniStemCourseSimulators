@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "microbiology",
+  "cases": [
+    {
+      "id": "microbiology:case",
+      "prompt": "A synthetic chemostat dilution run at D_1 = 0.400 h^-1 produces effluent substrate S* = 0.100 g/L, and separately an isothermal inactivation run at T_1 = 121.1 C yields 12.0 decades in t = 18.0 min. Explain why neither scalar observation uniquely identifies (mu_max, K_s) or (D_ref, Z) and propose two orthogonal perturbations that break these parameter degeneracies without making clinical, human-dosing, or regulatory claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "microbiology-16-objective-1",
+        "microbiology-16-objective-2",
+        "microbiology-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "microbiology-case-criterion-1",
+          "criterion": "Explains that S* = K_s*D / (mu_max - D) at one dilution rate constrains only a linear relation between K_s and mu_max, requiring multi-dilution perturbations (e.g., D_2 near washout) to separate K_s/mu_max from 1/mu_max.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "microbiology-case-criterion-2",
+          "criterion": "Explains that a single-temperature log-reduction measures only D_{T1} and requires isothermal runs across multiple temperatures T to isolate thermal resistance constant Z.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "microbiology-case-criterion-3",
+          "criterion": "Keeps conclusions strictly bounded to synthetic mathematical model identifiability without clinical translation, FDA/EMA regulatory approval, human dosing, or wet-lab pathogen claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "microbiology:project-m1-kinetics",
+      "prompt": "Coupled bioprocess & containment project milestone 1 (suggested week 13). Compute Monod steady-state effluent substrate S* and washout ratio D/mu_max for candidates P_M1, P_M2, P_M3, and P_M4 in assessment-specs/bioprocess-containment-candidates.csv and check S* <= 0.250 g/L (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "microbiology-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I calculated S* = K_s * D / (mu_max - D) independently for all four project candidates without reusing rehearsal numbers.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I evaluated S* <= 0.250 g/L and flagged P_M3 (0.6029 g/L) as failing the effluent substrate threshold.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the ideal CSTR single-substrate Monod and maintenance-free assumptions.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "microbiology:project-m2-chemostat",
+      "prompt": "Coupled bioprocess & containment project milestone 2 (suggested week 13). Compute steady-state biomass X* and volumetric productivity P_X = D * Y_{X/S} * (S_in - S*) for P_M1..P_M4 and check against P_X >= 1.50 g/(L*h) (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "microbiology-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I computed X* = Y_{X/S} * (S_in - S*) and P_X = D * X* accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I checked every candidate against P_X >= 1.50 g/(L*h) and identified P_M3 (0.6826 g/(L*h)) as failing the productivity floor.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted that constant Y_{X/S} neglects Pirt maintenance energy diversion at low dilution rates.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "microbiology:project-m3-inactivation",
+      "prompt": "Coupled bioprocess & containment project milestone 3 (suggested week 13). Compute temperature-scaled D_T and thermal log10 reduction L_red = t_hold / D_T for P_M1..P_M4 and check against L_red >= 12.0 decades (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "microbiology-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I applied D_T = D_ref * 10^((121.1 - T)/Z) with consistent sign before computing L_red = t_hold / D_T for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified both P_M2 (7.778 decades) and P_M3 (6.667 decades) as failing L_red >= 12.0 while P_M1 and P_M4 pass.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that idealized plug-flow isothermal holding neglects heat-up lag and spore shoulder/tail deviations.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "microbiology:project-m4-antimicrobial-screening",
+      "prompt": "Coupled bioprocess & containment project milestone 4 (suggested week 14). Compute biofilm penetration depth L_crit in um and trace phage infection probability P_inf = 1 - exp(-m_phage) for P_M1..P_M4, apply all five thresholds jointly, and name every passing candidate and rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "microbiology-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed L_crit in um and P_inf accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_M1 and P_M4 as passing all five checks, P_M2 as failing only thermal L_red (7.778 < 12.0), and P_M3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation workflow on the separate rehearsal CSV (R_BIO_1, R_BIO_2) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "microbiology:project-m5-limits-scope",
+      "prompt": "Coupled bioprocess & containment project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an analytical sensitivity check for each, and separate algebraic candidate screening from clinical trials, human dosing, regulatory approval, or wet-lab pathogen recipes (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "microbiology-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., maintenance-free Y_{X/S}, isothermal plug-flow holding, zero-order biofilm diffusion, Poisson phage mixing).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed analytical sensitivity checks (e.g., multi-dilution Pirt plots, multi-temperature Z-value fits, Monod transition profiling).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated synthetic threshold screening from FDA/EMA regulatory approvals, human antibiotic dosing, clinical trials, commercialization, and wet-lab pathogen culturing recipes.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

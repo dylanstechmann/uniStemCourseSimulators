@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "drug-discovery-translation",
+  "cases": [
+    {
+      "id": "drug-discovery-translation:case",
+      "prompt": "A synthetic equilibrium binding titration at C_u = 20.0 nM yields fractional target occupancy theta = 0.500, and an in-vitro hepatocyte depletion assay yields k_dep = 0.0200 min^-1 at C_cell = 1.00 x 10^6 cells/mL. Explain why neither single measurement uniquely identifies (k_on, k_off) or (CL_int_u, f_u_inc) and propose two orthogonal preclinical perturbations that break the degeneracies without making clinical efficacy or regulatory claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "drug-discovery-translation-16-objective-1",
+        "drug-discovery-translation-16-objective-2",
+        "drug-discovery-translation-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "drug-discovery-translation-case-criterion-1",
+          "criterion": "Identifies that equilibrium occupancy theta = C_u / (C_u + K_D) constrains only the ratio K_D = k_off / k_on and requires time-resolved SPR association/dissociation across concentrations (with k_on*R_max << k_m) to resolve k_on and k_off individually.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "drug-discovery-translation-case-criterion-2",
+          "criterion": "Explains that substrate depletion k_dep = C_cell * f_u_inc * CL_int_u / 1000 constrains only the product f_u_inc * CL_int_u and requires independent equilibrium dialysis or matrix-dilution titration to measure f_u_inc.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "drug-discovery-translation-case-criterion-3",
+          "criterion": "Keeps conclusions strictly bounded to synthetic mathematical model identifiability and preclinical assay interpretation without regulatory licensing, clinical efficacy, or in-vivo exposure claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "drug-discovery-translation:project-m1-assay-potency",
+      "prompt": "Preclinical discovery-triage project milestone 1 (suggested week 13). Compute primary HTS Z'-factor and competitive Cheng-Prusoff K_i = IC50 / (1 + [S]/K_m) for candidates P_D1, P_D2, P_D3, and P_D4 in assessment-specs/discovery-triage-candidates.csv and check Z' >= 0.500 and K_i <= 50.0 nM (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "drug-discovery-translation-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I calculated Z' = 1 - 3*(sigma_p + sigma_n)/|mu_p - mu_n| and Cheng-Prusoff K_i independently for all four project candidates without reusing rehearsal values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified [S]/K_m = 3.00 scaling and flagged P_D3 as failing both Z' >= 0.500 (0.4000) and K_i <= 50.0 nM (70.00 nM).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the rapid-equilibrium free-ligand idealization ([E]_T << K_i_app) underlying Cheng-Prusoff conversion.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "drug-discovery-translation:project-m2-lle",
+      "prompt": "Preclinical discovery-triage project milestone 2 (suggested week 13). Compute pK_i = 9 - log10(K_i_nM) and Lipophilic Ligand Efficiency LLE = pK_i - logD_74 for P_D1..P_D4 and evaluate against the LLE >= 4.50 threshold (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "drug-discovery-translation-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I propagated the Cheng-Prusoff K_i value (rather than uncorrected IC50) into pK_i before subtracting logD_74 for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I checked every candidate against LLE >= 4.50 and identified P_D3 (LLE = 3.5549) as failing while P_D1, P_D2, and P_D4 clear 4.50.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted that LLE penalizes potency gains achieved purely through elevated octanol-water partitioning.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "drug-discovery-translation:project-m3-permeability",
+      "prompt": "Preclinical discovery-triage project milestone 3 (suggested week 13). Compute Caco-2 apparent permeability P_app_AtoB (in 10^-6 cm/s) and efflux ratio ER = P_app_BtoA / P_app_AtoB for P_D1..P_D4 and evaluate margins against P_app_AtoB >= 5.00 x 10^-6 cm/s and ER <= 2.50 (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "drug-discovery-translation-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I maintained consistent molar-flux unit conversion (pmol/s / (cm^2 * uM) * 1000 -> 10^-6 cm/s) for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified P_D3 as failing both permeability (3.50 x 10^-6 cm/s) and efflux ratio (3.60) while P_D1, P_D2, and P_D4 satisfy both bounds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that the linear sink equation assumes negligible donor depletion and >= 75% mass-balance recovery.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "drug-discovery-translation:project-m4-clearance-triage",
+      "prompt": "Preclinical discovery-triage project milestone 4 (suggested week 14). Compute unbound hepatocyte intrinsic clearance CL_int_u = (k_dep * 1000) / (C_cell * f_u_inc) for P_D1..P_D4, apply all six screening thresholds jointly, and name every passing candidate and every rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "drug-discovery-translation-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed unbound hepatocyte clearance CL_int_u accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_D1 and P_D4 as passing all six checks, P_D2 as failing only CL_int_u (64.0 > 40.0 uL/min/10^6 cells), and P_D3 as failing all six criteria.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation pipeline on the separate rehearsal CSV (R_LEAD_1, R_LEAD_2) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "drug-discovery-translation:project-m5-limits-scope",
+      "prompt": "Preclinical discovery-triage project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled triage equations, propose an orthogonal experimental check for each, and separate algebraic preclinical candidate screening from regulatory licensing, in-vivo exposure extrapolation, or commercial claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "drug-discovery-translation-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled assay idealizations (e.g., rapid-equilibrium Cheng-Prusoff, sink permeability without mass-balance verification, first-order hepatocyte depletion without K_m saturation).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed orthogonal non-clinical checks (e.g., active-site enzyme titration, bidirectional mass-balance recovery closure, multi-concentration depletion linearity).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic preclinical screening from regulatory approval, clinical efficacy projection, in-vivo regimens, and commercial deployment claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

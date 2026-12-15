@@ -558,6 +558,59 @@ def validate_curriculum_map(
                     path,
                     "The JHU map must explicitly disclaim equivalency and transfer credit.",
                 )
+
+    degree_tracks = document.get("degree_tracks")
+    if degree_tracks:
+        unique_ids(degree_tracks, "degree track", path, report)
+        for track in degree_tracks:
+            track_id = track["id"]
+            foundation = track["foundation_course_ids"]
+            core = track["core_course_ids"]
+            advanced = track["advanced_or_queued_course_ids"]
+            check_refs(foundation, all_ids, "degree track foundation node", track_id, report)
+            check_refs(core, all_ids, "degree track core node", track_id, report)
+            check_refs(advanced, all_ids, "degree track advanced node", track_id, report)
+            combined_stages = foundation + core + advanced
+            repeated_courses = [
+                course_id for course_id, count in Counter(combined_stages).items() if count > 1
+            ]
+            if repeated_courses:
+                report.error(
+                    "duplicate-track-course",
+                    path,
+                    f"Degree track {track_id} repeats course ID(s) across foundation, core, and advanced stages: {', '.join(sorted(repeated_courses))}.",
+                )
+            disclaimer = track["non_credential_disclaimer"].casefold()
+            if not any(
+                term in disclaimer
+                for term in ("certificate", "credit", "accreditation", "degree")
+            ) or not any(
+                neg in disclaimer
+                for neg in ("no ", "not ", "neither ", "never ", "without ")
+            ):
+                report.error(
+                    "degree-track-disclaimer",
+                    path,
+                    f"Degree track {track_id} non_credential_disclaimer must explicitly disclaim degrees, certificates, credit, or accreditation.",
+                )
+            projects = track["hands_on_projects"]
+            unique_ids(projects, f"degree track {track_id} project", path, report)
+            for project in projects:
+                project_ref = f"{track_id}/{project['id']}"
+                check_refs(
+                    project["course_ids"],
+                    all_ids,
+                    "degree track project node",
+                    project_ref,
+                    report,
+                )
+                check_refs(
+                    project.get("source_ids", []),
+                    source_ids,
+                    "degree track project source",
+                    project_ref,
+                    report,
+                )
     return catalog_ids
 
 

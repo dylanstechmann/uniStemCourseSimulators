@@ -5,21 +5,21 @@ import { readFileSync } from "node:fs";
 const fixtures = [
   {
     id: "materials-science",
-    lessonCount: 8,
+    lessonCount: 14,
     learnerResourceCount: 2,
     search: "Materials Science",
     pathway: "Science and Mathematics Foundation",
   },
   {
     id: "chemical-engineering-foundations",
-    lessonCount: 8,
+    lessonCount: 14,
     learnerResourceCount: 2,
     search: "Chemical Engineering Foundations",
     pathway: "Chemical Process Engineering",
   },
   {
     id: "materials-engineering-fabrication",
-    lessonCount: 9,
+    lessonCount: 14,
     learnerResourceCount: 3,
     search: "Materials Engineering for Fabrication",
     pathway: "Mechanical Engineering and Robotics",

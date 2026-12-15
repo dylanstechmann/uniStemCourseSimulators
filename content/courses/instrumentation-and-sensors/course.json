@@ -1,0 +1,1703 @@
+{
+  "schema_version": "1.0",
+  "id": "instrumentation-and-sensors",
+  "title": "Instrumentation and Sensors",
+  "description": "Quantitative first-principles instrumentation engineering linking static calibration curves and GUM Type A/B uncertainty propagation, first- and second-order sensor dynamics, resistive Wheatstone bridges, RTDs/thermistors/thermocouples, capacitive/LVDT/Hall/piezoelectric transducers, photodiode transimpedance amplifiers, Nernst/amperometric electrochemical probes, three-op-amp instrumentation amplifiers and CMRR, thermal/shot/1-f noise budgets, synchronous lock-in modulation and anti-aliasing filters, ADC ENOB and aperture jitter, weighted least-squares calibration, and sensor-DAQ identifiability across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Biomedical engineering",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Instrumentation and Sensors course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV multi-channel trace virtual lab, 1 optional sensor-DAQ audit project guide with rehearsal and candidate CSVs, and 6 zero-point Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "circuits-1"
+    ],
+    "recommended_course_ids": [
+      "analog-electronics",
+      "statistics"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "DC resistive circuits, Kirchhoff laws, Thevenin equivalents, and introductory RC transients",
+      "Introductory op-amp feedback concepts and descriptive statistics (mean, sample variance)"
+    ],
+    "statement": "Recommended sequence: Electrical Circuits I; Analog Electronics (recommended); Probability and Statistics (recommended). These project-planned dependencies do not establish any university admission, medical-device licensing, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "instrumentation-and-sensors-outcome-1",
+      "description": "Quantify static sensor transfer functions, calibration nonlinearity, GUM Type A/B combined standard uncertainty, and first- and second-order dynamic sensor response margins.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "instrumentation-and-sensors-outcome-2",
+      "description": "Formulate and evaluate physical transducer models across resistive Wheatstone bridges, thermal sensors (RTDs, thermistors, thermocouples), capacitive/LVDT/piezoelectric sensors, optical photodiodes, and Nernst/amperometric probes.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "instrumentation-and-sensors-outcome-3",
+      "description": "Design and analyze analog front-end conditioning circuits—including three-op-amp instrumentation amplifiers, CMRR/bias return paths, thermal/shot/1-f noise budgets, synchronous lock-in modulation, anti-aliasing filters, and ADC ENOB/jitter limits.",
+      "bloom": "apply"
+    },
+    {
+      "id": "instrumentation-and-sensors-outcome-4",
+      "description": "Reconcile multi-channel synthetic bridge, RTD, noise-floor, and ADC trace records while preserving blank unrecorded channels and correlated parameter sweeps.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "instrumentation-and-sensors-outcome-5",
+      "description": "Compute heteroscedastic weighted least-squares (WLS) sensor calibrations, chi-square goodness-of-fit diagnostics, and coupled transducer-to-ADC chain trade-offs across synthetic design constraints.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "instrumentation-and-sensors-outcome-6",
+      "description": "Synthesize end-to-end sensor-DAQ architectures and distinguish mathematical model identifiability from clinical diagnosis, medical-device regulatory approval, commercialization, or human dosing claims.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "instrumentation-and-sensors-1-objective-1",
+      "description": "Calculate static sensitivity, full-scale span, and percent endpoint nonlinearity from calibration data.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-1"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-1-objective-2",
+      "description": "Evaluate Type A (s/sqrt(n)) and Type B (a/sqrt(3) rectangular) standard uncertainties and expanded k=2 bounds.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-1"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-1-objective-3",
+      "description": "Propagate uncorrelated and power-law input uncertainties through nonlinear measurement equations using partial derivatives.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-1"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-2-objective-1",
+      "description": "Compute lumped thermal or fluid time constants tau = rho*c_p*V/(h*A) under low Biot number assumptions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-1"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-2-objective-2",
+      "description": "Determine step settling times, 10%-90% rise times (tau*ln(9)), and steady-state ramp lag error u_dot*tau.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-1"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-2-objective-3",
+      "description": "Evaluate sinusoidal attenuation |H|/K and flat-passband frequency limits relative to the -3 dB corner.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-1"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-3-objective-1",
+      "description": "Calculate undamped natural frequency f_n, damping ratio zeta, and damped oscillation frequency from m, k, and c.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-1"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-3-objective-2",
+      "description": "Evaluate underdamped step overshoot, peak time t_p, and steady-state resonant magnification M_r.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-1"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-3-objective-3",
+      "description": "Analyze the gain-bandwidth trade-off K = 1/omega_n^2 and optimal damping (zeta = 0.707 vs. 0.65) for pulse fidelity.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-1"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-4-objective-1",
+      "description": "Compute exact nonlinear quarter-bridge, linear half-bridge, and full-bridge differential outputs from gauge factor and strain.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-2"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-4-objective-2",
+      "description": "Quantify Joule dissipation and self-heating temperature rise Delta_T = (V_ex/2)^2 / (R_g * G_th).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-2"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-4-objective-3",
+      "description": "Compare 2-wire vs. 3-wire lead-resistance compensation and push-pull thermal drift cancellation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-2"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-5-objective-1",
+      "description": "Calculate NTC thermistor resistance and fractional sensitivity -beta/T^2 from the exponential Beta model.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-2"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-5-objective-2",
+      "description": "Invert quadratic Callendar-Van Dusen Pt100/Pt1000 RTD resistance equations and quantify 2-wire vs. 4-wire Kelvin errors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-2"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-5-objective-3",
+      "description": "Apply the Seebeck Law of Intermediate Metals and cold-junction compensation (CJC) to recover absolute temperature.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-2"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-6-objective-1",
+      "description": "Compute midband charge-amplifier output |V_out| = d_33*F/C_f and low-frequency bleed pole f_L = 1/(2*pi*R_f*C_f).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-2"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-6-objective-2",
+      "description": "Evaluate ratiometric differential capacitive bridge output V_d*(x/d_0) and contrast with single-plate nonlinearity.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-2"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-6-objective-3",
+      "description": "Analyze cable-capacitance immunity in charge amplifiers, LVDT phase reversal across null, and Hall-effect scaling.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-2"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-7-objective-1",
+      "description": "Compute photodiode spectral responsivity R = eta*q*lambda/(h*c), photocurrent, and TIA output voltage.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-2"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-7-objective-2",
+      "description": "Calculate total input-referred shot and feedback-resistor thermal noise RMS currents over bandwidth B.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-2"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-7-objective-3",
+      "description": "Size stabilizing feedback capacitance C_f from C_in and f_GBW and compare photovoltaic vs. photoconductive modes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-2"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-8-objective-1",
+      "description": "Calculate temperature-dependent Nernst slopes S(T) = ln(10)*R*T/(z*F) and potentiometric electrode potentials.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-2"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-8-objective-2",
+      "description": "Quantify input-bias and finite-R_in electrometer loading errors across high-impedance glass ISE membranes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-2"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-8-objective-3",
+      "description": "Evaluate steady Clark diffusion-limited currents I_lim and transient membrane response times L_m^2/(pi^2*D_m).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-2"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-9-objective-1",
+      "description": "Compute 3-op-amp INA differential gain G and total output including finite-CMRR feedthrough.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-3"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-9-objective-2",
+      "description": "Evaluate effective CMRR degradation from source resistance imbalance and magnetically induced ground-loop voltages.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-3"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-9-objective-3",
+      "description": "Diagnose Stage-1 diamond-plot internal rail saturation, missing DC bias return paths, and twisted-pair cancellation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-3"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-10-objective-1",
+      "description": "Compute quadrature input-referred RMS noise from resistor thermal, amplifier voltage/current noise, and 1-pole ENBW.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-3"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-10-objective-2",
+      "description": "Integrate broadband white plus 1/f flicker noise spectra over [f_L, f_H] using logarithmic corner integration.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-3"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-10-objective-3",
+      "description": "Determine optimum noise-matching resistance R_opt = e_n/i_n, Noise Figure, and minimum detectable SNR floors.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-3"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-11-objective-1",
+      "description": "Calculate synchronous lock-in demodulated DC output V_dc = 0.5*A_sig*cos(delta_phi) and output ENBW = 1/(4*tau).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-3"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-11-objective-2",
+      "description": "Determine folded alias frequencies |f_in - k*f_s| and required sampling rates f_s for Nth-order Butterworth attenuation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-3"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-11-objective-3",
+      "description": "Explain why post-sampling digital filters cannot remove aliased tones and how modulation escapes 1/f flicker noise.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-3"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-12-objective-1",
+      "description": "Calculate ADC quantization step LSB, RMS quantization noise LSB/sqrt(12), and ENOB from SINAD.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-3"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-12-objective-2",
+      "description": "Evaluate aperture-jitter SNR ceilings -20*log10(2*pi*f_in*t_j) and 0.5-LSB multiplexed RC settling times.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-3"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-12-objective-3",
+      "description": "Analyze oversampling decimation gain (+10*log10(OSR) dB) and ratiometric reference drift cancellation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-3"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-13-objective-1",
+      "description": "Recompute amplified Wheatstone bridge and 4-wire RTD terminal voltages across synthetic trace records IS01-IS06.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-4"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-13-objective-2",
+      "description": "Verify output-referred 1-pole ENBW RMS noise predictions against logged values, diagnosing IS04 excess-noise mismatch.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-4"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-13-objective-3",
+      "description": "Compare ADC LSB step sizes against analog noise floors while preserving blank IS05 fields and correlated sweep provenance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-4"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-14-objective-1",
+      "description": "Compute coupled output-referred RMS noise, combined quantization-plus-thermal SNR, and full-scale headroom.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-5"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-14-objective-2",
+      "description": "Evaluate multi-constraint margins across headroom, CMRR residual, noise floor, alias rejection, and self-heating.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-5"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-14-objective-3",
+      "description": "Identify decoupled levers (f_s, f_c for aliasing) versus coupled trade-offs (V_ex self-heating vs. SNR; G_INA clipping vs. LSB).",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-5"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-project-guide-objective-1",
+      "description": "Compute headroom, CMRR residual, combined analog-plus-ADC noise, alias attenuation, and self-heating across rehearsal and project candidates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-6"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-project-guide-objective-2",
+      "description": "Screen candidates P_S1..P_S4 against all five synthetic thresholds to isolate passing versus failing designs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-6"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-project-guide-objective-3",
+      "description": "Separate simplified algebraic DAQ screening from FDA/EMA medical-device clearance, clinical diagnosis, or human dosing claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-6"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-15-objective-1",
+      "description": "Compute WLS slope, intercept, parameter standard errors, and covariance from heteroscedastic weights w_i = 1/sigma_i^2.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-5"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-15-objective-2",
+      "description": "Evaluate chi-square and reduced chi_nu^2 goodness-of-fit diagnostics and total end-to-end quadrature uncertainty.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-5"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-15-objective-3",
+      "description": "Check dimensional consistency of weighted sums and explain prediction-variance minimization at the weighted centroid.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-5"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-16-objective-1",
+      "description": "Diagnose non-uniqueness in single-operating-point self-heating, source-imbalance CMRR, and filter-vs-sensor roll-off.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-6"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-16-objective-2",
+      "description": "Design orthogonal excitation-stepping, lead-imbalance, and frequency/phase probes that break parameter degeneracies.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-6"
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-16-objective-3",
+      "description": "Maintain strict scope boundaries separating synthetic model identifiability from clinical diagnosis or FDA/EMA regulatory clearance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "instrumentation-and-sensors-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Metrology fundamentals, static calibration & GUM uncertainty propagation",
+        "lesson_ids": [
+          "instrumentation-and-sensors-1"
+        ],
+        "assessment_ids": [
+          "instrumentation-and-sensors-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "First-order dynamic sensor response: thermal & fluid probes",
+        "lesson_ids": [
+          "instrumentation-and-sensors-2"
+        ],
+        "assessment_ids": [
+          "instrumentation-and-sensors-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Second-order dynamic sensor response: seismic & MEMS accelerometers",
+        "lesson_ids": [
+          "instrumentation-and-sensors-3"
+        ],
+        "assessment_ids": [
+          "instrumentation-and-sensors-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Resistive transducers, strain gauges & Wheatstone bridges",
+        "lesson_ids": [
+          "instrumentation-and-sensors-4"
+        ],
+        "assessment_ids": [
+          "instrumentation-and-sensors-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Temperature sensors: RTDs, NTC thermistors & Seebeck thermocouples",
+        "lesson_ids": [
+          "instrumentation-and-sensors-5"
+        ],
+        "assessment_ids": [
+          "instrumentation-and-sensors-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Capacitive, LVDT, Hall-effect & piezoelectric transducers",
+        "lesson_ids": [
+          "instrumentation-and-sensors-6"
+        ],
+        "assessment_ids": [
+          "instrumentation-and-sensors-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Optical sensors, photodiodes & transimpedance amplifiers",
+        "lesson_ids": [
+          "instrumentation-and-sensors-7"
+        ],
+        "assessment_ids": [
+          "instrumentation-and-sensors-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Electrochemical transducers: Nernst & amperometric probes",
+        "lesson_ids": [
+          "instrumentation-and-sensors-8"
+        ],
+        "assessment_ids": [
+          "instrumentation-and-sensors-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Instrumentation amplifiers, CMRR, bias return & ground loops",
+        "lesson_ids": [
+          "instrumentation-and-sensors-9"
+        ],
+        "assessment_ids": [
+          "instrumentation-and-sensors-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Sensor noise budgets: thermal, shot, 1/f flicker & SNR floors",
+        "lesson_ids": [
+          "instrumentation-and-sensors-10"
+        ],
+        "assessment_ids": [
+          "instrumentation-and-sensors-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Synchronous lock-in detection, anti-aliasing filters & Nyquist margins",
+        "lesson_ids": [
+          "instrumentation-and-sensors-11"
+        ],
+        "assessment_ids": [
+          "instrumentation-and-sensors-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "ADC quantization, ENOB, jitter & virtual trace lab",
+        "lesson_ids": [
+          "instrumentation-and-sensors-12",
+          "instrumentation-and-sensors-13"
+        ],
+        "assessment_ids": [
+          "instrumentation-and-sensors-12-practice",
+          "instrumentation-and-sensors-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Coupled sensor-chain trade-offs & optional sensor-DAQ project guide",
+        "lesson_ids": [
+          "instrumentation-and-sensors-14",
+          "instrumentation-and-sensors-project-guide"
+        ],
+        "assessment_ids": [
+          "instrumentation-and-sensors-14-practice",
+          "instrumentation-and-sensors-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative WLS calibration synthesis & sensor identifiability case analysis",
+        "lesson_ids": [
+          "instrumentation-and-sensors-15",
+          "instrumentation-and-sensors-16"
+        ],
+        "assessment_ids": [
+          "instrumentation-and-sensors-15-practice",
+          "instrumentation-and-sensors-16-practice",
+          "instrumentation-and-sensors-integrative-project",
+          "instrumentation-and-sensors-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, virtual lab, and optional project durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "instrumentation-and-sensors-module-1",
+      "title": "Metrology Fundamentals, Static Calibration Curves, and GUM Uncertainty Propagation",
+      "source_ids": [
+        "instrumentation-and-sensors-ref-nist-tn1297-uncertainty",
+        "instrumentation-and-sensors-ref-nist-handbook-mpc"
+      ],
+      "lessons": [
+        {
+          "id": "instrumentation-and-sensors-1",
+          "title": "Metrology Fundamentals, Static Calibration Curves, and GUM Uncertainty Propagation",
+          "reading": "modules/01-metrology-static-calibration-gum-uncertainty.md",
+          "worked_example": "For a resistive load at V = 8.00 V (u=0.040 V) and R = 16.0 ohm (u=0.24 ohm), nominal power P = 4.00 W carries GUM combined standard uncertainty u_c(P) = 4.00*sqrt(0.010^2 + 0.015^2) = 0.0721 W and expanded uncertainty U = 0.144 W (k=2).",
+          "objectives": [
+            "instrumentation-and-sensors-1-objective-1",
+            "instrumentation-and-sensors-1-objective-2",
+            "instrumentation-and-sensors-1-objective-3"
+          ],
+          "question_ids": [
+            "instrumentation-and-sensors-1:gum-power-uncertainty",
+            "instrumentation-and-sensors-1:expanded-type-ab",
+            "instrumentation-and-sensors-1:calibration-table",
+            "instrumentation-and-sensors-1:gum-principles-select",
+            "instrumentation-and-sensors-1:accuracy-precision-distinction",
+            "instrumentation-and-sensors-1:correlated-sum-uncertainty"
+          ],
+          "card_ids": [
+            "instrumentation-and-sensors-1-card-1",
+            "instrumentation-and-sensors-1-card-2",
+            "instrumentation-and-sensors-1-card-3",
+            "instrumentation-and-sensors-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-module-2",
+      "title": "First-Order Dynamic Sensor Response: Thermal and Fluid Probes",
+      "source_ids": [
+        "instrumentation-and-sensors-ref-mit-ocw-20-309-fall-2006-syllabus",
+        "instrumentation-and-sensors-ref-mit-ocw-6-071j-spring-2006-notes"
+      ],
+      "lessons": [
+        {
+          "id": "instrumentation-and-sensors-2",
+          "title": "First-Order Dynamic Sensor Response: Thermal and Fluid Probes",
+          "reading": "modules/02-first-order-sensor-dynamics.md",
+          "worked_example": "A stainless probe (V = 2.50×10⁻⁸ m^3, A = 4.00×10⁻⁵ m^2, rho = 7900 kg/m^3, c_p = 500 J/(kg*K), h = 250 W/(m^2*K)) yields tau = 9.875 s, 98% settling in 38.63 s, corner f_-3dB = 0.01612 Hz, and 0.8498 amplitude ratio at 0.010 Hz.",
+          "objectives": [
+            "instrumentation-and-sensors-2-objective-1",
+            "instrumentation-and-sensors-2-objective-2",
+            "instrumentation-and-sensors-2-objective-3"
+          ],
+          "question_ids": [
+            "instrumentation-and-sensors-2:thermal-probe-settling",
+            "instrumentation-and-sensors-2:sinusoidal-attenuation",
+            "instrumentation-and-sensors-2:step-ramp-table",
+            "instrumentation-and-sensors-2:first-order-select",
+            "instrumentation-and-sensors-2:fluid-convection-change",
+            "instrumentation-and-sensors-2:flat-bandwidth-limit"
+          ],
+          "card_ids": [
+            "instrumentation-and-sensors-2-card-1",
+            "instrumentation-and-sensors-2-card-2",
+            "instrumentation-and-sensors-2-card-3",
+            "instrumentation-and-sensors-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-module-3",
+      "title": "Second-Order Dynamic Sensor Response: Seismic and MEMS Accelerometers",
+      "source_ids": [
+        "instrumentation-and-sensors-ref-mit-ocw-20-309-fall-2006-readings",
+        "instrumentation-and-sensors-ref-mit-ocw-6-071j-spring-2006-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "instrumentation-and-sensors-3",
+          "title": "Second-Order Dynamic Sensor Response: Seismic and MEMS Accelerometers",
+          "reading": "modules/03-second-order-sensor-dynamics.md",
+          "worked_example": "A MEMS accelerometer (m = 4.00×10⁻⁸ kg, k = 1.579 N/m, c = 1.508×10⁻⁴ N*s/m) exhibits f_n = 1000 Hz, damping zeta = 0.300, step peak time t_p = 0.5242 ms (37.23% overshoot), and resonant peak M_r = 1.747 at 905.5 Hz.",
+          "objectives": [
+            "instrumentation-and-sensors-3-objective-1",
+            "instrumentation-and-sensors-3-objective-2",
+            "instrumentation-and-sensors-3-objective-3"
+          ],
+          "question_ids": [
+            "instrumentation-and-sensors-3:mems-natural-freq",
+            "instrumentation-and-sensors-3:step-peak-time",
+            "instrumentation-and-sensors-3:resonance-table",
+            "instrumentation-and-sensors-3:second-order-select",
+            "instrumentation-and-sensors-3:sensitivity-bandwidth-trade",
+            "instrumentation-and-sensors-3:phase-linearity-damping"
+          ],
+          "card_ids": [
+            "instrumentation-and-sensors-3-card-1",
+            "instrumentation-and-sensors-3-card-2",
+            "instrumentation-and-sensors-3-card-3",
+            "instrumentation-and-sensors-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-module-4",
+      "title": "Resistive Transducers, Strain Gauges, and Wheatstone Bridges",
+      "source_ids": [
+        "instrumentation-and-sensors-ref-mit-ocw-6-071j-spring-2006-notes",
+        "instrumentation-and-sensors-ref-mit-ocw-6-071j-spring-2006-labs"
+      ],
+      "lessons": [
+        {
+          "id": "instrumentation-and-sensors-4",
+          "title": "Resistive Transducers, Strain Gauges, and Wheatstone Bridges",
+          "reading": "modules/04-resistive-strain-wheatstone-bridges.md",
+          "worked_example": "A 350 ohm foil gauge (G_F = 2.00) at 2500 microstrain under V_ex = 6.00 V produces exact quarter-bridge output 7.4813 mV (vs. 30.00 mV full-bridge) and self-heating rise Delta_T = 0.6429 K at G_th = 0.040 W/K.",
+          "objectives": [
+            "instrumentation-and-sensors-4-objective-1",
+            "instrumentation-and-sensors-4-objective-2",
+            "instrumentation-and-sensors-4-objective-3"
+          ],
+          "question_ids": [
+            "instrumentation-and-sensors-4:quarter-bridge-exact",
+            "instrumentation-and-sensors-4:bridge-self-heating",
+            "instrumentation-and-sensors-4:bridge-comparison-table",
+            "instrumentation-and-sensors-4:bridge-compensation-select",
+            "instrumentation-and-sensors-4:excitation-tradeoff",
+            "instrumentation-and-sensors-4:two-wire-lead-error"
+          ],
+          "card_ids": [
+            "instrumentation-and-sensors-4-card-1",
+            "instrumentation-and-sensors-4-card-2",
+            "instrumentation-and-sensors-4-card-3",
+            "instrumentation-and-sensors-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-module-5",
+      "title": "Temperature Sensors: RTDs, NTC Thermistors, and Seebeck Thermocouples",
+      "source_ids": [
+        "instrumentation-and-sensors-ref-mit-ocw-6-071j-spring-2006-notes",
+        "instrumentation-and-sensors-ref-nist-handbook-mpc"
+      ],
+      "lessons": [
+        {
+          "id": "instrumentation-and-sensors-5",
+          "title": "Temperature Sensors: RTDs, NTC Thermistors, and Seebeck Thermocouples",
+          "reading": "modules/05-temperature-sensors-rtd-thermistor-thermocouple.md",
+          "worked_example": "An NTC thermistor (R_0 = 5000 ohm at 298.15 K, beta = 3800 K) drops to 1310.7 ohm at 333.15 K (-3.424%/K local slope), while two 1.50 ohm 2-wire leads on a Pt100 RTD induce a +7.79 K offset eliminated by 4-wire Kelvin sensing.",
+          "objectives": [
+            "instrumentation-and-sensors-5-objective-1",
+            "instrumentation-and-sensors-5-objective-2",
+            "instrumentation-and-sensors-5-objective-3"
+          ],
+          "question_ids": [
+            "instrumentation-and-sensors-5:ntc-beta-resistance",
+            "instrumentation-and-sensors-5:rtd-cvd-temp",
+            "instrumentation-and-sensors-5:thermocouple-cjc-table",
+            "instrumentation-and-sensors-5:temp-sensor-select",
+            "instrumentation-and-sensors-5:two-wire-pt100-error",
+            "instrumentation-and-sensors-5:intermediate-metals-law"
+          ],
+          "card_ids": [
+            "instrumentation-and-sensors-5-card-1",
+            "instrumentation-and-sensors-5-card-2",
+            "instrumentation-and-sensors-5-card-3",
+            "instrumentation-and-sensors-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-module-6",
+      "title": "Capacitive, Inductive (LVDT), Hall-Effect, and Piezoelectric Transducers",
+      "source_ids": [
+        "instrumentation-and-sensors-ref-mit-ocw-6-071j-spring-2006-syllabus",
+        "instrumentation-and-sensors-ref-libretexts-opamps"
+      ],
+      "lessons": [
+        {
+          "id": "instrumentation-and-sensors-6",
+          "title": "Capacitive, Inductive (LVDT), Hall-Effect, and Piezoelectric Transducers",
+          "reading": "modules/06-capacitive-lvdt-hall-piezo-transducers.md",
+          "worked_example": "A piezoelectric force sensor (d_33 = 22.0 pC/N, C_s = 120 pF) driving a charge amplifier (C_f = 1.00 nF, R_f = 500 Mohm) produces |V_out| = 0.550 V under 25.0 N at 100 Hz with low-frequency pole f_L = 0.3183 Hz independent of cable capacitance.",
+          "objectives": [
+            "instrumentation-and-sensors-6-objective-1",
+            "instrumentation-and-sensors-6-objective-2",
+            "instrumentation-and-sensors-6-objective-3"
+          ],
+          "question_ids": [
+            "instrumentation-and-sensors-6:charge-amp-output",
+            "instrumentation-and-sensors-6:charge-amp-pole",
+            "instrumentation-and-sensors-6:diff-cap-table",
+            "instrumentation-and-sensors-6:transducer-physics-select",
+            "instrumentation-and-sensors-6:cable-capacitance-compare",
+            "instrumentation-and-sensors-6:piezo-dc-limitation"
+          ],
+          "card_ids": [
+            "instrumentation-and-sensors-6-card-1",
+            "instrumentation-and-sensors-6-card-2",
+            "instrumentation-and-sensors-6-card-3",
+            "instrumentation-and-sensors-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-module-7",
+      "title": "Optical Sensors, Photodiodes, and Transimpedance Amplifiers",
+      "source_ids": [
+        "instrumentation-and-sensors-ref-mit-ocw-20-309-fall-2006",
+        "instrumentation-and-sensors-ref-mit-ocw-20-309-fall-2006-readings",
+        "instrumentation-and-sensors-ref-libretexts-harvey"
+      ],
+      "lessons": [
+        {
+          "id": "instrumentation-and-sensors-7",
+          "title": "Optical Sensors, Photodiodes, and Transimpedance Amplifiers",
+          "reading": "modules/07-optical-sensors-photodiodes-tia.md",
+          "worked_example": "At 650 nm (eta = 0.78), responsivity R = 0.4090 A/W converts 12.0 uW into I_ph = 4.908 uA and |V_out| = 2.454 V across R_f = 500 kohm, stabilized by C_f,min = 1.128 pF (f_-3dB = 282.1 kHz) with 126.7 pA shot-limited RMS noise over 10 kHz.",
+          "objectives": [
+            "instrumentation-and-sensors-7-objective-1",
+            "instrumentation-and-sensors-7-objective-2",
+            "instrumentation-and-sensors-7-objective-3"
+          ],
+          "question_ids": [
+            "instrumentation-and-sensors-7:photodiode-tia-output",
+            "instrumentation-and-sensors-7:tia-shot-thermal-noise",
+            "instrumentation-and-sensors-7:tia-compensation-table",
+            "instrumentation-and-sensors-7:photodiode-select",
+            "instrumentation-and-sensors-7:tia-rf-snr-scaling",
+            "instrumentation-and-sensors-7:reverse-bias-capacitance"
+          ],
+          "card_ids": [
+            "instrumentation-and-sensors-7-card-1",
+            "instrumentation-and-sensors-7-card-2",
+            "instrumentation-and-sensors-7-card-3",
+            "instrumentation-and-sensors-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-module-8",
+      "title": "Electrochemical Transducers: Nernst Potentiometry and Amperometric Probes",
+      "source_ids": [
+        "instrumentation-and-sensors-ref-mit-ocw-20-309-fall-2006-syllabus",
+        "instrumentation-and-sensors-ref-libretexts-harvey"
+      ],
+      "lessons": [
+        {
+          "id": "instrumentation-and-sensors-8",
+          "title": "Electrochemical Transducers: Nernst Potentiometry and Amperometric Probes",
+          "reading": "modules/08-electrochemical-nernst-amperometric-sensors.md",
+          "worked_example": "At 308.15 K, a glass pH probe (isopotential pH 7.00) yields Nernst slope 61.14 mV/pH and +183.4 mV at pH 4.00, while a Clark oxygen membrane (A = 1.00×10⁻⁶ m^2, L_m = 20 um, D_m = 1.80×10⁻⁹ m^2/s) produces 7.64 uA with 22.5 ms diffusion lag.",
+          "objectives": [
+            "instrumentation-and-sensors-8-objective-1",
+            "instrumentation-and-sensors-8-objective-2",
+            "instrumentation-and-sensors-8-objective-3"
+          ],
+          "question_ids": [
+            "instrumentation-and-sensors-8:nernst-ph-potential",
+            "instrumentation-and-sensors-8:ise-electrometer-loading",
+            "instrumentation-and-sensors-8:clark-probe-table",
+            "instrumentation-and-sensors-8:electrochemical-select",
+            "instrumentation-and-sensors-8:clark-thickness-scaling",
+            "instrumentation-and-sensors-8:nernst-relative-error"
+          ],
+          "card_ids": [
+            "instrumentation-and-sensors-8-card-1",
+            "instrumentation-and-sensors-8-card-2",
+            "instrumentation-and-sensors-8-card-3",
+            "instrumentation-and-sensors-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-module-9",
+      "title": "Instrumentation Amplifiers, CMRR, Bias Return Paths, and Ground Loops",
+      "source_ids": [
+        "instrumentation-and-sensors-ref-mit-ocw-6-101-spring-2007-syllabus",
+        "instrumentation-and-sensors-ref-libretexts-opamps"
+      ],
+      "lessons": [
+        {
+          "id": "instrumentation-and-sensors-9",
+          "title": "Instrumentation Amplifiers, CMRR, Bias Return Paths, and Ground Loops",
+          "reading": "modules/09-instrumentation-amplifiers-cmrr-ground-loops.md",
+          "worked_example": "A 3-op-amp INA (R_1 = 19.5 kohm, R_G = 1.00 kohm, CMRR_INA = 100 dB, R_cm = 50 Mohm) has G = 40.0; a 1.00 kohm source mismatch degrades CMRR_eff to 90.46 dB (3.00 mV error at V_cm = 2.50 V), while a 20 cm^2 loop in 5 uT at 60 Hz induces 3.77 uV.",
+          "objectives": [
+            "instrumentation-and-sensors-9-objective-1",
+            "instrumentation-and-sensors-9-objective-2",
+            "instrumentation-and-sensors-9-objective-3"
+          ],
+          "question_ids": [
+            "instrumentation-and-sensors-9:ina-total-output",
+            "instrumentation-and-sensors-9:magnetic-loop-pickup",
+            "instrumentation-and-sensors-9:ina-imbalance-table",
+            "instrumentation-and-sensors-9:front-end-hygiene-select",
+            "instrumentation-and-sensors-9:missing-bias-return",
+            "instrumentation-and-sensors-9:twisted-pair-physics"
+          ],
+          "card_ids": [
+            "instrumentation-and-sensors-9-card-1",
+            "instrumentation-and-sensors-9-card-2",
+            "instrumentation-and-sensors-9-card-3",
+            "instrumentation-and-sensors-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-module-10",
+      "title": "Sensor Noise Budgets: Thermal, Shot, 1/f Flicker, and SNR Floors",
+      "source_ids": [
+        "instrumentation-and-sensors-ref-mit-ocw-20-309-fall-2006-labs",
+        "instrumentation-and-sensors-ref-mit-ocw-6-101-spring-2007-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "instrumentation-and-sensors-10",
+          "title": "Sensor Noise Budgets: Thermal, Shot, 1/f Flicker, and SNR Floors",
+          "reading": "modules/10-sensor-noise-budgets-snr.md",
+          "worked_example": "A 20.0 kohm source at 300 K driving an op-amp (e_n = 10.0 nV/rtHz, i_n = 0.50 pA/rtHz, R_opt = 20.0 kohm) yields total density 23.05 nV/rtHz (NF = 2.05 dB) and 0.9136 uV RMS noise across a 1.00 kHz 1-pole filter (ENBW = 1570.8 Hz).",
+          "objectives": [
+            "instrumentation-and-sensors-10-objective-1",
+            "instrumentation-and-sensors-10-objective-2",
+            "instrumentation-and-sensors-10-objective-3"
+          ],
+          "question_ids": [
+            "instrumentation-and-sensors-10:total-enbw-noise",
+            "instrumentation-and-sensors-10:flicker-integrated-noise",
+            "instrumentation-and-sensors-10:amp-noise-matching-table",
+            "instrumentation-and-sensors-10:noise-budget-select",
+            "instrumentation-and-sensors-10:noise-figure-3db",
+            "instrumentation-and-sensors-10:snr-minimum-signal"
+          ],
+          "card_ids": [
+            "instrumentation-and-sensors-10-card-1",
+            "instrumentation-and-sensors-10-card-2",
+            "instrumentation-and-sensors-10-card-3",
+            "instrumentation-and-sensors-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-module-11",
+      "title": "Synchronous Lock-In Detection, Anti-Aliasing Filters, and Nyquist Margins",
+      "source_ids": [
+        "instrumentation-and-sensors-ref-mit-ocw-20-309-fall-2006-labs",
+        "instrumentation-and-sensors-ref-mit-ocw-6-071j-spring-2006-notes"
+      ],
+      "lessons": [
+        {
+          "id": "instrumentation-and-sensors-11",
+          "title": "Synchronous Lock-In Detection, Anti-Aliasing Filters, and Nyquist Margins",
+          "reading": "modules/11-lock-in-detection-anti-aliasing.md",
+          "worked_example": "A cosine lock-in receiving A_sig = 8.00 mV at 30 deg phase offset outputs V_dc = 3.464 mV with 1.00 Hz ENBW (tau = 0.250 s); separately, achieving 60 dB attenuation at f_s - 100 Hz with a 3rd-order Butterworth filter at f_c = 120 Hz requires f_s >= 1300 Hz.",
+          "objectives": [
+            "instrumentation-and-sensors-11-objective-1",
+            "instrumentation-and-sensors-11-objective-2",
+            "instrumentation-and-sensors-11-objective-3"
+          ],
+          "question_ids": [
+            "instrumentation-and-sensors-11:lockin-cosine-dc",
+            "instrumentation-and-sensors-11:butterworth-min-fs",
+            "instrumentation-and-sensors-11:aliasing-audit-table",
+            "instrumentation-and-sensors-11:lockin-antialias-select",
+            "instrumentation-and-sensors-11:modulation-1f-escape",
+            "instrumentation-and-sensors-11:nyquist-interferer-margin"
+          ],
+          "card_ids": [
+            "instrumentation-and-sensors-11-card-1",
+            "instrumentation-and-sensors-11-card-2",
+            "instrumentation-and-sensors-11-card-3",
+            "instrumentation-and-sensors-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-module-12",
+      "title": "Analog-to-Digital Conversion: Quantization, ENOB, Aperture Jitter, and Settling",
+      "source_ids": [
+        "instrumentation-and-sensors-ref-mit-ocw-6-071j-spring-2006",
+        "instrumentation-and-sensors-ref-adi-adc-ch20"
+      ],
+      "lessons": [
+        {
+          "id": "instrumentation-and-sensors-12",
+          "title": "Analog-to-Digital Conversion: Quantization, ENOB, Aperture Jitter, and Settling",
+          "reading": "modules/12-adc-quantization-enob-aperture-jitter.md",
+          "worked_example": "A 14-bit ADC (V_FSR = 4.096 V, SINAD = 77.0 dB at 50 kHz, jitter = 200 ps, tau_mux = 50 ns) has LSB = 250.0 uV, quantization noise e_q = 72.17 uV, ENOB = 12.50 bits, jitter SNR = 84.04 dB, and 0.5-LSB settling t_acq >= 519.9 ns.",
+          "objectives": [
+            "instrumentation-and-sensors-12-objective-1",
+            "instrumentation-and-sensors-12-objective-2",
+            "instrumentation-and-sensors-12-objective-3"
+          ],
+          "question_ids": [
+            "instrumentation-and-sensors-12:adc-quantization-rms",
+            "instrumentation-and-sensors-12:mux-settling-time",
+            "instrumentation-and-sensors-12:adc-enob-jitter-table",
+            "instrumentation-and-sensors-12:adc-concepts-select",
+            "instrumentation-and-sensors-12:ratiometric-reference-drift",
+            "instrumentation-and-sensors-12:mux-crosstalk-artifact"
+          ],
+          "card_ids": [
+            "instrumentation-and-sensors-12-card-1",
+            "instrumentation-and-sensors-12-card-2",
+            "instrumentation-and-sensors-12-card-3",
+            "instrumentation-and-sensors-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-module-13",
+      "title": "Virtual Lab: Synthetic Multi-Channel Bridge, RTD, and ADC Trace Reconciliation",
+      "source_ids": [
+        "instrumentation-and-sensors-ref-mit-ocw-20-309-fall-2006-labs",
+        "instrumentation-and-sensors-ref-nist-handbook-mpc"
+      ],
+      "lessons": [
+        {
+          "id": "instrumentation-and-sensors-13",
+          "title": "Virtual Lab: Synthetic Multi-Channel Bridge, RTD, and ADC Trace Reconciliation",
+          "reading": "labs/sensor-channel-trace-lab.md",
+          "worked_example": "For trace IS01 in sensor-channel-traces.csv, amplified bridge output = 0.80000 V, 4-wire RTD terminal voltage = 0.119250 V, predicted 1-pole RMS noise = 60.065 uV, and 16-bit ADC LSB = 76.294 uV.",
+          "objectives": [
+            "instrumentation-and-sensors-13-objective-1",
+            "instrumentation-and-sensors-13-objective-2",
+            "instrumentation-and-sensors-13-objective-3"
+          ],
+          "question_ids": [
+            "instrumentation-and-sensors-13:is02-bridge-out",
+            "instrumentation-and-sensors-13:is03-rtd-voltage",
+            "instrumentation-and-sensors-13:lab-reconciliation",
+            "instrumentation-and-sensors-13:lab-provenance-select",
+            "instrumentation-and-sensors-13:is05-missing-rule",
+            "instrumentation-and-sensors-13:is01-lsb-vs-noise"
+          ],
+          "card_ids": [
+            "instrumentation-and-sensors-13-card-1",
+            "instrumentation-and-sensors-13-card-2",
+            "instrumentation-and-sensors-13-card-3",
+            "instrumentation-and-sensors-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-module-14",
+      "title": "Coupled Transducer-to-ADC Chain Trade-Offs",
+      "source_ids": [
+        "instrumentation-and-sensors-ref-mit-ocw-6-071j-spring-2006-syllabus",
+        "instrumentation-and-sensors-ref-adi-adc-ch20"
+      ],
+      "lessons": [
+        {
+          "id": "instrumentation-and-sensors-14",
+          "title": "Coupled Transducer-to-ADC Chain Trade-Offs",
+          "reading": "modules/13-coupled-sensor-chain-tradeoffs.md",
+          "worked_example": "A 300x INA channel (V_ex = 5.00 V, 1200 ustrain, R_b = 350 ohm, e_n = 10 nV/rtHz, f_c = 800 Hz, 14-bit 5 V ADC) delivers 3.600 V full-scale, 3.759 mV CM error (106 dB CMRR), 140.5 uV combined RMS noise (79.14 dB SNR), and 4.756×10⁻³ alias factor.",
+          "objectives": [
+            "instrumentation-and-sensors-14-objective-1",
+            "instrumentation-and-sensors-14-objective-2",
+            "instrumentation-and-sensors-14-objective-3"
+          ],
+          "question_ids": [
+            "instrumentation-and-sensors-14:coupled-output-noise-mv",
+            "instrumentation-and-sensors-14:coupled-chain-snr",
+            "instrumentation-and-sensors-14:coupled-constraints-table",
+            "instrumentation-and-sensors-14:chain-tradeoffs-select",
+            "instrumentation-and-sensors-14:cutoff-noise-vs-alias",
+            "instrumentation-and-sensors-14:headroom-noise-lever"
+          ],
+          "card_ids": [
+            "instrumentation-and-sensors-14-card-1",
+            "instrumentation-and-sensors-14-card-2",
+            "instrumentation-and-sensors-14-card-3",
+            "instrumentation-and-sensors-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-module-15",
+      "title": "Multi-Constraint Sensor-DAQ Front-End Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "instrumentation-and-sensors-ref-mit-ocw-20-309-fall-2006-labs",
+        "instrumentation-and-sensors-ref-adi-adc-ch20"
+      ],
+      "lessons": [
+        {
+          "id": "instrumentation-and-sensors-project-guide",
+          "title": "Multi-Constraint Sensor-DAQ Front-End Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/sensor-daq-audit-project-guide.md",
+          "worked_example": "For separate worked candidate X_DAQ, V_out,fs = 3.840 V (<= 4.50 V), V_cm,err = 2.024 mV (<= 2.50 mV), V_n,tot = 0.08641 mV (<= 0.250 mV), A_alias = 2.143×10⁻³ (<= 0.0100), and Delta_T,sh = 0.5714 K (<= 1.50 K).",
+          "objectives": [
+            "instrumentation-and-sensors-project-guide-objective-1",
+            "instrumentation-and-sensors-project-guide-objective-2",
+            "instrumentation-and-sensors-project-guide-objective-3"
+          ],
+          "question_ids": [
+            "instrumentation-and-sensors-project-guide:rehearsal-r1-vout",
+            "instrumentation-and-sensors-project-guide:rehearsal-r1-vntot",
+            "instrumentation-and-sensors-project-guide:rehearsal-full-reconcile",
+            "instrumentation-and-sensors-project-guide:rehearsal-assumptions",
+            "instrumentation-and-sensors-project-guide:rehearsal-r2-alias",
+            "instrumentation-and-sensors-project-guide:project-scope-boundary"
+          ],
+          "card_ids": [
+            "instrumentation-and-sensors-project-guide-card-1",
+            "instrumentation-and-sensors-project-guide-card-2",
+            "instrumentation-and-sensors-project-guide-card-3",
+            "instrumentation-and-sensors-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-module-16",
+      "title": "Cumulative Quantitative Synthesis: Weighted Least-Squares Calibration and Uncertainty",
+      "source_ids": [
+        "instrumentation-and-sensors-ref-nist-tn1297-uncertainty",
+        "instrumentation-and-sensors-ref-nist-handbook-pmd"
+      ],
+      "lessons": [
+        {
+          "id": "instrumentation-and-sensors-15",
+          "title": "Cumulative Quantitative Synthesis: Weighted Least-Squares Calibration and Uncertainty",
+          "reading": "modules/14-cumulative-wls-calibration-synthesis.md",
+          "worked_example": "A 3-point heteroscedastic WLS fit with w = [400, 100, 100] gives determinant Delta = 5.250×10⁶, slope m_hat = 0.50143 +/- 0.01069, intercept b_hat = 0.10476 +/- 0.04880, and chi^2 = 0.1905 (nu = 1).",
+          "objectives": [
+            "instrumentation-and-sensors-15-objective-1",
+            "instrumentation-and-sensors-15-objective-2",
+            "instrumentation-and-sensors-15-objective-3"
+          ],
+          "question_ids": [
+            "instrumentation-and-sensors-15:wls-slope",
+            "instrumentation-and-sensors-15:wls-slope-se",
+            "instrumentation-and-sensors-15:wls-diagnostics-table",
+            "instrumentation-and-sensors-15:wls-principles-select",
+            "instrumentation-and-sensors-15:chi2-dimensional-check",
+            "instrumentation-and-sensors-15:prediction-centroid-variance"
+          ],
+          "card_ids": [
+            "instrumentation-and-sensors-15-card-1",
+            "instrumentation-and-sensors-15-card-2",
+            "instrumentation-and-sensors-15-card-3",
+            "instrumentation-and-sensors-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors-module-17",
+      "title": "Case Analysis: Sensor Model Identifiability and Orthogonal Diagnostic Probes",
+      "source_ids": [
+        "instrumentation-and-sensors-ref-mit-ocw-20-309-fall-2006-readings",
+        "instrumentation-and-sensors-ref-nist-handbook-mpc"
+      ],
+      "lessons": [
+        {
+          "id": "instrumentation-and-sensors-16",
+          "title": "Case Analysis: Sensor Model Identifiability and Orthogonal Diagnostic Probes",
+          "reading": "modules/15-sensor-identifiability-case-analysis.md",
+          "worked_example": "Halving bridge excitation from 6.00 V to 3.00 V scales static mismatch linearly to half (+2.00 mV) while cubic self-heating drift drops by 1/8 (+0.50 mV); injecting Delta_R_s = 2.00 kohm separates R_cm = 20 Mohm from 200 Mohm.",
+          "objectives": [
+            "instrumentation-and-sensors-16-objective-1",
+            "instrumentation-and-sensors-16-objective-2",
+            "instrumentation-and-sensors-16-objective-3"
+          ],
+          "question_ids": [
+            "instrumentation-and-sensors-16:self-heating-cubic-probe",
+            "instrumentation-and-sensors-16:cmrr-imbalance-separation",
+            "instrumentation-and-sensors-16:model-identifiability-table",
+            "instrumentation-and-sensors-16:identifiability-select",
+            "instrumentation-and-sensors-16:thermistor-self-heating-probe",
+            "instrumentation-and-sensors-16:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "instrumentation-and-sensors-16-card-1",
+            "instrumentation-and-sensors-16-card-2",
+            "instrumentation-and-sensors-16-card-3",
+            "instrumentation-and-sensors-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "instrumentation-and-sensors-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Metrology fundamentals, static calibration & GUM uncertainty practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-1-objective-1",
+        "instrumentation-and-sensors-1-objective-2",
+        "instrumentation-and-sensors-1-objective-3",
+        "instrumentation-and-sensors-outcome-1"
+      ],
+      "question_ids": [
+        "instrumentation-and-sensors-1:gum-power-uncertainty",
+        "instrumentation-and-sensors-1:expanded-type-ab",
+        "instrumentation-and-sensors-1:calibration-table",
+        "instrumentation-and-sensors-1:gum-principles-select",
+        "instrumentation-and-sensors-1:accuracy-precision-distinction",
+        "instrumentation-and-sensors-1:correlated-sum-uncertainty"
+      ],
+      "points": 9
+    },
+    {
+      "id": "instrumentation-and-sensors-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "First-order dynamic sensor response practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "instrumentation-and-sensors-2-objective-1",
+        "instrumentation-and-sensors-2-objective-2",
+        "instrumentation-and-sensors-2-objective-3",
+        "instrumentation-and-sensors-outcome-1"
+      ],
+      "question_ids": [
+        "instrumentation-and-sensors-2:thermal-probe-settling",
+        "instrumentation-and-sensors-2:sinusoidal-attenuation",
+        "instrumentation-and-sensors-2:step-ramp-table",
+        "instrumentation-and-sensors-2:first-order-select",
+        "instrumentation-and-sensors-2:fluid-convection-change",
+        "instrumentation-and-sensors-2:flat-bandwidth-limit"
+      ],
+      "points": 9
+    },
+    {
+      "id": "instrumentation-and-sensors-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Second-order dynamic sensor response practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "instrumentation-and-sensors-3-objective-1",
+        "instrumentation-and-sensors-3-objective-2",
+        "instrumentation-and-sensors-3-objective-3",
+        "instrumentation-and-sensors-outcome-1"
+      ],
+      "question_ids": [
+        "instrumentation-and-sensors-3:mems-natural-freq",
+        "instrumentation-and-sensors-3:step-peak-time",
+        "instrumentation-and-sensors-3:resonance-table",
+        "instrumentation-and-sensors-3:second-order-select",
+        "instrumentation-and-sensors-3:sensitivity-bandwidth-trade",
+        "instrumentation-and-sensors-3:phase-linearity-damping"
+      ],
+      "points": 9
+    },
+    {
+      "id": "instrumentation-and-sensors-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Resistive transducers & Wheatstone bridges practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "instrumentation-and-sensors-4-objective-1",
+        "instrumentation-and-sensors-4-objective-2",
+        "instrumentation-and-sensors-4-objective-3",
+        "instrumentation-and-sensors-outcome-2"
+      ],
+      "question_ids": [
+        "instrumentation-and-sensors-4:quarter-bridge-exact",
+        "instrumentation-and-sensors-4:bridge-self-heating",
+        "instrumentation-and-sensors-4:bridge-comparison-table",
+        "instrumentation-and-sensors-4:bridge-compensation-select",
+        "instrumentation-and-sensors-4:excitation-tradeoff",
+        "instrumentation-and-sensors-4:two-wire-lead-error"
+      ],
+      "points": 9
+    },
+    {
+      "id": "instrumentation-and-sensors-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Temperature sensors (RTD, thermistor, thermocouple) practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "instrumentation-and-sensors-5-objective-1",
+        "instrumentation-and-sensors-5-objective-2",
+        "instrumentation-and-sensors-5-objective-3",
+        "instrumentation-and-sensors-outcome-2"
+      ],
+      "question_ids": [
+        "instrumentation-and-sensors-5:ntc-beta-resistance",
+        "instrumentation-and-sensors-5:rtd-cvd-temp",
+        "instrumentation-and-sensors-5:thermocouple-cjc-table",
+        "instrumentation-and-sensors-5:temp-sensor-select",
+        "instrumentation-and-sensors-5:two-wire-pt100-error",
+        "instrumentation-and-sensors-5:intermediate-metals-law"
+      ],
+      "points": 9
+    },
+    {
+      "id": "instrumentation-and-sensors-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Capacitive, LVDT, Hall & piezoelectric transducers practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "instrumentation-and-sensors-6-objective-1",
+        "instrumentation-and-sensors-6-objective-2",
+        "instrumentation-and-sensors-6-objective-3",
+        "instrumentation-and-sensors-outcome-2"
+      ],
+      "question_ids": [
+        "instrumentation-and-sensors-6:charge-amp-output",
+        "instrumentation-and-sensors-6:charge-amp-pole",
+        "instrumentation-and-sensors-6:diff-cap-table",
+        "instrumentation-and-sensors-6:transducer-physics-select",
+        "instrumentation-and-sensors-6:cable-capacitance-compare",
+        "instrumentation-and-sensors-6:piezo-dc-limitation"
+      ],
+      "points": 9
+    },
+    {
+      "id": "instrumentation-and-sensors-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Optical sensors, photodiodes & TIA practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "instrumentation-and-sensors-7-objective-1",
+        "instrumentation-and-sensors-7-objective-2",
+        "instrumentation-and-sensors-7-objective-3",
+        "instrumentation-and-sensors-outcome-2"
+      ],
+      "question_ids": [
+        "instrumentation-and-sensors-7:photodiode-tia-output",
+        "instrumentation-and-sensors-7:tia-shot-thermal-noise",
+        "instrumentation-and-sensors-7:tia-compensation-table",
+        "instrumentation-and-sensors-7:photodiode-select",
+        "instrumentation-and-sensors-7:tia-rf-snr-scaling",
+        "instrumentation-and-sensors-7:reverse-bias-capacitance"
+      ],
+      "points": 9
+    },
+    {
+      "id": "instrumentation-and-sensors-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Electrochemical Nernst & amperometric probes practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "instrumentation-and-sensors-8-objective-1",
+        "instrumentation-and-sensors-8-objective-2",
+        "instrumentation-and-sensors-8-objective-3",
+        "instrumentation-and-sensors-outcome-2"
+      ],
+      "question_ids": [
+        "instrumentation-and-sensors-8:nernst-ph-potential",
+        "instrumentation-and-sensors-8:ise-electrometer-loading",
+        "instrumentation-and-sensors-8:clark-probe-table",
+        "instrumentation-and-sensors-8:electrochemical-select",
+        "instrumentation-and-sensors-8:clark-thickness-scaling",
+        "instrumentation-and-sensors-8:nernst-relative-error"
+      ],
+      "points": 9
+    },
+    {
+      "id": "instrumentation-and-sensors-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Instrumentation amplifiers, CMRR & ground loops practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "instrumentation-and-sensors-9-objective-1",
+        "instrumentation-and-sensors-9-objective-2",
+        "instrumentation-and-sensors-9-objective-3",
+        "instrumentation-and-sensors-outcome-3"
+      ],
+      "question_ids": [
+        "instrumentation-and-sensors-9:ina-total-output",
+        "instrumentation-and-sensors-9:magnetic-loop-pickup",
+        "instrumentation-and-sensors-9:ina-imbalance-table",
+        "instrumentation-and-sensors-9:front-end-hygiene-select",
+        "instrumentation-and-sensors-9:missing-bias-return",
+        "instrumentation-and-sensors-9:twisted-pair-physics"
+      ],
+      "points": 9
+    },
+    {
+      "id": "instrumentation-and-sensors-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Sensor noise budgets & SNR floors practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "instrumentation-and-sensors-10-objective-1",
+        "instrumentation-and-sensors-10-objective-2",
+        "instrumentation-and-sensors-10-objective-3",
+        "instrumentation-and-sensors-outcome-3"
+      ],
+      "question_ids": [
+        "instrumentation-and-sensors-10:total-enbw-noise",
+        "instrumentation-and-sensors-10:flicker-integrated-noise",
+        "instrumentation-and-sensors-10:amp-noise-matching-table",
+        "instrumentation-and-sensors-10:noise-budget-select",
+        "instrumentation-and-sensors-10:noise-figure-3db",
+        "instrumentation-and-sensors-10:snr-minimum-signal"
+      ],
+      "points": 9
+    },
+    {
+      "id": "instrumentation-and-sensors-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Lock-in detection & anti-aliasing filters practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "instrumentation-and-sensors-11-objective-1",
+        "instrumentation-and-sensors-11-objective-2",
+        "instrumentation-and-sensors-11-objective-3",
+        "instrumentation-and-sensors-outcome-3"
+      ],
+      "question_ids": [
+        "instrumentation-and-sensors-11:lockin-cosine-dc",
+        "instrumentation-and-sensors-11:butterworth-min-fs",
+        "instrumentation-and-sensors-11:aliasing-audit-table",
+        "instrumentation-and-sensors-11:lockin-antialias-select",
+        "instrumentation-and-sensors-11:modulation-1f-escape",
+        "instrumentation-and-sensors-11:nyquist-interferer-margin"
+      ],
+      "points": 9
+    },
+    {
+      "id": "instrumentation-and-sensors-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "ADC quantization, ENOB & aperture jitter practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "instrumentation-and-sensors-12-objective-1",
+        "instrumentation-and-sensors-12-objective-2",
+        "instrumentation-and-sensors-12-objective-3",
+        "instrumentation-and-sensors-outcome-3"
+      ],
+      "question_ids": [
+        "instrumentation-and-sensors-12:adc-quantization-rms",
+        "instrumentation-and-sensors-12:mux-settling-time",
+        "instrumentation-and-sensors-12:adc-enob-jitter-table",
+        "instrumentation-and-sensors-12:adc-concepts-select",
+        "instrumentation-and-sensors-12:ratiometric-reference-drift",
+        "instrumentation-and-sensors-12:mux-crosstalk-artifact"
+      ],
+      "points": 9
+    },
+    {
+      "id": "instrumentation-and-sensors-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic multi-channel bridge, RTD, noise & ADC trace reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "instrumentation-and-sensors-13-objective-1",
+        "instrumentation-and-sensors-13-objective-2",
+        "instrumentation-and-sensors-13-objective-3",
+        "instrumentation-and-sensors-outcome-4"
+      ],
+      "question_ids": [
+        "instrumentation-and-sensors-13:is02-bridge-out",
+        "instrumentation-and-sensors-13:is03-rtd-voltage",
+        "instrumentation-and-sensors-13:lab-reconciliation",
+        "instrumentation-and-sensors-13:lab-provenance-select",
+        "instrumentation-and-sensors-13:is05-missing-rule",
+        "instrumentation-and-sensors-13:is01-lsb-vs-noise"
+      ],
+      "points": 10
+    },
+    {
+      "id": "instrumentation-and-sensors-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coupled transducer-to-ADC chain trade-offs practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "instrumentation-and-sensors-14-objective-1",
+        "instrumentation-and-sensors-14-objective-2",
+        "instrumentation-and-sensors-14-objective-3",
+        "instrumentation-and-sensors-outcome-5"
+      ],
+      "question_ids": [
+        "instrumentation-and-sensors-14:coupled-output-noise-mv",
+        "instrumentation-and-sensors-14:coupled-chain-snr",
+        "instrumentation-and-sensors-14:coupled-constraints-table",
+        "instrumentation-and-sensors-14:chain-tradeoffs-select",
+        "instrumentation-and-sensors-14:cutoff-noise-vs-alias",
+        "instrumentation-and-sensors-14:headroom-noise-lever"
+      ],
+      "points": 10
+    },
+    {
+      "id": "instrumentation-and-sensors-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Multi-constraint sensor-DAQ project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "instrumentation-and-sensors-project-guide-objective-1",
+        "instrumentation-and-sensors-project-guide-objective-2",
+        "instrumentation-and-sensors-project-guide-objective-3",
+        "instrumentation-and-sensors-outcome-6"
+      ],
+      "question_ids": [
+        "instrumentation-and-sensors-project-guide:rehearsal-r1-vout",
+        "instrumentation-and-sensors-project-guide:rehearsal-r1-vntot",
+        "instrumentation-and-sensors-project-guide:rehearsal-full-reconcile",
+        "instrumentation-and-sensors-project-guide:rehearsal-assumptions",
+        "instrumentation-and-sensors-project-guide:rehearsal-r2-alias",
+        "instrumentation-and-sensors-project-guide:project-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "instrumentation-and-sensors-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative WLS calibration & uncertainty synthesis practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "instrumentation-and-sensors-15-objective-1",
+        "instrumentation-and-sensors-15-objective-2",
+        "instrumentation-and-sensors-15-objective-3",
+        "instrumentation-and-sensors-outcome-5"
+      ],
+      "question_ids": [
+        "instrumentation-and-sensors-15:wls-slope",
+        "instrumentation-and-sensors-15:wls-slope-se",
+        "instrumentation-and-sensors-15:wls-diagnostics-table",
+        "instrumentation-and-sensors-15:wls-principles-select",
+        "instrumentation-and-sensors-15:chi2-dimensional-check",
+        "instrumentation-and-sensors-15:prediction-centroid-variance"
+      ],
+      "points": 10
+    },
+    {
+      "id": "instrumentation-and-sensors-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Sensor model identifiability case analysis practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "instrumentation-and-sensors-16-objective-1",
+        "instrumentation-and-sensors-16-objective-2",
+        "instrumentation-and-sensors-16-objective-3",
+        "instrumentation-and-sensors-outcome-6"
+      ],
+      "question_ids": [
+        "instrumentation-and-sensors-16:self-heating-cubic-probe",
+        "instrumentation-and-sensors-16:cmrr-imbalance-separation",
+        "instrumentation-and-sensors-16:model-identifiability-table",
+        "instrumentation-and-sensors-16:identifiability-select",
+        "instrumentation-and-sensors-16:thermistor-self-heating-probe",
+        "instrumentation-and-sensors-16:scope-exclusion-check"
+      ],
+      "points": 9
+    },
+    {
+      "id": "instrumentation-and-sensors-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Multi-constraint sensor-DAQ project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "instrumentation-and-sensors-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Instrumentation and sensors integrative model-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/sensor-channel-traces.csv",
+    "assignments/sensor-daq-rehearsal.csv",
+    "assessment-specs/sensor-daq-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Instrumentation and Sensors course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV virtual lab, optional sensor-DAQ audit project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All transducers, bridge resistances, amplifier noise figures, trace records, and DAQ candidates are synthetic teaching models rather than hardware measurements.",
+    "Clinical diagnosis, medical-device regulatory approval or clearance (FDA 510(k)/PMA, EMA, CE MDR), commercial manufacturing or distribution, and human or patient dosing protocols are strictly out of scope.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "Clinical diagnosis, patient monitoring cutoffs, and medical triage rules.",
+    "Medical-device regulatory approval or clearance (FDA 510(k)/PMA, EMA, CE MDR, ISO 13485 quality audits).",
+    "Commercial device manufacturing, supply-chain distribution, and human or patient dosing protocols.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}

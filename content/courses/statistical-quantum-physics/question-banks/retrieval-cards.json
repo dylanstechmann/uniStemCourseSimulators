@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "statistical-quantum-physics",
+  "cards": [
+    {
+      "id": "statistical-quantum-physics-1-card-1",
+      "lesson_id": "statistical-quantum-physics-1",
+      "front": "Boltzmann entropy & multiplicity",
+      "back": "S = k_B * ln(Omega), converting multiplicative independent multiplicities Omega_AB = Omega_A * Omega_B into additive entropy.",
+      "objective_ids": [
+        "statistical-quantum-physics-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-1-card-2",
+      "lesson_id": "statistical-quantum-physics-1",
+      "front": "Thermodynamic temperature definition",
+      "back": "1/T = (dS / dU)_{V,N}; heat flows from lower 1/T to higher 1/T to maximize total multiplicity.",
+      "objective_ids": [
+        "statistical-quantum-physics-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-1-card-3",
+      "lesson_id": "statistical-quantum-physics-1",
+      "front": "Einstein solid multiplicity",
+      "back": "Omega(M, q) = C(q + M - 1, q) for M independent 1D harmonic modes sharing q indistinguishable quanta.",
+      "objective_ids": [
+        "statistical-quantum-physics-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-1-card-4",
+      "lesson_id": "statistical-quantum-physics-1",
+      "front": "Stirling two-term expansion",
+      "back": "ln(n!) ~ n * ln(n) - n for n >> 1, yielding fractional equilibrium fluctuation width ~ 1/sqrt(N).",
+      "objective_ids": [
+        "statistical-quantum-physics-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-2-card-1",
+      "lesson_id": "statistical-quantum-physics-2",
+      "front": "Canonical Boltzmann factor & Z",
+      "back": "P_s = exp(-beta*E_s) / Z, with Z = sum_i g_i * exp(-beta*E_i) and beta = 1/(k_B*T).",
+      "objective_ids": [
+        "statistical-quantum-physics-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-2-card-2",
+      "lesson_id": "statistical-quantum-physics-2",
+      "front": "Helmholtz free energy & internal energy",
+      "back": "F = -k_B * T * ln(Z) and U = <E> = -d(ln Z)/d(beta) = k_B * T^2 * d(ln Z)/dT.",
+      "objective_ids": [
+        "statistical-quantum-physics-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-2-card-3",
+      "lesson_id": "statistical-quantum-physics-2",
+      "front": "Canonical fluctuation-heat capacity law",
+      "back": "sigma_E^2 = <E^2> - <E>^2 = d^2(ln Z)/d(beta)^2 = k_B * T^2 * C_V >= 0.",
+      "objective_ids": [
+        "statistical-quantum-physics-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-2-card-4",
+      "lesson_id": "statistical-quantum-physics-2",
+      "front": "Two-level Schottky anomaly",
+      "back": "C_V = N*k_B*(theta/T)^2 * g*exp(-theta/T) / (1 + g*exp(-theta/T))^2 peaks near k_B*T ~ 0.417*epsilon (g=1).",
+      "objective_ids": [
+        "statistical-quantum-physics-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-3-card-1",
+      "lesson_id": "statistical-quantum-physics-3",
+      "front": "Maxwell-Boltzmann speed ordering",
+      "back": "v_mp = sqrt(2*k_B*T/m) < <v> = sqrt(8*k_B*T/(pi*m)) < v_rms = sqrt(3*k_B*T/m).",
+      "objective_ids": [
+        "statistical-quantum-physics-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-3-card-2",
+      "lesson_id": "statistical-quantum-physics-3",
+      "front": "Classical equipartition theorem",
+      "back": "Each quadratic Hamiltonian term contributes (1/2)*k_B*T per molecule ((1/2)*R per mole) when k_B*T >> level spacing.",
+      "objective_ids": [
+        "statistical-quantum-physics-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-3-card-3",
+      "lesson_id": "statistical-quantum-physics-3",
+      "front": "Characteristic quantum temperatures",
+      "back": "Theta_rot = hbar^2/(2*I*k_B) and Theta_vib = hbar*omega/k_B mark thermal activation of molecular rotation and vibration.",
+      "objective_ids": [
+        "statistical-quantum-physics-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-3-card-4",
+      "lesson_id": "statistical-quantum-physics-3",
+      "front": "Quantum vibrational heat capacity",
+      "back": "C_V,vib = R * (Theta_vib/T)^2 * exp(Theta_vib/T) / (exp(Theta_vib/T) - 1)^2 vanishes exponentially as T -> 0 and approaches R as T -> inf.",
+      "objective_ids": [
+        "statistical-quantum-physics-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-4-card-1",
+      "lesson_id": "statistical-quantum-physics-4",
+      "front": "Grand canonical partition function",
+      "back": "Z_G(T, V, mu) = sum_N exp(beta*mu*N) * Z_N(T, V), with grand potential Phi_G = -k_B*T*ln(Z_G) = -P*V.",
+      "objective_ids": [
+        "statistical-quantum-physics-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-4-card-2",
+      "lesson_id": "statistical-quantum-physics-4",
+      "front": "Thermal de Broglie wavelength",
+      "back": "lambda_th = h / sqrt(2*pi*m*k_B*T); classical dilute validity requires n * lambda_th^3 << 1.",
+      "objective_ids": [
+        "statistical-quantum-physics-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-4-card-3",
+      "lesson_id": "statistical-quantum-physics-4",
+      "front": "Sackur-Tetrode entropy & mu",
+      "back": "S = N*k_B*[ln(V/(N*lambda_th^3)) + 5/2] and mu = k_B*T*ln(n*lambda_th^3 / g_s) using 1/N! indistinguishability.",
+      "objective_ids": [
+        "statistical-quantum-physics-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-4-card-4",
+      "lesson_id": "statistical-quantum-physics-4",
+      "front": "Langmuir adsorption isotherm",
+      "back": "Independent binding sites give fractional occupancy theta = exp(beta*(mu + epsilon_b)) / [1 + exp(beta*(mu + epsilon_b))].",
+      "objective_ids": [
+        "statistical-quantum-physics-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-5-card-1",
+      "lesson_id": "statistical-quantum-physics-5",
+      "front": "Planck distribution & zero mu",
+      "back": "Non-conserved bosons (photons, phonons) have mu = 0 and mean occupation <n(omega)> = 1 / (exp(hbar*omega/(k_B*T)) - 1).",
+      "objective_ids": [
+        "statistical-quantum-physics-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-5-card-2",
+      "lesson_id": "statistical-quantum-physics-5",
+      "front": "Blackbody energy & Stefan-Boltzmann",
+      "back": "u_tot = a_rad * T^4 with a_rad = pi^2*k_B^4/(15*(hbar*c)^3); radiation pressure P = u_tot/3 and j* = sigma_SB*T^4.",
+      "objective_ids": [
+        "statistical-quantum-physics-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-5-card-3",
+      "lesson_id": "statistical-quantum-physics-5",
+      "front": "Wien displacement law",
+      "back": "Spectral peak wavelength obeys lambda_peak * T = b_Wien = 2.89777×10⁻³ m*K.",
+      "objective_ids": [
+        "statistical-quantum-physics-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-5-card-4",
+      "lesson_id": "statistical-quantum-physics-5",
+      "front": "Debye T^3 law vs. Dulong-Petit",
+      "back": "C_V,Debye ~ (12*pi^4/5)*R*(T/Theta_D)^3 for T << Theta_D, saturating at Dulong-Petit 3*R for T >> Theta_D.",
+      "objective_ids": [
+        "statistical-quantum-physics-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-6-card-1",
+      "lesson_id": "statistical-quantum-physics-6",
+      "front": "3D BEC critical temperature",
+      "back": "k_B*T_c = (2*pi*hbar^2/m) * (n / zeta(3/2))^(2/3) with zeta(3/2) ~ 2.61238 and mu = 0 for T <= T_c.",
+      "objective_ids": [
+        "statistical-quantum-physics-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-6-card-2",
+      "lesson_id": "statistical-quantum-physics-6",
+      "front": "BEC condensate fraction",
+      "back": "For T <= T_c, ground-state occupancy fraction is N_0 / N = 1 - (T/T_c)^(3/2) while pressure scales as T^(5/2).",
+      "objective_ids": [
+        "statistical-quantum-physics-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-6-card-3",
+      "lesson_id": "statistical-quantum-physics-6",
+      "front": "Fermi energy & degeneracy pressure",
+      "back": "For spin-1/2 fermions, E_F = (hbar^2/(2m))*(3*pi^2*n)^(2/3), U_0 = (3/5)*N*E_F, and P_0 = (2/5)*n*E_F.",
+      "objective_ids": [
+        "statistical-quantum-physics-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-6-card-4",
+      "lesson_id": "statistical-quantum-physics-6",
+      "front": "Sommerfeld electronic heat capacity",
+      "back": "At T << T_F, C_V,el = (pi^2/2)*N*k_B*(T/T_F) = gamma_e*T, linear in T.",
+      "objective_ids": [
+        "statistical-quantum-physics-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-7-card-1",
+      "lesson_id": "statistical-quantum-physics-7",
+      "front": "Compton wavelength shift",
+      "back": "Delta_lambda = (h / (m_e*c)) * (1 - cos theta) = lambda_C * (1 - cos theta), independent of incident wavelength.",
+      "objective_ids": [
+        "statistical-quantum-physics-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-7-card-2",
+      "lesson_id": "statistical-quantum-physics-7",
+      "front": "de Broglie matter-wave relations",
+      "back": "lambda = h / p and omega = E / hbar, with non-relativistic group velocity v_g = d(omega)/dk = p/m.",
+      "objective_ids": [
+        "statistical-quantum-physics-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-7-card-3",
+      "lesson_id": "statistical-quantum-physics-7",
+      "front": "Heisenberg uncertainty relation",
+      "back": "sigma_x * sigma_p >= hbar / 2, saturated uniquely by Gaussian wave packets.",
+      "objective_ids": [
+        "statistical-quantum-physics-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-7-card-4",
+      "lesson_id": "statistical-quantum-physics-7",
+      "front": "Free-particle Gaussian spreading",
+      "back": "sigma_x(t) = sigma_x(0) * sqrt(1 + [hbar*t / (2*m*sigma_x(0)^2)]^2) due to quadratic dispersion.",
+      "objective_ids": [
+        "statistical-quantum-physics-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-8-card-1",
+      "lesson_id": "statistical-quantum-physics-8",
+      "front": "Probability current density",
+      "back": "J(x, t) = (hbar / m) * Im(Psi* * dPsi/dx); real stationary states always have J = 0.",
+      "objective_ids": [
+        "statistical-quantum-physics-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-8-card-2",
+      "lesson_id": "statistical-quantum-physics-8",
+      "front": "1D infinite square well spectrum",
+      "back": "psi_n(x) = sqrt(2/L)*sin(n*pi*x/L) and E_n = n^2*h^2/(8*m*L^2) with n - 1 interior nodes.",
+      "objective_ids": [
+        "statistical-quantum-physics-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-8-card-3",
+      "lesson_id": "statistical-quantum-physics-8",
+      "front": "Finite square well parity",
+      "back": "Symmetric finite wells split into even and odd parity; at least one even bound state exists for any depth V_0 > 0.",
+      "objective_ids": [
+        "statistical-quantum-physics-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-8-card-4",
+      "lesson_id": "statistical-quantum-physics-8",
+      "front": "Finite-step continuity",
+      "back": "Across any finite potential step, both psi(x) and d(psi)/dx remain continuous.",
+      "objective_ids": [
+        "statistical-quantum-physics-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-9-card-1",
+      "lesson_id": "statistical-quantum-physics-9",
+      "front": "Harmonic oscillator ladder algebra",
+      "back": "[a, a_dagger] = 1, H = hbar*omega*(a_dagger*a + 1/2), and E_n = hbar*omega*(n + 1/2).",
+      "objective_ids": [
+        "statistical-quantum-physics-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-9-card-2",
+      "lesson_id": "statistical-quantum-physics-9",
+      "front": "Harmonic ground state & virial",
+      "back": "a|0> = 0 yields Gaussian psi_0 with E_0 = hbar*omega/2, sigma_x*sigma_p = hbar/2, and <T> = <V> = E_n/2.",
+      "objective_ids": [
+        "statistical-quantum-physics-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-9-card-3",
+      "lesson_id": "statistical-quantum-physics-9",
+      "front": "Quadratic expectation values",
+      "back": "<n|x^2|n> = hbar*(2n + 1)/(2*m*omega) and <n|p^2|n> = m*hbar*omega*(2n + 1)/2.",
+      "objective_ids": [
+        "statistical-quantum-physics-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-9-card-4",
+      "lesson_id": "statistical-quantum-physics-9",
+      "front": "Two-level superposition beats",
+      "back": "Superposition c_0|0> + c_1|1> produces <x(t)> oscillating at angular frequency omega.",
+      "objective_ids": [
+        "statistical-quantum-physics-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-10-card-1",
+      "lesson_id": "statistical-quantum-physics-10",
+      "front": "Evanescent barrier decay constant",
+      "back": "For E < V_0, kappa = sqrt(2*m*(V_0 - E)) / hbar governs exponential decay inside the barrier.",
+      "objective_ids": [
+        "statistical-quantum-physics-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-10-card-2",
+      "lesson_id": "statistical-quantum-physics-10",
+      "front": "Thick-barrier rectangular transmission",
+      "back": "For kappa*L >> 1, T_thick ~ [16*E*(V_0 - E)/V_0^2] * exp(-2*kappa*L).",
+      "objective_ids": [
+        "statistical-quantum-physics-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-10-card-3",
+      "lesson_id": "statistical-quantum-physics-10",
+      "front": "Above-barrier Ramsauer-Townsend resonance",
+      "back": "For E > V_0, partial reflection vanishes (T = 1) whenever k_2 * L = n * pi.",
+      "objective_ids": [
+        "statistical-quantum-physics-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-10-card-4",
+      "lesson_id": "statistical-quantum-physics-10",
+      "front": "WKB & Fowler-Nordheim tunneling",
+      "back": "T_WKB ~ exp(-2 * integral_{x_1}^{x_2} kappa(x) dx), giving triangular field exponent 4*sqrt(2m)*Phi_B^(3/2)/(3*hbar*e*E_field).",
+      "objective_ids": [
+        "statistical-quantum-physics-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-11-card-1",
+      "lesson_id": "statistical-quantum-physics-11",
+      "front": "Orbital angular momentum eigenvalues",
+      "back": "L^2 Y_l^m = hbar^2*l*(l+1)*Y_l^m and L_z Y_l^m = hbar*m*Y_l^m with -l <= m <= l.",
+      "objective_ids": [
+        "statistical-quantum-physics-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-11-card-2",
+      "lesson_id": "statistical-quantum-physics-11",
+      "front": "Radial centrifugal barrier",
+      "back": "Effective 1D radial potential adds +hbar^2*l*(l+1)/(2*mu*r^2), forcing R_nl(r) ~ r^l near r = 0.",
+      "objective_ids": [
+        "statistical-quantum-physics-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-11-card-3",
+      "lesson_id": "statistical-quantum-physics-11",
+      "front": "Hydrogenic Rydberg levels & degeneracy",
+      "back": "E_n = -13.6057 * Z^2 / n^2 eV with non-relativistic spin-orbital degeneracy 2*n^2.",
+      "objective_ids": [
+        "statistical-quantum-physics-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-11-card-4",
+      "lesson_id": "statistical-quantum-physics-11",
+      "front": "Radial probability & nodes",
+      "back": "P_nl(r) = r^2 * |R_nl(r)|^2 has n - l - 1 interior radial nodes; 1s most probable radius is a_0/Z.",
+      "objective_ids": [
+        "statistical-quantum-physics-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-12-card-1",
+      "lesson_id": "statistical-quantum-physics-12",
+      "front": "Spin-1/2 Zeeman Hamiltonian",
+      "back": "H_Z = g*mu_B*B*(S_z/hbar) splits m_s = +/-1/2 by Delta_E_Z = g*mu_B*B and drives Larmor precession at omega_L = Delta_E_Z/hbar.",
+      "objective_ids": [
+        "statistical-quantum-physics-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-12-card-2",
+      "lesson_id": "statistical-quantum-physics-12",
+      "front": "Non-degenerate perturbation shifts",
+      "back": "E_n^(1) = <n^(0)|H'|n^(0)> and E_n^(2) = sum_{m!=n} |<m^(0)|H'|n^(0)>|^2 / (E_n^(0) - E_m^(0)); ground-state E_0^(2) <= 0.",
+      "objective_ids": [
+        "statistical-quantum-physics-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-12-card-3",
+      "lesson_id": "statistical-quantum-physics-12",
+      "front": "Two-level avoided crossing",
+      "back": "Matrix [[E_0 + delta, V], [V, E_0 - delta]] has eigenvalues E_0 +/- sqrt(delta^2 + V^2), minimum gap 2*|V|.",
+      "objective_ids": [
+        "statistical-quantum-physics-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-12-card-4",
+      "lesson_id": "statistical-quantum-physics-12",
+      "front": "Pauli spin-1/2 measurement rule",
+      "back": "Measuring S_x on an S_z eigenstate yields +hbar/2 or -hbar/2 with equal probability 0.50.",
+      "objective_ids": [
+        "statistical-quantum-physics-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-13-card-1",
+      "lesson_id": "statistical-quantum-physics-13",
+      "front": "Correlated sweep provenance",
+      "back": "SQ01-SQ03 (temp-sweep) and SQ04-SQ06 (barrier-sweep) vary one parameter family at a time and are not independent replicates.",
+      "objective_ids": [
+        "statistical-quantum-physics-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-13-card-2",
+      "lesson_id": "statistical-quantum-physics-13",
+      "front": "Blank channel preservation",
+      "back": "Unrecorded measured_tunnel_trans in SQ05 must stay flagged tunneling-channel-unrecorded and never be imputed as 0.",
+      "objective_ids": [
+        "statistical-quantum-physics-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-13-card-3",
+      "lesson_id": "statistical-quantum-physics-13",
+      "front": "Heat-capacity mismatch diagnostic",
+      "back": "SQ04 exhibits measured C_V = 2.40x Sommerfeld + Debye prediction, signaling an unmodeled low-T contribution.",
+      "objective_ids": [
+        "statistical-quantum-physics-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-13-card-4",
+      "lesson_id": "statistical-quantum-physics-13",
+      "front": "Blackbody quartic scaling check",
+      "back": "Cavity radiant energy U_rad = a_rad * V_cav * T_cav^4 scales strictly as T_cav^4 at fixed volume.",
+      "objective_ids": [
+        "statistical-quantum-physics-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-14-card-1",
+      "lesson_id": "statistical-quantum-physics-14",
+      "front": "Density operator & purity",
+      "back": "rho = sum_k p_k |psi_k><psi_k| obeys Tr(rho) = 1 and purity 1/d <= Tr(rho^2) <= 1 (1 iff pure).",
+      "objective_ids": [
+        "statistical-quantum-physics-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-14-card-2",
+      "lesson_id": "statistical-quantum-physics-14",
+      "front": "Von Neumann entropy",
+      "back": "S_vN = -k_B * Tr(rho*ln(rho)) = -k_B * sum_i lambda_i*ln(lambda_i), equaling canonical entropy for rho_th.",
+      "objective_ids": [
+        "statistical-quantum-physics-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-14-card-3",
+      "lesson_id": "statistical-quantum-physics-14",
+      "front": "Intrinsic semiconductor carrier density",
+      "back": "In non-degenerate bands, n_i(T) = sqrt(N_c*N_v) * exp(-E_g / (2*k_B*T)).",
+      "objective_ids": [
+        "statistical-quantum-physics-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-14-card-4",
+      "lesson_id": "statistical-quantum-physics-14",
+      "front": "Law of mass action",
+      "back": "For non-degenerate doped crystals, n * p = n_i^2(T), so donor doping N_d >> n_i suppresses holes to p = n_i^2/N_d.",
+      "objective_ids": [
+        "statistical-quantum-physics-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-project-guide-card-1",
+      "lesson_id": "statistical-quantum-physics-project-guide",
+      "front": "Project M1-M2 confinement & thermal/carrier bounds",
+      "back": "Screen E_1 = h^2/(8*m*W^2) >= 25.0 meV, C_V,lat <= 0.300 J/(mol*K), and n_i <= 1.00×10¹⁰ cm^-3.",
+      "objective_ids": [
+        "statistical-quantum-physics-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-project-guide-card-2",
+      "lesson_id": "statistical-quantum-physics-project-guide",
+      "front": "Project M3 tunneling & Zeeman bounds",
+      "back": "Screen thick-barrier oxide leakage T_tun <= 1.00×10⁻⁴ and dimensionless Zeeman margin chi_Z = 2*mu_B*B/(k_B*T) >= 1.50.",
+      "objective_ids": [
+        "statistical-quantum-physics-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-project-guide-card-3",
+      "lesson_id": "statistical-quantum-physics-project-guide",
+      "front": "Rehearsal & candidate screening summary",
+      "back": "R_SQ_1 passes all 5 (R_SQ_2 fails all 5); among P_S1..P_S4, P_S1 and P_S4 pass all 5 while P_S2 fails only T_tun.",
+      "objective_ids": [
+        "statistical-quantum-physics-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-project-guide-card-4",
+      "lesson_id": "statistical-quantum-physics-project-guide",
+      "front": "Synthetic project scope boundary",
+      "back": "Algebraic threshold screening provides zero foundry yield, cryostat safety, or clinical regulatory qualification.",
+      "objective_ids": [
+        "statistical-quantum-physics-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-15-card-1",
+      "lesson_id": "statistical-quantum-physics-15",
+      "front": "Electron-phonon crossover T_star",
+      "back": "Equating gamma_e*T = beta_ph*T^3 gives T_star = sqrt(gamma_e / beta_ph), separating linear and T^3 heat-capacity regimes.",
+      "objective_ids": [
+        "statistical-quantum-physics-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-15-card-2",
+      "lesson_id": "statistical-quantum-physics-15",
+      "front": "Tunneling-thermionic crossover T_cross",
+      "back": "Equating Phi_B/(k_B*T) = 2*kappa*L defines T_cross below which quantum tunneling dominates thermionic escape.",
+      "objective_ids": [
+        "statistical-quantum-physics-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-15-card-3",
+      "lesson_id": "statistical-quantum-physics-15",
+      "front": "Degeneracy parameter n * lambda_th^3",
+      "back": "Separates classical Sackur-Tetrode (n*lambda_th^3 << 1) from quantum Bose/Fermi gases (n*lambda_th^3 >= 1).",
+      "objective_ids": [
+        "statistical-quantum-physics-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-15-card-4",
+      "lesson_id": "statistical-quantum-physics-15",
+      "front": "Physical invariant audits",
+      "back": "Verify unit dimensions, Tr(rho)=1, C_V -> 0 as T -> 0, n*p = n_i^2, and T + R = 1 on all calculations.",
+      "objective_ids": [
+        "statistical-quantum-physics-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-16-card-1",
+      "lesson_id": "statistical-quantum-physics-16",
+      "front": "Sommerfeld-Debye linearized plot",
+      "back": "Plotting C_V/T vs. T^2 turns C_V = gamma_e*T + beta_ph*T^3 into a line with intercept gamma_e and slope beta_ph.",
+      "objective_ids": [
+        "statistical-quantum-physics-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-16-card-2",
+      "lesson_id": "statistical-quantum-physics-16",
+      "front": "Breaking barrier (V_0, L) degeneracy",
+      "back": "Sweeping incident electron energy E across wide ranges separates prefactor and exponential slope in ln T(E).",
+      "objective_ids": [
+        "statistical-quantum-physics-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-16-card-3",
+      "lesson_id": "statistical-quantum-physics-16",
+      "front": "Arrhenius band-gap extraction",
+      "back": "Plotting ln(n_i) vs. 1/T over a non-degenerate range gives slope -E_g/(2*k_B), isolating E_g from N_eff.",
+      "objective_ids": [
+        "statistical-quantum-physics-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistical-quantum-physics-16-card-4",
+      "lesson_id": "statistical-quantum-physics-16",
+      "front": "Identifiability vs. scalar fit",
+      "back": "Matching one scalar observable constrains only a curve in parameter space and requires orthogonal sweeps to identify parameters.",
+      "objective_ids": [
+        "statistical-quantum-physics-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

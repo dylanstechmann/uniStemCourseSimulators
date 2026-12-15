@@ -239,4 +239,37 @@ describe("course schedule activity deep links", () => {
       screen.queryByRole("link", { name: "Practice gradebook" }),
     ).toBeNull();
   });
+
+  it("renders course-linked Interactive study tools on the course overview", async () => {
+    vi.spyOn(api, "course").mockResolvedValue({
+      ...course,
+      id: "biophysics",
+      title: "Biophysics",
+    });
+
+    render(
+      <CourseWorkspace
+        id="biophysics"
+        showGradebook={false}
+        catalog={[course]}
+        enrolled={false}
+        hasSession={false}
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    expect(
+      await screen.findByRole("heading", { name: "Interactive study tools" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Worm-like chain (WLC) force" }),
+    ).toHaveAttribute("href", "#/tools/wlc-polymer-force");
+    expect(
+      screen.getByRole("link", { name: "Nernst & GHK membrane potential" }),
+    ).toHaveAttribute("href", "#/tools/nernst-ghk-membrane");
+  });
 });

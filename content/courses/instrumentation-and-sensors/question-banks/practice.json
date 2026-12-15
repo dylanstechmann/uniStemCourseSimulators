@@ -1,0 +1,4914 @@
+{
+  "schema_version": "1.0",
+  "course_id": "instrumentation-and-sensors",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "instrumentation-and-sensors-1:gum-power-uncertainty",
+      "type": "numeric",
+      "prompt": "A synthetic calibration resistor R = 24.0 ohm (u(R) = 0.24 ohm) carries V = 12.0 V (u(V) = 0.060 V), with uncorrelated uncertainties. Using first-order GUM propagation for P = V^2 / R, calculate the combined standard uncertainty u_c(P) in watts. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.08485281374238571,
+        "unit": "W",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Compute P = V^2/R and u_c(P)/P = sqrt((2*u(V)/V)^2 + (u(R)/R)^2).",
+        "solution": "P = 6.00 W; u_c(P) = 6.00 * sqrt(0.010^2 + 0.010^2) = 0.08485 W.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "gum-02",
+            "prompt": "An alternate synthetic calibration resistor R = 20.0 ohm (u(R) = 0.30 ohm) carries V = 10.0 V (u(V) = 0.050 V). Using first-order GUM propagation for P = V^2 / R, calculate the combined standard uncertainty u_c(P) in watts. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.09013878188659973,
+              "unit": "W",
+              "tolerance": 0.002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate P = 5.00 W and propagate relative uncertainties 2*u(V)/V and u(R)/R.",
+              "solution": "P = 5.00 W; u_c(P) = 5.00 * sqrt(0.010^2 + 0.015^2) = 0.09014 W.",
+              "lesson_ids": [
+                "instrumentation-and-sensors-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-1:expanded-type-ab",
+      "type": "numeric",
+      "prompt": "Nine independent replicate sensor readings (n = 9) yield sample standard deviation s = 0.60 mV, while an ADC rounding bound is symmetric rectangular with half-width a = 0.34641 mV. Calculate the expanded uncertainty U (k = 2) in mV. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.565685293073808,
+        "unit": "mV",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute u_A = s/sqrt(n), u_B = a/sqrt(3), u_c = sqrt(u_A^2 + u_B^2), and U = 2*u_c.",
+        "solution": "u_A = 0.200 mV, u_B = 0.200 mV, u_c = 0.2828 mV, U = 0.5657 mV.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-1:calibration-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic pressure transducer calibrated across 0, 50, 100, 150, and 200 kPa outputs 0.50, 1.52, 2.50, 3.48, and 4.50 V respectively. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "instrumentation-and-sensors-1-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "sens_mv_kpa",
+          "type": "numeric",
+          "prompt": "Endpoint straight-line sensitivity S in mV/kPa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "nl_pct_fss",
+          "type": "numeric",
+          "prompt": "Maximum endpoint nonlinearity error in percent of full-scale span (% FSS).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "type_b_dist",
+          "type": "single_choice",
+          "prompt": "Why does GUM divide a symmetric rectangular half-width a by sqrt(3)?",
+          "options": [
+            "sqrt(3) is the standard deviation of a uniform distribution on [-a, +a] divided by a",
+            "It converts 68% confidence into 95% confidence",
+            "It accounts for n = 3 replicate samples"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "sens_mv_kpa",
+            "type": "numeric",
+            "answer": 20.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "nl_pct_fss",
+            "type": "numeric",
+            "answer": 0.5,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "type_b_dist",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "FSS = 4.50 - 0.50 = 4.00 V; compare measured outputs against y_line(x) = 0.50 + 0.020*x.",
+        "solution": "S = 20.0 mV/kPa; max deviation is 0.02 V out of 4.00 V FSS = 0.50%; uniform [-a, a] variance is a^2/3.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-1:gum-principles-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding GUM uncertainty propagation and static sensor calibration.",
+      "options": [
+        "Type A uncertainty evaluates repeatability statistically from replicate observations via s/sqrt(n).",
+        "If two input errors are positively correlated (r_ij > 0), combined uncertainty of their difference (x_1 - x_2) is smaller than for uncorrelated inputs.",
+        "Full-scale span (FSS) equals the output range |y(x_max) - y(x_min)| across the calibrated measurand interval.",
+        "First-order GUM propagation remains exact even when a step discontinuity or deadband lies inside +/- u(x_i)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "instrumentation-and-sensors-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the sign of the covariance term 2*(df/dx1)*(df/dx2)*r_ij*u1*u2 for a difference.",
+        "solution": "Statements 0, 1, and 2 hold; first-order Taylor expansion fails across discontinuous deadbands.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-1:accuracy-precision-distinction",
+      "type": "single_choice",
+      "prompt": "A synthetic pressure readout repeats 100.00 kPa within +/- 0.02 kPa across ten trials while a traceable reference manifold reads 96.40 kPa. Which metrological diagnostic best describes this sensor?",
+      "options": [
+        "High repeatability (precision) paired with a +3.60 kPa systematic bias (poor accuracy)",
+        "Poor repeatability paired with zero systematic offset",
+        "Zero nonlinearity error across the full-scale range",
+        "Expanded uncertainty smaller than the quantization step"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Separate scatter among repeated trials from offset relative to a reference standard.",
+        "solution": "Tight cluster (+/-0.02 kPa) indicates high repeatability, whereas the +3.60 kPa shift reflects systematic bias.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-1:correlated-sum-uncertainty",
+      "type": "single_choice",
+      "prompt": "Two voltage channels x_1 and x_2 share identical standard uncertainty u = 3.0 mV and positive correlation r = +0.50 due to a common reference drift. What is the combined standard uncertainty of their sum y = x_1 + x_2?",
+      "options": [
+        "5.20 mV (sqrt(3^2 + 3^2 + 2*0.5*3*3) = sqrt(27))",
+        "4.24 mV (sqrt(3^2 + 3^2))",
+        "3.00 mV (sqrt(3^2 + 3^2 - 2*0.5*3*3))",
+        "6.00 mV (always arithmetic sum)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Add the positive covariance cross-term +2*r*u1*u2 inside the square root.",
+        "solution": "u_c(x_1 + x_2) = sqrt(9 + 9 + 2*0.5*9) = sqrt(27) = 5.196 mV.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-2:thermal-probe-settling",
+      "type": "numeric",
+      "prompt": "A synthetic lumped thermal probe (rho = 8000 kg/m^3, c_p = 480 J/(kg*K), V = 1.50×10⁻⁸ m^3, A = 3.00×10⁻⁵ m^2) sits in fluid with h = 300 W/(m^2*K). Calculate the time required to complete 95% of a step temperature change in seconds. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 19.17268655074554,
+        "unit": "s",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Find tau = rho*c_p*V/(h*A), then solve 1 - exp(-t/tau) = 0.95 -> t = tau*ln(20).",
+        "solution": "tau = 6.4000 s; t_95% = 6.4000 * ln(20) = 19.1727 s.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "probe-02",
+            "prompt": "An alternate lumped thermal probe (rho = 7800 kg/m^3, c_p = 500 J/(kg*K), V = 2.00×10⁻⁸ m^3, A = 4.00×10⁻⁵ m^2) sits in fluid with h = 260 W/(m^2*K). Calculate the time required to complete 95% of a step temperature change in seconds. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 22.467992051654928,
+              "unit": "s",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute tau = rho*c_p*V/(h*A) and multiply by ln(20).",
+              "solution": "tau = 7.5000 s; t_95% = 7.5000 * ln(20) = 22.4680 s.",
+              "lesson_ids": [
+                "instrumentation-and-sensors-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-2:sinusoidal-attenuation",
+      "type": "numeric",
+      "prompt": "A first-order sensor with time constant tau = 4.00 s measures a sinusoidal temperature fluctuation at f = 0.050 Hz. Calculate the normalized amplitude response ratio |H(j*omega)| / K. Enter the dimensionless value only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.6226769922994999,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 1 / sqrt(1 + (2*pi*f*tau)^2).",
+        "solution": "omega*tau = 2*pi*0.050*4.00 = 1.2566; |H|/K = 0.62268.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-2:step-ramp-table",
+      "type": "data_interpretation",
+      "prompt": "A first-order temperature probe initially at 293.15 K experiences a step to 333.15 K and reads 318.43 K at t = 4.00 s. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "instrumentation-and-sensors-2-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "tau_s",
+          "type": "numeric",
+          "prompt": "Probe time constant tau in seconds.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tr_s",
+          "type": "numeric",
+          "prompt": "10%-to-90% step rise time t_r in seconds.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ramp_lag",
+          "type": "single_choice",
+          "prompt": "If the fluid temperature subsequently ramps steadily at +0.50 K/s, what is the steady-state dynamic lag error?",
+          "options": [
+            "It trails behind true fluid temperature by 0.50 * tau K",
+            "It leads true fluid temperature by 0.50 * tau K",
+            "Dynamic error decays to zero in steady ramp"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tau_s",
+            "type": "numeric",
+            "answer": 4.0013110663300955,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tr_s",
+            "type": "numeric",
+            "answer": 8.791779016507881,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ramp_lag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Solve (333.15 - 318.43)/(333.15 - 293.15) = exp(-4.00/tau) and use t_r = tau*ln(9).",
+        "solution": "exp(-4/tau) = 14.72/40.00 = 0.3680 -> tau = 4.0013 s, t_r = 8.7918 s, and ramp lag = u_dot*tau.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-2:first-order-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding first-order dynamic sensors.",
+      "options": [
+        "At the -3 dB corner frequency f = 1/(2*pi*tau), output amplitude equals 1/sqrt(2) of DC sensitivity and phase lags by 45 degrees.",
+        "Doubling convective coefficient h halves the lumped thermal time constant tau and doubles -3 dB bandwidth.",
+        "The lumped-capacitance first-order model requires small Biot number (Bi < 0.1) so internal probe gradients are negligible.",
+        "A first-order sensor exhibits damped sinusoidal ringing whenever excited by an abrupt step."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "instrumentation-and-sensors-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether a single real pole (-1/tau) can produce complex oscillatory step ringing.",
+        "solution": "Statements 0, 1, and 2 hold; a first-order system has a single real pole and approaches steps monotonically without ringing.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-2:fluid-convection-change",
+      "type": "single_choice",
+      "prompt": "Moving a cylindrical thermistor from stagnant air (h = 12 W/(m^2*K)) into flowing water (h = 600 W/(m^2*K)) increases convective heat transfer by 50x. How does this affect its time constant tau and -3 dB cutoff frequency?",
+      "options": [
+        "tau decreases by 50x and f_-3dB increases by 50x, while static calibration sensitivity stays unchanged",
+        "Both tau and static sensitivity increase by 50x",
+        "tau decreases by sqrt(50) while f_-3dB increases by 50x",
+        "f_-3dB remains fixed because probe heat capacity C_th is unchanged"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check tau = C_th / (h*A) and f_-3dB = 1/(2*pi*tau).",
+        "solution": "tau is inversely proportional to h, so 50x higher h cuts tau by 50x and raises bandwidth by 50x.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-2:flat-bandwidth-limit",
+      "type": "single_choice",
+      "prompt": "To restrict dynamic sinusoidal amplitude attenuation of a first-order sensor to at most 2% (|H|/K >= 0.98), what is the maximum allowable signal frequency relative to f_-3dB?",
+      "options": [
+        "Approximately 0.203 * f_-3dB",
+        "1.00 * f_-3dB",
+        "0.707 * f_-3dB",
+        "0.500 * f_-3dB"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve 1 / sqrt(1 + (f/f_c)^2) = 0.98 for f/f_c.",
+        "solution": "f/f_-3dB = sqrt(1/0.98^2 - 1) = sqrt(0.04123) = 0.2031.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-3:mems-natural-freq",
+      "type": "numeric",
+      "prompt": "A synthetic MEMS accelerometer has proof mass m = 3.50×10⁻⁸ kg and suspension spring stiffness k = 2.40 N/m. Calculate its undamped natural frequency f_n in hertz. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1317.9281379217118,
+        "unit": "Hz",
+        "tolerance": 5.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Use f_n = (1 / (2*pi)) * sqrt(k / m).",
+        "solution": "omega_n = sqrt(2.40 / 3.50×10⁻⁸) = 8280.79 rad/s; f_n = 1317.93 Hz.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "mems-02",
+            "prompt": "An alternate synthetic MEMS accelerometer has proof mass m = 5.00×10⁻⁸ kg and suspension spring stiffness k = 3.20 N/m. Calculate its undamped natural frequency f_n in hertz. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 1273.239544735163,
+              "unit": "Hz",
+              "tolerance": 5.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate (1 / (2*pi)) * sqrt(3.20 / 5.00×10⁻⁸).",
+              "solution": "omega_n = 8000 rad/s; f_n = 8000 / (2*pi) = 1273.24 Hz.",
+              "lesson_ids": [
+                "instrumentation-and-sensors-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-3:step-peak-time",
+      "type": "numeric",
+      "prompt": "A second-order pressure transducer with undamped natural frequency f_n = 800 Hz and damping ratio zeta = 0.250 receives a step pressure input. Calculate the time t_p of the first overshoot peak in milliseconds. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.6454972243679027,
+        "unit": "ms",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute omega_d = 2*pi*f_n*sqrt(1 - zeta^2) and t_p = pi / omega_d.",
+        "solution": "omega_d = 4866.93 rad/s; t_p = 0.6455 ms.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-3:resonance-table",
+      "type": "data_interpretation",
+      "prompt": "A second-order transducer with f_n = 400 Hz and zeta = 0.250 is driven harmonically at f = 200 Hz (r = 0.50). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "instrumentation-and-sensors-3-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "mag_200hz",
+          "type": "numeric",
+          "prompt": "Normalized steady-state magnitude |H|/K at 200 Hz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fr_hz",
+          "type": "numeric",
+          "prompt": "Frequency f_r in Hz at which resonant magnitude peaks.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "flat_zeta",
+          "type": "single_choice",
+          "prompt": "Which damping ratio eliminates resonant magnitude peaking completely (maximally flat passband)?",
+          "options": [
+            "zeta = 1/sqrt(2) = 0.707",
+            "zeta = 0.10",
+            "zeta = 0.25"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mag_200hz",
+            "type": "numeric",
+            "answer": 1.2649110640673518,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fr_hz",
+            "type": "numeric",
+            "answer": 374.16573867739413,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "flat_zeta",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use |H|/K = 1/sqrt((1-r^2)^2 + (2*zeta*r)^2) and f_r = f_n*sqrt(1 - 2*zeta^2).",
+        "solution": "|H|/K = 1.2649; f_r = 374.17 Hz; resonant peak disappears when 1 - 2*zeta^2 <= 0 (zeta >= 0.707).",
+        "lesson_ids": [
+          "instrumentation-and-sensors-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-3:second-order-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding second-order mechanical sensors.",
+      "options": [
+        "Increasing proof mass m raises static displacement sensitivity m/k while lowering natural frequency sqrt(k/m).",
+        "Underdamped step overshoot depends solely on damping ratio zeta via exp(-pi*zeta/sqrt(1 - zeta^2)).",
+        "Accelerometers operate well below resonance (r << 1), whereas seismic displacement vibrometers operate well above resonance (r >> 1).",
+        "A critically damped sensor (zeta = 1) achieves a resonant magnification peak M_r = 2.0 at f_n."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "instrumentation-and-sensors-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether resonant peaking occurs for zeta >= 1/sqrt(2).",
+        "solution": "Statements 0, 1, and 2 hold; critically damped sensors (zeta = 1) have monotonic roll-off with zero resonant peak.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-3:sensitivity-bandwidth-trade",
+      "type": "single_choice",
+      "prompt": "If a MEMS designer halves suspension stiffness k while keeping proof mass m fixed, how do static acceleration sensitivity K = m/k and undamped natural frequency f_n change?",
+      "options": [
+        "Sensitivity K doubles (2x) while natural frequency f_n drops by sqrt(2) (0.707x)",
+        "Sensitivity K halves while f_n doubles",
+        "Both K and f_n double",
+        "K doubles while f_n remains constant"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check K = m/k and omega_n = sqrt(k/m).",
+        "solution": "Halving k doubles K = m/k and scales sqrt(k/m) by 1/sqrt(2).",
+        "lesson_ids": [
+          "instrumentation-and-sensors-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-3:phase-linearity-damping",
+      "type": "single_choice",
+      "prompt": "Why are shock and pulse accelerometers frequently designed with damping ratio zeta near 0.65 rather than 0.05?",
+      "options": [
+        "Damping near 0.65-0.70 suppresses resonant ringing and keeps phase lag nearly linear in frequency across the passband, preserving multi-harmonic pulse shapes",
+        "Lower damping reduces static sensitivity m/k",
+        "Damping of 0.65 raises natural frequency f_n above 10*omega_n",
+        "Damping of 0.65 eliminates thermal Johnson noise in the flexure"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider both resonant amplitude flatness and phase-delay dispersion across harmonics.",
+        "solution": "Near zeta = 0.65-0.70, amplitude avoids resonant overshoot and phase stays proportional to frequency, giving uniform group delay.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-4:quarter-bridge-exact",
+      "type": "numeric",
+      "prompt": "A single active strain gauge (G_F = 2.05) in an equal-arm quarter Wheatstone bridge excited by V_ex = 5.00 V experiences tensile strain of 1800 microstrain (1.80×10⁻³). Using the exact nonlinear bridge formula, calculate V_out in millivolts. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4.604005609650194,
+        "unit": "mV",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute delta = G_F * eps and V_out = V_ex * delta / (4 + 2*delta).",
+        "solution": "delta = 0.003690; V_out = 5.00 * 0.003690 / 4.007380 = 4.6040 mV.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "qb-02",
+            "prompt": "An alternate single active strain gauge (G_F = 2.00) in an equal-arm quarter Wheatstone bridge excited by V_ex = 8.00 V experiences tensile strain of 1200 microstrain (1.20×10⁻³). Using the exact nonlinear bridge formula, calculate V_out in millivolts. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 4.79424690371554,
+              "unit": "mV",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate delta = 2.00 * 1.20×10⁻³ = 0.00240 and V_out = 8.00 * delta / (4 + 2*delta).",
+              "solution": "delta = 0.002400; V_out = 4.7942 mV.",
+              "lesson_ids": [
+                "instrumentation-and-sensors-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-4:bridge-self-heating",
+      "type": "numeric",
+      "prompt": "Each balanced 120 ohm arm in a Wheatstone bridge sees half of V_ex = 4.50 V with substrate thermal conductance G_th = 0.025 W/K. Calculate the steady-state self-heating temperature rise Delta_T_sh in kelvin. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.6875,
+        "unit": "K",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute arm power P_g = (V_ex/2)^2 / R_g and divide by G_th.",
+        "solution": "P_g = 2.25^2 / 120 = 0.04219 W; Delta_T_sh = 1.6875 K.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-4:bridge-comparison-table",
+      "type": "data_interpretation",
+      "prompt": "A beam test compares a full bridge (two +eps, two -eps arms) against a quarter bridge using G_F = 2.10, V_ex = 5.00 V, and strain eps = 1500 microstrain. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "instrumentation-and-sensors-4-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "full_mv",
+          "type": "numeric",
+          "prompt": "Full-bridge differential output voltage in mV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "qb_mv",
+          "type": "numeric",
+          "prompt": "Exact quarter-bridge differential output voltage in mV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "full_benefit",
+          "type": "single_choice",
+          "prompt": "Why does the push-pull full bridge avoid both structural nonlinearity and uniform temperature drift?",
+          "options": [
+            "Opposing +Delta_R and -Delta_R keep each arm sum equal to 2*R while common thermal Delta_R_T cancels across ratio arms",
+            "Full bridges eliminate Joule self-heating completely",
+            "Full bridges require zero amplification"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "full_mv",
+            "type": "numeric",
+            "answer": 15.75,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "qb_mv",
+            "type": "numeric",
+            "answer": 3.9313081896013777,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "full_benefit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use V_full = V_ex*G_F*eps and V_qb = V_ex*delta/(4+2*delta).",
+        "solution": "Full-bridge = 15.750 mV (exact linear); quarter-bridge = 3.9313 mV.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-4:bridge-compensation-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about Wheatstone bridge wiring and compensation.",
+      "options": [
+        "A 3-wire quarter-bridge places one current lead in the active arm and a matched lead in the adjacent arm, canceling uniform lead resistance and lead thermal drift.",
+        "In a 2-wire quarter-bridge, lead resistance 2*R_lead desensitizes effective gauge factor by R_g / (R_g + 2*R_lead).",
+        "Mounting a dummy gauge on an unstrained identical block in the adjacent arm compensates ambient thermal drift.",
+        "Quarter-bridge differential output stays strictly linear up to 50% resistance change without denominator loading."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "instrumentation-and-sensors-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the denominator 4 + 2*delta in the exact quarter-bridge equation.",
+        "solution": "Statements 0, 1, and 2 hold; quarter-bridge output has hyperbolic denominator loading 4 + 2*delta.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-4:excitation-tradeoff",
+      "type": "single_choice",
+      "prompt": "Doubling Wheatstone bridge excitation voltage V_ex from 2.5 V to 5.0 V produces what change in differential signal output and gauge Joule self-heating power?",
+      "options": [
+        "Differential signal doubles (2x) while Joule self-heating power quadruples (4x)",
+        "Both signal and self-heating power double (2x)",
+        "Signal quadruples (4x) while self-heating doubles (2x)",
+        "Signal doubles while self-heating remains unchanged"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare V_out propto V_ex against P_g = V_ex^2 / (4*R_g).",
+        "solution": "V_out scales linearly with V_ex (2x), whereas dissipated power scales as V_ex^2 (4x).",
+        "lesson_ids": [
+          "instrumentation-and-sensors-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-4:two-wire-lead-error",
+      "type": "single_choice",
+      "prompt": "A 120 ohm strain gauge is wired in a 2-wire quarter-bridge with two 3.0 ohm extension leads (total 6.0 ohm). Neglecting bridge offset, by what factor is the strain sensitivity attenuated?",
+      "options": [
+        "120 / (120 + 6.0) = 0.9524 (a 4.76% desensitization)",
+        "120 / (120 + 3.0) = 0.9756",
+        "1.000 (lead resistance cancels automatically in 2-wire mode)",
+        "0.500 (halved regardless of lead length)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute the active-arm resistance ratio R_g / (R_g + 2*R_lead).",
+        "solution": "Both lead resistances sit in series with the gauge, attenuating Delta_R / (R_g + 2*R_lead) by 120/126 = 0.9524.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-5:ntc-beta-resistance",
+      "type": "numeric",
+      "prompt": "A synthetic NTC thermistor has R_0 = 10000 ohm at T_0 = 298.15 K and Beta = 3950 K. Calculate its resistance at T = 323.15 K in ohms. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3588.182581929083,
+        "unit": "Ω",
+        "tolerance": 15.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "Use R(T) = R_0 * exp(Beta * (1/T - 1/T_0)) with temperatures in kelvin.",
+        "solution": "1/323.15 - 1/298.15 = -2.5947×10⁻⁴ K^-1; R = 10000 * exp(-1.0249) = 3588.18 ohm.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ntc-02",
+            "prompt": "An alternate synthetic NTC thermistor has R_0 = 10000 ohm at T_0 = 298.15 K and Beta = 3600 K. Calculate its resistance at T = 338.15 K in ohms. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 2397.1699967861964,
+              "unit": "Ω",
+              "tolerance": 15.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -2
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 10000 * exp(3600 * (1/338.15 - 1/298.15)).",
+              "solution": "R(338.15 K) = 2397.17 ohm.",
+              "lesson_ids": [
+                "instrumentation-and-sensors-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-5:rtd-cvd-temp",
+      "type": "numeric",
+      "prompt": "A 4-wire Pt1000 RTD (R_0 = 1000 ohm at 0 C, Callendar-Van Dusen A = 3.9083×10⁻³ C^-1, B = -5.775×10⁻⁷ C^-2) measures R = 1573.25 ohm. Solve the quadratic Callendar-Van Dusen equation for temperature in kelvin (T = t_C + 273.15). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 423.1496653324758,
+        "unit": "K",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "Solve B*t^2 + A*t + (1 - R/R_0) = 0 for the physical positive root t_C, then add 273.15.",
+        "solution": "t_C = 150.000 C, so T = 423.150 K.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-5:thermocouple-cjc-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic thermocouple loop with linearized Seebeck coefficient S = 41.0 uV/K produces V_meas = 4.920 mV when its isothermal terminal block is held at T_ref = 297.15 K (measured by a 4-wire RTD). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "instrumentation-and-sensors-5-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "delta_t_k",
+          "type": "numeric",
+          "prompt": "Temperature difference (T_meas - T_ref) in K.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "t_meas_k",
+          "type": "numeric",
+          "prompt": "Absolute measurement junction temperature T_meas in K.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cjc_why",
+          "type": "single_choice",
+          "prompt": "Why does a thermocouple require an independent CJC reference measurement?",
+          "options": [
+            "Seebeck EMF depends only on the temperature difference between measurement and reference junctions, not absolute T_meas",
+            "Copper PCB traces amplify Seebeck voltage by 10x",
+            "Thermocouples lose zero-point stability below 1000 K"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "delta_t_k",
+            "type": "numeric",
+            "answer": 120.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "t_meas_k",
+            "type": "numeric",
+            "answer": 417.15,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cjc_why",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute Delta_T = V_meas / S and add T_ref = 297.15 K.",
+        "solution": "Delta_T = 120.00 K; T_meas = 417.15 K.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-5:temp-sensor-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement comparing RTDs, NTC thermistors, and thermocouples.",
+      "options": [
+        "4-wire Kelvin sensing eliminates lead-wire resistance errors when voltmeter input impedance vastly exceeds lead resistance.",
+        "NTC thermistors offer roughly 10x higher fractional sensitivity near 298 K than platinum RTDs, at the expense of strong exponential nonlinearity.",
+        "By the Law of Intermediate Metals, copper PCB traces at uniform isothermal temperature add zero net Seebeck EMF.",
+        "Thermocouples produce larger voltage per kelvin (~40 mV/K) than NTC thermistors and require no cold-junction reference."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "instrumentation-and-sensors-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Compare typical Seebeck sensitivity (~40 uV/K, microvolts!) against differential junction physics.",
+        "solution": "Statements 0, 1, and 2 hold; thermocouples output microvolts per kelvin and always require CJC.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-5:two-wire-pt100-error",
+      "type": "single_choice",
+      "prompt": "A Pt100 RTD (slope 0.385 ohm/K) is wired with two long leads of 2.00 ohm each (4.00 ohm round trip) in a 2-wire ohmmeter configuration. What approximate temperature error does the lead resistance create?",
+      "options": [
+        "+10.39 K (reads too high by 4.00 / 0.385 K)",
+        "-10.39 K (reads too low)",
+        "+5.19 K (only one lead enters the current loop)",
+        "+0.00 K (Pt100 self-cancels lead resistance)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Divide total series lead resistance (2 * 2.00 ohm) by 0.385 ohm/K.",
+        "solution": "2-wire measurement adds 4.00 ohm in series with 100 ohm, creating +4.00/0.385 = +10.39 K positive bias.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-5:intermediate-metals-law",
+      "type": "single_choice",
+      "prompt": "How does the Law of Intermediate Metals affect connecting a Type-K thermocouple to copper ADC amplifier traces across solder pads?",
+      "options": [
+        "Inserting copper and solder at a single uniform isothermal temperature T_ref contributes zero net EMF to the loop",
+        "Copper traces permanently shift the junction Seebeck coefficient by +40 uV/K",
+        "Solder pads generate a constant 1.0 mV offset regardless of temperature uniformity",
+        "Every intermediate metal must match the alumel alloy composition"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall that opposing metal junctions at the same temperature produce equal and opposite Seebeck EMFs.",
+        "solution": "Isothermal intermediate metals cancel pairwise; only temperature gradients across dissimilar junctions generate net EMF.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-6:charge-amp-output",
+      "type": "numeric",
+      "prompt": "A synthetic piezoelectric force transducer (d_33 = 35.0 pC/N) feeds a charge amplifier with feedback capacitor C_f = 1.00 nF via a 500 pF coaxial cable. Under a midband sinusoidal force of 40.0 N amplitude, calculate the output voltage amplitude |V_out| in volts. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.4000000000000001,
+        "unit": "V",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Midband charge amplifier gain is independent of cable capacitance: |V_out| = d_33 * F / C_f.",
+        "solution": "q = 1400 pC; |V_out| = 1400 pC / 1.00 nF = 1.400 V.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "piezo-02",
+            "prompt": "An alternate piezoelectric force transducer (d_33 = 28.0 pC/N) feeds a charge amplifier with feedback capacitor C_f = 2.00 nF via a 900 pF coaxial cable. Under a midband sinusoidal force of 50.0 N amplitude, calculate the output voltage amplitude |V_out| in volts. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.7,
+              "unit": "V",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate d_33 * F / C_f (cable capacitance does not attenuate midband charge transfer).",
+              "solution": "q = 1400 pC; |V_out| = 1400 pC / 2.00 nF = 0.700 V.",
+              "lesson_ids": [
+                "instrumentation-and-sensors-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-6:charge-amp-pole",
+      "type": "numeric",
+      "prompt": "A piezoelectric charge amplifier uses feedback capacitor C_f = 1.00 nF in parallel with bleed resistor R_f = 200 Mohm (2.00×10⁸ ohm). Calculate the lower -3 dB high-pass cutoff frequency f_L in hertz. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.7957747154594768,
+        "unit": "Hz",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate f_L = 1 / (2*pi*R_f*C_f).",
+        "solution": "f_L = 1 / (2*pi * 2.00×10⁸ * 1.00×10⁻⁹) = 0.7958 Hz.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-6:diff-cap-table",
+      "type": "data_interpretation",
+      "prompt": "A differential parallel-plate capacitive displacement sensor has nominal gap d_0 = 200 um and complementary AC drive +/- 2.50 V peak. At displacement x = +25.0 um, enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "instrumentation-and-sensors-6-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "cap_ratio",
+          "type": "numeric",
+          "prompt": "Ratiometric capacitance ratio (C_1 - C_2)/(C_1 + C_2) (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "v_out_mv",
+          "type": "numeric",
+          "prompt": "Ideal center-electrode output amplitude in mV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cap_lin",
+          "type": "single_choice",
+          "prompt": "Why is the differential capacitive bridge output strictly linear in x/d_0 while a single gap capacitor is not?",
+          "options": [
+            "Taking (C_1 - C_2)/(C_1 + C_2) cancels the inverse-gap denominators (d_0 - x)(d_0 + x)",
+            "Differential plates eliminate air permittivity",
+            "Charge amplifiers double the gap d_0"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cap_ratio",
+            "type": "numeric",
+            "answer": 0.125,
+            "unit": "",
+            "tolerance": 0.001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "v_out_mv",
+            "type": "numeric",
+            "answer": 312.5,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cap_lin",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Substitute C_1 = eps*A/(d_0 - x) and C_2 = eps*A/(d_0 + x) into (C_1 - C_2)/(C_1 + C_2) = x/d_0.",
+        "solution": "Ratio = 25.0/200 = 0.1250; V_out = 312.5 mV.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-6:transducer-physics-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding capacitive, LVDT, Hall-effect, and piezoelectric transducers.",
+      "options": [
+        "An LVDT exhibits a 180-degree secondary phase reversal across core null, requiring phase-sensitive demodulation to distinguish +x from -x.",
+        "Although a charge amplifier's midband signal gain -d_33/C_f is independent of cable capacitance C_c, larger C_c still increases the op-amp's noise gain 1 + (C_s + C_c)/C_f.",
+        "Hall-effect sensors generate output V_H proportional to bias current times perpendicular magnetic flux density B.",
+        "Piezoelectric charge sensors maintain constant DC output indefinitely under static constant force even with finite R_f."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "instrumentation-and-sensors-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether finite feedback/leakage resistance bleeds piezoelectric charge at DC.",
+        "solution": "Statements 0, 1, and 2 hold; piezoelectric transducers have a zero at DC and droop below f_L = 1/(2*pi*R_f*C_f).",
+        "lesson_ids": [
+          "instrumentation-and-sensors-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-6:cable-capacitance-compare",
+      "type": "single_choice",
+      "prompt": "Tripling the coaxial cable capacitance C_c between a piezoelectric sensor (C_s = 100 pF) and preamp from 100 pF to 300 pF produces what effect on midband voltage-mode versus charge-mode signal sensitivity?",
+      "options": [
+        "Voltage-mode sensitivity drops by 2x (from q/200 pF to q/400 pF), whereas charge-mode sensitivity -q/C_f remains unchanged",
+        "Both voltage-mode and charge-mode sensitivities drop by 3x",
+        "Charge-mode sensitivity triples while voltage-mode stays fixed",
+        "Neither mode is affected by cable capacitance"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare V_oc = q/(C_s + C_c) against virtual-ground charge transfer V_out = -q/C_f.",
+        "solution": "Adding C_c dilutes open-circuit voltage q/(C_s + C_c) from 200 pF to 400 pF (2x loss), while charge mode pins the cable at 0 V.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-6:piezo-dc-limitation",
+      "type": "single_choice",
+      "prompt": "Why can a piezoelectric sensor coupled to a finite-resistance charge amplifier not measure steady static force indefinitely?",
+      "options": [
+        "Crystal leakage and feedback bleed resistor R_f discharge the accumulated surface charge with time constant tau = R_f*C_f",
+        "Piezoelectric coefficients d_33 vanish below 100 Hz",
+        "Static forces reverse crystal polarity after 1 second",
+        "Coaxial cable inductance shorts out DC currents"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect the high-pass factor j*omega*R_f*C_f / (1 + j*omega*R_f*C_f) as omega -> 0.",
+        "solution": "At DC (omega = 0), charge bleeds exponentially through R_f and crystal insulation resistance.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-7:photodiode-tia-output",
+      "type": "numeric",
+      "prompt": "A silicon photodiode at wavelength lambda = 850 nm has external quantum efficiency eta = 0.82 and receives P_opt = 15.0 uW optical power while driving a transimpedance amplifier with R_f = 200 kohm. Calculate the TIA output voltage magnitude |V_out| in volts. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.68650523729972,
+        "unit": "V",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute R = eta*q*lambda/(h*c) and |V_out| = R * P_opt * R_f.",
+        "solution": "R = 0.5622 A/W; I_ph = 8.433 uA; |V_out| = 1.6865 V.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "tia-02",
+            "prompt": "An alternate silicon photodiode at wavelength lambda = 780 nm has external quantum efficiency eta = 0.75 and receives P_opt = 10.0 uW optical power while driving a transimpedance amplifier with R_f = 400 kohm. Calculate the TIA output voltage magnitude |V_out| in volts. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 1.8873372813397158,
+              "unit": "V",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Compute responsivity at 780 nm, multiply by 10.0 uW and 400 kohm.",
+              "solution": "R = 0.4718 A/W; |V_out| = 1.8873 V.",
+              "lesson_ids": [
+                "instrumentation-and-sensors-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-7:tia-shot-thermal-noise",
+      "type": "numeric",
+      "prompt": "A photodiode carries I_ph = 5.00 uA and I_dark = 10.0 nA into a TIA with R_f = 100 kohm at T = 300 K over a brick-wall noise bandwidth B = 25.0 kHz. Calculate the total input-referred RMS noise current (shot plus R_f thermal) in picoamperes (pA). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 210.41975116823042,
+        "unit": "pA",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "Sum spectral power densities 2*q*(I_ph + I_dark) + 4*k_B*T/R_f, multiply by B, and take sqrt.",
+        "solution": "i_n,shot^2 = 1.605×10⁻²⁴, i_n,Rf^2 = 1.657×10⁻²⁵ A^2/Hz; I_n,rms = 210.42 pA.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-7:tia-compensation-table",
+      "type": "data_interpretation",
+      "prompt": "A photodiode TIA uses R_f = 1.00 Mohm, total input capacitance C_in = 45.0 pF, and an op-amp with f_GBW = 10.0 MHz. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "instrumentation-and-sensors-7-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "cf_min_pf",
+          "type": "numeric",
+          "prompt": "Minimum stabilizing feedback capacitance C_f,min in pF.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bw_khz",
+          "type": "numeric",
+          "prompt": "Resulting -3 dB closed-loop TIA bandwidth in kHz using C_f,min.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pv_mode",
+          "type": "single_choice",
+          "prompt": "Why is zero-bias photovoltaic mode preferred over reverse-biased photoconductive mode for slow ultra-low-light DC photometry?",
+          "options": [
+            "Zero reverse bias eliminates dark leakage current and suppresses 1/f noise",
+            "Zero reverse bias minimizes depletion width and maximizes speed",
+            "Photovoltaic mode increases quantum efficiency above 100%"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cf_min_pf",
+            "type": "numeric",
+            "answer": 0.8462843753216345,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bw_khz",
+            "type": "numeric",
+            "answer": 188.06319451591875,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pv_mode",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use C_f,min = sqrt(C_in / (2*pi*R_f*f_GBW)) and f_-3dB = 1/(2*pi*R_f*C_f).",
+        "solution": "C_f,min = 0.8463 pF; f_-3dB = 188.06 kHz; photovoltaic mode minimizes dark current.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-7:photodiode-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding photodiodes and transimpedance amplifiers.",
+      "options": [
+        "A transimpedance amplifier pins the photodiode voltage near 0 V (or fixed reverse bias), yielding linear current-to-voltage conversion over many optical decades.",
+        "Reverse-biasing a PIN photodiode widens the depletion region, reducing junction capacitance C_j and speeding transit time.",
+        "Stray light reaching the detector causes Beer-Lambert absorbance curves to saturate and roll off at high optical concentration.",
+        "Increasing feedback resistor R_f by 4x increases thermal resistor noise voltage by 4x, leaving thermal-limited SNR unchanged."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "instrumentation-and-sensors-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that R_f thermal noise voltage scales as sqrt(4*k_B*T*R_f*B) while signal scales as R_f.",
+        "solution": "Statements 0, 1, and 2 hold; 4x larger R_f gives 4x signal and only 2x thermal noise voltage (+6 dB SNR).",
+        "lesson_ids": [
+          "instrumentation-and-sensors-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-7:tia-rf-snr-scaling",
+      "type": "single_choice",
+      "prompt": "In a thermal-noise-limited TIA (where feedback resistor noise exceeds shot and amplifier noise), increasing R_f from 100 kohm to 900 kohm (9x) changes signal voltage and thermal-noise-limited SNR by what factors?",
+      "options": [
+        "Signal rises 9x while thermal noise voltage rises 3x, improving SNR by 3x (+9.54 dB)",
+        "Both signal and noise rise 9x, leaving SNR unchanged",
+        "Signal rises 3x while noise rises 9x, reducing SNR by 3x",
+        "Signal rises 9x while thermal noise stays independent of R_f"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check V_sig = I_ph * R_f against V_n,Rf = sqrt(4*k_B*T*R_f*B).",
+        "solution": "Signal scales linearly with R_f (9x) while thermal noise scales as sqrt(R_f) (3x), giving 3x higher SNR.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-7:reverse-bias-capacitance",
+      "type": "single_choice",
+      "prompt": "Why does applying reverse bias (photoconductive mode) increase the usable bandwidth of a photodiode TIA?",
+      "options": [
+        "Reverse bias widens the semiconductor depletion layer, decreasing junction capacitance C_j and permitting smaller stabilizing C_f",
+        "Reverse bias halves the photon wavelength inside silicon",
+        "Reverse bias eliminates shot noise from photocurrent",
+        "Reverse bias removes the op-amp's gain-bandwidth limit"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Relate depletion thickness d to parallel-plate capacitance C_j = eps*A/d and C_f,min propto sqrt(C_in).",
+        "solution": "Wider depletion lowers C_j, which reduces C_in and lowers the required stabilizing C_f, extending f_-3dB.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-8:nernst-ph-potential",
+      "type": "numeric",
+      "prompt": "A glass pH electrode calibrated to E = 0 mV at isopotential pH_iso = 7.00 measures a synthetic solution at pH = 4.50 and T = 310.15 K (37.0 C). Calculate the electrode potential E in millivolts (positive for pH < 7). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 153.85101714763144,
+        "unit": "mV",
+        "tolerance": 0.3,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute S(T) = (ln(10)*R*T/F)*1000 mV/pH and multiply by (7.00 - pH).",
+        "solution": "S(310.15 K) = 61.540 mV/pH; E = 61.540 * 2.50 = 153.85 mV.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "nernst-02",
+            "prompt": "An alternate glass pH electrode calibrated to E = 0 mV at isopotential pH_iso = 7.00 measures a synthetic buffer at pH = 9.20 and T = 293.15 K (20.0 C). Calculate the signed electrode potential E in millivolts (negative for pH > 7). Enter the value and unit.",
+            "solution_spec": {
+              "answer": -127.96793356636711,
+              "unit": "mV",
+              "tolerance": 0.3,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Compute S(293.15 K) and multiply by (7.00 - 9.20) = -2.20.",
+              "solution": "S(293.15 K) = 58.167 mV/pH; E = -127.97 mV.",
+              "lesson_ids": [
+                "instrumentation-and-sensors-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-8:ise-electrometer-loading",
+      "type": "numeric",
+      "prompt": "A glass pH electrode with source impedance R_glass = 150 Mohm and cell EMF 250 mV is mistakenly connected to a general-purpose amplifier having R_in = 1.00 Gohm and input bias current I_B = 80.0 pA. Calculate the combined loading and bias-current voltage error magnitude in millivolts. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 44.60869565217391,
+        "unit": "mV",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Sum I_B * R_glass and voltage-divider loss V_cell * R_glass / (R_in + R_glass).",
+        "solution": "I_B*R_glass = 12.00 mV; divider drop = 250 * (150/1150) = 32.61 mV; total = 44.61 mV.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-8:clark-probe-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic amperometric Clark oxygen sensor (n = 4 electrons) has cathode area A = 1.20×10⁻⁶ m^2, polymer membrane thickness L_m = 25.0 um, O_2 diffusivity D_m = 2.00×10⁻⁹ m^2/s, and dissolved membrane surface concentration C_m = 0.250 mol/m^3. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "instrumentation-and-sensors-8-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "ilim_ua",
+          "type": "numeric",
+          "prompt": "Steady diffusion-limited current I_lim in uA.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tau_ms",
+          "type": "numeric",
+          "prompt": "Characteristic membrane diffusion lag tau_m in ms.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "membrane_role",
+          "type": "single_choice",
+          "prompt": "Why does the polymer membrane make a Clark probe less sensitive to bulk liquid stirring than a bare exposed cathode?",
+          "options": [
+            "Because membrane diffusion resistance L_m/D_m dominates the rate-limiting transport step",
+            "Because the membrane reverses the Nernst log dependence",
+            "Because the membrane increases oxygen diffusivity by 1000x"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ilim_ua",
+            "type": "numeric",
+            "answer": 9.262591883519999,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tau_ms",
+            "type": "numeric",
+            "answer": 31.662869888230556,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "membrane_role",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use I_lim = n*F*A*D_m*C_m / L_m and tau_m = L_m^2 / (pi^2 * D_m).",
+        "solution": "I_lim = 9.263 uA; tau_m = 31.66 ms.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-8:electrochemical-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding potentiometric and amperometric electrochemical sensors.",
+      "options": [
+        "At 298.15 K, a monovalent Nernst electrode has theoretical slope 59.16 mV per decade of ion activity.",
+        "Driven guard rings around high-impedance glass electrode inputs reduce PCB surface leakage currents.",
+        "Nikolsky-Eisenman selectivity accounts for interfering ions via additive activity K_ij * a_j^(z_i/z_j).",
+        "Doubling Clark membrane thickness L_m doubles steady-state diffusion current I_lim."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "instrumentation-and-sensors-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether I_lim = n*F*A*D_m*C_m / L_m increases or decreases when L_m doubles.",
+        "solution": "Statements 0, 1, and 2 hold; doubling L_m halves steady Clark current and quadruples response lag.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-8:clark-thickness-scaling",
+      "type": "single_choice",
+      "prompt": "Replacing a 30 um polymer membrane on an amperometric Clark sensor with a 15 um membrane (half thickness, identical material) produces what changes?",
+      "options": [
+        "Steady-state current I_lim doubles (2x) and membrane diffusion lag tau_m drops fourfold (0.25x)",
+        "Both I_lim and tau_m halve (0.5x)",
+        "I_lim quadruples (4x) while tau_m halves (0.5x)",
+        "I_lim stays constant while tau_m drops fourfold"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check L_m^-1 scaling in I_lim versus L_m^2 scaling in tau_m.",
+        "solution": "Halving L_m doubles the concentration gradient (2x I_lim) and cuts L_m^2/(pi^2*D_m) by 4x.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-8:nernst-relative-error",
+      "type": "single_choice",
+      "prompt": "At T = 298.15 K for a monovalent ion (z = +1), an uncompensated +2.57 mV liquid-junction drift causes approximately what relative error in inferred ion activity a_i?",
+      "options": [
+        "Roughly +10.0% (since F*Delta_E / (R*T) = 0.00257 / 0.02569 = 0.100)",
+        "Roughly +0.25%",
+        "Roughly +59.2%",
+        "Exactly +1.0%"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute Delta_a / a ~ (z*F/(R*T)) * Delta_E using thermal voltage RT/F = 25.69 mV.",
+        "solution": "At 298.15 K, thermal voltage RT/F = 25.69 mV, so +2.57 mV induces ~10.0% activity error.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-9:ina-total-output",
+      "type": "numeric",
+      "prompt": "A 3-op-amp instrumentation amplifier has R_1 = 24.5 kohm, R_G = 1.00 kohm, R_3/R_2 = 1.00, V_ref = 0 V, and CMRR = 94.0 dB. With V_diff = 20.0 mV and V_cm = +3.00 V, calculate total output voltage V_out in volts. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.0029928934724532,
+        "unit": "V",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute G = 1 + 2*R_1/R_G, CMRR_lin = 10^(CMRR_dB/20), and V_out = G*V_diff + (G/CMRR_lin)*V_cm.",
+        "solution": "G = 50.0, CMRR_lin = 50118.7; V_out = 1.000 + 0.00299 = 1.00299 V.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ina-02",
+            "prompt": "An alternate 3-op-amp instrumentation amplifier has R_1 = 49.5 kohm, R_G = 1.00 kohm, R_3/R_2 = 1.00, V_ref = 0 V, and CMRR = 100.0 dB. With V_diff = 15.0 mV and V_cm = +2.50 V, calculate total output voltage V_out in volts. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 1.5025,
+              "unit": "V",
+              "tolerance": 0.002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Compute G = 100, CMRR_lin = 1×10⁵, and V_out = G*V_diff + (G/1×10⁵)*V_cm.",
+              "solution": "G = 100.0; V_out = 1.500 + 0.00250 = 1.50250 V.",
+              "lesson_ids": [
+                "instrumentation-and-sensors-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-9:magnetic-loop-pickup",
+      "type": "numeric",
+      "prompt": "An untwisted sensor cable forms a rectangular ground loop of area A_loop = 40.0 cm^2 (4.00×10⁻³ m^2) perpendicular to a 60.0 Hz stray magnetic flux density B_rms = 0.250 mT (2.50×10⁻⁴ T). Calculate the induced RMS interference voltage in millivolts. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.37699111843077515,
+        "unit": "mV",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Apply Faraday's law for sinusoidal flux: V_ind,rms = 2*pi*f*B_rms*A_loop.",
+        "solution": "V_ind,rms = 2*pi*60*(2.50×10⁻⁴)*(4.00×10⁻³) = 0.3770 mV.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-9:ina-imbalance-table",
+      "type": "data_interpretation",
+      "prompt": "A 3-op-amp INA (R_1 = 24.5 kohm, R_G = 1.00 kohm, R_3/R_2 = 1.00, V_ref = 1.65 V, +/-3.3 V rails, CMRR_INA = 100 dB, R_cm = 100 Mohm) connects to a bridge with source resistance imbalance Delta_R_s = 500 ohm. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "instrumentation-and-sensors-9-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "gain_g",
+          "type": "numeric",
+          "prompt": "Differential gain G (V/V).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cmrr_eff_lin",
+          "type": "numeric",
+          "prompt": "Effective linear common-mode rejection ratio CMRR_eff (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "stage1_sat",
+          "type": "single_choice",
+          "prompt": "If V_cm = +2.80 V and V_diff = 25.0 mV on +/-3.3 V rails, why can Stage 1 clip even though ideal V_out = 1.65 + 1.25 = 2.90 V lies inside the rails?",
+          "options": [
+            "Stage 1 amplifies V_diff around V_cm, driving its upper op-amp node to 2.80 + 0.625 = +3.425 V beyond the +3.3 V rail",
+            "Stage 2 attenuates V_cm by 100x",
+            "Input bias current reverses Stage 1 polarity"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "gain_g",
+            "type": "numeric",
+            "answer": 50.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cmrr_eff_lin",
+            "type": "numeric",
+            "answer": 66666.66666666666,
+            "unit": "",
+            "tolerance": 500.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "stage1_sat",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 1/CMRR_eff = 10^(-5) + Delta_R_s/R_cm and check Stage-1 outputs V_cm +/- (G_1/2)*V_diff.",
+        "solution": "G = 50.0; 1/CMRR_eff = 1×10⁻⁵ + 5×10⁻⁶ = 1.5×10⁻⁵ -> CMRR_eff = 66666.7; Stage-1 node reaches +3.425 V.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-9:front-end-hygiene-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding instrumentation amplifier front-end design.",
+      "options": [
+        "AC-coupled or floating transducers require matched DC bias-return resistors to prevent input bias currents from saturating the INA.",
+        "Twisting differential wire pairs cancels far-field magnetic pickup by alternating loop polarity every half-twist.",
+        "Single-point star grounding breaks conductive ground loops driven by circulating return currents.",
+        "Increasing INA differential gain G always improves effective CMRR against external source-resistance mismatch."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "instrumentation-and-sensors-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether external divider error (Delta_R_s/R_cm)*V_cm enters *before* gain G.",
+        "solution": "Statements 0, 1, and 2 hold; source-imbalance error converts V_cm into differential input voltage prior to G.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-9:missing-bias-return",
+      "type": "single_choice",
+      "prompt": "When a floating piezoelectric sensor or capacitive coupling block connects directly to an FET-input INA with zero DC path to reference ground, what occurs within seconds?",
+      "options": [
+        "Input bias current charges the floating input capacitance until Stage 1 hits a supply rail",
+        "CMRR increases to infinity",
+        "The INA automatically self-biases to mid-supply V_ref",
+        "Differential gain drops to unity"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Trace where the constant DC input bias current I_B flows when faced with an open circuit at DC.",
+        "solution": "Even picoamp bias currents integrate onto input/coupling capacitance until the input exceeds common-mode headroom.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-9:twisted-pair-physics",
+      "type": "single_choice",
+      "prompt": "Why does twisting the two signal conductors of a differential sensor cable suppress 60 Hz magnetic hum?",
+      "options": [
+        "Adjacent half-twists present equal areas with opposite normal vectors, canceling net Faraday flux linkage",
+        "Twisting doubles wire resistance and blocks 60 Hz current",
+        "Twisting converts magnetic fields into electrostatic common-mode shifts",
+        "Twisting reduces conductor skin depth at 60 Hz"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply Faraday's law integral around alternating positive and negative loop segments.",
+        "solution": "Each twist reverses loop orientation relative to a uniform external B-field, canceling induced differential EMF.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-10:total-enbw-noise",
+      "type": "numeric",
+      "prompt": "A sensor with source resistance R_s = 15.0 kohm at T = 300 K feeds an op-amp (e_n = 6.0 nV/rtHz, i_n = 1.2 pA/rtHz) followed by a 1-pole low-pass filter at f_c = 2.00 kHz. Calculate the total input-referred RMS noise voltage in microvolts (uV). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.3826467268604163,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum e_n^2 + (i_n*R_s)^2 + 4*k_B*T*R_s, multiply by ENBW = (pi/2)*f_c, and take sqrt.",
+        "solution": "e_n,tot = 24.668 nV/rtHz; ENBW = 3141.6 Hz; V_n,rms = 1.3826 uV.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "noise-02",
+            "prompt": "An alternate sensor with source resistance R_s = 25.0 kohm at T = 300 K feeds an op-amp (e_n = 5.0 nV/rtHz, i_n = 0.80 pA/rtHz) followed by a 1-pole low-pass filter at f_c = 1.50 kHz. Calculate the total input-referred RMS noise voltage in microvolts (uV). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 1.4061671054105263,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute quadrature spectral density, multiply by (pi/2)*1500 Hz, and take sqrt.",
+              "solution": "e_n,tot = 28.969 nV/rtHz; V_n,rms = 1.4062 uV.",
+              "lesson_ids": [
+                "instrumentation-and-sensors-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-10:flicker-integrated-noise",
+      "type": "numeric",
+      "prompt": "An amplifier has white noise floor e_n,w = 20.0 nV/rtHz and 1/f corner frequency f_c = 150 Hz. Integrate S_v(f) = e_n,w^2 * (1 + f_c/f) from f_L = 0.10 Hz to f_H = 1000 Hz to find total RMS noise voltage in microvolts (uV). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.9760022655294254,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate e_n,w * sqrt((f_H - f_L) + f_c * ln(f_H / f_L)).",
+        "solution": "1000 - 0.10 + 150*ln(10000) = 2381.5 Hz; V_n,rms = 0.9760 uV.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-10:amp-noise-matching-table",
+      "type": "data_interpretation",
+      "prompt": "An amplifier datasheet specifies input voltage noise e_n = 5.0 nV/rtHz and current noise i_n = 1.0 pA/rtHz at T = 300 K. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "instrumentation-and-sensors-10-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "r_opt_ohm",
+          "type": "numeric",
+          "prompt": "Optimum noise-matching source resistance R_opt in ohms.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "en_tot_nv",
+          "type": "numeric",
+          "prompt": "Total input-referred noise density in nV/rtHz when R_s = 10.0 kohm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "flicker_avg",
+          "type": "single_choice",
+          "prompt": "Why does extending DC averaging time fail to drive pure 1/f flicker noise variance to zero?",
+          "options": [
+            "Because lowering f_L adds logarithmic power f_c*ln(f_H/f_L) that diverges slowly instead of shrinking as 1/T_obs",
+            "Because 1/f noise only exists above 1 MHz",
+            "Because 1/f noise equals zero at f = 0"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r_opt_ohm",
+            "type": "numeric",
+            "answer": 5000.0,
+            "unit": "",
+            "tolerance": 10.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "en_tot_nv",
+            "type": "numeric",
+            "answer": 17.04927799057778,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "flicker_avg",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use R_opt = e_n / i_n and quadrature sum sqrt(e_n^2 + (i_n*R_s)^2 + 4*k_B*T*R_s).",
+        "solution": "R_opt = 5000 ohm; e_n,tot(10 kohm) = 17.049 nV/rtHz.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-10:noise-budget-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding sensor-chain noise budgets.",
+      "options": [
+        "A 1-pole RC low-pass filter of -3 dB cutoff f_c has an Equivalent Noise Bandwidth of (pi/2)*f_c.",
+        "Independent noise sources must be summed as powers (root-sum-of-squares), never linearly as RMS amplitudes.",
+        "For source resistances R_s >> R_opt, op-amp current noise i_n*R_s dominates over op-amp voltage noise e_n.",
+        "Cooling a resistor from 300 K to 150 K halves its RMS thermal noise voltage e_n,R."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "instrumentation-and-sensors-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether e_n,R = sqrt(4*k_B*T*R) scales linearly or as sqrt(T).",
+        "solution": "Statements 0, 1, and 2 hold; halving absolute temperature cuts noise power by 2x and RMS voltage by sqrt(2).",
+        "lesson_ids": [
+          "instrumentation-and-sensors-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-10:noise-figure-3db",
+      "type": "single_choice",
+      "prompt": "An amplifier connected to a 10 kohm resistor exhibits total input-referred noise power density exactly equal to twice the resistor's Johnson-Nyquist thermal power density (4*k_B*T*R_s). What is its Noise Figure?",
+      "options": [
+        "3.01 dB (10*log10(2))",
+        "6.02 dB (20*log10(2))",
+        "1.00 dB",
+        "0.00 dB"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply NF = 10*log10(e_n,tot^2 / e_n,R^2).",
+        "solution": "Doubling noise power corresponds to 10*log10(2) = 3.01 dB Noise Figure.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-10:snr-minimum-signal",
+      "type": "single_choice",
+      "prompt": "If a sensor front end has input-referred RMS noise floor V_n,rms = 2.00 uV, what minimum sinusoidal RMS signal amplitude is needed to achieve SNR = 20.0 dB?",
+      "options": [
+        "20.0 uV (10^(20/20) * 2.00 uV)",
+        "200 uV (10^(20/10) * 2.00 uV)",
+        "4.00 uV",
+        "6.32 uV"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall SNR_dB = 20*log10(V_sig,rms / V_n,rms).",
+        "solution": "20 dB corresponds to a voltage amplitude ratio of 10^1 = 10, requiring 20.0 uV RMS.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-11:lockin-cosine-dc",
+      "type": "numeric",
+      "prompt": "A cosine-referenced lock-in amplifier receives a modulated carrier of peak amplitude A_sig = 14.0 mV at phase offset Delta_phi = 36.0 degrees relative to a unit-amplitude cosine reference. Calculate the demodulated DC output V_dc in millivolts. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5.663118960624632,
+        "unit": "mV",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Use V_dc = (1/2) * A_sig * cos(Delta_phi).",
+        "solution": "V_dc = 0.5 * 14.0 * cos(36 deg) = 5.6631 mV.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "lockin-02",
+            "prompt": "An alternate cosine-referenced lock-in amplifier receives a modulated carrier of peak amplitude A_sig = 18.0 mV at phase offset Delta_phi = 24.0 degrees relative to a unit-amplitude cosine reference. Calculate the demodulated DC output V_dc in millivolts. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 8.221909118783408,
+              "unit": "mV",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 0.5 * 18.0 * cos(24 deg).",
+              "solution": "V_dc = 8.2219 mV.",
+              "lesson_ids": [
+                "instrumentation-and-sensors-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-11:butterworth-min-fs",
+      "type": "numeric",
+      "prompt": "A signal band 0-150 Hz passes through a 4th-order (N = 4) Butterworth anti-aliasing filter with -3 dB corner f_c = 150 Hz. To guarantee at least 60.0 dB attenuation for any interferer folding back into [0, 150 Hz], calculate the minimum sampling frequency f_s in kilohertz (kHz). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.9935118823464789,
+        "unit": "kHz",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Find f_stop = f_c * (10^(A_dB/10) - 1)^(1/(2*N)), then set f_s = f_pass + f_stop.",
+        "solution": "f_stop = 150 * (1×10⁶ - 1)^(1/8) = 843.51 Hz; f_s = 0.150 + 0.8435 = 0.9935 kHz.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-11:aliasing-audit-table",
+      "type": "data_interpretation",
+      "prompt": "An ADC sampling at f_s = 2000 Hz digitizes a 0-200 Hz sensor signal behind a 2nd-order Butterworth filter (f_c = 250 Hz). An unshielded 400 mV-peak interferer enters at 1750 Hz before the filter. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "instrumentation-and-sensors-11-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "f_alias_hz",
+          "type": "numeric",
+          "prompt": "Apparent aliased frequency inside [0, f_s/2] in Hz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "amp_after_mv",
+          "type": "numeric",
+          "prompt": "Attenuated amplitude of the 1750 Hz tone after the 2nd-order filter in mV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "post_dsp",
+          "type": "single_choice",
+          "prompt": "Can a sharp brick-wall digital low-pass filter at 200 Hz remove an interferer that aliased to 100 Hz?",
+          "options": [
+            "No; once folded onto 100 Hz by sampling, the alias is indistinguishable from true baseband content",
+            "Yes; FIR digital filters undo aliasing",
+            "Yes; doubling ADC bit depth separates aliases"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "f_alias_hz",
+            "type": "numeric",
+            "answer": 250.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "amp_after_mv",
+            "type": "numeric",
+            "answer": 8.161565865007725,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "post_dsp",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute |1750 - 2000| = 250 Hz and apply 1/sqrt(1 + (1750/250)^4).",
+        "solution": "f_alias = 250 Hz; attenuated peak = 400 / sqrt(1 + 7^4) = 8.162 mV.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-11:lockin-antialias-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding synchronous lock-in detection and anti-aliasing filters.",
+      "options": [
+        "A dual-phase lock-in computes R = sqrt(X^2 + Y^2), removing dependence on carrier phase offset Delta_phi.",
+        "A 1-pole output LPF with time constant tau narrows lock-in equivalent noise bandwidth to ENBW = 1/(4*tau).",
+        "Oversampling (f_s >> 2*f_pass) widens the filter transition band, allowing lower-order analog anti-aliasing filters.",
+        "Switching a square-wave lock-in reference rejects all odd harmonics 3*f_0, 5*f_0 identically."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "instrumentation-and-sensors-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall the Fourier series of a square wave contains odd harmonics 3*f_0, 5*f_0 with amplitudes 1/3, 1/5.",
+        "solution": "Statements 0, 1, and 2 hold; square-wave demodulation remains sensitive to odd harmonics unless filtered.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-11:modulation-1f-escape",
+      "type": "single_choice",
+      "prompt": "Why does modulating a bridge excitation or LED source at f_0 = 5.0 kHz improve SNR when the amplifier has a 1/f flicker corner at 200 Hz?",
+      "options": [
+        "It shifts the narrow signal sidebands up to 5.0 kHz where 1/f noise is negligible and only the flat white floor remains",
+        "It lowers the thermal Johnson noise of the bridge resistors by 25x",
+        "It doubles the sensor's static physical gauge factor",
+        "It eliminates ADC quantization noise"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare noise power density S_v(f) at f ~ 1 Hz versus f = 5.0 kHz.",
+        "solution": "At 5.0 kHz >> 200 Hz, S_v(f) sits on the white floor rather than the elevated 1/f low-frequency skirt.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-11:nyquist-interferer-margin",
+      "type": "single_choice",
+      "prompt": "A baseband signal occupies 0 to 100 Hz while an unattenuated narrowband interferer exists at 350 Hz. What minimum sampling rate f_s ensures the interferer does not alias into [0, 100 Hz]?",
+      "options": [
+        "f_s > 450 Hz (so f_s - 350 > 100 Hz)",
+        "f_s > 200 Hz (2 * 100 Hz)",
+        "f_s > 350 Hz",
+        "f_s > 700 Hz"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Set the first Nyquist fold-back image f_s - f_int strictly above f_pass.",
+        "solution": "Requiring |350 - f_s| > 100 Hz gives f_s > 450 Hz.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-12:adc-quantization-rms",
+      "type": "numeric",
+      "prompt": "A 16-bit uniform ADC operates over a full-scale input span V_FSR = 5.00 V. Calculate its ideal RMS quantization noise e_q = LSB / sqrt(12) in microvolts (uV). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 22.024164931855232,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute LSB = V_FSR / 2^N, then divide by sqrt(12).",
+        "solution": "LSB = 76.294 uV; e_q = 76.294 / sqrt(12) = 22.024 uV.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "adc-02",
+            "prompt": "An alternate 14-bit uniform ADC operates over a full-scale input span V_FSR = 4.096 V. Calculate its ideal RMS quantization noise e_q = LSB / sqrt(12) in microvolts (uV). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 72.16878364870323,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute LSB = 4.096 / 2^14 = 250 uV and divide by sqrt(12).",
+              "solution": "LSB = 250.0 uV; e_q = 72.169 uV.",
+              "lesson_ids": [
+                "instrumentation-and-sensors-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-12:mux-settling-time",
+      "type": "numeric",
+      "prompt": "A multiplexed 16-bit SAR ADC with sampling capacitor C_sh = 40.0 pF is driven through total switch-plus-source resistance R_mux = 1200 ohm. Calculate the minimum acquisition time t_acq in microseconds (us) needed to settle within 0.5 LSB after a full-scale step. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.5656080993369152,
+        "unit": "us",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Use t_acq >= (N + 1)*ln(2) * R_mux * C_sh.",
+        "solution": "tau_mux = 48.0 ns; t_acq = 17 * ln(2) * 48.0 ns = 0.5656 us.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-12:adc-enob-jitter-table",
+      "type": "data_interpretation",
+      "prompt": "A 16-bit ADC (V_FSR = 5.00 V) logs SINAD = 86.0 dB at f_in = 10.0 kHz with RMS clock aperture jitter t_j,rms = 500 ps (5.00×10⁻¹⁰ s). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "instrumentation-and-sensors-12-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "enob_bits",
+          "type": "numeric",
+          "prompt": "Effective Number of Bits (ENOB) from SINAD.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "jitter_snr_db",
+          "type": "numeric",
+          "prompt": "Aperture-jitter SNR ceiling in dB at f_in = 10.0 kHz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "osr_gain",
+          "type": "single_choice",
+          "prompt": "If the same ADC samples at 16x oversampling ratio (OSR = 16) followed by digital decimation, by how much does ideal quantization SNR improve?",
+          "options": [
+            "+12.04 dB (+2.0 effective bits via 10*log10(16))",
+            "+48.2 dB (+8.0 effective bits)",
+            "+3.01 dB (+0.5 effective bits)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "enob_bits",
+            "type": "numeric",
+            "answer": 13.993355481727574,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "jitter_snr_db",
+            "type": "numeric",
+            "answer": 90.05700254611732,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "osr_gain",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use ENOB = (SINAD - 1.76)/6.02 and SNR_jitter = -20*log10(2*pi*f_in*t_j).",
+        "solution": "ENOB = 13.99 bits; SNR_jitter = 90.06 dB; OSR = 16 adds +10*log10(16) = +12.04 dB.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-12:adc-concepts-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding ADC specifications and acquisition front ends.",
+      "options": [
+        "Guaranteeing no missing codes in a uniform ADC requires differential nonlinearity |DNL| < 1 LSB.",
+        "Aperture jitter SNR degrades by 6.02 dB every time input signal frequency f_in doubles.",
+        "SAR ADC charge-redistribution switching injects transient current kickback onto the analog input, requiring a low-impedance buffer or reservoir capacitor.",
+        "Ideal quantization noise drops by 12 dB per added bit of resolution."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "instrumentation-and-sensors-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check 6.02 dB/bit scaling in SNR_ideal = 6.02*N + 1.76.",
+        "solution": "Statements 0, 1, and 2 hold; each extra ADC bit improves ideal SNR by 6.02 dB, not 12 dB.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-12:ratiometric-reference-drift",
+      "type": "single_choice",
+      "prompt": "A Wheatstone strain bridge and an ADC share the exact same 5.00 V excitation/reference supply V_ref. If V_ref drifts upward by +0.40%, what happens to the digitized output code?",
+      "options": [
+        "The output code remains invariant (0% error) because both bridge output and ADC LSB scale linearly with V_ref",
+        "The output code shifts upward by +0.40%",
+        "The output code shifts downward by -0.40%",
+        "Quantization noise doubles"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Take the ratio Code = (V_br / V_ref) * 2^N where V_br = V_ref * G_F * eps.",
+        "solution": "Ratiometric excitation cancels V_ref drift identically between bridge output and ADC full-scale range.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-12:mux-crosstalk-artifact",
+      "type": "single_choice",
+      "prompt": "When a multiplexed ADC switches rapidly from a 5.0 V channel to a 0.0 V high-impedance sensor channel with insufficient acquisition time t_acq < 5*tau_mux, what artifact appears?",
+      "options": [
+        "Inter-channel ghosting (memory crosstalk) pulls the second channel reading upward toward 5.0 V",
+        "The ADC bit resolution doubles on the second channel",
+        "Reference voltage drifts permanently downward",
+        "Aliasing frequency shifts above f_s"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider the residual charge left on C_sh when settling exp(-t_acq / tau_mux) is incomplete.",
+        "solution": "Incomplete RC settling leaves residual charge from the previous channel on C_sh, causing inter-channel memory error.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-13:is02-bridge-out",
+      "type": "numeric",
+      "prompt": "Using labs/sensor-channel-traces.csv, recompute the predicted amplified Wheatstone full-bridge output voltage for record IS02 in volts. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "V",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate V_ex * G_F * (strain_micro * 1×10⁻⁶) * ina_gain for IS02.",
+        "solution": "V_br(IS02) = 5.00 * 2.00 * 800e-6 * 250 = 2.00000 V.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "is06-br",
+            "prompt": "Using labs/sensor-channel-traces.csv, recompute the predicted amplified Wheatstone full-bridge output voltage for record IS06 in volts. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.8315999999999999,
+              "unit": "V",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 3.30 * 2.10 * 600e-6 * 200 for IS06.",
+              "solution": "V_br(IS06) = 0.83160 V.",
+              "lesson_ids": [
+                "instrumentation-and-sensors-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-13:is03-rtd-voltage",
+      "type": "numeric",
+      "prompt": "Using labs/sensor-channel-traces.csv, recompute the predicted 4-wire RTD terminal voltage for record IS03 in volts. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.1462,
+        "unit": "V",
+        "tolerance": 0.0005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate (rtd_i_ex_ma * 1×10⁻³) * rtd_r0_ohm * (1 + rtd_alpha_per_k * delta_t_k).",
+        "solution": "V_rtd(IS03) = 0.001 * 100.0 * (1 + 0.00385 * 120.0) = 0.146200 V.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile records IS01, IS04, and IS06 in labs/sensor-channel-traces.csv against first-principles 1-pole ENBW noise and ADC quantization equations. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "instrumentation-and-sensors-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "is01_noise_uv",
+          "type": "numeric",
+          "prompt": "Predicted output-referred RMS noise for IS01 in uV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "is04_ratio",
+          "type": "numeric",
+          "prompt": "Ratio of measured_total_noise_uv to predicted white-noise RMS for IS04.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "is06_lsb_uv",
+          "type": "numeric",
+          "prompt": "ADC LSB step size for IS06 in uV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "is04_diag",
+          "type": "single_choice",
+          "prompt": "What does the IS04 ratio indicate?",
+          "options": [
+            "Unmodeled excess noise (1/f flicker, power-supply ripple, or ground-loop pickup) exceeds the ideal thermal-plus-amp floor",
+            "Exact match with white-noise theory",
+            "The 14-bit ADC is disconnected"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "is01_noise_uv",
+            "type": "numeric",
+            "answer": 60.064729271847966,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "is04_ratio",
+            "type": "numeric",
+            "answer": 2.499999225401813,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "is06_lsb_uv",
+            "type": "numeric",
+            "answer": 250.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "is04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use V_n = G * sqrt((4*k_B*T*R_s + e_n^2)*(pi/2)*f_c) and LSB = V_FSR / 2^N.",
+        "solution": "IS01 noise = 60.065 uV; IS04 ratio = 2.500; IS06 LSB = 250.0 uV.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-13:lab-provenance-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about data provenance and trace hygiene in labs/sensor-channel-traces.csv.",
+      "options": [
+        "Records IS01-IS03 (bridge-gain-sweep) share identical transducer and source resistance parameters, so they are correlated sweep points rather than independent statistical replicates.",
+        "Leaving IS05 measured_total_noise_uv blank preserves unrecorded channel provenance without falsely imputing zero noise.",
+        "All six rows are labeled synthetic-original teaching traces rather than physical bench measurements.",
+        "Because IS01-IS03 share the same strain and source resistance, averaging their three outputs reduces bridge thermal uncertainty by sqrt(3)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "instrumentation-and-sensors-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether deterministic parameter sweeps across gain constitute independent repeated measurements.",
+        "solution": "Statements 0, 1, and 2 hold; sweep points at varying gain are not independent replicate draws.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-13:is05-missing-rule",
+      "type": "single_choice",
+      "prompt": "In record IS05 of labs/sensor-channel-traces.csv, the cell measured_total_noise_uv is blank and evidence_status is noise-channel-unrecorded. How should this field be handled?",
+      "options": [
+        "Preserve it as explicitly unrecorded; substituting 0 uV would falsely imply noiseless acquisition",
+        "Replace the blank with 0.0 uV so numerical scripts avoid empty strings",
+        "Copy IS04's mismatched 573.4 uV directly into IS05",
+        "Delete IS05 from the dataset entirely"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish missing telemetry from zero physical noise.",
+        "solution": "Blank means unrecorded; replacing missing noise with zero fabricates physically impossible noiseless data.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-13:is01-lsb-vs-noise",
+      "type": "single_choice",
+      "prompt": "Comparing IS01's output-referred RMS noise (60.07 uV) against its 16-bit ADC LSB (76.29 uV), which statement is accurate?",
+      "options": [
+        "Analog RMS noise is slightly smaller than 1 LSB (0.79 LSB), so quantization and analog noise contribute comparably",
+        "Analog RMS noise exceeds 100 LSB, completely burying ADC resolution",
+        "The ADC saturates above 5.0 V on IS01",
+        "IS01 exhibits zero quantization noise because V_br = 0.80 V"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Divide 60.07 uV by 76.29 uV.",
+        "solution": "60.07 / 76.29 = 0.787 LSB, placing IS01 right near the analog/quantization crossover.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-14:coupled-output-noise-mv",
+      "type": "numeric",
+      "prompt": "A strain bridge (R_b = 350 ohm, T = 300 K) feeds an INA (G = 250, e_n = 8.0 nV/rtHz) and a 1-pole LPF at f_c = 600 Hz. Calculate the output-referred analog RMS noise voltage in millivolts (mV). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.06412085720582777,
+        "unit": "mV",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate G * sqrt((4*k_B*T*R_b + e_n^2) * (pi/2)*f_c) and convert V to mV.",
+        "solution": "Input density = 8.355 nV/rtHz; V_n,out = 0.06412 mV.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "chain-02",
+            "prompt": "An alternate strain bridge (R_b = 1000 ohm, T = 300 K) feeds an INA (G = 300, e_n = 6.0 nV/rtHz) and a 1-pole LPF at f_c = 400 Hz. Calculate the output-referred analog RMS noise voltage in millivolts (mV). Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.05452190732845635,
+              "unit": "mV",
+              "tolerance": 0.002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Compute input density for R_b=1000 ohm and e_n=6 nV/rtHz, scale by G=300 and sqrt((pi/2)*400).",
+              "solution": "Input density = 7.250 nV/rtHz; V_n,out = 0.05452 mV.",
+              "lesson_ids": [
+                "instrumentation-and-sensors-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-14:coupled-chain-snr",
+      "type": "numeric",
+      "prompt": "Combine the analog output noise from the first problem (0.06410 mV RMS) in quadrature with a 14-bit 5.00 V ADC's quantization noise (88.09 uV RMS). For a sinusoidal signal spanning 3.50 V peak-to-peak (V_rms = 3.50 / (2*sqrt(2))), calculate total dynamic SNR in dB. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 81.10503711878874,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute V_n,tot = sqrt((0.06410 mV)^2 + (0.08809 mV)^2) and SNR = 20*log10(V_sig,rms / V_n,tot).",
+        "solution": "V_n,tot = 0.1090 mV; V_sig,rms = 1.2374 V; SNR = 81.11 dB.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-14:coupled-constraints-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate a coupled sensor chain with V_ex = 5.00 V, G_F = 2.00, eps_fs = 1200 microstrain, G_INA = 320, V_cm = 2.50 V, CMRR = 108 dB, 2nd-order Butterworth LPF f_c = 800 Hz, f_s = 10000 Hz, and f_sig = 400 Hz. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "instrumentation-and-sensors-14-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "vout_fs_v",
+          "type": "numeric",
+          "prompt": "Full-scale amplified bridge output in V.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "vcm_err_mv",
+          "type": "numeric",
+          "prompt": "Output-referred common-mode error in mV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "alias_att",
+          "type": "numeric",
+          "prompt": "2nd-order Butterworth attenuation factor at f_s - f_sig.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decouple_lever",
+          "type": "single_choice",
+          "prompt": "Which single adjustment tightens alias attenuation without altering headroom V_out,fs, CM error, or self-heating?",
+          "options": [
+            "Increase sampling rate f_s (oversampling) or lower LPF corner f_c",
+            "Double bridge excitation V_ex",
+            "Double INA gain G_INA"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "vout_fs_v",
+            "type": "numeric",
+            "answer": 3.8399999999999994,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "vcm_err_mv",
+            "type": "numeric",
+            "answer": 3.184857364427976,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "alias_att",
+            "type": "numeric",
+            "answer": 0.006944277001512321,
+            "unit": "",
+            "tolerance": 0.0002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decouple_lever",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use V_out = V_ex*G_F*eps*G_INA, V_cm,err = G_INA*V_cm/10^(CMRR/20), and A = 1/sqrt(1 + ((f_s-f_sig)/f_c)^4).",
+        "solution": "V_out = 3.840 V; V_cm,err = 3.185 mV; A_alias = 0.006944.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-14:chain-tradeoffs-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about coupled sensor-chain sensitivity levers.",
+      "options": [
+        "Raising INA gain G_INA suppresses the relative impact of ADC quantization noise without improving input-referred thermal SNR.",
+        "Raising excitation V_ex improves transducer SNR relative to fixed op-amp noise while increasing bridge self-heating as V_ex^2.",
+        "Increasing sampling rate f_s strengthens anti-aliasing attenuation without changing static bridge self-heating or headroom.",
+        "Raising INA gain G_INA lowers output-referred common-mode error V_cm,err."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "instrumentation-and-sensors-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether V_cm,err = G_INA * V_cm / CMRR increases or decreases with G_INA.",
+        "solution": "Statements 0, 1, and 2 hold; higher G_INA amplifies common-mode feedthrough linearly.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-14:cutoff-noise-vs-alias",
+      "type": "single_choice",
+      "prompt": "Doubling the 1-pole anti-aliasing cutoff f_c from 500 Hz to 1000 Hz produces what effect on output-referred white RMS noise?",
+      "options": [
+        "RMS noise increases by sqrt(2) (1.414x) because ENBW = (pi/2)*f_c doubles",
+        "RMS noise doubles (2x)",
+        "RMS noise drops by sqrt(2)",
+        "RMS noise stays unchanged"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check V_n,rms propto sqrt(ENBW) propto sqrt(f_c).",
+        "solution": "White noise power integrates linearly over f_c, so RMS amplitude scales as sqrt(f_c).",
+        "lesson_ids": [
+          "instrumentation-and-sensors-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-14:headroom-noise-lever",
+      "type": "single_choice",
+      "prompt": "If a sensor channel is currently ADC quantization-noise limited (e_q >> G_INA * e_n,in,rms) and has generous voltage headroom (V_out,fs = 0.40 V on a 5.0 V rail), which change boosts SNR without increasing bridge self-heating?",
+      "options": [
+        "Increase INA gain G_INA (e.g., 8x to 3.20 V full-scale) to lift the signal above ADC quantization noise",
+        "Quadruple bridge excitation V_ex",
+        "Reduce ADC bit resolution from 16 to 12 bits",
+        "Remove the anti-aliasing filter"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "When quantization noise dominates and headroom is available, scaling analog gain before the ADC improves dynamic range with zero extra bridge power.",
+        "solution": "Raising G_INA utilizes unused ADC full-scale span, overcoming e_q without touching bridge dissipation.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-project-guide:rehearsal-r1-vout",
+      "type": "numeric",
+      "prompt": "From assignments/sensor-daq-rehearsal.csv, compute the full-scale amplified output V_out,fs for rehearsal candidate R_DAQ_1 in volts. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3.75,
+        "unit": "V",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate V_ex * G_F * (strain_fs_micro * 1×10⁻⁶) * ina_gain for R_DAQ_1.",
+        "solution": "V_out,fs(R_DAQ_1) = 5.00 * 2.00 * 1500e-6 * 250 = 3.7500 V.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "r2-vout",
+            "prompt": "From assignments/sensor-daq-rehearsal.csv, compute the full-scale amplified output V_out,fs for rehearsal candidate R_DAQ_2 in volts. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 6.0,
+              "unit": "V",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 10.00 * 2.00 * 2000e-6 * 150 for R_DAQ_2.",
+              "solution": "V_out,fs(R_DAQ_2) = 6.0000 V (exceeding 4.50 V).",
+              "lesson_ids": [
+                "instrumentation-and-sensors-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-project-guide:rehearsal-r1-vntot",
+      "type": "numeric",
+      "prompt": "From assignments/sensor-daq-rehearsal.csv, compute the combined analog-plus-ADC RMS noise V_n,tot for R_DAQ_1 in millivolts (mV) at T = 300.0 K. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.06254039320008063,
+        "unit": "mV",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Sum G^2*(4*k_B*300*R_b + e_n^2)*(pi/2)*f_c and (V_FSR/2^N)^2 / 12 under sqrt, then convert to mV.",
+        "solution": "V_n,tot(R_DAQ_1) = 0.06254 mV (<= 0.250 mV).",
+        "lesson_ids": [
+          "instrumentation-and-sensors-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Reconcile rehearsal candidates R_DAQ_1 and R_DAQ_2 from assignments/sensor-daq-rehearsal.csv against all five project screening thresholds. Enter numeric responses as bare numbers.",
+      "points": 5,
+      "objective_ids": [
+        "instrumentation-and-sensors-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_cm_mv",
+          "type": "numeric",
+          "prompt": "R_DAQ_1 output-referred common-mode error V_cm,err in mV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_cm_mv",
+          "type": "numeric",
+          "prompt": "R_DAQ_2 output-referred common-mode error V_cm,err in mV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_alias",
+          "type": "numeric",
+          "prompt": "R_DAQ_1 2nd-order alias attenuation A_alias (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_dt_sh",
+          "type": "numeric",
+          "prompt": "R_DAQ_2 bridge self-heating rise Delta_T_sh in K.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate clears all five synthetic DAQ screening thresholds?",
+          "options": [
+            "Only R_DAQ_1 clears all five checks while R_DAQ_2 fails all five",
+            "Only R_DAQ_2 clears all five checks",
+            "Both R_DAQ_1 and R_DAQ_2 clear all five checks"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_cm_mv",
+            "type": "numeric",
+            "answer": 1.9764235376052375,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_cm_mv",
+            "type": "numeric",
+            "answer": 47.321800836014475,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_alias",
+            "type": "numeric",
+            "answer": 0.001795458180414504,
+            "unit": "",
+            "tolerance": 0.0002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_dt_sh",
+            "type": "numeric",
+            "answer": 2.604166666666667,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply the five shared formulas in the Project Guide to R_DAQ_1 and R_DAQ_2.",
+        "solution": "R_DAQ_1 V_cm = 1.9764 mV, A_alias = 0.0018; R_DAQ_2 V_cm = 47.32 mV, dT = 2.6042 K.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every accurate simplifying assumption embedded in the five synthetic DAQ screening equations.",
+      "options": [
+        "The noise equation models white thermal and amplifier noise across (pi/2)*f_c while omitting low-frequency 1/f flicker noise.",
+        "Common-mode error assumes ideal balanced source impedances (Delta_R_s = 0) at the INA inputs.",
+        "The anti-aliasing filter uses an ideal 2nd-order Butterworth response unaffected by op-amp GBW roll-off.",
+        "The five algebraic inequalities validate clinical safety and regulatory FDA 510(k) equivalence."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "instrumentation-and-sensors-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Identify idealized circuit approximations and reject regulatory/clinical equivalence claims.",
+        "solution": "Statements 0, 1, and 2 describe actual model idealizations; algebraic screening confers no regulatory or clinical claim.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-project-guide:rehearsal-r2-alias",
+      "type": "numeric",
+      "prompt": "From assignments/sensor-daq-rehearsal.csv, compute the 2nd-order Butterworth alias attenuation factor A_alias for R_DAQ_2. Enter the dimensionless value only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.15799050110667284,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 1 / sqrt(1 + ((f_s - f_sig)/f_c)^4) for R_DAQ_2.",
+        "solution": "(12000 - 2000)/4000 = 2.50; A_alias(R_DAQ_2) = 1/sqrt(1 + 2.50^4) = 0.15799 (> 0.0100).",
+        "lesson_ids": [
+          "instrumentation-and-sensors-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-project-guide:project-scope-boundary",
+      "type": "single_choice",
+      "prompt": "If a candidate design in sensor-daq-candidates.csv clears all five synthetic project thresholds, what does that establish?",
+      "options": [
+        "Only mathematical satisfaction of five idealized algebraic inequalities; it provides no medical-device regulatory clearance, clinical diagnosis, or human safety certification",
+        "Automatic FDA 510(k) and CE MDR clearance for patient monitoring",
+        "Verified EMC compliance under physical PCB fabrication",
+        "Approved clinical dosing calibration"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish idealized mathematical screening from physical/regulatory qualification.",
+        "solution": "Clearing synthetic equations establishes internal algebraic feasibility only, never clinical or regulatory readiness.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-15:wls-slope",
+      "type": "numeric",
+      "prompt": "Fit y = m*x + b via heteroscedastic Weighted Least Squares (w_i = 1/sigma_i^2) to synthetic points (x, y, sigma): (0.0, 0.20, 0.05), (4.0, 2.18, 0.10), (8.0, 4.22, 0.10). Calculate the WLS slope estimate m_hat. Enter the dimensionless value only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.5014285714285714,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute weights [400, 100, 100], S_w, S_wx, S_wy, S_wxx, S_wxy, and m_hat = (S_w*S_wxy - S_wx*S_wy)/Delta.",
+        "solution": "S_w = 600, S_wx = 1200, S_wxx = 8000, Delta = 3.36×10⁶; m_hat = 0.50143.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "wls-02",
+            "prompt": "Fit y = m*x + b via heteroscedastic Weighted Least Squares (w_i = 1/sigma_i^2) to alternate points (x, y, sigma): (0.0, 0.10, 0.05), (5.0, 3.12, 0.10), (10.0, 6.08, 0.10). Calculate the WLS slope estimate m_hat. Enter the dimensionless value only.",
+            "solution_spec": {
+              "answer": 0.5988571428571429,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use weights [400, 100, 100], Delta = 5.25×10⁶, and evaluate m_hat.",
+              "solution": "m_hat = 0.59886.",
+              "lesson_ids": [
+                "instrumentation-and-sensors-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-15:wls-slope-se",
+      "type": "numeric",
+      "prompt": "For the first 3-point WLS fit above ((0, 0.20, 0.05), (4, 2.18, 0.10), (8, 4.22, 0.10)), calculate the slope standard error sigma_m_hat = sqrt(S_w / Delta). Enter the dimensionless value only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.01336306209562122,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate sqrt(S_w / (S_w*S_wxx - S_wx^2)).",
+        "solution": "sigma_m_hat = sqrt(600 / 3.36×10⁶) = 0.01336.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-15:wls-diagnostics-table",
+      "type": "data_interpretation",
+      "prompt": "Complete the WLS diagnostic audit for the dataset (0.0, 0.20, 0.05), (4.0, 2.18, 0.10), (8.0, 4.22, 0.10) where m_hat = 0.501786. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "instrumentation-and-sensors-15-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "b_hat",
+          "type": "numeric",
+          "prompt": "Weighted least-squares intercept estimate b_hat (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "chi2_val",
+          "type": "numeric",
+          "prompt": "Dimensionless goodness-of-fit chi^2 statistic.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "se_y8",
+          "type": "numeric",
+          "prompt": "Predicted calibration uncertainty sigma_y_hat at x_0 = 8.0.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "chi_diag",
+          "type": "single_choice",
+          "prompt": "If a similar 10-point WLS calibration yields reduced chi_nu^2 = 8.5, what is the primary diagnostic?",
+          "options": [
+            "Linear model misspecification (unmodeled nonlinearity) or underestimated sigma_i",
+            "Perfect agreement with the straight-line model",
+            "Weights w_i were too small by 8.5x"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "b_hat",
+            "type": "numeric",
+            "answer": 0.19714285714285723,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "chi2_val",
+            "type": "numeric",
+            "answer": 0.06857142857142728,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "se_y8",
+            "type": "numeric",
+            "answer": 0.08997354108424374,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "chi_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use b_hat = (S_wxx*S_wy - S_wx*S_wxy)/Delta, chi^2 = sum w_i*(y_i - m_hat*x_i - b_hat)^2, and Var(y_hat(x_0)) = 1/S_w + (x_0 - x_bar_w)^2 * S_w / Delta.",
+        "solution": "b_hat = 0.19714; chi^2 = 0.0686; sigma_y_hat(8.0) = 0.08997.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-15:wls-principles-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding WLS sensor calibration and end-to-end uncertainty synthesis.",
+      "options": [
+        "Weighting by w_i = 1/sigma_i^2 gives greater statistical leverage to low-uncertainty calibration points.",
+        "Centering x around the weighted centroid x_bar_w = S_wx/S_w decorrelates slope and intercept errors (cov(m_hat, b_hat) = 0).",
+        "Downstream ADC quantization noise and front-end thermal noise add in quadrature with calibration prediction variance.",
+        "Reduced chi_nu^2 = chi^2 / (n - 2) carries units of volts squared."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "instrumentation-and-sensors-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the units of (y_i - y_fit_i)^2 / sigma_i^2.",
+        "solution": "Statements 0, 1, and 2 hold; chi^2 is strictly dimensionless because numerator and denominator both have units of y^2.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-15:chi2-dimensional-check",
+      "type": "single_choice",
+      "prompt": "In a heteroscedastic WLS fit of voltage y [V] versus pressure x [kPa] with uncertainties sigma_i [V], what are the physical units of S_w, Delta = S_w*S_wxx - S_wx^2, and chi^2?",
+      "options": [
+        "S_w has units V^-2, Delta has units V^-4*kPa^2, and chi^2 is dimensionless",
+        "All three quantities are dimensionless",
+        "chi^2 has units of V^2 and S_w has units of kPa^-2",
+        "Delta has units of V*kPa"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Track w_i = 1/sigma_i^2 [V^-2] through S_w, S_wx [V^-2*kPa], and S_wxx [V^-2*kPa^2].",
+        "solution": "S_w [V^-2], S_wxx [V^-2*kPa^2], so Delta [V^-4*kPa^2], while (y - y_fit)^2/sigma^2 is dimensionless.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-15:prediction-centroid-variance",
+      "type": "single_choice",
+      "prompt": "At what input coordinate x_0 is the WLS calibration line prediction variance Var(y_hat(x_0)) minimized?",
+      "options": [
+        "At the weighted centroid x_0 = x_bar_w = S_wx / S_w, where Var(y_hat) = 1 / S_w",
+        "Always at the origin x_0 = 0 regardless of the calibration range",
+        "At the largest extrapolated point x_0 -> infinity",
+        "At the unweighted median of x_i"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect Var(y_hat(x_0)) = 1/S_w + (x_0 - x_bar_w)^2 * S_w / Delta.",
+        "solution": "The quadratic penalty (x_0 - x_bar_w)^2 vanishes identically at x_0 = x_bar_w.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-16:self-heating-cubic-probe",
+      "type": "numeric",
+      "prompt": "A synthetic bridge outputs an unexplained +6.40 mV zero-load offset at V_ex = 4.00 V. If the entire offset is caused by excitation self-heating drift (Delta_V_sh proportional to V_ex^3), what offset voltage in millivolts (mV) will appear when V_ex is halved to 2.00 V? Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.8,
+        "unit": "mV",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Scale the offset by (V_ex,new / V_ex,old)^3 = (1/2)^3 = 1/8.",
+        "solution": "Self-heating offset scales cubically: 6.40 * (0.5)^3 = 0.800 mV (vs. 3.20 mV for linear resistor mismatch).",
+        "lesson_ids": [
+          "instrumentation-and-sensors-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "sh-02",
+            "prompt": "An alternate bridge outputs an unexplained +2.00 mV zero-load offset at V_ex = 3.00 V. If the entire offset is caused by excitation self-heating drift (Delta_V_sh proportional to V_ex^3), what offset voltage in millivolts (mV) will appear when V_ex is doubled to 6.00 V? Enter the value and unit.",
+            "solution_spec": {
+              "answer": 16.0,
+              "unit": "mV",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Scale +2.00 mV by 2^3 = 8.",
+              "solution": "Self-heating offset grows by 2^3 = 8x to 16.00 mV.",
+              "lesson_ids": [
+                "instrumentation-and-sensors-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-16:cmrr-imbalance-separation",
+      "type": "numeric",
+      "prompt": "Two competing INA models (both with G = 100, CMRR_INA = 100 dB = 1×10⁵) produce identical V_cm,err = 3.00 mV at V_cm = 3.00 V when leads are balanced (Delta_R_s = 0), but differ in common-mode input impedance (M1: R_cm = 20.0 Mohm; M2: R_cm = 200 Mohm). Injecting Delta_R_s = 1.00 kohm separates their output errors by how many microvolts (uV)? Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 13500.000000000004,
+        "unit": "",
+        "tolerance": 10.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate G*V_cm*(1×10⁻⁵ + Delta_R_s/R_cm) for M1 and M2 and take their difference in uV.",
+        "solution": "M1 error = 18.00 mV, M2 error = 4.50 mV; separation = 13500.0 uV.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-16:model-identifiability-table",
+      "type": "data_interpretation",
+      "prompt": "Two dynamic models both yield |H|/K = 0.7071 at f = 200 Hz: Model M1 is a 1st-order filter (f_c = 200 Hz) and Model M2 is a 2nd-order sensor (f_n = 200 Hz, zeta = 0.7071). Enter numeric responses at an orthogonal probe f = 400 Hz as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "instrumentation-and-sensors-16-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "m1_400hz",
+          "type": "numeric",
+          "prompt": "Model M1 normalized magnitude |H|/K at 400 Hz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "m2_400hz",
+          "type": "numeric",
+          "prompt": "Model M2 normalized magnitude |H|/K at 400 Hz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "phase_probe",
+          "type": "single_choice",
+          "prompt": "Even at f = 200 Hz alone, what orthogonal measurement breaks the M1 vs. M2 degeneracy immediately?",
+          "options": [
+            "Phase lag (-45 deg for 1st-order M1 vs. -90 deg for 2nd-order M2 at f_n)",
+            "Repeating DC gain at 0 Hz",
+            "Doubling ADC bit resolution"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "m1_400hz",
+            "type": "numeric",
+            "answer": 0.4472135954999579,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "m2_400hz",
+            "type": "numeric",
+            "answer": 0.24253562503633297,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "phase_probe",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate 1/sqrt(1 + (400/200)^2) for M1 and 1/sqrt((1 - r^2)^2 + (2*zeta*r)^2) at r = 2 for M2.",
+        "solution": "At 400 Hz, M1 gives 0.4472 while M2 rolls off twice as steeply to 0.2425; at 200 Hz, phase is -45 vs -90 deg.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors data-interpretation item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-16:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding sensor model identifiability and orthogonal diagnostic probes.",
+      "options": [
+        "Stepping bridge excitation V_ex separates linear mechanical/resistance mismatch (scales as V_ex) from self-heating drift (scales as V_ex^3).",
+        "Shorting differential INA pins directly at the IC input isolates internal IC CMRR from external cable resistance imbalance.",
+        "Varying fluid flow speed separates surface convective resistance R_th from probe thermal heat capacity C_th.",
+        "A single steady-state scalar voltage reading at one excitation uniquely identifies every bridge, amplifier, and thermal parameter simultaneously."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "instrumentation-and-sensors-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check which perturbations act orthogonally on distinct physical scaling laws.",
+        "solution": "Statements 0, 1, and 2 describe orthogonal probes; one scalar point leaves lumped parameters confounded.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-16:thermistor-self-heating-probe",
+      "type": "single_choice",
+      "prompt": "An NTC thermistor in stagnant air shows an unexpectedly warm steady-state resistance reading. How can a designer verify whether the error is self-heating versus genuine ambient warming without moving the probe?",
+      "options": [
+        "Reduce bias current I_bias by 2x (cutting Joule power 4x) and check whether the inferred temperature drops toward ambient",
+        "Double the ADC sampling rate f_s",
+        "Add a 60 Hz notch filter",
+        "Increase the Beta parameter in software"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Notice that bias power I_bias^2 * R varies with bias current while true ambient temperature does not.",
+        "solution": "Stepping I_bias downward reduces self-heating I^2*R/G_th quadratically while leaving true fluid temperature unchanged.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-16:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "Which statement accurately characterizes the scope boundary of this case analysis and course package?",
+      "options": [
+        "It examines mathematical model identifiability on idealized synthetic sensor chains and makes no clinical diagnostic, FDA/EMA regulatory approval, commercialization, or human dosing claims",
+        "It establishes clinical diagnostic sensitivity and FDA 510(k) substantial equivalence",
+        "It provides validated patient monitoring thresholds for hospital deployment",
+        "It replaces ISO 13485 quality-system design history files"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check the explicit exclusions documented across course.json, syllabus.md, and scope-crosswalk.md.",
+        "solution": "The package is strictly formative synthetic engineering education with zero clinical, regulatory, commercial, or dosing claims.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}

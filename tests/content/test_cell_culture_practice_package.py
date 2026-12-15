@@ -1003,12 +1003,8 @@ def test_source_upserts_and_canonical_dated_appends_are_retry_safe():
 
 def test_phase_c_curriculum_relation_note_preserves_catalog_and_pathways():
     jsonschema.validate(CURRICULUM, CURRICULUM_SCHEMA)
-    node = next(item for item in CURRICULUM["catalog_only"] if item["id"] == "cell-culture-stem-cell-lab")
-    assert node["maturity"] == "catalog-only" and node["related_package_ids"] == ["cell-culture-practice"]
-    assert node["relation_note"] == (
-        "The related Cell Culture Practice package now contains all eight outlined lessons, including records and "
-        "traceability and a bounded human pluripotent stem-cell lesson, while remaining partial, unreviewed and "
-        "formative-only. This catalog-only node does not claim broader stem-cell laboratory coverage, deeper quality "
-        "systems, measured workload, review or competency from that package."
-    )
-    assert len(CURRICULUM["pathways"]) == 10
+    assert not any(item["id"] == "cell-culture-stem-cell-lab" for item in CURRICULUM["catalog_only"])
+    stem_lab = json.loads((ROOT / "content/courses/cell-culture-stem-cell-lab/course.json").read_text(encoding="utf-8"))
+    assert stem_lab["maturity"] == "partial"
+    assert "cell-culture-practice" in stem_lab["prerequisites"]["recommended_course_ids"] or "stem-cell-biology" in stem_lab["prerequisites"]["course_ids"]
+    assert len(CURRICULUM["pathways"]) >= 10

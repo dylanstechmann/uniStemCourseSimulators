@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "biotherapeutic-manufacturing",
+  "cases": [
+    {
+      "id": "biotherapeutic-manufacturing:case",
+      "prompt": "A synthetic Langmuir resin isotherm match at C = 1.00 g/L gives q = 25.0 g/L, and a single-concentration TFF flux reading at C_b = 50.0 g/L gives J = 28.0 L/(m^2*h). Explain why neither scalar observation uniquely identifies (q_max, K_L) or (k_m, C_w), and propose two orthogonal perturbations that break these degeneracies without making regulatory, clinical, or dosing claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-16-objective-1",
+        "biotherapeutic-manufacturing-16-objective-2",
+        "biotherapeutic-manufacturing-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "biotherapeutic-manufacturing-case-criterion-1",
+          "criterion": "Identifies that a single-concentration Langmuir match constrains only a curve in (q_max, K_L) and requires multi-concentration saturation measurements.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "biotherapeutic-manufacturing-case-criterion-2",
+          "criterion": "Explains that varying bulk retentate concentration C_b across a flux sweep isolates slope -k_m and wall gel concentration C_w.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "biotherapeutic-manufacturing-case-criterion-3",
+          "criterion": "Keeps conclusions strictly bounded to synthetic parameter identifiability without clinical, regulatory BLA/CMC, lot-release, or therapeutic dosing claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing:project-m1-harvest",
+      "prompt": "Purification-train project milestone 1 (suggested week 13). Compute centrifuge load ratio Q/Sigma in L/(m^2*h) and capture resin cycle count N_cyc for candidates P_B1, P_B2, P_B3, and P_B4 in assessment-specs/purification-train-candidates.csv and check Q/Sigma <= 3.00 and N_cyc <= 6.00 (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed Q/Sigma and N_cyc = (V_br*titer*Y_harv)/(DBC*V_col) independently for P_B1..P_B4 without reusing rehearsal numbers.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I flagged P_B3 as failing both Q/Sigma (3.619 > 3.00) and N_cyc (8.426 > 6.00) while P_B1, P_B2, and P_B4 pass both bounds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the constant-Sigma and flow-independent DBC idealizations.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing:project-m2-tff",
+      "prompt": "Purification-train project milestone 2 (suggested week 13). Compute TFF diafiltration residual salt concentration C_salt,res in mM for P_B1..P_B4 and compare against the 0.50 mM screening bound (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I evaluated C_salt,res = C_0 * exp(-N_D*(1 - sigma_s)) accurately across all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I verified that P_B1, P_B2, and P_B4 clear <= 0.50 mM while P_B3 fails (1.338 mM > 0.50 mM).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted the constant sieving rejection sigma_s assumption across ionic strength changes.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing:project-m3-hcp",
+      "prompt": "Purification-train project milestone 3 (suggested week 13). Compute cumulative residual HCP_final = HCP_load / (CF_cap * CF_pol) in ppm for P_B1..P_B4 and check margin below 10.0 ppm (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I divided load_hcp_ppm by the product of capture and polishing clearance factors for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified both P_B2 (15.0 ppm) and P_B3 (15.87 ppm) as exceeding the 10.0 ppm bound while P_B1 (8.31 ppm) and P_B4 (7.50 ppm) pass.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that fixed multiplicative CF values neglect feed-load resin saturation.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing:project-m4-capability",
+      "prompt": "Purification-train project milestone 4 (suggested week 14). Compute process capability C_pk for P_B1..P_B4, apply all five screening thresholds jointly, and document every passing candidate and every rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I evaluated C_pk = min((USL - mu)/(3*sigma), (mu - LSL)/(3*sigma)) for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_B1 and P_B4 as passing all five thresholds, P_B2 as failing only HCP_final (15.0 > 10.0 ppm), and P_B3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I confirmed my calculation script on the separate rehearsal CSV (R_TRAIN_1, R_TRAIN_2) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing:project-m5-limits-scope",
+      "prompt": "Purification-train project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an orthogonal analytical check for each, and separate algebraic screening from clinical, regulatory, or dosing claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., shear-free Q/Sigma, flow-independent DBC, constant sigma_s, non-saturating CF, stationary normal C_pk).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed orthogonal analytical probes (e.g., multi-residence breakthrough sweeps, multi-Cb TFF sweeps, multivariate RSM corners).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from regulatory submissions, clinical trials, commercial lot release, and therapeutic dosing claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

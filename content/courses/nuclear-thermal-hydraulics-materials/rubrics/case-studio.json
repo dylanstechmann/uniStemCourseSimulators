@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "nuclear-thermal-hydraulics-materials",
+  "cases": [
+    {
+      "id": "nuclear-thermal-hydraulics-materials:case",
+      "prompt": "A synthetic drift-flux calculation at mixture flux j = 1.75 m/s (j_g = 1.260 m/s) matches void fraction alpha = 0.55082, and a single-power fuel pellet observation yields T_cl = 1450 K at q' = 32.0 kW/m. Explain why neither single-point match uniquely identifies (C_0, V_gj) or (h_g, f_p) and propose two orthogonal perturbations that break these degeneracies without making operational or licensing claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-16-objective-1",
+        "nuclear-thermal-hydraulics-materials-16-objective-2",
+        "nuclear-thermal-hydraulics-materials-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "nuclear-thermal-hydraulics-materials-case-criterion-1",
+          "criterion": "Explains that j_g/alpha = C_0*j + V_gj constrains only one linear combination at fixed j and requires sweeping total flux j across low and high flow rates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "nuclear-thermal-hydraulics-materials-case-criterion-2",
+          "criterion": "Explains that varying linear heat rate q' and coolant/surface temperature separates linear gap conductance h_g from exponential fuel conductivity integral f_p.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "nuclear-thermal-hydraulics-materials-case-criterion-3",
+          "criterion": "Keeps analysis bounded to synthetic mathematical identifiability without NRC licensing, operational scram, enrichment, or biological-exposure claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials:project-m1-hydraulics-dnb",
+      "prompt": "Coupled thermal-hydraulic & fuel-materials project milestone 1 (suggested week 13). Compute exit void fraction alpha_exit and boiling-crisis margin MDNBR for candidates P_THM1..P_THM4 in assessment-specs/th-materials-candidates.csv and test alpha_exit <= 0.750 and MDNBR >= 1.40 (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed alpha_exit and MDNBR independently for P_THM1..P_THM4 without reusing rehearsal outputs.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I flagged P_THM2 (MDNBR = 1.250 < 1.40) and P_THM3 (alpha_exit = 0.8062 > 0.750, MDNBR = 1.220 < 1.40).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the constant-slip and uniform-flux CHF idealizations.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials:project-m2-natural-circ",
+      "prompt": "Coupled thermal-hydraulic & fuel-materials project milestone 2 (suggested week 13). Compute passive single-phase natural-circulation decay-heat temperature rise dT_nc for P_THM1..P_THM4 and compare against the 65.0 K screening bound (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I converted Q_decay_mw to watts before evaluating the Boussinesq Q^(2/3) loop formula for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I verified P_THM1, P_THM2, and P_THM4 clear dT_nc <= 65.0 K while P_THM3 exceeds 129 K.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted that constant R_loop neglects Reynolds friction shifts and two-phase flashing.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials:project-m3-shielding",
+      "prompt": "Coupled thermal-hydraulic & fuel-materials project milestone 3 (suggested week 13). Compute two-layer fast-neutron shield transmission T_n = exp(-(Sigma_R1*t_1 + Sigma_R2*t_2)) for P_THM1..P_THM4 and check T_n <= 1.00×10⁻⁴ (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I evaluated optical removal thicknesses accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified P_THM1, P_THM2, and P_THM4 as meeting T_n <= 1.00×10⁻⁴ while P_THM3 fails at 1.195×10⁻³.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that removal theory omits duct streaming and secondary capture gammas.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials:project-m4-fuel-swelling",
+      "prompt": "Coupled thermal-hydraulic & fuel-materials project milestone 4 (suggested week 14). Compute porosity-corrected f_p, centerline temperature T_cl, and void swelling % for P_THM1..P_THM4, apply all six thresholds jointly, and document every passing candidate and rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed T_cl and void swelling % accurately for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_THM1 and P_THM4 as passing all six checks, P_THM2 as failing only MDNBR (1.250 < 1.40), and P_THM3 as failing all six checks.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation pipeline on the separate rehearsal CSV (R_THM_1, R_THM_2) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials:project-m5-limits-scope",
+      "prompt": "Coupled thermal-hydraulic & fuel-materials project milestone 5 (suggested week 14). State at least two idealizing assumptions across the six screening equations, propose an orthogonal analytical check for each, and separate algebraic candidate screening from reactor licensing or operational safety claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled model idealizations (e.g., constant S, constant R_loop, scalar Sigma_R, phonon-only k_f, bilinear swelling).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational analytical checks (e.g., flux sweeps for drift-flux, multi-dose dpa sampling, variable q' conductivity checks).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from NRC licensing, operational scram recipes, enrichment design, and biological radiation exposure.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

@@ -3,11 +3,11 @@
   "id": "general-chemistry-2",
   "legacy_code": "CHEM 102",
   "title": "General Chemistry II",
-  "description": "Kinetics, acid-base systems, electrochemistry, and coordination chemistry connected to buffers, redox biology, and metal-dependent biomolecules.",
+  "description": "Entropy and the second law, kinetics, acid-base systems, electrochemistry, and coordination chemistry connected to buffers, redox biology, and metal-dependent biomolecules.",
   "domain": "Chemistry",
   "level": "Year 1",
   "maturity": "partial",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "license": "MIT OR CC-BY-4.0",
   "content_origin": {
     "kind": "legacy-prototype",
@@ -50,6 +50,11 @@
       "id": "general-chemistry-2-outcome-4",
       "description": "Explain coordination geometry and ligand effects.",
       "bloom": "understand"
+    },
+    {
+      "id": "general-chemistry-2-outcome-5",
+      "description": "Analyze entropy and the second law in physical and chemical processes.",
+      "bloom": "analyze"
     }
   ],
   "lesson_objectives": [
@@ -550,11 +555,35 @@
         "general-chemistry-2-outcome-3",
         "general-chemistry-2-outcome-4"
       ]
+    },
+    {
+      "id": "general-chemistry-2-22-objective-1",
+      "description": "Calculate reversible-heat, phase-change, microstate-ratio and standard-reaction entropy changes with consistent signs and units.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "general-chemistry-2-outcome-5"
+      ]
+    },
+    {
+      "id": "general-chemistry-2-22-objective-2",
+      "description": "Apply the second law to a system plus surroundings and distinguish a favorable system entropy change from a favorable universe change.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "general-chemistry-2-outcome-5"
+      ]
+    },
+    {
+      "id": "general-chemistry-2-22-objective-3",
+      "description": "Use the third law and absolute standard molar entropies to predict entropy signs while stating ideal and model limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "general-chemistry-2-outcome-5"
+      ]
     }
   ],
   "duration": {
     "instructional_weeks": 11,
-    "equivalent_structure": "Proposed 11-week local sequence groups each compact buffer, kinetics, redox and coordination primer with its expanded treatment; all 15 topic lessons and the synthetic lab remain scheduled, and weeks 8–9 add an optional redox-cell project guide with rehearsal practice and milestone self-checks. Workload and qualified review are absent; no semester equivalence is established.",
+    "equivalent_structure": "Proposed 11-week local sequence groups each compact buffer, kinetics, redox and coordination primer with its expanded treatment; all 24 reading/activity routes remain scheduled, and weeks 8–9 add an optional redox-cell project guide with rehearsal practice and milestone self-checks. Workload and qualified review are absent; no semester equivalence is established.",
     "weeks": [
       {
         "week": 1,
@@ -570,11 +599,13 @@
       },
       {
         "week": 2,
-        "title": "Free energy, equilibrium and reaction direction",
+        "title": "Entropy, free energy and reaction direction",
         "lesson_ids": [
+          "general-chemistry-2-22",
           "general-chemistry-2-8"
         ],
         "assessment_ids": [
+          "general-chemistry-2-22-practice",
           "general-chemistry-2-8-practice"
         ]
       },
@@ -1496,6 +1527,49 @@
           ]
         }
       ]
+    },
+    {
+      "id": "general-chemistry-2-module-22",
+      "title": "Entropy, the second and third laws, and spontaneous change",
+      "source_ids": [
+        "openstax-chem2-entropy",
+        "openstax-chem2-second-third-law",
+        "gchem2-mit-lecture-16",
+        "gchem1-uci-chem1b"
+      ],
+      "lessons": [
+        {
+          "id": "general-chemistry-2-22",
+          "title": "Entropy, the second and third laws, and spontaneous change",
+          "reading": "modules/22-entropy-second-and-third-laws.md",
+          "objectives": [
+            "general-chemistry-2-22-objective-1",
+            "general-chemistry-2-22-objective-2",
+            "general-chemistry-2-22-objective-3"
+          ],
+          "worked_example": "900 J absorbed reversibly at 300 K gives ΔS_sys = 3.00 J/K. A 4.00 kJ transfer to 320 K surroundings gives ΔS_surr = 12.5 J/K. Fusion at 7.20 kJ/mol and 240 K gives 30.0 J/(mol·K). For synthetic X(g) → Y(g) + Z(g) with S° values 210.0, 188.0 and 130.0 J/(mol·K), ΔS° = +108.0 J/(mol·K). At constant T and p, ΔG = −6.00 kJ at 300 K corresponds to ΔS_univ = +20.0 J/K under ΔS_univ = −ΔG/T.",
+          "question_ids": [
+            "general-chemistry-2-22:reversible-heat",
+            "general-chemistry-2-22:surroundings-heat",
+            "general-chemistry-2-22:universe-sum",
+            "general-chemistry-2-22:boltzmann-ratio",
+            "general-chemistry-2-22:microstates-three-boxes",
+            "general-chemistry-2-22:uniform-probability",
+            "general-chemistry-2-22:fusion-entropy",
+            "general-chemistry-2-22:standard-reaction-entropy",
+            "general-chemistry-2-22:gibbs-to-universe",
+            "general-chemistry-2-22:system-negative",
+            "general-chemistry-2-22:positive-sign",
+            "general-chemistry-2-22:third-law-condition"
+          ],
+          "card_ids": [
+            "general-chemistry-2-22-card-1",
+            "general-chemistry-2-22-card-2",
+            "general-chemistry-2-22-card-3",
+            "general-chemistry-2-22-card-4"
+          ]
+        }
+      ]
     }
   ],
   "assessments": [
@@ -2027,6 +2101,34 @@
         "general-chemistry-2-21:depth-2"
       ],
       "points": 8
+    },
+    {
+      "id": "general-chemistry-2-22-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Entropy, the second and third laws practice",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "general-chemistry-2-22-objective-1",
+        "general-chemistry-2-22-objective-2",
+        "general-chemistry-2-22-objective-3",
+        "general-chemistry-2-outcome-5"
+      ],
+      "question_ids": [
+        "general-chemistry-2-22:reversible-heat",
+        "general-chemistry-2-22:surroundings-heat",
+        "general-chemistry-2-22:universe-sum",
+        "general-chemistry-2-22:boltzmann-ratio",
+        "general-chemistry-2-22:microstates-three-boxes",
+        "general-chemistry-2-22:uniform-probability",
+        "general-chemistry-2-22:fusion-entropy",
+        "general-chemistry-2-22:standard-reaction-entropy",
+        "general-chemistry-2-22:gibbs-to-universe",
+        "general-chemistry-2-22:system-negative",
+        "general-chemistry-2-22:positive-sign",
+        "general-chemistry-2-22:third-law-condition"
+      ],
+      "points": 12
     }
   ],
   "grading_policy": {
@@ -2131,6 +2233,11 @@
       "version": "0.6.0",
       "date": "2026-10-22",
       "summary": "Added original finite-pool proton/ligand/charge, extended field/spin/spectral and competing ligand-exchange mechanism foundations; three connected equilibrium/evidence/redox reports; eighteen checkpoint items/cards and an analytic reduced-rate CSV. Explicitly distinguishes closed/reservoir boundaries, reduced observations from unique mechanisms and free/total redox species. Preserves the existing relaxation lab and fictional redox project. All systems are synthetic, partial, unreviewed and formative-only."
+    },
+    {
+      "version": "0.7.0",
+      "date": "2026-12-11",
+      "summary": "Added an original week-2 lesson on entropy, microstates, the second law for system plus surroundings, the third law and absolute standard molar entropies, with three objectives, 12 practice items and four cards. The lesson precedes the existing free-energy lesson and closes the entropy gap recorded in the General Chemistry I 0.7.0 crosswalk. The package remains partial, unreviewed and formative-only."
     }
   ],
   "limitations": [
@@ -2139,11 +2246,12 @@
     "Public practice points are study feedback, not course grades. All keys/feedback remain public formative authoring specifications.",
     "All new parameters and observations are synthetic, with explicitly restricted ideal, concentration-form or kinetic assumptions; no handling protocol or biological recommendation is supplied.",
     "Subject-matter, accessibility and workload review remain outstanding; objective associations are provisional.",
-    "Eleven primary OpenStax Chemistry 2e section pages are registered as link-only references; no prose, problem, figure or dataset was imported.",
+    "Thirteen primary OpenStax Chemistry 2e section pages are registered as link-only references; no prose, problem, figure or dataset was imported.",
     "General Chemistry I/II is a local division of topics compared against one integrated MIT 5.111SC course. General Chemistry I introduces buffer and calibration ideas; this package develops coupled speciation and continues kinetics, redox, coordination and complexation. The pair does not claim two MIT-equivalent courses.",
     "The fictional redox-cell project is optional and ungraded. Its five milestones are Case studio self-checks whose private drafts are never submitted or scored; the rehearsal practice uses a separate fictional cell, and no software check evaluates a learner's project calculations or written interpretation. Milestone weeks are planning suggestions, not measured workload or deadlines.",
     "Three new selected foundations and three open reports deepen closed proton/ligand/charge balances, field/spin/spectral bookkeeping, competing reduced exchange models and free-to-total redox factors. Reduced-rate CSV values are analytic, not measured or exact full-network trajectories. Browser checkpoints do not evaluate written chemical reasoning, solvers, proposed studies or real molecular evidence. Additional speciation/activity/coordination kinetics and broader coursework/lab depth remain incomplete; workload and qualified review are open. The 11 grouped blocks retain the local split of one primary comparator.",
-    "Of the 131 numerical answers, 10 require units, 49 check significant figures and 0 check dimensions. New continuous checkpoint quantities request three significant figures, except logarithmic pH requests three decimal places with a numeric tolerance rather than a significant-figure rule; exact electron/pair counts have no significant-figure requirement. Output formatting is not a claim about measurement uncertainty."
+    "Of the 140 numerical answers, 10 require units, 49 check significant figures and 0 check dimensions. New continuous checkpoint quantities request three significant figures, except logarithmic pH requests three decimal places with a numeric tolerance rather than a significant-figure rule; exact electron/pair counts have no significant-figure requirement. Output formatting is not a claim about measurement uncertainty.",
+    "The 0.7.0 entropy lesson adds ideal microstate, reversible-heat, phase-change and standard-entropy calculations. It does not measure calorimetric entropy, fit real heat capacities, establish a reaction mechanism or rate, or validate a material or biological application."
   ],
   "intentionally_omitted": [
     "Graded assessments, complete laboratory sequence, activated cumulative project, measured workload and qualified human review remain outstanding."

@@ -1,0 +1,1702 @@
+{
+  "schema_version": "1.0",
+  "id": "analog-electronics",
+  "title": "Analog Electronics",
+  "description": "Quantitative first-principles analog electronics linking pn-junction electrostatics and Shockley diode incremental resistance, capacitive rectifiers and Zener regulation, BJT DC biasing and hybrid-pi amplifiers, MOSFET square-law saturation and cascode stages, current mirrors and active loads, differential pairs with CMRR and offset analysis, f_T and Miller open-circuit time constants, Class A/B/AB output efficiency and thermal limits, feedback phase-margin compensation, op-amp GBW/slew/noise nonidealities, and multi-constraint sensor analog front-end design across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Electrical engineering",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Analog Electronics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV amplifier bias/bandwidth/noise virtual lab, 1 optional sensor AFE design project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "circuits-1"
+    ],
+    "recommended_course_ids": [
+      "calculus-2"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "DC resistive network analysis, Kirchhoff laws, Thevenin/Norton equivalents, and first-order RC transients",
+      "Single-variable integral and differential calculus for small-signal linearization and noise bandwidth integration"
+    ],
+    "statement": "Recommended sequence: Electrical Circuits I; Calculus II (recommended). These project-planned dependencies do not establish any university's admission or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "analog-electronics-outcome-1",
+      "description": "Quantify pn-junction electrostatics, Shockley diode incremental conductance, capacitive rectifier ripple, and Zener line/load regulation across low-voltage synthetic circuits.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "analog-electronics-outcome-2",
+      "description": "Formulate BJT and MOSFET DC bias stabilization, saturation/active region verification, hybrid-pi and square-law small-signal equivalents, and single-stage/cascode amplifier port properties.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "analog-electronics-outcome-3",
+      "description": "Analyze current mirrors, active-loaded gain stages, differential-pair half-circuits, common-mode rejection ratio (CMRR), and mismatch-induced input offset voltage.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "analog-electronics-outcome-4",
+      "description": "Evaluate transistor transition frequency f_T, Miller capacitance multiplication, open-circuit time constants, Class A/B/AB output efficiency, feedback phase margin, and op-amp slew/noise limits.",
+      "bloom": "apply"
+    },
+    {
+      "id": "analog-electronics-outcome-5",
+      "description": "Reconcile synthetic amplifier bias, Miller bandwidth, and RMS output noise traces while preserving blank unrecorded channels and non-independent correlated sweep provenance.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "analog-electronics-outcome-6",
+      "description": "Synthesize coupled bandwidth, slew-rate, stability, noise, and power constraints across synthetic sensor analog front-end candidates and distinguish mathematical identifiability from silicon or clinical claims.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "analog-electronics-1-objective-1",
+      "description": "Compute pn-junction built-in potential V_bi and reverse-bias depletion capacitance C_j(V_R) from doping and barrier parameters.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-1"
+      ]
+    },
+    {
+      "id": "analog-electronics-1-objective-2",
+      "description": "Apply the Shockley exponential diode equation and piecewise-linear battery-plus-resistance models for DC Q-point solving.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-1"
+      ]
+    },
+    {
+      "id": "analog-electronics-1-objective-3",
+      "description": "Derive small-signal incremental diode resistance r_d = n*V_T/I_DQ and forward minority-carrier diffusion capacitance.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-1"
+      ]
+    },
+    {
+      "id": "analog-electronics-2-objective-1",
+      "description": "Compute half-wave and full-wave bridge capacitive ripple delta_V_r, average DC rail, and conduction-angle peak diode surge current.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-1"
+      ]
+    },
+    {
+      "id": "analog-electronics-2-objective-2",
+      "description": "Calculate Zener shunt line regulation r_z/(R_S+r_z), load output resistance R_S || r_z, and minimum/maximum Zener current bounds.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-1"
+      ]
+    },
+    {
+      "id": "analog-electronics-2-objective-3",
+      "description": "Explain passive diode clippers, DC-restoring clamps, and op-amp precision super-diodes that lower turn-on threshold to V_gamma/A_OL.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-1"
+      ]
+    },
+    {
+      "id": "analog-electronics-3-objective-1",
+      "description": "Formulate forward-active BJT collector, base, and emitter current relations including Early base-width modulation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-2"
+      ]
+    },
+    {
+      "id": "analog-electronics-3-objective-2",
+      "description": "Solve four-resistor voltage-divider emitter-degenerated bias networks and quantify sensitivity reduction against beta_F spread.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-2"
+      ]
+    },
+    {
+      "id": "analog-electronics-3-objective-3",
+      "description": "Verify forward-active V_CE > V_CE_sat versus saturation breakdown and analyze the bias-stability vs. swing-headroom trade-off.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-2"
+      ]
+    },
+    {
+      "id": "analog-electronics-4-objective-1",
+      "description": "Extract hybrid-pi small-signal parameters g_m, r_pi, r_e, and r_o directly from a verified forward-active BJT Q-point.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-2"
+      ]
+    },
+    {
+      "id": "analog-electronics-4-objective-2",
+      "description": "Compute midband voltage gain and input/output resistances for bypassed and emitter-degenerated common-emitter (CE) stages.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-2"
+      ]
+    },
+    {
+      "id": "analog-electronics-4-objective-3",
+      "description": "Evaluate emitter-follower (CC) buffering and common-base (CB) low-input-impedance current transfer within small-signal limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-2"
+      ]
+    },
+    {
+      "id": "analog-electronics-5-objective-1",
+      "description": "Apply square-law MOSFET triode and saturation I-V equations including channel-length modulation parameter lambda.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-2"
+      ]
+    },
+    {
+      "id": "analog-electronics-5-objective-2",
+      "description": "Solve source-degenerated NMOS divider bias equations quadratically and incorporate substrate body-effect threshold shifts.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-2"
+      ]
+    },
+    {
+      "id": "analog-electronics-5-objective-3",
+      "description": "Verify V_DS >= V_ov saturation boundaries and contrast subthreshold exponential scaling against short-channel velocity saturation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-2"
+      ]
+    },
+    {
+      "id": "analog-electronics-6-objective-1",
+      "description": "Compute MOSFET small-signal g_m, r_o, body transconductance g_mb, and intrinsic gain 2/(lambda*V_ov) from bias parameters.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-2"
+      ]
+    },
+    {
+      "id": "analog-electronics-6-objective-2",
+      "description": "Analyze common-source, source-follower (with body effect), and common-gate small-signal voltage gains and port impedances.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-2"
+      ]
+    },
+    {
+      "id": "analog-electronics-6-objective-3",
+      "description": "Derive telescopic cascode output resistance ~g_m2*r_o2*r_o1 and evaluate gain-vs-headroom trade-offs.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-2"
+      ]
+    },
+    {
+      "id": "analog-electronics-7-objective-1",
+      "description": "Quantify systematic base-current error in simple BJT mirrors and channel-length-modulation error in simple MOS mirrors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-3"
+      ]
+    },
+    {
+      "id": "analog-electronics-7-objective-2",
+      "description": "Design Widlar microampere current sources and evaluate beta-helper, Wilson, and wide-swing cascode mirror compliance limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-3"
+      ]
+    },
+    {
+      "id": "analog-electronics-7-objective-3",
+      "description": "Calculate open-circuit small-signal gain A_v0 = -g_m1*(r_on || r_op) for active-loaded CS and CE amplifier stages.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-3"
+      ]
+    },
+    {
+      "id": "analog-electronics-8-objective-1",
+      "description": "Analyze large-signal differential current steering (tanh in BJT pairs and sqrt(2)*V_ov0 in MOSFET pairs).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-3"
+      ]
+    },
+    {
+      "id": "analog-electronics-8-objective-2",
+      "description": "Apply differential and common-mode half-circuits to compute A_dm, A_cm, and CMRR with finite tail resistance R_SS.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-3"
+      ]
+    },
+    {
+      "id": "analog-electronics-8-objective-3",
+      "description": "Quantify systematic and random input offset voltage V_OS arising from threshold, aspect-ratio, and load-resistor mismatches.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-3"
+      ]
+    },
+    {
+      "id": "analog-electronics-9-objective-1",
+      "description": "Compute unity-current-gain transition frequency f_T from hybrid-pi C_pi, C_mu or MOS C_gs, C_gd capacitances.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "analog-electronics-9-objective-2",
+      "description": "Evaluate Miller input capacitance C_M = C_f*(1 - A_v0) and right-half-plane feedthrough zero omega_z = +g_m/C_f.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "analog-electronics-9-objective-3",
+      "description": "Estimate dominant -3 dB amplifier bandwidth via open-circuit time constants sum(R_i0*C_i) and contrast against cascode bandwidth.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "analog-electronics-10-objective-1",
+      "description": "Compute cascaded multistage midband voltage gain accounting for interstage output-to-input impedance division.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "analog-electronics-10-objective-2",
+      "description": "Calculate Class A and Class B output power, supply power, conversion efficiency, and worst-case dissipation at V_p = 2*V_CC/pi.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "analog-electronics-10-objective-3",
+      "description": "Explain Class AB crossover-distortion suppression and check steady-state junction temperature T_J = T_A + P_D*theta_JA.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "analog-electronics-11-objective-1",
+      "description": "Compute closed-loop gain, sensitivity reduction, and port impedances via series/shunt scaling and Blackman's theorem.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "analog-electronics-11-objective-2",
+      "description": "Calculate unity-gain crossover f_u and Bode phase margin PM = 180 deg + angle(T(j*omega_u)) for two-pole feedback loops.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "analog-electronics-11-objective-3",
+      "description": "Apply dominant-pole Miller compensation C_c and nulling resistor R_z = 1/g_m2 to achieve >= 60 deg phase margin.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "analog-electronics-12-objective-1",
+      "description": "Determine closed-loop bandwidth GBW/G_n and large-signal full-power slew bandwidth SR/(2*pi*V_p).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "analog-electronics-12-objective-2",
+      "description": "Compute compensated DC output errors from V_OS and I_OS*R_p when non-inverting resistance R_c = R_1 || R_f cancels I_B.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "analog-electronics-12-objective-3",
+      "description": "Integrate thermal Johnson-Nyquist, op-amp white, and 1/f noise over equivalent brickwall bandwidth (pi/2)*f_-3dB.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-4"
+      ]
+    },
+    {
+      "id": "analog-electronics-13-objective-1",
+      "description": "Recompute small-signal g_m, midband gain |A_v|, and OCTC bandwidth f_-3dB across synthetic trace records AE01-AE06.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-5"
+      ]
+    },
+    {
+      "id": "analog-electronics-13-objective-2",
+      "description": "Verify dynamic consistency between predicted OCTC corner frequency and recorded bandwidth, flagging AE04's mismatch.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-5"
+      ]
+    },
+    {
+      "id": "analog-electronics-13-objective-3",
+      "description": "Reconcile integrated RMS output noise while preserving blank unrecorded AE05 channels and correlated sweep provenance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-5"
+      ]
+    },
+    {
+      "id": "analog-electronics-14-objective-1",
+      "description": "Quantify how C_c, I_tail, and G_CL changes propagate simultaneously across f_CL, f_FP, PM, v_n_in_rms, and P_Q.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "analog-electronics-14-objective-2",
+      "description": "Evaluate multi-constraint feasibility margins for two-stage Miller-compensated sensor analog front ends.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "analog-electronics-14-objective-3",
+      "description": "Separate decoupled stability levers (g_m2) from tightly coupled levers (C_c, G_CL) to resolve constraint failures.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "analog-electronics-project-guide-objective-1",
+      "description": "Compute coupled f_CL, SR, f_FP, PM, v_n_in_rms, and P_Q metrics across synthetic rehearsal and project AFE candidates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "analog-electronics-project-guide-objective-2",
+      "description": "Screen candidates P_AE1..P_AE4 against five quantitative thresholds to isolate passing versus single- and multi-failure designs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "analog-electronics-project-guide-objective-3",
+      "description": "Distinguish simplified algebraic AFE screening from silicon yield, EMC compliance, and clinical medical-device claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "analog-electronics-15-objective-1",
+      "description": "Chain MOSFET differential bias, active-load gain, Miller compensation, phase margin, and noise integration in one end-to-end audit.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "analog-electronics-15-objective-2",
+      "description": "Verify zero-feedback, infinite-gain, zero-Miller, and zero-temperature asymptotic limits plus unit consistency.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "analog-electronics-15-objective-3",
+      "description": "Explain how square-law g_m ~ sqrt(I_D) and r_o ~ 1/I_D constrain gain-bandwidth-power scaling in chained analog stages.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "analog-electronics-16-objective-1",
+      "description": "Diagnose non-uniqueness in single-R_D gain, single-point OCTC corner frequency, and scalar integrated RMS noise measurements.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "analog-electronics-16-objective-2",
+      "description": "Design orthogonal load-resistor R_D, source-resistance R_sig/R_s, and spectral perturbations that break parameter degeneracies.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-6"
+      ]
+    },
+    {
+      "id": "analog-electronics-16-objective-3",
+      "description": "Separate mathematical parameter identifiability in synthetic models from foundry silicon qualification or clinical safety claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "analog-electronics-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "PN junction electrostatics, Shockley diode law & small-signal conductance",
+        "lesson_ids": [
+          "analog-electronics-1"
+        ],
+        "assessment_ids": [
+          "analog-electronics-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Rectifiers, capacitive ripple filtering, Zener regulation & clamp networks",
+        "lesson_ids": [
+          "analog-electronics-2"
+        ],
+        "assessment_ids": [
+          "analog-electronics-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "BJT physics, operating regions & four-resistor DC bias stabilization",
+        "lesson_ids": [
+          "analog-electronics-3"
+        ],
+        "assessment_ids": [
+          "analog-electronics-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "BJT hybrid-pi small-signal modeling & single-stage CE/CC/CB amplifiers",
+        "lesson_ids": [
+          "analog-electronics-4"
+        ],
+        "assessment_ids": [
+          "analog-electronics-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "MOSFET square-law physics, channel-length modulation & DC biasing",
+        "lesson_ids": [
+          "analog-electronics-5"
+        ],
+        "assessment_ids": [
+          "analog-electronics-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "MOSFET small-signal CS/CD/CG amplifiers & telescopic cascode stages",
+        "lesson_ids": [
+          "analog-electronics-6"
+        ],
+        "assessment_ids": [
+          "analog-electronics-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Current mirrors, Widlar/Wilson/cascode topologies & active-loaded gain",
+        "lesson_ids": [
+          "analog-electronics-7"
+        ],
+        "assessment_ids": [
+          "analog-electronics-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Differential pairs, half-circuit symmetry, CMRR & input offset voltage",
+        "lesson_ids": [
+          "analog-electronics-8"
+        ],
+        "assessment_ids": [
+          "analog-electronics-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "High-frequency models, transition frequency f_T, Miller effect & OCTC poles",
+        "lesson_ids": [
+          "analog-electronics-9"
+        ],
+        "assessment_ids": [
+          "analog-electronics-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Multistage coupling, Class A/B/AB output stages & thermal resistance",
+        "lesson_ids": [
+          "analog-electronics-10"
+        ],
+        "assessment_ids": [
+          "analog-electronics-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Negative feedback topologies, Blackman impedance & phase margin compensation",
+        "lesson_ids": [
+          "analog-electronics-11"
+        ],
+        "assessment_ids": [
+          "analog-electronics-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Op-amp nonidealities (GBW, slew, noise) & synthetic trace virtual lab",
+        "lesson_ids": [
+          "analog-electronics-12",
+          "analog-electronics-13"
+        ],
+        "assessment_ids": [
+          "analog-electronics-12-practice",
+          "analog-electronics-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Coupled sensor AFE trade-offs & optional sensor AFE design project guide",
+        "lesson_ids": [
+          "analog-electronics-14",
+          "analog-electronics-project-guide"
+        ],
+        "assessment_ids": [
+          "analog-electronics-14-practice",
+          "analog-electronics-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative quantitative synthesis & circuit model-identifiability analysis",
+        "lesson_ids": [
+          "analog-electronics-15",
+          "analog-electronics-16"
+        ],
+        "assessment_ids": [
+          "analog-electronics-15-practice",
+          "analog-electronics-16-practice",
+          "analog-electronics-integrative-project",
+          "analog-electronics-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, virtual lab, and optional project durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "analog-electronics-module-1",
+      "title": "PN Junction Electrostatics, Shockley Diode Law, and Small-Signal Conductance",
+      "source_ids": [
+        "analog-electronics-ref-mit-ocw-6-012-spring-2009-syllabus",
+        "analog-electronics-ref-libretexts-semiconductor-devices",
+        "analog-electronics-ref-openstax-uphy3-ch9"
+      ],
+      "lessons": [
+        {
+          "id": "analog-electronics-1",
+          "title": "PN Junction Electrostatics, Shockley Diode Law, and Small-Signal Conductance",
+          "reading": "modules/01-semiconductor-junctions-diode-models.md",
+          "worked_example": "For a synthetic silicon diode at 300 K (V_T = 25.85 mV, n = 1.20, I_S = 2.50×10⁻¹⁴ A) with N_A = 4.0×10¹⁷ cm^-3, N_D = 1.0×10¹⁶ cm^-3, and C_j0 = 18.0 pF, built-in potential is V_bi = 0.8096 V, C_j(4.00 V) = 7.386 pF, V_DQ(2.00 mA) = 0.7788 V, and incremental resistance r_d = 15.51 Ω.",
+          "objectives": [
+            "analog-electronics-1-objective-1",
+            "analog-electronics-1-objective-2",
+            "analog-electronics-1-objective-3"
+          ],
+          "question_ids": [
+            "analog-electronics-1:junction-vbi",
+            "analog-electronics-1:diode-rd",
+            "analog-electronics-1:junction-table",
+            "analog-electronics-1:diode-models-select",
+            "analog-electronics-1:diffusion-cap",
+            "analog-electronics-1:series-resistance-limit"
+          ],
+          "card_ids": [
+            "analog-electronics-1-card-1",
+            "analog-electronics-1-card-2",
+            "analog-electronics-1-card-3",
+            "analog-electronics-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analog-electronics-module-2",
+      "title": "Rectification, Capacitive Ripple Filtering, Zener Shunt Regulation, and Clamp Networks",
+      "source_ids": [
+        "analog-electronics-ref-mit-ocw-6-071j-spring-2006-notes",
+        "analog-electronics-ref-libretexts-semiconductor-devices"
+      ],
+      "lessons": [
+        {
+          "id": "analog-electronics-2",
+          "title": "Rectification, Capacitive Ripple Filtering, Zener Shunt Regulation, and Clamp Networks",
+          "reading": "modules/02-rectifiers-zener-regulation-clippers.md",
+          "worked_example": "A 60 Hz full-wave bridge (V_p = 14.0 V, V_gamma = 0.70 V, C = 1000 uF) supplying 30.0 mA exhibits V_DC = 12.475 V with 0.250 V_pp ripple; a downstream Zener stage (R_S = 150 Ω, V_Z0 = 5.00 V, r_z = 8.00 Ω, I_L = 18.0 mA) attenuates ripple by 0.05063 to 12.66 mV_pp at V_O = 5.242 V.",
+          "objectives": [
+            "analog-electronics-2-objective-1",
+            "analog-electronics-2-objective-2",
+            "analog-electronics-2-objective-3"
+          ],
+          "question_ids": [
+            "analog-electronics-2:bridge-ripple",
+            "analog-electronics-2:zener-rout",
+            "analog-electronics-2:zener-table",
+            "analog-electronics-2:rectifier-zener-select",
+            "analog-electronics-2:bridge-vs-halfwave",
+            "analog-electronics-2:super-diode"
+          ],
+          "card_ids": [
+            "analog-electronics-2-card-1",
+            "analog-electronics-2-card-2",
+            "analog-electronics-2-card-3",
+            "analog-electronics-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analog-electronics-module-3",
+      "title": "Bipolar Junction Transistor Physics, Operating Regions, and Bias Stabilization",
+      "source_ids": [
+        "analog-electronics-ref-mit-ocw-6-012-spring-2009-notes",
+        "analog-electronics-ref-libretexts-semiconductor-devices"
+      ],
+      "lessons": [
+        {
+          "id": "analog-electronics-3",
+          "title": "Bipolar Junction Transistor Physics, Operating Regions, and Bias Stabilization",
+          "reading": "modules/03-bjt-physics-dc-biasing-stability.md",
+          "worked_example": "An NPN four-resistor divider (V_CC = 12.0 V, R_1 = 36.0 kΩ, R_2 = 12.0 kΩ, R_C = 2.40 kΩ, R_E = 1.00 kΩ, V_BE = 0.700 V, beta_F = 100) establishes V_BB = 3.000 V, R_B = 9.00 kΩ, I_C = 2.091 mA, and V_CE = 4.870 V > 0.20 V; doubling beta_F to 200 shifts I_C by only +4.76%.",
+          "objectives": [
+            "analog-electronics-3-objective-1",
+            "analog-electronics-3-objective-2",
+            "analog-electronics-3-objective-3"
+          ],
+          "question_ids": [
+            "analog-electronics-3:bjt-divider-ic",
+            "analog-electronics-3:bjt-vce",
+            "analog-electronics-3:bjt-regime-table",
+            "analog-electronics-3:bjt-bias-select",
+            "analog-electronics-3:early-mechanism",
+            "analog-electronics-3:re-headroom-tradeoff"
+          ],
+          "card_ids": [
+            "analog-electronics-3-card-1",
+            "analog-electronics-3-card-2",
+            "analog-electronics-3-card-3",
+            "analog-electronics-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analog-electronics-module-4",
+      "title": "BJT Hybrid-Pi Small-Signal Modeling and Single-Stage Amplifiers",
+      "source_ids": [
+        "analog-electronics-ref-mit-ocw-6-012-spring-2009-notes",
+        "analog-electronics-ref-mit-ocw-6-301-fall-2010-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "analog-electronics-4",
+          "title": "BJT Hybrid-Pi Small-Signal Modeling and Single-Stage Amplifiers",
+          "reading": "modules/04-bjt-small-signal-hybrid-pi-amplifiers.md",
+          "worked_example": "A degenerated CE stage (I_CQ = 1.50 mA, V_T = 25.0 mV, beta_0 = 120, R_B = 20.0 kΩ, R_E = 200 Ω, R_C = 4.00 kΩ, R_L = 4.00 kΩ, R_sig = 1.00 kΩ) has g_m = 60.0 mS, r_pi = 2.00 kΩ, R_in = 11.34 kΩ, v_o/v_b = -9.160, and overall gain v_o/v_sig = -8.418.",
+          "objectives": [
+            "analog-electronics-4-objective-1",
+            "analog-electronics-4-objective-2",
+            "analog-electronics-4-objective-3"
+          ],
+          "question_ids": [
+            "analog-electronics-4:ce-degen-gain",
+            "analog-electronics-4:cc-rout",
+            "analog-electronics-4:hybrid-pi-table",
+            "analog-electronics-4:bjt-amp-select",
+            "analog-electronics-4:reflection-rule",
+            "analog-electronics-4:small-signal-bound"
+          ],
+          "card_ids": [
+            "analog-electronics-4-card-1",
+            "analog-electronics-4-card-2",
+            "analog-electronics-4-card-3",
+            "analog-electronics-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analog-electronics-module-5",
+      "title": "MOSFET Square-Law Physics, Channel-Length Modulation, and DC Biasing",
+      "source_ids": [
+        "analog-electronics-ref-mit-ocw-6-012-spring-2009",
+        "analog-electronics-ref-mit-ocw-6-012-spring-2009-notes"
+      ],
+      "lessons": [
+        {
+          "id": "analog-electronics-5",
+          "title": "MOSFET Square-Law Physics, Channel-Length Modulation, and DC Biasing",
+          "reading": "modules/05-mosfet-physics-iv-biasing.md",
+          "worked_example": "For an NMOS stage (V_th = 0.800 V, k_n = 2.00 mA/V^2, V_DD = 10.0 V, R_1 = 600 kΩ, R_2 = 400 kΩ, R_D = 2.50 kΩ, R_S = 1.50 kΩ), V_G = 4.000 V yields quadratic root V_ov = 1.1648 V, I_D = 1.3568 mA, and V_DS = 4.573 V >= 1.165 V, confirming saturation.",
+          "objectives": [
+            "analog-electronics-5-objective-1",
+            "analog-electronics-5-objective-2",
+            "analog-electronics-5-objective-3"
+          ],
+          "question_ids": [
+            "analog-electronics-5:nmos-degen-vov",
+            "analog-electronics-5:mos-triode-id",
+            "analog-electronics-5:mos-qpoint-table",
+            "analog-electronics-5:mos-physics-select",
+            "analog-electronics-5:pinch-off-boundary",
+            "analog-electronics-5:velocity-sat"
+          ],
+          "card_ids": [
+            "analog-electronics-5-card-1",
+            "analog-electronics-5-card-2",
+            "analog-electronics-5-card-3",
+            "analog-electronics-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analog-electronics-module-6",
+      "title": "MOSFET Small-Signal Amplifiers (CS, CD, CG) and Cascode Gain Stages",
+      "source_ids": [
+        "analog-electronics-ref-mit-ocw-6-012-spring-2009-notes",
+        "analog-electronics-ref-mit-ocw-6-301-fall-2010-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "analog-electronics-6",
+          "title": "MOSFET Small-Signal Amplifiers (CS, CD, CG) and Cascode Gain Stages",
+          "reading": "modules/06-mosfet-small-signal-amplifiers-cascode.md",
+          "worked_example": "A synthetic NMOS cascode (g_m1 = 2.50 mS, r_o1 = 40.0 kΩ, g_m2 = 2.00 mS, r_o2 = 50.0 kΩ, g_mb2 = 0) yields output resistance R_out_cas = 4.090 MΩ; driving a 4.00 MΩ active load achieves |A_v| = 5056 (74.1 dB) while requiring V_ov1 + V_ov2 headroom.",
+          "objectives": [
+            "analog-electronics-6-objective-1",
+            "analog-electronics-6-objective-2",
+            "analog-electronics-6-objective-3"
+          ],
+          "question_ids": [
+            "analog-electronics-6:cascode-rout",
+            "analog-electronics-6:source-follower-av",
+            "analog-electronics-6:mos-intrinsic-table",
+            "analog-electronics-6:mos-amp-select",
+            "analog-electronics-6:cg-rin",
+            "analog-electronics-6:gm-id-tradeoff"
+          ],
+          "card_ids": [
+            "analog-electronics-6-card-1",
+            "analog-electronics-6-card-2",
+            "analog-electronics-6-card-3",
+            "analog-electronics-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analog-electronics-module-7",
+      "title": "Current Mirrors, Active Loads, and High-Compliance Mirror Topologies",
+      "source_ids": [
+        "analog-electronics-ref-mit-ocw-6-012-spring-2009-notes",
+        "analog-electronics-ref-mit-ocw-6-301-fall-2010"
+      ],
+      "lessons": [
+        {
+          "id": "analog-electronics-7",
+          "title": "Current Mirrors, Active Loads, and High-Compliance Mirror Topologies",
+          "reading": "modules/07-current-mirrors-active-loads.md",
+          "worked_example": "At I_ref = 1.200 mA and beta_F = 40, a 1:1 BJT mirror delivers I_out = 1.1429 mA (-4.76% error); separately, an active-loaded NMOS CS stage at I_D = 0.400 mA (g_m1 = 3.20 mS, lambda_n = 0.040 V^-1, lambda_p = 0.060 V^-1) achieves r_on || r_op = 25.00 kΩ and A_v0 = -80.0.",
+          "objectives": [
+            "analog-electronics-7-objective-1",
+            "analog-electronics-7-objective-2",
+            "analog-electronics-7-objective-3"
+          ],
+          "question_ids": [
+            "analog-electronics-7:bjt-mirror-error",
+            "analog-electronics-7:active-load-av",
+            "analog-electronics-7:mirror-table",
+            "analog-electronics-7:mirror-select",
+            "analog-electronics-7:wide-swing-compliance",
+            "analog-electronics-7:wilson-mirror"
+          ],
+          "card_ids": [
+            "analog-electronics-7-card-1",
+            "analog-electronics-7-card-2",
+            "analog-electronics-7-card-3",
+            "analog-electronics-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analog-electronics-module-8",
+      "title": "Differential Pairs, Half-Circuit Symmetry, CMRR, and Input Offset Voltage",
+      "source_ids": [
+        "analog-electronics-ref-mit-ocw-6-012-spring-2009-notes",
+        "analog-electronics-ref-mit-ocw-6-301-fall-2010"
+      ],
+      "lessons": [
+        {
+          "id": "analog-electronics-8",
+          "title": "Differential Pairs, Half-Circuit Symmetry, CMRR, and Input Offset Voltage",
+          "reading": "modules/08-differential-pairs-cmrr-offset.md",
+          "worked_example": "An NMOS differential pair (I_SS = 0.800 mA, k_n = 4.00 mA/V^2, R_D = 5.00 kΩ, R_SS = 100 kΩ) runs at V_ov = 0.4472 V and g_m = 1.789 mS, giving single-ended |A_dm_se| = 4.472, |A_cm| = 0.02493, CMRR = 45.08 dB, and |V_OS| = 5.354 mV under 1.5% R_D mismatch plus 2.0 mV delta_V_th.",
+          "objectives": [
+            "analog-electronics-8-objective-1",
+            "analog-electronics-8-objective-2",
+            "analog-electronics-8-objective-3"
+          ],
+          "question_ids": [
+            "analog-electronics-8:diff-cmrr-db",
+            "analog-electronics-8:bjt-tanh-steering",
+            "analog-electronics-8:diff-table",
+            "analog-electronics-8:diff-select",
+            "analog-electronics-8:mos-steering-limit",
+            "analog-electronics-8:bjt-vs-mos-vos"
+          ],
+          "card_ids": [
+            "analog-electronics-8-card-1",
+            "analog-electronics-8-card-2",
+            "analog-electronics-8-card-3",
+            "analog-electronics-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analog-electronics-module-9",
+      "title": "High-Frequency Transistor Models, f_T, Miller Effect, and Open-Circuit Time Constants",
+      "source_ids": [
+        "analog-electronics-ref-mit-ocw-6-301-fall-2010",
+        "analog-electronics-ref-mit-ocw-6-012-spring-2009-notes"
+      ],
+      "lessons": [
+        {
+          "id": "analog-electronics-9",
+          "title": "High-Frequency Transistor Models, f_T, Miller Effect, and Open-Circuit Time Constants",
+          "reading": "modules/09-high-frequency-miller-poles-ft.md",
+          "worked_example": "A common-source NMOS stage (g_m = 4.00 mS, C_gs = 3.00 pF, C_gd = 0.60 pF, C_L = 4.00 pF, R_sig = 2.00 kΩ, R_D = 5.00 kΩ) gives f_T = 176.8 MHz and open-circuit time constants tau_gs = 6.00 ns, tau_gd = 28.20 ns, tau_L = 20.00 ns, yielding tau_OCTC = 54.20 ns and f_-3dB = 2.936 MHz.",
+          "objectives": [
+            "analog-electronics-9-objective-1",
+            "analog-electronics-9-objective-2",
+            "analog-electronics-9-objective-3"
+          ],
+          "question_ids": [
+            "analog-electronics-9:octc-f3db",
+            "analog-electronics-9:bjt-ft",
+            "analog-electronics-9:miller-table",
+            "analog-electronics-9:hf-select",
+            "analog-electronics-9:octc-b1",
+            "analog-electronics-9:cl-effect"
+          ],
+          "card_ids": [
+            "analog-electronics-9-card-1",
+            "analog-electronics-9-card-2",
+            "analog-electronics-9-card-3",
+            "analog-electronics-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analog-electronics-module-10",
+      "title": "Multistage Coupling, Class A/B/AB Output Stages, and Thermal Dissipation Limits",
+      "source_ids": [
+        "analog-electronics-ref-mit-ocw-6-301-fall-2010-syllabus",
+        "analog-electronics-ref-libretexts-semiconductor-devices"
+      ],
+      "lessons": [
+        {
+          "id": "analog-electronics-10",
+          "title": "Multistage Coupling, Class A/B/AB Output Stages, and Thermal Dissipation Limits",
+          "reading": "modules/10-multistage-amplifiers-output-stages.md",
+          "worked_example": "A +/-12.0 V complementary Class B stage driving R_L = 8.00 Ω at V_p = 9.00 V delivers P_L = 5.0625 W at 58.90% efficiency; worst-case per-device dissipation at V_p = 7.639 V is P_D_max = 1.8238 W, raising junction temperature to T_J = 62.83 degC for theta_JA = 18.0 K/W at 30.0 degC ambient.",
+          "objectives": [
+            "analog-electronics-10-objective-1",
+            "analog-electronics-10-objective-2",
+            "analog-electronics-10-objective-3"
+          ],
+          "question_ids": [
+            "analog-electronics-10:class-b-eff",
+            "analog-electronics-10:class-b-tj",
+            "analog-electronics-10:output-table",
+            "analog-electronics-10:output-select",
+            "analog-electronics-10:class-a-eff",
+            "analog-electronics-10:class-b-peak-vp"
+          ],
+          "card_ids": [
+            "analog-electronics-10-card-1",
+            "analog-electronics-10-card-2",
+            "analog-electronics-10-card-3",
+            "analog-electronics-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analog-electronics-module-11",
+      "title": "Feedback Topologies, Blackman Impedance Formula, and Phase Margin Compensation",
+      "source_ids": [
+        "analog-electronics-ref-mit-ocw-6-302-spring-2007",
+        "analog-electronics-ref-mit-ocw-6-302-spring-2007-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "analog-electronics-11",
+          "title": "Feedback Topologies, Blackman Impedance Formula, and Phase Margin Compensation",
+          "reading": "modules/11-feedback-topologies-loop-gain-stability.md",
+          "worked_example": "A synthetic two-pole feedback loop (T_0 = 1000, f_p2 = 1.20 MHz, f = 0.250, g_m1 = 1.60 mS) achieves PM = 60.0 deg at crossover f_u = 1.20/sqrt(3) = 692.8 kHz, placing exact dominant pole at f_p1 = 800.0 Hz and requiring Miller capacitance C_c = 91.9 pF.",
+          "objectives": [
+            "analog-electronics-11-objective-1",
+            "analog-electronics-11-objective-2",
+            "analog-electronics-11-objective-3"
+          ],
+          "question_ids": [
+            "analog-electronics-11:two-pole-pm",
+            "analog-electronics-11:blackman-zport",
+            "analog-electronics-11:feedback-table",
+            "analog-electronics-11:feedback-select",
+            "analog-electronics-11:pm60-ratio",
+            "analog-electronics-11:pole-splitting"
+          ],
+          "card_ids": [
+            "analog-electronics-11-card-1",
+            "analog-electronics-11-card-2",
+            "analog-electronics-11-card-3",
+            "analog-electronics-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analog-electronics-module-12",
+      "title": "Op-Amp Nonidealities: Finite GBW, Slew Rate, Offset/Bias Currents, and Electronic Noise",
+      "source_ids": [
+        "analog-electronics-ref-libretexts-opamps",
+        "analog-electronics-ref-mit-ocw-6-071j-spring-2006-notes"
+      ],
+      "lessons": [
+        {
+          "id": "analog-electronics-12",
+          "title": "Op-Amp Nonidealities: Finite GBW, Slew Rate, Offset/Bias Currents, and Electronic Noise",
+          "reading": "modules/12-op-amp-nonidealities-slew-noise.md",
+          "worked_example": "A non-inverting amplifier (R_1 = 2.00 kΩ, R_f = 18.0 kΩ, GBW = 10.0 MHz, SR = 6.00 V/us, e_nw = 8.00 nV/rtHz, T = 300 K) achieves f_CL = 1.000 MHz (Delta_f_n = 1.5708 MHz), full-power bandwidth f_FP = 382.0 kHz at V_p = 2.50 V, and output noise v_n_out_rms = 121.4 uV_rms.",
+          "objectives": [
+            "analog-electronics-12-objective-1",
+            "analog-electronics-12-objective-2",
+            "analog-electronics-12-objective-3"
+          ],
+          "question_ids": [
+            "analog-electronics-12:full-power-bw",
+            "analog-electronics-12:opamp-noise-rms",
+            "analog-electronics-12:opamp-nonideal-table",
+            "analog-electronics-12:opamp-select",
+            "analog-electronics-12:noise-bw-factor",
+            "analog-electronics-12:slew-vs-gbw"
+          ],
+          "card_ids": [
+            "analog-electronics-12-card-1",
+            "analog-electronics-12-card-2",
+            "analog-electronics-12-card-3",
+            "analog-electronics-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analog-electronics-module-13",
+      "title": "Virtual Lab: Synthetic Amplifier Bias, Miller Bandwidth, and Output Noise Reconciliation",
+      "source_ids": [
+        "analog-electronics-ref-mit-ocw-6-301-fall-2010-syllabus",
+        "analog-electronics-ref-libretexts-opamps"
+      ],
+      "lessons": [
+        {
+          "id": "analog-electronics-13",
+          "title": "Virtual Lab: Synthetic Amplifier Bias, Miller Bandwidth, and Output Noise Reconciliation",
+          "reading": "labs/amplifier-frequency-noise-lab.md",
+          "worked_example": "For trace AE01 in amplifier-trace-sweep.csv, g_m = 0.5000 mS, |A_v| = 5.000, tau_OCTC = 75.60 ns gives f_-3dB = 2105.224 kHz, and v_n_out_rms = 0.2728 mV; AE04's measured 823.215 kHz falls 0.45x below OCTC prediction while AE05 noise stays unrecorded.",
+          "objectives": [
+            "analog-electronics-13-objective-1",
+            "analog-electronics-13-objective-2",
+            "analog-electronics-13-objective-3"
+          ],
+          "question_ids": [
+            "analog-electronics-13:ae02-f3db",
+            "analog-electronics-13:ae03-vn-out",
+            "analog-electronics-13:lab-reconciliation",
+            "analog-electronics-13:lab-provenance-select",
+            "analog-electronics-13:ae05-missing-rule",
+            "analog-electronics-13:cap-sweep-trend"
+          ],
+          "card_ids": [
+            "analog-electronics-13-card-1",
+            "analog-electronics-13-card-2",
+            "analog-electronics-13-card-3",
+            "analog-electronics-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analog-electronics-module-14",
+      "title": "Coupled Analog Front-End Trade-Offs: Headroom, Gain-Bandwidth, Noise, and Stability",
+      "source_ids": [
+        "analog-electronics-ref-mit-ocw-6-301-fall-2010",
+        "analog-electronics-ref-mit-ocw-6-302-spring-2007-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "analog-electronics-14",
+          "title": "Coupled Analog Front-End Trade-Offs: Headroom, Gain-Bandwidth, Noise, and Stability",
+          "reading": "modules/13-coupled-afe-gain-noise-headroom-tradeoffs.md",
+          "worked_example": "A 3.30 V sensor AFE (I_tail = 60.0 uA, g_m1 = 0.360 mS, C_c = 30.0 pF, C_L = 120 pF, g_m2 = 1.20 mS, G_CL = 10.0, V_out_p = 1.50 V, e_n_in = 9.00 nV/rtHz, I_Q = 2.40 mA) achieves f_CL = 191.0 kHz, f_FP = 212.2 kHz, PM = 83.16 deg, v_n_in = 4.930 uV, and P_Q = 7.92 mW.",
+          "objectives": [
+            "analog-electronics-14-objective-1",
+            "analog-electronics-14-objective-2",
+            "analog-electronics-14-objective-3"
+          ],
+          "question_ids": [
+            "analog-electronics-14:coupled-pm",
+            "analog-electronics-14:coupled-vn-in",
+            "analog-electronics-14:coupled-afe-table",
+            "analog-electronics-14:tradeoffs-select",
+            "analog-electronics-14:halving-cc",
+            "analog-electronics-14:vout-p-effect"
+          ],
+          "card_ids": [
+            "analog-electronics-14-card-1",
+            "analog-electronics-14-card-2",
+            "analog-electronics-14-card-3",
+            "analog-electronics-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analog-electronics-module-15",
+      "title": "Low-Noise Sensor Analog Front-End Design Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "analog-electronics-ref-mit-ocw-6-301-fall-2010-syllabus",
+        "analog-electronics-ref-libretexts-opamps"
+      ],
+      "lessons": [
+        {
+          "id": "analog-electronics-project-guide",
+          "title": "Low-Noise Sensor Analog Front-End Design Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/sensor-afe-design-project-guide.md",
+          "worked_example": "For separate worked candidate X_AFE, f_CL = 201.60 kHz (>= 100 kHz), f_FP = 229.89 kHz (>= 100 kHz), PM = 87.07 deg (>= 60 deg), v_n_in_rms = 5.065 uV (<= 10.0 uV), and P_Q = 8.25 mW (<= 12.0 mW), clearing all five synthetic thresholds independently of R_AFE_1..2 and P_AE1..4.",
+          "objectives": [
+            "analog-electronics-project-guide-objective-1",
+            "analog-electronics-project-guide-objective-2",
+            "analog-electronics-project-guide-objective-3"
+          ],
+          "question_ids": [
+            "analog-electronics-project-guide:rehearsal-r1-fcl",
+            "analog-electronics-project-guide:rehearsal-r1-pm",
+            "analog-electronics-project-guide:rehearsal-full-reconcile",
+            "analog-electronics-project-guide:rehearsal-assumptions",
+            "analog-electronics-project-guide:rehearsal-r2-vn",
+            "analog-electronics-project-guide:project-scope-boundary"
+          ],
+          "card_ids": [
+            "analog-electronics-project-guide-card-1",
+            "analog-electronics-project-guide-card-2",
+            "analog-electronics-project-guide-card-3",
+            "analog-electronics-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analog-electronics-module-16",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Signal Chain Limits in a Synthetic Analog Front End",
+      "source_ids": [
+        "analog-electronics-ref-mit-ocw-6-012-spring-2009",
+        "analog-electronics-ref-mit-ocw-6-301-fall-2010"
+      ],
+      "lessons": [
+        {
+          "id": "analog-electronics-15",
+          "title": "Cumulative Quantitative Synthesis: End-to-End Signal Chain Limits in a Synthetic Analog Front End",
+          "reading": "modules/14-cumulative-quantitative-synthesis.md",
+          "worked_example": "Chaining an active-loaded NMOS pair (I_SS = 1.00 mA, k_n = 5.00 mA/V^2, lambda_n = lambda_p = 0.050 V^-1) into a Miller stage (g_m2 = 2.50 mS, C_c = 25.0 pF, C_L = 50.0 pF, G_CL = 5.00, e_n_in = 10.0 nV/rtHz) yields |A_v1| = 44.72, f_CL = 2.847 MHz, PM = 70.32 deg, and v_n_out_rms = 105.7 uV.",
+          "objectives": [
+            "analog-electronics-15-objective-1",
+            "analog-electronics-15-objective-2",
+            "analog-electronics-15-objective-3"
+          ],
+          "question_ids": [
+            "analog-electronics-15:synth-diff-av1",
+            "analog-electronics-15:synth-vn-out",
+            "analog-electronics-15:synth-audit-table",
+            "analog-electronics-15:synth-limits-select",
+            "analog-electronics-15:dimensional-check",
+            "analog-electronics-15:sublinear-scaling"
+          ],
+          "card_ids": [
+            "analog-electronics-15-card-1",
+            "analog-electronics-15-card-2",
+            "analog-electronics-15-card-3",
+            "analog-electronics-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analog-electronics-module-17",
+      "title": "Case Analysis: Small-Signal, Bandwidth, and Noise Model Identifiability in Analog Circuits",
+      "source_ids": [
+        "analog-electronics-ref-mit-ocw-6-302-spring-2007",
+        "analog-electronics-ref-mit-ocw-6-071j-spring-2006-notes"
+      ],
+      "lessons": [
+        {
+          "id": "analog-electronics-16",
+          "title": "Case Analysis: Small-Signal, Bandwidth, and Noise Model Identifiability in Analog Circuits",
+          "reading": "modules/15-model-identifiability-case-analysis.md",
+          "worked_example": "Models M1 (g_m = 2.40 mS, r_o = 40.0 kΩ) and M2 (g_m = 2.1333 mS, r_o = 90.0 kΩ) both match |A_v| = 19.20 at R_D = 10.0 kΩ, yet separate by 11.08 (48.00 vs. 59.08) at R_D = 40.0 kΩ via linear 1/|A_v| vs. 1/R_D regression.",
+          "objectives": [
+            "analog-electronics-16-objective-1",
+            "analog-electronics-16-objective-2",
+            "analog-electronics-16-objective-3"
+          ],
+          "question_ids": [
+            "analog-electronics-16:discrim-c1-av",
+            "analog-electronics-16:discrim-delta-av",
+            "analog-electronics-16:model-identifiability-table",
+            "analog-electronics-16:identifiability-select",
+            "analog-electronics-16:noise-rs-probe",
+            "analog-electronics-16:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "analog-electronics-16-card-1",
+            "analog-electronics-16-card-2",
+            "analog-electronics-16-card-3",
+            "analog-electronics-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "analog-electronics-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "PN Junction Electrostatics, Shockley Diode Law, and Small-Signal Conductance practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "analog-electronics-1-objective-1",
+        "analog-electronics-1-objective-2",
+        "analog-electronics-1-objective-3",
+        "analog-electronics-outcome-1"
+      ],
+      "question_ids": [
+        "analog-electronics-1:junction-vbi",
+        "analog-electronics-1:diode-rd",
+        "analog-electronics-1:junction-table",
+        "analog-electronics-1:diode-models-select",
+        "analog-electronics-1:diffusion-cap",
+        "analog-electronics-1:series-resistance-limit"
+      ],
+      "points": 9
+    },
+    {
+      "id": "analog-electronics-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Rectification, Capacitive Ripple Filtering, Zener Shunt Regulation, and Clamp Networks practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "analog-electronics-2-objective-1",
+        "analog-electronics-2-objective-2",
+        "analog-electronics-2-objective-3",
+        "analog-electronics-outcome-1"
+      ],
+      "question_ids": [
+        "analog-electronics-2:bridge-ripple",
+        "analog-electronics-2:zener-rout",
+        "analog-electronics-2:zener-table",
+        "analog-electronics-2:rectifier-zener-select",
+        "analog-electronics-2:bridge-vs-halfwave",
+        "analog-electronics-2:super-diode"
+      ],
+      "points": 9
+    },
+    {
+      "id": "analog-electronics-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Bipolar Junction Transistor Physics, Operating Regions, and Bias Stabilization practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "analog-electronics-3-objective-1",
+        "analog-electronics-3-objective-2",
+        "analog-electronics-3-objective-3",
+        "analog-electronics-outcome-2"
+      ],
+      "question_ids": [
+        "analog-electronics-3:bjt-divider-ic",
+        "analog-electronics-3:bjt-vce",
+        "analog-electronics-3:bjt-regime-table",
+        "analog-electronics-3:bjt-bias-select",
+        "analog-electronics-3:early-mechanism",
+        "analog-electronics-3:re-headroom-tradeoff"
+      ],
+      "points": 9
+    },
+    {
+      "id": "analog-electronics-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "BJT Hybrid-Pi Small-Signal Modeling and Single-Stage Amplifiers practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "analog-electronics-4-objective-1",
+        "analog-electronics-4-objective-2",
+        "analog-electronics-4-objective-3",
+        "analog-electronics-outcome-2"
+      ],
+      "question_ids": [
+        "analog-electronics-4:ce-degen-gain",
+        "analog-electronics-4:cc-rout",
+        "analog-electronics-4:hybrid-pi-table",
+        "analog-electronics-4:bjt-amp-select",
+        "analog-electronics-4:reflection-rule",
+        "analog-electronics-4:small-signal-bound"
+      ],
+      "points": 9
+    },
+    {
+      "id": "analog-electronics-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "MOSFET Square-Law Physics, Channel-Length Modulation, and DC Biasing practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "analog-electronics-5-objective-1",
+        "analog-electronics-5-objective-2",
+        "analog-electronics-5-objective-3",
+        "analog-electronics-outcome-2"
+      ],
+      "question_ids": [
+        "analog-electronics-5:nmos-degen-vov",
+        "analog-electronics-5:mos-triode-id",
+        "analog-electronics-5:mos-qpoint-table",
+        "analog-electronics-5:mos-physics-select",
+        "analog-electronics-5:pinch-off-boundary",
+        "analog-electronics-5:velocity-sat"
+      ],
+      "points": 9
+    },
+    {
+      "id": "analog-electronics-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "MOSFET Small-Signal Amplifiers (CS, CD, CG) and Cascode Gain Stages practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "analog-electronics-6-objective-1",
+        "analog-electronics-6-objective-2",
+        "analog-electronics-6-objective-3",
+        "analog-electronics-outcome-2"
+      ],
+      "question_ids": [
+        "analog-electronics-6:cascode-rout",
+        "analog-electronics-6:source-follower-av",
+        "analog-electronics-6:mos-intrinsic-table",
+        "analog-electronics-6:mos-amp-select",
+        "analog-electronics-6:cg-rin",
+        "analog-electronics-6:gm-id-tradeoff"
+      ],
+      "points": 9
+    },
+    {
+      "id": "analog-electronics-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Current Mirrors, Active Loads, and High-Compliance Mirror Topologies practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "analog-electronics-7-objective-1",
+        "analog-electronics-7-objective-2",
+        "analog-electronics-7-objective-3",
+        "analog-electronics-outcome-3"
+      ],
+      "question_ids": [
+        "analog-electronics-7:bjt-mirror-error",
+        "analog-electronics-7:active-load-av",
+        "analog-electronics-7:mirror-table",
+        "analog-electronics-7:mirror-select",
+        "analog-electronics-7:wide-swing-compliance",
+        "analog-electronics-7:wilson-mirror"
+      ],
+      "points": 9
+    },
+    {
+      "id": "analog-electronics-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Differential Pairs, Half-Circuit Symmetry, CMRR, and Input Offset Voltage practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "analog-electronics-8-objective-1",
+        "analog-electronics-8-objective-2",
+        "analog-electronics-8-objective-3",
+        "analog-electronics-outcome-3"
+      ],
+      "question_ids": [
+        "analog-electronics-8:diff-cmrr-db",
+        "analog-electronics-8:bjt-tanh-steering",
+        "analog-electronics-8:diff-table",
+        "analog-electronics-8:diff-select",
+        "analog-electronics-8:mos-steering-limit",
+        "analog-electronics-8:bjt-vs-mos-vos"
+      ],
+      "points": 9
+    },
+    {
+      "id": "analog-electronics-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "High-Frequency Transistor Models, f_T, Miller Effect, and Open-Circuit Time Constants practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "analog-electronics-9-objective-1",
+        "analog-electronics-9-objective-2",
+        "analog-electronics-9-objective-3",
+        "analog-electronics-outcome-4"
+      ],
+      "question_ids": [
+        "analog-electronics-9:octc-f3db",
+        "analog-electronics-9:bjt-ft",
+        "analog-electronics-9:miller-table",
+        "analog-electronics-9:hf-select",
+        "analog-electronics-9:octc-b1",
+        "analog-electronics-9:cl-effect"
+      ],
+      "points": 9
+    },
+    {
+      "id": "analog-electronics-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Multistage Coupling, Class A/B/AB Output Stages, and Thermal Dissipation Limits practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "analog-electronics-10-objective-1",
+        "analog-electronics-10-objective-2",
+        "analog-electronics-10-objective-3",
+        "analog-electronics-outcome-4"
+      ],
+      "question_ids": [
+        "analog-electronics-10:class-b-eff",
+        "analog-electronics-10:class-b-tj",
+        "analog-electronics-10:output-table",
+        "analog-electronics-10:output-select",
+        "analog-electronics-10:class-a-eff",
+        "analog-electronics-10:class-b-peak-vp"
+      ],
+      "points": 9
+    },
+    {
+      "id": "analog-electronics-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Feedback Topologies, Blackman Impedance Formula, and Phase Margin Compensation practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "analog-electronics-11-objective-1",
+        "analog-electronics-11-objective-2",
+        "analog-electronics-11-objective-3",
+        "analog-electronics-outcome-4"
+      ],
+      "question_ids": [
+        "analog-electronics-11:two-pole-pm",
+        "analog-electronics-11:blackman-zport",
+        "analog-electronics-11:feedback-table",
+        "analog-electronics-11:feedback-select",
+        "analog-electronics-11:pm60-ratio",
+        "analog-electronics-11:pole-splitting"
+      ],
+      "points": 9
+    },
+    {
+      "id": "analog-electronics-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Op-Amp Nonidealities: Finite GBW, Slew Rate, Offset/Bias Currents, and Electronic Noise practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "analog-electronics-12-objective-1",
+        "analog-electronics-12-objective-2",
+        "analog-electronics-12-objective-3",
+        "analog-electronics-outcome-4"
+      ],
+      "question_ids": [
+        "analog-electronics-12:full-power-bw",
+        "analog-electronics-12:opamp-noise-rms",
+        "analog-electronics-12:opamp-nonideal-table",
+        "analog-electronics-12:opamp-select",
+        "analog-electronics-12:noise-bw-factor",
+        "analog-electronics-12:slew-vs-gbw"
+      ],
+      "points": 9
+    },
+    {
+      "id": "analog-electronics-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic amplifier bias, Miller bandwidth, and noise reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "analog-electronics-13-objective-1",
+        "analog-electronics-13-objective-2",
+        "analog-electronics-13-objective-3",
+        "analog-electronics-outcome-5"
+      ],
+      "question_ids": [
+        "analog-electronics-13:ae02-f3db",
+        "analog-electronics-13:ae03-vn-out",
+        "analog-electronics-13:lab-reconciliation",
+        "analog-electronics-13:lab-provenance-select",
+        "analog-electronics-13:ae05-missing-rule",
+        "analog-electronics-13:cap-sweep-trend"
+      ],
+      "points": 10
+    },
+    {
+      "id": "analog-electronics-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coupled Analog Front-End Trade-Offs: Headroom, Gain-Bandwidth, Noise, and Stability practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "analog-electronics-14-objective-1",
+        "analog-electronics-14-objective-2",
+        "analog-electronics-14-objective-3",
+        "analog-electronics-outcome-6"
+      ],
+      "question_ids": [
+        "analog-electronics-14:coupled-pm",
+        "analog-electronics-14:coupled-vn-in",
+        "analog-electronics-14:coupled-afe-table",
+        "analog-electronics-14:tradeoffs-select",
+        "analog-electronics-14:halving-cc",
+        "analog-electronics-14:vout-p-effect"
+      ],
+      "points": 9
+    },
+    {
+      "id": "analog-electronics-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Sensor AFE design project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "analog-electronics-project-guide-objective-1",
+        "analog-electronics-project-guide-objective-2",
+        "analog-electronics-project-guide-objective-3",
+        "analog-electronics-outcome-6"
+      ],
+      "question_ids": [
+        "analog-electronics-project-guide:rehearsal-r1-fcl",
+        "analog-electronics-project-guide:rehearsal-r1-pm",
+        "analog-electronics-project-guide:rehearsal-full-reconcile",
+        "analog-electronics-project-guide:rehearsal-assumptions",
+        "analog-electronics-project-guide:rehearsal-r2-vn",
+        "analog-electronics-project-guide:project-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "analog-electronics-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Signal Chain Limits in a Synthetic Analog Front End practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "analog-electronics-15-objective-1",
+        "analog-electronics-15-objective-2",
+        "analog-electronics-15-objective-3",
+        "analog-electronics-outcome-6"
+      ],
+      "question_ids": [
+        "analog-electronics-15:synth-diff-av1",
+        "analog-electronics-15:synth-vn-out",
+        "analog-electronics-15:synth-audit-table",
+        "analog-electronics-15:synth-limits-select",
+        "analog-electronics-15:dimensional-check",
+        "analog-electronics-15:sublinear-scaling"
+      ],
+      "points": 10
+    },
+    {
+      "id": "analog-electronics-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Small-Signal, Bandwidth, and Noise Model Identifiability in Analog Circuits practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "analog-electronics-16-objective-1",
+        "analog-electronics-16-objective-2",
+        "analog-electronics-16-objective-3",
+        "analog-electronics-outcome-6"
+      ],
+      "question_ids": [
+        "analog-electronics-16:discrim-c1-av",
+        "analog-electronics-16:discrim-delta-av",
+        "analog-electronics-16:model-identifiability-table",
+        "analog-electronics-16:identifiability-select",
+        "analog-electronics-16:noise-rs-probe",
+        "analog-electronics-16:scope-exclusion-check"
+      ],
+      "points": 9
+    },
+    {
+      "id": "analog-electronics-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Sensor AFE design project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "analog-electronics-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Analog electronics integrative model-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/amplifier-trace-sweep.csv",
+    "assignments/sensor-afe-rehearsal.csv",
+    "assessment-specs/sensor-afe-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Analog Electronics course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV virtual lab, optional sensor AFE project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All semiconductor parameters, amplifier traces, Miller capacitances, noise floors, and AFE candidates are synthetic teaching models rather than experimental silicon measurements.",
+    "High-voltage AC mains safety isolation, switched-mode power-converter magnetics, foundry IC tape-out fabrication recipes, clinical medical-device regulatory approval (FDA/EMA), human patient-contact isolation testing, and commercial product distribution are explicitly out of scope.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "High-voltage AC mains wiring, utility grid isolation standards, and switched-mode power magnetics.",
+    "Foundry semiconductor tape-out fabrication recipes, physical layout DRC/LVS decks, and commercial IC release.",
+    "Clinical medical-device regulatory approval (FDA/EMA), human patient-contact isolation testing, and therapeutic or diagnostic dosing hardware.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}

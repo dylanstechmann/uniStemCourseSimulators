@@ -1,0 +1,4709 @@
+{
+  "schema_version": "1.0",
+  "course_id": "digital-electronics",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "digital-electronics-1:twos-comp-min",
+      "type": "numeric",
+      "prompt": "In a 10-bit signed two's-complement register, compute the most negative representable integer value. Enter the signed decimal integer only.",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": -512.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "An N-bit two's-complement register spans [-2^(N-1), 2^(N-1) - 1].",
+        "solution": "Minimum value = -2^(10 - 1) = -512.",
+        "lesson_ids": [
+          "digital-electronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "min-12bit",
+            "prompt": "In a 12-bit signed two's-complement register, compute the most negative representable integer value. Enter the signed decimal integer only.",
+            "solution_spec": {
+              "answer": -2048.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate -2^(12 - 1).",
+              "solution": "Minimum value = -2^11 = -2048.",
+              "lesson_ids": [
+                "digital-electronics-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-1:fixed-point-value",
+      "type": "numeric",
+      "prompt": "An 8-bit unsigned Q4.4 fixed-point sensor word (4 integer bits, 4 fractional bits) holds pattern 10110110_2. Compute its exact decimal value (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 11.375,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Interpret 10110110_2 = 182 and divide by 2^4 = 16.",
+        "solution": "10110110_2 = 182; 182 / 16 = 11.375.",
+        "lesson_ids": [
+          "digital-electronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-1:overflow-gray-table",
+      "type": "data_interpretation",
+      "prompt": "Two 8-bit signed two's-complement operands A = -74 (0xB6) and B = -68 (0xBC) are summed in an 8-bit ripple adder; separately convert decimal 13 (1101_2) to a 4-bit Gray code integer. Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "sum_signed",
+          "type": "numeric",
+          "prompt": "Signed 8-bit two's-complement integer stored in the 8-bit sum output.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "gray_dec",
+          "type": "numeric",
+          "prompt": "Decimal equivalent of the 4-bit Gray codeword for decimal 13.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ovf_flag",
+          "type": "single_choice",
+          "prompt": "What are the carry-out C_8 and signed overflow V = C_8 xor C_7 flags for (-74) + (-68)?",
+          "options": [
+            "C_8 = 1 and V = 1 (signed overflow occurred)",
+            "C_8 = 1 and V = 0 (no signed overflow)",
+            "C_8 = 0 and V = 0 (no overflow)"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "digital-electronics-1-objective-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "sum_signed",
+            "type": "numeric",
+            "answer": 114.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "gray_dec",
+            "type": "numeric",
+            "answer": 11.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ovf_flag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute (-74 - 68) mod 256 interpreted as signed 8-bit, and Gray(x) = x xor (x >> 1).",
+        "solution": "Sum mod 256 = 114 (0x72 > 0), C_8 = 1 while C_7 = 0 so V = 1; Gray(13) = 1101 xor 0110 = 1011_2 = 11.",
+        "lesson_ids": [
+          "digital-electronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-1:number-codes-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about two's-complement arithmetic, sign extension, Gray codes, and Hamming distance.",
+      "options": [
+        "Negating any N-bit two's-complement number except -2^(N-1) equals bitwise inversion plus 1 modulo 2^N.",
+        "Signed two's-complement overflow is impossible when adding one positive and one negative operand.",
+        "Consecutive 4-bit Gray codewords differ in exactly one bit position (Hamming distance 1).",
+        "Appending one even-parity bit raises minimum Hamming distance from 1 to 3, permitting single-bit error correction."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "digital-electronics-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the minimum Hamming distance required for error detection (d_min >= 2) versus correction (d_min >= 3).",
+        "solution": "Statements 0, 1, and 2 hold; a single parity bit yields d_min = 2 (detection only, not correction).",
+        "lesson_ids": [
+          "digital-electronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-1:sign-extension-rule",
+      "type": "single_choice",
+      "prompt": "Which 8-bit bitstring represents the 6-bit two's-complement integer 101010_2 (-22) sign-extended to 8 bits?",
+      "options": [
+        "11101010_2",
+        "00101010_2",
+        "10001010_2",
+        "11010101_2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Replicate the sign bit (MSB = 1) into the two added upper bit positions.",
+        "solution": "Sign-extending 101010_2 copies MSB=1 twice to give 11101010_2 = -128 + 106 = -22.",
+        "lesson_ids": [
+          "digital-electronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-1:bcd-efficiency",
+      "type": "single_choice",
+      "prompt": "How many distinct decimal values can an 8-bit packed BCD register encode compared to an 8-bit unsigned binary register?",
+      "options": [
+        "100 values (00 to 99) versus 256 values (0 to 255)",
+        "128 values versus 256 values",
+        "200 values versus 256 values",
+        "99 values versus 255 values"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Each 4-bit BCD nibble encodes 0 through 9 (10 states).",
+        "solution": "Two BCD digits encode 10 * 10 = 100 values (00..99), compared to 2^8 = 256 unsigned binary values.",
+        "lesson_ids": [
+          "digital-electronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-2:minterm-count",
+      "type": "numeric",
+      "prompt": "A 4-variable Boolean function F(A,B,C,D) has exactly 5 false rows (maxterms) in its truth table. How many active minterms appear in its canonical Sum-of-Products expansion? Enter the integer only.",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 11.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "A 4-variable truth table has 2^4 = 16 rows partitioned between minterms and maxterms.",
+        "solution": "Active minterms = 2^4 - 5 = 11.",
+        "lesson_ids": [
+          "digital-electronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "minterm-5var",
+            "prompt": "A 5-variable Boolean function G(A,B,C,D,E) has exactly 9 false rows (maxterms) in its truth table. How many active minterms appear in its canonical Sum-of-Products expansion? Enter the integer only.",
+            "solution_spec": {
+              "answer": 23.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract maxterm count from 2^5 = 32.",
+              "solution": "Active minterms = 32 - 9 = 23.",
+              "lesson_ids": [
+                "digital-electronics-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-2:sop-minterm-sum",
+      "type": "numeric",
+      "prompt": "For F(A,B,C) = A*~B + B*C with A as the most significant bit (row index 4A + 2B + C), compute the integer sum of all active minterm indices in F. Enter the integer only.",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 19.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "List rows where A=1,B=0 (4, 5) or B=1,C=1 (3, 7) and sum unique indices.",
+        "solution": "Active minterms are {3, 4, 5, 7}, summing to 3 + 4 + 5 + 7 = 19.",
+        "lesson_ids": [
+          "digital-electronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-2:canonical-nand-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze F(A,B,C) = A*B + ~A*C + B*C (with A as MSB, row index 4A + 2B + C) using Boolean reduction and two-level NAND-NAND bubble pushing (assuming complemented inputs are available). Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "min_literals",
+          "type": "numeric",
+          "prompt": "Minimum literal count after removing any redundant consensus term in SOP form.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "active_rows",
+          "type": "numeric",
+          "prompt": "Total number of truth-table rows where F evaluates to logic 1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "nand_equiv",
+          "type": "single_choice",
+          "prompt": "In two-level NAND-NAND synthesis of A*B + ~A*C, what single gate replaces the final OR gate?",
+          "options": [
+            "A 2-input NAND gate taking active-low ~P1 and ~P2 inputs",
+            "A 2-input NOR gate taking active-high P1 and P2 inputs",
+            "An XOR gate taking ~P1 and ~P2 inputs"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "digital-electronics-2-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "min_literals",
+            "type": "numeric",
+            "answer": 4.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "active_rows",
+            "type": "numeric",
+            "answer": 4.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "nand_equiv",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply the consensus theorem XY + ~XZ + YZ = XY + ~XZ and count active rows.",
+        "solution": "BC is redundant, leaving AB + ~AC (4 literals, 4 active minterms {1,3,6,7}), implemented by NAND(NAND(A,B), NAND(~A,C)).",
+        "lesson_ids": [
+          "digital-electronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-2:boolean-laws-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid Boolean algebra identity over {0, 1}.",
+      "options": [
+        "X + (Y * Z) = (X + Y) * (X + Z)",
+        "X * Y + ~X * Z + Y * Z = X * Y + ~X * Z",
+        "~(X + Y) = ~X + ~Y",
+        "X + X * Y = X"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "digital-electronics-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify distributivity of OR over AND, consensus elimination, absorption, and De Morgan's law.",
+        "solution": "Identities 0, 1, and 3 hold; ~(X + Y) equals ~X * ~Y, not ~X + ~Y.",
+        "lesson_ids": [
+          "digital-electronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-2:nor-and-construction",
+      "type": "single_choice",
+      "prompt": "Using 2-input NOR gates only, how do you construct the two-input AND function Y = A * B?",
+      "options": [
+        "NOR(NOR(A, A), NOR(B, B))",
+        "NOR(NOR(A, B), NOR(A, B))",
+        "NOR(A, NOR(B, B))",
+        "NOR(NOR(A, B), A)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply De Morgan's law: A * B = ~(~A + ~B).",
+        "solution": "NOR(A,A) = ~A and NOR(B,B) = ~B; feeding both into a third NOR yields ~(~A + ~B) = A * B.",
+        "lesson_ids": [
+          "digital-electronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-2:shannon-cofactor",
+      "type": "single_choice",
+      "prompt": "Applying Shannon's expansion F(A,B,C) = A * F(1,B,C) + ~A * F(0,B,C) to F = ~A*B + A*(B xor C), what is the cofactor F(1,B,C)?",
+      "options": [
+        "B xor C",
+        "B",
+        "B + C",
+        "~B * C"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Substitute A = 1 and ~A = 0 directly into F.",
+        "solution": "Setting A = 1 makes ~A*B = 0 and A*(B xor C) = B xor C.",
+        "lesson_ids": [
+          "digital-electronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-3:kmap-min-literals",
+      "type": "numeric",
+      "prompt": "Minimize F(A,B,C,D) = sum m(1, 3, 5, 7, 12, 13) + d(9, 11, 15) into minimal SOP form. How many total literals appear in the minimal two-level SOP expression? Enter the integer only.",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Notice all odd minterms {1,3,5,7,13} plus don't-cares {9,11,15} form an 8-cell group where D = 1.",
+        "solution": "Minimal SOP is D + A*B*~C (1 + 3 = 4 literals).",
+        "lesson_ids": [
+          "digital-electronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "kmap-4var-alt",
+            "prompt": "Minimize G(A,B,C,D) = sum m(0, 2, 4, 6, 14, 15) + d(8, 10, 12) into minimal SOP form. How many total literals appear in the minimal two-level SOP expression? Enter the integer only.",
+            "solution_spec": {
+              "answer": 4.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "All even minterms {0,2,4,6} plus {8,10,12,14} form an 8-cell group ~D.",
+              "solution": "Minimal SOP is ~D + A*B*C (1 + 3 = 4 literals).",
+              "lesson_ids": [
+                "digital-electronics-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-3:qm-merge-vars",
+      "type": "numeric",
+      "prompt": "In a 5-variable Quine-McCluskey minimization, an implicant is represented as 1-0-- (matching variables A,B,C,D,E where '-' marks eliminated variables). How many distinct truth-table rows (minterms) does this single implicant cover? Enter the integer only.",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 8.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Each '-' dash eliminates one variable, doubling the group size.",
+        "solution": "Three dashes cover 2^3 = 8 minterms.",
+        "lesson_ids": [
+          "digital-electronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-3:kmap-epi-table",
+      "type": "data_interpretation",
+      "prompt": "A 4-variable function F(A,B,C,D) = sum m(0, 1, 2, 5, 6, 7, 8, 9, 10, 14) has prime implicants P1 = ~B*~C (covers 0,1,8,9), P2 = C*~D (covers 2,6,10,14), P3 = ~A*B*D (covers 5,7), and P4 = ~A*~C*D (covers 1,5). Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "epi_count",
+          "type": "numeric",
+          "prompt": "Number of essential prime implicants in this complete PI set.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "uncovered_after_epi",
+          "type": "numeric",
+          "prompt": "Number of on-set minterms remaining uncovered after selecting all EPIs.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "epi_rule",
+          "type": "single_choice",
+          "prompt": "Which on-set minterms prove P1, P2, and P3 are essential?",
+          "options": [
+            "m0/m8/m9 for P1, m2/m6/m10/m14 for P2, and m7 for P3",
+            "m1 for P1 and m5 for P3 only",
+            "All four PIs are essential because every minterm is covered once"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "digital-electronics-3-objective-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "epi_count",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "uncovered_after_epi",
+            "type": "numeric",
+            "answer": 0.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "epi_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check which PIs uniquely cover each on-set minterm (note m5 is covered by both P3 and P4, while m7 is covered only by P3).",
+        "solution": "P1 uniquely covers m0,m8,m9; P2 uniquely covers m2,m6,m10,m14; P3 uniquely covers m7. Those 3 EPIs cover all 10 minterms (0 remaining).",
+        "lesson_ids": [
+          "digital-electronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-3:kmap-dontcare-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate rule for Karnaugh maps and Quine-McCluskey minimization with don't-care conditions.",
+      "options": [
+        "Don't-care cells may be included in prime-implicant groups to enlarge power-of-two blocks and eliminate literals.",
+        "Don't-care cells must be excluded from the columns of the Quine-McCluskey prime-implicant covering chart when finding essentiality.",
+        "A minimal Product-of-Sums (POS) cover can be found by minimizing the off-set plus don't-cares as SOP and applying De Morgan's law.",
+        "Every prime implicant that covers a don't-care cell must appear in the final irredundant cover."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "digital-electronics-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that don't-cares are optional to cover and never force an implicant to be essential.",
+        "solution": "Statements 0, 1, and 2 hold; don't-cares do not need to be covered and never create essentiality.",
+        "lesson_ids": [
+          "digital-electronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-3:cyclic-pi-chart",
+      "type": "single_choice",
+      "prompt": "What characterizes a cyclic prime-implicant chart in Quine-McCluskey reduction (such as a 3-variable ring F = sum m(0,1,3,4,6,7) without m2,m5)?",
+      "options": [
+        "No essential prime implicants exist; every on-set minterm is covered by at least two PIs",
+        "All prime implicants are essential and form a unique cover",
+        "The function has zero prime implicants",
+        "Don't-care minterms outnumber on-set minterms"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "In a cyclic chart, every column has >= 2 X marks, leaving zero EPIs.",
+        "solution": "A cyclic core has zero essential prime implicants, yielding multiple distinct minimal covers of equal cost.",
+        "lesson_ids": [
+          "digital-electronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-3:kmap-wraparound",
+      "type": "single_choice",
+      "prompt": "In a 4-variable K-map F(A,B,C,D), grouping the four corner minterms m0, m2, m8, m10 produces which simplified product term?",
+      "options": [
+        "~B * ~D",
+        "B * D",
+        "~A * ~C",
+        "~B * D"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Corners correspond to (A,B,C,D) in {0000, 0010, 1000, 1010}; check which variables stay constant.",
+        "solution": "Across {0000, 0010, 1000, 1010}, A and C vary while B = 0 and D = 0 stay constant, yielding ~B * ~D.",
+        "lesson_ids": [
+          "digital-electronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-4:inverter-vm",
+      "type": "numeric",
+      "prompt": "A synthetic CMOS inverter operates at V_DD = 1.80 V with V_Tn = |V_Tp| = 0.40 V and mobility ratio mu_n / mu_p = 2.25. If NMOS and PMOS have identical dimensions (W/L)_n = (W/L)_p, compute the switching threshold V_M (enter value and unit).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.8,
+        "unit": "V",
+        "tolerance": 0.015,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "With equal W/L, sqrt(k_p / k_n) = sqrt(mu_p / mu_n) = 1 / 1.5; apply V_M = (V_Tn + sqrt(k_p/k_n)*(V_DD - |V_Tp|)) / (1 + sqrt(k_p/k_n)).",
+        "solution": "sqrt(k_p/k_n) = 1/1.5 = 0.6667, so V_M = (0.40 + 0.6667*1.40) / 1.6667 = 0.8000 V.",
+        "lesson_ids": [
+          "digital-electronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "vm-2p5v",
+            "prompt": "An alternate CMOS inverter operates at V_DD = 2.50 V with V_Tn = |V_Tp| = 0.45 V and equal transistor sizes (W/L)_n = (W/L)_p under mu_n / mu_p = 4.00. Compute the switching threshold V_M (enter value and unit).",
+            "solution_spec": {
+              "answer": 0.9833333333333333,
+              "unit": "V",
+              "tolerance": 0.015,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "With mu_n/mu_p = 4.00 and equal sizes, sqrt(k_p/k_n) = 0.5.",
+              "solution": "V_M = (0.45 + 0.5*(2.50 - 0.45)) / 1.5 = 0.9833 V.",
+              "lesson_ids": [
+                "digital-electronics-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-4:nor3-pmos-width",
+      "type": "numeric",
+      "prompt": "A reference symmetric inverter uses unit NMOS width W_n = 1.0 and PMOS width W_p = 2.25. To match the reference inverter's worst-case pull-up resistance in a 3-input CMOS NOR3 gate, what width W_p,NOR3 must each series PMOS transistor have? Enter the dimensionless width only.",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 6.75,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Three series PMOS transistors triple series resistance unless each is widened 3x.",
+        "solution": "Each of the 3 series PMOS devices requires W_p = 3 * 2.25 = 6.75.",
+        "lesson_ids": [
+          "digital-electronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-4:noise-margin-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic 1.80 V CMOS logic interface specifies V_OH = 1.72 V, V_IH = 1.16 V, V_IL = 0.64 V, and V_OL = 0.08 V. Compute the static voltage bounds and evaluate compliance. Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "nm_h_v",
+          "type": "numeric",
+          "prompt": "High-level static noise margin NM_H in volts.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "forbidden_v",
+          "type": "numeric",
+          "prompt": "Width of the forbidden receiver transition band (V_IH - V_IL) in volts.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "gain_req",
+          "type": "single_choice",
+          "prompt": "What voltage-transfer slope property inside [V_IL, V_IH] ensures multi-stage signal restoration?",
+          "options": [
+            "Maximum gain magnitude |dV_out / dV_in| strictly greater than 1",
+            "Linear unity gain |dV_out / dV_in| = 1 everywhere",
+            "Zero slope dV_out / dV_in = 0 inside the transition band"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "digital-electronics-4-objective-1"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "nm_h_v",
+            "type": "numeric",
+            "answer": 0.56,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "forbidden_v",
+            "type": "numeric",
+            "answer": 0.5199999999999999,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "gain_req",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply NM_H = V_OH - V_IH and forbidden width = V_IH - V_IL.",
+        "solution": "NM_H = 1.72 - 1.16 = 0.56 V; forbidden band = 1.16 - 0.64 = 0.52 V; restoration requires |gain| > 1.",
+        "lesson_ids": [
+          "digital-electronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-4:cmos-network-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about static complementary CMOS pull-up and pull-down networks.",
+      "options": [
+        "In the NMOS pull-down network, series transistors implement logical AND and parallel transistors implement logical OR.",
+        "The PMOS pull-up network is the series-parallel topological dual of the NMOS pull-down network.",
+        "Static CMOS gates are inherently inverting: implementing non-inverting AND requires a NAND followed by an inverter.",
+        "Wide 4-input CMOS NOR gates have lower series pull-up resistance and faster rise times than 4-input CMOS NAND gates of equal transistor area."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "digital-electronics-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Compare series PMOS stacking in NOR4 against series NMOS stacking in NAND4.",
+        "solution": "Statements 0, 1, and 2 hold; 4-input NOR stacks 4 slow PMOS devices in series, making it much slower than NAND4 at equal area.",
+        "lesson_ids": [
+          "digital-electronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-4:cmos-aoif-pdn",
+      "type": "single_choice",
+      "prompt": "Which NMOS pull-down network topology implements the static CMOS complex gate Y = ~((A * B) + C)?",
+      "options": [
+        "Transistors A and B in series, placed in parallel with transistor C",
+        "Transistors A and B in parallel, placed in series with transistor C",
+        "All three transistors A, B, and C in series",
+        "All three transistors A, B, and C in parallel"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Remember Y = ~(PDN), so PDN = (A * B) + C.",
+        "solution": "Series A,B implements A*B, and placing C in parallel forms (A*B) + C, which the CMOS gate inverts to ~((A*B)+C).",
+        "lesson_ids": [
+          "digital-electronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-4:static-power-reason",
+      "type": "single_choice",
+      "prompt": "Why does an ideal static CMOS gate draw near-zero DC steady-state supply current when inputs rest at 0 or V_DD?",
+      "options": [
+        "Either the pull-up network or the pull-down network is completely cut off, leaving no DC rail-to-rail path",
+        "NMOS and PMOS transistors act as ideal current sources cancelling at V_DD/2",
+        "Both networks turn on simultaneously with equal resistance",
+        "Capacitive load blocks AC transitions at DC"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "At valid logic rails, complementary switches ensure PUN and PDN never conduct simultaneously in steady state.",
+        "solution": "Complementary duality guarantees one network is off in steady state, eliminating DC shoot-through current.",
+        "lesson_ids": [
+          "digital-electronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-5:rc-prop-delay-ps",
+      "type": "numeric",
+      "prompt": "A synthetic CMOS inverter with effective pull-down resistance R_eff = 1500 ohm drives total capacitive load C_L = 80.0 fF (8.0×10⁻¹⁴ F). Compute the 50%-to-50% falling propagation delay t_pHL = ln(2)*R_eff*C_L in picoseconds (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 83.17766166719345,
+        "unit": "",
+        "tolerance": 0.8,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply ln(2) = 0.69315 by 1500 ohm and 8.0×10⁻¹⁴ F, then convert seconds to ps (x 1×10¹²).",
+        "solution": "t_pHL = 0.69315 * 1500 * 8.0×10⁻¹⁴ = 8.3178×10⁻¹¹ s = 83.18 ps.",
+        "lesson_ids": [
+          "digital-electronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "rc-120ff",
+            "prompt": "An alternate CMOS driver has R_eff = 1200 ohm and drives C_L = 120.0 fF. Compute t_pHL = ln(2)*R_eff*C_L in picoseconds (enter the bare number).",
+            "solution_spec": {
+              "answer": 99.81319400063212,
+              "unit": "",
+              "tolerance": 0.8,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute 0.69315 * 1200 * 120e-15 * 1×10¹².",
+              "solution": "t_pHL = 99.81 ps.",
+              "lesson_ids": [
+                "digital-electronics-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-5:dynamic-power-uw",
+      "type": "numeric",
+      "prompt": "At V_DD = 1.20 V and clock frequency f = 250 MHz, a logic node of total capacitance C_L = 80.0 fF switches with activity factor alpha = 0.20. Compute its dynamic switching power in microwatts (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 5.760000000000001,
+        "unit": "",
+        "tolerance": 0.08,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply P_dyn = alpha * C_L * V_DD^2 * f and multiply watts by 1×10⁶ for microwatts.",
+        "solution": "P_dyn = 0.20 * 8.0×10⁻¹⁴ * 1.44 * 2.5×10⁸ = 5.7600×10⁻⁶ W = 5.76 uW.",
+        "lesson_ids": [
+          "digital-electronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-5:logical-effort-table",
+      "type": "data_interpretation",
+      "prompt": "A 3-stage inverter chain (G = 1, branching B = 1, parasitic sum = 3.0) drives electrical fan-out H = C_load / C_in1 = 64; separately consider a 2-input NOR gate with parallel pull-down NMOS devices. Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "stage_effort",
+          "type": "numeric",
+          "prompt": "Optimal equal stage effort f_hat = F^(1/N) minimizing total path delay.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "min_delay_tau",
+          "type": "numeric",
+          "prompt": "Minimum normalized path delay D_min = N*f_hat + sum(p_i) in tau_0 units.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tcd_cause",
+          "type": "single_choice",
+          "prompt": "Why is contamination delay t_cd of a 2-input NOR falling transition faster than its propagation delay t_pd?",
+          "options": [
+            "Both parallel NMOS transistors turn on together, halving effective pull-down resistance",
+            "Series PMOS transistors turn on simultaneously",
+            "Load capacitance drops by half when both inputs rise"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "digital-electronics-5-objective-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "stage_effort",
+            "type": "numeric",
+            "answer": 3.9999999999999996,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "min_delay_tau",
+            "type": "numeric",
+            "answer": 14.999999999999998,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tcd_cause",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute f_hat = 64^(1/3) = 4.0 and D_min = 3*4.0 + 3.0 = 15.0.",
+        "solution": "Optimal stage effort is 4.0, minimum normalized delay is 15.0 tau_0, and parallel NMOS conduction cuts pull-down R in half for t_cd.",
+        "lesson_ids": [
+          "digital-electronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-5:power-delay-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding CMOS delay and power scaling.",
+      "options": [
+        "Lowering V_DD reduces dynamic switching energy per transition quadratically (E proportional to V_DD^2).",
+        "In logical effort, optimal delay across a fixed-stage path occurs when every stage bears equal stage effort g_i * h_i.",
+        "Contamination delay t_cd represents the minimum best-case time before an output can begin changing.",
+        "Each 0-to-1-to-0 switching cycle stores 0.5*C_L*V_DD^2 in the load capacitor and dissipates zero energy in the PMOS pull-up."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "digital-electronics-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that charging C_L through a resistive PMOS switch dissipates 0.5*C_L*V_DD^2 during charging and another 0.5*C_L*V_DD^2 during discharging.",
+        "solution": "Statements 0, 1, and 2 hold; total energy drawn per cycle is C_L*V_DD^2, split equally between pull-up and pull-down dissipation.",
+        "lesson_ids": [
+          "digital-electronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-5:elmore-ladder",
+      "type": "single_choice",
+      "prompt": "For a uniform 2-segment RC wire ladder with equal resistors R_1 = R_2 = R and node capacitances C_1 = C_2 = C (source -> R_1 -> node 1 [C_1] -> R_2 -> node 2 [C_2]), what is the Elmore delay to node 2?",
+      "options": [
+        "3 * R * C",
+        "2 * R * C",
+        "4 * R * C",
+        "1 * R * C"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply tau_D = R_1*C_1 + (R_1 + R_2)*C_2.",
+        "solution": "tau_D = R*C + (R + R)*C = 3*R*C.",
+        "lesson_ids": [
+          "digital-electronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-5:short-circuit-power",
+      "type": "single_choice",
+      "prompt": "When does CMOS short-circuit power dissipation occur during normal gate operation?",
+      "options": [
+        "During nonzero input rise/fall edges while V_Tn < V_in < V_DD - |V_Tp|, allowing both PUN and PDN to conduct momentarily",
+        "Only when the output capacitor C_L exceeds 100 pF at DC",
+        "Whenever both inputs of a NAND gate sit steadily at V_DD",
+        "Only after the output has fully settled to 0 V"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Both NMOS and PMOS conduct simultaneously only while V_in crosses the intermediate transition region.",
+        "solution": "Finite input transition slopes keep both transistors active simultaneously between V_Tn and V_DD - |V_Tp|.",
+        "lesson_ids": [
+          "digital-electronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-6:barrel-shifter-delay",
+      "type": "numeric",
+      "prompt": "A 32-bit logarithmic barrel shifter uses log2(32) = 5 cascaded stages of 2-to-1 multiplexers (each 0.18 ns) preceded by a 0.25 ns select-line buffer tree. Compute its worst-case combinational shift delay in ns (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.15,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Add select buffer delay to 5 mux stage delays.",
+        "solution": "Delay = 0.25 + 5 * 0.18 = 1.15 ns.",
+        "lesson_ids": [
+          "digital-electronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "barrel-64bit",
+            "prompt": "A 64-bit logarithmic barrel shifter uses log2(64) = 6 stages of 2-to-1 multiplexers (each 0.20 ns) preceded by a 0.30 ns select buffer tree. Compute its worst-case combinational shift delay in ns (enter the bare number).",
+            "solution_spec": {
+              "answer": 1.5000000000000002,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Sum 0.30 ns + 6 * 0.20 ns.",
+              "solution": "Delay = 0.30 + 6 * 0.20 = 1.50 ns.",
+              "lesson_ids": [
+                "digital-electronics-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-6:decoder-4to16-count",
+      "type": "numeric",
+      "prompt": "To build a 4-to-16 binary decoder hierarchically using only 2-to-4 decoders with active-high enable inputs (1 pre-decoder driving enables of 4 output decoders), how many 2-to-4 decoders are required in total? Enter the integer only.",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Count 1 upper pre-decoder for A_3,A_2 plus 4 lower decoders for A_1,A_0.",
+        "solution": "1 upper + 4 lower = 5 two-to-four decoders.",
+        "lesson_ids": [
+          "digital-electronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-6:mux-shannon-table",
+      "type": "data_interpretation",
+      "prompt": "Realize F(A,B,C) = sum m(1, 2, 5, 6, 7) on a 4-to-1 multiplexer with select lines (S_1, S_0) = (A, B) and data inputs (D_0, D_1, D_2, D_3) fed from {0, 1, C, ~C}; also audit a 32-bit barrel shifter. Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "mux2_count",
+          "type": "numeric",
+          "prompt": "Total 2-to-1 multiplexers inside a 32-bit 5-stage logarithmic barrel shifter.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "const_inputs",
+          "type": "numeric",
+          "prompt": "Number of 4-to-1 mux data pins (out of D_0..D_3) tied to constant 0 or 1 for F(A,B,C).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "d1_expr",
+          "type": "single_choice",
+          "prompt": "What must data input D_1 (selected when A=0, B=1) be wired to for F = sum m(1, 2, 5, 6, 7)?",
+          "options": [
+            "~C",
+            "C",
+            "1"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "digital-electronics-6-objective-1"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mux2_count",
+            "type": "numeric",
+            "answer": 160.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "const_inputs",
+            "type": "numeric",
+            "answer": 1.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "d1_expr",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "For (A,B)=(0,0)->C, (0,1)->~C, (1,0)->C, (1,1)->1; 32-bit barrel shifter has 32 muxes per stage across 5 stages.",
+        "solution": "32*5 = 160 muxes; only D_3 = 1 is constant (1 pin); for (0,1) minterm 2 (C=0) is 1 and minterm 3 (C=1) is 0 so D_1 = ~C.",
+        "lesson_ids": [
+          "digital-electronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-6:blocks-design-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding multiplexers, priority encoders, and tri-state buses.",
+      "options": [
+        "A 2^k-to-1 multiplexer with a single inverter can implement any Boolean function of k + 1 variables.",
+        "A priority encoder provides a separate valid flag to distinguish an active index-0 input from an all-zero idle input.",
+        "Internal on-chip RTL prefers multiplexer trees over tri-state buses to avoid transient crowbar contention.",
+        "A ripple shifter scales delay logarithmically as O(log2 N) with word width N."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "digital-electronics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish O(N) ripple shifters from O(log2 N) logarithmic barrel shifters.",
+        "solution": "Statements 0, 1, and 2 hold; ripple shifters scale linearly O(N), whereas barrel shifters achieve O(log2 N).",
+        "lesson_ids": [
+          "digital-electronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-6:priority-encoder-out",
+      "type": "single_choice",
+      "prompt": "In a 4-to-2 highest-index priority encoder (I_3 highest priority, I_0 lowest), what are (Y_1, Y_0, Valid) when input vector (I_3, I_2, I_1, I_0) = (0, 1, 1, 1)?",
+      "options": [
+        "Y_1=1, Y_0=0, Valid=1 (index 2 wins)",
+        "Y_1=1, Y_0=1, Valid=1 (index 3 wins)",
+        "Y_1=0, Y_0=0, Valid=1 (index 0 wins)",
+        "Y_1=0, Y_0=1, Valid=0 (invalid contention)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "I_2 is the highest asserted input (index 2 = 10_2).",
+        "solution": "Highest active bit is I_2 (index 2 = 10_2) with Valid = 1.",
+        "lesson_ids": [
+          "digital-electronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-6:decoder-or-synthesis",
+      "type": "single_choice",
+      "prompt": "When implementing a 3-variable multi-output circuit with a 3-to-8 active-high decoder, which external gate combines the selected minterm outputs for each function?",
+      "options": [
+        "An OR gate wired to the function's active minterms",
+        "An AND gate wired to the function's active minterms",
+        "A single inverter on the enable line",
+        "An XOR gate wired to every output simultaneously"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Each active-high decoder output is one minterm m_i, and canonical SOP sums minterms with OR.",
+        "solution": "An active-high decoder generates all minterms m_i; summing active minterms via an OR gate implements any SOP function.",
+        "lesson_ids": [
+          "digital-electronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-7:rca-16bit-delay",
+      "type": "numeric",
+      "prompt": "In a 16-bit ripple-carry adder, bit-0 G/P generation takes t_GP = 0.25 ns, each ripple carry stage takes t_carry = 0.35 ns (15 steps from C_1 to C_15), and final MSB sum XOR takes t_sum = 0.30 ns. Compute the critical-path addition delay in ns (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5.8,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate t_GP + 15 * t_carry + t_sum.",
+        "solution": "t_RCA = 0.25 + 15*(0.35) + 0.30 = 5.80 ns.",
+        "lesson_ids": [
+          "digital-electronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "rca-alt",
+            "prompt": "An alternate 16-bit ripple-carry adder has t_GP = 0.20 ns, t_carry = 0.40 ns per carry step, and t_sum = 0.25 ns. Compute its worst-case addition delay in ns (enter the bare number).",
+            "solution_spec": {
+              "answer": 6.45,
+              "unit": "",
+              "tolerance": 0.03,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 0.20 + 15 * 0.40 + 0.25.",
+              "solution": "t_RCA = 6.45 ns.",
+              "lesson_ids": [
+                "digital-electronics-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-7:cla-16bit-delay",
+      "type": "numeric",
+      "prompt": "A 16-bit two-level hierarchical carry-lookahead adder (4-bit blocks) takes t_GP = 0.25 ns for bit G_i/P_i, t_CLA4 = 0.45 ns for each of the 3 lookahead traversal levels (block G*/P*, group carries, local carries), and t_XOR = 0.20 ns for the final sum. Compute total addition delay in ns (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.8,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum 0.25 + 3*(0.45) + 0.20.",
+        "solution": "t_CLA = 0.25 + 1.35 + 0.20 = 1.80 ns.",
+        "lesson_ids": [
+          "digital-electronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-7:cla-hazard-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate a 4-bit CLA slice with A = 0110_2, B = 0011_2, C_0 = 1 (LSB is bit 0), and separately audit static-1 hazard elimination on Y = A*B + ~A*C when B = C = 1. Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "g_dec",
+          "type": "numeric",
+          "prompt": "Decimal integer value of the 4-bit bitwise generate vector G_3..G_0 = A_i * B_i.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_dec",
+          "type": "numeric",
+          "prompt": "Decimal integer value of the 4-bit bitwise propagate vector P_3..P_0 = A_i xor B_i.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "hazard_fix",
+          "type": "single_choice",
+          "prompt": "Which added product term eliminates the static-1 glitch on Y = A*B + ~A*C during A transitions while B = C = 1?",
+          "options": [
+            "B * C (the consensus prime implicant)",
+            "~B * ~C",
+            "A * ~A"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "digital-electronics-7-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "g_dec",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_dec",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "hazard_fix",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute bitwise AND for G and bitwise XOR for P; add the consensus term BC to bridge A transitions.",
+        "solution": "G = 0110 & 0011 = 0010_2 = 2; P = 0110 xor 0011 = 0101_2 = 5; consensus term BC keeps Y=1 glitch-free.",
+        "lesson_ids": [
+          "digital-electronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-7:adder-hazard-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about adders, multipliers, and combinational hazards.",
+      "options": [
+        "An N-bit ripple-carry adder executes A - B via two's complement by inverting B and asserting carry-in C_0 = 1.",
+        "In carry-lookahead logic, group propagate P*_{3:0} = P_3 * P_2 * P_1 * P_0 is 1 when an incoming carry propagates across all four bits.",
+        "Adding all consensus prime implicants eliminates single-variable static-1 hazards in a two-level SOP circuit.",
+        "A dynamic hazard can occur in a minimal two-level SOP circuit during a single-variable input change."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "digital-electronics-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember dynamic hazards require >= 3 reconvergent paths of unequal delay (multi-level circuits), never 2-level SOP.",
+        "solution": "Statements 0, 1, and 2 hold; two-level SOP circuits can have static-1 hazards but never dynamic hazards.",
+        "lesson_ids": [
+          "digital-electronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-7:cla-c2-formula",
+      "type": "single_choice",
+      "prompt": "Which Boolean expression defines the carry-out C_2 of bit 1 in a carry-lookahead adder in terms of bit generate/propagate terms and C_0?",
+      "options": [
+        "G_1 + P_1 * G_0 + P_1 * P_0 * C_0",
+        "G_1 * P_1 + G_0 * C_0",
+        "G_1 + P_0 * G_0 + C_0",
+        "G_1 * G_0 + P_1 * P_0 * C_0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Substitute C_1 = G_0 + P_0*C_0 into C_2 = G_1 + P_1*C_1.",
+        "solution": "C_2 = G_1 + P_1*(G_0 + P_0*C_0) = G_1 + P_1*G_0 + P_1*P_0*C_0.",
+        "lesson_ids": [
+          "digital-electronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-7:array-multiplier-width",
+      "type": "single_choice",
+      "prompt": "How many partial-product AND gates and output product bits does an 8-bit by 8-bit unsigned array multiplier require?",
+      "options": [
+        "64 AND gates and 16 product bits",
+        "16 AND gates and 8 product bits",
+        "64 AND gates and 8 product bits",
+        "32 AND gates and 16 product bits"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "An N x M multiplier forms N*M bit products A_i * B_j and produces an (N + M)-bit product.",
+        "solution": "8 * 8 = 64 partial-product AND gates produce an 8 + 8 = 16-bit product.",
+        "lesson_ids": [
+          "digital-electronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-8:single-flop-mtbf",
+      "type": "numeric",
+      "prompt": "A synthetic D flip-flop samples an asynchronous f_d = 5.0 MHz signal at f_c = 200 MHz (T_c = 5.00 ns) with T_0 = 0.12 ns, tau = 0.18 ns, and available resolution time t_r = 2.95 ns. Compute the MTBF in seconds (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 109.25033137203154,
+        "unit": "",
+        "tolerance": 1.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate exp(t_r / tau) / (T_0 * f_c * f_d) with T_0 = 1.2×10⁻¹⁰ s, f_c = 2.0×10⁸ Hz, f_d = 5.0×10⁶ Hz.",
+        "solution": "exp(2.95/0.18) = exp(16.3889) = 1.311×10⁷; denominator = 1.2×10⁵; MTBF = 109.25 s.",
+        "lesson_ids": [
+          "digital-electronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "mtbf-alt",
+            "prompt": "An alternate D flip-flop samples f_d = 4.0 MHz at f_c = 250 MHz with T_0 = 0.10 ns, tau = 0.20 ns, and resolution time t_r = 3.60 ns. Compute the MTBF in seconds (enter the bare number).",
+            "solution_spec": {
+              "answer": 656.5996913733051,
+              "unit": "",
+              "tolerance": 5.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate exp(3.60/0.20) / (1.0×10⁻¹⁰ * 2.5×10⁸ * 4.0×10⁶).",
+              "solution": "exp(18.0) / 1.0×10⁵ = 656.60 s.",
+              "lesson_ids": [
+                "digital-electronics-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-8:aperture-width",
+      "type": "numeric",
+      "prompt": "A positive-edge-triggered D flip-flop specifies setup time t_su = 0.28 ns and hold time t_h = 0.17 ns. Compute the total sampling aperture window width in ns (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.45000000000000007,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "The aperture spans from t_su before the clock edge to t_h after it.",
+        "solution": "Aperture width = 0.28 + 0.17 = 0.45 ns.",
+        "lesson_ids": [
+          "digital-electronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-8:latch-mtbf-table",
+      "type": "data_interpretation",
+      "prompt": "Compare the Lesson 8 single-flop path (f_c = 200 MHz, T_c = 5.00 ns, f_d = 5.0 MHz, T_0 = 0.12 ns, tau = 0.18 ns, t_su,next = 0.25 ns) with 1.80 ns intermediate logic versus removing that intermediate logic (t_r = 4.75 ns). Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "tr_nologic_ns",
+          "type": "numeric",
+          "prompt": "Resolution time t_r in ns after removing the 1.80 ns intermediate logic.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mtbf_gain_factor",
+          "type": "numeric",
+          "prompt": "Multiplicative improvement factor exp((4.75 - 2.95)/0.18) in MTBF.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sr_forbidden",
+          "type": "single_choice",
+          "prompt": "In a cross-coupled NOR SR latch, which input pair violates complementary Q / ~Q storage?",
+          "options": [
+            "S = 1 and R = 1",
+            "S = 0 and R = 0",
+            "S = 1 and R = 0"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "digital-electronics-8-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tr_nologic_ns",
+            "type": "numeric",
+            "answer": 4.75,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mtbf_gain_factor",
+            "type": "numeric",
+            "answer": 22026.465794806718,
+            "unit": "",
+            "tolerance": 150.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sr_forbidden",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Removing 1.80 ns logic adds 1.80 ns to t_r, multiplying MTBF by exp(1.80 / 0.18) = exp(10).",
+        "solution": "t_r = 4.75 ns, MTBF multiplies by exp(10) = 22026.5x (to 2.406×10⁶ s), and S=R=1 forces Q=~Q=0.",
+        "lesson_ids": [
+          "digital-electronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-8:sequential-elements-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about latches, flip-flops, and metastability.",
+      "options": [
+        "A cross-coupled inverter pair has two stable rail states and one unstable metastable equilibrium near V_M.",
+        "An active-high gated D latch is transparent while E = 1, passing input changes directly to Q.",
+        "An edge-triggered D flip-flop samples D only within its narrow aperture around the active clock edge.",
+        "Increasing flip-flop supply voltage above rated maximum eliminates metastability probability to zero for asynchronous inputs."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "digital-electronics-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember metastability probability can be made arbitrarily small exponentially, never identically zero.",
+        "solution": "Statements 0, 1, and 2 hold; asynchronous inputs always carry nonzero aperture-hit probability.",
+        "lesson_ids": [
+          "digital-electronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-8:d-latch-vs-ff",
+      "type": "single_choice",
+      "prompt": "Why cannot a single transparent D latch safely replace an edge-triggered flip-flop in a synchronous register whose Q feeds back into its own D input?",
+      "options": [
+        "While enable E = 1, the output races around the combinational feedback loop repeatedly during one clock phase",
+        "A D latch cannot store a logic 1 when E = 0",
+        "A D latch has an excluded input S = R = 1",
+        "A D latch doubles the clock frequency automatically"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Transparency during E = 1 allows combinational feedback to circulate multiple times per pulse.",
+        "solution": "Feedback through a transparent latch causes race-around oscillation while E = 1.",
+        "lesson_ids": [
+          "digital-electronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-8:metastability-resolution-law",
+      "type": "single_choice",
+      "prompt": "Inside the linear small-signal region near V_M, how does differential node voltage delta_V(t) evolve during metastability resolution?",
+      "options": [
+        "Exponentially as delta_V_0 * exp(+t / tau)",
+        "Linearly in time as delta_V_0 + k * t",
+        "As a damped cosine oscillation decaying to V_M",
+        "Constant until the next falling clock edge"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Positive feedback of a cross-coupled inverter pair yields an unstable pole +1/tau.",
+        "solution": "Positive feedback grows any initial offset exponentially as exp(+t / tau) toward 0 or V_DD.",
+        "lesson_ids": [
+          "digital-electronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-9:sync-fmax-mhz",
+      "type": "numeric",
+      "prompt": "A synchronous path has t_pcq = 0.45 ns, t_pd_logic = 5.40 ns, t_su = 0.35 ns, jitter t_jitter = 0.20 ns, and signed skew t_skew = +0.25 ns (capture clock arrives 0.25 ns after launch clock). Compute maximum clock frequency f_max in MHz (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 162.60162601626016,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute T_clk,min = t_pcq + t_pd_logic + t_su + t_jitter - t_skew, then f_max = 1000 / T_clk,min.",
+        "solution": "T_clk,min = 0.45 + 5.40 + 0.35 + 0.20 - 0.25 = 6.15 ns; f_max = 1000 / 6.15 = 162.60 MHz.",
+        "lesson_ids": [
+          "digital-electronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "fmax-alt",
+            "prompt": "An alternate path has t_pcq = 0.40 ns, t_pd_logic = 6.10 ns, t_su = 0.30 ns, t_jitter = 0.20 ns, and signed skew t_skew = +0.15 ns. Compute f_max in MHz (enter the bare number).",
+            "solution_spec": {
+              "answer": 145.98540145985402,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute T_clk,min = 0.40 + 6.10 + 0.30 + 0.20 - 0.15.",
+              "solution": "T_clk,min = 6.85 ns; f_max = 145.99 MHz.",
+              "lesson_ids": [
+                "digital-electronics-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-9:hold-slack-ns",
+      "type": "numeric",
+      "prompt": "For the same path (t_ccq = 0.25 ns, t_cd_logic = 0.55 ns, t_h = 0.30 ns, and signed skew t_skew = +0.25 ns capture-minus-launch), compute the hold slack in ns (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.25,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Hold slack = t_ccq + t_cd_logic - (t_h + t_skew).",
+        "solution": "Hold slack = 0.25 + 0.55 - (0.30 + 0.25) = 0.250 ns.",
+        "lesson_ids": [
+          "digital-electronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-9:pipeline-timing-table",
+      "type": "data_interpretation",
+      "prompt": "Split the 5.40 ns combinational cloud of Lesson 9 evenly into two 2.70 ns pipeline stages (keeping t_pcq = 0.45 ns, t_su = 0.35 ns, t_jitter = 0.20 ns, t_skew = +0.25 ns, t_ccq = 0.25 ns, t_h = 0.30 ns). Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "pipe_tclk_ns",
+          "type": "numeric",
+          "prompt": "Minimum clock period T_pipe,min in ns for the 2-stage pipeline.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pipe_fmax_mhz",
+          "type": "numeric",
+          "prompt": "Maximum pipeline clock frequency in MHz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "hold_freq_dep",
+          "type": "single_choice",
+          "prompt": "If a path violates hold time (delta_t_h < 0), what happens when you cut the clock frequency in half?",
+          "options": [
+            "The hold violation persists unchanged because hold checks the same clock edge",
+            "The hold violation disappears because T_clk doubled",
+            "Hold slack doubles proportionally to T_clk"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "digital-electronics-9-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "pipe_tclk_ns",
+            "type": "numeric",
+            "answer": 3.4500000000000006,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pipe_fmax_mhz",
+            "type": "numeric",
+            "answer": 289.85507246376807,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "hold_freq_dep",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Each stage has t_pd = 2.70 ns; hold check compares t_ccq + t_cd against t_h + t_skew independently of T_clk.",
+        "solution": "T_pipe,min = 3.45 ns (289.86 MHz); hold violations are frequency-independent.",
+        "lesson_ids": [
+          "digital-electronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-9:timing-closure-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about synchronous timing closure, skew, and clock gating.",
+      "options": [
+        "Positive capture-minus-launch clock skew helps setup slack by +t_skew but degrades hold slack by -t_skew.",
+        "Hold violations cannot be cured by slowing down the clock frequency.",
+        "Safe clock gating passes the enable signal through an active-low latch before ANDing with CLK to prevent clipped clock glitches.",
+        "Increasing pipeline depth decreases total single-item latency in nanoseconds while increasing register area."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "digital-electronics-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check latency vs. throughput in pipelining: adding registers adds register overhead, slightly increasing latency while boosting throughput.",
+        "solution": "Statements 0, 1, and 2 hold; pipelining increases throughput at slightly higher per-item latency.",
+        "lesson_ids": [
+          "digital-electronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-9:max-tolerable-skew",
+      "type": "single_choice",
+      "prompt": "A path has t_ccq = 0.22 ns, t_cd_logic = 0.48 ns, and t_h = 0.25 ns. What is the maximum tolerable positive capture-minus-launch skew before a hold violation occurs?",
+      "options": [
+        "0.45 ns",
+        "0.70 ns",
+        "0.25 ns",
+        "0.95 ns"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Set hold slack t_ccq + t_cd_logic - (t_h + t_skew) = 0.",
+        "solution": "t_skew,max = 0.22 + 0.48 - 0.25 = 0.45 ns.",
+        "lesson_ids": [
+          "digital-electronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-9:jitter-setup-effect",
+      "type": "single_choice",
+      "prompt": "Why does cycle-to-cycle clock jitter t_jitter add to T_clk,min in the worst-case setup equation?",
+      "options": [
+        "Jitter can shorten a specific clock period between launch and capture edges by up to t_jitter",
+        "Jitter increases combinational gate propagation delay by a constant factor",
+        "Jitter only affects asynchronous reset pins",
+        "Jitter permanently shifts V_DD by half"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Worst-case setup assumes the launch edge arrives late or capture edge arrives early by t_jitter.",
+        "solution": "Jitter reduces the available launch-to-capture window, increasing T_clk,min by +t_jitter.",
+        "lesson_ids": [
+          "digital-electronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-10:binary-unused-states",
+      "type": "numeric",
+      "prompt": "An FSM has 11 reachable states and uses minimal binary state encoding with R = ceil(log2(11)) flip-flops. How many unused bit patterns remain in the state register? Enter the integer only.",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "4 flip-flops encode 2^4 = 16 patterns; subtract 11 active states.",
+        "solution": "16 - 11 = 5 unused state encodings.",
+        "lesson_ids": [
+          "digital-electronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "onehot-unused",
+            "prompt": "An FSM has 9 reachable states and uses one-hot state encoding (9 flip-flops). How many illegal 9-bit patterns exist outside the 9 valid one-hot codes? Enter the integer only.",
+            "solution_spec": {
+              "answer": 503.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 2^9 - 9.",
+              "solution": "512 - 9 = 503 illegal state codes.",
+              "lesson_ids": [
+                "digital-electronics-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-10:moore-internal-fmax",
+      "type": "numeric",
+      "prompt": "A Moore FSM has flip-flop t_pcq = 0.35 ns, t_su = 0.25 ns, next-state combinational delay t_pd_delta = 1.80 ns, and output decode delay t_pd_lambda = 0.90 ns (external load meets t_pd_lambda). Compute the internal state-loop maximum clock frequency f_max in MHz (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 416.6666666666667,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Internal state feedback passes t_pcq -> t_pd_delta -> t_su.",
+        "solution": "T_clk,min = 0.35 + 1.80 + 0.25 = 2.40 ns; f_max = 1000 / 2.40 = 416.67 MHz.",
+        "lesson_ids": [
+          "digital-electronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-10:fsm-moore-mealy-table",
+      "type": "data_interpretation",
+      "prompt": "Compare an overlapping '101' serial detector implemented as a minimal Mealy FSM versus a minimal Moore FSM, plus a 10-state one-hot encoding audit. Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "mealy_states",
+          "type": "numeric",
+          "prompt": "Minimum number of states required by the overlapping '101' Mealy detector.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "moore_states",
+          "type": "numeric",
+          "prompt": "Minimum number of states required by the overlapping '101' Moore detector.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mealy_glitch",
+          "type": "single_choice",
+          "prompt": "Why can an unregistered Mealy output glitch within a single clock cycle?",
+          "options": [
+            "Output Y = lambda(S, X) depends combinationally on input X, passing input transitions directly to Y",
+            "Mealy machines omit flip-flops completely",
+            "Mealy outputs update only on falling clock edges"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "digital-electronics-10-objective-1"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mealy_states",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "moore_states",
+            "type": "numeric",
+            "answer": 4.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mealy_glitch",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Mealy needs states {Idle, Saw1, Saw10} (3); Moore adds {Saw101} (4) to assert Y=1 on state entry.",
+        "solution": "Mealy = 3 states, Moore = 4 states; unregistered Mealy outputs depend combinationally on current inputs.",
+        "lesson_ids": [
+          "digital-electronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-10:fsm-encoding-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding FSM architectures and state encoding.",
+      "options": [
+        "Moore machine outputs depend solely on the current state register, preventing direct combinational feedthrough from inputs to outputs.",
+        "Registering a Mealy machine's output eliminates combinational input-to-output glitches at the cost of one cycle of output latency.",
+        "One-hot encoding simplifies next-state decode logic and often achieves higher f_max on register-rich FPGAs despite using more flip-flops.",
+        "Gray state encoding guarantees single-bit transitions on arbitrary multi-branch jumps across unrelated states."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "digital-electronics-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Gray codes enforce d_H = 1 only along sequential adjacent steps, not arbitrary multi-way jumps.",
+        "solution": "Statements 0, 1, and 2 hold; arbitrary multi-branch transitions cannot all maintain Hamming distance 1.",
+        "lesson_ids": [
+          "digital-electronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-10:safe-fsm-default",
+      "type": "single_choice",
+      "prompt": "What is the recommended defensive RTL synthesis practice for unused state encodings in a minimal-binary FSM?",
+      "options": [
+        "Assign an explicit default transition returning any illegal state to a safe IDLE or RESET state",
+        "Leave unused states unmapped as synthesis don't-cares without recovery",
+        "Double the clock frequency during unused states",
+        "Disable asynchronous reset"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "If noise forces the state register into an unused pattern, don't-care logic can trap the FSM in a dead cycle.",
+        "solution": "An explicit safe-recovery default transition ensures self-healing out of illegal state codes.",
+        "lesson_ids": [
+          "digital-electronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-10:moore-state-equiv",
+      "type": "single_choice",
+      "prompt": "Under formal state-equivalence partitioning, when are two states S_a and S_b equivalent in a deterministic FSM?",
+      "options": [
+        "They produce identical outputs for the current state/inputs and transition to equivalent next states for every input combination",
+        "They share the same binary state-encoding Hamming weight",
+        "They have identical fan-in counts in the state diagram",
+        "They both transition back to state S_0 on reset"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Equivalence is recursive over both output agreement and next-state equivalence across all inputs.",
+        "solution": "State equivalence requires identical outputs and transitions to equivalent next states across every input symbol.",
+        "lesson_ids": [
+          "digital-electronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-11:ripple-counter-fmax",
+      "type": "numeric",
+      "prompt": "An 8-bit asynchronous ripple counter cascades flip-flops with t_pcq = 0.35 ns and feeds a destination register with t_su = 0.25 ns (zero extra logic). Compute its maximum valid parallel-readout clock frequency in MHz (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 327.8688524590164,
+        "unit": "",
+        "tolerance": 0.8,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Worst-case ripple settling across 8 stages is 8 * t_pcq; add t_su and invert.",
+        "solution": "T_clk,min = 8*(0.35) + 0.25 = 3.05 ns; f_max = 1000 / 3.05 = 327.87 MHz.",
+        "lesson_ids": [
+          "digital-electronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ripple-10bit",
+            "prompt": "A 10-bit asynchronous ripple counter uses identical flip-flops (t_pcq = 0.35 ns, t_su = 0.25 ns). Compute its maximum valid parallel-readout frequency in MHz (enter the bare number).",
+            "solution_spec": {
+              "answer": 266.6666666666667,
+              "unit": "",
+              "tolerance": 0.8,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 1000 / (10 * 0.35 + 0.25).",
+              "solution": "T_clk,min = 3.75 ns; f_max = 266.67 MHz.",
+              "lesson_ids": [
+                "digital-electronics-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-11:lfsr-cycle-length",
+      "type": "numeric",
+      "prompt": "A maximal-length 7-bit Linear-Feedback Shift Register (LFSR) implements a primitive feedback polynomial. How many distinct non-zero states does it visit before repeating? Enter the integer only.",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 127.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "A maximal-length n-bit LFSR visits all non-zero states (2^n - 1).",
+        "solution": "Maximal sequence length = 2^7 - 1 = 127 states.",
+        "lesson_ids": [
+          "digital-electronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-11:sram-lut-table",
+      "type": "data_interpretation",
+      "prompt": "Audit a 64 KiB (524,288-bit) 6T SRAM organized as 1024 rows x 512 columns for byte-wide (8-bit) reads, plus an FPGA 4-LUT mapping audit. Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "row_addr_bits",
+          "type": "numeric",
+          "prompt": "Number of address bits feeding the 1024-row decoder.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sram_transistors",
+          "type": "numeric",
+          "prompt": "Total core-array transistors in the 524,288-bit 6T SRAM (in millions).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "lut_cost_rule",
+          "type": "single_choice",
+          "prompt": "Compare a 4-input XOR gate against a 4-input AND gate mapped to a single 4-LUT:",
+          "options": [
+            "Both consume identical 16 SRAM bits and identical combinational LUT delay",
+            "The 4-input XOR requires four times as many LUTs as the 4-input AND",
+            "The 4-input AND runs twice as fast inside the same 4-LUT"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "digital-electronics-11-objective-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "row_addr_bits",
+            "type": "numeric",
+            "answer": 10.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sram_transistors",
+            "type": "numeric",
+            "answer": 3.145728,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "lut_cost_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "1024 = 2^10 rows; 6 transistors per bit; any K-input function uses one K-LUT.",
+        "solution": "10 row address bits, 524288 * 6 = 3.1457M transistors, and any 4-input Boolean function fills one 16-bit 4-LUT with uniform delay.",
+        "lesson_ids": [
+          "digital-electronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-11:memory-lut-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about synchronous counters, 6T SRAM cells, and FPGA K-LUTs.",
+      "options": [
+        "In a synchronous counter, every flip-flop shares the same clock edge, eliminating cumulative multi-bit ripple skew.",
+        "6T SRAM read stability requires the pull-down NMOS to be stronger than the access NMOS (cell ratio CR > 1).",
+        "6T SRAM write ability requires the access NMOS to overpower the pull-up PMOS (pull-up ratio PR < 1).",
+        "A 6-input LUT stores 12 configuration bits (2 * 6) in its internal SRAM truth table."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "digital-electronics-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "A K-input LUT stores 2^K bits (2^6 = 64 bits for a 6-LUT).",
+        "solution": "Statements 0, 1, and 2 hold; a 6-LUT requires 2^6 = 64 configuration SRAM bits.",
+        "lesson_ids": [
+          "digital-electronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-11:sync-counter-speedup",
+      "type": "single_choice",
+      "prompt": "Compared to the 8-bit ripple counter (327.87 MHz), an 8-bit synchronous counter uses t_pcq = 0.35 ns, 7 cascaded 2-input AND enable gates (0.15 ns each), and t_su = 0.25 ns. What is its f_max?",
+      "options": [
+        "606.06 MHz",
+        "327.87 MHz",
+        "952.38 MHz",
+        "181.82 MHz"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute T_clk,min = 0.35 + 7*(0.15) + 0.25 = 1.65 ns.",
+        "solution": "T_clk,min = 1.65 ns gives f_max = 1000 / 1.65 = 606.06 MHz.",
+        "lesson_ids": [
+          "digital-electronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-11:lfsr-lockup",
+      "type": "single_choice",
+      "prompt": "What happens if noise resets a standard XOR-feedback LFSR into the all-zeros state 000...0_2?",
+      "options": [
+        "It remains permanently locked at 000...0_2 because XOR of zeros always feeds back 0",
+        "It immediately jumps to 111...1_2 on the next clock edge",
+        "It reverses counting direction",
+        "It divides clock frequency by two"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "0 xor 0 = 0, so the shift register shifts 0s indefinitely.",
+        "solution": "All-zeros is a fixed point of pure XOR feedback; reset/seed logic must initialize a non-zero state.",
+        "lesson_ids": [
+          "digital-electronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-12:uart-efficiency-pct",
+      "type": "numeric",
+      "prompt": "A UART link uses 8N1+parity framing: 1 start bit, 8 data bits, 1 even-parity bit, and 1 stop bit (11 wire bits total per frame). Compute the payload framing efficiency in percent (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 72.72727272727273,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide 8 payload bits by 11 total frame bits and multiply by 100.",
+        "solution": "Efficiency = (8 / 11) * 100 = 72.73%.",
+        "lesson_ids": [
+          "digital-electronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "uart-7e1",
+            "prompt": "An alternate UART link uses 7E1 framing: 1 start bit, 7 data bits, 1 parity bit, and 1 stop bit (10 wire bits total). Compute its payload framing efficiency in percent (enter the bare number).",
+            "solution_spec": {
+              "answer": 70.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (7 / 10) * 100.",
+              "solution": "Efficiency = 70.0%.",
+              "lesson_ids": [
+                "digital-electronics-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-12:fsmd-throughput-msps",
+      "type": "numeric",
+      "prompt": "A resource-shared 2-stage FSMD computes an 8-tap FIR sample in 9 clock cycles at clock period T_clk = 3.70 ns. Compute its sustained sample throughput in MSamples/s (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 30.030030030030026,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Each sample takes 9 * 3.70 = 33.3 ns; invert 1000 / 33.3 for MSamples/s.",
+        "solution": "Latency per sample = 33.3 ns; throughput = 1000 / 33.3 = 30.03 MSamples/s.",
+        "lesson_ids": [
+          "digital-electronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-12:uart-fsmd-table",
+      "type": "data_interpretation",
+      "prompt": "Audit the 115,200-baud UART frame (1 start, 8 data, 1 parity, 1 stop = 11 bits; last bit center sampled at 10.5 bit-times from start falling edge) and ready/valid handshaking. Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "net_bps",
+          "type": "numeric",
+          "prompt": "Net payload data rate in bit/s at 115,200 baud.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "drift_pct",
+          "type": "numeric",
+          "prompt": "Maximum total TX+RX relative clock mismatch in percent keeping the 10.5-bit sample within +/-0.35 bit.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rv_deadlock",
+          "type": "single_choice",
+          "prompt": "Which ready/valid design rule prevents combinational handshake deadlocks across modules?",
+          "options": [
+            "Never let valid combinationally depend on ready; assert valid whenever data is available",
+            "Always gate valid = ready & internal_ok combinationally",
+            "Drop data whenever ready = 0 for one cycle"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "digital-electronics-12-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "net_bps",
+            "type": "numeric",
+            "answer": 83781.81818181819,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "drift_pct",
+            "type": "numeric",
+            "answer": 3.3333333333333335,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rv_deadlock",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Net rate = 115200 * (8/11); drift tolerance = (0.35 / 10.5) * 100%.",
+        "solution": "Net rate = 83781.8 bit/s; max total mismatch = 3.33%; valid must not wait combinationally on ready.",
+        "lesson_ids": [
+          "digital-electronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-12:fsmd-serial-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about FSMD datapath-control design and serial interfaces.",
+      "options": [
+        "In a ready/valid interface, a transfer occurs on every rising clock edge where both valid = 1 and ready = 1.",
+        "Resource sharing reduces datapath arithmetic area by N-fold while increasing per-transaction cycle count.",
+        "SPI transfers achieve timing margin by launching MOSI/MISO data on one SCLK edge and sampling on the opposite edge.",
+        "UART framing requires a shared high-frequency SCLK wire alongside TX and RX."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "digital-electronics-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "UART is asynchronous (no shared clock wire), whereas SPI uses a dedicated SCLK wire.",
+        "solution": "Statements 0, 1, and 2 hold; UART transmits asynchronously without a shared clock line.",
+        "lesson_ids": [
+          "digital-electronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-12:fsmd-partition-role",
+      "type": "single_choice",
+      "prompt": "In a clean FSMD partition, how do the control FSM and datapath communicate?",
+      "options": [
+        "The controller sends register/mux enables to the datapath, and the datapath returns scalar status flags (zero, done, overflow)",
+        "The control FSM performs all 32-bit multiplications inside state transitions",
+        "The datapath drives the FSM clock pin directly",
+        "They share no signals and run on unrelated clocks"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Control drives enables; datapath reports scalar condition flags.",
+        "solution": "Control FSMs sequence enables based on scalar status flags from the datapath.",
+        "lesson_ids": [
+          "digital-electronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-12:spi-edge-margin",
+      "type": "single_choice",
+      "prompt": "In SPI Mode 0 (CPOL=0, CPHA=0), data shifts out on the falling edge of SCLK and is sampled on the rising edge. At f_SCLK = 10 MHz (50% duty cycle), how much nominal half-period separates launch and capture edges?",
+      "options": [
+        "50 ns",
+        "100 ns",
+        "25 ns",
+        "10 ns"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "10 MHz corresponds to T_SCLK = 100 ns; half-period is T_SCLK / 2.",
+        "solution": "Half of 100 ns is 50 ns nominal setup/hold margin.",
+        "lesson_ids": [
+          "digital-electronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-13:de03-setup-slack",
+      "type": "numeric",
+      "prompt": "Using labs/digital-timing-cdc-traces.csv, recompute the predicted setup slack delta_t_su = T_clk + t_skew - (t_pcq + t_pd_logic + t_su) for trace DE03 in ns (include the negative sign; enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": -0.6000000000000014,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute DE03: T_clk=7.50, t_skew=0.10, t_pcq=0.40, t_pd_logic=7.50, t_su=0.30.",
+        "solution": "delta_t_su = 7.50 + 0.10 - (0.40 + 7.50 + 0.30) = -0.6000 ns (setup violation).",
+        "lesson_ids": [
+          "digital-electronics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "de02-su",
+            "prompt": "Using labs/digital-timing-cdc-traces.csv, recompute the predicted setup slack delta_t_su for trace DE02 in ns (enter the bare number).",
+            "solution_spec": {
+              "answer": 0.2999999999999998,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Substitute DE02: T_clk=8.00, t_skew=0.10, t_pcq=0.40, t_pd_logic=7.10, t_su=0.30.",
+              "solution": "delta_t_su = 0.3000 ns.",
+              "lesson_ids": [
+                "digital-electronics-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-13:de06-mtbf-yr",
+      "type": "numeric",
+      "prompt": "Using labs/digital-timing-cdc-traces.csv, recompute the two-flop CDC synchronizer MTBF in years for trace DE06 (t_r = 6.20 ns, tau = 0.20 ns, T_0 = 0.10 ns, f_c = 156.25 MHz, f_d = 10.0 MHz, 1 yr = 3.1536×10⁷ s). Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 5.8952510736169295,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute exp(6.20/0.20) / (1×10⁻¹⁰ * 156.25e6 * 10e6 * 3.1536×10⁷).",
+        "solution": "exp(31.0) / 4.9275×10¹² = 5.8953 yr.",
+        "lesson_ids": [
+          "digital-electronics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile traces DE04 and DE05 in labs/digital-timing-cdc-traces.csv against the lab timing and CDC equations. Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "de04_h_pred",
+          "type": "numeric",
+          "prompt": "Predicted hold slack delta_t_h,pred in ns for trace DE04.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "de05_h_pred",
+          "type": "numeric",
+          "prompt": "Predicted hold slack delta_t_h,pred in ns for trace DE05.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "de04_diag",
+          "type": "single_choice",
+          "prompt": "What does the discrepancy on DE04 (predicted +0.320 ns vs. recorded -0.350 ns) indicate?",
+          "options": [
+            "An unmodeled fast-path hold race or capture-clock buffer delay mismatch",
+            "A setup period violation caused by too high f_clk",
+            "An expected unit conversion from ps to ns"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "digital-electronics-13-objective-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "de04_h_pred",
+            "type": "numeric",
+            "answer": 0.32000000000000006,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "de05_h_pred",
+            "type": "numeric",
+            "answer": 0.27,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "de04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute t_ccq + t_cd_logic - (t_h + t_skew) for DE04 and DE05; compare DE04 prediction against -0.350 ns.",
+        "solution": "DE04 predicted hold slack is 0.320 ns (vs -0.3500 ns recorded -> hold-slack-mismatch); DE05 predicted hold slack is 0.270 ns.",
+        "lesson_ids": [
+          "digital-electronics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-13:lab-provenance-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate methodological rule when auditing labs/digital-timing-cdc-traces.csv.",
+      "options": [
+        "Blank measured_mtbf_yr on DE05 indicates an unrecorded CDC channel and must never be replaced with 0 yr.",
+        "Traces DE01-DE03 belong to setup-sweep with shared flop parameters and are not independent statistical samples.",
+        "Trace DE03 exhibits a genuine setup violation (-0.600 ns) consistent with its recorded telemetry.",
+        "Setting DE05's blank MTBF to 0 yr preserves conservative bounds without altering sweep statistics."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "digital-electronics-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Substituting zero for a missing channel invents false catastrophic failure telemetry.",
+        "solution": "Statements 0, 1, and 2 hold; blank telemetry must remain explicitly flagged as unrecorded.",
+        "lesson_ids": [
+          "digital-electronics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-13:de05-missing-rule",
+      "type": "single_choice",
+      "prompt": "How should trace DE05's blank measured_mtbf_yr cell in labs/digital-timing-cdc-traces.csv be handled in an engineering audit?",
+      "options": [
+        "Preserve it as missing/unrecorded (cdc-mtbf-unrecorded) and avoid imputing zero",
+        "Replace the blank cell with 0.0 yr",
+        "Copy DE04's MTBF value into DE05",
+        "Delete row DE05 silently from the CSV"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Zero MTBF implies immediate failure rather than missing instrumentation.",
+        "solution": "Unrecorded cells must stay flagged as missing rather than replaced with zero or copied from another row.",
+        "lesson_ids": [
+          "digital-electronics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-13:de01-setup-margin",
+      "type": "single_choice",
+      "prompt": "By how many nanoseconds can combinational logic delay t_pd_logic on trace DE01 (6.20 ns) grow before setup slack reaches 0.00 ns at T_clk = 8.00 ns?",
+      "options": [
+        "1.20 ns (up to 7.40 ns)",
+        "0.50 ns (up to 6.70 ns)",
+        "1.80 ns (up to 8.00 ns)",
+        "0.30 ns (up to 6.50 ns)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Available headroom equals DE01's setup slack delta_t_su = 1.20 ns.",
+        "solution": "DE01 has 1.20 ns setup slack, allowing t_pd_logic to rise from 6.20 ns to 7.40 ns.",
+        "lesson_ids": [
+          "digital-electronics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-14:cdc-2flop-mtbf-s",
+      "type": "numeric",
+      "prompt": "A two-flop synchronizer at f_B = 200 MHz (T_B = 5.00 ns, t_su = 0.20 ns -> t_r = 4.80 ns) samples an asynchronous f_d = 20.0 MHz signal with T_0 = 0.10 ns and tau = 0.18 ns. Compute its MTBF in seconds (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 953073.057817215,
+        "unit": "",
+        "tolerance": 30000.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate exp(4.80 / 0.18) / (1.0×10⁻¹⁰ * 2.0×10⁸ * 2.0×10⁷).",
+        "solution": "exp(26.6667) / 4.0×10⁵ = 9.5307×10⁵ s (~11.0 days).",
+        "lesson_ids": [
+          "digital-electronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "cdc-2flop-alt",
+            "prompt": "An alternate two-flop synchronizer runs at f_B = 190 MHz with t_r = 5.00 ns, f_d = 15.0 MHz, T_0 = 0.10 ns, and tau = 0.20 ns. Compute its MTBF in seconds (enter the bare number).",
+            "solution_spec": {
+              "answer": 252648.76960486273,
+              "unit": "",
+              "tolerance": 10000.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate exp(5.00 / 0.20) / (1.0×10⁻¹⁰ * 1.9×10⁸ * 1.5×10⁷).",
+              "solution": "exp(25.0) / 2.85×10⁵ = 2.5265×10⁵ s.",
+              "lesson_ids": [
+                "digital-electronics-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-14:async-fifo-depth",
+      "type": "numeric",
+      "prompt": "A producer writes continuous bursts of B = 80 words at f_w = 100 MHz into an asynchronous FIFO while the consumer drains continuously at f_r = 60.0 MHz. Compute the minimum theoretical word capacity D_min = B - floor((B / f_w) * f_r) before rounding up for power-of-two pointers (enter the integer only).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 32.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Burst lasts 80 / 100 us = 0.80 us; during 0.80 us, reader drains 0.80 * 60 = 48 words.",
+        "solution": "D_min = 80 - 48 = 32 words.",
+        "lesson_ids": [
+          "digital-electronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-14:cdc-fifo-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate a 32-entry asynchronous FIFO using (k+1)-bit Gray-coded read and write pointers, plus 3-flop vs. 2-flop MTBF scaling from the Lesson 14 worked example (t_r = 4.80 ns, tau = 0.18 ns). Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "gray_ptr_bits",
+          "type": "numeric",
+          "prompt": "Total bits required per Gray-coded FIFO pointer (including wrap MSB) for a 32-entry memory.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "stage3_gain_exp",
+          "type": "numeric",
+          "prompt": "Base-10 logarithm log10(exp(4.80 / 0.18)) of the extra MTBF gain factor from adding a 3rd synchronizer flop.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "full_cond",
+          "type": "single_choice",
+          "prompt": "In an (k+1)-bit Gray-pointer async FIFO, how is the FULL condition distinguished from EMPTY?",
+          "options": [
+            "MSB and second-MSB are inverted while lower (k-1) Gray bits match",
+            "All (k+1) bits of write and read Gray pointers are identical",
+            "Only the LSB differs"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "digital-electronics-14-objective-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "gray_ptr_bits",
+            "type": "numeric",
+            "answer": 6.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "stage3_gain_exp",
+            "type": "numeric",
+            "answer": 11.581186184086715,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "full_cond",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "32 entries need 5 index bits + 1 wrap MSB = 6 pointer bits; Gray FULL inverts the top 2 MSBs.",
+        "solution": "6-bit Gray pointers; 3rd flop adds log10(exp(26.67)) = 11.58 decades; FULL inverts top 2 MSBs.",
+        "lesson_ids": [
+          "digital-electronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-14:cdc-rules-select",
+      "type": "multiple_select",
+      "prompt": "Select every mandatory structural rule for safe clock-domain crossing (CDC) design.",
+      "options": [
+        "Launch CDC signals directly from a source-domain flip-flop with zero combinational logic before the destination synchronizer.",
+        "Place zero combinational logic between the first and second flip-flops of a two-flop synchronizer.",
+        "Convert multi-bit FIFO pointers to Gray code before crossing clock domains so at most one bit toggles per increment.",
+        "Feed an unsynchronized multi-bit binary counter directly into parallel destination flip-flops as long as a two-flop synchronizer sits on each bit."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "digital-electronics-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Parallel two-flop synchronizers on individual binary bits can still resolve to mismatched old/new bits on multi-bit transitions like 0111->1000.",
+        "solution": "Statements 0, 1, and 2 hold; synchronizing multi-bit binary buses bit-by-bit causes word incoherency.",
+        "lesson_ids": [
+          "digital-electronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-14:pulse-sync-limit",
+      "type": "single_choice",
+      "prompt": "Why can a standard two-flop synchronizer miss a single-cycle pulse originating in a fast source clock domain (f_A = 200 MHz) entering a slow destination domain (f_B = 50 MHz)?",
+      "options": [
+        "The 5 ns source pulse is narrower than the 20 ns destination period and may fall entirely between rising edges of CLK_B",
+        "Two-flop synchronizers invert every odd pulse",
+        "Flip-flops cannot sample signals slower than CLK_B",
+        "Gray coding filters out single-cycle pulses"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Pulses shorter than T_B + t_su + t_h are not guaranteed to be captured by CLK_B.",
+        "solution": "A narrow fast-domain pulse can rise and fall between consecutive CLK_B edges unless widened via toggle/handshake.",
+        "lesson_ids": [
+          "digital-electronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-14:req-ack-latency",
+      "type": "single_choice",
+      "prompt": "In a closed-loop 4-phase Req/Ack handshake between CLK_A (T_A = 10 ns) and CLK_B (T_B = 10 ns) using 2-flop synchronizers in each direction, roughly how many destination+source cycles elapse per complete word transfer?",
+      "options": [
+        "At least ~8-10 clock periods (two round-trips through 2-flop synchronizers)",
+        "Exactly 1 clock period",
+        "Zero cycles because Req/Ack is purely combinational",
+        "Exactly 2 clock periods"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "4-phase handshake requires Req->B (2 cycles), Ack->A (2 cycles), ~Req->B (2 cycles), ~Ack->A (2 cycles).",
+        "solution": "Four synchronizer crossings (2+2+2+2 = 8+ cycles) bound 4-phase handshake throughput.",
+        "lesson_ids": [
+          "digital-electronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-project-guide:rehearsal-r1-fmax",
+      "type": "numeric",
+      "prompt": "Using assignments/digital-interface-rehearsal.csv, compute the maximum synchronous clock frequency f_max in MHz for rehearsal candidate R_DIG_1 (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 156.25,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute T_clk,min = t_pcq + t_pd_logic + t_su - t_skew, then 1000 / T_clk,min.",
+        "solution": "T_clk,min = 0.45 + 5.80 + 0.35 - 0.20 = 6.40 ns; f_max = 156.25 MHz.",
+        "lesson_ids": [
+          "digital-electronics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "r2-fmax",
+            "prompt": "Using assignments/digital-interface-rehearsal.csv, compute the maximum synchronous clock frequency f_max in MHz for rehearsal candidate R_DIG_2 (enter the bare number).",
+            "solution_spec": {
+              "answer": 121.21212121212122,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute T_clk,min = 0.55 + 7.60 + 0.45 - 0.35 = 8.25 ns.",
+              "solution": "f_max = 121.21 MHz.",
+              "lesson_ids": [
+                "digital-electronics-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-project-guide:rehearsal-r1-ptot",
+      "type": "numeric",
+      "prompt": "Using assignments/digital-interface-rehearsal.csv, compute the total power P_tot (dynamic + leakage) in mW for rehearsal candidate R_DIG_1 (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 6.226000000000001,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate alpha * C_eff * V_DD^2 * f_op * 1×10⁻³ + P_leak.",
+        "solution": "P_dyn = 0.25*40*1.8^2*115e-3 = 3.726 mW; P_tot = 3.726 + 2.50 = 6.226 mW.",
+        "lesson_ids": [
+          "digital-electronics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Reconcile all five project screening criteria across R_DIG_1 and R_DIG_2 in assignments/digital-interface-rehearsal.csv (thresholds: NM_min >= 0.45 V, f_max >= 125 MHz, hold_slack >= 0.25 ns, P_tot <= 10.0 mW, MTBF >= 1000 yr). Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "r1_nm_min",
+          "type": "numeric",
+          "prompt": "Minimum static noise margin NM_min in volts for R_DIG_1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_hold",
+          "type": "numeric",
+          "prompt": "Hold slack delta_t_h in ns for R_DIG_2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_mtbf",
+          "type": "numeric",
+          "prompt": "Two-flop CDC synchronizer MTBF in years for R_DIG_2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_mtbf_1e5",
+          "type": "numeric",
+          "prompt": "Two-flop CDC synchronizer MTBF for R_DIG_1 divided by 1×10⁵ years.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate passes all five synthetic screening thresholds?",
+          "options": [
+            "R_DIG_1 only (R_DIG_2 fails all five criteria)",
+            "R_DIG_2 only",
+            "Both R_DIG_1 and R_DIG_2 pass"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 5,
+      "objective_ids": [
+        "digital-electronics-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_nm_min",
+            "type": "numeric",
+            "answer": 0.55,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_hold",
+            "type": "numeric",
+            "answer": 0.0,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_mtbf",
+            "type": "numeric",
+            "answer": 7.692484489158233,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_mtbf_1e5",
+            "type": "numeric",
+            "answer": 7.736951050536165,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate all 5 equations from assignments/digital-interface-audit-project-guide.md for R_DIG_1 and R_DIG_2.",
+        "solution": "R_DIG_1 passes (NM_min=0.550 V, MTBF=7.737×10⁵ yr); R_DIG_2 fails all 5 (hold=0.000 ns, MTBF=7.69 yr).",
+        "lesson_ids": [
+          "digital-electronics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every accurate limitation of the five-equation candidate screening model in assignments/digital-interface-audit-project-guide.md.",
+      "options": [
+        "Static DC noise margins neglect dynamic inductive ground bounce and capacitive crosstalk.",
+        "Single-corner deterministic setup/hold equations omit clock jitter and spatial on-chip variation.",
+        "Lumped alpha*C_eff*V_DD^2*f omits combinational glitch switching and temperature-dependent leakage.",
+        "Passing all five algebraic thresholds constitutes formal DO-254 and foundry PDK sign-off."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "digital-electronics-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Synthetic algebraic screening never replaces foundry sign-off or hardware certification.",
+        "solution": "Statements 0, 1, and 2 identify genuine idealizations; statement 3 falsely claims certification.",
+        "lesson_ids": [
+          "digital-electronics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-project-guide:rehearsal-r2-nm",
+      "type": "single_choice",
+      "prompt": "What is the limiting minimum noise margin NM_min = min(V_OH - V_IH, V_IL - V_OL) for rehearsal candidate R_DIG_2?",
+      "options": [
+        "0.350 V (set by NM_H = 1.55 - 1.20)",
+        "0.370 V (set by NM_L = 0.55 - 0.18)",
+        "0.550 V",
+        "0.450 V"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute both NM_H = 1.55 - 1.20 = 0.35 V and NM_L = 0.55 - 0.18 = 0.37 V, then take the minimum.",
+        "solution": "NM_H = 0.350 V < NM_L = 0.370 V, so NM_min = 0.350 V.",
+        "lesson_ids": [
+          "digital-electronics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-project-guide:project-scope-boundary",
+      "type": "single_choice",
+      "prompt": "What does passing all five thresholds on candidate designs P_D1 and P_D4 in digital-interface-candidates.csv establish?",
+      "options": [
+        "Algebraic satisfaction of five synthetic screening inequalities only, with no foundry sign-off, safety certification, or clinical approval",
+        "Verified ASIC tape-out readiness across all PVT corners",
+        "FDA medical-device hardware clearance",
+        "DO-254 avionics qualification"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Keep synthetic course screening strictly separated from hardware certification and clinical/regulatory claims.",
+        "solution": "Passing five synthetic equations tests algebraic trade-offs only, establishing no sign-off, safety certification, or clinical claims.",
+        "lesson_ids": [
+          "digital-electronics-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-15:synth-downscale-power",
+      "type": "numeric",
+      "prompt": "A synthetic controller scales from (V_DD=1.80 V, f_op=100 MHz) down to (V_DD=1.20 V, f_op=80.0 MHz) with C_eff = 50.0 pF, alpha = 0.30, and P_leak = 1.20 mW. Compute the scaled total power P_tot in mW (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.928,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 0.30 * 50.0 * 1.20^2 * 80.0 * 1×10⁻³ + 1.20.",
+        "solution": "P_dyn = 1.728 mW; P_tot = 1.728 + 1.20 = 2.928 mW.",
+        "lesson_ids": [
+          "digital-electronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "power-alt",
+            "prompt": "An alternate controller operates at V_DD = 1.50 V, f_op = 120.0 MHz, C_eff = 40.0 pF, alpha = 0.25, and P_leak = 1.50 mW. Compute total power P_tot in mW (enter the bare number).",
+            "solution_spec": {
+              "answer": 4.2,
+              "unit": "",
+              "tolerance": 0.03,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute 0.25 * 40.0 * 1.50^2 * 120.0 * 1×10⁻³ + 1.50.",
+              "solution": "P_dyn = 2.700 mW; P_tot = 4.200 mW.",
+              "lesson_ids": [
+                "digital-electronics-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-15:synth-edp-pjns",
+      "type": "numeric",
+      "prompt": "If an interface block switches with dynamic energy per cycle E_cyc = 4.80 pJ and critical-path period T_clk,min = 6.25 ns, compute its Energy-Delay Product (EDP = E_cyc * T_clk,min) in pJ*ns (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 30.0,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply 4.80 pJ by 6.25 ns directly.",
+        "solution": "EDP = 4.80 * 6.25 = 30.0 pJ*ns.",
+        "lesson_ids": [
+          "digital-electronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-15:synth-audit-table",
+      "type": "data_interpretation",
+      "prompt": "Perform a multi-domain synthesis audit on the baseline 1.80 V controller (P_tot,1 = 6.860 mW at 100 MHz -> P_tot,2 = 2.928 mW at 1.20 V / 80 MHz; t_r = 9.80 ns, tau = 0.20 ns, T_0 = 0.10 ns, f_d = 10.0 MHz). Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "power_savings_pct",
+          "type": "numeric",
+          "prompt": "Percentage reduction in total power from 6.860 mW down to 2.928 mW.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mtbf_1e8_yr",
+          "type": "numeric",
+          "prompt": "Baseline two-flop MTBF (in units of 1×10⁸ years) at f_op = 100 MHz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "t_r_collapse",
+          "type": "single_choice",
+          "prompt": "In the asymptotic limit T_clk -> t_su,sync (t_r -> 0), what happens to two-flop MTBF?",
+          "options": [
+            "exp(t_r / tau) drops to 1 and MTBF collapses to 1/(T_0*f_c*f_d)",
+            "MTBF diverges to infinity because f_c is high",
+            "MTBF stays constant because tau is fixed"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "digital-electronics-15-objective-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "power_savings_pct",
+            "type": "numeric",
+            "answer": 57.31778425655977,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mtbf_1e8_yr",
+            "type": "numeric",
+            "answer": 6.048156305476597,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "t_r_collapse",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Savings = 100*(6.860 - 2.928)/6.860; evaluate exp(49)/(1×10⁻¹⁰ * 1×10⁸ * 1×10⁷ * 3.1536×10⁷) / 1×10⁸.",
+        "solution": "Savings = 57.32%; baseline MTBF = 6.048×10⁸ yr; t_r -> 0 collapses exp(t_r/tau) -> 1.",
+        "lesson_ids": [
+          "digital-electronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-15:synth-limits-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid asymptotic limit across coupled digital interface equations.",
+      "options": [
+        "In the zero-skew, zero-jitter limit, setup simplifies to T_clk >= t_pcq + t_pd_logic + t_su and hold to t_ccq + t_cd_logic >= t_h.",
+        "As supply voltage V_DD approaches transistor threshold V_T, gate delay t_pd and metastability time constant tau diverge sharply.",
+        "Raising clock frequency f_op increases dynamic power linearly while shrinking CDC resolution time t_r and exponentially cutting MTBF.",
+        "Halving V_DD at constant f_op reduces static leakage current to zero while increasing f_max."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "digital-electronics-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Lowering V_DD reduces overdrive (V_DD - V_T), decreasing f_max rather than increasing it.",
+        "solution": "Statements 0, 1, and 2 hold; halving V_DD slows transistors (reducing f_max) and does not eliminate leakage.",
+        "lesson_ids": [
+          "digital-electronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-15:dimensional-power-check",
+      "type": "single_choice",
+      "prompt": "Which unit identity verifies the conversion factor 1×10⁻³ in P_dyn [mW] = alpha * C_eff [pF] * V_DD^2 [V^2] * f_op [MHz] * 1×10⁻³?",
+      "options": [
+        "(1×10⁻¹² F) * V^2 * (1×10⁶ s^-1) = 1×10⁻⁶ W = 1×10⁻³ mW",
+        "(1×10⁻¹² F) * V^2 * (1×10⁶ s^-1) = 1×10⁻³ W = 1 mW",
+        "(1×10⁻⁹ F) * V^2 * (1×10⁶ s^-1) = 1×10⁻⁶ W",
+        "(1×10⁻¹² F) * V^2 * (1×10³ s^-1) = 1×10⁻³ mW"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "1 pF = 1×10⁻¹² F and 1 MHz = 1×10⁶ Hz; 1×10⁻¹² * 1×10⁶ = 1×10⁻⁶ W = 0.001 mW.",
+        "solution": "1 pF * 1 V^2 * 1 MHz = 1×10⁻⁶ W = 1×10⁻³ mW.",
+        "lesson_ids": [
+          "digital-electronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-15:coupled-vdd-risk",
+      "type": "single_choice",
+      "prompt": "Why must an aggressive V_DD reduction be checked jointly against CDC MTBF rather than only logic setup slack?",
+      "options": [
+        "Reduced overdrive lengthens inverter regeneration time tau, which enters exponentially in exp(t_r / tau)",
+        "Lower V_DD increases f_op automatically",
+        "Lower V_DD eliminates setup time t_su",
+        "Lower V_DD makes binary pointers equivalent to Gray pointers"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Remember tau proportional to C_node / g_m grows when overdrive (V_DD - V_T) falls.",
+        "solution": "Increasing tau in the exponent exp(t_r / tau) can degrade CDC MTBF by orders of magnitude.",
+        "lesson_ids": [
+          "digital-electronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-16:discrim-c1-hold",
+      "type": "numeric",
+      "prompt": "Two models C1 (t_pd=7.20 ns, t_skew=0.00 ns) and C2 (t_pd=7.60 ns, t_skew=+0.40 ns) both give T_clk,min = 8.00 ns when t_pcq + t_su = 0.80 ns. Given t_ccq + t_cd = 0.70 ns and t_h = 0.30 ns, compute the hold slack of C1 in ns (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.39999999999999997,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate t_ccq + t_cd - (t_h + t_skew) for C1 (t_skew = 0.00 ns).",
+        "solution": "Hold slack of C1 = 0.70 - (0.30 + 0.00) = 0.400 ns (while C2 has 0.000 ns).",
+        "lesson_ids": [
+          "digital-electronics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "c2-hold",
+            "prompt": "For model C2 (t_pd=7.60 ns, t_skew=+0.40 ns) with t_ccq + t_cd = 0.70 ns and t_h = 0.30 ns, compute the hold slack of C2 in ns (enter the bare number).",
+            "solution_spec": {
+              "answer": 0.0,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 0.70 - (0.30 + 0.40).",
+              "solution": "Hold slack of C2 = 0.000 ns.",
+              "lesson_ids": [
+                "digital-electronics-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-16:discrim-tau-extract",
+      "type": "numeric",
+      "prompt": "A CDC test measures MTBF_a = 100 s at (t_r,a = 4.00 ns, f_c,a = 240 MHz) and MTBF_b = 14841 s at (t_r,b = 5.00 ns, f_c,b = 193 MHz) at fixed f_d = 10 MHz. Extract the metastability time constant tau = (t_r,b - t_r,a) / ln((MTBF_b * f_c,b) / (MTBF_a * f_c,a)) in ns (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.2091162130503209,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Since MTBF * f_c * f_d = exp(t_r / tau) / T_0, taking the log ratio cancels T_0 and f_d.",
+        "solution": "ln((14841*193)/(100*240)) = ln(119.346) = 4.7820; tau = 1.00 / 4.7820 = 0.2091 ns.",
+        "lesson_ids": [
+          "digital-electronics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-16:model-identifiability-table",
+      "type": "data_interpretation",
+      "prompt": "Break parameter degeneracies for models C1/C2 (f_max = 125.0 MHz; t_ccq+t_cd = 0.70 ns, t_h = 0.30 ns) and a linear power sweep P_tot(f) = 4.50 mW at f = 50 MHz and P_tot(f) = 7.00 mW at f = 100 MHz. Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "c1_c2_hold_diff",
+          "type": "numeric",
+          "prompt": "Absolute hold-slack separation |delta_t_h(C1) - delta_t_h(C2)| in ns.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_leak_mw",
+          "type": "numeric",
+          "prompt": "Extracted zero-frequency static leakage power P_leak in mW from the two-point frequency sweep.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "orth_probe",
+          "type": "single_choice",
+          "prompt": "Why does a multi-frequency power sweep P_tot(f) at fixed V_DD break the (alpha*C_eff, P_leak) degeneracy?",
+          "options": [
+            "Dynamic power scales linearly with f (giving slope) while static leakage stays constant (giving intercept)",
+            "Static leakage scales as f^2 while dynamic power is constant",
+            "Varying f changes static noise margins NM_H and NM_L directly"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "digital-electronics-16-objective-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "c1_c2_hold_diff",
+            "type": "numeric",
+            "answer": 0.39999999999999997,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_leak_mw",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "orth_probe",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute |0.40 - 0.00| = 0.40 ns; linear extrapolation to f=0 gives P_leak = 4.50 - 2.50 = 2.00 mW.",
+        "solution": "Hold separation = 0.400 ns; P_leak = 2.00 mW; linear regression of P_tot(f) separates slope (dynamic) from intercept (leakage).",
+        "lesson_ids": [
+          "digital-electronics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-16:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid identifiability insight for synthetic digital timing and power models.",
+      "options": [
+        "Matching f_max = 125 MHz at one clock corner constrains only (t_pcq + t_pd_logic + t_su - t_skew) and leaves logic delay and skew degenerate.",
+        "Measuring both setup slack and hold slack separates t_skew because skew enters setup and hold with opposite signs.",
+        "Single-point MTBF measurements cannot separate T_0 from tau without varying resolution time t_r.",
+        "Observing identical P_tot at one frequency proves two designs have identical glitch activity and identical leakage."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "digital-electronics-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "One scalar power measurement leaves dynamic switching, glitching, and leakage completely confounded.",
+        "solution": "Statements 0, 1, and 2 hold; scalar power cannot separate leakage from dynamic/glitch power.",
+        "lesson_ids": [
+          "digital-electronics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-16:glitch-power-masking",
+      "type": "single_choice",
+      "prompt": "Two combinational implementations have identical static truth tables, identical P_leak, and identical V_DD and f_op, yet Implementation B consumes 25% more dynamic power. What explains this difference?",
+      "options": [
+        "Unequal path delays in Implementation B cause extra intermediate combinational glitches per clock cycle, raising effective alpha",
+        "Implementation B violates Boolean duality",
+        "Implementation B has smaller load capacitance C_L",
+        "Clock frequency doubled silently inside Implementation B"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Unbalanced multi-level path delays produce spurious transitions that consume dynamic CV^2f energy.",
+        "solution": "Glitch transitions from unbalanced path delays raise effective switching activity alpha.",
+        "lesson_ids": [
+          "digital-electronics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-16:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "Which boundary strictly separates this course's synthetic mathematical identifiability models from real-world engineering or medical claims?",
+      "options": [
+        "Synthetic identifiability excludes foundry PDK sign-off, DO-254/IEC 61508 safety certification, regulatory medical clearance, and commercial deployment",
+        "Identifiability on two synthetic curves guarantees IEC 61508 SIL-3 compliance",
+        "Matching f_max on a CSV table certifies medical monitoring hardware",
+        "Synthetic two-flop MTBF calculations replace clinical safety trials"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Keep synthetic course modeling strictly apart from hardware certification and clinical/regulatory claims.",
+        "solution": "Synthetic models exclude foundry sign-off, hardware safety certification, regulatory medical clearance, and commercial deployment.",
+        "lesson_ids": [
+          "digital-electronics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}

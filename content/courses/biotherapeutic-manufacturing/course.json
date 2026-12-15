@@ -1,0 +1,1707 @@
+{
+  "schema_version": "1.0",
+  "id": "biotherapeutic-manufacturing",
+  "title": "Biotherapeutic Manufacturing",
+  "description": "Quantitative bioprocess engineering linking mammalian/microbial expression kinetics (IVCD, q_p), fed-batch and perfusion cell-retention balances, k_La/OTR and Kolmogorov shear scaling, disc-stack Sigma centrifugation, depth filtration V_max sizing, TFF UF/DF concentration polarization and diafiltration washout, Langmuir and Van Deemter chromatography, DBC breakthrough and Kozeny-Carman pressure scaling, conceptual LRV clearance mass balances, CQA ppm accounting, buffer/single-use scaling, QbD C_pk boundaries, and coupled purification-train trade-offs across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Bioprocess engineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Biotherapeutic Manufacturing course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV downstream-train virtual lab, 1 optional purification-train audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "biochemistry",
+      "cell-biology",
+      "bioreactors"
+    ],
+    "recommended_course_ids": [
+      "statistics"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Enzyme kinetics, protein structure, and cellular metabolism",
+      "Bioreactor mass balances, oxygen transfer, and descriptive statistics"
+    ],
+    "statement": "Recommended sequence: Biochemistry I: Proteins, Enzymes & Metabolism; Foundations of Cell and Molecular Biology; Bioreactors & Tissue Culture Engineering; Probability and Statistics (recommended). These project-planned dependencies do not establish any university admission, licensing, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "biotherapeutic-manufacturing-outcome-1",
+      "description": "Formulate upstream expression kinetics, fed-batch and perfusion cell-retention mass balances, and gas-liquid kLa/OTR/hydrodynamic shear scale-up equations.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-outcome-2",
+      "description": "Size primary harvest clarification (disc-stack centrifugation Sigma-factor, depth filtration V_max cake models) and ultrafiltration/diafiltration (TFF concentration polarization and diavolume washout) unit operations.",
+      "bloom": "apply"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-outcome-3",
+      "description": "Model bioprocess chromatography thermodynamics and transport using Langmuir adsorption isotherms, Van Deemter plate efficiency, Thomas/LUB breakthrough, and dynamic binding capacity scaling.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-outcome-4",
+      "description": "Quantify conceptual multi-step pathogen/impurity log reduction values (LRV), step-yield and CQA impurity mass accounting, buffer/single-use resource budgets, and multivariate QbD design spaces with C_pk capability metrics.",
+      "bloom": "apply"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-outcome-5",
+      "description": "Reconcile synthetic downstream purification-train traces across centrifugation, affinity capture, and TFF diafiltration while preserving blank unrecorded channels and non-independent correlated sweep provenance.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-outcome-6",
+      "description": "Synthesize coupled upstream-downstream bottleneck trade-offs, mathematical model identifiability, and strict non-clinical/non-regulatory analytical boundaries across synthetic biomanufacturing concepts.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "biotherapeutic-manufacturing-1-objective-1",
+      "description": "Calculate exponential specific growth rate mu and culture doubling time t_d from viable cell density measurements.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-1"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-1-objective-2",
+      "description": "Compute trapezoidal Integrated Viable Cell Density (IVCD) and cumulative product titer from specific productivity q_p.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-1"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-1-objective-3",
+      "description": "Evaluate specific substrate uptake q_S, product-to-substrate yield Y_P/S, and stationary-phase non-growth-associated expression.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-1"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-2-objective-1",
+      "description": "Distinguish feed-diluted volumetric titer changes from true cumulative product mass generated in fed-batch culture.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-1"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-2-objective-2",
+      "description": "Solve steady-state perfusion cell balances relating growth rate mu, bleed rate D_b, retention R, and permeate dilution D_p.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-1"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-2-objective-3",
+      "description": "Determine cell-specific perfusion rate (CSPR), space-time yield (STY), and cell washout boundaries.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-1"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-3-objective-1",
+      "description": "Balance oxygen transfer rate (OTR) against cellular oxygen uptake rate (OUR) to determine minimum k_La.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-1"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-3-objective-2",
+      "description": "Calculate Kolmogorov eddy microscale eta and impeller tip speed v_tip from gassed power per unit volume.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-1"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-3-objective-3",
+      "description": "Analyze geometric scale-up conflicts between constant power per volume P/V and constant impeller tip speed.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-1"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-4-objective-1",
+      "description": "Compute the Ambler equivalent settling area Sigma for a disc-stack centrifuge from bowl geometry and rotational speed.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-2"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-4-objective-2",
+      "description": "Scale clarification feed flow rate Q across geometrically dissimilar centrifuges at constant Q/Sigma.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-2"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-4-objective-3",
+      "description": "Determine Stokes 50% particle cutoff diameter d_50 and evaluate shear-induced cell lysis trade-offs at high speed.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-2"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-5-objective-1",
+      "description": "Extract asymptotic filter capacity V_max and initial flux J_0 from constant-pressure gradual pore-blocking trials.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-2"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-5-objective-2",
+      "description": "Size depth-filter membrane area A for a finite batch processing window with explicit engineering safety margins.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-2"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-5-objective-3",
+      "description": "Distinguish Darcy cake filtration from gradual pore blocking via linearized t/V diagnostic plots and Ruth slope alpha.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-2"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-6-objective-1",
+      "description": "Calculate transmembrane pressure (TMP) and film-theory polarized permeate flux J = k_m ln(C_w/C_b).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-2"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-6-objective-2",
+      "description": "Compute constant-volume diafiltration diavolumes N_D and buffer volume V_D with incomplete solute sieving (1 - sigma).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-2"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-6-objective-3",
+      "description": "Derive the optimal pre-diafiltration concentration C_w/e that maximizes solute transport flux per membrane area.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-2"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-7-objective-1",
+      "description": "Evaluate single-component and competitive Langmuir resin adsorption capacities across linear and saturation regimes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-3"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-7-objective-2",
+      "description": "Compute optimal chromatographic linear velocity u_opt = sqrt(B/C), minimum plate height H_min, and plate count N.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-3"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-7-objective-3",
+      "description": "Connect isotherm curvature to self-sharpening shock versus diffuse elution fronts and Purnell resolution R_s.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-3"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-8-objective-1",
+      "description": "Calculate void-corrected 10% dynamic binding capacity (DBC_10%) from frontal breakthrough volume and interstitial porosity.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-3"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-8-objective-2",
+      "description": "Determine residence time tau and Length of Unused Bed (LUB) from stoichiometric and breakthrough fronts.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-3"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-8-objective-3",
+      "description": "Quantify Kozeny-Carman pressure-drop scaling (Delta P proportional to L^2) under constant-residence-time scale-up.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-3"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-9-objective-1",
+      "description": "Compute volume-corrected step log reduction values (LRV) and cumulative orthogonal clearance margins.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-4"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-9-objective-2",
+      "description": "Calculate conceptual first-order inactivation hold times from decay rate constants k_inact.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-4"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-9-objective-3",
+      "description": "Distinguish independent mechanistic orthogonality in synthetic mass balances from regulatory or clinical clearance claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-4"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-10-objective-1",
+      "description": "Compound multi-step purification yields to back-calculate required upstream harvest mass for a target purified batch.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-4"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-10-objective-2",
+      "description": "Compute product-normalized impurity ratios (ppm = mg/kg) and step clearance factors CF = Y_p / Y_imp.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-4"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-10-objective-3",
+      "description": "Analyze yield-versus-monomer-purity Pareto trade-offs when adjusting chromatographic pooling cut-points.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-4"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-11-objective-1",
+      "description": "Budget total batch buffer volumes across multi-cycle chromatography column volumes and TFF diafiltration.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-4"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-11-objective-2",
+      "description": "Calculate water-for-injection (WFI) inline dilution volumes and single-use bag counts under working-volume limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-4"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-11-objective-3",
+      "description": "Evaluate cleanroom footprint reductions from inline concentrate conditioning versus batch tank preparation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-4"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-12-objective-1",
+      "description": "Compute process capability indices C_p and C_pk from distribution mean, standard deviation, and specification limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-4"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-12-objective-2",
+      "description": "Evaluate second-order response surface predictions at multivariate corner conditions and propagate input variances.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-4"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-12-objective-3",
+      "description": "Explain why univariate Proven Acceptable Range (PAR) boxes overestimate coupled multivariate Design Spaces.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-4"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-13-objective-1",
+      "description": "Recompute centrifuge recovery, Protein A capture yield, and TFF diafiltration salt washout across BM01-BM06.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-5"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-13-objective-2",
+      "description": "Identify mass-balance capture-yield mismatch in trace BM04 by comparing reported yield against eluted/load ratios.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-5"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-13-objective-3",
+      "description": "Reconcile correlated operating sweeps while preserving blank unrecorded BM05 HCP measurements without zero-imputation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-5"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-14-objective-1",
+      "description": "Propagate upstream titer and harvest volume changes simultaneously into capture cycles, buffer demand, and TFF area.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-6"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-14-objective-2",
+      "description": "Identify how upstream titer intensification shifts facility bottlenecks from bioreactor volume to chromatography and buffers.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-6"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-14-objective-3",
+      "description": "Select targeted resin-capacity, column-volume, or flux levers to relieve single-unit downstream bottlenecks.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-6"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-project-guide-objective-1",
+      "description": "Compute coupled Q/Sigma, capture cycles, TFF residual salt, residual HCP, and C_pk across rehearsal and candidate trains.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-6"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-project-guide-objective-2",
+      "description": "Apply five screening thresholds jointly to isolate fully compliant candidates from single- and multi-channel failures.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-6"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-project-guide-objective-3",
+      "description": "Separate simplified algebraic train screening from clinical trials, regulatory BLA/CMC approval, and human dosing claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-6"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-15-objective-1",
+      "description": "Chain IVCD/q_p expression, harvest recovery, capture cycling, TFF diafiltration, and HCP clearance in an end-to-end audit.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-6"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-15-objective-2",
+      "description": "Verify asymptotic physical limits across coupled equations (N_D -> 0, sigma -> 1, Sigma -> infinity, u -> 0).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-6"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-15-objective-3",
+      "description": "Bound linear yield and purity uncertainties when chaining lumped bioprocess unit-operation models.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-6"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-16-objective-1",
+      "description": "Diagnose parameter non-uniqueness in steady-state OTR/OUR, low-concentration Langmuir, single-Cb TFF, and single-u Van Deemter fits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-6"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-16-objective-2",
+      "description": "Design orthogonal mathematical perturbations across concentration, velocity, and transient sweeps to break degeneracies.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-6"
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-16-objective-3",
+      "description": "Separate synthetic parameter identifiability from clinical translation, regulatory lot release, and human dosing claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biotherapeutic-manufacturing-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Expression kinetics, specific productivity q_p & trapezoidal IVCD",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-1"
+        ],
+        "assessment_ids": [
+          "biotherapeutic-manufacturing-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Fed-batch dilution mass balances & perfusion cell-retention limits",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-2"
+        ],
+        "assessment_ids": [
+          "biotherapeutic-manufacturing-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Gas-liquid mass transfer (k_La), OTR/OUR & hydrodynamic shear scaling",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-3"
+        ],
+        "assessment_ids": [
+          "biotherapeutic-manufacturing-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Primary harvest I: disc-stack centrifugation & Sigma-factor scaling",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-4"
+        ],
+        "assessment_ids": [
+          "biotherapeutic-manufacturing-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Primary harvest II: depth filtration, cake resistance & V_max sizing",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-5"
+        ],
+        "assessment_ids": [
+          "biotherapeutic-manufacturing-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Ultrafiltration / diafiltration (UF/DF) TFF & concentration polarization",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-6"
+        ],
+        "assessment_ids": [
+          "biotherapeutic-manufacturing-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Chromatography Langmuir isotherms & Van Deemter plate efficiency",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-7"
+        ],
+        "assessment_ids": [
+          "biotherapeutic-manufacturing-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Column breakthrough, dynamic binding capacity & LUB/pressure scaling",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-8"
+        ],
+        "assessment_ids": [
+          "biotherapeutic-manufacturing-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Conceptual impurity/pathogen clearance mass balances & LRV accounting",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-9"
+        ],
+        "assessment_ids": [
+          "biotherapeutic-manufacturing-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "CQA mass accounting, step-yield compounding & impurity partitioning",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-10"
+        ],
+        "assessment_ids": [
+          "biotherapeutic-manufacturing-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Buffer volume budgets, single-use bag sizing & inline dilution",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-11"
+        ],
+        "assessment_ids": [
+          "biotherapeutic-manufacturing-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "QbD design space, process capability (C_pk) & downstream trace virtual lab",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-12",
+          "biotherapeutic-manufacturing-13"
+        ],
+        "assessment_ids": [
+          "biotherapeutic-manufacturing-12-practice",
+          "biotherapeutic-manufacturing-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Coupled upstream-downstream trade-offs & purification-train project guide",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-14",
+          "biotherapeutic-manufacturing-project-guide"
+        ],
+        "assessment_ids": [
+          "biotherapeutic-manufacturing-14-practice",
+          "biotherapeutic-manufacturing-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative quantitative synthesis & model-identifiability case analysis",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-15",
+          "biotherapeutic-manufacturing-16"
+        ],
+        "assessment_ids": [
+          "biotherapeutic-manufacturing-15-practice",
+          "biotherapeutic-manufacturing-16-practice",
+          "biotherapeutic-manufacturing-integrative-project",
+          "biotherapeutic-manufacturing-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, virtual lab, and optional project durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "biotherapeutic-manufacturing-module-1",
+      "title": "Expression Kinetics, Specific Productivity (q_p) & Integrated Viable Cell Density (IVCD)",
+      "source_ids": [
+        "biotherapeutic-manufacturing-ref-mit-10-442-home",
+        "biotherapeutic-manufacturing-ref-mit-20-320-home"
+      ],
+      "lessons": [
+        {
+          "id": "biotherapeutic-manufacturing-1",
+          "title": "Expression Kinetics, Specific Productivity (q_p) & Integrated Viable Cell Density (IVCD)",
+          "reading": "modules/01-expression-kinetics-ivcd-qp.md",
+          "worked_example": "A synthetic 96 h batch culture with X_v = [0.60, 2.40, 7.20, 14.40, 12.60] x 10^6 cells/mL yields mu = 0.05776 h^-1 (t_d = 12.00 h) over 0-24 h, trapezoidal IVCD = 734.4 x 10^6 cells*h/mL, final titer 0.8078 g/L at q_p = 1.10 pg/(cell*h), and specific glucose uptake q_S = 14.98 pg/(cell*h).",
+          "objectives": [
+            "biotherapeutic-manufacturing-1-objective-1",
+            "biotherapeutic-manufacturing-1-objective-2",
+            "biotherapeutic-manufacturing-1-objective-3"
+          ],
+          "question_ids": [
+            "biotherapeutic-manufacturing-1:batch-titer-gl",
+            "biotherapeutic-manufacturing-1:doubling-time-h",
+            "biotherapeutic-manufacturing-1:ivcd-metabolic-table",
+            "biotherapeutic-manufacturing-1:kinetics-select",
+            "biotherapeutic-manufacturing-1:metabolic-shift",
+            "biotherapeutic-manufacturing-1:ivcd-units"
+          ],
+          "card_ids": [
+            "biotherapeutic-manufacturing-1-card-1",
+            "biotherapeutic-manufacturing-1-card-2",
+            "biotherapeutic-manufacturing-1-card-3",
+            "biotherapeutic-manufacturing-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-module-2",
+      "title": "Fed-Batch Mass Balances, Dilution Accounting & Perfusion Cell-Retention Limits",
+      "source_ids": [
+        "biotherapeutic-manufacturing-ref-mit-10-442-home",
+        "biotherapeutic-manufacturing-ref-mit-20-320-syllabus",
+        "biotherapeutic-manufacturing-ref-mit-10-37-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biotherapeutic-manufacturing-2",
+          "title": "Fed-Batch Mass Balances, Dilution Accounting & Perfusion Cell-Retention Limits",
+          "reading": "modules/02-fed-batch-perfusion-balances.md",
+          "worked_example": "A 300 L synthetic perfusion reactor at X_v = 50.0 x 10^6 cells/mL, D_p = 0.050 h^-1, R = 0.97, mu = 0.020 h^-1, and P_perm = 1.60 g/L requires bleed D_b = 0.0185 h^-1 (F_b = 5.55 L/h), yielding CSPR = 1.370 pL/(cell*h) and space-time yield STY = 0.080 g/(L*h) (24.0 g/h).",
+          "objectives": [
+            "biotherapeutic-manufacturing-2-objective-1",
+            "biotherapeutic-manufacturing-2-objective-2",
+            "biotherapeutic-manufacturing-2-objective-3"
+          ],
+          "question_ids": [
+            "biotherapeutic-manufacturing-2:perfusion-bleed-lh",
+            "biotherapeutic-manufacturing-2:fedbatch-mass-g",
+            "biotherapeutic-manufacturing-2:perfusion-metrics-table",
+            "biotherapeutic-manufacturing-2:balances-select",
+            "biotherapeutic-manufacturing-2:chemostat-limit",
+            "biotherapeutic-manufacturing-2:diluted-titer"
+          ],
+          "card_ids": [
+            "biotherapeutic-manufacturing-2-card-1",
+            "biotherapeutic-manufacturing-2-card-2",
+            "biotherapeutic-manufacturing-2-card-3",
+            "biotherapeutic-manufacturing-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-module-3",
+      "title": "Gas-Liquid Mass Transfer (k_La), Oxygen Transfer Rate (OTR) & Hydrodynamic Shear Scaling",
+      "source_ids": [
+        "biotherapeutic-manufacturing-ref-mit-10-442-home",
+        "biotherapeutic-manufacturing-ref-mit-10-302-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biotherapeutic-manufacturing-3",
+          "title": "Gas-Liquid Mass Transfer (k_La), Oxygen Transfer Rate (OTR) & Hydrodynamic Shear Scaling",
+          "reading": "modules/03-kla-otr-shear-scaling.md",
+          "worked_example": "At X_v = 20.0 x 10^6 cells/mL and q_O2 = 0.300 pmol/(cell*h), OUR = 6.00 mmol/(L*h) requires k_La = 40.0 h^-1 across C* = 0.210 and C_L = 0.060 mmol/L; at P_g/V = 60.0 W/m^3, rho = 1005 kg/m^3, and mu = 1.15×10⁻³ Pa*s, Kolmogorov eddy length is eta = 70.8 um.",
+          "objectives": [
+            "biotherapeutic-manufacturing-3-objective-1",
+            "biotherapeutic-manufacturing-3-objective-2",
+            "biotherapeutic-manufacturing-3-objective-3"
+          ],
+          "question_ids": [
+            "biotherapeutic-manufacturing-3:required-kla",
+            "biotherapeutic-manufacturing-3:kolmogorov-eta",
+            "biotherapeutic-manufacturing-3:scaleup-transfer-table",
+            "biotherapeutic-manufacturing-3:shear-scaling-select",
+            "biotherapeutic-manufacturing-3:eta-diameter-rule",
+            "biotherapeutic-manufacturing-3:gas-holdup-driving"
+          ],
+          "card_ids": [
+            "biotherapeutic-manufacturing-3-card-1",
+            "biotherapeutic-manufacturing-3-card-2",
+            "biotherapeutic-manufacturing-3-card-3",
+            "biotherapeutic-manufacturing-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-module-4",
+      "title": "Primary Harvest I: Disc-Stack Centrifugation & Sigma-Factor Clarification Scaling",
+      "source_ids": [
+        "biotherapeutic-manufacturing-ref-mit-10-442-syllabus",
+        "biotherapeutic-manufacturing-ref-libretexts-bioeng"
+      ],
+      "lessons": [
+        {
+          "id": "biotherapeutic-manufacturing-4",
+          "title": "Primary Harvest I: Disc-Stack Centrifugation & Sigma-Factor Clarification Scaling",
+          "reading": "modules/04-centrifugation-sigma-scaling.md",
+          "worked_example": "A 60-disc bowl at 5000 rpm (r1 = 0.070 m, r2 = 0.180 m, theta = 38 deg) has Sigma = 24,680 m^2. Scaling pilot Q1 = 150 L/h on 1500 m^2 yields Q2 = 2468 L/h; at 1200 L/h with delta_rho = 55 kg/m^3, 50% cutoff diameter is d_50 = 0.520 um.",
+          "objectives": [
+            "biotherapeutic-manufacturing-4-objective-1",
+            "biotherapeutic-manufacturing-4-objective-2",
+            "biotherapeutic-manufacturing-4-objective-3"
+          ],
+          "question_ids": [
+            "biotherapeutic-manufacturing-4:disc-sigma-m2",
+            "biotherapeutic-manufacturing-4:scaled-feed-lh",
+            "biotherapeutic-manufacturing-4:centrifuge-cutoff-table",
+            "biotherapeutic-manufacturing-4:sigma-select",
+            "biotherapeutic-manufacturing-4:ambler-factor-two",
+            "biotherapeutic-manufacturing-4:density-diff-drop"
+          ],
+          "card_ids": [
+            "biotherapeutic-manufacturing-4-card-1",
+            "biotherapeutic-manufacturing-4-card-2",
+            "biotherapeutic-manufacturing-4-card-3",
+            "biotherapeutic-manufacturing-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-module-5",
+      "title": "Primary Harvest II: Depth Filtration, Cake Resistance & V_max Capacity Sizing",
+      "source_ids": [
+        "biotherapeutic-manufacturing-ref-mit-10-442-syllabus",
+        "biotherapeutic-manufacturing-ref-mit-10-302-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biotherapeutic-manufacturing-5",
+          "title": "Primary Harvest II: Depth Filtration, Cake Resistance & V_max Capacity Sizing",
+          "reading": "modules/05-depth-filtration-vmax-sizing.md",
+          "worked_example": "A 0.0020 m^2 bench depth-filter test yielding 0.250 L at 10 min and 0.600 L at 40 min gives V_max = 1.125 L (v_max = 562.5 L/m^2) and J_0 = 964.3 L/m^2/h. Sizing an 1800 L batch in 2.0 h with SF = 1.25 requires A_design = 5.17 m^2.",
+          "objectives": [
+            "biotherapeutic-manufacturing-5-objective-1",
+            "biotherapeutic-manufacturing-5-objective-2",
+            "biotherapeutic-manufacturing-5-objective-3"
+          ],
+          "question_ids": [
+            "biotherapeutic-manufacturing-5:depth-area-m2",
+            "biotherapeutic-manufacturing-5:vmax-bench-l",
+            "biotherapeutic-manufacturing-5:filtration-diagnostics-table",
+            "biotherapeutic-manufacturing-5:filtration-select",
+            "biotherapeutic-manufacturing-5:infinite-time-limit",
+            "biotherapeutic-manufacturing-5:ruth-slope-visc"
+          ],
+          "card_ids": [
+            "biotherapeutic-manufacturing-5-card-1",
+            "biotherapeutic-manufacturing-5-card-2",
+            "biotherapeutic-manufacturing-5-card-3",
+            "biotherapeutic-manufacturing-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-module-6",
+      "title": "Ultrafiltration / Diafiltration (UF/DF) TFF & Concentration Polarization",
+      "source_ids": [
+        "biotherapeutic-manufacturing-ref-mit-10-442-syllabus",
+        "biotherapeutic-manufacturing-ref-mit-10-302-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biotherapeutic-manufacturing-6",
+          "title": "Ultrafiltration / Diafiltration (UF/DF) TFF & Concentration Polarization",
+          "reading": "modules/06-tff-ufdf-concentration-polarization.md",
+          "worked_example": "At P_f = 0.240 MPa, P_r = 0.080 MPa, and P_p = 0.010 MPa, TMP = 0.150 MPa; with C_w = 250 g/L, C_b = 75 g/L, and k_m = 24.0 L/m^2/h, flux is 28.90 L/m^2/h, optimal DF concentration is C_w/e = 91.97 g/L, and 99.5% salt washout (sigma = 0.05) needs 5.577 diavolumes (557.7 L).",
+          "objectives": [
+            "biotherapeutic-manufacturing-6-objective-1",
+            "biotherapeutic-manufacturing-6-objective-2",
+            "biotherapeutic-manufacturing-6-objective-3"
+          ],
+          "question_ids": [
+            "biotherapeutic-manufacturing-6:df-buffer-l",
+            "biotherapeutic-manufacturing-6:film-flux-lmh",
+            "biotherapeutic-manufacturing-6:tff-ufdf-table",
+            "biotherapeutic-manufacturing-6:tff-select",
+            "biotherapeutic-manufacturing-6:diavolume-double",
+            "biotherapeutic-manufacturing-6:seq-uf-df"
+          ],
+          "card_ids": [
+            "biotherapeutic-manufacturing-6-card-1",
+            "biotherapeutic-manufacturing-6-card-2",
+            "biotherapeutic-manufacturing-6-card-3",
+            "biotherapeutic-manufacturing-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-module-7",
+      "title": "Chromatography Thermodynamics & Plate Theory: Langmuir Isotherms & Van Deemter Dispersion",
+      "source_ids": [
+        "biotherapeutic-manufacturing-ref-mit-10-442-calendar",
+        "biotherapeutic-manufacturing-ref-mit-20-320-home",
+        "biotherapeutic-manufacturing-ref-libretexts-chrom"
+      ],
+      "lessons": [
+        {
+          "id": "biotherapeutic-manufacturing-7",
+          "title": "Chromatography Thermodynamics & Plate Theory: Langmuir Isotherms & Van Deemter Dispersion",
+          "reading": "modules/07-chromatography-langmuir-van-deemter.md",
+          "worked_example": "An affinity resin with q_max = 90.0 g/L and K_L = 0.500 L/g binds q = 54.00 g/L at C = 3.00 g/L (dropping to 39.71 g/L with competing C_2 = 1.00 g/L, K_2 = 0.900 L/g); Van Deemter A = 0.025 cm, B = 1.60 cm^2/h, C = 0.0025 h gives u_opt = 25.30 cm/h and H_min = 1.515 mm.",
+          "objectives": [
+            "biotherapeutic-manufacturing-7-objective-1",
+            "biotherapeutic-manufacturing-7-objective-2",
+            "biotherapeutic-manufacturing-7-objective-3"
+          ],
+          "question_ids": [
+            "biotherapeutic-manufacturing-7:langmuir-q-gl",
+            "biotherapeutic-manufacturing-7:van-deemter-uopt",
+            "biotherapeutic-manufacturing-7:chrom-plate-table",
+            "biotherapeutic-manufacturing-7:chrom-select",
+            "biotherapeutic-manufacturing-7:van-deemter-macromol",
+            "biotherapeutic-manufacturing-7:henry-slope"
+          ],
+          "card_ids": [
+            "biotherapeutic-manufacturing-7-card-1",
+            "biotherapeutic-manufacturing-7-card-2",
+            "biotherapeutic-manufacturing-7-card-3",
+            "biotherapeutic-manufacturing-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-module-8",
+      "title": "Column Breakthrough, Dynamic Binding Capacity (DBC) & Mass-Transfer Zone Scaling",
+      "source_ids": [
+        "biotherapeutic-manufacturing-ref-mit-10-442-calendar",
+        "biotherapeutic-manufacturing-ref-libretexts-chrom"
+      ],
+      "lessons": [
+        {
+          "id": "biotherapeutic-manufacturing-8",
+          "title": "Column Breakthrough, Dynamic Binding Capacity (DBC) & Mass-Transfer Zone Scaling",
+          "reading": "modules/08-column-breakthrough-dbc-scaling.md",
+          "worked_example": "A 3.00 L column (L = 20.0 cm, eps = 0.36) loaded at u_s = 200 cm/h and C_0 = 2.50 g/L reaches 10% breakthrough at V_10% = 66.0 L (tau = 6.00 min, DBC_10% = 54.10 g/L, LUB = 4.00 cm). Doubling L at constant tau quadruples Delta P from 0.080 MPa to 0.320 MPa.",
+          "objectives": [
+            "biotherapeutic-manufacturing-8-objective-1",
+            "biotherapeutic-manufacturing-8-objective-2",
+            "biotherapeutic-manufacturing-8-objective-3"
+          ],
+          "question_ids": [
+            "biotherapeutic-manufacturing-8:dbc10-gl",
+            "biotherapeutic-manufacturing-8:scaled-dp-mpa",
+            "biotherapeutic-manufacturing-8:breakthrough-lub-table",
+            "biotherapeutic-manufacturing-8:dbc-select",
+            "biotherapeutic-manufacturing-8:thomas-slope",
+            "biotherapeutic-manufacturing-8:lub-scaling"
+          ],
+          "card_ids": [
+            "biotherapeutic-manufacturing-8-card-1",
+            "biotherapeutic-manufacturing-8-card-2",
+            "biotherapeutic-manufacturing-8-card-3",
+            "biotherapeutic-manufacturing-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-module-9",
+      "title": "Conceptual Impurity & Pathogen Clearance Mass Balances & Log Reduction Values (LRV)",
+      "source_ids": [
+        "biotherapeutic-manufacturing-ref-mit-10-442-readings",
+        "biotherapeutic-manufacturing-ref-mit-10-37-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biotherapeutic-manufacturing-9",
+          "title": "Conceptual Impurity & Pathogen Clearance Mass Balances & Log Reduction Values (LRV)",
+          "reading": "modules/09-clearance-lrv-mass-balances.md",
+          "worked_example": "Three orthogonal synthetic clearance steps (LRV 4.20, 4.80, 5.30) sum to 14.30 LRV against an 8.00 log10 feed load and -5.50 target residual (LRV_req = 13.50, margin +0.80); at k_inact = 0.250 min^-1, LRV = 4.80 requires a 44.21 min conceptual hold.",
+          "objectives": [
+            "biotherapeutic-manufacturing-9-objective-1",
+            "biotherapeutic-manufacturing-9-objective-2",
+            "biotherapeutic-manufacturing-9-objective-3"
+          ],
+          "question_ids": [
+            "biotherapeutic-manufacturing-9:lrv-margin",
+            "biotherapeutic-manufacturing-9:inactivation-time-min",
+            "biotherapeutic-manufacturing-9:clearance-balance-table",
+            "biotherapeutic-manufacturing-9:lrv-select",
+            "biotherapeutic-manufacturing-9:volume-bias",
+            "biotherapeutic-manufacturing-9:non-operational-lrv"
+          ],
+          "card_ids": [
+            "biotherapeutic-manufacturing-9-card-1",
+            "biotherapeutic-manufacturing-9-card-2",
+            "biotherapeutic-manufacturing-9-card-3",
+            "biotherapeutic-manufacturing-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-module-10",
+      "title": "CQA Mass Accounting, Step-Yield Coupling & Impurity Partitioning",
+      "source_ids": [
+        "biotherapeutic-manufacturing-ref-mit-10-442-calendar",
+        "biotherapeutic-manufacturing-ref-libretexts-bioeng"
+      ],
+      "lessons": [
+        {
+          "id": "biotherapeutic-manufacturing-10",
+          "title": "CQA Mass Accounting, Step-Yield Coupling & Impurity Partitioning",
+          "reading": "modules/10-cqa-yield-impurity-accounting.md",
+          "worked_example": "A four-step train with yields [0.95, 0.90, 0.92, 0.96] compounds to 75.51% overall recovery, requiring 4.767 kg harvest for 3.60 kg output. Step 2 (Y_p = 0.90, Y_imp = 0.020) gives clearance factor CF = 45.0, reducing 1800 ppm HCP to 40.0 ppm.",
+          "objectives": [
+            "biotherapeutic-manufacturing-10-objective-1",
+            "biotherapeutic-manufacturing-10-objective-2",
+            "biotherapeutic-manufacturing-10-objective-3"
+          ],
+          "question_ids": [
+            "biotherapeutic-manufacturing-10:harvest-mass-kg",
+            "biotherapeutic-manufacturing-10:hcp-out-ppm",
+            "biotherapeutic-manufacturing-10:cqa-accounting-table",
+            "biotherapeutic-manufacturing-10:cqa-select",
+            "biotherapeutic-manufacturing-10:ppm-dilution",
+            "biotherapeutic-manufacturing-10:yield-compounding"
+          ],
+          "card_ids": [
+            "biotherapeutic-manufacturing-10-card-1",
+            "biotherapeutic-manufacturing-10-card-2",
+            "biotherapeutic-manufacturing-10-card-3",
+            "biotherapeutic-manufacturing-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-module-11",
+      "title": "Buffer Volume Budgets, Single-Use Bag Sizing & Plant-Scale Resource Scaling",
+      "source_ids": [
+        "biotherapeutic-manufacturing-ref-mit-10-442-calendar",
+        "biotherapeutic-manufacturing-ref-libretexts-bioeng"
+      ],
+      "lessons": [
+        {
+          "id": "biotherapeutic-manufacturing-11",
+          "title": "Buffer Volume Budgets, Single-Use Bag Sizing & Plant-Scale Resource Scaling",
+          "reading": "modules/11-buffer-single-use-resource-scaling.md",
+          "worked_example": "Loading 6.40 kg onto a 40.0 L column (DBC = 40.0 g/L, 21.0 CV/cycle) requires 4.0 cycles (3360 L) plus 400 L TFF buffer (3760 L total, 5 nominal 1000 L bags at 80% fill). Inline 10x dilution consumes 376 L concentrate and 3384 L WFI.",
+          "objectives": [
+            "biotherapeutic-manufacturing-11-objective-1",
+            "biotherapeutic-manufacturing-11-objective-2",
+            "biotherapeutic-manufacturing-11-objective-3"
+          ],
+          "question_ids": [
+            "biotherapeutic-manufacturing-11:batch-buffer-l",
+            "biotherapeutic-manufacturing-11:inline-wfi-l",
+            "biotherapeutic-manufacturing-11:resource-sizing-table",
+            "biotherapeutic-manufacturing-11:buffer-select",
+            "biotherapeutic-manufacturing-11:inline-conc-limit",
+            "biotherapeutic-manufacturing-11:wfi-peak-demand"
+          ],
+          "card_ids": [
+            "biotherapeutic-manufacturing-11-card-1",
+            "biotherapeutic-manufacturing-11-card-2",
+            "biotherapeutic-manufacturing-11-card-3",
+            "biotherapeutic-manufacturing-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-module-12",
+      "title": "QbD Design Space, Multivariate Interactions & Process Capability (C_pk)",
+      "source_ids": [
+        "biotherapeutic-manufacturing-ref-nist-handbook-cpk",
+        "biotherapeutic-manufacturing-ref-nist-handbook-spc"
+      ],
+      "lessons": [
+        {
+          "id": "biotherapeutic-manufacturing-12",
+          "title": "QbD Design Space, Multivariate Interactions & Process Capability (C_pk)",
+          "reading": "modules/12-qbd-design-space-cpk.md",
+          "worked_example": "Response surface y = 97.5 - 0.8*x1 - 0.9*x2 - 0.7*x1*x2 - 0.4*x1^2 - 0.3*x2^2 passes univariate bounds at (+1, 0) and (0, +1) (96.3% >= 95.0%) yet fails at corner (+1, +1) (94.4%). With mu = 98.0% and sigma = 0.40%, C_p = 2.083 and C_pk = 1.667.",
+          "objectives": [
+            "biotherapeutic-manufacturing-12-objective-1",
+            "biotherapeutic-manufacturing-12-objective-2",
+            "biotherapeutic-manufacturing-12-objective-3"
+          ],
+          "question_ids": [
+            "biotherapeutic-manufacturing-12:cpk-index",
+            "biotherapeutic-manufacturing-12:rsm-corner-y",
+            "biotherapeutic-manufacturing-12:qbd-cpk-table",
+            "biotherapeutic-manufacturing-12:qbd-select",
+            "biotherapeutic-manufacturing-12:one-sided-cpk",
+            "biotherapeutic-manufacturing-12:interaction-sign"
+          ],
+          "card_ids": [
+            "biotherapeutic-manufacturing-12-card-1",
+            "biotherapeutic-manufacturing-12-card-2",
+            "biotherapeutic-manufacturing-12-card-3",
+            "biotherapeutic-manufacturing-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-module-13",
+      "title": "Virtual Lab: Synthetic Downstream Purification-Train Trace Reconciliation",
+      "source_ids": [
+        "biotherapeutic-manufacturing-ref-mit-10-442-readings",
+        "biotherapeutic-manufacturing-ref-libretexts-chrom"
+      ],
+      "lessons": [
+        {
+          "id": "biotherapeutic-manufacturing-13",
+          "title": "Virtual Lab: Synthetic Downstream Purification-Train Trace Reconciliation",
+          "reading": "labs/downstream-train-lab.md",
+          "worked_example": "For trace BM01 in downstream-train-traces.csv, Q/Sigma = 1500/1000 = 1.500 L/(m^2*h) predicts Y_cent = exp(-0.040*1.500) = 0.94176, capture mass balance gives 2898.0/3150.0 = 0.9200 across 3.00 cycles, and TFF washout gives 150.0*exp(-6.0*0.95) = 0.5019 mM.",
+          "objectives": [
+            "biotherapeutic-manufacturing-13-objective-1",
+            "biotherapeutic-manufacturing-13-objective-2",
+            "biotherapeutic-manufacturing-13-objective-3"
+          ],
+          "question_ids": [
+            "biotherapeutic-manufacturing-13:bm02-ycent",
+            "biotherapeutic-manufacturing-13:bm06-residual-salt",
+            "biotherapeutic-manufacturing-13:lab-reconciliation",
+            "biotherapeutic-manufacturing-13:lab-provenance-select",
+            "biotherapeutic-manufacturing-13:bm05-missing-rule",
+            "biotherapeutic-manufacturing-13:bm01-bm03-trend"
+          ],
+          "card_ids": [
+            "biotherapeutic-manufacturing-13-card-1",
+            "biotherapeutic-manufacturing-13-card-2",
+            "biotherapeutic-manufacturing-13-card-3",
+            "biotherapeutic-manufacturing-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-module-14",
+      "title": "Coupled Upstream-Downstream Bottleneck Trade-Offs & Multi-Constraint Sizing",
+      "source_ids": [
+        "biotherapeutic-manufacturing-ref-mit-10-442-syllabus",
+        "biotherapeutic-manufacturing-ref-libretexts-bioeng"
+      ],
+      "lessons": [
+        {
+          "id": "biotherapeutic-manufacturing-14",
+          "title": "Coupled Upstream-Downstream Bottleneck Trade-Offs & Multi-Constraint Sizing",
+          "reading": "modules/13-coupled-upstream-downstream-tradeoffs.md",
+          "worked_example": "A 1500 L bioreactor at 4.00 g/L (Y_harv = 0.95) feeds 5700 g onto a 30.0 L column (DBC = 45.0 g/L, 22.0 CV/cycle), needing 4.222 cycles and 2787 L buffer; removing 1350 L permeate in 3.0 h at J = 28.56 L/m^2/h requires 15.75 m^2 TFF area.",
+          "objectives": [
+            "biotherapeutic-manufacturing-14-objective-1",
+            "biotherapeutic-manufacturing-14-objective-2",
+            "biotherapeutic-manufacturing-14-objective-3"
+          ],
+          "question_ids": [
+            "biotherapeutic-manufacturing-14:coupled-cycles",
+            "biotherapeutic-manufacturing-14:coupled-tff-area",
+            "biotherapeutic-manufacturing-14:coupled-constraints-table",
+            "biotherapeutic-manufacturing-14:tradeoffs-select",
+            "biotherapeutic-manufacturing-14:bottleneck-shift",
+            "biotherapeutic-manufacturing-14:decoupled-lever"
+          ],
+          "card_ids": [
+            "biotherapeutic-manufacturing-14-card-1",
+            "biotherapeutic-manufacturing-14-card-2",
+            "biotherapeutic-manufacturing-14-card-3",
+            "biotherapeutic-manufacturing-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-module-15",
+      "title": "Conceptual Bioprocess Purification-Train Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "biotherapeutic-manufacturing-ref-mit-10-442-syllabus",
+        "biotherapeutic-manufacturing-ref-libretexts-bioeng",
+        "biotherapeutic-manufacturing-ref-nist-handbook-cpk"
+      ],
+      "lessons": [
+        {
+          "id": "biotherapeutic-manufacturing-project-guide",
+          "title": "Conceptual Bioprocess Purification-Train Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/purification-train-project-guide.md",
+          "worked_example": "Separate worked candidate X_TRAIN satisfies all five synthetic thresholds independently of R_TRAIN_1..2 and P_B1..B4: Q/Sigma = 2.211 L/(m^2*h) <= 3.00, N_cyc = 4.914 <= 6.00, C_salt = 0.1689 mM <= 0.50 mM, HCP_final = 7.50 ppm <= 10.0 ppm, and C_pk = 1.439 >= 1.33.",
+          "objectives": [
+            "biotherapeutic-manufacturing-project-guide-objective-1",
+            "biotherapeutic-manufacturing-project-guide-objective-2",
+            "biotherapeutic-manufacturing-project-guide-objective-3"
+          ],
+          "question_ids": [
+            "biotherapeutic-manufacturing-project-guide:rehearsal-r1-ncyc",
+            "biotherapeutic-manufacturing-project-guide:rehearsal-r1-cpk",
+            "biotherapeutic-manufacturing-project-guide:rehearsal-full-reconcile",
+            "biotherapeutic-manufacturing-project-guide:rehearsal-assumptions",
+            "biotherapeutic-manufacturing-project-guide:rehearsal-r2-qsig",
+            "biotherapeutic-manufacturing-project-guide:project-scope-boundary"
+          ],
+          "card_ids": [
+            "biotherapeutic-manufacturing-project-guide-card-1",
+            "biotherapeutic-manufacturing-project-guide-card-2",
+            "biotherapeutic-manufacturing-project-guide-card-3",
+            "biotherapeutic-manufacturing-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-module-16",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Bioprocess Mass, Buffer & Quality Conservation",
+      "source_ids": [
+        "biotherapeutic-manufacturing-ref-mit-10-442-readings",
+        "biotherapeutic-manufacturing-ref-mit-20-320-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biotherapeutic-manufacturing-15",
+          "title": "Cumulative Quantitative Synthesis: End-to-End Bioprocess Mass, Buffer & Quality Conservation",
+          "reading": "modules/14-cumulative-quantitative-synthesis.md",
+          "worked_example": "An integrated 1600 L audit (IVCD = 4000, q_p = 1.25 pg/(cell*h)) yields 5.00 g/L (8.00 kg harvest), 73.22% overall recovery (5.858 kg purified), 4.632 capture cycles and 4491 L total buffer, and 0.1120 mM post-TFF residual salt across 7.5 diavolumes.",
+          "objectives": [
+            "biotherapeutic-manufacturing-15-objective-1",
+            "biotherapeutic-manufacturing-15-objective-2",
+            "biotherapeutic-manufacturing-15-objective-3"
+          ],
+          "question_ids": [
+            "biotherapeutic-manufacturing-15:synth-purified-kg",
+            "biotherapeutic-manufacturing-15:synth-buffer-l",
+            "biotherapeutic-manufacturing-15:synth-audit-table",
+            "biotherapeutic-manufacturing-15:synth-limits-select",
+            "biotherapeutic-manufacturing-15:dimensional-check",
+            "biotherapeutic-manufacturing-15:coupled-uncertainty"
+          ],
+          "card_ids": [
+            "biotherapeutic-manufacturing-15-card-1",
+            "biotherapeutic-manufacturing-15-card-2",
+            "biotherapeutic-manufacturing-15-card-3",
+            "biotherapeutic-manufacturing-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biotherapeutic-manufacturing-module-17",
+      "title": "Case Analysis: Model Identifiability, Scaling Ambiguity & Non-Operational Boundaries",
+      "source_ids": [
+        "biotherapeutic-manufacturing-ref-mit-20-320-home",
+        "biotherapeutic-manufacturing-ref-mit-20-320-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biotherapeutic-manufacturing-16",
+          "title": "Case Analysis: Model Identifiability, Scaling Ambiguity & Non-Operational Boundaries",
+          "reading": "modules/15-model-identifiability-case-analysis.md",
+          "worked_example": "Two Langmuir models (M1: q_max=75, K_L=0.50; M2: q_max=125, K_L=0.25) both give q = 25.00 g/L at C = 1.00 g/L yet separate by 23.33 g/L (60.00 vs. 83.33 g/L) at C = 8.00 g/L; two TFF fluxes (28.0 at 50 g/L, 14.0 at 100 g/L) uniquely resolve k_m = 20.20 L/m^2/h and C_w = 200.0 g/L.",
+          "objectives": [
+            "biotherapeutic-manufacturing-16-objective-1",
+            "biotherapeutic-manufacturing-16-objective-2",
+            "biotherapeutic-manufacturing-16-objective-3"
+          ],
+          "question_ids": [
+            "biotherapeutic-manufacturing-16:discrim-q1-high",
+            "biotherapeutic-manufacturing-16:discrim-delta-q",
+            "biotherapeutic-manufacturing-16:model-identifiability-table",
+            "biotherapeutic-manufacturing-16:identifiability-select",
+            "biotherapeutic-manufacturing-16:van-deemter-degeneracy",
+            "biotherapeutic-manufacturing-16:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "biotherapeutic-manufacturing-16-card-1",
+            "biotherapeutic-manufacturing-16-card-2",
+            "biotherapeutic-manufacturing-16-card-3",
+            "biotherapeutic-manufacturing-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "biotherapeutic-manufacturing-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Expression Kinetics, Specific Productivity (q_p) & Integrated Viable Cell Density (IVCD) practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-1-objective-1",
+        "biotherapeutic-manufacturing-1-objective-2",
+        "biotherapeutic-manufacturing-1-objective-3",
+        "biotherapeutic-manufacturing-outcome-1"
+      ],
+      "question_ids": [
+        "biotherapeutic-manufacturing-1:batch-titer-gl",
+        "biotherapeutic-manufacturing-1:doubling-time-h",
+        "biotherapeutic-manufacturing-1:ivcd-metabolic-table",
+        "biotherapeutic-manufacturing-1:kinetics-select",
+        "biotherapeutic-manufacturing-1:metabolic-shift",
+        "biotherapeutic-manufacturing-1:ivcd-units"
+      ],
+      "points": 9
+    },
+    {
+      "id": "biotherapeutic-manufacturing-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fed-Batch Mass Balances, Dilution Accounting & Perfusion Cell-Retention Limits practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-2-objective-1",
+        "biotherapeutic-manufacturing-2-objective-2",
+        "biotherapeutic-manufacturing-2-objective-3",
+        "biotherapeutic-manufacturing-outcome-1"
+      ],
+      "question_ids": [
+        "biotherapeutic-manufacturing-2:perfusion-bleed-lh",
+        "biotherapeutic-manufacturing-2:fedbatch-mass-g",
+        "biotherapeutic-manufacturing-2:perfusion-metrics-table",
+        "biotherapeutic-manufacturing-2:balances-select",
+        "biotherapeutic-manufacturing-2:chemostat-limit",
+        "biotherapeutic-manufacturing-2:diluted-titer"
+      ],
+      "points": 9
+    },
+    {
+      "id": "biotherapeutic-manufacturing-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Gas-Liquid Mass Transfer (k_La), Oxygen Transfer Rate (OTR) & Hydrodynamic Shear Scaling practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-3-objective-1",
+        "biotherapeutic-manufacturing-3-objective-2",
+        "biotherapeutic-manufacturing-3-objective-3",
+        "biotherapeutic-manufacturing-outcome-1"
+      ],
+      "question_ids": [
+        "biotherapeutic-manufacturing-3:required-kla",
+        "biotherapeutic-manufacturing-3:kolmogorov-eta",
+        "biotherapeutic-manufacturing-3:scaleup-transfer-table",
+        "biotherapeutic-manufacturing-3:shear-scaling-select",
+        "biotherapeutic-manufacturing-3:eta-diameter-rule",
+        "biotherapeutic-manufacturing-3:gas-holdup-driving"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biotherapeutic-manufacturing-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Primary Harvest I: Disc-Stack Centrifugation & Sigma-Factor Clarification Scaling practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-4-objective-1",
+        "biotherapeutic-manufacturing-4-objective-2",
+        "biotherapeutic-manufacturing-4-objective-3",
+        "biotherapeutic-manufacturing-outcome-2"
+      ],
+      "question_ids": [
+        "biotherapeutic-manufacturing-4:disc-sigma-m2",
+        "biotherapeutic-manufacturing-4:scaled-feed-lh",
+        "biotherapeutic-manufacturing-4:centrifuge-cutoff-table",
+        "biotherapeutic-manufacturing-4:sigma-select",
+        "biotherapeutic-manufacturing-4:ambler-factor-two",
+        "biotherapeutic-manufacturing-4:density-diff-drop"
+      ],
+      "points": 9
+    },
+    {
+      "id": "biotherapeutic-manufacturing-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Primary Harvest II: Depth Filtration, Cake Resistance & V_max Capacity Sizing practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-5-objective-1",
+        "biotherapeutic-manufacturing-5-objective-2",
+        "biotherapeutic-manufacturing-5-objective-3",
+        "biotherapeutic-manufacturing-outcome-2"
+      ],
+      "question_ids": [
+        "biotherapeutic-manufacturing-5:depth-area-m2",
+        "biotherapeutic-manufacturing-5:vmax-bench-l",
+        "biotherapeutic-manufacturing-5:filtration-diagnostics-table",
+        "biotherapeutic-manufacturing-5:filtration-select",
+        "biotherapeutic-manufacturing-5:infinite-time-limit",
+        "biotherapeutic-manufacturing-5:ruth-slope-visc"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biotherapeutic-manufacturing-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Ultrafiltration / Diafiltration (UF/DF) TFF & Concentration Polarization practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-6-objective-1",
+        "biotherapeutic-manufacturing-6-objective-2",
+        "biotherapeutic-manufacturing-6-objective-3",
+        "biotherapeutic-manufacturing-outcome-2"
+      ],
+      "question_ids": [
+        "biotherapeutic-manufacturing-6:df-buffer-l",
+        "biotherapeutic-manufacturing-6:film-flux-lmh",
+        "biotherapeutic-manufacturing-6:tff-ufdf-table",
+        "biotherapeutic-manufacturing-6:tff-select",
+        "biotherapeutic-manufacturing-6:diavolume-double",
+        "biotherapeutic-manufacturing-6:seq-uf-df"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biotherapeutic-manufacturing-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Chromatography Thermodynamics & Plate Theory: Langmuir Isotherms & Van Deemter Dispersion practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-7-objective-1",
+        "biotherapeutic-manufacturing-7-objective-2",
+        "biotherapeutic-manufacturing-7-objective-3",
+        "biotherapeutic-manufacturing-outcome-3"
+      ],
+      "question_ids": [
+        "biotherapeutic-manufacturing-7:langmuir-q-gl",
+        "biotherapeutic-manufacturing-7:van-deemter-uopt",
+        "biotherapeutic-manufacturing-7:chrom-plate-table",
+        "biotherapeutic-manufacturing-7:chrom-select",
+        "biotherapeutic-manufacturing-7:van-deemter-macromol",
+        "biotherapeutic-manufacturing-7:henry-slope"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biotherapeutic-manufacturing-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Column Breakthrough, Dynamic Binding Capacity (DBC) & Mass-Transfer Zone Scaling practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-8-objective-1",
+        "biotherapeutic-manufacturing-8-objective-2",
+        "biotherapeutic-manufacturing-8-objective-3",
+        "biotherapeutic-manufacturing-outcome-3"
+      ],
+      "question_ids": [
+        "biotherapeutic-manufacturing-8:dbc10-gl",
+        "biotherapeutic-manufacturing-8:scaled-dp-mpa",
+        "biotherapeutic-manufacturing-8:breakthrough-lub-table",
+        "biotherapeutic-manufacturing-8:dbc-select",
+        "biotherapeutic-manufacturing-8:thomas-slope",
+        "biotherapeutic-manufacturing-8:lub-scaling"
+      ],
+      "points": 9
+    },
+    {
+      "id": "biotherapeutic-manufacturing-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Conceptual Impurity & Pathogen Clearance Mass Balances & Log Reduction Values (LRV) practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-9-objective-1",
+        "biotherapeutic-manufacturing-9-objective-2",
+        "biotherapeutic-manufacturing-9-objective-3",
+        "biotherapeutic-manufacturing-outcome-4"
+      ],
+      "question_ids": [
+        "biotherapeutic-manufacturing-9:lrv-margin",
+        "biotherapeutic-manufacturing-9:inactivation-time-min",
+        "biotherapeutic-manufacturing-9:clearance-balance-table",
+        "biotherapeutic-manufacturing-9:lrv-select",
+        "biotherapeutic-manufacturing-9:volume-bias",
+        "biotherapeutic-manufacturing-9:non-operational-lrv"
+      ],
+      "points": 9
+    },
+    {
+      "id": "biotherapeutic-manufacturing-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "CQA Mass Accounting, Step-Yield Coupling & Impurity Partitioning practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-10-objective-1",
+        "biotherapeutic-manufacturing-10-objective-2",
+        "biotherapeutic-manufacturing-10-objective-3",
+        "biotherapeutic-manufacturing-outcome-4"
+      ],
+      "question_ids": [
+        "biotherapeutic-manufacturing-10:harvest-mass-kg",
+        "biotherapeutic-manufacturing-10:hcp-out-ppm",
+        "biotherapeutic-manufacturing-10:cqa-accounting-table",
+        "biotherapeutic-manufacturing-10:cqa-select",
+        "biotherapeutic-manufacturing-10:ppm-dilution",
+        "biotherapeutic-manufacturing-10:yield-compounding"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biotherapeutic-manufacturing-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Buffer Volume Budgets, Single-Use Bag Sizing & Plant-Scale Resource Scaling practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-11-objective-1",
+        "biotherapeutic-manufacturing-11-objective-2",
+        "biotherapeutic-manufacturing-11-objective-3",
+        "biotherapeutic-manufacturing-outcome-4"
+      ],
+      "question_ids": [
+        "biotherapeutic-manufacturing-11:batch-buffer-l",
+        "biotherapeutic-manufacturing-11:inline-wfi-l",
+        "biotherapeutic-manufacturing-11:resource-sizing-table",
+        "biotherapeutic-manufacturing-11:buffer-select",
+        "biotherapeutic-manufacturing-11:inline-conc-limit",
+        "biotherapeutic-manufacturing-11:wfi-peak-demand"
+      ],
+      "points": 9
+    },
+    {
+      "id": "biotherapeutic-manufacturing-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "QbD Design Space, Multivariate Interactions & Process Capability (C_pk) practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-12-objective-1",
+        "biotherapeutic-manufacturing-12-objective-2",
+        "biotherapeutic-manufacturing-12-objective-3",
+        "biotherapeutic-manufacturing-outcome-4"
+      ],
+      "question_ids": [
+        "biotherapeutic-manufacturing-12:cpk-index",
+        "biotherapeutic-manufacturing-12:rsm-corner-y",
+        "biotherapeutic-manufacturing-12:qbd-cpk-table",
+        "biotherapeutic-manufacturing-12:qbd-select",
+        "biotherapeutic-manufacturing-12:one-sided-cpk",
+        "biotherapeutic-manufacturing-12:interaction-sign"
+      ],
+      "points": 9
+    },
+    {
+      "id": "biotherapeutic-manufacturing-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic downstream purification-train trace reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-13-objective-1",
+        "biotherapeutic-manufacturing-13-objective-2",
+        "biotherapeutic-manufacturing-13-objective-3",
+        "biotherapeutic-manufacturing-outcome-5"
+      ],
+      "question_ids": [
+        "biotherapeutic-manufacturing-13:bm02-ycent",
+        "biotherapeutic-manufacturing-13:bm06-residual-salt",
+        "biotherapeutic-manufacturing-13:lab-reconciliation",
+        "biotherapeutic-manufacturing-13:lab-provenance-select",
+        "biotherapeutic-manufacturing-13:bm05-missing-rule",
+        "biotherapeutic-manufacturing-13:bm01-bm03-trend"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biotherapeutic-manufacturing-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coupled Upstream-Downstream Bottleneck Trade-Offs & Multi-Constraint Sizing practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-14-objective-1",
+        "biotherapeutic-manufacturing-14-objective-2",
+        "biotherapeutic-manufacturing-14-objective-3",
+        "biotherapeutic-manufacturing-outcome-6"
+      ],
+      "question_ids": [
+        "biotherapeutic-manufacturing-14:coupled-cycles",
+        "biotherapeutic-manufacturing-14:coupled-tff-area",
+        "biotherapeutic-manufacturing-14:coupled-constraints-table",
+        "biotherapeutic-manufacturing-14:tradeoffs-select",
+        "biotherapeutic-manufacturing-14:bottleneck-shift",
+        "biotherapeutic-manufacturing-14:decoupled-lever"
+      ],
+      "points": 9
+    },
+    {
+      "id": "biotherapeutic-manufacturing-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Conceptual purification-train project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-project-guide-objective-1",
+        "biotherapeutic-manufacturing-project-guide-objective-2",
+        "biotherapeutic-manufacturing-project-guide-objective-3",
+        "biotherapeutic-manufacturing-outcome-6"
+      ],
+      "question_ids": [
+        "biotherapeutic-manufacturing-project-guide:rehearsal-r1-ncyc",
+        "biotherapeutic-manufacturing-project-guide:rehearsal-r1-cpk",
+        "biotherapeutic-manufacturing-project-guide:rehearsal-full-reconcile",
+        "biotherapeutic-manufacturing-project-guide:rehearsal-assumptions",
+        "biotherapeutic-manufacturing-project-guide:rehearsal-r2-qsig",
+        "biotherapeutic-manufacturing-project-guide:project-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "biotherapeutic-manufacturing-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Bioprocess Mass, Buffer & Quality Conservation practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-15-objective-1",
+        "biotherapeutic-manufacturing-15-objective-2",
+        "biotherapeutic-manufacturing-15-objective-3",
+        "biotherapeutic-manufacturing-outcome-6"
+      ],
+      "question_ids": [
+        "biotherapeutic-manufacturing-15:synth-purified-kg",
+        "biotherapeutic-manufacturing-15:synth-buffer-l",
+        "biotherapeutic-manufacturing-15:synth-audit-table",
+        "biotherapeutic-manufacturing-15:synth-limits-select",
+        "biotherapeutic-manufacturing-15:dimensional-check",
+        "biotherapeutic-manufacturing-15:coupled-uncertainty"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biotherapeutic-manufacturing-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Identifiability, Scaling Ambiguity & Non-Operational Boundaries practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-16-objective-1",
+        "biotherapeutic-manufacturing-16-objective-2",
+        "biotherapeutic-manufacturing-16-objective-3",
+        "biotherapeutic-manufacturing-outcome-6"
+      ],
+      "question_ids": [
+        "biotherapeutic-manufacturing-16:discrim-q1-high",
+        "biotherapeutic-manufacturing-16:discrim-delta-q",
+        "biotherapeutic-manufacturing-16:model-identifiability-table",
+        "biotherapeutic-manufacturing-16:identifiability-select",
+        "biotherapeutic-manufacturing-16:van-deemter-degeneracy",
+        "biotherapeutic-manufacturing-16:scope-exclusion-check"
+      ],
+      "points": 9
+    },
+    {
+      "id": "biotherapeutic-manufacturing-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Conceptual purification-train audit project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "biotherapeutic-manufacturing-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Biotherapeutic manufacturing model-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/downstream-train-traces.csv",
+    "assignments/purification-train-rehearsal.csv",
+    "assessment-specs/purification-train-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Biotherapeutic Manufacturing course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV downstream-train virtual lab, optional purification-train audit project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All cell-line titers, centrifuge Sigma values, resin isotherms, LRV challenge loads, and process capability distributions are synthetic teaching models rather than GMP facility measurements.",
+    "Clinical translation protocols, clinical trials, FDA/EMA regulatory BLA/IND/NDA/CMC approval pathways, commercial distribution or lot release, and human/patient dosing calculations are explicitly out of scope.",
+    "No wet-lab inoculation recipes, sterile facility commissioning instructions, or operational GMP standard operating procedures are supplied.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "Clinical translation protocols, human or animal clinical trials, and therapeutic efficacy evaluations.",
+    "FDA, EMA, or international CMC/BLA/IND/NDA regulatory approval pathways and facility licensing.",
+    "Commercial biopharmaceutical distribution, GMP lot-release authorization, and human/patient dosing calculations.",
+    "Wet-lab cell-bank inoculation recipes, summative graded examinations, and qualified human subject-matter review."
+  ]
+}

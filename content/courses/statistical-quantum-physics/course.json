@@ -1,0 +1,1707 @@
+{
+  "schema_version": "1.0",
+  "id": "statistical-quantum-physics",
+  "title": "Statistical Mechanics & Quantum Physics",
+  "description": "Quantitative Year 3 statistical mechanics and quantum physics linking microstate multiplicities and Boltzmann entropy, canonical and grand-canonical partition functions, Maxwell-Boltzmann speeds and equipartition, Bose-Einstein condensation, Planck radiation, Debye phonons, Sommerfeld Fermi gases, wave-particle duality and uncertainty, 1D Schrödinger wells, harmonic oscillator ladder operators, WKB tunneling, angular momentum and hydrogenic orbitals, spin-1/2 Zeeman perturbation theory, quantum density matrices, semiconductor carrier statistics, and coupled cryogenic quantum-semiconductor screening across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Physics",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Statistical Mechanics & Quantum Physics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV cryogenic/spectral/tunneling virtual lab, 1 optional coupled cryogenic bandgap project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "calculus-3",
+      "differential-equations",
+      "linear-algebra",
+      "physics-em",
+      "thermodynamics"
+    ],
+    "recommended_course_ids": [
+      "numerical-methods",
+      "physical-chemistry"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Multivariable calculus (partial derivatives, multiple integrals, Fourier transforms) and ordinary differential equations",
+      "Linear algebra (eigenvalues, Hermitian matrices, inner-product spaces)",
+      "Introductory electromagnetism and classical engineering thermodynamics"
+    ],
+    "statement": "Recommended sequence: Calculus III; Differential Equations; Linear Algebra; Electricity and Magnetism; Engineering Thermodynamics; Numerical Methods and Physical Chemistry (recommended). These project-planned dependencies do not establish any university admission, licensing, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "statistical-quantum-physics-outcome-1",
+      "description": "Compute microstate multiplicities, Stirling entropies, canonical partition functions, Schottky heat capacities, Maxwell-Boltzmann speed distributions, and quantum rotational/vibrational equipartition limits.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "statistical-quantum-physics-outcome-2",
+      "description": "Formulate grand-canonical chemical potentials, Sackur-Tetrode entropies, Planck blackbody radiation laws, Debye T^3 phonon heat capacities, ideal Bose-Einstein condensation fractions, and Sommerfeld degenerate Fermi gas thermodynamics.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "statistical-quantum-physics-outcome-3",
+      "description": "Solve wave-particle duality kinematics, Heisenberg uncertainty bounds, 1D Schrödinger square-well stationary states, probability currents, and quantum harmonic oscillator ladder-operator dynamics.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "statistical-quantum-physics-outcome-4",
+      "description": "Evaluate rectangular-barrier and WKB tunneling transmissions, orbital angular momentum and hydrogenic radial/spectral states, spin-1/2 Zeeman precession, and non-degenerate or degenerate perturbation shifts.",
+      "bloom": "apply"
+    },
+    {
+      "id": "statistical-quantum-physics-outcome-5",
+      "description": "Reconcile synthetic cryogenic heat-capacity, blackbody cavity radiance, and barrier-tunneling traces while preserving blank unrecorded channels and non-independent correlated sweep provenance.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "statistical-quantum-physics-outcome-6",
+      "description": "Synthesize quantum density-matrix entropy, semiconductor carrier statistics, and coupled cryogenic quantum-well/barrier/Zeeman constraints while distinguishing model identifiability from experimental or clinical claims.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "statistical-quantum-physics-1-objective-1",
+      "description": "Compute exact discrete microstate multiplicities and Boltzmann entropies for two-state paramagnets and Einstein solids.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-1"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-1-objective-2",
+      "description": "Apply Stirling's two-term expansion to derive intensive spin entropy and analyze sharp equilibrium peaks.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-1"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-1-objective-3",
+      "description": "Relate inverse temperature 1/T = dS/dU to thermal equilibrium direction and negative-temperature bounded spin regimes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-1"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-2-objective-1",
+      "description": "Construct canonical partition functions with explicit degeneracy weights to compute Helmholtz free energy and average energy.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-1"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-2-objective-2",
+      "description": "Relate energy variance sigma_E^2 = d^2(ln Z)/d(beta)^2 directly to constant-volume heat capacity C_V.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-1"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-2-objective-3",
+      "description": "Analyze two-level Schottky heat-capacity peaks and low/high-temperature saturation limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-1"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-3-objective-1",
+      "description": "Compute Maxwell-Boltzmann most probable, mean, and root-mean-square molecular speeds from phase-space distributions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-1"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-3-objective-2",
+      "description": "Apply the classical equipartition theorem to translational, rotational, and vibrational quadratic Hamiltonian terms.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-1"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-3-objective-3",
+      "description": "Evaluate quantum vibrational heat capacity C_V,vib(T/Theta_vib) and explain mode freezing-out below characteristic temperatures.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-1"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-4-objective-1",
+      "description": "Calculate thermal de Broglie wavelengths and grand-canonical particle fluctuations in open reservoirs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-2"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-4-objective-2",
+      "description": "Apply the 1/N! indistinguishability correction to resolve the Gibbs paradox and evaluate Sackur-Tetrode entropy.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-2"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-4-objective-3",
+      "description": "Derive chemical potentials and Langmuir adsorption site occupancies from grand-canonical sums.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-2"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-5-objective-1",
+      "description": "Apply Planck's mu = 0 photon distribution to compute blackbody cavity energy density, radiation pressure, and Stefan-Boltzmann flux.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-2"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-5-objective-2",
+      "description": "Compute Wien displacement wavelengths and explain how quantum mode suppression resolves the classical ultraviolet catastrophe.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-2"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-5-objective-3",
+      "description": "Evaluate low-temperature Debye T^3 phonon heat capacities and contrast them with high-T Dulong-Petit 3R limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-2"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-6-objective-1",
+      "description": "Compute ideal 3D Bose-Einstein condensation critical temperatures T_c, condensate fractions N_0/N, and excited-gas pressure scaling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-2"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-6-objective-2",
+      "description": "Calculate Fermi energy E_F, Fermi temperature T_F, zero-temperature energy, and degeneracy pressure for spin-1/2 electron gases.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-2"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-6-objective-3",
+      "description": "Apply the Sommerfeld expansion to evaluate linear-in-T electronic heat capacities and chemical potential shifts.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-2"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-7-objective-1",
+      "description": "Compute photoelectric thresholds and relativistic Compton wavelength shifts across scattering angles.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-3"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-7-objective-2",
+      "description": "Calculate matter-wave de Broglie wavelengths, group velocities, and free-particle Gaussian dispersion timescales.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-3"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-7-objective-3",
+      "description": "Apply the Heisenberg uncertainty relation sigma_x * sigma_p >= hbar/2 to localized wave packets.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-3"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-8-objective-1",
+      "description": "Evaluate probability current density J and continuity boundary conditions across 1D potential steps.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-3"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-8-objective-2",
+      "description": "Solve 1D infinite square-well eigenvalues, node counts, and spatial expectation values <x> and <x^2>.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-3"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-8-objective-3",
+      "description": "Analyze even/odd parity eigenstates and evanescent energy lowering in symmetric finite square wells.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-3"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-9-objective-1",
+      "description": "Apply creation and annihilation ladder-operator algebra to derive harmonic oscillator eigenvalues and Fock transitions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-3"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-9-objective-2",
+      "description": "Compute ground-state Gaussian uncertainties, position/momentum moments <x^2> and <p^2>, and quantum virial expectations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-3"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-9-objective-3",
+      "description": "Analyze time-dependent position expectations and beat frequencies in non-stationary superpositions.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-3"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-10-objective-1",
+      "description": "Compute evanescent decay constants and exact or thick-barrier rectangular tunneling transmission probabilities.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-4"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-10-objective-2",
+      "description": "Evaluate WKB phase integrals and Fowler-Nordheim triangular-barrier tunneling exponents.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-4"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-10-objective-3",
+      "description": "Contrast sub-barrier exponential suppression with above-barrier Ramsauer-Townsend transmission resonances.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-4"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-11-objective-1",
+      "description": "Determine L^2 and L_z eigenvalues and quantum angular-momentum vector cone constraints for spherical harmonics.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-4"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-11-objective-2",
+      "description": "Calculate hydrogenic Rydberg transition energies, wavelengths, and shell degeneracies 2*n^2.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-4"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-11-objective-3",
+      "description": "Evaluate radial probability densities r^2|R_nl|^2, radial node counts, most probable radii, and centrifugal barriers.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-4"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-12-objective-1",
+      "description": "Compute spin-1/2 Zeeman energy splittings, Larmor precession probabilities, and Pauli spin-projection statistics.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-4"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-12-objective-2",
+      "description": "Apply first- and second-order non-degenerate time-independent perturbation theory to energy shifts.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-4"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-12-objective-3",
+      "description": "Solve 2x2 degenerate/near-degenerate secular matrices for avoided-crossing eigenvalues.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-4"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-13-objective-1",
+      "description": "Recompute Sommerfeld + Debye molar heat capacities and blackbody cavity radiant energies from synthetic CSV traces.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-5"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-13-objective-2",
+      "description": "Flag unexplained channel anomalies (SQ04 heat-capacity mismatch) while preserving non-independent correlated sweep provenance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-5"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-13-objective-3",
+      "description": "Reconcile thick-barrier tunneling transmission across barrier-width sweeps while keeping blank unrecorded channels (SQ05) distinct from zero.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-5"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-14-objective-1",
+      "description": "Calculate density-matrix purity Tr(rho^2) and distinguish pure states from classical statistical mixtures.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-6"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-14-objective-2",
+      "description": "Compute von Neumann entropy S_vN = -k_B*Tr(rho*ln rho) and connect it to canonical thermal equilibrium.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-6"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-14-objective-3",
+      "description": "Evaluate non-degenerate intrinsic carrier concentrations n_i(T) and minority carrier suppression via the law of mass action.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-6"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-project-guide-objective-1",
+      "description": "Evaluate quantum-well confinement E_1, Debye lattice heat capacity C_V,lat, and intrinsic carrier leakage n_i across rehearsal and project CSVs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-6"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-project-guide-objective-2",
+      "description": "Screen parasitic oxide tunneling T_tun and Zeeman spin margin chi_Z jointly across five coupled algebraic thresholds.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-6"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-project-guide-objective-3",
+      "description": "Document underlying physical idealizations and separate synthetic candidate screening from fabrication, safety, or clinical claims.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-6"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-15-objective-1",
+      "description": "Derive and evaluate dimensionless crossover temperatures (T_star, T_cross, n*lambda_th^3) connecting quantum and thermal regimes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-6"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-15-objective-2",
+      "description": "Audit multi-domain calculations using conservation, positivity, third-law, and dimensional-scaling invariants.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-6"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-15-objective-3",
+      "description": "Predict dominant physical mechanisms across cryogenic and high-temperature operating regimes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-6"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-16-objective-1",
+      "description": "Diagnose scalar observation degeneracies in (gamma_e, Theta_D), (V_0, L), and (N_eff, E_g) parameter manifolds.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-6"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-16-objective-2",
+      "description": "Design orthogonal temperature and energy-sweep probes (C_V/T vs. T^2, ln(n_i) vs. 1/T, d(ln T)/dE) to identify parameters uniquely.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-6"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-16-objective-3",
+      "description": "Bound model-identifiability conclusions strictly to synthetic mathematical systems without experimental or clinical claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Week 1: Microstates, Multiplicity & Boltzmann Entropy",
+        "lesson_ids": [
+          "statistical-quantum-physics-1"
+        ],
+        "assessment_ids": [
+          "statistical-quantum-physics-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Week 2: Canonical Ensemble, Partition Function & Schottky Anomaly",
+        "lesson_ids": [
+          "statistical-quantum-physics-2"
+        ],
+        "assessment_ids": [
+          "statistical-quantum-physics-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Week 3: Classical Ideal Gas, Maxwell-Boltzmann & Equipartition",
+        "lesson_ids": [
+          "statistical-quantum-physics-3"
+        ],
+        "assessment_ids": [
+          "statistical-quantum-physics-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Week 4: Grand Canonical Ensemble, Chemical Potential & Gibbs Paradox",
+        "lesson_ids": [
+          "statistical-quantum-physics-4"
+        ],
+        "assessment_ids": [
+          "statistical-quantum-physics-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Week 5: Planck Blackbody Radiation & Debye Phonon Heat Capacity",
+        "lesson_ids": [
+          "statistical-quantum-physics-5"
+        ],
+        "assessment_ids": [
+          "statistical-quantum-physics-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Week 6: Bose-Einstein Condensation & Degenerate Fermi Gases",
+        "lesson_ids": [
+          "statistical-quantum-physics-6"
+        ],
+        "assessment_ids": [
+          "statistical-quantum-physics-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Week 7: Wave-Particle Duality, Compton Scattering & Uncertainty",
+        "lesson_ids": [
+          "statistical-quantum-physics-7"
+        ],
+        "assessment_ids": [
+          "statistical-quantum-physics-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Week 8: Time-Independent Schrödinger Equation & 1D Wells",
+        "lesson_ids": [
+          "statistical-quantum-physics-8"
+        ],
+        "assessment_ids": [
+          "statistical-quantum-physics-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Week 9: Quantum Harmonic Oscillator & Ladder Operators",
+        "lesson_ids": [
+          "statistical-quantum-physics-9"
+        ],
+        "assessment_ids": [
+          "statistical-quantum-physics-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Week 10: Quantum Tunneling, Rectangular Barriers & WKB Approximation",
+        "lesson_ids": [
+          "statistical-quantum-physics-10"
+        ],
+        "assessment_ids": [
+          "statistical-quantum-physics-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Week 11: Angular Momentum Quantization & Hydrogenic Orbitals",
+        "lesson_ids": [
+          "statistical-quantum-physics-11"
+        ],
+        "assessment_ids": [
+          "statistical-quantum-physics-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Week 12: Spin-1/2, Perturbation Theory & Synthetic Quantum-Thermal Virtual Lab",
+        "lesson_ids": [
+          "statistical-quantum-physics-12",
+          "statistical-quantum-physics-13"
+        ],
+        "assessment_ids": [
+          "statistical-quantum-physics-12-practice",
+          "statistical-quantum-physics-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Week 13: Density Matrices, Semiconductors & Cryogenic Project Guide",
+        "lesson_ids": [
+          "statistical-quantum-physics-14",
+          "statistical-quantum-physics-project-guide"
+        ],
+        "assessment_ids": [
+          "statistical-quantum-physics-14-practice",
+          "statistical-quantum-physics-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Week 14: Cumulative Synthesis & Model Identifiability Case Analysis",
+        "lesson_ids": [
+          "statistical-quantum-physics-15",
+          "statistical-quantum-physics-16"
+        ],
+        "assessment_ids": [
+          "statistical-quantum-physics-15-practice",
+          "statistical-quantum-physics-16-practice",
+          "statistical-quantum-physics-integrative-project",
+          "statistical-quantum-physics-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial 0.1.0 formative package; no empirical learner study-time measurement has been performed."
+  },
+  "modules": [
+    {
+      "id": "statistical-quantum-physics-module-1",
+      "title": "Microstates, Multiplicity, Stirling Approximation & Boltzmann Entropy",
+      "source_ids": [
+        "statistical-quantum-physics-ref-mit-8-044-spring-2013-syllabus",
+        "statistical-quantum-physics-ref-libretexts-statmech"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-1",
+          "title": "Microstates, Multiplicity, Stirling Approximation & Boltzmann Entropy",
+          "reading": "modules/01-microstates-multiplicity-boltzmann-entropy.md",
+          "worked_example": "For N = 12 two-state spins with n_up = 4 aligned spins, exact multiplicity is C(12,4) = 495 and S = k_B * ln(495) = 8.5663×10⁻²³ J/K; for an Einstein crystal with M = 100 modes, q = 50 quanta, and hbar*omega = 2.00×10⁻²¹ J, T = (hbar*omega)/(k_B*ln(3)) = 131.86 K.",
+          "objectives": [
+            "statistical-quantum-physics-1-objective-1",
+            "statistical-quantum-physics-1-objective-2",
+            "statistical-quantum-physics-1-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-1:paramagnet-entropy",
+            "statistical-quantum-physics-1:einstein-temp",
+            "statistical-quantum-physics-1:multiplicity-stirling-table",
+            "statistical-quantum-physics-1:microcanonical-select",
+            "statistical-quantum-physics-1:negative-temp-meaning",
+            "statistical-quantum-physics-1:stirling-truncation"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-1-card-1",
+            "statistical-quantum-physics-1-card-2",
+            "statistical-quantum-physics-1-card-3",
+            "statistical-quantum-physics-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-module-2",
+      "title": "Canonical Ensemble, Boltzmann Factor, Partition Function & Schottky Anomaly",
+      "source_ids": [
+        "statistical-quantum-physics-ref-mit-8-044-spring-2013-syllabus",
+        "statistical-quantum-physics-ref-mit-8-044-spring-2013-calendar"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-2",
+          "title": "Canonical Ensemble, Boltzmann Factor, Partition Function & Schottky Anomaly",
+          "reading": "modules/02-canonical-ensemble-partition-function.md",
+          "worked_example": "For 1 mol of three-level defect centers (g_0=1 at E_0=0, g_1=2 at E_1/k_B=100 K, g_2=1 at E_2/k_B=200 K) at T = 100 K, z_1 = 1 + 2*e^(-1) + e^(-2) = 1.87109, yielding Helmholtz free energy F = -R*T*ln(z_1) = -520.92 J/mol and internal energy U = 447.20 J/mol.",
+          "objectives": [
+            "statistical-quantum-physics-2-objective-1",
+            "statistical-quantum-physics-2-objective-2",
+            "statistical-quantum-physics-2-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-2:helmholtz-three-level",
+            "statistical-quantum-physics-2:schottky-cv",
+            "statistical-quantum-physics-2:canonical-moments-table",
+            "statistical-quantum-physics-2:canonical-select",
+            "statistical-quantum-physics-2:energy-derivative",
+            "statistical-quantum-physics-2:high-t-schottky"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-2-card-1",
+            "statistical-quantum-physics-2-card-2",
+            "statistical-quantum-physics-2-card-3",
+            "statistical-quantum-physics-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-module-3",
+      "title": "Classical Ideal Gas, Maxwell-Boltzmann Speeds & Equipartition Limits",
+      "source_ids": [
+        "statistical-quantum-physics-ref-mit-8-044-spring-2013",
+        "statistical-quantum-physics-ref-libretexts-statmech"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-3",
+          "title": "Classical Ideal Gas, Maxwell-Boltzmann Speeds & Equipartition Limits",
+          "reading": "modules/03-maxwell-boltzmann-equipartition.md",
+          "worked_example": "For a synthetic diatomic gas with m = 4.6517×10⁻²⁶ kg and Theta_vib = 3000 K at T = 600 K, Maxwell-Boltzmann speeds satisfy v_mp = 596.8 m/s < <v> = 673.4 m/s < v_rms = 730.9 m/s, while vibrational heat capacity is C_V,vib = 1.420 J/(mol*K) alongside 2.5*R from translation and rotation.",
+          "objectives": [
+            "statistical-quantum-physics-3-objective-1",
+            "statistical-quantum-physics-3-objective-2",
+            "statistical-quantum-physics-3-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-3:maxwell-vmp",
+            "statistical-quantum-physics-3:vibrational-cv",
+            "statistical-quantum-physics-3:speeds-equipartition-table",
+            "statistical-quantum-physics-3:mb-equipartition-select",
+            "statistical-quantum-physics-3:high-t-vib-limit",
+            "statistical-quantum-physics-3:rms-scaling"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-3-card-1",
+            "statistical-quantum-physics-3-card-2",
+            "statistical-quantum-physics-3-card-3",
+            "statistical-quantum-physics-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-module-4",
+      "title": "Grand Canonical Ensemble, Chemical Potential, Thermal Wavelength & Gibbs Paradox",
+      "source_ids": [
+        "statistical-quantum-physics-ref-mit-8-044-spring-2013-syllabus",
+        "statistical-quantum-physics-ref-nist-codata"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-4",
+          "title": "Grand Canonical Ensemble, Chemical Potential, Thermal Wavelength & Gibbs Paradox",
+          "reading": "modules/04-grand-canonical-chemical-potential.md",
+          "worked_example": "For a spinless monatomic ideal gas of mass m = 6.6465×10⁻²⁷ kg at T = 300 K and n = 2.414×10²⁵ m^-3, thermal de Broglie wavelength is lambda_th = 5.0378×10⁻¹¹ m, degeneracy parameter n*lambda_th^3 = 3.0867×10⁻⁶ << 1, mu = -0.3280 eV, and Sackur-Tetrode entropy S_m = 126.28 J/(mol*K).",
+          "objectives": [
+            "statistical-quantum-physics-4-objective-1",
+            "statistical-quantum-physics-4-objective-2",
+            "statistical-quantum-physics-4-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-4:thermal-wavelength",
+            "statistical-quantum-physics-4:sackur-tetrode-sm",
+            "statistical-quantum-physics-4:grand-canonical-table",
+            "statistical-quantum-physics-4:grand-canonical-select",
+            "statistical-quantum-physics-4:grand-potential-pv",
+            "statistical-quantum-physics-4:quantum-crossover-condition"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-4-card-1",
+            "statistical-quantum-physics-4-card-2",
+            "statistical-quantum-physics-4-card-3",
+            "statistical-quantum-physics-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-module-5",
+      "title": "Bose-Einstein Photon Gas, Planck Blackbody Spectrum & Debye Phonon Heat Capacity",
+      "source_ids": [
+        "statistical-quantum-physics-ref-mit-8-044-spring-2013-calendar",
+        "statistical-quantum-physics-ref-openstax-uphy3-ch6"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-5",
+          "title": "Bose-Einstein Photon Gas, Planck Blackbody Spectrum & Debye Phonon Heat Capacity",
+          "reading": "modules/05-planck-blackbody-debye-phonons.md",
+          "worked_example": "Inside a 2.00×10⁻⁴ m^3 blackbody cavity at T = 1500 K, Wien peak is lambda_peak = 1.932 um and total radiant energy is U_rad = a_rad*V*T^4 = 7.6603×10⁻⁷ J; for an insulating crystal with Theta_D = 300 K at T = 10.0 K, Debye T^3 heat capacity gives C_V = 0.07199 J/(mol*K).",
+          "objectives": [
+            "statistical-quantum-physics-5-objective-1",
+            "statistical-quantum-physics-5-objective-2",
+            "statistical-quantum-physics-5-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-5:blackbody-cavity-energy",
+            "statistical-quantum-physics-5:debye-t3-cv",
+            "statistical-quantum-physics-5:planck-debye-table",
+            "statistical-quantum-physics-5:planck-debye-select",
+            "statistical-quantum-physics-5:ultraviolet-catastrophe",
+            "statistical-quantum-physics-5:debye-exponent-dimension"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-5-card-1",
+            "statistical-quantum-physics-5-card-2",
+            "statistical-quantum-physics-5-card-3",
+            "statistical-quantum-physics-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-module-6",
+      "title": "Bose-Einstein Condensation & Degenerate Fermi-Dirac Electron Gases",
+      "source_ids": [
+        "statistical-quantum-physics-ref-mit-8-044-spring-2013-syllabus",
+        "statistical-quantum-physics-ref-openstax-uphy3-ch9"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-6",
+          "title": "Bose-Einstein Condensation & Degenerate Fermi-Dirac Electron Gases",
+          "reading": "modules/06-bose-einstein-condensation-fermi-gas.md",
+          "worked_example": "For spinless bosons of mass m = 1.443×10⁻²⁵ kg at n = 1.00×10²⁰ m^-3, BEC onset occurs at T_c = 3.986×10⁻⁷ K with condensate fraction 0.6464 at T = 0.5*T_c; for conduction electrons at n = 8.49×10²⁸ m^-3, E_F = 7.052 eV (T_F = 81,840 K) and Sommerfeld C_V,el(300 K) = 0.1504 J/(mol*K).",
+          "objectives": [
+            "statistical-quantum-physics-6-objective-1",
+            "statistical-quantum-physics-6-objective-2",
+            "statistical-quantum-physics-6-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-6:bec-critical-temp",
+            "statistical-quantum-physics-6:fermi-energy-ev",
+            "statistical-quantum-physics-6:bec-fermi-table",
+            "statistical-quantum-physics-6:quantum-gases-select",
+            "statistical-quantum-physics-6:fermi-occupation-half",
+            "statistical-quantum-physics-6:bec-pressure-below-tc"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-6-card-1",
+            "statistical-quantum-physics-6-card-2",
+            "statistical-quantum-physics-6-card-3",
+            "statistical-quantum-physics-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-module-7",
+      "title": "Wave-Particle Duality, Compton Scattering, de Broglie Waves & Uncertainty",
+      "source_ids": [
+        "statistical-quantum-physics-ref-mit-8-04-spring-2016-syllabus",
+        "statistical-quantum-physics-ref-openstax-uphy3-ch6"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-7",
+          "title": "Wave-Particle Duality, Compton Scattering, de Broglie Waves & Uncertainty",
+          "reading": "modules/07-wave-particle-duality-uncertainty.md",
+          "worked_example": "A 0.0500 nm X-ray photon Compton-scattering at 90 degrees shifts by lambda_C = 2.4263 pm to lambda' = 0.052426 nm; a 150 eV electron has de Broglie wavelength 0.1001 nm, and a Gaussian packet with sigma_x(0) = 0.200 nm requires sigma_p >= hbar/(2*sigma_x) = 2.636×10⁻²⁵ kg*m/s.",
+          "objectives": [
+            "statistical-quantum-physics-7-objective-1",
+            "statistical-quantum-physics-7-objective-2",
+            "statistical-quantum-physics-7-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-7:compton-wavelength",
+            "statistical-quantum-physics-7:de-broglie-electron",
+            "statistical-quantum-physics-7:duality-uncertainty-table",
+            "statistical-quantum-physics-7:duality-select",
+            "statistical-quantum-physics-7:gaussian-saturation",
+            "statistical-quantum-physics-7:compton-max-angle"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-7-card-1",
+            "statistical-quantum-physics-7-card-2",
+            "statistical-quantum-physics-7-card-3",
+            "statistical-quantum-physics-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-module-8",
+      "title": "Time-Independent Schrödinger Equation, Probability Current & 1D Wells",
+      "source_ids": [
+        "statistical-quantum-physics-ref-mit-8-04-spring-2016-notes",
+        "statistical-quantum-physics-ref-openstax-uphy3-ch7"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-8",
+          "title": "Time-Independent Schrödinger Equation, Probability Current & 1D Wells",
+          "reading": "modules/08-schrodinger-equation-1d-wells.md",
+          "worked_example": "An electron of effective mass m* = 0.20*m_e in a 6.00 nm infinite quantum well has ground energy E_1 = 52.23 meV and dipole transition E_2 - E_1 = 156.68 meV (lambda = 7.913 um), while a plane wave with |A|^2 = 1.00×10⁹ m^-1 and k = 5.00×10⁹ m^-1 carries probability flux J = 5.788×10¹⁴ s^-1.",
+          "objectives": [
+            "statistical-quantum-physics-8-objective-1",
+            "statistical-quantum-physics-8-objective-2",
+            "statistical-quantum-physics-8-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-8:infinite-well-e1",
+            "statistical-quantum-physics-8:probability-current",
+            "statistical-quantum-physics-8:wells-table",
+            "statistical-quantum-physics-8:tise-wells-select",
+            "statistical-quantum-physics-8:boundary-continuity",
+            "statistical-quantum-physics-8:node-ordering"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-8-card-1",
+            "statistical-quantum-physics-8-card-2",
+            "statistical-quantum-physics-8-card-3",
+            "statistical-quantum-physics-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-module-9",
+      "title": "Quantum Harmonic Oscillator, Ladder Operators & Two-Level Superpositions",
+      "source_ids": [
+        "statistical-quantum-physics-ref-mit-8-04-spring-2016-notes",
+        "statistical-quantum-physics-ref-libretexts-quantum"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-9",
+          "title": "Quantum Harmonic Oscillator, Ladder Operators & Two-Level Superpositions",
+          "reading": "modules/09-harmonic-oscillator-ladder-operators.md",
+          "worked_example": "A 1D oscillator with m = 1.6735×10⁻²⁷ kg and omega = 4.00×10¹⁴ rad/s has zero-point energy E_0 = 131.64 meV and n = 2 RMS position x_rms = 1.9846×10⁻¹¹ m; an equal superposition (|0> + |1>)/sqrt(2) conserves <H> = 263.29 meV while <x(t)> oscillates at omega with amplitude 8.875 pm.",
+          "objectives": [
+            "statistical-quantum-physics-9-objective-1",
+            "statistical-quantum-physics-9-objective-2",
+            "statistical-quantum-physics-9-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-9:qho-zero-point",
+            "statistical-quantum-physics-9:qho-n2-xrms",
+            "statistical-quantum-physics-9:qho-superposition-table",
+            "statistical-quantum-physics-9:ladder-select",
+            "statistical-quantum-physics-9:qho-level-spacing",
+            "statistical-quantum-physics-9:superposition-frequency"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-9-card-1",
+            "statistical-quantum-physics-9-card-2",
+            "statistical-quantum-physics-9-card-3",
+            "statistical-quantum-physics-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-module-10",
+      "title": "Quantum Tunneling, Rectangular Barrier Transmission & WKB Approximation",
+      "source_ids": [
+        "statistical-quantum-physics-ref-mit-8-04-spring-2016-notes",
+        "statistical-quantum-physics-ref-openstax-uphy3-ch7"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-10",
+          "title": "Quantum Tunneling, Rectangular Barrier Transmission & WKB Approximation",
+          "reading": "modules/10-quantum-tunneling-wkb-approximation.md",
+          "worked_example": "An electron at E = 1.50 eV encountering a 4.00 eV rectangular barrier of width L = 0.45 nm has kappa = 8.1003 nm^-1 and thick-barrier transmission T_thick = 2.558×10⁻³ (matching exact 2.557×10⁻³), while a 2.50 eV triangular Fowler-Nordheim barrier at 4.00×10⁹ V/m gives WKB exponent 6.750 and T_WKB = 1.17×10⁻³.",
+          "objectives": [
+            "statistical-quantum-physics-10-objective-1",
+            "statistical-quantum-physics-10-objective-2",
+            "statistical-quantum-physics-10-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-10:thick-barrier-trans",
+            "statistical-quantum-physics-10:fowler-nordheim-wkb",
+            "statistical-quantum-physics-10:tunneling-table",
+            "statistical-quantum-physics-10:tunneling-wkb-select",
+            "statistical-quantum-physics-10:thick-vs-exact-error",
+            "statistical-quantum-physics-10:stm-width-sensitivity"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-10-card-1",
+            "statistical-quantum-physics-10-card-2",
+            "statistical-quantum-physics-10-card-3",
+            "statistical-quantum-physics-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-module-11",
+      "title": "Angular Momentum Quantization, Central Potentials & Hydrogenic Orbitals",
+      "source_ids": [
+        "statistical-quantum-physics-ref-mit-8-04-spring-2016",
+        "statistical-quantum-physics-ref-openstax-uphy3-ch8"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-11",
+          "title": "Angular Momentum Quantization, Central Potentials & Hydrogenic Orbitals",
+          "reading": "modules/11-angular-momentum-hydrogenic-orbitals.md",
+          "worked_example": "For singly ionized helium He^+ (Z = 2), the n = 2 -> 1 transition emits 40.817 eV (lambda = 30.376 nm) and the 1s radial peak occurs at r_mp = a_0/2 = 0.02646 nm, while a 3d state (l = 2) has |L| = sqrt(6)*hbar and mean radius <r> = 10.5*a_0/Z.",
+          "objectives": [
+            "statistical-quantum-physics-11-objective-1",
+            "statistical-quantum-physics-11-objective-2",
+            "statistical-quantum-physics-11-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-11:he-plus-lyman-alpha",
+            "statistical-quantum-physics-11:he-plus-1s-rmp",
+            "statistical-quantum-physics-11:hydrogenic-angmom-table",
+            "statistical-quantum-physics-11:central-potential-select",
+            "statistical-quantum-physics-11:centrifugal-barrier",
+            "statistical-quantum-physics-11:radial-nodes-count"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-11-card-1",
+            "statistical-quantum-physics-11-card-2",
+            "statistical-quantum-physics-11-card-3",
+            "statistical-quantum-physics-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-module-12",
+      "title": "Spin-1/2 Systems, Pauli Matrices, Zeeman Splitting & Perturbation Theory",
+      "source_ids": [
+        "statistical-quantum-physics-ref-mit-8-05-fall-2013-syllabus",
+        "statistical-quantum-physics-ref-mit-8-05-fall-2013-notes"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-12",
+          "title": "Spin-1/2 Systems, Pauli Matrices, Zeeman Splitting & Perturbation Theory",
+          "reading": "modules/12-spin-pauli-perturbation-theory.md",
+          "worked_example": "An electron spin (g = 2.00) in B = 10.0 T exhibits Zeeman splitting Delta_E_Z = 1.1577 meV (Larmor frequency 279.92 GHz); for a two-level system (E_1^(0)=0, E_2^(0)=0.400 eV, H'_11=0.020 eV, H'_12=0.060 eV), perturbation gives E_1 ~ +0.0110 eV close to exact eigenvalue E_- = +0.01026 eV.",
+          "objectives": [
+            "statistical-quantum-physics-12-objective-1",
+            "statistical-quantum-physics-12-objective-2",
+            "statistical-quantum-physics-12-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-12:zeeman-splitting-mev",
+            "statistical-quantum-physics-12:two-level-exact",
+            "statistical-quantum-physics-12:spin-perturbation-table",
+            "statistical-quantum-physics-12:spin-pt-select",
+            "statistical-quantum-physics-12:pauli-eigenvalues",
+            "statistical-quantum-physics-12:avoided-crossing-gap"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-12-card-1",
+            "statistical-quantum-physics-12-card-2",
+            "statistical-quantum-physics-12-card-3",
+            "statistical-quantum-physics-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-module-13",
+      "title": "Virtual Lab: Synthetic Cryogenic Heat Capacity, Blackbody Radiance & Barrier Tunneling Reconciliation",
+      "source_ids": [
+        "statistical-quantum-physics-ref-nist-codata",
+        "statistical-quantum-physics-ref-mit-8-044-spring-2013-calendar"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-13",
+          "title": "Virtual Lab: Synthetic Cryogenic Heat Capacity, Blackbody Radiance & Barrier Tunneling Reconciliation",
+          "reading": "labs/quantum-thermal-traces-lab.md",
+          "worked_example": "For record SQ01 in labs/quantum-thermal-traces.csv (T=4.0 K, Theta_D=240 K, gamma_e=1.80×10⁻³, T_cav=1200 K, V_cav=2.00×10⁻⁴ m^3, V_0=4.00 eV, E=1.50 eV, L=0.45 nm), predicted C_V = 0.016199 J/(mol*K), U_rad = 3.13766×10⁻⁷ J, and T_pred = 2.5577×10⁻³ match all recorded channels, whereas SQ04 exhibits a 2.40x C_V mismatch and SQ05 leaves tunneling unrecorded.",
+          "objectives": [
+            "statistical-quantum-physics-13-objective-1",
+            "statistical-quantum-physics-13-objective-2",
+            "statistical-quantum-physics-13-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-13:sq02-cv",
+            "statistical-quantum-physics-13:sq06-tunneling",
+            "statistical-quantum-physics-13:lab-reconciliation",
+            "statistical-quantum-physics-13:lab-provenance-select",
+            "statistical-quantum-physics-13:sq05-missing-rule",
+            "statistical-quantum-physics-13:sq03-vs-sq01-urad"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-13-card-1",
+            "statistical-quantum-physics-13-card-2",
+            "statistical-quantum-physics-13-card-3",
+            "statistical-quantum-physics-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-module-14",
+      "title": "Quantum Density Matrices, Von Neumann Entropy & Semiconductor Carrier Statistics",
+      "source_ids": [
+        "statistical-quantum-physics-ref-mit-8-05-fall-2013-notes",
+        "statistical-quantum-physics-ref-openstax-uphy3-ch9"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-14",
+          "title": "Quantum Density Matrices, Von Neumann Entropy & Semiconductor Carrier Statistics",
+          "reading": "modules/13-density-matrices-semiconductor-statistics.md",
+          "worked_example": "For rho = [[0.70, 0.15], [0.15, 0.30]], purity is Tr(rho^2) = 0.625 < 1 and eigenvalues {0.75, 0.25} yield S_vN/k_B = 0.5623 nats; in a synthetic semiconductor (E_g = 1.12 eV, N_eff = 2.00×10¹⁹ cm^-3, T = 300 K), n_i = 7.83×10⁹ cm^-3 and donor doping N_d = 1.00×10¹⁶ cm^-3 suppresses holes to p = 6.13×10³ cm^-3.",
+          "objectives": [
+            "statistical-quantum-physics-14-objective-1",
+            "statistical-quantum-physics-14-objective-2",
+            "statistical-quantum-physics-14-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-14:density-purity",
+            "statistical-quantum-physics-14:intrinsic-carriers",
+            "statistical-quantum-physics-14:density-semiconductor-table",
+            "statistical-quantum-physics-14:density-carrier-select",
+            "statistical-quantum-physics-14:thermal-density-entropy",
+            "statistical-quantum-physics-14:intrinsic-fermi-shift"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-14-card-1",
+            "statistical-quantum-physics-14-card-2",
+            "statistical-quantum-physics-14-card-3",
+            "statistical-quantum-physics-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-module-15",
+      "title": "Coupled Cryogenic Quantum-Semiconductor Screening Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "statistical-quantum-physics-ref-mit-8-04-spring-2016-syllabus",
+        "statistical-quantum-physics-ref-openstax-uphy3-ch9"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-project-guide",
+          "title": "Coupled Cryogenic Quantum-Semiconductor Screening Project Guide (Optional, Ungraded)",
+          "reading": "assignments/cryo-bandgap-project-guide.md",
+          "worked_example": "For separate synthetic candidate X_SQ (m*=0.22*m_e, W=5.80 nm, T=7.2 K, Theta_D=245 K, E_g=0.034 eV, V_b=3.05 eV, E_e=0.46 eV, L_ox=0.80 nm, B=10.5 T), E_1 = 50.81 meV >= 25 meV, C_V,lat = 0.04933 <= 0.300 J/(mol*K), n_i = 1.260×10⁷ <= 1×10¹⁰ cm^-3, T_tun = 3.823×10⁻⁶ <= 1×10⁻⁴, and chi_Z = 1.959 >= 1.50.",
+          "objectives": [
+            "statistical-quantum-physics-project-guide-objective-1",
+            "statistical-quantum-physics-project-guide-objective-2",
+            "statistical-quantum-physics-project-guide-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-project-guide:rehearsal-r1-e1",
+            "statistical-quantum-physics-project-guide:rehearsal-r1-cv",
+            "statistical-quantum-physics-project-guide:rehearsal-full-reconcile",
+            "statistical-quantum-physics-project-guide:rehearsal-assumptions",
+            "statistical-quantum-physics-project-guide:rehearsal-r2-tunneling",
+            "statistical-quantum-physics-project-guide:project-scope-boundary"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-project-guide-card-1",
+            "statistical-quantum-physics-project-guide-card-2",
+            "statistical-quantum-physics-project-guide-card-3",
+            "statistical-quantum-physics-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-module-16",
+      "title": "Cumulative Quantitative Synthesis: Quantum-Thermal Crossovers & Physical Limits",
+      "source_ids": [
+        "statistical-quantum-physics-ref-mit-8-044-spring-2013",
+        "statistical-quantum-physics-ref-mit-8-05-fall-2013-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-15",
+          "title": "Cumulative Quantitative Synthesis: Quantum-Thermal Crossovers & Physical Limits",
+          "reading": "modules/14-cumulative-quantitative-synthesis.md",
+          "worked_example": "With gamma_e = 1.80×10⁻³ J/(mol*K^2), Theta_D = 240 K, Phi_B = 2.50 eV, L = 0.45 nm, and E_g = 0.040 eV, the phonon-electron crossover is T_star = 3.578 K and the tunneling-thermionic crossover is T_cross = 3979 K; at T = 6.0 K, lattice phonons dominate C_V = 0.04117 J/(mol*K), quantum tunneling dominates transport, and n_i = 159 cm^-3.",
+          "objectives": [
+            "statistical-quantum-physics-15-objective-1",
+            "statistical-quantum-physics-15-objective-2",
+            "statistical-quantum-physics-15-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-15:phonon-electron-crossover",
+            "statistical-quantum-physics-15:tunnel-thermionic-crossover",
+            "statistical-quantum-physics-15:synth-audit-table",
+            "statistical-quantum-physics-15:synth-invariants-select",
+            "statistical-quantum-physics-15:dimensional-check",
+            "statistical-quantum-physics-15:classical-crossover-order"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-15-card-1",
+            "statistical-quantum-physics-15-card-2",
+            "statistical-quantum-physics-15-card-3",
+            "statistical-quantum-physics-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-module-17",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Quantum-Thermal Systems",
+      "source_ids": [
+        "statistical-quantum-physics-ref-mit-8-044-spring-2013-syllabus",
+        "statistical-quantum-physics-ref-libretexts-quantum"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-16",
+          "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Quantum-Thermal Systems",
+          "reading": "modules/15-model-identifiability-case-analysis.md",
+          "worked_example": "Two competing models (M1: gamma_e=1.50×10⁻³, beta_ph=1.00×10⁻⁴; M2: gamma_e=3.50×10⁻³, beta_ph=0.80×10⁻⁴) both give C_V = 0.1150 J/(mol*K) at T = 10.0 K, yet separate by 0.00672 J/(mol*K) (+54.2%) at T = 4.0 K (C_V/T = 3.10 vs. 4.78 mJ/(mol*K^2)), proving multi-temperature sweeps break Sommerfeld-Debye degeneracy.",
+          "objectives": [
+            "statistical-quantum-physics-16-objective-1",
+            "statistical-quantum-physics-16-objective-2",
+            "statistical-quantum-physics-16-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-16:discrim-m1-cv",
+            "statistical-quantum-physics-16:discrim-m2-delta",
+            "statistical-quantum-physics-16:model-identifiability-table",
+            "statistical-quantum-physics-16:identifiability-select",
+            "statistical-quantum-physics-16:arrhenius-validity",
+            "statistical-quantum-physics-16:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-16-card-1",
+            "statistical-quantum-physics-16-card-2",
+            "statistical-quantum-physics-16-card-3",
+            "statistical-quantum-physics-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "statistical-quantum-physics-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Microstates, Multiplicity, Stirling Approximation & Boltzmann Entropy practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-1-objective-1",
+        "statistical-quantum-physics-1-objective-2",
+        "statistical-quantum-physics-1-objective-3",
+        "statistical-quantum-physics-outcome-1"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-1:paramagnet-entropy",
+        "statistical-quantum-physics-1:einstein-temp",
+        "statistical-quantum-physics-1:multiplicity-stirling-table",
+        "statistical-quantum-physics-1:microcanonical-select",
+        "statistical-quantum-physics-1:negative-temp-meaning",
+        "statistical-quantum-physics-1:stirling-truncation"
+      ],
+      "points": 9
+    },
+    {
+      "id": "statistical-quantum-physics-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Canonical Ensemble, Boltzmann Factor, Partition Function & Schottky Anomaly practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-2-objective-1",
+        "statistical-quantum-physics-2-objective-2",
+        "statistical-quantum-physics-2-objective-3",
+        "statistical-quantum-physics-outcome-1"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-2:helmholtz-three-level",
+        "statistical-quantum-physics-2:schottky-cv",
+        "statistical-quantum-physics-2:canonical-moments-table",
+        "statistical-quantum-physics-2:canonical-select",
+        "statistical-quantum-physics-2:energy-derivative",
+        "statistical-quantum-physics-2:high-t-schottky"
+      ],
+      "points": 9
+    },
+    {
+      "id": "statistical-quantum-physics-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Classical Ideal Gas, Maxwell-Boltzmann Speeds & Equipartition Limits practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-3-objective-1",
+        "statistical-quantum-physics-3-objective-2",
+        "statistical-quantum-physics-3-objective-3",
+        "statistical-quantum-physics-outcome-1"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-3:maxwell-vmp",
+        "statistical-quantum-physics-3:vibrational-cv",
+        "statistical-quantum-physics-3:speeds-equipartition-table",
+        "statistical-quantum-physics-3:mb-equipartition-select",
+        "statistical-quantum-physics-3:high-t-vib-limit",
+        "statistical-quantum-physics-3:rms-scaling"
+      ],
+      "points": 9
+    },
+    {
+      "id": "statistical-quantum-physics-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Grand Canonical Ensemble, Chemical Potential, Thermal Wavelength & Gibbs Paradox practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "statistical-quantum-physics-4-objective-1",
+        "statistical-quantum-physics-4-objective-2",
+        "statistical-quantum-physics-4-objective-3",
+        "statistical-quantum-physics-outcome-2"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-4:thermal-wavelength",
+        "statistical-quantum-physics-4:sackur-tetrode-sm",
+        "statistical-quantum-physics-4:grand-canonical-table",
+        "statistical-quantum-physics-4:grand-canonical-select",
+        "statistical-quantum-physics-4:grand-potential-pv",
+        "statistical-quantum-physics-4:quantum-crossover-condition"
+      ],
+      "points": 9
+    },
+    {
+      "id": "statistical-quantum-physics-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Bose-Einstein Photon Gas, Planck Blackbody Spectrum & Debye Phonon Heat Capacity practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "statistical-quantum-physics-5-objective-1",
+        "statistical-quantum-physics-5-objective-2",
+        "statistical-quantum-physics-5-objective-3",
+        "statistical-quantum-physics-outcome-2"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-5:blackbody-cavity-energy",
+        "statistical-quantum-physics-5:debye-t3-cv",
+        "statistical-quantum-physics-5:planck-debye-table",
+        "statistical-quantum-physics-5:planck-debye-select",
+        "statistical-quantum-physics-5:ultraviolet-catastrophe",
+        "statistical-quantum-physics-5:debye-exponent-dimension"
+      ],
+      "points": 9
+    },
+    {
+      "id": "statistical-quantum-physics-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Bose-Einstein Condensation & Degenerate Fermi-Dirac Electron Gases practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "statistical-quantum-physics-6-objective-1",
+        "statistical-quantum-physics-6-objective-2",
+        "statistical-quantum-physics-6-objective-3",
+        "statistical-quantum-physics-outcome-2"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-6:bec-critical-temp",
+        "statistical-quantum-physics-6:fermi-energy-ev",
+        "statistical-quantum-physics-6:bec-fermi-table",
+        "statistical-quantum-physics-6:quantum-gases-select",
+        "statistical-quantum-physics-6:fermi-occupation-half",
+        "statistical-quantum-physics-6:bec-pressure-below-tc"
+      ],
+      "points": 9
+    },
+    {
+      "id": "statistical-quantum-physics-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Wave-Particle Duality, Compton Scattering, de Broglie Waves & Uncertainty practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "statistical-quantum-physics-7-objective-1",
+        "statistical-quantum-physics-7-objective-2",
+        "statistical-quantum-physics-7-objective-3",
+        "statistical-quantum-physics-outcome-3"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-7:compton-wavelength",
+        "statistical-quantum-physics-7:de-broglie-electron",
+        "statistical-quantum-physics-7:duality-uncertainty-table",
+        "statistical-quantum-physics-7:duality-select",
+        "statistical-quantum-physics-7:gaussian-saturation",
+        "statistical-quantum-physics-7:compton-max-angle"
+      ],
+      "points": 9
+    },
+    {
+      "id": "statistical-quantum-physics-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Time-Independent Schrödinger Equation, Probability Current & 1D Wells practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "statistical-quantum-physics-8-objective-1",
+        "statistical-quantum-physics-8-objective-2",
+        "statistical-quantum-physics-8-objective-3",
+        "statistical-quantum-physics-outcome-3"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-8:infinite-well-e1",
+        "statistical-quantum-physics-8:probability-current",
+        "statistical-quantum-physics-8:wells-table",
+        "statistical-quantum-physics-8:tise-wells-select",
+        "statistical-quantum-physics-8:boundary-continuity",
+        "statistical-quantum-physics-8:node-ordering"
+      ],
+      "points": 9
+    },
+    {
+      "id": "statistical-quantum-physics-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Quantum Harmonic Oscillator, Ladder Operators & Two-Level Superpositions practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "statistical-quantum-physics-9-objective-1",
+        "statistical-quantum-physics-9-objective-2",
+        "statistical-quantum-physics-9-objective-3",
+        "statistical-quantum-physics-outcome-3"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-9:qho-zero-point",
+        "statistical-quantum-physics-9:qho-n2-xrms",
+        "statistical-quantum-physics-9:qho-superposition-table",
+        "statistical-quantum-physics-9:ladder-select",
+        "statistical-quantum-physics-9:qho-level-spacing",
+        "statistical-quantum-physics-9:superposition-frequency"
+      ],
+      "points": 9
+    },
+    {
+      "id": "statistical-quantum-physics-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Quantum Tunneling, Rectangular Barrier Transmission & WKB Approximation practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "statistical-quantum-physics-10-objective-1",
+        "statistical-quantum-physics-10-objective-2",
+        "statistical-quantum-physics-10-objective-3",
+        "statistical-quantum-physics-outcome-4"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-10:thick-barrier-trans",
+        "statistical-quantum-physics-10:fowler-nordheim-wkb",
+        "statistical-quantum-physics-10:tunneling-table",
+        "statistical-quantum-physics-10:tunneling-wkb-select",
+        "statistical-quantum-physics-10:thick-vs-exact-error",
+        "statistical-quantum-physics-10:stm-width-sensitivity"
+      ],
+      "points": 9
+    },
+    {
+      "id": "statistical-quantum-physics-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Angular Momentum Quantization, Central Potentials & Hydrogenic Orbitals practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "statistical-quantum-physics-11-objective-1",
+        "statistical-quantum-physics-11-objective-2",
+        "statistical-quantum-physics-11-objective-3",
+        "statistical-quantum-physics-outcome-4"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-11:he-plus-lyman-alpha",
+        "statistical-quantum-physics-11:he-plus-1s-rmp",
+        "statistical-quantum-physics-11:hydrogenic-angmom-table",
+        "statistical-quantum-physics-11:central-potential-select",
+        "statistical-quantum-physics-11:centrifugal-barrier",
+        "statistical-quantum-physics-11:radial-nodes-count"
+      ],
+      "points": 9
+    },
+    {
+      "id": "statistical-quantum-physics-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Spin-1/2 Systems, Pauli Matrices, Zeeman Splitting & Perturbation Theory practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "statistical-quantum-physics-12-objective-1",
+        "statistical-quantum-physics-12-objective-2",
+        "statistical-quantum-physics-12-objective-3",
+        "statistical-quantum-physics-outcome-4"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-12:zeeman-splitting-mev",
+        "statistical-quantum-physics-12:two-level-exact",
+        "statistical-quantum-physics-12:spin-perturbation-table",
+        "statistical-quantum-physics-12:spin-pt-select",
+        "statistical-quantum-physics-12:pauli-eigenvalues",
+        "statistical-quantum-physics-12:avoided-crossing-gap"
+      ],
+      "points": 9
+    },
+    {
+      "id": "statistical-quantum-physics-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic cryogenic heat capacity, blackbody radiance, and barrier tunneling (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "statistical-quantum-physics-13-objective-1",
+        "statistical-quantum-physics-13-objective-2",
+        "statistical-quantum-physics-13-objective-3",
+        "statistical-quantum-physics-outcome-5"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-13:sq02-cv",
+        "statistical-quantum-physics-13:sq06-tunneling",
+        "statistical-quantum-physics-13:lab-reconciliation",
+        "statistical-quantum-physics-13:lab-provenance-select",
+        "statistical-quantum-physics-13:sq05-missing-rule",
+        "statistical-quantum-physics-13:sq03-vs-sq01-urad"
+      ],
+      "points": 10
+    },
+    {
+      "id": "statistical-quantum-physics-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Quantum Density Matrices, Von Neumann Entropy & Semiconductor Carrier Statistics practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "statistical-quantum-physics-14-objective-1",
+        "statistical-quantum-physics-14-objective-2",
+        "statistical-quantum-physics-14-objective-3",
+        "statistical-quantum-physics-outcome-6"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-14:density-purity",
+        "statistical-quantum-physics-14:intrinsic-carriers",
+        "statistical-quantum-physics-14:density-semiconductor-table",
+        "statistical-quantum-physics-14:density-carrier-select",
+        "statistical-quantum-physics-14:thermal-density-entropy",
+        "statistical-quantum-physics-14:intrinsic-fermi-shift"
+      ],
+      "points": 9
+    },
+    {
+      "id": "statistical-quantum-physics-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Coupled cryo-bandgap project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "statistical-quantum-physics-project-guide-objective-1",
+        "statistical-quantum-physics-project-guide-objective-2",
+        "statistical-quantum-physics-project-guide-objective-3",
+        "statistical-quantum-physics-outcome-6"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-project-guide:rehearsal-r1-e1",
+        "statistical-quantum-physics-project-guide:rehearsal-r1-cv",
+        "statistical-quantum-physics-project-guide:rehearsal-full-reconcile",
+        "statistical-quantum-physics-project-guide:rehearsal-assumptions",
+        "statistical-quantum-physics-project-guide:rehearsal-r2-tunneling",
+        "statistical-quantum-physics-project-guide:project-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "statistical-quantum-physics-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: Quantum-Thermal Crossovers & Physical Limits practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "statistical-quantum-physics-15-objective-1",
+        "statistical-quantum-physics-15-objective-2",
+        "statistical-quantum-physics-15-objective-3",
+        "statistical-quantum-physics-outcome-6"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-15:phonon-electron-crossover",
+        "statistical-quantum-physics-15:tunnel-thermionic-crossover",
+        "statistical-quantum-physics-15:synth-audit-table",
+        "statistical-quantum-physics-15:synth-invariants-select",
+        "statistical-quantum-physics-15:dimensional-check",
+        "statistical-quantum-physics-15:classical-crossover-order"
+      ],
+      "points": 9
+    },
+    {
+      "id": "statistical-quantum-physics-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Quantum-Thermal Systems practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "statistical-quantum-physics-16-objective-1",
+        "statistical-quantum-physics-16-objective-2",
+        "statistical-quantum-physics-16-objective-3",
+        "statistical-quantum-physics-outcome-6"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-16:discrim-m1-cv",
+        "statistical-quantum-physics-16:discrim-m2-delta",
+        "statistical-quantum-physics-16:model-identifiability-table",
+        "statistical-quantum-physics-16:identifiability-select",
+        "statistical-quantum-physics-16:arrhenius-validity",
+        "statistical-quantum-physics-16:scope-exclusion-check"
+      ],
+      "points": 9
+    },
+    {
+      "id": "statistical-quantum-physics-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Coupled cryogenic quantum-semiconductor project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "statistical-quantum-physics-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Statistical mechanics and quantum physics model-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/quantum-thermal-traces.csv",
+    "assignments/cryo-bandgap-rehearsal.csv",
+    "assessment-specs/cryo-bandgap-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Statistical Mechanics & Quantum Physics course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV virtual lab, optional coupled cryogenic bandgap project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All specimen heat capacities, quantum wells, tunnel barriers, spin couplings, and semiconductor parameters are synthetic teaching models rather than experimental laboratory measurements.",
+    "Cryogenic liquid handling, superconducting magnet quench safety certification, semiconductor cleanroom fabrication recipes, clinical MRI/X-ray imaging or human biological radiation dosimetry, FDA/EMA regulatory submissions, and commercial hardware distribution are explicitly out of scope.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "Cryostat or superconducting magnet operational safety certification and cleanroom semiconductor fabrication recipes.",
+    "Clinical MRI/X-ray diagnostic protocols, human radiation dosimetry, FDA/EMA regulatory approval pathways, and commercial device distribution.",
+    "Relativistic quantum field theory, renormalization-group critical exponents, and multi-electron ab-initio Hartree-Fock / DFT code.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}

@@ -189,12 +189,27 @@ def test_all_authored_courses_expose_their_existing_case_studies():
             "differential-equations", "linear-algebra",
             "circuits", "physiology", "signals-control", "general-chemistry-1",
             "organic-chemistry", "statistics", "robotics", "geroscience", "lab-measurement",
-            "lab-biosafety",
+            "lab-biosafety", "biophysics", "nanomedicine",
+            "thermodynamics", "molecular-biology", "organic-chemistry-2", "analytical-chemistry",
+            "nuclear-engineering", "power-systems-lab-energy", "immunology", "stem-cell-biology",
+            "regenerative-medicine", "construction-engineering", "autonomous-labs-automation",
+            "computer-architecture-embedded-systems",
+            "precalculus", "numerical-methods", "statics", "dynamics", "mechanics-of-materials",
+            "fluid-mechanics", "heat-mass-transfer", "physical-chemistry",
+            "statistical-quantum-physics", "nuclear-thermal-hydraulics-materials",
+            "structural-design-site-systems", "circuits-1", "circuits-2", "analog-electronics",
+            "digital-electronics", "embedded-systems", "signals-and-systems", "feedback-control",
+            "instrumentation-and-sensors", "mechanical-design", "robotics-mechatronics",
+            "engineering-design-experimental-methods", "microbiology", "developmental-biology",
+            "gene-therapy", "bioethics", "cell-culture-stem-cell-lab",
+            "biomedical-engineering-design", "tissue-engineered-drug-discovery",
+            "biotherapeutic-manufacturing", "medicinal-chemistry", "pharmacology",
+            "drug-discovery-translation",
         )
     }
     # Physics E&M authored six milestones for its six project tasks.
     milestone_cases["physics-em"] = 6
-    additional_cases = {"cell-culture-practice": 7, "agriculture-construction-habitats": 5, "materials-science": 5, "chemical-engineering-foundations": 5, "materials-engineering-fabrication": 5,
+    additional_cases = {"biomaterials": 1, "cell-culture-practice": 7, "agriculture-construction-habitats": 5, "materials-science": 5, "chemical-engineering-foundations": 5, "materials-engineering-fabrication": 5,
         "chemical-process-design-scale-up": 5}
     for summary in courses:
         course = repository.course(summary.id)

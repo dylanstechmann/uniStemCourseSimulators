@@ -13,7 +13,28 @@ export type StudyToolId =
   | "crystal-diffraction"
   | "stream-balance"
   | "tolerance-stack"
-  | "process-capability";
+  | "process-capability"
+  | "wlc-polymer-force"
+  | "nernst-ghk-membrane"
+  | "dlvo-colloid-stability"
+  | "scaffold-porosity-modulus"
+  | "reactor-six-factor"
+  | "gamma-shielding-attenuation"
+  | "carnot-rankine-cycle"
+  | "pipe-reynolds-darcy"
+  | "beam-bending-deflection"
+  | "second-order-control-response"
+  | "adc-quantization-nyquist";
+
+export type StudyToolCategory =
+  "foundational" | "regenerative" | "autonomous-labs" | "facilities-nuclear";
+
+export const studyToolCategories: { id: StudyToolCategory; label: string }[] = [
+  { id: "foundational", label: "Foundational STEM & Core" },
+  { id: "regenerative", label: "Regenerative & Bioengineering" },
+  { id: "autonomous-labs", label: "Autonomous Labs & Robotics" },
+  { id: "facilities-nuclear", label: "Facilities, Energy & Nuclear" },
+];
 
 type Field = {
   id: string;
@@ -37,6 +58,7 @@ type StudyToolControl = {
 
 export type StudyTool = {
   id: StudyToolId;
+  category: StudyToolCategory;
   title: string;
   description: string;
   equation: string;
@@ -49,6 +71,7 @@ export type StudyTool = {
 export const studyTools: StudyTool[] = [
   {
     id: "dilution",
+    category: "foundational",
     title: "Dilution",
     description:
       "Find the stock and diluent volumes for a target concentration.",
@@ -81,6 +104,7 @@ export const studyTools: StudyTool[] = [
   },
   {
     id: "buffer",
+    category: "foundational",
     title: "Buffer pH",
     description:
       "Explore the Henderson–Hasselbalch concentration approximation.",
@@ -108,6 +132,7 @@ export const studyTools: StudyTool[] = [
   },
   {
     id: "enzyme",
+    category: "foundational",
     title: "Enzyme kinetics",
     description: "Calculate a rate in the simple Michaelis–Menten model.",
     equation: "v = Vmax[S]/(Km + [S])",
@@ -133,6 +158,7 @@ export const studyTools: StudyTool[] = [
   },
   {
     id: "rc",
+    category: "foundational",
     title: "RC charging and discharging",
     description:
       "Compare voltage during charging with voltage and stored energy during discharge through the same resistor.",
@@ -161,6 +187,7 @@ export const studyTools: StudyTool[] = [
   },
   {
     id: "diffusion",
+    category: "foundational",
     title: "Diffusion timescale",
     description:
       "Compare a characteristic diffusion time with the ensemble time for a cloud to spread in free space along a line or across a plane.",
@@ -186,6 +213,7 @@ export const studyTools: StudyTool[] = [
   },
   {
     id: "ohm",
+    category: "foundational",
     title: "Ohm’s law",
     description: "Calculate current and dissipated power for a resistive load.",
     equation: "I = V/R; P = VI",
@@ -205,6 +233,7 @@ export const studyTools: StudyTool[] = [
   },
   {
     id: "crystal-diffraction",
+    category: "foundational",
     title: "Cubic crystal diffraction",
     description:
       "Calculate cubic interplanar spacing and a first-order Bragg angle for a synthetic reflection.",
@@ -234,6 +263,7 @@ export const studyTools: StudyTool[] = [
   },
   {
     id: "stream-balance",
+    category: "foundational",
     title: "Reactive stream balance",
     description:
       "Close a steady synthetic reactor/separator balance for generic species A and B.",
@@ -274,6 +304,7 @@ export const studyTools: StudyTool[] = [
   },
   {
     id: "tolerance-stack",
+    category: "foundational",
     title: "Tolerance stack",
     description:
       "Compare a three-term arithmetic worst-case stack with a conditional independent RSS model.",
@@ -329,6 +360,7 @@ export const studyTools: StudyTool[] = [
   },
   {
     id: "process-capability",
+    category: "foundational",
     title: "Process capability indices",
     description:
       "Calculate Cp and Cpk only for an explicitly declared stable synthetic process.",
@@ -381,6 +413,7 @@ export const studyTools: StudyTool[] = [
   },
   {
     id: "habitat-ledger",
+    category: "facilities-nuclear",
     title: "Habitat ledger",
     description:
       "Estimate daily light, equipment-energy and water accounting for a habitat model.",
@@ -436,6 +469,7 @@ export const studyTools: StudyTool[] = [
   },
   {
     id: "habitat-outage",
+    category: "facilities-nuclear",
     title: "Habitat outage budget",
     description:
       "Check whether a backup source can supply a constant electrical load throughout a synthetic outage.",
@@ -463,6 +497,7 @@ export const studyTools: StudyTool[] = [
   },
   {
     id: "workspace-overlap",
+    category: "autonomous-labs",
     title: "Shared workspace timing",
     description:
       "Check whether two tasks reserve the same exclusive zone at overlapping times.",
@@ -505,6 +540,7 @@ export const studyTools: StudyTool[] = [
   },
   {
     id: "water-storage-interval",
+    category: "facilities-nuclear",
     title: "Water storage interval",
     description:
       "Account for an agricultural water withdrawal, a shortfall, and any water left for the next interval.",
@@ -541,6 +577,7 @@ export const studyTools: StudyTool[] = [
   },
   {
     id: "storage-vs-generation-dispatch",
+    category: "facilities-nuclear",
     title: "Storage vs generation & booking custody",
     description:
       "Compare cyclic generation and storage capacity across two intervals, then check whether an inert task fits spilled energy, half-open zone timing and custody handoff rules.",
@@ -651,7 +688,612 @@ export const studyTools: StudyTool[] = [
     ],
     courseIds: ["agriculture-construction-habitats", "robotics"],
   },
+  {
+    id: "wlc-polymer-force",
+    category: "regenerative",
+    title: "Worm-like chain (WLC) force",
+    description:
+      "Compute Marko–Siggia entropic stretching force, thermal energy scale, and low-force spring stiffness for a semiflexible biopolymer.",
+    equation:
+      "F = (kBT/Lp)[1/(4(1 − z/Lc)²) − 1/4 + z/Lc]; keff = 3kBT/(2LpLc); b = 2Lp",
+    assumptions:
+      "Inextensible Marko–Siggia interpolation model requiring 0 ≤ z < Lc. Uses kB = 0.01380649 pN·nm/K. Excludes enthalpic backbone stretch, strand melting, salt-dependent electrostatic stiffening, and experimental force-spectroscopy calibration.",
+    fields: [
+      {
+        id: "temperature",
+        label: "Temperature T (K)",
+        initial: "300",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 1000,
+      },
+      {
+        id: "persistenceLength",
+        label: "Persistence length Lp (nm)",
+        initial: "50",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "contourLength",
+        label: "Contour length Lc (nm)",
+        initial: "1000",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "extension",
+        label: "End-to-end extension z (nm)",
+        initial: "500",
+        minimum: 0,
+      },
+    ],
+    courseIds: [
+      "biophysics",
+      "cellular-biomechanics",
+      "statistical-quantum-physics",
+    ],
+  },
+  {
+    id: "nernst-ghk-membrane",
+    category: "regenerative",
+    title: "Nernst & GHK membrane potential",
+    description:
+      "Compare K⁺ and Na⁺ Nernst equilibrium potentials with the two-ion Goldman–Hodgkin–Katz steady-state membrane potential.",
+    equation:
+      "E_ion = (RT/F) ln([ion]_o/[ion]_i); V_m = (RT/F) ln(([K⁺]_o + (P_Na/P_K)[Na⁺]_o)/([K⁺]_i + (P_Na/P_K)[Na⁺]_i))",
+    assumptions:
+      "Monovalent constant-field teaching model for K⁺ and Na⁺ only; omits Cl⁻, divalent ions, electrogenic pump currents, and activity corrections. Synthetic biophysical calculation only — not clinical electrophysiology or drug dosing.",
+    fields: [
+      {
+        id: "temperature",
+        label: "Temperature T (K)",
+        initial: "310.15",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 400,
+      },
+      {
+        id: "kOut",
+        label: "Extracellular [K⁺]o (mM)",
+        initial: "5",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "kIn",
+        label: "Intracellular [K⁺]i (mM)",
+        initial: "140",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "naOut",
+        label: "Extracellular [Na⁺]o (mM)",
+        initial: "145",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "naIn",
+        label: "Intracellular [Na⁺]i (mM)",
+        initial: "12",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "pNaRatio",
+        label: "Relative permeability PNa/PK",
+        initial: "0.04",
+        minimum: 0,
+      },
+    ],
+    courseIds: ["biophysics", "physiology", "molecular-biology"],
+  },
+  {
+    id: "dlvo-colloid-stability",
+    category: "regenerative",
+    title: "DLVO colloidal interaction potential",
+    description:
+      "Compare electrostatic double-layer repulsion and van der Waals attraction between identical synthetic nanoparticles in aqueous 1:1 electrolyte.",
+    equation:
+      "κ⁻¹ = 0.304/√I (nm); U_vdW = −A_H R/(12 h); U_el = 2πε₀ε_r R ψ₀² exp(−κh)",
+    assumptions:
+      "Derjaguin and linear Debye–Hückel aqueous 298.15 K (εr = 78.4) teaching model for identical spheres with h ≪ R and moderate surface potential. Omits steric PEG brushes, hydration forces, multivalent counterions, and protein corona effects. Teaching model only — not formulation stability, therapeutic delivery, or human-dosing guidance.",
+    fields: [
+      {
+        id: "radius",
+        label: "Particle radius R (nm)",
+        initial: "50",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "separation",
+        label: "Surface-to-surface separation h (nm)",
+        initial: "2",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "ionicStrength",
+        label: "1:1 electrolyte ionic strength I (M)",
+        initial: "0.01",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "zetaPotential",
+        label: "Surface / zeta potential ψ₀ (mV)",
+        initial: "-30",
+        minimum: -200,
+        maximum: 200,
+      },
+      {
+        id: "hamaker",
+        label: "Hamaker constant AH (×10⁻²⁰ J)",
+        initial: "1",
+        minimum: 0,
+      },
+    ],
+    courseIds: ["nanomedicine", "physical-chemistry", "biomaterials"],
+  },
+  {
+    id: "scaffold-porosity-modulus",
+    category: "regenerative",
+    title: "Scaffold porosity, degradation & Darcy flow",
+    description:
+      "Estimate open-cell scaffold modulus scaling, first-order hydrolytic stiffness decay with parallel tissue sharing, and creeping-flow Darcy perfusion velocity.",
+    equation:
+      "E₀ = E_s(1 − φ)²; E_scaf(t) = E₀ exp(−k_d t); E_total = E_scaf(t) + E_tissue; v_D = k₀ ΔP/(μ L)",
+    assumptions:
+      "Open-cell Gibson–Ashby bending scaling (prefactor 1), first-order bulk stiffness decay, Voigt parallel tissue sharing, and creeping-flow Darcy perfusion. Half-life is omitted when kd = 0. Synthetic teaching model only — not an implant specification, fabrication protocol, or clinical performance claim.",
+    fields: [
+      {
+        id: "solidModulus",
+        label: "Solid strut modulus Es (MPa)",
+        initial: "100",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "porosity",
+        label: "Scaffold porosity φ (0 to <1)",
+        initial: "0.8",
+        minimum: 0,
+        maximum: 0.999,
+      },
+      {
+        id: "decayRate",
+        label: "First-order degradation rate kd (1/day)",
+        initial: "0.02",
+        minimum: 0,
+      },
+      {
+        id: "timeDays",
+        label: "Elapsed degradation time t (days)",
+        initial: "28",
+        minimum: 0,
+      },
+      {
+        id: "tissueModulus",
+        label: "Ingrown tissue modulus Etissue (MPa)",
+        initial: "1.5",
+        minimum: 0,
+      },
+      {
+        id: "permeability",
+        label: "Darcy permeability k0 (×10⁻¹² m²)",
+        initial: "5",
+        minimum: 0,
+      },
+      {
+        id: "pressureDrop",
+        label: "Trans-scaffold pressure drop ΔP (Pa)",
+        initial: "200",
+        minimum: 0,
+      },
+      {
+        id: "viscosity",
+        label: "Fluid viscosity μ (mPa·s)",
+        initial: "1",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "thickness",
+        label: "Scaffold thickness L (mm)",
+        initial: "2",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    courseIds: ["biomaterials", "materials-science", "regenerative-medicine"],
+  },
+  {
+    id: "reactor-six-factor",
+    category: "facilities-nuclear",
+    title: "Six-factor neutron multiplication",
+    description:
+      "Evaluate infinite and effective multiplication factors, reactivity in pcm and dollars, and prompt-critical margin for a synthetic lumped core.",
+    equation:
+      "k∞ = η f p ε; keff = k∞ P_F P_T; ρ = (keff − 1)/keff; ρ($) = ρ/βeff",
+    assumptions:
+      "Zero-dimensional lumped six-factor neutronics bookkeeping only; ignores spatial flux distribution, thermal-hydraulic feedback, xenon transients, and depletion. Synthetic teaching calculation only — never operational reactor physics, criticality safety analysis, or licensing evidence.",
+    fields: [
+      {
+        id: "eta",
+        label: "Reproduction factor η",
+        initial: "1.65",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "f",
+        label: "Thermal utilization f (0–1)",
+        initial: "0.82",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 1,
+      },
+      {
+        id: "p",
+        label: "Resonance escape probability p (0–1)",
+        initial: "0.88",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 1,
+      },
+      {
+        id: "epsilon",
+        label: "Fast fission factor ε (≥1)",
+        initial: "1.03",
+        minimum: 1,
+      },
+      {
+        id: "pFast",
+        label: "Fast non-leakage probability PF (0–1)",
+        initial: "0.85",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 1,
+      },
+      {
+        id: "pThermal",
+        label: "Thermal non-leakage probability PT (0–1)",
+        initial: "0.96",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 1,
+      },
+      {
+        id: "betaEff",
+        label: "Effective delayed neutron fraction βeff",
+        initial: "0.0065",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 0.1,
+      },
+    ],
+    courseIds: ["nuclear-engineering", "statistical-quantum-physics"],
+  },
+  {
+    id: "gamma-shielding-attenuation",
+    category: "facilities-nuclear",
+    title: "Gamma attenuation & buildup",
+    description:
+      "Compare narrow-beam exponential attenuation with a buildup-adjusted synthetic transmission rate, half-value layer, and tenth-value layer.",
+    equation:
+      "I_uncoll = I₀ exp(−μx); I_buildup = B I₀ exp(−μx); HVL = ln(2)/μ; TVL = ln(10)/μ",
+    assumptions:
+      "Monoenergetic point-kernel teaching estimate using a user-supplied buildup factor B ≥ 1. Omits polyenergetic spectra, geometric 1/r² spreading, streaming gaps, and secondary radiation. Synthetic teaching calculation only — not radiation-protection engineering, dose compliance, or facility licensing.",
+    fields: [
+      {
+        id: "initialRate",
+        label: "Unshielded synthetic rate I₀ (units/h)",
+        initial: "100",
+        minimum: 0,
+      },
+      {
+        id: "mu",
+        label: "Linear attenuation coefficient μ (1/cm)",
+        initial: "0.77",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "thickness",
+        label: "Shield thickness x (cm)",
+        initial: "3",
+        minimum: 0,
+      },
+      {
+        id: "buildup",
+        label: "Declared buildup factor B (≥1)",
+        initial: "1.5",
+        minimum: 1,
+      },
+    ],
+    courseIds: ["nuclear-engineering", "nuclear-thermal-hydraulics-materials"],
+  },
+  {
+    id: "carnot-rankine-cycle",
+    category: "facilities-nuclear",
+    title: "Carnot limit & cycle entropy balance",
+    description:
+      "Compare the reversible Carnot ceiling against an irreversible heat-engine cycle, tracking net power, rejected heat, and entropy generation.",
+    equation:
+      "η_Carnot = 1 − T_C/T_H; η_actual = f_rev η_Carnot; Ẇ_net = η_actual Q̇_H; Ṡ_gen = Q̇_C/T_C − Q̇_H/T_H",
+    assumptions:
+      "Steady closed cycle operating between constant hot and cold reservoir temperatures with TC < TH. Real Rankine and Brayton plants also incur finite heat-exchanger pinch differences, turbomachinery losses, and parasitic loads. Teaching energy balance only.",
+    fields: [
+      {
+        id: "tHot",
+        label: "Hot reservoir temperature TH (K)",
+        initial: "900",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "tCold",
+        label: "Cold sink temperature TC (K)",
+        initial: "300",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "qHot",
+        label: "Heat input rate Q̇H (kW)",
+        initial: "1000",
+        minimum: 0,
+      },
+      {
+        id: "fractionCarnot",
+        label: "Fraction of Carnot efficiency (0–1)",
+        initial: "0.6",
+        minimum: 0,
+        maximum: 1,
+      },
+    ],
+    courseIds: [
+      "thermodynamics",
+      "power-systems-lab-energy",
+      "heat-mass-transfer",
+    ],
+  },
+  {
+    id: "pipe-reynolds-darcy",
+    category: "facilities-nuclear",
+    title: "Pipe Reynolds & Darcy–Weisbach drop",
+    description:
+      "Evaluate pipe Reynolds number, laminar vs declared turbulent Darcy–Weisbach pressure drop, volumetric flow, hydraulic power, and Péclet number.",
+    equation: "Re = ρvD/μ; ΔP = f_D(L/D)(ρv²/2); Q = (πD²/4)v; Pe = vD/D_m",
+    assumptions:
+      "Steady incompressible Newtonian flow in a straight circular pipe without minor fitting losses, elevation head, or pump efficiency losses. Uses exact laminar fD = 64/Re for 0 < Re < 2300 and the declared turbulent fD for Re ≥ 2300. Teaching calculation only — not piping-code sizing or pressure-system authorization.",
+    fields: [
+      {
+        id: "density",
+        label: "Fluid density ρ (kg/m³)",
+        initial: "1000",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "velocity",
+        label: "Mean flow velocity v (m/s)",
+        initial: "0.5",
+        minimum: 0,
+      },
+      {
+        id: "diameter",
+        label: "Pipe inner diameter D (mm)",
+        initial: "10",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "viscosity",
+        label: "Dynamic viscosity μ (mPa·s)",
+        initial: "1",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "length",
+        label: "Pipe length L (m)",
+        initial: "5",
+        minimum: 0,
+      },
+      {
+        id: "frictionFactor",
+        label: "Declared turbulent Darcy fD (Re ≥ 2300)",
+        initial: "0.03",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "diffusivity",
+        label: "Solute diffusivity Dm (m²/s)",
+        initial: "1e-9",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    courseIds: ["fluid-mechanics", "heat-mass-transfer", "bioreactors"],
+  },
+  {
+    id: "beam-bending-deflection",
+    category: "facilities-nuclear",
+    title: "Beam bending stress & deflection",
+    description:
+      "Calculate second moment of area, maximum bending stress, deflection, and elastic yield margin for a rectangular beam under a point load.",
+    equation:
+      "I = bh³/12; σ_max = M_max(h/2)/I; simply supported: M = PL/4, δ = PL³/(48EI); cantilever: M = PL, δ = PL³/(3EI)",
+    assumptions:
+      "Euler–Bernoulli linear-elastic small-deflection bending of a prismatic solid rectangular beam; neglects beam self-weight, transverse shear deformation, buckling, stress concentrations, and building-code load factors. Span-to-deflection and yield ratios are omitted at zero load. Teaching model only — not structural certification.",
+    fields: [
+      {
+        id: "load",
+        label: "Point load P (N)",
+        initial: "1000",
+        minimum: 0,
+      },
+      {
+        id: "span",
+        label: "Beam span L (m)",
+        initial: "2",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "width",
+        label: "Section width b (mm)",
+        initial: "50",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "height",
+        label: "Section depth h (mm)",
+        initial: "100",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "modulus",
+        label: "Elastic modulus E (GPa)",
+        initial: "200",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "yieldStrength",
+        label: "Yield strength σy (MPa)",
+        initial: "250",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    controls: [
+      {
+        id: "supportType",
+        label: "Support & loading boundary",
+        initial: "simply-supported",
+        options: [
+          {
+            value: "simply-supported",
+            label: "Simply supported (midspan point load)",
+            resultNote:
+              "Midspan point load on pin-roller supports: Mmax = PL/4 and δmax = PL³/(48EI). Synthetic elastic check only; not a building-code calculation.",
+          },
+          {
+            value: "cantilever",
+            label: "Cantilever (tip point load)",
+            resultNote:
+              "Tip point load on a fixed-free cantilever: Mmax = PL and δmax = PL³/(3EI) (4× moment and 16× deflection compared with midspan simple support). Synthetic elastic check only.",
+          },
+        ],
+      },
+    ],
+    courseIds: [
+      "statics",
+      "mechanics-of-materials",
+      "construction-engineering",
+      "structural-design-site-systems",
+    ],
+  },
+  {
+    id: "second-order-control-response",
+    category: "autonomous-labs",
+    title: "Second-order step & frequency response",
+    description:
+      "Compute damped oscillation frequency, percent overshoot, peak time, 2% settling estimate, and resonant peak for a canonical second-order system.",
+    equation:
+      "G(s) = ωn²/(s² + 2ζωns + ωn²); ωd = ωn√(1 − ζ²); %OS = 100 exp(−πζ/√(1 − ζ²)); ts ≈ 4/(ζωn)",
+    assumptions:
+      "Unit-DC-gain LTI second-order plant with no finite zeros, transport delay, actuator saturation, or sampling aliasing. For ζ ≥ 1, overshoot is 0% and settling uses the slower real pole σdom = ωn(ζ − √(ζ² − 1)). Resonant peak Mr is shown only for ζ < 1/√2. Teaching model only — not closed-loop hardware commissioning.",
+    fields: [
+      {
+        id: "omegaN",
+        label: "Natural frequency ωn (rad/s)",
+        initial: "10",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "zeta",
+        label: "Damping ratio ζ",
+        initial: "0.5",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 10,
+      },
+    ],
+    courseIds: [
+      "signals-and-systems",
+      "feedback-control",
+      "robotics-mechatronics",
+      "signals-control",
+    ],
+  },
+  {
+    id: "adc-quantization-nyquist",
+    category: "autonomous-labs",
+    title: "ADC quantization, Nyquist & RC settling",
+    description:
+      "Calculate ideal LSB step size, RMS quantization noise, sinusoidal SQNR, Nyquist oversampling ratio, and half-LSB sample-and-hold RC settling time.",
+    equation:
+      "Δ = V_FS/2^N; v_q,rms = Δ/√12; SQNR = 6.0206N + 1.7609 dB; t_1/2LSB = τ(N + 1)ln(2)",
+    assumptions:
+      "Ideal uniform N-bit quantizer (integer 1–24) with full-scale sinusoid and uncorrelated quantization noise; excludes thermal noise, INL/DNL, aperture jitter, and anti-aliasing filter roll-off. A Nyquist ratio below 1 indicates aliasing of frequencies above fs/2. Teaching model only — not an instrument calibration certificate.",
+    fields: [
+      {
+        id: "bits",
+        label: "ADC resolution N (bits)",
+        initial: "12",
+        minimum: 1,
+        maximum: 24,
+      },
+      {
+        id: "fullScaleV",
+        label: "Full-scale voltage range VFS (V)",
+        initial: "3.3",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "sampleRateHz",
+        label: "Sampling frequency fs (Hz)",
+        initial: "10000",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "maxSignalHz",
+        label: "Highest signal frequency fmax (Hz)",
+        initial: "1000",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "sourceTauUs",
+        label: "Sample-and-hold RC constant τ (μs)",
+        initial: "0.5",
+        minimum: 0,
+      },
+    ],
+    courseIds: [
+      "embedded-systems",
+      "instrumentation-and-sensors",
+      "computer-architecture-embedded-systems",
+      "autonomous-labs-automation",
+    ],
+  },
 ];
+
+export function studyToolsForCourse(courseId: string): StudyTool[] {
+  return studyTools.filter((tool) => tool.courseIds.includes(courseId));
+}
 
 export type StudyToolResult = {
   label: string;
@@ -1056,6 +1698,378 @@ export function calculateStudyTool(
           value: values.reservoir / makeup,
           unit: "days",
         });
+      break;
+    }
+    case "wlc-polymer-force": {
+      if (values.extension >= values.contourLength) {
+        throw new Error(
+          "Extension z must be strictly less than contour length Lc in the inextensible WLC model.",
+        );
+      }
+      const kbt = 0.01380649 * values.temperature;
+      const x = values.extension / values.contourLength;
+      const oneMinusX = 1 - x;
+      const force =
+        (kbt / values.persistenceLength) *
+        (1 / (4 * oneMinusX * oneMinusX) - 0.25 + x);
+      const kEff =
+        (3 * kbt) / (2 * values.persistenceLength * values.contourLength);
+      result = [
+        { label: "Thermal energy scale kBT", value: kbt, unit: "pN·nm" },
+        { label: "Fractional extension z/Lc", value: x, unit: "" },
+        { label: "Entropic stretching force F", value: force, unit: "pN" },
+        {
+          label: "Low-force entropic stiffness keff",
+          value: kEff,
+          unit: "pN/nm",
+        },
+        {
+          label: "Kuhn length b",
+          value: 2 * values.persistenceLength,
+          unit: "nm",
+        },
+      ];
+      break;
+    }
+    case "nernst-ghk-membrane": {
+      const rtOverF = (8.314462618 * values.temperature * 1000) / 96485.33212;
+      const eK = rtOverF * Math.log(values.kOut / values.kIn);
+      const eNa = rtOverF * Math.log(values.naOut / values.naIn);
+      const vGhk =
+        rtOverF *
+        Math.log(
+          (values.kOut + values.pNaRatio * values.naOut) /
+            (values.kIn + values.pNaRatio * values.naIn),
+        );
+      result = [
+        { label: "Thermal voltage scale RT/F", value: rtOverF, unit: "mV" },
+        { label: "Potassium Nernst potential EK", value: eK, unit: "mV" },
+        { label: "Sodium Nernst potential ENa", value: eNa, unit: "mV" },
+        {
+          label: "GHK steady-state membrane potential Vm",
+          value: vGhk,
+          unit: "mV",
+        },
+      ];
+      break;
+    }
+    case "dlvo-colloid-stability": {
+      const kbtJ = 1.380649e-23 * 298.15;
+      const eps0 = 8.8541878128e-12;
+      const epsR = 78.4;
+      const debyeNm = 0.304 / Math.sqrt(values.ionicStrength);
+      const radiusM = values.radius * 1e-9;
+      const psiV = values.zetaPotential * 1e-3;
+      const uElKbt =
+        (2 *
+          Math.PI *
+          eps0 *
+          epsR *
+          radiusM *
+          psiV *
+          psiV *
+          Math.exp(-values.separation / debyeNm)) /
+        kbtJ;
+      const uVdwKbt =
+        (-values.hamaker * 1e-20 * values.radius) /
+        (12 * values.separation * kbtJ);
+      result = [
+        { label: "Aqueous Debye length κ⁻¹", value: debyeNm, unit: "nm" },
+        {
+          label: "Electrostatic repulsion Uel",
+          value: uElKbt,
+          unit: "kBT",
+        },
+        {
+          label: "van der Waals attraction UvdW",
+          value: uVdwKbt,
+          unit: "kBT",
+        },
+        {
+          label: "Net DLVO potential Unet",
+          value: uElKbt + uVdwKbt,
+          unit: "kBT",
+        },
+      ];
+      break;
+    }
+    case "scaffold-porosity-modulus": {
+      if (values.porosity >= 1) {
+        throw new Error("Scaffold porosity φ must be strictly less than 1.");
+      }
+      const e0 = values.solidModulus * (1 - values.porosity) ** 2;
+      const eScaf = e0 * Math.exp(-values.decayRate * values.timeDays);
+      const eTotal = eScaf + values.tissueModulus;
+      const darcyVelocityMmS =
+        ((values.permeability * 1e-12 * values.pressureDrop) /
+          (values.viscosity * 1e-3 * values.thickness * 1e-3)) *
+        1e3;
+      result = [
+        { label: "Initial scaffold modulus E0", value: e0, unit: "MPa" },
+        {
+          label: "Degraded scaffold modulus Escaf(t)",
+          value: eScaf,
+          unit: "MPa",
+        },
+        {
+          label: "Parallel composite modulus Etotal",
+          value: eTotal,
+          unit: "MPa",
+        },
+        {
+          label: "Darcy superficial velocity vD",
+          value: darcyVelocityMmS,
+          unit: "mm/s",
+        },
+      ];
+      if (values.decayRate > 0) {
+        result.push({
+          label: "Scaffold modulus half-life",
+          value: Math.LN2 / values.decayRate,
+          unit: "days",
+        });
+      }
+      break;
+    }
+    case "reactor-six-factor": {
+      const kInf = values.eta * values.f * values.p * values.epsilon;
+      const kEff = kInf * values.pFast * values.pThermal;
+      const rho = (kEff - 1) / kEff;
+      const rhoPcm = rho * 1e5;
+      const rhoDollars = rho / values.betaEff;
+      const promptMarginPcm = (values.betaEff - rho) * 1e5;
+      result = [
+        { label: "Infinite multiplication factor k∞", value: kInf, unit: "" },
+        {
+          label: "Effective multiplication factor keff",
+          value: kEff,
+          unit: "",
+        },
+        { label: "Reactivity ρ", value: rhoPcm, unit: "pcm" },
+        { label: "Reactivity in dollars ρ/βeff", value: rhoDollars, unit: "$" },
+        {
+          label: "Prompt-critical margin βeff − ρ",
+          value: promptMarginPcm,
+          unit: "pcm",
+        },
+      ];
+      break;
+    }
+    case "gamma-shielding-attenuation": {
+      const mfp = values.mu * values.thickness;
+      const hvl = Math.LN2 / values.mu;
+      const tvl = Math.LN10 / values.mu;
+      const uncollided = values.initialRate * Math.exp(-mfp);
+      const buildupAdjusted = values.buildup * uncollided;
+      const transmissionPct = values.buildup * Math.exp(-mfp) * 100;
+      result = [
+        { label: "Optical thickness μx", value: mfp, unit: "mfp" },
+        { label: "Half-value layer (HVL)", value: hvl, unit: "cm" },
+        { label: "Tenth-value layer (TVL)", value: tvl, unit: "cm" },
+        {
+          label: "Uncollided rate Iuncoll",
+          value: uncollided,
+          unit: "units/h",
+        },
+        {
+          label: "Buildup-adjusted rate Ibuildup",
+          value: buildupAdjusted,
+          unit: "units/h",
+        },
+        {
+          label: "Buildup-adjusted transmission",
+          value: transmissionPct,
+          unit: "%",
+        },
+      ];
+      break;
+    }
+    case "carnot-rankine-cycle": {
+      if (values.tCold >= values.tHot) {
+        throw new Error(
+          "Cold sink temperature TC must be strictly less than hot reservoir temperature TH.",
+        );
+      }
+      const etaCarnot = 1 - values.tCold / values.tHot;
+      const etaActual = values.fractionCarnot * etaCarnot;
+      const wNet = etaActual * values.qHot;
+      const qCold = values.qHot - wNet;
+      const rawSGen = qCold / values.tCold - values.qHot / values.tHot;
+      const sGen =
+        Math.abs(rawSGen) <= 1e-12 * Math.max(1, values.qHot / values.tCold)
+          ? 0
+          : rawSGen;
+      result = [
+        {
+          label: "Carnot efficiency ceiling",
+          value: etaCarnot * 100,
+          unit: "%",
+        },
+        {
+          label: "Actual cycle thermal efficiency",
+          value: etaActual * 100,
+          unit: "%",
+        },
+        { label: "Net mechanical power output Ẇnet", value: wNet, unit: "kW" },
+        { label: "Heat rejection rate Q̇C", value: qCold, unit: "kW" },
+        { label: "Entropy generation rate Ṡgen", value: sGen, unit: "kW/K" },
+      ];
+      break;
+    }
+    case "pipe-reynolds-darcy": {
+      const dMeters = values.diameter * 1e-3;
+      const muPaS = values.viscosity * 1e-3;
+      const re = (values.density * values.velocity * dMeters) / muPaS;
+      const effectiveFd =
+        re === 0 ? 0 : re < 2300 ? 64 / re : values.frictionFactor;
+      const deltaP =
+        effectiveFd *
+        (values.length / dMeters) *
+        0.5 *
+        values.density *
+        values.velocity ** 2;
+      const flowM3S = Math.PI * dMeters * dMeters * 0.25 * values.velocity;
+      const flowLMin = flowM3S * 60000;
+      const hydraulicPower = deltaP * flowM3S;
+      const peclet = (values.velocity * dMeters) / values.diffusivity;
+      result = [
+        { label: "Reynolds number Re", value: re, unit: "" },
+        {
+          label: "Applied Darcy friction factor fD",
+          value: effectiveFd,
+          unit: "",
+        },
+        { label: "Darcy–Weisbach pressure drop ΔP", value: deltaP, unit: "Pa" },
+        { label: "Volumetric flow rate Q", value: flowLMin, unit: "L/min" },
+        {
+          label: "Ideal hydraulic power Phyd",
+          value: hydraulicPower,
+          unit: "W",
+        },
+        { label: "Mass-transfer Péclet number Pe", value: peclet, unit: "" },
+      ];
+      break;
+    }
+    case "beam-bending-deflection": {
+      const supportType = input.supportType ?? "simply-supported";
+      if (!["simply-supported", "cantilever"].includes(supportType)) {
+        throw new Error("Select a declared beam support boundary.");
+      }
+      const bM = values.width * 1e-3;
+      const hM = values.height * 1e-3;
+      const momentOfInertia = (bM * hM ** 3) / 12;
+      const mMax =
+        supportType === "cantilever"
+          ? values.load * values.span
+          : (values.load * values.span) / 4;
+      const sigmaMaxMpa = (mMax * (hM / 2)) / momentOfInertia / 1e6;
+      const ePa = values.modulus * 1e9;
+      const deltaM =
+        supportType === "cantilever"
+          ? (values.load * values.span ** 3) / (3 * ePa * momentOfInertia)
+          : (values.load * values.span ** 3) / (48 * ePa * momentOfInertia);
+      result = [
+        {
+          label: "Second moment of area I",
+          value: momentOfInertia * 1e8,
+          unit: "cm⁴",
+        },
+        { label: "Maximum bending moment Mmax", value: mMax, unit: "N·m" },
+        {
+          label: "Maximum bending stress σmax",
+          value: sigmaMaxMpa,
+          unit: "MPa",
+        },
+        { label: "Maximum deflection δmax", value: deltaM * 1e3, unit: "mm" },
+      ];
+      if (deltaM > 0) {
+        result.push({
+          label: "Span-to-deflection ratio L/δmax",
+          value: values.span / deltaM,
+          unit: "",
+        });
+      }
+      if (sigmaMaxMpa > 0) {
+        result.push({
+          label: "Elastic yield factor σy/σmax",
+          value: values.yieldStrength / sigmaMaxMpa,
+          unit: "",
+        });
+      }
+      break;
+    }
+    case "second-order-control-response": {
+      if (values.zeta < 1) {
+        const root = Math.sqrt(1 - values.zeta * values.zeta);
+        const omegaD = values.omegaN * root;
+        const percentOs = 100 * Math.exp((-Math.PI * values.zeta) / root);
+        const tp = Math.PI / omegaD;
+        const ts = 4 / (values.zeta * values.omegaN);
+        result = [
+          { label: "Damped frequency ωd", value: omegaD, unit: "rad/s" },
+          { label: "Percent overshoot (%OS)", value: percentOs, unit: "%" },
+          { label: "Peak time tp", value: tp, unit: "s" },
+          { label: "2% settling estimate ts", value: ts, unit: "s" },
+        ];
+        if (values.zeta < Math.SQRT1_2) {
+          result.push({
+            label: "Resonant peak magnitude Mr",
+            value: 1 / (2 * values.zeta * root),
+            unit: "",
+          });
+        }
+      } else {
+        const sigmaDom =
+          values.omegaN *
+          (values.zeta - Math.sqrt(Math.max(0, values.zeta * values.zeta - 1)));
+        result = [
+          {
+            label: "Dominant pole decay rate σdom",
+            value: sigmaDom,
+            unit: "1/s",
+          },
+          { label: "Percent overshoot (%OS)", value: 0, unit: "%" },
+          {
+            label: "Dominant-pole 2% settling estimate",
+            value: 4 / sigmaDom,
+            unit: "s",
+          },
+        ];
+      }
+      break;
+    }
+    case "adc-quantization-nyquist": {
+      if (!Number.isInteger(values.bits)) {
+        throw new Error(
+          "ADC resolution N (bits) must be an integer between 1 and 24.",
+        );
+      }
+      const levels = 2 ** values.bits;
+      const lsbMv = (values.fullScaleV / levels) * 1e3;
+      const vqRmsMv = lsbMv / Math.sqrt(12);
+      const sqnrDb =
+        20 * Math.LOG10E * Math.LN2 * values.bits + 10 * Math.log10(1.5);
+      const nyquistRatio = values.sampleRateHz / (2 * values.maxSignalHz);
+      const settlingUs = values.sourceTauUs * (values.bits + 1) * Math.LN2;
+      result = [
+        { label: "Quantization step Δ (1 LSB)", value: lsbMv, unit: "mV" },
+        {
+          label: "RMS quantization noise vq,rms",
+          value: vqRmsMv,
+          unit: "mV",
+        },
+        { label: "Ideal sinusoidal SQNR", value: sqnrDb, unit: "dB" },
+        {
+          label: "Nyquist ratio fs/(2 fmax)",
+          value: nyquistRatio,
+          unit: "",
+        },
+        {
+          label: "Half-LSB RC settling time",
+          value: settlingUs,
+          unit: "μs",
+        },
+      ];
       break;
     }
   }

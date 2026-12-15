@@ -1,0 +1,4575 @@
+{
+  "schema_version": "1.0",
+  "course_id": "regenerative-medicine",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "regenerative-medicine-1:fibrotic-gain",
+      "type": "numeric",
+      "prompt": "In synthetic defect repair model SynthRepair-1A, myofibroblast recruitment rate is k_M = 0.80 d⁻¹ under TGF-beta signal phi_T = 1.25, clearance is delta_M = 0.40 d⁻¹, collagen deposition is k_S = 0.50 d⁻¹, and matrix turnover is delta_S = 0.25 d⁻¹. Calculate the dimensionless fibrotic gain Lambda_F. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate Lambda_F = (k_M * k_S * phi_T) / (delta_M * delta_S).",
+        "solution": "Lambda_F = (0.80 * 0.50 * 1.25) / (0.40 * 0.25) = 0.50 / 0.10 = 5.00.",
+        "lesson_ids": [
+          "regenerative-medicine-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "In synthetic defect repair model SynthRepair-1B, k_M = 0.90 d⁻¹, phi_T = 1.50, delta_M = 0.45 d⁻¹, k_S = 0.60 d⁻¹, and delta_S = 0.30 d⁻¹. Calculate the dimensionless fibrotic gain Lambda_F. Enter the bare number.",
+            "solution_spec": {
+              "answer": 6.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply recruitment, deposition, and TGF-beta signal, then divide by the product of clearance and turnover rates.",
+              "solution": "Lambda_F = (0.90 * 0.60 * 1.50) / (0.45 * 0.30) = 0.81 / 0.135 = 6.00.",
+              "lesson_ids": [
+                "regenerative-medicine-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-1:hyperplasia-recovery",
+      "type": "numeric",
+      "prompt": "A synthetic compensatory hyperplasia model starts at remnant mass fraction M_0 / M_target = 0.20 with net parenchymal growth rate r_P = 0.5365 d⁻¹. Calculate the exponential recovery time t_rec in days (d) to reach M_target. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2.999884272943337,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use t_rec = ln(M_target / M_0) / r_P.",
+        "solution": "t_rec = ln(5.0) / 0.5365 = 1.6094 / 0.5365 = 3.000 d.",
+        "lesson_ids": [
+          "regenerative-medicine-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-1:scar-partition-table",
+      "type": "data_interpretation",
+      "prompt": "Synthetic tissue defect SynthRepair-1C has scar-crowding coefficient alpha_PS = 1.50 and fibrotic gain Lambda_F = 4.00. Evaluate its steady-state bifurcation behavior. Enter bare numbers where requested.",
+      "points": 3,
+      "objective_ids": [
+        "regenerative-medicine-1-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "lambda_crit",
+          "type": "numeric",
+          "prompt": "Critical fibrotic gain Lambda_crit = 1 / (alpha_PS - 1) (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "s_star",
+          "type": "numeric",
+          "prompt": "Asymptotic scar fraction S* = Lambda_F / (1 + Lambda_F) when P* -> 0 (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "regime",
+          "type": "single_choice",
+          "prompt": "Which outcome holds for this parameter set?",
+          "options": [
+            "Fibrotic scarring dominates because Lambda_F exceeds Lambda_crit.",
+            "Complete parenchymal regeneration occurs because alpha_PS > 1.",
+            "Matrix turnover delta_S has no influence on the steady-state partition."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lambda_crit",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "s_star",
+            "type": "numeric",
+            "answer": 0.8,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "regime",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute Lambda_crit = 1 / (alpha_PS - 1) first, then S* = Lambda_F / (1 + Lambda_F).",
+        "solution": "Lambda_crit = 1 / 0.50 = 2.00; since Lambda_F = 4.00 > 2.00, fibrotic repair dominates with S* = 4/5 = 0.800.",
+        "lesson_ids": [
+          "regenerative-medicine-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-1:blastema-vs-hyperplasia",
+      "type": "single_choice",
+      "prompt": "Which mechanistic distinction separates epimorphic blastema regeneration from compensatory parenchymal hyperplasia in synthetic tissue-repair models?",
+      "options": [
+        "Epimorphic regeneration establishes a proliferative dedifferentiated blastema that patterns new distal architecture, whereas compensatory hyperplasia expands remaining differentiated parenchyma to restore organ mass.",
+        "Compensatory hyperplasia requires complete dedifferentiation into pluripotent blastema cells before any mitosis can occur.",
+        "Epimorphic regeneration restores mass exclusively through TGF-beta-driven myofibroblast collagen deposition.",
+        "Compensatory hyperplasia always takes longer because doubling time scales quadratically with organ volume."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Contrast blastema de novo patterning with proliferation of retained functional parenchymal cells.",
+        "solution": "Epimorphic blastemas re-pattern missing structures via dedifferentiated progenitors, while compensatory hyperplasia restores functional mass via division of existing parenchymal cells.",
+        "lesson_ids": [
+          "regenerative-medicine-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-1:fibrotic-suppression-levers",
+      "type": "multiple_select",
+      "prompt": "In the coupled P-M-S regenerative repair ODE model (with alpha_PS > 1), select every parameter shift that moves the system toward the parenchymal regeneration basin.",
+      "options": [
+        "Increasing MMP-mediated matrix turnover rate delta_S.",
+        "Reducing the effective TGF-beta myofibroblast induction signal phi_T.",
+        "Increasing myofibroblast matrix deposition rate k_S while halving delta_M.",
+        "Reducing steric scar-crowding inhibition alpha_PS below unity."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "regenerative-medicine-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how each parameter changes Lambda_F = (k_M k_S phi_T)/(delta_M delta_S) and Lambda_crit = 1/(alpha_PS - 1).",
+        "solution": "Raising delta_S or lowering phi_T shrinks Lambda_F, and lowering alpha_PS <= 1 eliminates the scarring bifurcation altogether; raising k_S while halving delta_M increases Lambda_F.",
+        "lesson_ids": [
+          "regenerative-medicine-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-1:smad-signaling-role",
+      "type": "single_choice",
+      "prompt": "In regenerative vs. fibrotic tissue modeling, persistent TGF-beta1 / Smad2/3 activation primarily promotes scarring by:",
+      "options": [
+        "Driving fibroblast-to-myofibroblast transition and net extracellular matrix accumulation faster than parenchymal repopulation.",
+        "Accelerating oxygen diffusion through dense collagen bundles.",
+        "Eliminating myofibroblasts instantaneously via apoptotic clearance.",
+        "Blocking all collagen crosslinking so modulus drops to zero."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the biological role of TGF-beta1/Smad in myofibroblast activation.",
+        "solution": "Persistent TGF-beta/Smad signaling recruits contractile myofibroblasts and elevates matrix deposition, shifting steady state toward fibrotic scar.",
+        "lesson_ids": [
+          "regenerative-medicine-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-2:gibson-ashby-modulus",
+      "type": "numeric",
+      "prompt": "A synthetic open-cell polymer scaffold has solid strut modulus E_s = 2500 kPa, Gibson-Ashby geometry constant C = 1.00, and open porosity epsilon = 0.85 (solid fraction 0.15). Calculate the initial effective scaffold modulus E_eff in kPa. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 56.250000000000014,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply E_eff = C * E_s * (1 - epsilon)^2.",
+        "solution": "Solid fraction is 1 - 0.85 = 0.15, so E_eff = 2500 * (0.15)^2 = 2500 * 0.0225 = 56.25 kPa.",
+        "lesson_ids": [
+          "regenerative-medicine-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "A synthetic open-cell scaffold has solid strut modulus E_s = 3000 kPa, geometry constant C = 1.00, and open porosity epsilon = 0.80. Calculate the initial effective scaffold modulus E_eff in kPa. Enter the bare number.",
+            "solution_spec": {
+              "answer": 119.99999999999994,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Square the solid volume fraction (1 - epsilon) and multiply by C * E_s.",
+              "solution": "E_eff = 3000 * (0.20)^2 = 3000 * 0.040 = 120.0 kPa.",
+              "lesson_ids": [
+                "regenerative-medicine-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-2:dip-time-days",
+      "type": "numeric",
+      "prompt": "In synthetic Voigt remodeling construct SynthMat-2A, initial scaffold modulus is E_scaf,0 = 90.0 kPa with decay constant k_deg = 0.100 d⁻¹, while neotissue approaches E_neo,max = 45.0 kPa at rate k_neo = 0.050 d⁻¹. Calculate the time t_dip (in days) at which net composite modulus reaches its transient minimum. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 27.72588722239781,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Set dE_net/dt = 0 to get t_dip = ln((k_deg * E_scaf,0) / (k_neo * E_neo,max)) / (k_deg - k_neo).",
+        "solution": "t_dip = ln((0.100*90.0)/(0.050*45.0)) / (0.100 - 0.050) = ln(4.0) / 0.050 = 27.726 d.",
+        "lesson_ids": [
+          "regenerative-medicine-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-2:remodeling-trajectory-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate synthetic construct SynthMat-2B at t = 20.0 d given E_scaf,0 = 80.0 kPa, k_deg = 0.060 d⁻¹, E_neo,max = 60.0 kPa, and k_neo = 0.050 d⁻¹ under parallel Voigt load sharing. Enter bare numbers where requested.",
+      "points": 4,
+      "objective_ids": [
+        "regenerative-medicine-2-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "e_scaf",
+          "type": "numeric",
+          "prompt": "Remaining scaffold modulus E_scaf(20 d) in kPa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "e_neo",
+          "type": "numeric",
+          "prompt": "Deposited neotissue modulus E_neo(20 d) in kPa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "e_net",
+          "type": "numeric",
+          "prompt": "Net composite modulus E_net(20 d) in kPa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "porosity_effect",
+          "type": "single_choice",
+          "prompt": "If open-cell porosity is raised from 0.80 to 0.90 at fixed solid strut modulus, how does initial bending-dominated Gibson-Ashby modulus change?",
+          "options": [
+            "It drops by a factor of 4 because solid fraction halves and enters squared.",
+            "It drops by a factor of 2 because porosity is nearly 1.",
+            "It increases by a factor of 4 because pores stiffen bending struts."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "e_scaf",
+            "type": "numeric",
+            "answer": 24.095536952976172,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "e_neo",
+            "type": "numeric",
+            "answer": 37.92723352971346,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "e_net",
+            "type": "numeric",
+            "answer": 62.02277048268964,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "porosity_effect",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate E_scaf = 80 exp(-1.20) and E_neo = 60 (1 - exp(-1.00)), then sum them.",
+        "solution": "E_scaf(20) = 24.095 kPa, E_neo(20) = 37.927 kPa, E_net(20) = 62.02 kPa; doubling void solid-fraction ratio cuts Gibson-Ashby modulus 4-fold.",
+        "lesson_ids": [
+          "regenerative-medicine-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-2:bulk-vs-surface-erosion",
+      "type": "single_choice",
+      "prompt": "Which kinetic signature distinguishes idealized surface erosion of a dense sphere (radius R_0, radial erosion velocity v_er) from homogeneous bulk first-order hydrolysis?",
+      "options": [
+        "Remaining mass fraction shrinks as (1 - v_er t / R_0)^3 while interior molecular weight stays nearly constant, whereas bulk hydrolysis drops molecular weight exponentially throughout the core.",
+        "Surface erosion causes immediate exponential molecular-weight loss at the center before the outer boundary recedes.",
+        "Bulk hydrolysis shrinks outer radius linearly with time while maintaining constant internal molecular weight.",
+        "Both mechanisms always exhibit identical t^(1/2) mass-loss scaling."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare where water/enzyme cleavage occurs in surface-eroding vs. bulk-degrading solids.",
+        "solution": "Surface erosion confines cleavage to the outer moving front ((1 - v_er t/R_0)^3), whereas bulk hydrolysis cleaves chains throughout the water-permeated volume.",
+        "lesson_ids": [
+          "regenerative-medicine-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-2:modulus-matching-failures",
+      "type": "multiple_select",
+      "prompt": "Select every valid mechanical failure mode that arises from scaffold-neotissue remodeling mismatch in synthetic constructs.",
+      "options": [
+        "Transient mechanical collapse when k_deg >> k_neo produces a deep mid-course minimum in E_net(t).",
+        "Stress shielding when an excessively stiff, slow-degrading scaffold bears load and suppresses neotissue matrix synthesis.",
+        "Fourfold stiffness loss when open-cell bending-dominated porosity increases from 80% to 90%.",
+        "Guaranteed infinite stiffness whenever initial scaffold modulus exceeds neotissue modulus."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "regenerative-medicine-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check fast degradation dip, stress shielding, and Gibson-Ashby scaling.",
+        "solution": "Too-fast degradation causes a transient modulus trough, overly slow/stiff scaffolds stress-shield neotissue, and open-cell modulus drops as (1 - epsilon)^2.",
+        "lesson_ids": [
+          "regenerative-medicine-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-2:half-life-ratio",
+      "type": "single_choice",
+      "prompt": "If synthetic scaffold hydrolysis constant k_deg = 0.0693 d⁻¹ and neotissue deposition constant k_neo = 0.03465 d⁻¹, the dimensionless remodeling matching ratio M_rem = k_deg / k_neo equals:",
+      "options": [
+        "2.00 (scaffold modulus decays twice as fast as neotissue approaches asymptote)",
+        "0.50 (neotissue matures twice as fast as scaffold decays)",
+        "1.00 (exact rate matching)",
+        "4.00 (quadratic mismatch)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Divide k_deg by k_neo directly.",
+        "solution": "M_rem = 0.0693 / 0.03465 = 2.00.",
+        "lesson_ids": [
+          "regenerative-medicine-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-3:planar-lmax",
+      "type": "numeric",
+      "prompt": "A synthetic avascular planar construct has oxygen diffusivity D_O2 = 1800 μm²/s, surface oxygen C_0 = 0.22 mol/m³, critical hypoxia threshold C_crit = 0.02 mol/m³, and volumetric consumption Q = 0.016 mol/(m³·s). Calculate the planar half-thickness oxygen ceiling L_max in micrometers (μm). Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 212.13203435596427,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use L_max = sqrt(2 * D_O2 * (C_0 - C_crit) / Q).",
+        "solution": "L_max = sqrt(2 * 1800 * 0.20 / 0.016) = sqrt(45000) = 212.13 μm.",
+        "lesson_ids": [
+          "regenerative-medicine-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "A synthetic avascular planar construct has D_O2 = 2200 μm²/s, C_0 = 0.20 mol/m³, C_crit = 0.02 mol/m³, and Q = 0.022 mol/(m³·s). Calculate the planar half-thickness oxygen ceiling L_max in micrometers (μm). Enter the bare number.",
+            "solution_spec": {
+              "answer": 189.73665961010278,
+              "unit": "",
+              "tolerance": 1.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate sqrt(2 * D_O2 * (C_0 - C_crit) / Q).",
+              "solution": "L_max = sqrt(2 * 2200 * 0.18 / 0.022) = sqrt(36000) = 189.74 μm.",
+              "lesson_ids": [
+                "regenerative-medicine-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-3:thiele-effectiveness",
+      "type": "numeric",
+      "prompt": "In a low-oxygen first-order synthetic slab with Michaelis-Menten linear rate k_1 = Q_max / K_m = 0.80 s⁻¹, D_O2 = 2000 μm²/s, and half-thickness L = 100.0 μm, calculate the first-order Thiele modulus Phi = L * sqrt(k_1 / D_O2). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute sqrt(k_1 / D_O2) in μm⁻¹ and multiply by half-thickness L in μm.",
+        "solution": "Phi = 100.0 * sqrt(0.00040) = 100.0 * 0.020 = 2.00.",
+        "lesson_ids": [
+          "regenerative-medicine-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-3:krogh-cylinder-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic Krogh tissue cylinder has capillary radius r_c = 20.0 μm, outer tissue radius R_K = 80.0 μm, D_O2 = 2000 μm²/s, capillary wall concentration C_0 = 0.200 mol/m³, and consumption Q = 0.020 mol/(m³·s). Evaluate the transport state. Enter bare numbers where requested.",
+      "points": 3,
+      "objective_ids": [
+        "regenerative-medicine-3-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "delta_c",
+          "type": "numeric",
+          "prompt": "Krogh radial oxygen drop Delta_C at r = R_K in mol/m³.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "c_outer",
+          "type": "numeric",
+          "prompt": "Oxygen concentration C(R_K) at the lethal corner in mol/m³.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "geom_ratio",
+          "type": "single_choice",
+          "prompt": "For identical D_O2, C_0, C_crit, and Q, how does spherical critical radius R_max,sphere compare with planar half-thickness ceiling L_max?",
+          "options": [
+            "R_max,sphere = sqrt(3) * L_max because 3D radial convergence supplies flux from all solid angles.",
+            "R_max,sphere = L_max / sqrt(3) because spheres have less surface area.",
+            "R_max,sphere = 3 * L_max exactly."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "delta_c",
+            "type": "numeric",
+            "answer": 0.029361419555836505,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "c_outer",
+            "type": "numeric",
+            "answer": 0.1706385804441635,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "geom_ratio",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use Krogh-Erlang Delta_C = (Q / (4 D_O2)) * [2 R_K^2 ln(R_K/r_c) - (R_K^2 - r_c^2)].",
+        "solution": "Delta_C = 2.5 × 10⁻⁶ * [12800 ln(4) - 6000] = 0.02936 mol/m³, so C(R_K) = 0.1706 mol/m³.",
+        "lesson_ids": [
+          "regenerative-medicine-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-3:hypoxia-number-meaning",
+      "type": "single_choice",
+      "prompt": "If a planar construct has half-thickness L = 240 μm and oxygen penetration ceiling L_max = 160 μm, its dimensionless hypoxia number Gamma_slab = (L / L_max)^2 is:",
+      "options": [
+        "2.25, indicating an anoxic central core beyond 160 μm from each surface",
+        "1.50, indicating marginal viability without core hypoxia",
+        "0.67, indicating complete oxygenation throughout the slab",
+        "0.44, indicating reaction-limited transport"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Square the ratio L / L_max.",
+        "solution": "Gamma_slab = (240 / 160)^2 = 1.50^2 = 2.25 > 1, confirming core hypoxia.",
+        "lesson_ids": [
+          "regenerative-medicine-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-3:transport-ceiling-levers",
+      "type": "multiple_select",
+      "prompt": "Select every modification that strictly increases the planar oxygen penetration ceiling L_max in a synthetic construct model.",
+      "options": [
+        "Reducing volumetric cellular oxygen demand Q (for example via lower seeding density).",
+        "Raising effective matrix oxygen diffusivity D_O2 via open interconnected macropores.",
+        "Increasing external perfusate oxygen concentration C_0 above C_crit.",
+        "Doubling slab half-thickness L without adding internal microchannels."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "regenerative-medicine-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Inspect L_max = sqrt(2 D_O2 (C_0 - C_crit) / Q).",
+        "solution": "L_max increases with D_O2 and (C_0 - C_crit) and decreases with Q; thickening the slab L does not increase L_max and worsens Gamma_slab.",
+        "lesson_ids": [
+          "regenerative-medicine-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-3:effectiveness-limit",
+      "type": "single_choice",
+      "prompt": "In a first-order Michaelis-Menten slab with Thiele modulus Phi = 10.0, the effectiveness factor eta = tanh(Phi) / Phi approaches:",
+      "options": [
+        "0.10 (strongly diffusion-limited, with roughly 90% of interior capacity starved)",
+        "1.00 (uniformly oxygenated and reaction-limited)",
+        "0.50 (exact equipartition between core and surface)",
+        "10.0 (tenfold oxygen amplification)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "For large Phi, tanh(Phi) -> 1.",
+        "solution": "tanh(10) ~ 1, so eta ~ 1 / 10 = 0.10: severe diffusion limitation.",
+        "lesson_ids": [
+          "regenerative-medicine-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-4:vegf-lambda",
+      "type": "numeric",
+      "prompt": "In synthetic matrix SynthVasc-4A, effective VEGF diffusivity is D_VEGF = 72.0 μm²/s and first-order receptor/proteolytic decay rate is k_VEGF = 0.0020 s⁻¹. Calculate the characteristic VEGF decay length lambda_VEGF in micrometers (μm). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 189.73665961010275,
+        "unit": "μm",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Use lambda_VEGF = sqrt(D_VEGF / k_VEGF).",
+        "solution": "lambda_VEGF = sqrt(72.0 / 0.0020) = sqrt(36000) = 189.74 μm.",
+        "lesson_ids": [
+          "regenerative-medicine-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "In synthetic matrix SynthVasc-4B, D_VEGF = 81.0 μm²/s and k_VEGF = 0.0025 s⁻¹. Calculate the characteristic VEGF decay length lambda_VEGF in micrometers (μm). Enter the value and unit.",
+            "solution_spec": {
+              "answer": 180.0,
+              "unit": "μm",
+              "tolerance": 1.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Divide D_VEGF by k_VEGF and take the square root.",
+              "solution": "lambda_VEGF = sqrt(81.0 / 0.0025) = sqrt(32400) = 180.0 μm.",
+              "lesson_ids": [
+                "regenerative-medicine-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-4:poiseuille-ratio",
+      "type": "numeric",
+      "prompt": "Two newly anastomosed synthetic capillaries have identical length and viscosity, with lumen radii r_A = 8.0 μm and r_B = 16.0 μm. Calculate the hydraulic resistance ratio R_A / R_B. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 16.0,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recall R_hyd = 8 mu L / (pi r^4), so resistance scales as r^(-4).",
+        "solution": "R_A / R_B = (r_B / r_A)^4 = 2^4 = 16.0.",
+        "lesson_ids": [
+          "regenerative-medicine-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-4:sprouting-kinetics-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic matrix has VEGF decay length lambda_VEGF = 200.0 μm and tip-cell migration speed v_tip = 10.0 μm/h across a 500.0 μm avascular half-width. Evaluate signaling and ingress bounds. Enter bare numbers where requested.",
+      "points": 4,
+      "objective_ids": [
+        "regenerative-medicine-4-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "rel_conc",
+          "type": "numeric",
+          "prompt": "Normalized VEGF concentration C_V(x)/C_V,0 at x = 200.0 μm (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cell_grad",
+          "type": "numeric",
+          "prompt": "Approximate fractional VEGF gradient |Delta C_V| / C_V across a 20.0 μm endothelial cell (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ingress_h",
+          "type": "numeric",
+          "prompt": "Sprouting ingress time tau_angio to traverse 500.0 μm in hours (h).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dll4_role",
+          "type": "single_choice",
+          "prompt": "How does Dll4-Notch lateral inhibition regulate endothelial sprouting under uniform VEGF exposure?",
+          "options": [
+            "Tip-cell Dll4 activates Notch in neighbors, repressing VEGFR2 to enforce alternating tip-stalk spacing.",
+            "Dll4 converts every endothelial cell simultaneously into an unbranched migratory tip cell.",
+            "Notch signaling eliminates VEGF diffusivity in the extracellular matrix."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rel_conc",
+            "type": "numeric",
+            "answer": 0.36787944117144233,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cell_grad",
+            "type": "numeric",
+            "answer": 0.1,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ingress_h",
+            "type": "numeric",
+            "answer": 50.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dll4_role",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate exp(-x/lambda), delta_x / lambda, and L / v_tip.",
+        "solution": "At x = lambda, C_V/C_V,0 = e^(-1) = 0.3679; local gradient = 20/200 = 0.100; ingress time = 500/10 = 50.0 h.",
+        "lesson_ids": [
+          "regenerative-medicine-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-4:ecm-sequestration-effect",
+      "type": "single_choice",
+      "prompt": "Reversible binding of VEGF to heparin-sulfate ECM domains with partition coefficient K_ECM = 3.0 changes effective diffusivity D_eff = D_free / (1 + K_ECM) and decay length lambda_VEGF by:",
+      "options": [
+        "Cutting D_eff to one-quarter and shrinking lambda_VEGF by a factor of 2, sharpening local spatial gradients.",
+        "Quadrupling D_eff and doubling lambda_VEGF.",
+        "Leaving lambda_VEGF unchanged while doubling tip-cell velocity.",
+        "Eliminating Notch1 signaling between adjacent endothelial cells."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Substitute D_eff = D_free / (1 + 3) into sqrt(D_eff / k_VEGF).",
+        "solution": "D_eff drops 4-fold, so lambda_VEGF = sqrt(D_eff / k) shrinks by sqrt(4) = 2, steepening local gradients.",
+        "lesson_ids": [
+          "regenerative-medicine-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-4:network-perfusion-properties",
+      "type": "multiple_select",
+      "prompt": "Select every accurate physical property of microvascular perfusion and sprouting in synthetic constructs.",
+      "options": [
+        "Arranging N identical parallel capillaries reduces total hydraulic resistance to R_single / N.",
+        "Halving nascent lumen radius increases single-vessel hydraulic resistance 16-fold.",
+        "If lambda_VEGF is far larger than the construct size, chemotactic spatial gradients flatten across a cell body.",
+        "Dll4 loss-of-function reduces sprout density because Notch signaling promotes excessive tip-cell pruning."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "regenerative-medicine-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check parallel resistors, r^(-4) Poiseuille scaling, gradient flatness, and Dll4-Notch inhibition.",
+        "solution": "Parallel vessels divide resistance by N, Poiseuille resistance scales as r^(-4), overly long lambda flattens gradients; Dll4 loss actually causes hypersprouting (too many tip cells), not reduced density.",
+        "lesson_ids": [
+          "regenerative-medicine-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-4:parallel-capillary-count",
+      "type": "single_choice",
+      "prompt": "If each microvessel has individual hydraulic resistance R_v = 4.0 × 10¹⁴ Pa·s/m³, how many identical parallel capillaries are needed to bring total network resistance down to 2.0 × 10¹³ Pa·s/m³?",
+      "options": [
+        "20 parallel capillaries",
+        "10 parallel capillaries",
+        "40 parallel capillaries",
+        "4 parallel capillaries"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "For parallel identical resistors, R_net = R_v / N.",
+        "solution": "N = R_v / R_net = (4.0 × 10¹⁴) / (2.0 × 10¹³) = 20.",
+        "lesson_ids": [
+          "regenerative-medicine-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-5:m2-m1-ratio",
+      "type": "numeric",
+      "prompt": "In synthetic interface polarization model SynthImm-5A, incoming monocyte fraction u_1 = 0.60 polarizes toward M1 and u_2 = 0.40 toward M2, with switching rates k_12 = 0.30 d⁻¹, k_21 = 0.10 d⁻¹, and macrophage turnover delta_m = 0.20 d⁻¹. Calculate the steady-state polarization ratio M_2* / M_1*. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.7272727272727273,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate (k_12 + u_2 * delta_m) / (k_21 + u_1 * delta_m).",
+        "solution": "M_2* / M_1* = (0.30 + 0.08) / (0.10 + 0.12) = 0.38 / 0.22 = 1.727.",
+        "lesson_ids": [
+          "regenerative-medicine-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "In synthetic interface model SynthImm-5B, u_1 = 0.50, u_2 = 0.50, k_12 = 0.35 d⁻¹, k_21 = 0.15 d⁻¹, and delta_m = 0.10 d⁻¹. Calculate the steady-state ratio M_2* / M_1*. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 1.9999999999999998,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use M_2* / M_1* = (k_12 + u_2 * delta_m) / (k_21 + u_1 * delta_m).",
+              "solution": "M_2* / M_1* = (0.35 + 0.05) / (0.15 + 0.05) = 0.40 / 0.20 = 2.00.",
+              "lesson_ids": [
+                "regenerative-medicine-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-5:capsule-flux-fraction",
+      "type": "numeric",
+      "prompt": "An unencapsulated synthetic construct has external tissue film resistance R_ext = 0.050 s/μm. After foreign-body encapsulation adds a 90.0 μm fibrous capsule of diffusivity D_cap = 600 μm²/s in series, calculate the fraction of original baseline oxygen flux remaining (R_ext / (R_ext + R_cap)). Enter the dimensionless fraction only.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.25,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute R_cap = delta_cap / D_cap first, then evaluate R_ext / (R_ext + R_cap).",
+        "solution": "R_cap = 90.0 / 600.0 = 0.150 s/μm; R_total = 0.200 s/μm; flux fraction = 0.050 / 0.200 = 0.250.",
+        "lesson_ids": [
+          "regenerative-medicine-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-5:encapsulation-audit-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic implant interface drives fibrous deposition v_cap * f_FB = 7.50 μm/d against capsule turnover gamma_cap = 0.050 d⁻¹. External tissue film has delta_tis = 60.0 μm and D_tis = 2000 μm²/s, while the capsule has D_cap = 750 μm²/s. Evaluate steady-state transport penalty. Enter bare numbers where requested.",
+      "points": 3,
+      "objective_ids": [
+        "regenerative-medicine-5-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "delta_cap",
+          "type": "numeric",
+          "prompt": "Steady-state fibrous capsule thickness delta_cap* in μm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r_total",
+          "type": "numeric",
+          "prompt": "Total mass-transfer resistance R_total = delta_tis/D_tis + delta_cap*/D_cap in s/μm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "m2_pitfall",
+          "type": "single_choice",
+          "prompt": "Why is maximizing M2 macrophage markers indefinitely NOT an unconditional indicator of regenerative success?",
+          "options": [
+            "Persistent unresolved M2 and FBGC profibrotic signaling (TGF-beta/PDGF) drives fibrous capsule thickening rather than scarless remodeling.",
+            "M2 macrophages always dissolve collagen capsules instantaneously regardless of biomaterial persistence.",
+            "High M2/M1 ratio guarantees zero mass-transfer resistance across the interface."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "delta_cap",
+            "type": "numeric",
+            "answer": 150.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r_total",
+            "type": "numeric",
+            "answer": 0.23,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "m2_pitfall",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute delta_cap* = (v_cap f_FB)/gamma_cap, then sum delta_tis/D_tis and delta_cap*/D_cap.",
+        "solution": "delta_cap* = 7.50/0.050 = 150.0 μm; R_ext = 0.030 s/μm, R_cap = 0.200 s/μm, so R_total = 0.230 s/μm.",
+        "lesson_ids": [
+          "regenerative-medicine-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-5:fbgc-trigger",
+      "type": "single_choice",
+      "prompt": "Foreign-body giant-cell (FBGC) fusion at a synthetic biomaterial surface typically occurs when:",
+      "options": [
+        "Surface features or particles exceed individual macrophage phagocytic size (~10-20 μm), triggering frustrated phagocytosis and multinucleated fusion.",
+        "Monocyte recruitment rate S_mono drops to zero.",
+        "Surface protein adsorption (Vroman exchange) is completely absent.",
+        "Oxygen diffusivity in the capsule exceeds oxygen diffusivity in water."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall why macrophages fuse on macroscopic scaffolds.",
+        "solution": "Macrophages fuse into FBGCs during frustrated phagocytosis when persistent foreign structures exceed single-cell engulfment dimensions.",
+        "lesson_ids": [
+          "regenerative-medicine-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-5:host-response-ode-properties",
+      "type": "multiple_select",
+      "prompt": "Select every true statement regarding the two-state M1/M2 interface ODE and series capsule resistance model.",
+      "options": [
+        "Total steady-state interfacial macrophage density M_1* + M_2* equals (u_1 + u_2) S_mono / delta_m.",
+        "Because the fibrous capsule sits in series with surrounding tissue, diffusive resistances delta_tis/D_tis and delta_cap/D_cap add directly.",
+        "If D_cap is half of D_tis, a 50 μm capsule adds the same diffusive resistance as 100 μm of normal tissue.",
+        "Increasing capsule turnover gamma_cap increases steady-state capsule thickness delta_cap*."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "regenerative-medicine-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check total macrophage sum, series resistance addition, and delta_cap* = v_cap f_FB / gamma_cap.",
+        "solution": "Macrophage sum cancels k_12/k_21, series resistances sum directly, and lower D_cap amplifies thickness penalty; raising gamma_cap reduces delta_cap*.",
+        "lesson_ids": [
+          "regenerative-medicine-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-5:vroman-sequence",
+      "type": "single_choice",
+      "prompt": "In the early host-response cascade following biomaterial contact with serum-containing fluid, the rapid adsorption and competitive displacement of proteins on the surface within seconds to minutes is termed:",
+      "options": [
+        "The Vroman effect",
+        "Hagen-Poiseuille exchange",
+        "The Krogh-Erlang cascade",
+        "Gibson-Ashby partitioning"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the classic protein-corona competition phenomenon.",
+        "solution": "The Vroman effect describes competitive protein adsorption and displacement that conditions subsequent integrin and immune-cell recognition.",
+        "lesson_ids": [
+          "regenerative-medicine-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-6:cylindrical-wall-shear",
+      "type": "numeric",
+      "prompt": "Perfusate of viscosity mu = 0.90 mPa·s flows at Q = 8.00 mm³/s through a cylindrical construct lumen of radius R = 0.250 mm. Calculate the Poiseuille wall shear stress tau_w in pascals (Pa). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.586708782213963,
+        "unit": "Pa",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "length": -1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Use tau_w = (4 * mu * Q) / (pi * R^3) with mu = 0.00090 Pa·s (or multiply mPa·s*mm³/s/mm³ by 0.001).",
+        "solution": "tau_w = (4 * 0.00090 * 8.00) / (pi * 0.250^3) = 0.0288 / 0.049087 = 0.5867 Pa.",
+        "lesson_ids": [
+          "regenerative-medicine-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "Perfusate of viscosity mu = 0.85 mPa·s flows at Q = 10.0 mm³/s through a cylindrical construct lumen of radius R = 0.250 mm. Calculate the Poiseuille wall shear stress tau_w in pascals (Pa). Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.6926423123359284,
+              "unit": "Pa",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "mass": 1,
+                "length": -1,
+                "time": -2
+              }
+            },
+            "feedback": {
+              "hint": "Apply tau_w = 4 mu Q / (pi R^3) with consistent SI conversion.",
+              "solution": "tau_w = (4 * 0.00085 * 10.0) / (pi * 0.250^3) = 0.6926 Pa.",
+              "lesson_ids": [
+                "regenerative-medicine-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-6:sls-storage-modulus",
+      "type": "numeric",
+      "prompt": "A Standard Linear Solid construct has equilibrium modulus E_inf = 15.0 kPa, Maxwell spring E_1 = 25.0 kPa, and relaxation time tau_rel = 0.400 s. Under harmonic cyclic strain at angular frequency omega = 5.00 rad/s (so omega * tau_rel = 2.00), calculate the storage modulus E'(omega) in kPa. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 35.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate E'(omega) = E_inf + E_1 * (omega*tau_rel)^2 / (1 + (omega*tau_rel)^2).",
+        "solution": "E' = 15.0 + 25.0 * (4.00 / 5.00) = 15.0 + 20.0 = 35.0 kPa.",
+        "lesson_ids": [
+          "regenerative-medicine-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-6:bioreactor-flow-table",
+      "type": "data_interpretation",
+      "prompt": "Medium (density 1000 kg/m³, viscosity 0.85 mPa·s) flows through a parallel-plate conditioning chamber of width w = 10.0 mm and gap height h = 0.500 mm at Q = 25.0 mm³/s. Simultaneously evaluate cylindrical radius sensitivity. Enter bare numbers where requested.",
+      "points": 3,
+      "objective_ids": [
+        "regenerative-medicine-6-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "tau_plate",
+          "type": "numeric",
+          "prompt": "Parallel-plate wall shear stress tau_w,plate = 6 mu Q / (w h^2) in Pa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cyl_ratio",
+          "type": "numeric",
+          "prompt": "Factor by which cylindrical wall shear increases if lumen radius R is cut in half at fixed Q.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "deborah_interp",
+          "type": "single_choice",
+          "prompt": "When cyclic loading period T_load is much shorter than viscoelastic relaxation time tau_rel (De >> 1), how does the matrix behave?",
+          "options": [
+            "It behaves predominantly elastically near its instantaneous modulus E_inf + E_1 because chains cannot relax within one cycle.",
+            "It relaxes completely within each cycle so E' drops to E_inf.",
+            "Viscous dissipation E'' diverges to infinity."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tau_plate",
+            "type": "numeric",
+            "answer": 0.05099999999999999,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cyl_ratio",
+            "type": "numeric",
+            "answer": 8.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "deborah_interp",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use tau_w,plate = 6 * (0.85 × 10⁻³) * Q / (w * h^2) directly in Pa when w, h are in mm and Q is in mm³/s.",
+        "solution": "tau_plate = 6 * 0.00085 * 25.0 / (10.0 * 0.25) = 0.0510 Pa; halving cylindrical R multiplies shear by 2^3 = 8.",
+        "lesson_ids": [
+          "regenerative-medicine-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-6:reynolds-laminar-check",
+      "type": "single_choice",
+      "prompt": "To validate Poiseuille wall-shear formulas in a circular bioreactor channel, the tube Reynolds number Re = 2 rho Q / (pi mu R) must satisfy:",
+      "options": [
+        "Re << 2100 (laminar flow regime with parabolic velocity profile after entrance length)",
+        "Re > 10000 (fully turbulent mixing)",
+        "Re = 0 (strictly hydrostatic equilibrium)",
+        "Re = De (Deborah-Reynolds identity)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the pipe-flow laminar-to-turbulent transition bound.",
+        "solution": "Poiseuille parabolic shear assumes steady laminar flow (Re well below ~2100).",
+        "lesson_ids": [
+          "regenerative-medicine-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-6:mechanotransduction-facts",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about bioreactor mechanobiological conditioning.",
+      "options": [
+        "In a Standard Linear Solid, instantaneous modulus E(0+) = E_inf + E_1 exceeds relaxed modulus E_inf.",
+        "Shear stress in a parallel-plate chamber scales inversely with the square of gap height (h^-2).",
+        "At omega * tau_rel = 1 in an SLS model with E_inf > 0, loss modulus E'' reaches E_1 / 2.",
+        "Reducing cylindrical channel radius by 20% at fixed flow rate decreases wall shear stress."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "regenerative-medicine-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check SLS limits at t=0 and omega*tau_rel = 1, plus geometric scaling of tau_w.",
+        "solution": "E(0+) = E_inf + E_1, parallel-plate shear scales as h^(-2), and E''(1/tau_rel) = E_1/2; shrinking R increases shear.",
+        "lesson_ids": [
+          "regenerative-medicine-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-6:deborah-number-def",
+      "type": "single_choice",
+      "prompt": "In cyclic bioreactor conditioning at frequency f = 2.0 Hz of a hydrogel with viscoelastic relaxation timescale tau_rel = 0.25 s, the Deborah number De = f * tau_rel equals:",
+      "options": [
+        "0.50 (transitional viscoelastic regime)",
+        "8.00 (purely glassy limit)",
+        "0.125 (purely viscous limit)",
+        "2.25 (hyperbolic regime)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Multiply frequency f by relaxation time tau_rel.",
+        "solution": "De = 2.0 * 0.25 = 0.50.",
+        "lesson_ids": [
+          "regenerative-medicine-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-7:diffusive-wash-scale",
+      "type": "numeric",
+      "prompt": "Switching from diffusive immersion of a tissue slab of half-thickness L = 1500 μm to vascular perfusion with inter-capillary half-spacing R_K = 50.0 μm reduces characteristic detergent diffusion time tau_diff = d^2 / D_eff by what factor (tau_slab / tau_perf)? Enter the dimensionless factor only.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 900.0,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compare (L / R_K)^2.",
+        "solution": "(1500 / 50.0)^2 = 30^2 = 900.",
+        "lesson_ids": [
+          "regenerative-medicine-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "Switching from diffusive immersion of a slab of half-thickness L = 1000 μm to vascular perfusion with Krogh half-spacing R_K = 50.0 μm reduces diffusion time tau_diff by what factor? Enter the dimensionless factor only.",
+            "solution_spec": {
+              "answer": 400.0,
+              "unit": "",
+              "tolerance": 1.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Diffusion time scales quadratically with characteristic length.",
+              "solution": "(1000 / 50.0)^2 = 20^2 = 400.",
+              "lesson_ids": [
+                "regenerative-medicine-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-7:dna-clearance-time",
+      "type": "numeric",
+      "prompt": "In synthetic dECM model SynthDECM-7A, residual dsDNA decays first-order with k_DNA = 0.400 h⁻¹. Calculate the minimum detergent exposure time t_min in hours (h) required to lower residual DNA fraction to f_DNA,max = 0.020 (98% removal). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 9.780057513570364,
+        "unit": "h",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Solve exp(-k_DNA * t_min) = 0.020 -> t_min = ln(50) / k_DNA.",
+        "solution": "t_min = ln(50) / 0.400 = 3.9120 / 0.400 = 9.780 h.",
+        "lesson_ids": [
+          "regenerative-medicine-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-7:decm-tradeoff-table",
+      "type": "data_interpretation",
+      "prompt": "Synthetic cartilage-like dECM model SynthDECM-7B has DNA clearance rate k_DNA = 0.500 h⁻¹, GAG stripping rate k_GAG = 0.050 h⁻¹, and collagen decay k_col = 0.010 h⁻¹, with initial moduli E_col,0 = 50.0 kPa and E_GAG,0 = 80.0 kPa (Donnan exponent beta = 2.0). Evaluate the state at t = 6.908 h (where f_DNA = 0.0316). Enter bare numbers where requested.",
+      "points": 3,
+      "objective_ids": [
+        "regenerative-medicine-7-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "f_gag",
+          "type": "numeric",
+          "prompt": "Retained sulfated GAG fraction f_GAG = exp(-k_GAG * t) at t = 6.908 h (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "e_decm",
+          "type": "numeric",
+          "prompt": "Retained dECM modulus E_dECM = E_col,0 exp(-k_col t) + E_GAG,0 * (f_GAG)^2 in kPa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "selectivity",
+          "type": "single_choice",
+          "prompt": "Which condition guarantees a feasible processing window between DNA removal (f_DNA <= f_DNA,max) and GAG preservation (f_GAG >= f_GAG,min)?",
+          "options": [
+            "Selectivity k_DNA / k_GAG >= ln(1 / f_DNA,max) / ln(1 / f_GAG,min).",
+            "Selectivity k_DNA / k_GAG <= 1.",
+            "Equal washout constants k_DNA = k_GAG regardless of target thresholds."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "f_gag",
+            "type": "numeric",
+            "answer": 0.7079371219764875,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "e_decm",
+            "type": "numeric",
+            "answer": 86.75659834030623,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "selectivity",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute f_GAG = exp(-0.3454), then sum collagen and quadratic GAG modulus terms.",
+        "solution": "f_GAG = 0.7079; E_col = 46.66 kPa, E_GAG = 80*(0.7079)^2 = 40.09 kPa, E_dECM = 86.75 kPa.",
+        "lesson_ids": [
+          "regenerative-medicine-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-7:peclet-decm",
+      "type": "single_choice",
+      "prompt": "In vascular-perfused whole-organ decellularization, a dimensionless Péclet number Pe = v_perf L_path / D_eff >> 1 indicates that:",
+      "options": [
+        "Axial convective transport through the vascular tree far outpaces passive molecular diffusion along the vessel path.",
+        "Detergent washout is strictly diffusion-limited across the whole organ outer thickness.",
+        "Residual DNA clearance rate equals zero.",
+        "Donnan osmotic swelling pressure vanishes."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the definition of Péclet number (convection / diffusion).",
+        "solution": "Pe >> 1 signifies convection-dominated axial delivery, leaving only short radial Krogh diffusion into the parenchyma.",
+        "lesson_ids": [
+          "regenerative-medicine-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-7:decm-limits",
+      "type": "multiple_select",
+      "prompt": "Select every valid limitation or physical consequence in dECM matrix modeling.",
+      "options": [
+        "Loss of negatively charged sGAGs reduces Donnan osmotic swelling pressure and compressive stiffness nonlinearly.",
+        "Doubling slab thickness quadruples diffusive detergent washout time.",
+        "Driving residual DNA below a numeric threshold guarantees zero retained non-nuclear matrix epitopes.",
+        "Increasing selectivity ratio k_DNA / k_GAG widens the feasible exposure window."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "regenerative-medicine-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check sGAG osmotic mechanics, L^2 diffusion scaling, selectivity bound, and epitope distinction.",
+        "solution": "sGAG loss drops Donnan pressure, diffusion scales as L^2, higher k_DNA/k_GAG widens the window; low DNA alone does not guarantee zero non-nuclear epitopes.",
+        "lesson_ids": [
+          "regenerative-medicine-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-7:selectivity-bound-calc",
+      "type": "single_choice",
+      "prompt": "If a synthetic dECM process requires f_DNA <= 0.010 (ln(100) = 4.605) while preserving f_GAG >= 0.50 (ln(2) = 0.693), the minimum required selectivity ratio k_DNA / k_GAG is:",
+      "options": [
+        "6.64",
+        "2.00",
+        "0.15",
+        "50.0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Divide ln(1 / f_DNA,max) by ln(1 / f_GAG,min).",
+        "solution": "4.605 / 0.6931 = 6.644.",
+        "lesson_ids": [
+          "regenerative-medicine-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-8:power-law-shear-rate",
+      "type": "numeric",
+      "prompt": "A shear-thinning synthetic bioink with power-law index n = 0.40 flows at Q = 5.00 mm³/s through a cylindrical nozzle of radius R = 0.250 mm. Using the Rabinowitsch correction (3n + 1)/(4n), calculate the true wall shear rate gamma_dot_w in s⁻¹. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 560.2253996834717,
+        "unit": "",
+        "tolerance": 2.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate gamma_dot_w = ((3n + 1)/(4n)) * (4 Q / (pi R^3)); mm³/s / mm³ cancels to s⁻¹.",
+        "solution": "Newtonian wall shear rate = 20.0 / (pi * 0.015625) = 407.44 s⁻¹; Rabinowitsch factor = 2.20 / 1.60 = 1.375; gamma_dot_w = 560.2 s⁻¹.",
+        "lesson_ids": [
+          "regenerative-medicine-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "A shear-thinning synthetic bioink with power-law index n = 0.50 flows at Q = 6.00 mm³/s through a nozzle of radius R = 0.250 mm. Calculate the true wall shear rate gamma_dot_w in s⁻¹. Enter the bare number.",
+            "solution_spec": {
+              "answer": 611.154981472878,
+              "unit": "",
+              "tolerance": 2.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply Newtonian wall shear rate 4 Q / (pi R^3) by (3n + 1) / (4n).",
+              "solution": "Newtonian rate = 488.92 s⁻¹; Rabinowitsch factor (n=0.50) = 1.250; gamma_dot_w = 611.2 s⁻¹.",
+              "lesson_ids": [
+                "regenerative-medicine-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-8:nozzle-pressure-drop",
+      "type": "numeric",
+      "prompt": "A synthetic bioink develops wall shear stress tau_w = 420.0 Pa inside a cylindrical nozzle of radius R = 0.200 mm and length L_n = 12.0 mm. Calculate the required driving pressure drop Delta_P = 2 L_n tau_w / R in kilopascals (kPa). Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 50.4,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 2 * L_n * tau_w / R in Pa (L_n/R is dimensionless!), then divide by 1000 for kPa.",
+        "solution": "Delta_P = 2 * 12.0 * 420.0 / 0.200 = 50400 Pa = 50.40 kPa.",
+        "lesson_ids": [
+          "regenerative-medicine-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-8:printability-viability-table",
+      "type": "data_interpretation",
+      "prompt": "Synthetic cell-laden bioink SynthInk-8A (K = 10.0 Pa·s^n, n = 0.50) is extruded at wall shear rate gamma_dot_w = 625.0 s⁻¹ through a nozzle with residence time t_res = 0.400 s, membrane damage threshold tau_crit = 150.0 Pa, shear-damage rate k_s = 0.0025 Pa⁻¹s⁻¹, and photo-crosslink survival V_photo = 0.900. Evaluate extrusion stress and cell viability. Enter bare numbers where requested.",
+      "points": 4,
+      "objective_ids": [
+        "regenerative-medicine-8-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "tau_w",
+          "type": "numeric",
+          "prompt": "Wall shear stress tau_w = K * (gamma_dot_w)^n in Pa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "v_shear",
+          "type": "numeric",
+          "prompt": "Shear survival fraction V_shear = exp(-k_s * (tau_w - tau_crit) * t_res) (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "v_total",
+          "type": "numeric",
+          "prompt": "Combined survival fraction V_total = V_shear * V_photo (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "slumping_criterion",
+          "type": "single_choice",
+          "prompt": "Which rheological property primarily resists post-deposition gravitational or capillary slumping of printed hydrogel strands?",
+          "options": [
+            "A finite yield stress tau_y above capillary/gravity slumping stress, paired with shear-thinning recovery at low shear.",
+            "Zero viscosity at zero shear rate.",
+            "Maximizing wall shear rate inside the nozzle above 50000 s^-1."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tau_w",
+            "type": "numeric",
+            "answer": 250.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "v_shear",
+            "type": "numeric",
+            "answer": 0.9048374180359595,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "v_total",
+            "type": "numeric",
+            "answer": 0.8143536762323635,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "slumping_criterion",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute tau_w = 10 * sqrt(625) = 250 Pa first, then V_shear = exp(-0.0025 * 100 * 0.400), then V_total.",
+        "solution": "tau_w = 250.0 Pa; V_shear = exp(-0.100) = 0.9048; V_total = 0.9048 * 0.900 = 0.8144.",
+        "lesson_ids": [
+          "regenerative-medicine-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-8:rabinowitsch-direction",
+      "type": "single_choice",
+      "prompt": "Compared to a Newtonian fluid at the same volumetric flow rate Q in a cylindrical nozzle, a strongly shear-thinning bioink (n < 1) has:",
+      "options": [
+        "A blunted (plug-like) core velocity profile and a higher wall shear rate by factor (3n + 1)/(4n).",
+        "A sharper parabolic profile and lower wall shear rate than Newtonian.",
+        "Zero shear stress at the nozzle wall.",
+        "A pressure drop that scales exponentially with nozzle length L_n."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check (3n + 1)/(4n) for 0 < n < 1.",
+        "solution": "Because viscosity drops near the high-shear wall, the velocity profile flattens in the core and steepens at the wall, raising wall shear rate by (3n+1)/(4n) > 1.",
+        "lesson_ids": [
+          "regenerative-medicine-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-8:biofabrication-tradeoffs",
+      "type": "multiple_select",
+      "prompt": "Select every accurate physical trade-off in hydrogel biofabrication modeling.",
+      "options": [
+        "Decreasing nozzle radius R at fixed flow rate Q steeply elevates wall shear rate (R^-3) while shortening residence time (R^2).",
+        "Increasing photoinitiator radical exposure reduces V_photo = exp(-k_p I_0 t_exp) even if print fidelity improves.",
+        "A spreading ratio S_spread = w_printed / (2 R) much greater than 1 signals filament collapse or over-extrusion.",
+        "Shear-thinning inks (n < 1) have higher apparent viscosity inside the nozzle than at rest on the build plate."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "regenerative-medicine-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify R scaling of shear rate vs. residence time, radical decay, spreading ratio, and shear-thinning viscosity.",
+        "solution": "Smaller R spikes shear rate and cuts residence time, high radical dose drops V_photo, and S_spread >> 1 marks poor fidelity; shear-thinning inks have LOWER viscosity inside the nozzle.",
+        "lesson_ids": [
+          "regenerative-medicine-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-8:herschel-bulkley-meaning",
+      "type": "single_choice",
+      "prompt": "In the Herschel-Bulkley constitutive equation tau = tau_y + K * (gamma_dot)^n, what does tau_y represent physically?",
+      "options": [
+        "The yield stress below which the bioink behaves like an elastic solid and resists post-printing sag.",
+        "The critical UV intensity for photo-crosslinking.",
+        "The wall slip velocity at the nozzle exit.",
+        "The oxygen consumption rate of encapsulated cells."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall yield-stress fluids (Bingham / Herschel-Bulkley).",
+        "solution": "tau_y is the minimum shear stress required to initiate flow; below tau_y, printed filaments resist capillary/gravity slumping.",
+        "lesson_ids": [
+          "regenerative-medicine-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-9:higuchi-release",
+      "type": "numeric",
+      "prompt": "A synthetic non-eroding planar hydrogel depot follows Fickian Higuchi release M_t / M_inf = k_H * sqrt(t) with k_H = 0.120 h⁻¹/². Calculate the cumulative fractional release at t = 9.00 h. Enter the dimensionless fraction only.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.36,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate k_H * sqrt(t) directly.",
+        "solution": "M_t / M_inf = 0.120 * 3.00 = 0.360 (valid inside M_t / M_inf <= 0.60).",
+        "lesson_ids": [
+          "regenerative-medicine-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "A synthetic non-eroding depot follows Higuchi kinetics with k_H = 0.080 h⁻¹/². Calculate the cumulative fractional release at t = 16.0 h. Enter the dimensionless fraction only.",
+            "solution_spec": {
+              "answer": 0.32,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply k_H by the square root of elapsed time.",
+              "solution": "M_t / M_inf = 0.080 * 4.00 = 0.320.",
+              "lesson_ids": [
+                "regenerative-medicine-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-9:steady-receptor-occupancy",
+      "type": "numeric",
+      "prompt": "A zero-order morphogen depot delivers R_0 = 9.00 pmol/h into a synthetic compartment of volume V_int = 3.00 mL with clearance rate k_clr = 0.200 h⁻¹. Target cells express receptors with K_d = 10.0 nM (10.0 pmol/mL). Calculate the equilibrium receptor occupancy theta = C_ss / (C_ss + K_d). Enter the dimensionless fraction only.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.6,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First compute C_ss = R_0 / (k_clr * V_int), then evaluate C_ss / (C_ss + K_d).",
+        "solution": "C_ss = 9.00 / 0.600 = 15.0 nM; theta = 15.0 / (15.0 + 10.0) = 0.600.",
+        "lesson_ids": [
+          "regenerative-medicine-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-9:depot-comparison-table",
+      "type": "data_interpretation",
+      "prompt": "Compare a zero-order surface-eroding depot (R_0 = 8.00 pmol/h) in volume V_int = 2.00 mL (clearance k_clr = 0.250 h⁻¹, receptor K_d = 8.00 nM) against a Higuchi depot with k_H = 0.100 h⁻¹/². Enter bare numbers where requested.",
+      "points": 4,
+      "objective_ids": [
+        "regenerative-medicine-9-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "c_ss",
+          "type": "numeric",
+          "prompt": "Steady-state morphogen concentration C_ss from the zero-order depot in nM (pmol/mL).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tau_ss",
+          "type": "numeric",
+          "prompt": "Compartment approach timescale tau_ss = 1 / k_clr in hours (h).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "higuchi_rate",
+          "type": "numeric",
+          "prompt": "Fractional release rate d(M_t/M_inf)/dt = k_H / (2 sqrt(t)) of the Higuchi depot at t = 4.00 h in h⁻¹.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "occupancy_scaling",
+          "type": "single_choice",
+          "prompt": "To raise equilibrium Langmuir receptor occupancy from 0.50 (C_ss = K_d) to 0.90, by what factor must the steady zero-order release rate R_0 increase?",
+          "options": [
+            "9-fold (from C_ss = K_d to C_ss = 9 K_d).",
+            "1.8-fold (linear proportion to 0.90 / 0.50).",
+            "2-fold regardless of K_d."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "c_ss",
+            "type": "numeric",
+            "answer": 16.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tau_ss",
+            "type": "numeric",
+            "answer": 4.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "higuchi_rate",
+            "type": "numeric",
+            "answer": 0.025,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "occupancy_scaling",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute C_ss = R_0 / (k_clr V_int), tau_ss = 1 / k_clr, and Higuchi derivative k_H / (2 sqrt(t)).",
+        "solution": "C_ss = 8.00 / 0.500 = 16.0 nM; tau_ss = 4.00 h; Higuchi rate at 4 h = 0.100 / 4 = 0.0250 h⁻¹; theta=0.90 requires C_ss = 9 K_d.",
+        "lesson_ids": [
+          "regenerative-medicine-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-9:korsmeyer-peppas-n",
+      "type": "single_choice",
+      "prompt": "In a planar polymer slab releasing morphogen under the Korsmeyer-Peppas law M_t / M_inf = k t^n_KP (for M_t/M_inf <= 0.60), an exponent n_KP = 1.00 corresponds to:",
+      "options": [
+        "Case-II / surface-erosion zero-order release with constant delivery rate until exhaustion",
+        "Pure Fickian matrix diffusion with t^(-1/2) burst decay",
+        "Instantaneous bolus dumping at t = 0",
+        "First-order exponential washout"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check derivative of k t^1.00 with respect to time.",
+        "solution": "For a planar slab, n_KP = 0.50 is Fickian diffusion while n_KP = 1.00 yields constant d(M_t/M_inf)/dt = k (zero-order release).",
+        "lesson_ids": [
+          "regenerative-medicine-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-9:depot-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every valid limitation of the Higuchi and single-compartment receptor-occupancy models.",
+      "options": [
+        "Higuchi t^(1/2) scaling breaks down above roughly 60% cumulative release as boundary depletion reaches the matrix center.",
+        "Single-compartment C_ss ignores spatial morphogen decay when Damköhler number Da = k_clr L^2 / D_eff >> 1.",
+        "At high receptor densities, target-mediated cellular uptake can deplete free ligand beyond linear clearance k_clr.",
+        "Higuchi kinetics predict a constant release rate that never decays with time."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "regenerative-medicine-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the 60% Higuchi validity bound, spatial Da limit, and receptor-mediated depletion.",
+        "solution": "Higuchi holds only for early release (<=60%) and decays as t^(-1/2), not at a constant rate; high Da and target-mediated disposition violate well-mixed C_ss.",
+        "lesson_ids": [
+          "regenerative-medicine-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-9:damkohler-morphogen",
+      "type": "single_choice",
+      "prompt": "If morphogen clearance rate is k_clr = 0.0020 s⁻¹, tissue length scale is L = 300 μm, and diffusivity is D_eff = 45.0 μm²/s, the cellular Damköhler number Da = k_clr L^2 / D_eff equals:",
+      "options": [
+        "4.00 (reaction-dominated spatial gradient)",
+        "0.25 (well-mixed diffusive regime)",
+        "1.00 (exact balance)",
+        "12.0 (convective limit)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate 0.0020 * (300^2) / 45.0.",
+        "solution": "Da = 0.0020 * 90000 / 45.0 = 180 / 45.0 = 4.00.",
+        "lesson_ids": [
+          "regenerative-medicine-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-10:hepatic-well-stirred",
+      "type": "numeric",
+      "prompt": "A synthetic perfused hepatic organ module receives flow Q_H = 15.0 mL/min with unbound fraction f_u = 0.40 and intrinsic cellular clearance CL_int = 50.0 mL/min (so f_u * CL_int = 20.0 mL/min). Under the well-stirred model, calculate module clearance CL_H,WS in mL/min. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 8.571428571428571,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate CL_H,WS = (Q_H * f_u * CL_int) / (Q_H + f_u * CL_int).",
+        "solution": "CL_H,WS = (15.0 * 20.0) / (15.0 + 20.0) = 300.0 / 35.0 = 8.571 mL/min.",
+        "lesson_ids": [
+          "regenerative-medicine-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "A synthetic hepatic module receives Q_H = 10.0 mL/min with f_u * CL_int = 30.0 mL/min. Under the well-stirred model, calculate module clearance CL_H,WS in mL/min. Enter the bare number.",
+            "solution_spec": {
+              "answer": 7.5,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute (Q_H * f_u CL_int) / (Q_H + f_u CL_int).",
+              "solution": "CL_H,WS = 300.0 / 40.0 = 7.500 mL/min.",
+              "lesson_ids": [
+                "regenerative-medicine-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-10:renal-starling-gfr",
+      "type": "numeric",
+      "prompt": "A synthetic glomerular filtration module has ultrafiltration coefficient K_f = 0.300 mL/(min·mmHg), capillary hydrostatic pressure P_GC = 50.0 mmHg, Bowman's pressure P_BS = 10.0 mmHg, capillary oncotic pressure pi_GC = 25.0 mmHg, and pi_BS = 0.0 mmHg. Calculate the module filtration rate GFR_mod in mL/min. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4.5,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute net Starling filtration pressure Delta_P_net = (P_GC - P_BS) - (pi_GC - pi_BS), then multiply by K_f.",
+        "solution": "Delta_P_net = 40.0 - 25.0 = 15.0 mmHg; GFR_mod = 0.300 * 15.0 = 4.50 mL/min.",
+        "lesson_ids": [
+          "regenerative-medicine-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-10:organ-module-comparison",
+      "type": "data_interpretation",
+      "prompt": "Evaluate both hepatic parallel-tube clearance (Q_H = 10.0 mL/min, f_u * CL_int = 10.0 mL/min) and a renal tubular balance (GFR_mod = 4.00 mL/min, perfusate solute P_X = 6.00 μmol/mL, tubular transport maximum T_max = 18.0 μmol/min). Enter bare numbers where requested.",
+      "points": 4,
+      "objective_ids": [
+        "regenerative-medicine-10-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "cl_pt",
+          "type": "numeric",
+          "prompt": "Parallel-tube hepatic clearance CL_H,PT = Q_H * (1 - exp(-f_u CL_int / Q_H)) in mL/min.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "filtered_load",
+          "type": "numeric",
+          "prompt": "Renal filtered load F_X = GFR_mod * P_X in μmol/min.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fe_x",
+          "type": "numeric",
+          "prompt": "Renal fractional excretion FE_X = (F_X - T_max) / F_X (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "flow_limit",
+          "type": "single_choice",
+          "prompt": "In the high-extraction hepatic regime (f_u * CL_int >> Q_H), what raises hepatic module clearance most effectively?",
+          "options": [
+            "Increasing perfusate flow rate Q_H because clearance is flow-limited (CL_H ~ Q_H).",
+            "Doubling hepatocyte seeding density alone at fixed Q_H.",
+            "Switching from parallel-tube to well-stirred mixing without changing Q_H."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cl_pt",
+            "type": "numeric",
+            "answer": 6.321205588285577,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "filtered_load",
+            "type": "numeric",
+            "answer": 24.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fe_x",
+            "type": "numeric",
+            "answer": 0.25,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "flow_limit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate 10*(1 - e^-1), F_X = 4*6, and FE_X = (24 - 18)/24.",
+        "solution": "CL_H,PT = 6.321 mL/min; F_X = 24.0 μmol/min; E_X = 6.0 μmol/min so FE_X = 0.250; at high N_E clearance is flow-limited.",
+        "lesson_ids": [
+          "regenerative-medicine-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-10:ws-vs-pt-inequality",
+      "type": "single_choice",
+      "prompt": "At the same positive perfusate flow Q_H and intermediate extraction number N_E = f_u CL_int / Q_H = 1.0, how does parallel-tube clearance CL_H,PT compare with well-stirred clearance CL_H,WS?",
+      "options": [
+        "CL_H,PT > CL_H,WS because upstream hepatocytes along a plug-flow channel encounter higher substrate concentration C_in than C_out.",
+        "CL_H,WS > CL_H,PT because mixing accelerates enzyme turnover.",
+        "Both models always give identical values for every N_E.",
+        "CL_H,PT exceeds Q_H whenever N_E >= 1."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare 1 - exp(-1) = 0.632 against 1 / (1 + 1) = 0.500.",
+        "solution": "Parallel-tube plug flow exposes upstream cells to higher substrate concentration, yielding higher extraction (0.632 vs. 0.500) at N_E = 1.",
+        "lesson_ids": [
+          "regenerative-medicine-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-10:renal-hepatic-principles",
+      "type": "multiple_select",
+      "prompt": "Select every accurate mass-balance principle for synthetic hepatic and renal organ modules.",
+      "options": [
+        "In the capacity-limited hepatic regime (f_u CL_int << Q_H), well-stirred and parallel-tube clearances both approach f_u CL_int.",
+        "When filtered load F_X falls below tubular reabsorption threshold T_max, ideal fractional excretion FE_X drops toward zero.",
+        "If Bowman's space hydrostatic pressure P_BS rises enough that (P_GC - P_BS) <= (pi_GC - pi_BS), net ultrafiltration stops.",
+        "Adding extra hepatocytes to a flow-limited hepatic module (N_E = 20) doubles total module clearance."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "regenerative-medicine-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check capacity-limited limit, T_max saturation threshold, Starling stop condition, and flow-limited ceiling.",
+        "solution": "Low N_E scales with CL_int, F_X < T_max yields zero ideal excretion, high P_BS cancels Starling pressure; adding cells in a flow-limited module cannot double clearance past Q_H.",
+        "lesson_ids": [
+          "regenerative-medicine-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-10:fractional-reabsorption",
+      "type": "single_choice",
+      "prompt": "If a synthetic renal module filters 20.0 μmol/min of solute Y and excretes 5.00 μmol/min into the filtrate outlet, the fractional reabsorption FR_Y equals:",
+      "options": [
+        "0.750 (75.0%)",
+        "0.250 (25.0%)",
+        "0.800 (80.0%)",
+        "1.250 (125%)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Reabsorbed flux T_reab = F_Y - E_Y; FR_Y = T_reab / F_Y.",
+        "solution": "T_reab = 20.0 - 5.00 = 15.0 μmol/min, so FR_Y = 15.0 / 20.0 = 0.750.",
+        "lesson_ids": [
+          "regenerative-medicine-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-11:cable-velocity-scaling",
+      "type": "numeric",
+      "prompt": "A mature synthetic cardiac fiber has conduction velocity v_c,0 = 45.0 cm/s. An immature stem-cell-derived cardiac construct has identical membrane capacitance C_m and fiber diameter d, but 9.00-fold higher effective axial resistivity R_i due to sparse Connexin-43 gap junctions. Calculate its conduction velocity v_c in cm/s. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 15.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use v_c proportional to sqrt(d / (R_i C_m)).",
+        "solution": "v_c = 45.0 / sqrt(9.00) = 45.0 / 3.00 = 15.0 cm/s.",
+        "lesson_ids": [
+          "regenerative-medicine-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "A mature synthetic cardiac fiber has v_c,0 = 48.0 cm/s. An immature construct has identical C_m and d, but 16.0-fold higher axial resistivity R_i. Calculate its conduction velocity v_c in cm/s. Enter the bare number.",
+            "solution_spec": {
+              "answer": 12.0,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Velocity scales inversely with the square root of R_i.",
+              "solution": "v_c = 48.0 / sqrt(16.0) = 12.0 cm/s.",
+              "lesson_ids": [
+                "regenerative-medicine-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-11:axon-space-constant",
+      "type": "numeric",
+      "prompt": "A synthetic unmyelinated neural tract axon has radius a = 4.50 μm (0.000450 cm), specific membrane resistance R_m = 2000 Ω·cm², and axoplasmic resistivity R_a = 100 Ω·cm. Calculate the electrotonic space constant lambda_m in micrometers (μm). Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 670.820393249937,
+        "unit": "",
+        "tolerance": 5.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate lambda_m = sqrt(a * R_m / (2 * R_a)) in cm, then multiply by 10000 to convert cm to μm.",
+        "solution": "lambda_m = sqrt(0.900 / 200.0) = sqrt(0.00450) = 0.06708 cm = 670.8 μm.",
+        "lesson_ids": [
+          "regenerative-medicine-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-11:cardiac-clamping-table",
+      "type": "data_interpretation",
+      "prompt": "Compare a synthetic cardiac construct (myocyte area fraction phi_m = 0.75, E_myo = 16.0 kPa, active stress sigma_act = 20.0 kPa, alignment S_align = 0.80) on a stiff unremodeled scaffold (phi_s = 0.25, E_scaf = 352.0 kPa) vs. a soft matched matrix (E_scaf = 16.0 kPa). Enter bare numbers where requested.",
+      "points": 4,
+      "objective_ids": [
+        "regenerative-medicine-11-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "eps_stiff",
+          "type": "numeric",
+          "prompt": "Linear elastic shortening strain on the stiff scaffold (352 kPa) (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "eps_soft",
+          "type": "numeric",
+          "prompt": "Linear elastic shortening strain on the soft scaffold (16 kPa) (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "reentry_cm",
+          "type": "numeric",
+          "prompt": "If conduction velocity is 25.0 cm/s and effective refractory period ERP = 0.200 s, compute re-entry wavelength lambda_reentry in cm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "myelin_scaling",
+          "type": "single_choice",
+          "prompt": "How does compact myelination change axon conduction velocity scaling relative to fiber diameter?",
+          "options": [
+            "It shifts scaling from v ~ sqrt(a) in unmyelinated axons to roughly linear v ~ D_fiber with optimal g-ratio.",
+            "It slows conduction inversely with fiber diameter (v ~ 1/D_fiber).",
+            "It eliminates membrane resistance R_m so space constant drops to zero."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "eps_stiff",
+            "type": "numeric",
+            "answer": 0.12,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "eps_soft",
+            "type": "numeric",
+            "answer": 0.75,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "reentry_cm",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "myelin_scaling",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use eps = (phi_m * sigma_act * S_align) / (phi_m * E_myo + phi_s * E_scaf) and lambda_reentry = v_c * ERP.",
+        "solution": "Numerator = 12.0 kPa; stiff denominator = 12.0 + 88.0 = 100.0 kPa (eps=0.120); soft denominator = 16.0 kPa (eps=0.750); lambda_reentry = 5.00 cm.",
+        "lesson_ids": [
+          "regenerative-medicine-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-11:reentry-risk-condition",
+      "type": "single_choice",
+      "prompt": "In a 2D or loop-shaped cardiac construct, slowing conduction velocity v_c while keeping refractory period ERP fixed increases arrhythmia vulnerability because:",
+      "options": [
+        "Re-entry wavelength lambda_reentry = v_c * ERP shrinks, allowing self-sustaining excitation loops to fit inside smaller physical constructs.",
+        "Action potential duration doubles automatically when Connexin-43 increases.",
+        "Shortening strain increases when gap-junction resistance rises.",
+        "Membrane capacitance C_m becomes negative."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare construct path length against lambda_reentry = v_c * ERP.",
+        "solution": "Slow conduction shortens lambda_reentry, enabling re-entrant excitation waves to circulate within smaller tissue loops.",
+        "lesson_ids": [
+          "regenerative-medicine-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-11:excitable-construct-facts",
+      "type": "multiple_select",
+      "prompt": "Select every accurate physical relation for excitable cardiac and neural constructs.",
+      "options": [
+        "An excessively rigid scaffold clamps cardiac shortening strain even when sarcomeres generate normal active stress.",
+        "Adding N_L compact myelin wraps increases effective internodal membrane resistance ~N_L R_m and cuts capacitance ~C_m / N_L, leaving local time constant R_m C_m invariant while expanding lambda_m.",
+        "Increasing sarcomere alignment order parameter S_align from 0.25 to 0.75 triples active shortening force along the construct axis.",
+        "Halving fiber diameter d increases cardiac cable conduction velocity by a factor of 2."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "regenerative-medicine-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check stiffness clamping, myelin R*C invariance, alignment scaling, and d^(1/2) cable velocity.",
+        "solution": "Rigid scaffolds clamp strain, myelin preserves tau_m while boosting lambda_m, and S_align scales axial force linearly; halving d reduces v_c by sqrt(2).",
+        "lesson_ids": [
+          "regenerative-medicine-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-11:myelin-space-constant-factor",
+      "type": "single_choice",
+      "prompt": "If compact myelination raises effective internodal membrane resistance by 16-fold without changing axoplasmic resistivity R_a or axon radius a, the passive electrotonic space constant lambda_m = sqrt(a R_m / (2 R_a)) increases by:",
+      "options": [
+        "4-fold",
+        "16-fold",
+        "2-fold",
+        "8-fold"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "lambda_m scales as sqrt(R_m).",
+        "solution": "sqrt(16) = 4-fold increase in electrotonic space constant.",
+        "lesson_ids": [
+          "regenerative-medicine-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-12:rc03-hypoxia-number",
+      "type": "numeric",
+      "prompt": "Using labs/regen-construct-traces.csv for record RC03 (D_O2 = 1800 μm²/s, C_0 = 0.18 mol/m³, C_crit = 0.02 mol/m³, Q = 0.024 mol/(m³·s), L = 250 μm), calculate its dimensionless hypoxia number Gamma_slab = (L / L_max)^2. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.6041666666666665,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute L_max = sqrt(2 D_O2 (C_0 - C_crit) / Q) first, then evaluate (L / L_max)^2.",
+        "solution": "L_max = sqrt(2*1800*0.16 / 0.024) = sqrt(24000) = 154.92 μm; Gamma_slab = 250^2 / 24000 = 2.604.",
+        "lesson_ids": [
+          "regenerative-medicine-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "Using labs/regen-construct-traces.csv for record RC06 (D_O2 = 2200 μm²/s, C_0 = 0.22 mol/m³, C_crit = 0.02 mol/m³, Q = 0.016 mol/(m³·s), L = 175 μm), calculate its dimensionless hypoxia number Gamma_slab = (L / L_max)^2. Enter the bare number.",
+            "solution_spec": {
+              "answer": 0.5568181818181817,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute L_max^2 = 2 * D_O2 * (C_0 - C_crit) / Q, then divide L^2 by L_max^2.",
+              "solution": "L_max^2 = 2*2200*0.20 / 0.016 = 55000 μm²; Gamma_slab = 30625 / 55000 = 0.5568.",
+              "lesson_ids": [
+                "regenerative-medicine-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-12:rc02-net-modulus",
+      "type": "numeric",
+      "prompt": "Using labs/regen-construct-traces.csv for record RC02 (E_scaf,0 = 80.0 kPa, k_deg = 0.050 d⁻¹, t = 28.0 d, E_neo,max = 60.0 kPa, k_neo = 0.040 d⁻¹), calculate the net composite modulus E_net(28 d) in kPa. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 60.150969437946145,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum E_scaf,0 * exp(-k_deg * t) and E_neo,max * (1 - exp(-k_neo * t)).",
+        "solution": "E_scaf = 80.0 * exp(-1.40) = 19.728 kPa; E_neo = 60.0 * (1 - exp(-1.12)) = 40.427 kPa; E_net = 60.15 kPa.",
+        "lesson_ids": [
+          "regenerative-medicine-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-12:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile records RC04 and RC05 in labs/regen-construct-traces.csv. Enter bare numbers where requested.",
+      "points": 4,
+      "objective_ids": [
+        "regenerative-medicine-12-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "rc04_enet",
+          "type": "numeric",
+          "prompt": "Net composite modulus E_net(14 d) for RC04 in kPa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rc05_lmax",
+          "type": "numeric",
+          "prompt": "Planar oxygen penetration ceiling L_max for RC05 in μm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rc05_enet",
+          "type": "numeric",
+          "prompt": "Net composite modulus E_net(21 d) for RC05 in kPa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rc05_diag",
+          "type": "single_choice",
+          "prompt": "How should blank VEGF cells in RC05 (`vegf-channel-unrecorded`) and the pair (RC01, RC02) be handled in a construct summary?",
+          "options": [
+            "Keep RC05 VEGF metrics unrecorded (do not substitute zero) and note that RC01/RC02 are correlated longitudinal rows of one chemistry, not independent replicates.",
+            "Impute zero for RC05 VEGF diffusivity so lambda_VEGF = 0 and average all 6 rows as independent replicates.",
+            "Delete RC05 from oxygen and modulus audits because VEGF is missing."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rc04_enet",
+            "type": "numeric",
+            "answer": 21.55411320357073,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rc05_lmax",
+            "type": "numeric",
+            "answer": 238.74672772626644,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rc05_enet",
+            "type": "numeric",
+            "answer": 57.69129371885363,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rc05_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute RC04 E_net(14 d) = 75 exp(-1.96) + 45(1 - exp(-0.28)), RC05 L_max, and RC05 E_net(21 d).",
+        "solution": "RC04 E_net = 10.565 + 10.989 = 21.55 kPa; RC05 L_max = 238.75 μm; RC05 E_net = 25.90 + 31.79 = 57.69 kPa; blank VEGF must stay unrecorded.",
+        "lesson_ids": [
+          "regenerative-medicine-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-12:correlated-cohort-check",
+      "type": "single_choice",
+      "prompt": "In labs/regen-construct-traces.csv, why is it statistically invalid to treat the six records RC01 through RC06 as n = 6 independent formulation replicates?",
+      "options": [
+        "RC01 (day 7) and RC02 (day 28) share cohort_group = chemistry-alpha-trajectory, representing correlated longitudinal measurements of one synthetic scaffold formulation.",
+        "Because oxygen diffusivity is measured in μm²/s rather than m²/s.",
+        "Because all six rows use the same data_status = synthetic-original label.",
+        "Because RC03 has Gamma_slab > 1."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect the `cohort_group` column in regen-construct-traces.csv.",
+        "solution": "RC01 and RC02 track the same scaffold chemistry at days 7 and 28; pooling repeated time-points as independent replicates inflates effective sample size.",
+        "lesson_ids": [
+          "regenerative-medicine-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-12:lab-failure-modes",
+      "type": "multiple_select",
+      "prompt": "Select every accurate physical diagnosis supported by labs/regen-construct-traces.csv.",
+      "options": [
+        "RC03 exhibits central hypoxia because its 250 μm half-thickness exceeds L_max = 154.9 μm.",
+        "RC04 suffers a transient modulus collapse to ~21.6 kPa at day 14 due to fast scaffold decay (k_deg = 0.14 d⁻¹) outpacing slow neotissue growth (k_neo = 0.02 d⁻¹).",
+        "RC06 maintains both full oxygenation (L = 175 μm < L_max = 234.5 μm) and a 200.0 μm VEGF decay length.",
+        "RC05 has a proven VEGF decay length of 0 μm because its VEGF columns are blank."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "regenerative-medicine-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Compare each record's values against L_max, modulus retention, and unrecorded VEGF status.",
+        "solution": "RC03 fails oxygenation, RC04 shows a severe modulus trough, and RC06 satisfies all recorded channels; RC05 VEGF is unrecorded, not zero.",
+        "lesson_ids": [
+          "regenerative-medicine-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-12:rc06-vegf-check",
+      "type": "single_choice",
+      "prompt": "For record RC06 in labs/regen-construct-traces.csv (D_VEGF = 72.0 μm²/s, k_VEGF = 0.0018 s⁻¹), the VEGF reaction-diffusion decay length lambda_VEGF equals:",
+      "options": [
+        "200.0 μm",
+        "141.4 μm",
+        "250.0 μm",
+        "40.0 μm"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate sqrt(72.0 / 0.0018).",
+        "solution": "sqrt(72.0 / 0.0018) = sqrt(40000) = 200.0 μm.",
+        "lesson_ids": [
+          "regenerative-medicine-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-13:organoid-rcrit",
+      "type": "numeric",
+      "prompt": "A synthetic spherical organoid has D_O2 = 1600 μm²/s, surface oxygen C_0 = 0.20 mol/m³, critical threshold C_crit = 0.02 mol/m³, and consumption Q = 0.012 mol/(m³·s). Calculate its solid-sphere critical radius R_crit before core necrosis begins in micrometers (μm). Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 379.47331922020555,
+        "unit": "",
+        "tolerance": 2.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use R_crit = sqrt(6 * D_O2 * (C_0 - C_crit) / Q).",
+        "solution": "R_crit = sqrt(6 * 1600 * 0.18 / 0.012) = sqrt(144000) = 379.5 μm.",
+        "lesson_ids": [
+          "regenerative-medicine-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "A synthetic spherical organoid has D_O2 = 1800 μm²/s, C_0 = 0.22 mol/m³, C_crit = 0.02 mol/m³, and Q = 0.024 mol/(m³·s). Calculate its solid-sphere critical radius R_crit in micrometers (μm). Enter the bare number.",
+            "solution_spec": {
+              "answer": 300.0,
+              "unit": "",
+              "tolerance": 2.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate sqrt(6 * D_O2 * (C_0 - C_crit) / Q).",
+              "solution": "R_crit = sqrt(6 * 1800 * 0.20 / 0.024) = sqrt(90000) = 300.0 μm.",
+              "lesson_ids": [
+                "regenerative-medicine-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-13:viable-volume-fraction",
+      "type": "numeric",
+      "prompt": "An oversized synthetic organoid has normalized necrotic-core radius ratio xi = R_nec / R = 0.600. Calculate the viable outer shell volume fraction f_viable = 1 - xi^3. Enter the dimensionless fraction only.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.784,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Subtract the core volume fraction xi^3 from 1.",
+        "solution": "f_viable = 1 - 0.600^3 = 1 - 0.216 = 0.784 (78.4%).",
+        "lesson_ids": [
+          "regenerative-medicine-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-13:organoid-rim-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic organoid with R_crit = 300.0 μm grows to outer radius R = 424.26 μm, so (R_crit / R)^2 = 0.500 and the cubic core equation 1 + 2 xi^3 - 3 xi^2 = 0.500 has root xi = R_nec / R = 0.500. Evaluate core geometry and Turing window bounds. Enter bare numbers where requested.",
+      "points": 4,
+      "objective_ids": [
+        "regenerative-medicine-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r_nec",
+          "type": "numeric",
+          "prompt": "Necrotic core radius R_nec = xi * R in μm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "h_rim",
+          "type": "numeric",
+          "prompt": "Viable outer rim thickness h_rim = R - R_nec in μm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "f_viable",
+          "type": "numeric",
+          "prompt": "Viable shell volume fraction f_viable = 1 - xi^3 (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rim_paradox",
+          "type": "single_choice",
+          "prompt": "Why is the viable rim thickness h_rim = 212.1 μm strictly thinner than the solid-sphere critical radius R_crit = 300.0 μm?",
+          "options": [
+            "Curved spherical inward diffusion distributes oxygen across a growing outer shell volume while flux vanishes only at R_nec > 0.",
+            "Oxygen diffusivity drops to zero inside viable cells whenever R > R_crit.",
+            "Necrotic cores consume oxygen twice as fast as living cells."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r_nec",
+            "type": "numeric",
+            "answer": 212.132,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "h_rim",
+            "type": "numeric",
+            "answer": 212.132,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "f_viable",
+            "type": "numeric",
+            "answer": 0.875,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rim_paradox",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Multiply R = 424.26 by xi = 0.500 for R_nec, subtract from R for h_rim, and compute 1 - 0.500^3.",
+        "solution": "R_nec = 212.1 μm, h_rim = 212.1 μm (< R_crit = 300 μm), and f_viable = 0.875.",
+        "lesson_ids": [
+          "regenerative-medicine-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-13:turing-viability-window",
+      "type": "single_choice",
+      "prompt": "In an avascular organoid whose self-organizing Turing pattern has characteristic wavelength lambda_pat = 700 μm while oxygen critical radius is R_crit = 280 μm, what physical impossibility arises?",
+      "options": [
+        "Since lambda_pat / 2 = 350 μm > R_crit = 280 μm, no avascular radius can simultaneously fit a half-pattern wavelength and avoid core necrosis without internal perfusion channels.",
+        "The organoid shrinks spontaneously until lambda_pat becomes zero.",
+        "Turing inhibitors abolish oxygen consumption entirely.",
+        "Avascular spheres larger than 280 μm remain completely oxygenated because surface area grows faster than volume."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare lambda_pat / 2 against R_crit.",
+        "solution": "Patterning requires R >= lambda_pat / 2 = 350 μm, whereas survival requires R <= 280 μm, leaving an empty window without engineered perfusion.",
+        "lesson_ids": [
+          "regenerative-medicine-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-13:organoid-scaling-facts",
+      "type": "multiple_select",
+      "prompt": "Select every true statement about 3D organoid growth and necrotic-core scaling.",
+      "options": [
+        "Metabolic oxygen demand in a solid organoid grows as R^3 while outer surface supply area grows only as R^2.",
+        "The necrotic core boundary R_nec satisfies zero oxygen flux (dC/dr = 0) because dead core cells do not consume oxygen.",
+        "Parallel perfused microchannels inside an assembloid must stay spaced at <= 2 L_max between channel walls to prevent inter-channel hypoxia.",
+        "When an organoid doubles in radius from R_crit to 2 R_crit, its viable rim thickness expands to 2 R_crit."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "regenerative-medicine-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check R^3 vs R^2 scaling, zero-flux core boundary, channel spacing, and rim shrinkage at 2 R_crit.",
+        "solution": "Demand scales as R^3 vs area R^2, dC/dr=0 at R_nec, and channels need <= 2 L_max spacing; at 2 R_crit the rim actually shrinks below R_crit.",
+        "lesson_ids": [
+          "regenerative-medicine-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-13:channel-spacing-bound",
+      "type": "single_choice",
+      "prompt": "If planar oxygen penetration ceiling in dense assembloid tissue is L_max = 175 μm, the maximum center-to-center wall-to-wall spacing between parallel perfused microchannels that avoids inter-channel hypoxia is:",
+      "options": [
+        "350 μm (2 * L_max)",
+        "175 μm (1 * L_max)",
+        "606 μm (2 sqrt(3) * L_max)",
+        "87.5 μm (L_max / 2)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Each perfused channel supplies up to L_max into the slab from either side.",
+        "solution": "Two facing channels supply L_max from each side, allowing 2 * 175 = 350 μm wall-to-wall spacing.",
+        "lesson_ids": [
+          "regenerative-medicine-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-project-guide:rehearsal-lmax",
+      "type": "numeric",
+      "prompt": "Using assignments/regen-construct-rehearsal.csv for candidate RC_ALPHA (D_O2 = 2000 μm²/s, C_0 = 0.20 mol/m³, C_crit = 0.02 mol/m³, Q = 0.012 mol/(m³·s)), calculate the oxygen penetration ceiling L_max in μm. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 244.94897427831782,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply L_max = sqrt(2 * D_O2 * (C_0 - C_crit) / Q).",
+        "solution": "L_max = sqrt(2 * 2000 * 0.18 / 0.012) = sqrt(60000) = 244.95 μm.",
+        "lesson_ids": [
+          "regenerative-medicine-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "Using assignments/regen-construct-rehearsal.csv for candidate RC_BETA (D_O2 = 1500 μm²/s, C_0 = 0.16 mol/m³, C_crit = 0.03 mol/m³, Q = 0.025 mol/(m³·s)), calculate L_max in μm. Enter the bare number.",
+            "solution_spec": {
+              "answer": 124.89995996796796,
+              "unit": "",
+              "tolerance": 1.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate sqrt(2 * 1500 * (0.16 - 0.03) / 0.025).",
+              "solution": "L_max = sqrt(390 / 0.025) = sqrt(15600) = 124.90 μm.",
+              "lesson_ids": [
+                "regenerative-medicine-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-project-guide:rehearsal-enet",
+      "type": "numeric",
+      "prompt": "Using assignments/regen-construct-rehearsal.csv for RC_ALPHA (E_scaf,0 = 80.0 kPa, k_deg = 0.040 d⁻¹, t = 28.0 d, E_neo,max = 50.0 kPa, k_neo = 0.060 d⁻¹), calculate the day-28 net composite modulus E_net(28) in kPa. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 66.78368476787266,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate E_scaf,0 exp(-k_deg * 28) + E_neo,max (1 - exp(-k_neo * 28)).",
+        "solution": "E_scaf = 80 exp(-1.12) = 26.10 kPa; E_neo = 50 (1 - exp(-1.68)) = 40.68 kPa; E_net = 66.78 kPa.",
+        "lesson_ids": [
+          "regenerative-medicine-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Complete the remaining metrics for RC_ALPHA and RC_BETA in assignments/regen-construct-rehearsal.csv (with rehearsal thresholds L_max >= 220 μm, E_net >= 45 kPa, lambda_VEGF >= 160 μm, 0.10 <= tau_w <= 1.20 Pa, theta >= 0.55). Enter bare numbers where requested.",
+      "points": 5,
+      "objective_ids": [
+        "regenerative-medicine-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "alpha_tau",
+          "type": "numeric",
+          "prompt": "RC_ALPHA bioreactor wall shear stress tau_w in Pa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "alpha_occ",
+          "type": "numeric",
+          "prompt": "RC_ALPHA morphogen receptor occupancy theta (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "beta_enet",
+          "type": "numeric",
+          "prompt": "RC_BETA day-28 net composite modulus E_net(28) in kPa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "beta_vegf",
+          "type": "numeric",
+          "prompt": "RC_BETA VEGF decay length lambda_VEGF in μm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal construct(s) pass all five rehearsal thresholds?",
+          "options": [
+            "Only RC_ALPHA passes all five criteria; RC_BETA fails every single criterion.",
+            "Both RC_ALPHA and RC_BETA pass all five criteria.",
+            "Only RC_BETA passes all five criteria."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "alpha_tau",
+            "type": "numeric",
+            "answer": 0.4155853874015571,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "alpha_occ",
+            "type": "numeric",
+            "answer": 0.6,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "beta_enet",
+            "type": "numeric",
+            "answer": 20.594747177028175,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "beta_vegf",
+            "type": "numeric",
+            "answer": 106.06601717798213,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute tau_w = 4 mu Q / (pi R^3) * 0.001, theta = C_eff/(C_eff + K_d), E_net(28), and sqrt(D_VEGF/k_VEGF).",
+        "solution": "RC_ALPHA: tau_w = 0.4156 Pa, theta = 0.600 (passes all 5); RC_BETA: E_net = 20.60 kPa, lambda_VEGF = 106.07 μm (fails all 5).",
+        "lesson_ids": [
+          "regenerative-medicine-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-project-guide:alpha-vegf-check",
+      "type": "single_choice",
+      "prompt": "For rehearsal candidate RC_ALPHA (D_VEGF = 60.0 μm²/s, k_VEGF = 0.0015 s⁻¹), what is lambda_VEGF?",
+      "options": [
+        "200.0 μm",
+        "160.0 μm",
+        "120.0 μm",
+        "400.0 μm"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate sqrt(60.0 / 0.0015).",
+        "solution": "sqrt(40000) = 200.0 μm.",
+        "lesson_ids": [
+          "regenerative-medicine-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-project-guide:rehearsal-beta-failures",
+      "type": "multiple_select",
+      "prompt": "Select every threshold violated by rehearsal candidate RC_BETA in assignments/regen-construct-rehearsal.csv.",
+      "options": [
+        "Oxygen penetration ceiling L_max = 124.9 μm < 220 μm.",
+        "Day-28 net modulus E_net(28) = 20.6 kPa < 45 kPa.",
+        "Bioreactor wall shear tau_w = 1.524 Pa > 1.20 Pa.",
+        "Bioreactor wall shear tau_w falls below the 0.10 Pa minimum perfusion floor."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "regenerative-medicine-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Compare RC_BETA's computed metrics (including which side of the 0.10–1.20 Pa shear window it breaches) against the rehearsal thresholds.",
+        "solution": "RC_BETA violates L_max (< 220 μm), E_net(28) (< 45 kPa), and the upper shear ceiling tau_w = 1.524 Pa > 1.20 Pa (as well as lambda_VEGF = 106.1 μm < 160 μm and theta = 0.385 < 0.55); it does not fall below the 0.10 Pa minimum shear floor.",
+        "lesson_ids": [
+          "regenerative-medicine-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-project-guide:project-scope-boundary",
+      "type": "single_choice",
+      "prompt": "Suppose a project candidate in assessment-specs/regen-construct-candidates.csv satisfies all five algebraic thresholds. What does that establish?",
+      "options": [
+        "Only consistency with five simplified synthetic equations; it does not validate biological engraftment, clinical efficacy, human dosing, or regulatory readiness.",
+        "Automatic readiness for clinical human trials without further experimentation.",
+        "Proof that Voigt iso-strain load sharing holds at large strains in vivo.",
+        "Confirmation of FDA or EMA regulatory clearance."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply the R4 non-clinical scope boundary.",
+        "solution": "Algebraic screening tests mathematical consistency under idealized assumptions; it establishes no biological, clinical, or regulatory validity.",
+        "lesson_ids": [
+          "regenerative-medicine-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-14:pinhole-permeability",
+      "type": "numeric",
+      "prompt": "An engineered epithelial sheet has intact tight-junction permeability P_intact = 10.0 nm/s and pinhole defect permeability P_defect = 8000 nm/s. If pinholes cover area fraction f_defect = 0.0050 (0.50%), calculate the apparent bulk permeability P_app in nm/s. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 49.95,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use parallel conductance weighting: P_app = (1 - f_defect) * P_intact + f_defect * P_defect.",
+        "solution": "P_app = 0.995 * 10.0 + 0.0050 * 8000.0 = 9.95 + 40.0 = 49.95 nm/s (nearly 5x intact permeability!).",
+        "lesson_ids": [
+          "regenerative-medicine-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "An engineered epithelial sheet has P_intact = 12.0 nm/s and P_defect = 6000 nm/s, with pinhole area fraction f_defect = 0.010 (1.0%). Calculate the apparent bulk permeability P_app in nm/s. Enter the bare number.",
+            "solution_spec": {
+              "answer": 71.88,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Weight P_intact by (1 - f_defect) and P_defect by f_defect.",
+              "solution": "P_app = 0.990 * 12.0 + 0.010 * 6000.0 = 11.88 + 60.0 = 71.88 nm/s.",
+              "lesson_ids": [
+                "regenerative-medicine-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-14:shrinkage-density-inflation",
+      "type": "numeric",
+      "prompt": "Histological fixation shrinks a synthetic hydrogel linearly to factor s_L = 0.800 (20% linear shrinkage). If true pre-fixation areal cell density was 320 cells/mm², calculate the apparent post-fixation cell density in cells/mm². Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 499.9999999999999,
+        "unit": "",
+        "tolerance": 2.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Area shrinks by s_L^2, so apparent areal density scales by 1 / s_L^2.",
+        "solution": "rho_app = 320 / (0.800)^2 = 320 / 0.640 = 500.0 cells/mm².",
+        "lesson_ids": [
+          "regenerative-medicine-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-14:surrogate-ppv-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic mRNA marker panel screens constructs for true functional performance (prevalence pi_func = 0.25) with sensitivity Se = 0.88 and specificity Sp = 0.80. Simultaneously evaluate a parallel TEER defect (TEER_intact = 1000 Ω·cm², TEER_defect = 10.0 Ω·cm², f_defect = 0.010). Enter bare numbers where requested.",
+      "points": 3,
+      "objective_ids": [
+        "regenerative-medicine-14-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "ppv",
+          "type": "numeric",
+          "prompt": "Positive predictive value PPV of the surrogate marker panel (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "teer_app",
+          "type": "numeric",
+          "prompt": "Apparent bulk TEER_app = 1 / ((1 - f_defect)/TEER_intact + f_defect/TEER_defect) in Ω·cm².",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "endpoint_lesson",
+          "type": "single_choice",
+          "prompt": "Why can ZO-1 immunofluorescence staining look 99% normal while apparent TEER drops by half?",
+          "options": [
+            "Parallel electrical conductance across a 1% unsealed defect dominates bulk ionic current while altering only 1% of imaged area.",
+            "ZO-1 antibodies increase ionic conductance across intact tight junctions.",
+            "Dehydration shrinkage doubles the intact TEER value."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ppv",
+            "type": "numeric",
+            "answer": 0.5945945945945946,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "teer_app",
+            "type": "numeric",
+            "answer": 502.51256281407035,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "endpoint_lesson",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate Bayes' PPV = (Se*pi)/(Se*pi + (1-Sp)*(1-pi)) and parallel TEER conductance.",
+        "solution": "PPV = 0.22 / (0.22 + 0.15) = 0.5946; TEER_app = 1 / (0.00099 + 0.00100) = 502.5 Ω·cm².",
+        "lesson_ids": [
+          "regenerative-medicine-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-14:lysate-normalization-trap",
+      "type": "single_choice",
+      "prompt": "If an oversized organoid has viable volume fraction f_viable = 0.50 and necrotic core fraction 0.50 (with intact residual DNA in the dead core), normalizing bulk metabolic enzyme activity by total organoid DNA rather than viable cell fraction:",
+      "options": [
+        "Underestimates the specific activity of living rim cells by a factor of 2.",
+        "Overestimates the specific activity of living rim cells by a factor of 2.",
+        "Eliminates the necrotic core oxygen gradient.",
+        "Converts enzymatic clearance into zero-order Higuchi release."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check denominator: total DNA includes both live rim and dead core.",
+        "solution": "Dividing rim-only enzyme output by total DNA (2x viable DNA) halves the apparent per-cell activity.",
+        "lesson_ids": [
+          "regenerative-medicine-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-14:verification-pitfalls",
+      "type": "multiple_select",
+      "prompt": "Select every valid construct-verification pitfall analyzed in this module.",
+      "options": [
+        "A tiny unsealed pinhole defect dominates apparent bulk permeability and TEER via parallel conductance.",
+        "Histological fixation shrinkage inflates apparent areal cell density by s_L^(-2).",
+        "Positive predictive value of a surrogate marker drops substantially when functional prevalence pi_func is low.",
+        "Bright collagen I staining guarantees that the construct meets target tensile modulus."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "regenerative-medicine-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish surrogate marker presence from physical barrier, geometric, and Bayesian functional verification.",
+        "solution": "Pinholes dominate parallel transport, shrinkage inflates 2D density, and low prevalence lowers PPV; collagen staining alone does not prove crosslinked mechanical modulus.",
+        "lesson_ids": [
+          "regenerative-medicine-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-14:unstirred-layer-masking",
+      "type": "single_choice",
+      "prompt": "Why can a thick unstirred boundary fluid layer on top of an epithelial construct mask a small pinhole leak for fast-diffusing small-molecule tracers?",
+      "options": [
+        "Series boundary-layer resistance limits total tracer flux, capping apparent permeability even when local barrier resistance collapses.",
+        "Unstirred layers increase tight-junction protein synthesis.",
+        "Boundary layers shrink the pinhole area fraction by s_L^2.",
+        "Boundary layers raise TEER without affecting ionic conductivity."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall series resistance: 1/P_obs = 1/P_barrier + 1/P_boundary.",
+        "solution": "When boundary-layer resistance is large relative to the barrier, total measured flux becomes boundary-layer limited and insensitive to barrier defects.",
+        "lesson_ids": [
+          "regenerative-medicine-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-15:synthorgan-krogh-drop",
+      "type": "numeric",
+      "prompt": "In cumulative case SynthOrgan-Z1 (r_c = 30.0 μm, R_K = 120.0 μm, D_O2 = 1800 μm²/s, Q = 0.020 mol/(m³·s)), calculate the Krogh radial oxygen drop Delta_C at r = R_K in mol/m³. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.07340354888959125,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply Delta_C = (Q / (4 D_O2)) * [2 R_K^2 ln(R_K / r_c) - (R_K^2 - r_c^2)].",
+        "solution": "Delta_C = 2.778 × 10⁻⁶ * [28800 ln(4) - 13500] = 2.778 × 10⁻⁶ * 26425.3 = 0.0734 mol/m³.",
+        "lesson_ids": [
+          "regenerative-medicine-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "In variant SynthOrgan-Z2 (r_c = 25.0 μm, R_K = 100.0 μm, D_O2 = 2000 μm²/s, Q = 0.016 mol/(m³·s)), calculate the Krogh radial oxygen drop Delta_C at r = R_K in mol/m³. Enter the bare number.",
+            "solution_spec": {
+              "answer": 0.036701774444795617,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (Q / (4 D_O2)) * [2 R_K^2 ln(R_K / r_c) - (R_K^2 - r_c^2)].",
+              "solution": "Delta_C = 2.00 × 10⁻⁶ * [20000 ln(4) - 9375] = 0.0367 mol/m³.",
+              "lesson_ids": [
+                "regenerative-medicine-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-15:shear-radius-fix",
+      "type": "numeric",
+      "prompt": "In SynthOrgan-Z1, carrying Q_ch = 1.333 mm³/s through a 30.0 μm radius channel creates lethal 53.45 Pa wall shear. If channel radius is expanded 5-fold to 150.0 μm (0.150 mm) at identical Q_ch and viscosity mu = 0.85 mPa·s, calculate the new wall shear stress tau_w in Pa. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.42745009367768183,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate tau_w = 4 mu Q_ch / (pi R^3) * 0.001, or divide 53.45 Pa by 5^3 = 125.",
+        "solution": "tau_w = (4 * 0.00085 * 1.333) / (pi * 0.150^3) = 0.4275 Pa.",
+        "lesson_ids": [
+          "regenerative-medicine-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-15:model-identifiability",
+      "type": "data_interpretation",
+      "prompt": "Audit model non-identifiability in a synthetic construct where planar oxygen ceiling L_max = 200 μm is observed and day-28 composite modulus is E_net(28) = 55.0 kPa. Enter bare numbers where requested.",
+      "points": 3,
+      "objective_ids": [
+        "regenerative-medicine-15-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "ratio_dq",
+          "type": "numeric",
+          "prompt": "Given C_0 - C_crit = 0.180 mol/m³ and L_max = 200 μm, compute the constrained ratio D_O2 / Q in μm²·m³/mol.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cl_ws",
+          "type": "numeric",
+          "prompt": "For SynthOrgan-Z1 (Q_H = 8.00 mL/min, f_u * CL_int = 16.0 mL/min), compute well-stirred clearance CL_H,WS in mL/min.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ident_check",
+          "type": "single_choice",
+          "prompt": "Which orthogonal perturbation breaks the D_O2 / Q degeneracy in L_max without making clinical claims?",
+          "options": [
+            "Measure D_O2 independently in an acellular matched-chemistry gel or vary boundary C_0 to test L_max^2 linearity.",
+            "Multiply Q and D_O2 by the same constant 2 in the simulation.",
+            "Measure single-time-point E_net(28) a second time."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ratio_dq",
+            "type": "numeric",
+            "answer": 111111.11111111111,
+            "unit": "",
+            "tolerance": 500.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cl_ws",
+            "type": "numeric",
+            "answer": 5.333333333333333,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ident_check",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Solve L_max^2 = 2 (D_O2 / Q) (C_0 - C_crit) for D_O2/Q, and apply well-stirred clearance formula.",
+        "solution": "D_O2/Q = 40000 / 0.360 = 111111 μm²·m³/mol; CL_H,WS = 128/24 = 5.333 mL/min; acellular D_O2 breaks the ratio degeneracy.",
+        "lesson_ids": [
+          "regenerative-medicine-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-15:single-timepoint-degeneracy",
+      "type": "single_choice",
+      "prompt": "Why does measuring composite modulus E_net(t*) at a single time-point t* = 28 days fail to identify scaffold degradation rate k_deg and neotissue growth rate k_neo separately?",
+      "options": [
+        "Many distinct pairs of slow scaffold decay and fast neotissue accumulation sum to the same scalar E_net(t*); breaking the degeneracy requires longitudinal sampling or acellular controls.",
+        "Because exponential functions cannot be evaluated at t = 28 days.",
+        "Because Gibson-Ashby scaling makes E_scaf independent of porosity.",
+        "Because neotissue modulus is always identical to initial scaffold modulus."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Count equations vs. unknowns at a single time-point t*.",
+        "solution": "One scalar observation E_net(t*) underdetermines multi-parameter remodeling trajectories unless orthogonal time-points or acellular controls are added.",
+        "lesson_ids": [
+          "regenerative-medicine-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-15:multiscale-audit-synthesis",
+      "type": "multiple_select",
+      "prompt": "Select every accurate cross-scale design insight from the cumulative SynthOrgan-Z1 synthesis.",
+      "options": [
+        "Optimizing Krogh oxygen spacing via narrow 30 μm channels at fixed module flow can inadvertently trigger destructive >50 Pa wall shear.",
+        "Breaking D_O2 / Q degeneracy in L_max requires an orthogonal diffusivity measurement or boundary-oxygen perturbation.",
+        "Distinguishing junctional immaturity from a 0.5% pinhole defect requires size-selective tracer ratios or spatial impedance mapping.",
+        "Passing synthetic algebraic thresholds establishes clinical safety and regulatory approval."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "regenerative-medicine-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check coupled shear-vs-Krogh trade-offs, identifiability checks, and R4 exclusions.",
+        "solution": "Coupled audits catch shear/oxygen conflicts, orthogonal tests break parameter degeneracies, and clinical/regulatory claims remain strictly excluded.",
+        "lesson_ids": [
+          "regenerative-medicine-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-15:r4-final-boundary",
+      "type": "single_choice",
+      "prompt": "Across all 14 weeks of Regenerative Medicine 0.1.0, what remains explicitly out of scope?",
+      "options": [
+        "Theoretical human dosing, clinical trials, patient engraftment claims, FDA/EMA regulatory pathways, GMP release, distribution, and commercialization.",
+        "Dimensional analysis of reaction-diffusion and Poiseuille equations.",
+        "Independent recalculation of synthetic construct datasets.",
+        "Model-identifiability diagnostics."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "regenerative-medicine-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Review R4 scientific scope exclusions.",
+        "solution": "This partial package focuses strictly on synthetic quantitative science and engineering principles; clinical, dosing, regulatory, and commercial topics are excluded.",
+        "lesson_ids": [
+          "regenerative-medicine-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}

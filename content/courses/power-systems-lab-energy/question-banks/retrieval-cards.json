@@ -1,0 +1,646 @@
+{
+  "schema_version": "1.0",
+  "course_id": "power-systems-lab-energy",
+  "cards": [
+    {
+      "id": "power-systems-lab-energy-1-card-1",
+      "lesson_id": "power-systems-lab-energy-1",
+      "front": "Complex power S = P + jQ",
+      "back": "S = V I* = sqrt(3) V_LL I_L (cos theta + j sin theta); P is average real power (W), Q is oscillatory reactive power (var).",
+      "objective_ids": [
+        "power-systems-lab-energy-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-1-card-2",
+      "lesson_id": "power-systems-lab-energy-1",
+      "front": "Wye vs. Delta three-phase conversions",
+      "back": "In balanced Y: V_LL = sqrt(3) V_phi, I_L = I_phi; in balanced Delta: V_phi = V_LL, I_L = sqrt(3) I_phi, and Z_Y = Z_Delta / 3.",
+      "objective_ids": [
+        "power-systems-lab-energy-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-1-card-3",
+      "lesson_id": "power-systems-lab-energy-1",
+      "front": "Shunt capacitive power-factor correction",
+      "back": "Q_C = P (tan theta_1 - tan theta_2) supplies leading vars at fixed P, cutting line current by pf_1/pf_2 and I^2*R loss by (pf_1/pf_2)^2.",
+      "objective_ids": [
+        "power-systems-lab-energy-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-1-card-4",
+      "lesson_id": "power-systems-lab-energy-1",
+      "front": "Why reactive power Q raises feeder copper losses",
+      "back": "Conductor heating scales as I^2*R = (P^2 + Q^2)R / V^2, so nonzero Q increases line current without delivering average work.",
+      "objective_ids": [
+        "power-systems-lab-energy-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-2-card-1",
+      "lesson_id": "power-systems-lab-energy-2",
+      "front": "Three-phase per-unit impedance base Z_b",
+      "back": "Z_b = V_b,LL^2 / S_b,3ph = V_b,phi^2 / S_b,1ph; base current is I_b = S_b,3ph / (sqrt(3) V_b,LL).",
+      "objective_ids": [
+        "power-systems-lab-energy-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-2-card-2",
+      "lesson_id": "power-systems-lab-energy-2",
+      "front": "Per-unit impedance base-change formula",
+      "back": "Z_pu,new = Z_pu,old * (S_b,new / S_b,old) * (V_b,old / V_b,new)^2, keeping the squared voltage ratio.",
+      "objective_ids": [
+        "power-systems-lab-energy-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-2-card-3",
+      "lesson_id": "power-systems-lab-energy-2",
+      "front": "Approximate transformer voltage regulation",
+      "back": "VR ~ I_pu (R_pu cos theta + X_pu sin theta); lagging inductive loads droop voltage (VR > 0), while strongly leading loads can give VR < 0.",
+      "objective_ids": [
+        "power-systems-lab-energy-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-2-card-4",
+      "lesson_id": "power-systems-lab-energy-2",
+      "front": "Maximum transformer efficiency loading",
+      "back": "Peak efficiency occurs where constant core loss equals variable copper loss: x_opt = sqrt(P_core / P_Cu,fl).",
+      "objective_ids": [
+        "power-systems-lab-energy-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-3-card-1",
+      "lesson_id": "power-systems-lab-energy-3",
+      "front": "Nominal-Pi two-port ABCD parameters",
+      "back": "A = D = 1 + ZY/2, B = Z, C = Y(1 + ZY/4), satisfying passive bilateral reciprocity AD - BC = 1.",
+      "objective_ids": [
+        "power-systems-lab-energy-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-3-card-2",
+      "lesson_id": "power-systems-lab-energy-3",
+      "front": "Linearized feeder voltage drop Delta V",
+      "back": "Delta V / V_LL ~ (P R + Q X) / V_LL^2; with MW, Mvar, kV, and ohm, multiplying by 100 directly yields percent drop.",
+      "objective_ids": [
+        "power-systems-lab-energy-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-3-card-3",
+      "lesson_id": "power-systems-lab-energy-3",
+      "front": "Surge impedance Z_c and SIL",
+      "back": "Z_c = sqrt(L'/C') and SIL = V_LL^2 / Z_c; at P = SIL, distributed inductive absorption cancels capacitive charging.",
+      "objective_ids": [
+        "power-systems-lab-energy-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-3-card-4",
+      "lesson_id": "power-systems-lab-energy-3",
+      "front": "Ferranti voltage rise on lightly loaded lines",
+      "back": "Below SIL (e.g., open-circuited line), capacitive charging current flowing through series inductance yields |V_R| = |V_S| / |A| > |V_S|.",
+      "objective_ids": [
+        "power-systems-lab-energy-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-4-card-1",
+      "lesson_id": "power-systems-lab-energy-4",
+      "front": "Bus admittance matrix Y_bus assembly",
+      "back": "Off-diagonal Y_ij = -y_ij and diagonal Y_ii = y_i0 + sum_{j != i} y_ij; sparse KCL nodal map I = Y_bus V.",
+      "objective_ids": [
+        "power-systems-lab-energy-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-4-card-2",
+      "lesson_id": "power-systems-lab-energy-4",
+      "front": "DC linear power-flow assumptions",
+      "back": "Assumes R_ij ~ 0 (lossless), |V_i| ~ 1.0 pu, and small angles so P_ij = (delta_i - delta_j) / X_ij solves linearly.",
+      "objective_ids": [
+        "power-systems-lab-energy-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-4-card-3",
+      "lesson_id": "power-systems-lab-energy-4",
+      "front": "Newton–Raphson Jacobian and voltage collapse",
+      "back": "Linearizes [Delta P; Delta Q] = J [Delta delta; Delta |V|]; Jacobian singularity det(J) -> 0 marks static voltage collapse.",
+      "objective_ids": [
+        "power-systems-lab-energy-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-4-card-4",
+      "lesson_id": "power-systems-lab-energy-4",
+      "front": "Branch thermal apparent-power limit",
+      "back": "Conductor heating depends on |S_ij| = sqrt(P_ij^2 + Q_ij^2) <= S_max, not active power P_ij alone.",
+      "objective_ids": [
+        "power-systems-lab-energy-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-5-card-1",
+      "lesson_id": "power-systems-lab-energy-5",
+      "front": "Synchronous speed and power-angle curve",
+      "back": "n_s = 120 f / p rpm and P_e(delta) = (E_f V / X_s) sin delta, bounding static stability to 0 < delta < 90 deg.",
+      "objective_ids": [
+        "power-systems-lab-energy-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-5-card-2",
+      "lesson_id": "power-systems-lab-energy-5",
+      "front": "Inertia constant H and swing equation",
+      "back": "(2H / omega_s) d^2(delta)/dt^2 = P_m - P_e(delta); H is stored rotor kinetic energy at synchronous speed in seconds of S_rated.",
+      "objective_ids": [
+        "power-systems-lab-energy-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-5-card-3",
+      "lesson_id": "power-systems-lab-energy-5",
+      "front": "Initial fault acceleration and RoCoF",
+      "back": "Instantaneous imbalance yields alpha_0 = (omega_s / (2H)) (P_m - P_e,fault); lower inertia H amplifies frequency slew rate.",
+      "objective_ids": [
+        "power-systems-lab-energy-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-5-card-4",
+      "lesson_id": "power-systems-lab-energy-5",
+      "front": "Equal-Area Criterion (EAC) critical clearing",
+      "back": "First-swing stability holds when accelerating area A_acc <= available post-fault decelerating area A_dec up to delta_max.",
+      "objective_ids": [
+        "power-systems-lab-energy-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-6-card-1",
+      "lesson_id": "power-systems-lab-energy-6",
+      "front": "DC–DC steady-state conservation laws",
+      "back": "Inductor volt-second balance <v_L> = 0 and capacitor charge balance <i_C> = 0 yield M_buck = D and M_boost = 1/(1 - D) in CCM.",
+      "objective_ids": [
+        "power-systems-lab-energy-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-6-card-2",
+      "lesson_id": "power-systems-lab-energy-6",
+      "front": "Buck inductor and capacitor ripple",
+      "back": "Delta i_L = (V_in - V_out)D / (f_s L) and ideal zero-ESR Delta v_C = Delta i_L / (8 f_s C).",
+      "objective_ids": [
+        "power-systems-lab-energy-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-6-card-3",
+      "lesson_id": "power-systems-lab-energy-6",
+      "front": "CCM/DCM critical boundary inductance",
+      "back": "DCM begins when I_L < Delta i_L / 2, giving L_crit,buck = (1-D)R/(2f_s) and L_crit,boost = D(1-D)^2 R / (2f_s).",
+      "objective_ids": [
+        "power-systems-lab-energy-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-6-card-4",
+      "lesson_id": "power-systems-lab-energy-6",
+      "front": "Boost parasitic gain ceiling",
+      "back": "Since I_L = I_out / (1 - D), winding I_L^2 R_L losses surge as D -> 1, capping practical boost gain.",
+      "objective_ids": [
+        "power-systems-lab-energy-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-7-card-1",
+      "lesson_id": "power-systems-lab-energy-7",
+      "front": "Three-phase SPWM vs. SVPWM voltage floor",
+      "back": "Linear SPWM gives V_LL,rms = (sqrt(3)/(2*sqrt(2))) m_a V_dc (~0.6124 m_a V_dc); SVPWM extends the linear ceiling by 2/sqrt(3) to V_dc/sqrt(2).",
+      "objective_ids": [
+        "power-systems-lab-energy-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-7-card-2",
+      "lesson_id": "power-systems-lab-energy-7",
+      "front": "Power-invariant dq0 active/reactive decoupling",
+      "back": "With PLL lock v_q = 0, P = v_d i_d and Q = -v_d i_q decouple onto orthogonal DC current commands i_d* and i_q*.",
+      "objective_ids": [
+        "power-systems-lab-energy-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-7-card-3",
+      "lesson_id": "power-systems-lab-energy-7",
+      "front": "Grid-following (GFL) vs. grid-forming (GFM)",
+      "back": "GFL tracks an existing voltage/frequency via PLL as a current source; GFM synthesizes bus voltage and frequency autonomously.",
+      "objective_ids": [
+        "power-systems-lab-energy-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-7-card-4",
+      "lesson_id": "power-systems-lab-energy-7",
+      "front": "GFM f-P and V-Q droop sharing",
+      "back": "f = f_0 - m_p(P - P_0) and V = V_0 - n_q(Q - Q_0) partition steady-state load inversely with droop slopes without fast comms.",
+      "objective_ids": [
+        "power-systems-lab-energy-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-8-card-1",
+      "lesson_id": "power-systems-lab-energy-8",
+      "front": "Solar PV fill factor FF",
+      "back": "FF = (V_mpp I_mpp) / (V_oc I_sc) (~0.75-0.82); series resistance R_s rounds the I-V knee and degrades FF.",
+      "objective_ids": [
+        "power-systems-lab-energy-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-8-card-2",
+      "lesson_id": "power-systems-lab-energy-8",
+      "front": "PV irradiance and temperature scaling",
+      "back": "I_sc scales linearly with irradiance G/G_STC, while V_oc drops linearly with cell heating (beta_V < 0).",
+      "objective_ids": [
+        "power-systems-lab-energy-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-8-card-3",
+      "lesson_id": "power-systems-lab-energy-8",
+      "front": "Thévenin battery discharge efficiency",
+      "back": "V_t = V_oc - I R_int gives eta_dis = V_t / V_oc = 1 - I R_int / V_oc and internal joule loss I^2 R_int.",
+      "objective_ids": [
+        "power-systems-lab-energy-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-8-card-4",
+      "lesson_id": "power-systems-lab-energy-8",
+      "front": "C-rate and DoD cycle-life trade-off",
+      "back": "C_rate = I / Q_nom (h^-1); bounding DoD < 100% reduces single-cycle usable kWh to slow electrode degradation.",
+      "objective_ids": [
+        "power-systems-lab-energy-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-9-card-1",
+      "lesson_id": "power-systems-lab-energy-9",
+      "front": "Usable storage energy and outage autonomy",
+      "back": "E_usable = E_nom * DoD_max * eta_dis * eta_inv; zero-PV autonomy is t_aut = E_usable / P_crit.",
+      "objective_ids": [
+        "power-systems-lab-energy-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-9-card-2",
+      "lesson_id": "power-systems-lab-energy-9",
+      "front": "Microgrid N-1 contingency adequacy",
+      "back": "Available capacity after losing the single largest dispatchable unit must cover 100% of Tier-1 critical load: P_avail,N-1 >= P_crit.",
+      "objective_ids": [
+        "power-systems-lab-energy-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-9-card-3",
+      "lesson_id": "power-systems-lab-energy-9",
+      "front": "Islanded load-shedding priority ledger",
+      "back": "Minimum shed power max(0, P_total - P_avail,N-1) drops discretionary Tier-3 loads first and deferrable Tier-2 loads second.",
+      "objective_ids": [
+        "power-systems-lab-energy-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-9-card-4",
+      "lesson_id": "power-systems-lab-energy-9",
+      "front": "Spinning reserve and inverter kVA headroom",
+      "back": "Spinning reserve covers PV cloud-ramp steps while inverter apparent rating bounds sqrt(P^2 + Q^2) <= S_rated.",
+      "objective_ids": [
+        "power-systems-lab-energy-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-10-card-1",
+      "lesson_id": "power-systems-lab-energy-10",
+      "front": "Symmetrical three-phase fault MVA and current",
+      "back": "S_sc,3ph = S_base / |Z_1,th,pu| and I_sc,3ph = (V_pf,pu / |Z_1,th,pu|) * I_base using positive-sequence network only.",
+      "objective_ids": [
+        "power-systems-lab-energy-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-10-card-2",
+      "lesson_id": "power-systems-lab-energy-10",
+      "front": "Single-line-to-ground (SLG) sequence connection",
+      "back": "SLG connects positive, negative, and zero sequence networks in series: I_a,SLG = 3 V_pf / (Z_1 + Z_2 + Z_0 + 3 Z_f); exceeds 3-phase if Z_0 < Z_1.",
+      "objective_ids": [
+        "power-systems-lab-energy-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-10-card-3",
+      "lesson_id": "power-systems-lab-energy-10",
+      "front": "Zero-sequence isolation in Delta-Yg transformers",
+      "back": "Zero-sequence currents circulate inside a closed Delta winding and cannot pass onto the three external Delta lines.",
+      "objective_ids": [
+        "power-systems-lab-energy-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-10-card-4",
+      "lesson_id": "power-systems-lab-energy-10",
+      "front": "Inverse-time relay curve and CTI margin",
+      "back": "t = TDS * (A / (M^p - 1) + B) with M = I_f / I_pickup; selective coordination requires CTI = t_up - t_down >= CTI_min.",
+      "objective_ids": [
+        "power-systems-lab-energy-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-11-card-1",
+      "lesson_id": "power-systems-lab-energy-11",
+      "front": "Current THD_I and total RMS current",
+      "back": "THD_I = sqrt(sum_{h>=2} I_h^2) / I_1 and I_rms = I_1 * sqrt(1 + THD_I^2).",
+      "objective_ids": [
+        "power-systems-lab-energy-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-11-card-2",
+      "lesson_id": "power-systems-lab-energy-11",
+      "front": "True power factor vs. displacement PF",
+      "back": "With pure sinusoidal voltage, PF_true = DPF / sqrt(1 + THD_I^2); capacitors cannot cure distortion PF.",
+      "objective_ids": [
+        "power-systems-lab-energy-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-11-card-3",
+      "lesson_id": "power-systems-lab-energy-11",
+      "front": "Triplen harmonics in four-wire neutrals",
+      "back": "Triplen harmonics (h = 3, 9, 15...) are co-phasal across a, b, c and add constructively to 3 * I_3 in the neutral.",
+      "objective_ids": [
+        "power-systems-lab-energy-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-11-card-4",
+      "lesson_id": "power-systems-lab-energy-11",
+      "front": "Fault-loop impedance Z_s and touch voltage",
+      "back": "I_ef = V_LN / |Z_s| and V_touch ~ I_ef |Z_PE|; low Z_s ensures fast protective clearing and bounded I^2*t thermal energy.",
+      "objective_ids": [
+        "power-systems-lab-energy-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-12-card-1",
+      "lesson_id": "power-systems-lab-energy-12",
+      "front": "Lab CSV feeder drop unit conversion",
+      "back": "Convert P (kW) and Q (kvar) to MW and Mvar by /1000 so ((P/1000)R + (Q/1000)X)/V_LL^2 * 100 gives % drop cleanly.",
+      "objective_ids": [
+        "power-systems-lab-energy-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-12-card-2",
+      "lesson_id": "power-systems-lab-energy-12",
+      "front": "Preserving unrecorded telemetry in MG05",
+      "back": "Blank q_load_kvar in MG05 means unrecorded; never impute 0 kvar, which biases voltage drop and ohmic loss low.",
+      "objective_ids": [
+        "power-systems-lab-energy-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-12-card-3",
+      "lesson_id": "power-systems-lab-energy-12",
+      "front": "Diagnosing MG04 feeder-loss mismatch",
+      "back": "MG04 flags both depressed inverter efficiency (85.0%) and excessive voltage sag (8.07%) across multi-channel logs.",
+      "objective_ids": [
+        "power-systems-lab-energy-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-12-card-4",
+      "lesson_id": "power-systems-lab-energy-12",
+      "front": "Lab autonomy reconciliation rule",
+      "back": "Discount nameplate storage by DoD_max, eta_dis, AND measured inverter efficiency eta_inv before dividing by P_crit.",
+      "objective_ids": [
+        "power-systems-lab-energy-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-13-card-1",
+      "lesson_id": "power-systems-lab-energy-13",
+      "front": "First-law CHP Energy Utilization Factor",
+      "back": "eta_EUF = (W_e + Q_h) / Q_fuel; sums electricity and useful recovered heat without second-law quality weighting.",
+      "objective_ids": [
+        "power-systems-lab-energy-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-13-card-2",
+      "lesson_id": "power-systems-lab-energy-13",
+      "front": "Second-law CHP exergy rate",
+      "back": "E_useful = W_e + Q_h (1 - T_0 / T_h); weights thermal recovery by Carnot factor relative to ambient T_0 in kelvin.",
+      "objective_ids": [
+        "power-systems-lab-energy-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-13-card-3",
+      "lesson_id": "power-systems-lab-energy-13",
+      "front": "Fuel Energy Savings Ratio (FESR)",
+      "back": "FESR = 1 - Q_fuel / (W_e/eta_e,ref + Q_h/eta_h,ref); positive FESR proves primary fuel conservation vs separate plants.",
+      "objective_ids": [
+        "power-systems-lab-energy-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-13-card-4",
+      "lesson_id": "power-systems-lab-energy-13",
+      "front": "Absorption vs. electric chiller coupling",
+      "back": "Waste heat Q_h driving COP_abs displaces electric chiller load by W_saved = Q_h * (COP_abs / COP_e).",
+      "objective_ids": [
+        "power-systems-lab-energy-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-project-guide-card-1",
+      "lesson_id": "power-systems-lab-energy-project-guide",
+      "front": "Five coupled microgrid project screening metrics",
+      "back": "Feeder Delta V_pct, inverter eta_inv, N-1 autonomy t_aut, breaker fault ratio rho_brk = I_sc/I_brk, and CHP eta_EUF.",
+      "objective_ids": [
+        "power-systems-lab-energy-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-project-guide-card-2",
+      "lesson_id": "power-systems-lab-energy-project-guide",
+      "front": "Rehearsal vs. candidate separation",
+      "back": "Verify formulas on rehearsal table R_ALPHA/R_BETA first without reusing rehearsal values for P_A..P_D.",
+      "objective_ids": [
+        "power-systems-lab-energy-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-project-guide-card-3",
+      "lesson_id": "power-systems-lab-energy-project-guide",
+      "front": "Binding failure isolation in P_B and P_C",
+      "back": "P_A and P_D pass all five thresholds, P_B fails only autonomy (21.62 h < 24.0 h), and P_C fails all five.",
+      "objective_ids": [
+        "power-systems-lab-energy-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-project-guide-card-4",
+      "lesson_id": "power-systems-lab-energy-project-guide",
+      "front": "Project scope and non-licensing boundary",
+      "back": "Algebraic screening on synthetic parameters confers no PE stamp, NEC/IEEE compliance, or interconnection clearance.",
+      "objective_ids": [
+        "power-systems-lab-energy-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-14-card-1",
+      "lesson_id": "power-systems-lab-energy-14",
+      "front": "Voltage-level ohmic loss scaling",
+      "back": "At fixed P, Q, and R, raising nominal voltage from V_1 to V_2 scales I^2*R line loss by (V_1 / V_2)^2.",
+      "objective_ids": [
+        "power-systems-lab-energy-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-14-card-2",
+      "lesson_id": "power-systems-lab-energy-14",
+      "front": "Annual ohmic energy loss and LLF",
+      "back": "E_loss,yr = P_loss,peak * LLF * 8760, where loss load factor satisfies LF^2 <= LLF <= LF.",
+      "objective_ids": [
+        "power-systems-lab-energy-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-14-card-3",
+      "lesson_id": "power-systems-lab-energy-14",
+      "front": "PV DC-to-AC ratio and DC-coupled storage",
+      "back": "Over-paneling R_DC/AC > 1 boosts off-peak inverter utilization; DC-coupled batteries capture noon power above P_inv,AC.",
+      "objective_ids": [
+        "power-systems-lab-energy-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-14-card-4",
+      "lesson_id": "power-systems-lab-energy-14",
+      "front": "Battery E/P ratio vs. discharge efficiency",
+      "back": "Higher energy-to-power duration lowers C-rate and quadratic I^2*R_int heating, improving discharge efficiency.",
+      "objective_ids": [
+        "power-systems-lab-energy-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-15-card-1",
+      "lesson_id": "power-systems-lab-energy-15",
+      "front": "Feeder R-X voltage-drop degeneracy",
+      "back": "A single Delta V measurement only constrains P R + Q X; perturbing Q at fixed P isolates d(Delta V)/dQ ~ X/V_LL.",
+      "objective_ids": [
+        "power-systems-lab-energy-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-15-card-2",
+      "lesson_id": "power-systems-lab-energy-15",
+      "front": "True PF degeneracy: DPF vs. THD_I",
+      "back": "Identical PF_true = DPF / sqrt(1 + THD_I^2) can arise from poor displacement or high harmonic distortion.",
+      "objective_ids": [
+        "power-systems-lab-energy-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-15-card-3",
+      "lesson_id": "power-systems-lab-energy-15",
+      "front": "Harmonic resonance risk of blind capacitors",
+      "back": "Adding shunt capacitors when low PF_true stems from THD_I fails to remove harmonics and can excite parallel LC resonance.",
+      "objective_ids": [
+        "power-systems-lab-energy-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-15-card-4",
+      "lesson_id": "power-systems-lab-energy-15",
+      "front": "Synthetic identifiability vs. field authority",
+      "back": "Resolving model degeneracies improves engineering diagnostics without conferring PE stamps, commissioning SOPs, or tariff advice.",
+      "objective_ids": [
+        "power-systems-lab-energy-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

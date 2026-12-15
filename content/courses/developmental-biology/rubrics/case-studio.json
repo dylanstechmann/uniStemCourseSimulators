@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "developmental-biology",
+  "cases": [
+    {
+      "id": "developmental-biology:case",
+      "prompt": "A synthetic steady-state morphogen boundary at x_theta = 131.5 um matches C(x) = 80.0 * exp(-x / 63.25), and a single somite block measures S = 216.0 um. Explain why neither scalar match uniquely identifies (D, k) or (v_wf, T_clk) and propose two orthogonal perturbations or time-resolved measurements that break these degeneracies without making clinical or experimental wet-lab claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "developmental-biology-16-objective-1",
+        "developmental-biology-16-objective-2",
+        "developmental-biology-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "developmental-biology-case-criterion-1",
+          "criterion": "Identifies that steady-state lambda = sqrt(D/k) leaves D and k confounded under proportional rescaling and requires transient FRAP or pulse-chase recovery to isolate D.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "developmental-biology-case-criterion-2",
+          "criterion": "Explains that somite length S = v_wf * T_clk constrains only a hyperbola and requires measuring somite budding frequency 1 / T_clk in time to decouple v_wf and T_clk.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "developmental-biology-case-criterion-3",
+          "criterion": "Keeps all reasoning strictly within synthetic mathematical model identifiability without clinical translation, therapeutic dosing, or regulatory claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "developmental-biology:project-m1-morphogen",
+      "prompt": "Coupled embryonic patterning project milestone 1 (suggested week 13). Compute decay length lambda = sqrt(D/k) and French-flag boundary reach x_theta in um for candidates P_D1, P_D2, P_D3, and P_D4 in assessment-specs/patterning-audit-candidates.csv and check x_theta >= 120.0 um (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "developmental-biology-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed lambda = sqrt(D/k) and x_theta = lambda*ln(C_0/theta) independently for P_D1..P_D4 without reusing rehearsal numbers.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified that P_D1 (138.97 um), P_D2 (124.77 um), and P_D4 (145.63 um) meet x_theta >= 120.0 um while P_D3 (91.63 um) fails.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the 1D steady-state semi-infinite SDD idealization.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "developmental-biology:project-m2-precision",
+      "prompt": "Coupled embryonic patterning project milestone 2 (suggested week 13). Compute French-flag positional boundary error sigma_x = lambda * CV_C in um for P_D1..P_D4 and compare against the 8.00 um bound while explaining the lambda reach-precision trade-off (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "developmental-biology-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I calculated sigma_x = lambda * conc_cv accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I verified that P_D1 (5.69 um), P_D2 (6.60 um), and P_D4 (5.06 um) pass sigma_x <= 8.00 um while P_D3 (10.00 um) fails.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I explained why increasing lambda extends reach x_theta while proportionally degrading boundary precision sigma_x.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "developmental-biology:project-m3-somite-turing",
+      "prompt": "Coupled embryonic patterning project milestone 3 (suggested week 13). Compute somite length S = v_wf * T_clk in um and Turing diffusivity ratio R_D = D_v / D_u for P_D1..P_D4 and evaluate margins against S <= 240.0 um and R_D >= 12.0 (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "developmental-biology-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I maintained consistent um/min * min = um units when computing S for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified P_D1 (S=199.5 um, R_D=18.0), P_D2 (S=220.8 um, R_D=14.0), and P_D4 (S=200.0 um, R_D=20.0) as passing while P_D3 (S=273.0 um, R_D=9.0) fails both.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that R_D >= 12.0 alone does not verify local reaction Jacobian stability.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "developmental-biology:project-m4-lineage-screening",
+      "prompt": "Coupled embryonic patterning project milestone 4 (suggested week 14). Compute clonal barcode collision probability P_coll for P_D1..P_D4, apply all five thresholds jointly, and name every passing candidate and every rejection cause (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "developmental-biology-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed P_coll = 1 - exp(-k_c*(k_c - 1)/(2*M)) accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_D1 and P_D4 as passing all five checks, P_D2 as failing only P_coll (0.04883 > 0.025), and P_D3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation pipeline on patterning-audit-rehearsal.csv (R_DEV_1, R_DEV_2) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "developmental-biology:project-m5-limits-scope",
+      "prompt": "Coupled embryonic patterning project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an orthogonal analytical check for each, and separate algebraic candidate screening from clinical reproductive medicine, therapeutic dosing, or regulatory claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "developmental-biology-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., advection-free 1D SDD, uniform CV_C, constant wavefront speed, R_D without Jacobian signs, uniform barcode weights).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational analytical checks (e.g., FRAP transient separation, budding-rate measurement, domain-width Turing scaling).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from clinical translation, therapeutic trials, regulatory licensing, commercialization, and therapeutic dosing.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

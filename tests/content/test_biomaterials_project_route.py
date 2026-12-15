@@ -61,7 +61,7 @@ def passes(row, day, porosity, permeability, initial, threshold):
 
 
 def test_route_is_scheduled_optional_and_ungraded():
-    assert MANIFEST["version"] == "0.5.1" and MANIFEST["maturity"] == "partial"
+    assert MANIFEST["version"] == "0.6.0" and MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed" and MANIFEST["grading_policy"]["mode"] == "formative-only"
     rehearsal = ASSESSMENTS["biomaterials-project-rehearsal-practice"]
     project = ASSESSMENTS["biomaterials-scaffold-project"]
@@ -129,6 +129,7 @@ def test_lab_and_project_data_are_package_pinned_and_links_resolve():
         "labs/scaffold-degradation-time-course.csv",
         "assessment-specs/scaffold-property-comparison.csv",
         "assignments/scaffold-rehearsal-candidates.csv",
+        "assignments/implant-fabrication-candidates.csv",
     ]
     sys.path.insert(0, str(ROOT / "backend"))
     from courselab.content import ContentRepository
