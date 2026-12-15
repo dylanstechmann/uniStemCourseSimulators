@@ -1,0 +1,1705 @@
+{
+  "schema_version": "1.0",
+  "id": "pharmacology",
+  "title": "Pharmacology",
+  "description": "Quantitative first-principles pharmacology linking equilibrium receptor-ligand occupancy and depletion, Gaddum competitive antagonism and Schild pA2 regression, Black-Leff operational agonism, ternary allosteric modulation, Hill/Emax sigmoidal PD and Bliss/Loewe indices, pH-partitioning ion trapping, abstract one-compartment and two-compartment mass-balance ODEs, saturable Michaelis-Menten elimination, enzyme inhibition DDI ratios, indirect-response turnover PD, receptor desensitization, a synthetic trace reconciliation lab, and a coupled PK/PD screening & identifiability project guide across abstract synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Biomedical science",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Pharmacology course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV receptor/compartment virtual lab, 1 optional coupled PK/PD screening project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "physiology",
+      "biochemistry"
+    ],
+    "recommended_course_ids": [
+      "statistics"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Cellular physiology, enzyme kinetics, and transmembrane transport fundamentals",
+      "First-order ordinary differential equations and logarithmic equilibrium analysis"
+    ],
+    "statement": "Recommended sequence: Human Physiology; Biochemistry I: Proteins, Enzymes & Metabolism; Probability and Statistics (recommended). These project-planned dependencies do not establish any university admission, prescribing authority, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "pharmacology-outcome-1",
+      "description": "Derive and evaluate equilibrium receptor-ligand occupancy, Schild competitive antagonism, and ligand-depletion mass balances in synthetic receptor preparations.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "pharmacology-outcome-2",
+      "description": "Formulate Black-Leff operational agonism, ternary allosteric modulation, and sigmoidal Hill/Emax pharmacodynamic relationships with explicit reserve and cooperativity limits.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "pharmacology-outcome-3",
+      "description": "Solve linear one-compartment and two-compartment mass-balance ODEs (CL, Vd, AUC, half-life, superposition, and micro-rate eigenvalue decomposition) for abstract synthetic compartments.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "pharmacology-outcome-4",
+      "description": "Quantify pH-partitioning ion trapping, plasma-protein free-fraction scaling, Michaelis-Menten saturable elimination, and reversible/mechanism-based enzyme inhibition DDI ratios.",
+      "bloom": "apply"
+    },
+    {
+      "id": "pharmacology-outcome-5",
+      "description": "Reconcile indirect-response turnover PD, receptor desensitization kinetics, and synthetic multi-channel receptor/compartment CSV traces while preserving unrecorded channels and non-independent sweeps.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "pharmacology-outcome-6",
+      "description": "Integrate coupled PK/PD parameter constraints across synthetic receptor-compartment screening candidates and evaluate structural model identifiability versus degeneracy.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "pharmacology-1-objective-1",
+      "description": "Compute fractional receptor occupancy and specific bound concentration from Langmuir mass-action constants.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-1"
+      ]
+    },
+    {
+      "id": "pharmacology-1-objective-2",
+      "description": "Separate linear nonspecific partitioning from saturable specific binding and identify Scatchard regression bias.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pharmacology-outcome-1"
+      ]
+    },
+    {
+      "id": "pharmacology-1-objective-3",
+      "description": "Solve the exact quadratic receptor-ligand mass balance under ligand depletion when [R]_T approaches Kd.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-1"
+      ]
+    },
+    {
+      "id": "pharmacology-2-objective-1",
+      "description": "Compute competitive antagonist dissociation constant K_B and dose ratio DR from parallel Gaddum shifts.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-1"
+      ]
+    },
+    {
+      "id": "pharmacology-2-objective-2",
+      "description": "Evaluate Schild pA2 regression linearity and diagnose non-unit slope violations.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pharmacology-outcome-1"
+      ]
+    },
+    {
+      "id": "pharmacology-2-objective-3",
+      "description": "Convert radioligand displacement IC50 values into probe-independent Cheng-Prusoff K_i constants.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-1"
+      ]
+    },
+    {
+      "id": "pharmacology-3-objective-1",
+      "description": "Calculate Black-Leff operational potency EC50 = K_A/(1+tau) and spare-receptor occupancy at EC50.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-2"
+      ]
+    },
+    {
+      "id": "pharmacology-3-objective-2",
+      "description": "Evaluate partial-agonist asymptotic ceilings E_asym = Emax*tau/(1+tau) and functional antagonism.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pharmacology-outcome-2"
+      ]
+    },
+    {
+      "id": "pharmacology-3-objective-3",
+      "description": "Recover true agonist affinity K_A and remaining receptor fraction q using Furchgott double-reciprocal regression.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pharmacology-outcome-2"
+      ]
+    },
+    {
+      "id": "pharmacology-4-objective-1",
+      "description": "Compute apparent orthosteric affinity K_A,app([B]) and saturable binding ceilings in the ternary complex model.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-2"
+      ]
+    },
+    {
+      "id": "pharmacology-4-objective-2",
+      "description": "Explain thermodynamic reciprocity and probe dependence across allosteric modulator-agonist pairs.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pharmacology-outcome-2"
+      ]
+    },
+    {
+      "id": "pharmacology-4-objective-3",
+      "description": "Evaluate operational allosteric efficacy shifts tau_eff([B]) governed by cooperativity factors alpha and beta.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pharmacology-outcome-2"
+      ]
+    },
+    {
+      "id": "pharmacology-5-objective-1",
+      "description": "Compute four-parameter Hill/Emax responses and interpret logit slope transformation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-2"
+      ]
+    },
+    {
+      "id": "pharmacology-5-objective-2",
+      "description": "Calculate concentration span ratios EC90/EC10 = 81^(1/n_H) across cooperative switch regimes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-2"
+      ]
+    },
+    {
+      "id": "pharmacology-5-objective-3",
+      "description": "Distinguish Bliss independence from Loewe additivity Combination Index (CI) across binary mixtures.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "pharmacology-outcome-2"
+      ]
+    },
+    {
+      "id": "pharmacology-6-objective-1",
+      "description": "Compute Henderson-Hasselbalch unionized fractions f_un and effective log D_pH for weak acids and bases.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-4"
+      ]
+    },
+    {
+      "id": "pharmacology-6-objective-2",
+      "description": "Calculate passive transmembrane ion-trapping equilibrium ratios across pH gradients.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-4"
+      ]
+    },
+    {
+      "id": "pharmacology-6-objective-3",
+      "description": "Predict trapping direction for weak acids versus weak bases and state finite ion-leak limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pharmacology-outcome-4"
+      ]
+    },
+    {
+      "id": "pharmacology-7-objective-1",
+      "description": "Relate primary compartmental volume V and clearance CL to derived rate constant k_e and half-life t_1/2.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-3"
+      ]
+    },
+    {
+      "id": "pharmacology-7-objective-2",
+      "description": "Solve constant zero-order inflow ODEs for steady-state C_ss = R_0/CL and fractional approach times.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-3"
+      ]
+    },
+    {
+      "id": "pharmacology-7-objective-3",
+      "description": "Prove AUC_{0->inf} = M_0/CL volume invariance and evaluate discrete trapezoidal tail extrapolation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pharmacology-outcome-3"
+      ]
+    },
+    {
+      "id": "pharmacology-8-objective-1",
+      "description": "Compute periodic impulse accumulation ratios R_acc, peak-trough swings, and average C_avg,ss.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-3"
+      ]
+    },
+    {
+      "id": "pharmacology-8-objective-2",
+      "description": "Determine Bateman first-order input peak time t_max and peak concentration C_max.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-3"
+      ]
+    },
+    {
+      "id": "pharmacology-8-objective-3",
+      "description": "Verify mass-balance AUC conservation and t_max symmetry across (k_a, k_e) parameterizations.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pharmacology-outcome-3"
+      ]
+    },
+    {
+      "id": "pharmacology-9-objective-1",
+      "description": "Derive fast and slow hybrid eigenvalues alpha and beta from two-compartment micro-rate constants.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-3"
+      ]
+    },
+    {
+      "id": "pharmacology-9-objective-2",
+      "description": "Calculate steady-state volume V_ss and verify the strict ordering V_1 < V_ss < V_beta.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pharmacology-outcome-3"
+      ]
+    },
+    {
+      "id": "pharmacology-9-objective-3",
+      "description": "Integrate bi-exponential impulse curves to verify clearance balance CL = M_0 / AUC.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-3"
+      ]
+    },
+    {
+      "id": "pharmacology-10-objective-1",
+      "description": "Solve steady-state Michaelis-Menten balance C_ss = Km*R_0/(Vmax - R_0) and identify capacity overload.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-4"
+      ]
+    },
+    {
+      "id": "pharmacology-10-objective-2",
+      "description": "Compute integrated saturable decay durations and apparent concentration-dependent clearance CL(C).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-4"
+      ]
+    },
+    {
+      "id": "pharmacology-10-objective-3",
+      "description": "Apply the unbound concentration hypothesis to verify f_u invariance in low-extraction linear chambers.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pharmacology-outcome-4"
+      ]
+    },
+    {
+      "id": "pharmacology-11-objective-1",
+      "description": "Calculate static reversible enzyme-inhibition exposure ratios AUCR using fraction metabolized f_m.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-4"
+      ]
+    },
+    {
+      "id": "pharmacology-11-objective-2",
+      "description": "Evaluate mechanism-based inactivation rate k_obs and steady-state active enzyme fraction E_ss/E_0.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-4"
+      ]
+    },
+    {
+      "id": "pharmacology-11-objective-3",
+      "description": "Compute TDI exposure ratios AUCR_TDI and verify the parallel-pathway ceiling 1/(1 - f_m).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pharmacology-outcome-4"
+      ]
+    },
+    {
+      "id": "pharmacology-12-objective-1",
+      "description": "Compute steady-state indirect-response levels across Dayneka-Jusko turnover models I-IV.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-5"
+      ]
+    },
+    {
+      "id": "pharmacology-12-objective-2",
+      "description": "Distinguish counter-clockwise turnover hysteresis from clockwise desensitization loops.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pharmacology-outcome-5"
+      ]
+    },
+    {
+      "id": "pharmacology-12-objective-3",
+      "description": "Calculate two-state receptor desensitization steady-state active fractions and relaxation rates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-5"
+      ]
+    },
+    {
+      "id": "pharmacology-13-objective-1",
+      "description": "Recompute Gaddum competitive occupancy across synthetic trace records PH01-PH06, flagging PH04 mismatch.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "pharmacology-outcome-5"
+      ]
+    },
+    {
+      "id": "pharmacology-13-objective-2",
+      "description": "Recompute two-compartment V_ss and AUC across synthetic trace records PH01-PH06.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-5"
+      ]
+    },
+    {
+      "id": "pharmacology-13-objective-3",
+      "description": "Preserve blank unrecorded AUC channel in PH05 and correlated ligand/chamber sweep non-independence.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "pharmacology-outcome-5"
+      ]
+    },
+    {
+      "id": "pharmacology-14-objective-1",
+      "description": "Calculate Sheiner effect-compartment peak times t_peak,e and verify effect-site AUC invariance.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-6"
+      ]
+    },
+    {
+      "id": "pharmacology-14-objective-2",
+      "description": "Compute coupled steady-state unbound concentration C_u,ss and target/off-target receptor occupancies.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-6"
+      ]
+    },
+    {
+      "id": "pharmacology-14-objective-3",
+      "description": "Identify decoupled parameter levers (V_d, f_m, Kd_off/Kd_target) across multi-constraint screening bounds.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pharmacology-outcome-6"
+      ]
+    },
+    {
+      "id": "pharmacology-project-guide-objective-1",
+      "description": "Compute C_u,ss, target/off-target occupancies, and t_1/2 across rehearsal and project candidate tables.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-6"
+      ]
+    },
+    {
+      "id": "pharmacology-project-guide-objective-2",
+      "description": "Evaluate reversible DDI AUCR and screen all five coupled inequalities jointly across candidates.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "pharmacology-outcome-6"
+      ]
+    },
+    {
+      "id": "pharmacology-project-guide-objective-3",
+      "description": "Document model idealizations, orthogonal analytical checks, and non-clinical scope boundaries.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "pharmacology-outcome-6"
+      ]
+    },
+    {
+      "id": "pharmacology-15-objective-1",
+      "description": "Chain steady-state unbound exposure C_u,ss with dimensional unit checks from nmol/h and L/h.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pharmacology-outcome-6"
+      ]
+    },
+    {
+      "id": "pharmacology-15-objective-2",
+      "description": "Propagate DDI exposure shifts and two-compartment V_ss through cooperative Hill and turnover responses.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pharmacology-outcome-6"
+      ]
+    },
+    {
+      "id": "pharmacology-15-objective-3",
+      "description": "Verify conservation invariants and local log-sensitivity peaks near EC50 across coupled cascades.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "pharmacology-outcome-6"
+      ]
+    },
+    {
+      "id": "pharmacology-16-objective-1",
+      "description": "Quantify Bateman flip-flop symmetry in t_max and apparent V/F scaling across swapped (k_a, k_e).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pharmacology-outcome-6"
+      ]
+    },
+    {
+      "id": "pharmacology-16-objective-2",
+      "description": "Demonstrate non-identifiability of operational (Emax, tau, K_A) from a single agonist response curve.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pharmacology-outcome-6"
+      ]
+    },
+    {
+      "id": "pharmacology-16-objective-3",
+      "description": "Design orthogonal perturbations (central impulse, Furchgott alkylation) to break degeneracies without clinical claims.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "pharmacology-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Receptor-Ligand Occupancy & Ligand Depletion",
+        "lesson_ids": [
+          "pharmacology-1"
+        ],
+        "assessment_ids": [
+          "pharmacology-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Competitive Antagonism & Schild pA2 Regression",
+        "lesson_ids": [
+          "pharmacology-2"
+        ],
+        "assessment_ids": [
+          "pharmacology-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Black-Leff Operational Agonism & Receptor Reserve",
+        "lesson_ids": [
+          "pharmacology-3"
+        ],
+        "assessment_ids": [
+          "pharmacology-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Allosteric Modulation & Ternary Complex Model",
+        "lesson_ids": [
+          "pharmacology-4"
+        ],
+        "assessment_ids": [
+          "pharmacology-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Hill/Emax Pharmacodynamics & Joint Effect Models",
+        "lesson_ids": [
+          "pharmacology-5"
+        ],
+        "assessment_ids": [
+          "pharmacology-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "pH-Partitioning & Transmembrane Ion Trapping",
+        "lesson_ids": [
+          "pharmacology-6"
+        ],
+        "assessment_ids": [
+          "pharmacology-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Abstract One-Compartment Mass-Balance ODEs",
+        "lesson_ids": [
+          "pharmacology-7"
+        ],
+        "assessment_ids": [
+          "pharmacology-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Intermittent Superposition & First-Order Input",
+        "lesson_ids": [
+          "pharmacology-8"
+        ],
+        "assessment_ids": [
+          "pharmacology-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Two-Compartment Mass-Balance ODEs & Eigenvalues",
+        "lesson_ids": [
+          "pharmacology-9"
+        ],
+        "assessment_ids": [
+          "pharmacology-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Saturable Michaelis-Menten Clearance & Free Fraction",
+        "lesson_ids": [
+          "pharmacology-10"
+        ],
+        "assessment_ids": [
+          "pharmacology-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Reversible & Mechanism-Based Enzyme Inhibition DDI",
+        "lesson_ids": [
+          "pharmacology-11"
+        ],
+        "assessment_ids": [
+          "pharmacology-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Indirect-Response Turnover PD & Virtual Trace Lab",
+        "lesson_ids": [
+          "pharmacology-12",
+          "pharmacology-13"
+        ],
+        "assessment_ids": [
+          "pharmacology-12-practice",
+          "pharmacology-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Coupled Effect-Compartment & Project Screening Guide",
+        "lesson_ids": [
+          "pharmacology-14",
+          "pharmacology-project-guide"
+        ],
+        "assessment_ids": [
+          "pharmacology-14-practice",
+          "pharmacology-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative Synthesis & Model Identifiability Case Analysis",
+        "lesson_ids": [
+          "pharmacology-15",
+          "pharmacology-16"
+        ],
+        "assessment_ids": [
+          "pharmacology-15-practice",
+          "pharmacology-16-practice",
+          "pharmacology-integrative-project",
+          "pharmacology-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly pacing reflects an unverified 14-week proposal only."
+  },
+  "modules": [
+    {
+      "id": "pharmacology-module-1",
+      "title": "Receptor-Ligand Occupancy, Mass Action & Ligand Depletion",
+      "source_ids": [
+        "pharmacology-ref-mit-ocw-hst-151-spring-2005",
+        "pharmacology-ref-mit-ocw-20-320-syllabus",
+        "pharmacology-ref-openstax-bio2e-9-1"
+      ],
+      "lessons": [
+        {
+          "id": "pharmacology-1",
+          "title": "Receptor-Ligand Occupancy, Mass Action & Ligand Depletion",
+          "reading": "modules/01-receptor-ligand-occupancy-langmuir.md",
+          "worked_example": "An in-vitro synthetic receptor suspension with Kd = 4.0 nM and Bmax = 100.0 nM binds 75.0 nM at [L]_free = 12.0 nM. Under ligand depletion ([R]_T = 6.0 nM, [L]_T = 6.0 nM, Kd = 2.0 nM), solving the quadratic mass balance yields [RL] = 3.394 nM rather than 4.50 nM.",
+          "objectives": [
+            "pharmacology-1-objective-1",
+            "pharmacology-1-objective-2",
+            "pharmacology-1-objective-3"
+          ],
+          "question_ids": [
+            "pharmacology-1:occupancy-kd",
+            "pharmacology-1:ligand-depletion-rl",
+            "pharmacology-1:scatchard-depletion-di",
+            "pharmacology-1:binding-isotherm-select",
+            "pharmacology-1:kd-kinetic-ratio",
+            "pharmacology-1:nonspecific-assay-role"
+          ],
+          "card_ids": [
+            "pharmacology-1-card-1",
+            "pharmacology-1-card-2",
+            "pharmacology-1-card-3",
+            "pharmacology-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacology-module-2",
+      "title": "Competitive Antagonism, Gaddum Balance & Schild pA2 Regression",
+      "source_ids": [
+        "pharmacology-ref-mit-ocw-hst-151-spring-2005",
+        "pharmacology-ref-iuphar-gtopdb"
+      ],
+      "lessons": [
+        {
+          "id": "pharmacology-2",
+          "title": "Competitive Antagonism, Gaddum Balance & Schild pA2 Regression",
+          "reading": "modules/02-competitive-antagonism-schild-regression.md",
+          "worked_example": "An agonist preparation shifts EC50 from 15.0 nM to 105.0 nM (DR = 7.0) in the presence of 60.0 nM competitive antagonist, giving K_B = 60.0/(7.0 - 1.0) = 10.0 nM (pA2 = 8.00). A displacement assay ([L] = 8.0 nM, Kd = 4.0 nM, IC50 = 30.0 nM) yields matching K_i = 10.0 nM.",
+          "objectives": [
+            "pharmacology-2-objective-1",
+            "pharmacology-2-objective-2",
+            "pharmacology-2-objective-3"
+          ],
+          "question_ids": [
+            "pharmacology-2:schild-kb",
+            "pharmacology-2:cheng-prusoff-ki",
+            "pharmacology-2:schild-regression-di",
+            "pharmacology-2:gaddum-schild-select",
+            "pharmacology-2:insurmountable-contrast",
+            "pharmacology-2:ic50-vs-ki-condition"
+          ],
+          "card_ids": [
+            "pharmacology-2-card-1",
+            "pharmacology-2-card-2",
+            "pharmacology-2-card-3",
+            "pharmacology-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacology-module-3",
+      "title": "Black-Leff Operational Agonism, Partial Agonism & Receptor Reserve",
+      "source_ids": [
+        "pharmacology-ref-mit-ocw-hst-151-spring-2005",
+        "pharmacology-ref-iuphar-gtopdb",
+        "pharmacology-ref-openstax-bio2e-9-1"
+      ],
+      "lessons": [
+        {
+          "id": "pharmacology-3",
+          "title": "Black-Leff Operational Agonism, Partial Agonism & Receptor Reserve",
+          "reading": "modules/03-operational-agonism-receptor-reserve.md",
+          "worked_example": "A full agonist with K_A = 300.0 nM and tau = 9.0 exhibits EC50 = 300.0/10.0 = 30.0 nM and E_asym = 90.0 units (Emax = 100.0), occupying only 9.1% of receptors at EC50. Furchgott double-reciprocal regression (slope = 4.0, intercept = 0.010 nM^-1) recovers K_A = 300.0 nM and q = 0.25.",
+          "objectives": [
+            "pharmacology-3-objective-1",
+            "pharmacology-3-objective-2",
+            "pharmacology-3-objective-3"
+          ],
+          "question_ids": [
+            "pharmacology-3:operational-ec50",
+            "pharmacology-3:partial-agonist-max",
+            "pharmacology-3:furchgott-reserve-di",
+            "pharmacology-3:operational-select",
+            "pharmacology-3:occupancy-at-ec50",
+            "pharmacology-3:partial-agonist-competition"
+          ],
+          "card_ids": [
+            "pharmacology-3-card-1",
+            "pharmacology-3-card-2",
+            "pharmacology-3-card-3",
+            "pharmacology-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacology-module-4",
+      "title": "Allosteric Modulation & the Ternary Complex Model",
+      "source_ids": [
+        "pharmacology-ref-mit-ocw-hst-151-syllabus",
+        "pharmacology-ref-mit-ocw-20-320-syllabus",
+        "pharmacology-ref-iuphar-gtopdb"
+      ],
+      "lessons": [
+        {
+          "id": "pharmacology-4",
+          "title": "Allosteric Modulation & the Ternary Complex Model",
+          "reading": "modules/04-allosteric-modulation-ternary-complex.md",
+          "worked_example": "An orthosteric agonist (K_A = 100.0 nM, tau_A = 1.0) with a PAM (K_B = 50.0 nM, alpha = 4.0, beta = 2.5) at [B] = 150.0 nM shifts apparent affinity to K_A,app = 100.0*(4/13) = 30.77 nM (saturating at 25.0 nM ceiling) and raises tau_eff to 31/13 = 2.385.",
+          "objectives": [
+            "pharmacology-4-objective-1",
+            "pharmacology-4-objective-2",
+            "pharmacology-4-objective-3"
+          ],
+          "question_ids": [
+            "pharmacology-4:allosteric-kapp",
+            "pharmacology-4:allosteric-ceiling-ratio",
+            "pharmacology-4:ternary-complex-di",
+            "pharmacology-4:ternary-select",
+            "pharmacology-4:pure-efficacy-pam",
+            "pharmacology-4:probe-dependence-implication"
+          ],
+          "card_ids": [
+            "pharmacology-4-card-1",
+            "pharmacology-4-card-2",
+            "pharmacology-4-card-3",
+            "pharmacology-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacology-module-5",
+      "title": "Hill/Emax Sigmoidal Pharmacodynamics & Joint Effect Models",
+      "source_ids": [
+        "pharmacology-ref-mit-ocw-hst-151-notes",
+        "pharmacology-ref-iuphar-gtopdb"
+      ],
+      "lessons": [
+        {
+          "id": "pharmacology-5",
+          "title": "Hill/Emax Sigmoidal Pharmacodynamics & Joint Effect Models",
+          "reading": "modules/05-hill-emax-sigmoidal-pharmacodynamics.md",
+          "worked_example": "A sigmoidal PD curve (E_0 = 15.0, Emax = 80.0, EC50 = 25.0 nM, n_H = 2.0) produces E = 79.0 units at 50.0 nM with EC90/EC10 = 9.0. For individual effects f_A = 0.30 at 20.0 nM (EC50,A = 40.0) and f_B = 0.40 at 25.0 nM (EC50,B = 100.0), Bliss gives 0.58 and Loewe CI = 0.75.",
+          "objectives": [
+            "pharmacology-5-objective-1",
+            "pharmacology-5-objective-2",
+            "pharmacology-5-objective-3"
+          ],
+          "question_ids": [
+            "pharmacology-5:hill-effect",
+            "pharmacology-5:hill-span-ratio",
+            "pharmacology-5:bliss-loewe-di",
+            "pharmacology-5:hill-joint-select",
+            "pharmacology-5:logit-slope",
+            "pharmacology-5:sham-bliss-artifact"
+          ],
+          "card_ids": [
+            "pharmacology-5-card-1",
+            "pharmacology-5-card-2",
+            "pharmacology-5-card-3",
+            "pharmacology-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacology-module-6",
+      "title": "pH-Partitioning, Henderson-Hasselbalch Ionization & Ion Trapping",
+      "source_ids": [
+        "pharmacology-ref-openstax-chem2e-14-6"
+      ],
+      "lessons": [
+        {
+          "id": "pharmacology-6",
+          "title": "pH-Partitioning, Henderson-Hasselbalch Ionization & Ion Trapping",
+          "reading": "modules/06-ph-partitioning-membrane-ion-trapping.md",
+          "worked_example": "A synthetic weak base (pKa = 8.4, log P = 3.00) equilibrating between pH 7.4 (Chamber 1) and pH 5.4 (Chamber 2) gives f_un,1 = 1/11 = 0.0909, log D_7.4 = 1.959, and an acidic ion-trapping equilibrium concentration ratio C_2/C_1 = 1001/11 = 91.0.",
+          "objectives": [
+            "pharmacology-6-objective-1",
+            "pharmacology-6-objective-2",
+            "pharmacology-6-objective-3"
+          ],
+          "question_ids": [
+            "pharmacology-6:acid-partition-ratio",
+            "pharmacology-6:base-unionized-fraction",
+            "pharmacology-6:ion-trapping-di",
+            "pharmacology-6:ph-partition-select",
+            "pharmacology-6:acid-logd-shift",
+            "pharmacology-6:ion-permeability-limit"
+          ],
+          "card_ids": [
+            "pharmacology-6-card-1",
+            "pharmacology-6-card-2",
+            "pharmacology-6-card-3",
+            "pharmacology-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacology-module-7",
+      "title": "Abstract One-Compartment Mass-Balance ODEs: Clearance, Volume & AUC",
+      "source_ids": [
+        "pharmacology-ref-mit-ocw-hst-151-syllabus",
+        "pharmacology-ref-mit-ocw-hst-542j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "pharmacology-7",
+          "title": "Abstract One-Compartment Mass-Balance ODEs: Clearance, Volume & AUC",
+          "reading": "modules/07-abstract-one-compartment-pk-odes.md",
+          "worked_example": "A synthetic chamber (V = 25.0 L, CL = 5.0 L/h) has k_e = 0.20 h^-1 and t_1/2 = 3.466 h. An impulse M_0 = 100.0 mg yields C_0 = 4.0 mg/L and AUC = 20.0 mg*h/L, whereas constant inflow R_0 = 15.0 mg/h settles at C_ss = 3.0 mg/L (2.25 mg/L at two half-lives).",
+          "objectives": [
+            "pharmacology-7-objective-1",
+            "pharmacology-7-objective-2",
+            "pharmacology-7-objective-3"
+          ],
+          "question_ids": [
+            "pharmacology-7:one-comp-halflife",
+            "pharmacology-7:zero-order-css",
+            "pharmacology-7:one-comp-auc-di",
+            "pharmacology-7:one-comp-select",
+            "pharmacology-7:five-halflives",
+            "pharmacology-7:trapezoidal-tail"
+          ],
+          "card_ids": [
+            "pharmacology-7-card-1",
+            "pharmacology-7-card-2",
+            "pharmacology-7-card-3",
+            "pharmacology-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacology-module-8",
+      "title": "Intermittent Superposition, Accumulation Ratio & First-Order Absorption",
+      "source_ids": [
+        "pharmacology-ref-mit-ocw-hst-151-notes",
+        "pharmacology-ref-mit-ocw-hst-542j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "pharmacology-8",
+          "title": "Intermittent Superposition, Accumulation Ratio & First-Order Absorption",
+          "reading": "modules/08-repeated-input-accumulation-bioavailability.md",
+          "worked_example": "Periodic impulses (M_0 = 40.0 mg, V = 20.0 L, t_1/2 = 6.0 h) every 6.0 h yield R_acc = 2.0, C_ss,max = 4.0 mg/L, and C_ss,min = 2.0 mg/L. Separately, first-order input (F = 0.75, M_0 = 80.0 mg, V = 20.0 L, k_a = 0.90 h^-1, k_e = 0.15 h^-1) peaks at t_max = 2.389 h with C_max = 2.096 mg/L.",
+          "objectives": [
+            "pharmacology-8-objective-1",
+            "pharmacology-8-objective-2",
+            "pharmacology-8-objective-3"
+          ],
+          "question_ids": [
+            "pharmacology-8:accumulation-ratio",
+            "pharmacology-8:bateman-tmax",
+            "pharmacology-8:superposition-absorption-di",
+            "pharmacology-8:superposition-select",
+            "pharmacology-8:peak-trough-swing",
+            "pharmacology-8:tmax-mass-independence"
+          ],
+          "card_ids": [
+            "pharmacology-8-card-1",
+            "pharmacology-8-card-2",
+            "pharmacology-8-card-3",
+            "pharmacology-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacology-module-9",
+      "title": "Two-Compartment Synthetic Mass-Balance ODEs & Bi-Exponential Eigenvalues",
+      "source_ids": [
+        "pharmacology-ref-mit-ocw-hst-151-notes",
+        "pharmacology-ref-mit-ocw-hst-542j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "pharmacology-9",
+          "title": "Two-Compartment Synthetic Mass-Balance ODEs & Bi-Exponential Eigenvalues",
+          "reading": "modules/09-two-compartment-distribution-eigenvalues.md",
+          "worked_example": "A two-compartment chamber (V_1 = 10.0 L, k_10 = 0.30, k_12 = 0.50, k_21 = 0.20 h^-1) yields eigenvalues alpha = 0.9359 h^-1 and beta = 0.06411 h^-1, CL = 3.0 L/h, V_ss = 35.0 L, and V_beta = 46.80 L. An impulse M_0 = 90.0 mg preserves AUC = 7.598/0.9359 + 1.402/0.06411 = 30.0 mg*h/L.",
+          "objectives": [
+            "pharmacology-9-objective-1",
+            "pharmacology-9-objective-2",
+            "pharmacology-9-objective-3"
+          ],
+          "question_ids": [
+            "pharmacology-9:two-comp-eigenvalues",
+            "pharmacology-9:two-comp-vss",
+            "pharmacology-9:biexponential-di",
+            "pharmacology-9:two-comp-select",
+            "pharmacology-9:volume-ordering",
+            "pharmacology-9:distribution-vs-elimination"
+          ],
+          "card_ids": [
+            "pharmacology-9-card-1",
+            "pharmacology-9-card-2",
+            "pharmacology-9-card-3",
+            "pharmacology-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacology-module-10",
+      "title": "Saturable Michaelis-Menten Elimination & Unbound Free-Fraction Scaling",
+      "source_ids": [
+        "pharmacology-ref-mit-ocw-hst-151-readings",
+        "pharmacology-ref-libretexts-biochem"
+      ],
+      "lessons": [
+        {
+          "id": "pharmacology-10",
+          "title": "Saturable Michaelis-Menten Elimination & Unbound Free-Fraction Scaling",
+          "reading": "modules/10-michaelis-menten-nonlinear-clearance.md",
+          "worked_example": "A saturable chamber (Vmax = 50.0 mg/h, Km = 10.0 mg/L, V = 10.0 L) decays from 20.0 to 5.0 mg/L in (10*ln(4)+15)/5 = 5.773 h, while raising inflow R_0 from 30.0 to 40.0 mg/h jumps C_ss from 15.0 to 40.0 mg/L. Low-extraction f_u = 0.10 maintains C_u,ss = 2.0 mg/L.",
+          "objectives": [
+            "pharmacology-10-objective-1",
+            "pharmacology-10-objective-2",
+            "pharmacology-10-objective-3"
+          ],
+          "question_ids": [
+            "pharmacology-10:mm-steady-state",
+            "pharmacology-10:mm-decay-time",
+            "pharmacology-10:nonlinear-fu-di",
+            "pharmacology-10:mm-fu-select",
+            "pharmacology-10:no-steady-state",
+            "pharmacology-10:hockey-stick-curve"
+          ],
+          "card_ids": [
+            "pharmacology-10-card-1",
+            "pharmacology-10-card-2",
+            "pharmacology-10-card-3",
+            "pharmacology-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacology-module-11",
+      "title": "Reversible & Mechanism-Based Enzyme Inhibition Interaction Ratios",
+      "source_ids": [
+        "pharmacology-ref-mit-ocw-hst-151-syllabus",
+        "pharmacology-ref-libretexts-biochem"
+      ],
+      "lessons": [
+        {
+          "id": "pharmacology-11",
+          "title": "Reversible & Mechanism-Based Enzyme Inhibition Interaction Ratios",
+          "reading": "modules/11-enzyme-inhibition-ddi-ratios.md",
+          "worked_example": "A substrate with f_m = 0.75 faces reversible inhibition ([I]_u = 9.0 uM, K_i = 3.0 uM) giving AUCR = 1/(0.75/4 + 0.25) = 2.286 (bounded below 4.0). A TDI agent (k_inact = 0.045 min^-1, K_I = 5.0 uM, [I]_u = 2.5 uM, k_deg = 0.0050 min^-1) yields k_obs = 0.015 min^-1 and E_ss/E_0 = 0.25.",
+          "objectives": [
+            "pharmacology-11-objective-1",
+            "pharmacology-11-objective-2",
+            "pharmacology-11-objective-3"
+          ],
+          "question_ids": [
+            "pharmacology-11:reversible-aucr",
+            "pharmacology-11:tdi-enzyme-fraction",
+            "pharmacology-11:ddi-ratios-di",
+            "pharmacology-11:ddi-select",
+            "pharmacology-11:two-pathway-fm",
+            "pharmacology-11:tdi-preincubation"
+          ],
+          "card_ids": [
+            "pharmacology-11-card-1",
+            "pharmacology-11-card-2",
+            "pharmacology-11-card-3",
+            "pharmacology-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacology-module-12",
+      "title": "Indirect-Response Turnover PD (k_in/k_out) & Receptor Desensitization Kinetics",
+      "source_ids": [
+        "pharmacology-ref-mit-ocw-hst-151-notes",
+        "pharmacology-ref-iuphar-gtopdb",
+        "pharmacology-ref-openstax-bio2e-9-1"
+      ],
+      "lessons": [
+        {
+          "id": "pharmacology-12",
+          "title": "Indirect-Response Turnover PD (k_in/k_out) & Receptor Desensitization Kinetics",
+          "reading": "modules/12-indirect-response-desensitization-pd.md",
+          "worked_example": "A turnover variable (k_in = 18.0 units/h, k_out = 0.45 h^-1, R_0 = 40.0) drops to R_ss = 20.0 under Model I (I_max = 0.75, IC50 = 15.0 nM at C = 30.0 nM) and 17.14 under Model IV (S_max = 2.0). Desensitization (k_des = 0.16, k_res = 0.040 min^-1, theta = 0.75) yields f_A,ss = 0.25.",
+          "objectives": [
+            "pharmacology-12-objective-1",
+            "pharmacology-12-objective-2",
+            "pharmacology-12-objective-3"
+          ],
+          "question_ids": [
+            "pharmacology-12:idr-steady-state",
+            "pharmacology-12:desensitization-fraction",
+            "pharmacology-12:turnover-hysteresis-di",
+            "pharmacology-12:idr-desens-select",
+            "pharmacology-12:model-iii-vs-iv",
+            "pharmacology-12:desensitization-relaxation-rate"
+          ],
+          "card_ids": [
+            "pharmacology-12-card-1",
+            "pharmacology-12-card-2",
+            "pharmacology-12-card-3",
+            "pharmacology-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacology-module-13",
+      "title": "Virtual Lab: Synthetic Receptor Occupancy, Schild Shift & Two-Compartment Trace Reconciliation",
+      "source_ids": [
+        "pharmacology-ref-mit-ocw-hst-151-notes",
+        "pharmacology-ref-mit-ocw-20-320-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "pharmacology-13",
+          "title": "Virtual Lab: Synthetic Receptor Occupancy, Schild Shift & Two-Compartment Trace Reconciliation",
+          "reading": "labs/receptor-compartment-trace-lab.md",
+          "worked_example": "Reconciling record PH01 in labs/receptor-compartment-traces.csv gives Gaddum theta_pred = (20/10)/(1+20/10+0) = 0.6667, V_ss = 15.0*(1+0.30/0.15) = 45.00 L, and AUC = 120.0/(0.20*15.0) = 40.00 mg*h/L, while flagging PH04 occupancy mismatch (0.7500 vs 0.5000) and blank PH05 AUC.",
+          "objectives": [
+            "pharmacology-13-objective-1",
+            "pharmacology-13-objective-2",
+            "pharmacology-13-objective-3"
+          ],
+          "question_ids": [
+            "pharmacology-13:ph02-occupancy",
+            "pharmacology-13:ph04-auc",
+            "pharmacology-13:lab-reconciliation",
+            "pharmacology-13:lab-provenance-select",
+            "pharmacology-13:ph05-missing-rule",
+            "pharmacology-13:sweep-independence"
+          ],
+          "card_ids": [
+            "pharmacology-13-card-1",
+            "pharmacology-13-card-2",
+            "pharmacology-13-card-3",
+            "pharmacology-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacology-module-14",
+      "title": "Coupled Effect-Compartment (k_e0) & Multi-Constraint Screening Trade-Offs",
+      "source_ids": [
+        "pharmacology-ref-mit-ocw-hst-151-syllabus",
+        "pharmacology-ref-mit-ocw-hst-542j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "pharmacology-14",
+          "title": "Coupled Effect-Compartment (k_e0) & Multi-Constraint Screening Trade-Offs",
+          "reading": "modules/13-coupled-pkpd-link-model-tradeoffs.md",
+          "worked_example": "Coupling central k_e = 0.30 h^-1 to effect-site k_e0 = 1.20 h^-1 produces effect peak t_peak,e = ln(4)/0.90 = 1.540 h. At steady state (R_0 = 80.0 nmol/h, CL = 4.0 L/h, f_u = 0.25), C_u,ss = 5.0 nM gives theta_target = 0.833 (Kd = 1.0 nM) and theta_off = 0.050 (Kd_off = 95.0 nM).",
+          "objectives": [
+            "pharmacology-14-objective-1",
+            "pharmacology-14-objective-2",
+            "pharmacology-14-objective-3"
+          ],
+          "question_ids": [
+            "pharmacology-14:effect-peak-time",
+            "pharmacology-14:coupled-target-occ",
+            "pharmacology-14:coupled-tradeoffs-di",
+            "pharmacology-14:tradeoffs-select",
+            "pharmacology-14:ke0-limit",
+            "pharmacology-14:coupling-decoupled-lever"
+          ],
+          "card_ids": [
+            "pharmacology-14-card-1",
+            "pharmacology-14-card-2",
+            "pharmacology-14-card-3",
+            "pharmacology-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacology-module-15",
+      "title": "Coupled Synthetic PK/PD Screening & Identifiability Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "pharmacology-ref-mit-ocw-hst-151-readings",
+        "pharmacology-ref-mit-ocw-20-320-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "pharmacology-project-guide",
+          "title": "Coupled Synthetic PK/PD Screening & Identifiability Project Guide (Optional, Ungraded)",
+          "reading": "assignments/pkpd-identifiability-project-guide.md",
+          "worked_example": "Evaluating separate synthetic candidate X_PH (R_0 = 240 nmol/h, CL = 4.0 L/h, V_d = 40.0 L, f_u = 0.20, Kd_t = 3.0 nM, Kd_off = 138 nM, [I]_u = 3.0 uM, K_i = 1.0 uM, f_m = 0.50) gives C_u,ss = 12.0 nM, theta_t = 0.800, theta_off = 0.080, AUCR = 1.600, and t_1/2 = 6.931 h, passing all five thresholds.",
+          "objectives": [
+            "pharmacology-project-guide-objective-1",
+            "pharmacology-project-guide-objective-2",
+            "pharmacology-project-guide-objective-3"
+          ],
+          "question_ids": [
+            "pharmacology-project-guide:rehearsal-r1-cuss",
+            "pharmacology-project-guide:rehearsal-r1-thalf",
+            "pharmacology-project-guide:rehearsal-full-reconcile",
+            "pharmacology-project-guide:rehearsal-assumptions",
+            "pharmacology-project-guide:rehearsal-r2-to",
+            "pharmacology-project-guide:project-scope-boundary"
+          ],
+          "card_ids": [
+            "pharmacology-project-guide-card-1",
+            "pharmacology-project-guide-card-2",
+            "pharmacology-project-guide-card-3",
+            "pharmacology-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacology-module-16",
+      "title": "Cumulative Quantitative Synthesis: Coupled Receptor, Clearance & Turnover Conservation",
+      "source_ids": [
+        "pharmacology-ref-mit-ocw-hst-151-notes",
+        "pharmacology-ref-mit-ocw-hst-542j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "pharmacology-15",
+          "title": "Cumulative Quantitative Synthesis: Coupled Receptor, Clearance & Turnover Conservation",
+          "reading": "modules/14-cumulative-quantitative-synthesis.md",
+          "worked_example": "An end-to-end synthetic chain (V_1 = 10.0 L, k_12 = 0.60, k_21 = 0.40 h^-1, CL = 8.0 L/h, f_u = 0.25, R_0 = 120 nmol/h) gives V_ss = 25.0 L and C_u,ss = 3.75 nM, driving Hill activation to 0.900 (EC50 = 1.25 nM, n_H = 2.0) and rising to 0.971 under AUCR = 1.923.",
+          "objectives": [
+            "pharmacology-15-objective-1",
+            "pharmacology-15-objective-2",
+            "pharmacology-15-objective-3"
+          ],
+          "question_ids": [
+            "pharmacology-15:synth-cuss",
+            "pharmacology-15:synth-hill-occ",
+            "pharmacology-15:synth-audit-di",
+            "pharmacology-15:synth-limits-select",
+            "pharmacology-15:dimensional-check",
+            "pharmacology-15:coupled-uncertainty"
+          ],
+          "card_ids": [
+            "pharmacology-15-card-1",
+            "pharmacology-15-card-2",
+            "pharmacology-15-card-3",
+            "pharmacology-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacology-module-17",
+      "title": "Case Analysis: Structural Flip-Flop, Operational Degeneracy & Parameter Identifiability",
+      "source_ids": [
+        "pharmacology-ref-mit-ocw-hst-151-readings",
+        "pharmacology-ref-mit-ocw-20-320-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "pharmacology-16",
+          "title": "Case Analysis: Structural Flip-Flop, Operational Degeneracy & Parameter Identifiability",
+          "reading": "modules/15-model-identifiability-case-analysis.md",
+          "worked_example": "Bateman pairs (k_a=1.20, k_e=0.30 h^-1) and (0.30, 1.20 h^-1) share identical normalized trajectories and t_max = 1.540 h while differing 4-fold in V/F. Similarly, operational models (Emax=100, tau=3.0, K_A=40 nM) and (125, 1.5, 25 nM) both yield EC50 = 10.0 nM and E_asym = 75.0.",
+          "objectives": [
+            "pharmacology-16-objective-1",
+            "pharmacology-16-objective-2",
+            "pharmacology-16-objective-3"
+          ],
+          "question_ids": [
+            "pharmacology-16:flipflop-tmax",
+            "pharmacology-16:op-degeneracy-ratio",
+            "pharmacology-16:identifiability-di",
+            "pharmacology-16:identifiability-select",
+            "pharmacology-16:kinetics-degeneracy",
+            "pharmacology-16:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "pharmacology-16-card-1",
+            "pharmacology-16-card-2",
+            "pharmacology-16-card-3",
+            "pharmacology-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "pharmacology-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Receptor-Ligand Occupancy, Mass Action & Ligand Depletion practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "pharmacology-1-objective-1",
+        "pharmacology-1-objective-2",
+        "pharmacology-1-objective-3",
+        "pharmacology-outcome-1"
+      ],
+      "question_ids": [
+        "pharmacology-1:occupancy-kd",
+        "pharmacology-1:ligand-depletion-rl",
+        "pharmacology-1:scatchard-depletion-di",
+        "pharmacology-1:binding-isotherm-select",
+        "pharmacology-1:kd-kinetic-ratio",
+        "pharmacology-1:nonspecific-assay-role"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pharmacology-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Competitive Antagonism, Gaddum Balance & Schild pA2 Regression practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "pharmacology-2-objective-1",
+        "pharmacology-2-objective-2",
+        "pharmacology-2-objective-3",
+        "pharmacology-outcome-1"
+      ],
+      "question_ids": [
+        "pharmacology-2:schild-kb",
+        "pharmacology-2:cheng-prusoff-ki",
+        "pharmacology-2:schild-regression-di",
+        "pharmacology-2:gaddum-schild-select",
+        "pharmacology-2:insurmountable-contrast",
+        "pharmacology-2:ic50-vs-ki-condition"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pharmacology-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Black-Leff Operational Agonism, Partial Agonism & Receptor Reserve practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "pharmacology-3-objective-1",
+        "pharmacology-3-objective-2",
+        "pharmacology-3-objective-3",
+        "pharmacology-outcome-2"
+      ],
+      "question_ids": [
+        "pharmacology-3:operational-ec50",
+        "pharmacology-3:partial-agonist-max",
+        "pharmacology-3:furchgott-reserve-di",
+        "pharmacology-3:operational-select",
+        "pharmacology-3:occupancy-at-ec50",
+        "pharmacology-3:partial-agonist-competition"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pharmacology-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Allosteric Modulation & the Ternary Complex Model practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "pharmacology-4-objective-1",
+        "pharmacology-4-objective-2",
+        "pharmacology-4-objective-3",
+        "pharmacology-outcome-2"
+      ],
+      "question_ids": [
+        "pharmacology-4:allosteric-kapp",
+        "pharmacology-4:allosteric-ceiling-ratio",
+        "pharmacology-4:ternary-complex-di",
+        "pharmacology-4:ternary-select",
+        "pharmacology-4:pure-efficacy-pam",
+        "pharmacology-4:probe-dependence-implication"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pharmacology-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Hill/Emax Sigmoidal Pharmacodynamics & Joint Effect Models practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "pharmacology-5-objective-1",
+        "pharmacology-5-objective-2",
+        "pharmacology-5-objective-3",
+        "pharmacology-outcome-2"
+      ],
+      "question_ids": [
+        "pharmacology-5:hill-effect",
+        "pharmacology-5:hill-span-ratio",
+        "pharmacology-5:bliss-loewe-di",
+        "pharmacology-5:hill-joint-select",
+        "pharmacology-5:logit-slope",
+        "pharmacology-5:sham-bliss-artifact"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pharmacology-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "pH-Partitioning, Henderson-Hasselbalch Ionization & Ion Trapping practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "pharmacology-6-objective-1",
+        "pharmacology-6-objective-2",
+        "pharmacology-6-objective-3",
+        "pharmacology-outcome-4"
+      ],
+      "question_ids": [
+        "pharmacology-6:acid-partition-ratio",
+        "pharmacology-6:base-unionized-fraction",
+        "pharmacology-6:ion-trapping-di",
+        "pharmacology-6:ph-partition-select",
+        "pharmacology-6:acid-logd-shift",
+        "pharmacology-6:ion-permeability-limit"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pharmacology-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Abstract One-Compartment Mass-Balance ODEs: Clearance, Volume & AUC practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "pharmacology-7-objective-1",
+        "pharmacology-7-objective-2",
+        "pharmacology-7-objective-3",
+        "pharmacology-outcome-3"
+      ],
+      "question_ids": [
+        "pharmacology-7:one-comp-halflife",
+        "pharmacology-7:zero-order-css",
+        "pharmacology-7:one-comp-auc-di",
+        "pharmacology-7:one-comp-select",
+        "pharmacology-7:five-halflives",
+        "pharmacology-7:trapezoidal-tail"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pharmacology-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Intermittent Superposition, Accumulation Ratio & First-Order Absorption practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "pharmacology-8-objective-1",
+        "pharmacology-8-objective-2",
+        "pharmacology-8-objective-3",
+        "pharmacology-outcome-3"
+      ],
+      "question_ids": [
+        "pharmacology-8:accumulation-ratio",
+        "pharmacology-8:bateman-tmax",
+        "pharmacology-8:superposition-absorption-di",
+        "pharmacology-8:superposition-select",
+        "pharmacology-8:peak-trough-swing",
+        "pharmacology-8:tmax-mass-independence"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pharmacology-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Two-Compartment Synthetic Mass-Balance ODEs & Bi-Exponential Eigenvalues practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "pharmacology-9-objective-1",
+        "pharmacology-9-objective-2",
+        "pharmacology-9-objective-3",
+        "pharmacology-outcome-3"
+      ],
+      "question_ids": [
+        "pharmacology-9:two-comp-eigenvalues",
+        "pharmacology-9:two-comp-vss",
+        "pharmacology-9:biexponential-di",
+        "pharmacology-9:two-comp-select",
+        "pharmacology-9:volume-ordering",
+        "pharmacology-9:distribution-vs-elimination"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pharmacology-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Saturable Michaelis-Menten Elimination & Unbound Free-Fraction Scaling practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "pharmacology-10-objective-1",
+        "pharmacology-10-objective-2",
+        "pharmacology-10-objective-3",
+        "pharmacology-outcome-4"
+      ],
+      "question_ids": [
+        "pharmacology-10:mm-steady-state",
+        "pharmacology-10:mm-decay-time",
+        "pharmacology-10:nonlinear-fu-di",
+        "pharmacology-10:mm-fu-select",
+        "pharmacology-10:no-steady-state",
+        "pharmacology-10:hockey-stick-curve"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pharmacology-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Reversible & Mechanism-Based Enzyme Inhibition Interaction Ratios practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "pharmacology-11-objective-1",
+        "pharmacology-11-objective-2",
+        "pharmacology-11-objective-3",
+        "pharmacology-outcome-4"
+      ],
+      "question_ids": [
+        "pharmacology-11:reversible-aucr",
+        "pharmacology-11:tdi-enzyme-fraction",
+        "pharmacology-11:ddi-ratios-di",
+        "pharmacology-11:ddi-select",
+        "pharmacology-11:two-pathway-fm",
+        "pharmacology-11:tdi-preincubation"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pharmacology-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Indirect-Response Turnover PD (k_in/k_out) & Receptor Desensitization Kinetics practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "pharmacology-12-objective-1",
+        "pharmacology-12-objective-2",
+        "pharmacology-12-objective-3",
+        "pharmacology-outcome-5"
+      ],
+      "question_ids": [
+        "pharmacology-12:idr-steady-state",
+        "pharmacology-12:desensitization-fraction",
+        "pharmacology-12:turnover-hysteresis-di",
+        "pharmacology-12:idr-desens-select",
+        "pharmacology-12:model-iii-vs-iv",
+        "pharmacology-12:desensitization-relaxation-rate"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pharmacology-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic receptor occupancy, Schild shift, and two-compartment trace reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "pharmacology-13-objective-1",
+        "pharmacology-13-objective-2",
+        "pharmacology-13-objective-3",
+        "pharmacology-outcome-5"
+      ],
+      "question_ids": [
+        "pharmacology-13:ph02-occupancy",
+        "pharmacology-13:ph04-auc",
+        "pharmacology-13:lab-reconciliation",
+        "pharmacology-13:lab-provenance-select",
+        "pharmacology-13:ph05-missing-rule",
+        "pharmacology-13:sweep-independence"
+      ],
+      "points": 10
+    },
+    {
+      "id": "pharmacology-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coupled Effect-Compartment (k_e0) & Multi-Constraint Screening Trade-Offs practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "pharmacology-14-objective-1",
+        "pharmacology-14-objective-2",
+        "pharmacology-14-objective-3",
+        "pharmacology-outcome-6"
+      ],
+      "question_ids": [
+        "pharmacology-14:effect-peak-time",
+        "pharmacology-14:coupled-target-occ",
+        "pharmacology-14:coupled-tradeoffs-di",
+        "pharmacology-14:tradeoffs-select",
+        "pharmacology-14:ke0-limit",
+        "pharmacology-14:coupling-decoupled-lever"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pharmacology-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Coupled synthetic PK/PD project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "pharmacology-project-guide-objective-1",
+        "pharmacology-project-guide-objective-2",
+        "pharmacology-project-guide-objective-3",
+        "pharmacology-outcome-6"
+      ],
+      "question_ids": [
+        "pharmacology-project-guide:rehearsal-r1-cuss",
+        "pharmacology-project-guide:rehearsal-r1-thalf",
+        "pharmacology-project-guide:rehearsal-full-reconcile",
+        "pharmacology-project-guide:rehearsal-assumptions",
+        "pharmacology-project-guide:rehearsal-r2-to",
+        "pharmacology-project-guide:project-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "pharmacology-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: Coupled Receptor, Clearance & Turnover Conservation practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "pharmacology-15-objective-1",
+        "pharmacology-15-objective-2",
+        "pharmacology-15-objective-3",
+        "pharmacology-outcome-6"
+      ],
+      "question_ids": [
+        "pharmacology-15:synth-cuss",
+        "pharmacology-15:synth-hill-occ",
+        "pharmacology-15:synth-audit-di",
+        "pharmacology-15:synth-limits-select",
+        "pharmacology-15:dimensional-check",
+        "pharmacology-15:coupled-uncertainty"
+      ],
+      "points": 10
+    },
+    {
+      "id": "pharmacology-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Structural Flip-Flop, Operational Degeneracy & Parameter Identifiability practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "pharmacology-16-objective-1",
+        "pharmacology-16-objective-2",
+        "pharmacology-16-objective-3",
+        "pharmacology-outcome-6"
+      ],
+      "question_ids": [
+        "pharmacology-16:flipflop-tmax",
+        "pharmacology-16:op-degeneracy-ratio",
+        "pharmacology-16:identifiability-di",
+        "pharmacology-16:identifiability-select",
+        "pharmacology-16:kinetics-degeneracy",
+        "pharmacology-16:scope-exclusion-check"
+      ],
+      "points": 10
+    },
+    {
+      "id": "pharmacology-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Coupled synthetic PK/PD screening project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "pharmacology-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Pharmacology integrative model-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/receptor-compartment-traces.csv",
+    "assignments/pkpd-rehearsal.csv",
+    "assessment-specs/pkpd-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Pharmacology course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV virtual lab, optional coupled PK/PD screening project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All receptor preparations, chambers, micro-rate constants, binding constants, and screening parameters are abstract synthetic teaching models rather than clinical or experimental measurements.",
+    "Theoretical or practical human dosing calculations, clinical prescribing, patient therapeutic regimens, clinical trial execution, FDA/EMA regulatory approval pathways, GMP manufacturing, and pharmaceutical distribution or commercialization are strictly out of scope.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "Theoretical or practical human dosing calculations, clinical prescribing, and therapeutic regimens.",
+    "Clinical translation protocols, Phase 1-3 clinical trial design, and FDA/EMA regulatory approval pathways.",
+    "GMP pharmaceutical manufacturing, commercial drug distribution, and supply-chain operations.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}

@@ -1,0 +1,4828 @@
+{
+  "schema_version": "1.0",
+  "course_id": "pharmacology",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "pharmacology-1:occupancy-kd",
+      "type": "numeric",
+      "prompt": "An in-vitro synthetic receptor preparation has Kd = 6.0 nM and total binding capacity Bmax = 120.0 nM. At free ligand concentration [L] = 18.0 nM, calculate the specific bound complex concentration [RL] in nM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 90.0,
+        "unit": "nM",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Apply B = Bmax * [L] / (Kd + [L]).",
+        "solution": "[RL] = 120.0 * 18.0 / (6.0 + 18.0) = 90.0 nM.",
+        "lesson_ids": [
+          "pharmacology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "occ-02",
+            "prompt": "An alternate synthetic receptor preparation has Kd = 8.0 nM and Bmax = 80.0 nM. At free ligand [L] = 24.0 nM, calculate specific bound [RL] in nM. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 60.0,
+              "unit": "nM",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "amount": 1,
+                "length": -3
+              }
+            },
+            "feedback": {
+              "hint": "Use B = Bmax * [L] / (Kd + [L]).",
+              "solution": "[RL] = 80.0 * 24.0 / (8.0 + 24.0) = 60.0 nM.",
+              "lesson_ids": [
+                "pharmacology-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-1:ligand-depletion-rl",
+      "type": "numeric",
+      "prompt": "A high-density synthetic receptor suspension contains total receptor [R]_T = 8.0 nM, total added ligand [L]_T = 10.0 nM, and Kd = 2.0 nM. Accounting for ligand depletion, calculate the exact equilibrium complex concentration [RL] in nM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 5.52786404500042,
+        "unit": "nM",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Solve [RL]^2 - ([L]_T + [R]_T + Kd)*[RL] + [L]_T*[R]_T = 0 taking the smaller root.",
+        "solution": "S = 20.0 nM, discriminant = 400 - 320 = 80, [RL] = (20 - sqrt(80))/2 = 5.5279 nM.",
+        "lesson_ids": [
+          "pharmacology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-1:scatchard-depletion-di",
+      "type": "data_interpretation",
+      "prompt": "Reconcile a synthetic binding assay where [L]_free = 3 * Kd, total binding at [L] = 20.0 nM is 86.0 nM with linear nonspecific slope k_NS = 0.30, and [R]_T approaches Kd. Enter numeric answers as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "pharmacology-1-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "theta",
+          "type": "numeric",
+          "prompt": "Fractional receptor occupancy theta when [L]_free = 3 * Kd.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "b_spec",
+          "type": "numeric",
+          "prompt": "Specific binding [RL] in nM when total binding = 86.0 nM at [L] = 20.0 nM and k_NS = 0.30.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "depletion_regime",
+          "type": "single_choice",
+          "prompt": "Why does assuming [L]_free = [L]_T bias apparent Kd upward when [R]_T is comparable to Kd?",
+          "options": [
+            "Bound complex depletes free ligand, so higher total ligand is needed to reach 50% occupancy",
+            "Nonspecific binding becomes saturable at high receptor density",
+            "Mass-action dissociation rate k_off increases linearly with [R]_T"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "theta",
+            "type": "numeric",
+            "answer": 0.75,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "b_spec",
+            "type": "numeric",
+            "answer": 80.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "depletion_regime",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute theta = 3/(1+3), subtract k_NS * [L] from total binding, and consider conservation [L]_free = [L]_T - [RL].",
+        "solution": "theta = 0.75, B_spec = 86.0 - 0.30*20.0 = 80.0 nM, and depletion requires higher [L]_T for half-maximal occupancy.",
+        "lesson_ids": [
+          "pharmacology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-1:binding-isotherm-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding Langmuir binding, Scatchard transformation, and ligand depletion.",
+      "options": [
+        "At [L]_free = Kd, single-site non-cooperative occupancy equals 50%.",
+        "Spanning 10% to 90% equilibrium occupancy on a Langmuir isotherm requires an 81-fold increase in [L]_free.",
+        "Scatchard plotting (B/[L] vs B) correlates measurement errors across both axes, distorting ordinary least-squares Kd estimates.",
+        "If [R]_T = 5 * Kd, assuming [L]_free = [L]_T underestimates apparent EC50 rather than overestimating it."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "pharmacology-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the 9/1 vs (1/9) ratio (81-fold) and whether depletion lowers or raises free ligand.",
+        "solution": "Statements 0, 1, and 2 are true; depletion reduces free ligand, shifting apparent EC50 upward.",
+        "lesson_ids": [
+          "pharmacology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-1:kd-kinetic-ratio",
+      "type": "single_choice",
+      "prompt": "For a reversible bimolecular receptor-ligand interaction with k_on = 2.0e6 M^-1 s^-1 and k_off = 0.010 s^-1, what does Kd equal?",
+      "options": [
+        "5.0 nM",
+        "0.20 nM",
+        "200 nM",
+        "50 nM"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate Kd = k_off / k_on and convert M to nM (1 M = 10^9 nM).",
+        "solution": "Kd = 0.010 / 2.0e6 = 5.0e-9 M = 5.0 nM.",
+        "lesson_ids": [
+          "pharmacology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-1:nonspecific-assay-role",
+      "type": "single_choice",
+      "prompt": "How is linear nonspecific binding k_NS * [L] separated experimentally in an in-vitro radioligand assay?",
+      "options": [
+        "Co-incubate parallel samples with a large saturating excess of unlabeled orthosteric competitor to block specific sites",
+        "Double the receptor concentration [R]_T until k_NS vanishes",
+        "Fit only data above 100 * Kd where specific binding goes to zero",
+        "Assume nonspecific binding equals exactly 10% of total binding at every concentration"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Saturating unlabeled competitor displaces radioligand from finite specific receptors while leaving non-saturable partitioning intact.",
+        "solution": "Adding excess unlabeled competitor isolates nonspecific partitioning so specific binding = B_total - B_NS.",
+        "lesson_ids": [
+          "pharmacology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-2:schild-kb",
+      "type": "numeric",
+      "prompt": "In a synthetic receptor preparation, an orthosteric agonist exhibits EC50 = 12.0 nM alone and EC50' = 120.0 nM in the presence of 45.0 nM competitive antagonist B (with no depression of maximal response). Calculate the antagonist dissociation constant K_B in nM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "nM",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Use dose ratio DR = EC50'/EC50 and K_B = [B] / (DR - 1).",
+        "solution": "DR = 120.0 / 12.0 = 10.0, so K_B = 45.0 / (10.0 - 1.0) = 5.0 nM.",
+        "lesson_ids": [
+          "pharmacology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "kb-02",
+            "prompt": "In an alternate synthetic preparation, a competitive antagonist at [B] = 80.0 nM shifts agonist EC50 from 10.0 nM to 50.0 nM without changing Emax. Calculate K_B in nM. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 20.0,
+              "unit": "nM",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "amount": 1,
+                "length": -3
+              }
+            },
+            "feedback": {
+              "hint": "Compute DR = 50/10 and K_B = [B]/(DR - 1).",
+              "solution": "DR = 5.0, so K_B = 80.0 / 4.0 = 20.0 nM.",
+              "lesson_ids": [
+                "pharmacology-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-2:cheng-prusoff-ki",
+      "type": "numeric",
+      "prompt": "A competitive displacement assay uses radioligand probe at [L] = 9.0 nM (Kd = 3.0 nM) and measures IC50 = 32.0 nM for an unlabeled competitor. Calculate the intrinsic Cheng-Prusoff inhibition constant K_i in nM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 8.0,
+        "unit": "nM",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Apply K_i = IC50 / (1 + [L]/Kd).",
+        "solution": "K_i = 32.0 / (1 + 3.0) = 8.0 nM.",
+        "lesson_ids": [
+          "pharmacology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-2:schild-regression-di",
+      "type": "data_interpretation",
+      "prompt": "Analyze a synthetic Schild regression where K_B = 25.0 nM (2.50e-8 M) and antagonist is tested up to [B] = 100.0 nM. Enter numeric answers as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "pharmacology-2-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "pa2",
+          "type": "numeric",
+          "prompt": "Schild affinity index pA2 = -log10(K_B [M]) for K_B = 25.0 nM (2.50e-8 M).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dr_shifted",
+          "type": "numeric",
+          "prompt": "Predicted dose ratio DR = EC50'/EC50 at [B] = 100.0 nM when K_B = 25.0 nM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "schild_slope",
+          "type": "single_choice",
+          "prompt": "In a Schild plot of log10(DR - 1) vs log10([B]), what does a slope significantly below 1.0 indicate?",
+          "options": [
+            "Deviation from simple single-site competitive equilibrium (e.g., allosteric ceiling, mixed receptors, or non-equilibrium)",
+            "Pure competitive antagonism with zero ligand depletion",
+            "An irreversible covalent antagonist that lowers Emax linearly"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "pa2",
+            "type": "numeric",
+            "answer": 7.6020599913279625,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dr_shifted",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "schild_slope",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Convert nM to M (1e-9) for pA2 = -log10(K_B), use DR = 1 + [B]/K_B, and recall that pure competitive equilibrium requires unit Schild slope.",
+        "solution": "pA2 = 7.6021, DR = 5.0, and non-unit Schild slope indicates violation of simple single-site equilibrium.",
+        "lesson_ids": [
+          "pharmacology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-2:gaddum-schild-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate property of reversible competitive antagonism under the Gaddum equation.",
+      "options": [
+        "Apparent agonist dissociation constant scales as K_A * (1 + [B]/K_B).",
+        "Increasing agonist concentration [A] sufficiently high restores full receptor occupancy (surmountable antagonism).",
+        "At [B] = K_B, the agonist concentration-response curve shifts rightward by a factor of 2 (DR = 2).",
+        "Cheng-Prusoff K_i increases linearly with probe concentration [L] even when true affinity is constant."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "pharmacology-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember that IC50 rises with [L], whereas K_i corrects for [L]/Kd to stay probe-independent.",
+        "solution": "Statements 0, 1, and 2 hold; IC50 depends on [L], while K_i is intrinsic.",
+        "lesson_ids": [
+          "pharmacology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-2:insurmountable-contrast",
+      "type": "single_choice",
+      "prompt": "How does pure noncompetitive (or irreversible) antagonism differ visually from competitive antagonism on a semi-log agonist response curve with zero receptor reserve?",
+      "options": [
+        "Maximal response Emax decreases progressively without parallel rightward EC50 shift",
+        "EC50 shifts rightward in parallel forever with unchanged Emax",
+        "Schild slope becomes strictly 2.0 while Emax doubles",
+        "Agonist potency increases because antagonist stabilizes the active receptor state"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Without receptor reserve, removing functional receptors directly scales down achievable Emax.",
+        "solution": "Pure noncompetitive/irreversible blockade reduces maximal response when receptor reserve is absent.",
+        "lesson_ids": [
+          "pharmacology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-2:ic50-vs-ki-condition",
+      "type": "single_choice",
+      "prompt": "Under what radioligand assay condition does measured IC50 numerically approximate K_i within 10%?",
+      "options": [
+        "When probe concentration is small relative to its affinity ([L] <= 0.1 * Kd)",
+        "When probe concentration exceeds 10 * Kd",
+        "Whenever receptor density [R]_T exceeds 5 * Kd",
+        "Only when Hill slope equals 2.0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check Cheng-Prusoff IC50 = K_i * (1 + [L]/Kd).",
+        "solution": "When [L] <= 0.1 * Kd, the factor (1 + [L]/Kd) <= 1.10, so IC50 approximates K_i.",
+        "lesson_ids": [
+          "pharmacology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-3:operational-ec50",
+      "type": "numeric",
+      "prompt": "In a Black-Leff operational model (n = 1), a synthetic agonist has equilibrium dissociation constant K_A = 180.0 nM and transducer efficacy ratio tau = 8.0. Calculate its operational EC50 in nM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 20.0,
+        "unit": "nM",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Apply EC50 = K_A / (1 + tau).",
+        "solution": "EC50 = 180.0 / (1 + 8.0) = 20.0 nM.",
+        "lesson_ids": [
+          "pharmacology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "op-02",
+            "prompt": "In an alternate Black-Leff preparation (n = 1), an agonist has K_A = 250.0 nM and tau = 4.0. Calculate its operational EC50 in nM. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 50.0,
+              "unit": "nM",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "amount": 1,
+                "length": -3
+              }
+            },
+            "feedback": {
+              "hint": "Apply EC50 = K_A / (1 + tau).",
+              "solution": "EC50 = 250.0 / (1 + 4.0) = 50.0 nM.",
+              "lesson_ids": [
+                "pharmacology-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-3:partial-agonist-max",
+      "type": "numeric",
+      "prompt": "A synthetic partial agonist exhibits transducer ratio tau = 1.50 in a cellular system whose tissue maximum is Emax = 100.0 response units. Calculate the asymptotic maximal response E_asym achievable at saturating agonist concentration. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 60.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use E_asym = Emax * tau / (1 + tau).",
+        "solution": "E_asym = 100.0 * 1.50 / 2.50 = 60.0 units.",
+        "lesson_ids": [
+          "pharmacology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-3:furchgott-reserve-di",
+      "type": "data_interpretation",
+      "prompt": "A Furchgott irreversible receptor inactivation experiment yields a linear double-reciprocal fit 1/[A] = 0.020 nM^-1 + 5.0 * (1/[A']). Evaluate K_A, remaining receptor fraction q, and reserve interpretation. Enter numeric answers as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "pharmacology-3-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "ka_nm",
+          "type": "numeric",
+          "prompt": "Agonist dissociation constant K_A in nM from Furchgott slope = 5.0 and intercept = 0.020 nM^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "frac_rem",
+          "type": "numeric",
+          "prompt": "Fraction of functional receptors remaining (q = R_T'/R_T).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "reserve_meaning",
+          "type": "single_choice",
+          "prompt": "Why can an agonist with tau = 9.0 achieve 50% of E_asym while occupying fewer than 10% of total receptors?",
+          "options": [
+            "High transducer coupling efficiency amplifies small [RA] complexes into half-maximal downstream response",
+            "Receptor affinity K_A increases ten-fold after each binding event",
+            "Spare receptors permanently bind antagonist to raise baseline response"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ka_nm",
+            "type": "numeric",
+            "answer": 200.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "frac_rem",
+            "type": "numeric",
+            "answer": 0.2,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "reserve_meaning",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use K_A = (slope - 1)/intercept and q = 1/slope.",
+        "solution": "K_A = (5.0 - 1.0)/0.020 = 200.0 nM, q = 1/5.0 = 0.20, and high tau produces half-maximal response at low occupancy.",
+        "lesson_ids": [
+          "pharmacology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-3:operational-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about Black-Leff operational agonism and receptor reserve.",
+      "options": [
+        "Decreasing receptor density R_T reduces tau proportionally because tau = R_T / K_E.",
+        "When tau >> 1, EC50 is strictly smaller than dissociation constant K_A.",
+        "Partial agonists (tau <= 1) exhibit immediate drops in maximal response upon even modest irreversible receptor loss.",
+        "Two tissues with identical K_A but different R_T must display identical EC50 values."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "pharmacology-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember EC50 = K_A / (1 + R_T/K_E) depends on tissue receptor density R_T.",
+        "solution": "Statements 0, 1, and 2 hold; different R_T shifts tau and therefore changes EC50.",
+        "lesson_ids": [
+          "pharmacology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-3:occupancy-at-ec50",
+      "type": "single_choice",
+      "prompt": "In the Black-Leff model with tau = 8.0, what fraction of receptors theta = [RA]/R_T is occupied at [A] = EC50?",
+      "options": [
+        "0.100 (10%)",
+        "0.500 (50%)",
+        "0.800 (80%)",
+        "0.889 (88.9%)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Substitute [A] = K_A / (1 + tau) into theta = [A] / (K_A + [A]).",
+        "solution": "theta = 1 / (2 + tau) = 1 / (2 + 8) = 0.100.",
+        "lesson_ids": [
+          "pharmacology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-3:partial-agonist-competition",
+      "type": "single_choice",
+      "prompt": "When a high concentration of a weak partial agonist (tau_P = 0.20) is co-incubated with a full agonist (tau_F = 20) competing for the same orthosteric site, how does the partial agonist behave relative to the full agonist?",
+      "options": [
+        "It reduces maximal full-agonist response down toward the partial agonist's own ceiling, acting as a functional antagonist",
+        "It doubles the tissue Emax beyond the full-agonist asymptote",
+        "It converts into an irreversible covalent blocker",
+        "It leaves full-agonist occupancy unaffected because partial agonists bind allosterically"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Both ligands compete for the same site, so saturating with a low-efficacy ligand replaces high-tau complexes with low-tau complexes.",
+        "solution": "At high occupancy, a partial agonist displaces a full agonist and buffers response down toward its lower ceiling.",
+        "lesson_ids": [
+          "pharmacology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-4:allosteric-kapp",
+      "type": "numeric",
+      "prompt": "An orthosteric probe has K_A = 60.0 nM and binds simultaneously with a positive allosteric modulator (K_B = 100.0 nM, alpha = 6.0) present at [B] = 100.0 nM. Calculate the apparent dissociation constant K_A,app in nM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 17.142857142857142,
+        "unit": "nM",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Use K_A,app = K_A * (1 + [B]/K_B) / (1 + alpha * [B]/K_B).",
+        "solution": "K_A,app = 60.0 * (1 + 1.0)/(1 + 6.0) = 120.0/7.0 = 17.1429 nM.",
+        "lesson_ids": [
+          "pharmacology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "allo-02",
+            "prompt": "An orthosteric probe (K_A = 80.0 nM) is co-incubated with a PAM (K_B = 50.0 nM, alpha = 4.0) at [B] = 150.0 nM. Calculate K_A,app in nM. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 24.615384615384617,
+              "unit": "nM",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "amount": 1,
+                "length": -3
+              }
+            },
+            "feedback": {
+              "hint": "Use K_A,app = K_A * (1 + [B]/K_B) / (1 + alpha * [B]/K_B).",
+              "solution": "K_A,app = 80.0 * (1 + 3.0)/(1 + 12.0) = 320.0/13.0 = 24.6154 nM.",
+              "lesson_ids": [
+                "pharmacology-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-4:allosteric-ceiling-ratio",
+      "type": "numeric",
+      "prompt": "A negative allosteric modulator (NAM) has binding cooperativity alpha = 0.20 toward an orthosteric ligand with intrinsic K_A = 25.0 nM. Calculate the saturating upper limit of K_A,app in nM as [B] approaches infinity. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 125.0,
+        "unit": "nM",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Take the limit [B] -> infinity of K_A * (1 + [B]/K_B) / (1 + alpha*[B]/K_B).",
+        "solution": "lim K_A,app = K_A / alpha = 25.0 / 0.20 = 125.0 nM.",
+        "lesson_ids": [
+          "pharmacology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-4:ternary-complex-di",
+      "type": "data_interpretation",
+      "prompt": "Evaluate an operational ternary complex system with K_A = 100.0 nM, tau_A = 2.0, alpha = 5.0, and beta = 2.0 at modulator ratio [B]/K_B = 4.0. Enter numeric answers as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "pharmacology-4-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "kapp_high",
+          "type": "numeric",
+          "prompt": "Apparent K_A,app in nM at [B] = 4 * K_B for K_A = 100.0 nM and alpha = 5.0.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tau_eff",
+          "type": "numeric",
+          "prompt": "Effective operational transduction tau_eff at [B] = 4 * K_B for tau_A = 2.0, alpha = 5.0, beta = 2.0.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ceiling_feature",
+          "type": "single_choice",
+          "prompt": "Which experimental signature distinguishes a NAM (alpha = 0.20) from a competitive antagonist?",
+          "options": [
+            "Rightward EC50 shifts saturate at a finite ceiling (5-fold here) as [B] increases well above K_B",
+            "Rightward EC50 shifts grow linearly without bound at high [B]",
+            "Apparent K_A drops to zero at saturating [B]"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "kapp_high",
+            "type": "numeric",
+            "answer": 23.80952380952381,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tau_eff",
+            "type": "numeric",
+            "answer": 3.9047619047619047,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ceiling_feature",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute K_A,app = K_A*(1+r)/(1+alpha*r) and tau_eff = tau_A*(1+alpha*beta*r)/(1+alpha*r) with r = 4.0.",
+        "solution": "K_A,app = 23.8095 nM, tau_eff = 3.9048, and allosteric shifts saturate at a finite ceiling.",
+        "lesson_ids": [
+          "pharmacology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-4:ternary-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate consequence of the ternary complex allosteric model.",
+      "options": [
+        "Thermodynamic cycle closure forces the affinity shift of A by B (alpha) to equal the affinity shift of B by A.",
+        "Allosteric modulation is saturable: once all allosteric sites are occupied, further raising [B] produces no extra shift.",
+        "Probe dependence allows a single modulator to display alpha > 1 for one orthosteric probe and alpha < 1 for another.",
+        "When alpha = 1 and beta = 5.0, the modulator leaves orthosteric binding affinity unchanged while suppressing efficacy."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "pharmacology-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether beta = 5.0 > 1 amplifies or suppresses signaling efficacy.",
+        "solution": "Statements 0, 1, and 2 hold; beta > 1 enhances efficacy rather than suppressing it.",
+        "lesson_ids": [
+          "pharmacology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-4:pure-efficacy-pam",
+      "type": "single_choice",
+      "prompt": "How does a pure efficacy PAM (alpha = 1.0, beta = 4.0, tau_B = 0) affect a partial agonist's concentration-response curve?",
+      "options": [
+        "It increases E_asym and shifts operational EC50 slightly leftward via higher tau_eff without altering radioligand binding affinity K_A",
+        "It shifts EC50 rightward without changing E_asym",
+        "It abolishes all agonist binding by competing orthosterically",
+        "It leaves both E_asym and EC50 completely unchanged whenever alpha = 1"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check tau_eff = tau_A * (1 + alpha*beta*[B]/K_B) / (1 + alpha*[B]/K_B) when alpha = 1, beta > 1.",
+        "solution": "Higher tau_eff raises E_asym = Emax*tau_eff/(1+tau_eff) and lowers EC50 = K_A/(1+tau_eff) even when K_A,app = K_A.",
+        "lesson_ids": [
+          "pharmacology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-4:probe-dependence-implication",
+      "type": "single_choice",
+      "prompt": "Why does probe dependence require caution when screening an allosteric modulator against a synthetic surrogate agonist rather than the endogenous ligand?",
+      "options": [
+        "Cooperativity factors (alpha, beta) depend on the specific ternary complex conformation, so potency or direction can reverse between probes",
+        "Endogenous ligands cannot bind allosterically coupled receptors",
+        "Thermodynamic reciprocity violates mass conservation for endogenous agonists",
+        "Allosteric pockets permanently cross-link to surrogate ligands"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Different orthosteric scaffolds stabilize distinct receptor conformations, altering alpha and beta.",
+        "solution": "Probe dependence means cooperativity measured with one agonist need not hold for another agonist at the same receptor.",
+        "lesson_ids": [
+          "pharmacology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-5:hill-effect",
+      "type": "numeric",
+      "prompt": "A synthetic sigmoidal PD response follows E([C]) = 10.0 + 90.0 * [C]^2.0 / (20.0^2.0 + [C]^2.0). Calculate E in response units at [C] = 40.0 nM. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 82.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate [C]^2 / (EC50^2 + [C]^2) = 1600 / 2000 = 0.80.",
+        "solution": "E(40.0) = 10.0 + 90.0 * 0.80 = 82.0 units.",
+        "lesson_ids": [
+          "pharmacology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "hill-02",
+            "prompt": "An alternate synthetic sigmoidal curve follows E([C]) = 5.0 + 85.0 * [C]^2.0 / (10.0^2.0 + [C]^2.0). Calculate E at [C] = 30.0 nM. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 81.5,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 900 / (100 + 900) = 0.90.",
+              "solution": "E(30.0) = 5.0 + 85.0 * 0.90 = 81.5 units.",
+              "lesson_ids": [
+                "pharmacology-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-5:hill-span-ratio",
+      "type": "numeric",
+      "prompt": "For a cooperative synthetic PD switch with Hill slope n_H = 4.0, calculate the concentration ratio EC90 / EC10 spanning 10% to 90% maximal fractional effect. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.0,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply EC90 / EC10 = 81^(1 / n_H).",
+        "solution": "EC90 / EC10 = 81^(1/4) = 3.0.",
+        "lesson_ids": [
+          "pharmacology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-5:bliss-loewe-di",
+      "type": "data_interpretation",
+      "prompt": "Compare Bliss independence and Loewe additivity for a synthetic mixture where [A] = 15.0 nM (EC50,A = 30.0 nM, f_A = 0.40) and [B] = 12.0 nM (EC50,B = 40.0 nM, f_B = 0.50) together produce 50% effect. Enter numeric answers as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "pharmacology-5-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "bliss_pred",
+          "type": "numeric",
+          "prompt": "Bliss independence predicted combined fractional effect for f_A = 0.40 and f_B = 0.50.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "loewe_ci",
+          "type": "numeric",
+          "prompt": "Loewe Combination Index CI for [A] = 15.0 nM (EC50,A = 30.0 nM) plus [B] = 12.0 nM (EC50,B = 40.0 nM) achieving 50% effect.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "synergy_class",
+          "type": "single_choice",
+          "prompt": "How does the Loewe Combination Index classify the mixture above?",
+          "options": [
+            "Synergistic relative to Loewe additivity because CI = 0.80 < 1.0",
+            "Strictly additive because CI = 0.80 < 1.0",
+            "Antagonistic because CI = 0.80 < 1.0"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "bliss_pred",
+            "type": "numeric",
+            "answer": 0.7,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "loewe_ci",
+            "type": "numeric",
+            "answer": 0.8,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "synergy_class",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute f_Bliss = f_A + f_B - f_A*f_B and CI = [A]/EC50,A + [B]/EC50,B.",
+        "solution": "Bliss predicts 0.70, Loewe CI = 0.50 + 0.30 = 0.80 < 1.0 (synergistic under Loewe isobole).",
+        "lesson_ids": [
+          "pharmacology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-5:hill-joint-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid statement about Hill slopes and joint-action null models.",
+      "options": [
+        "Larger Hill coefficients n_H compress the concentration window between EC10 and EC90.",
+        "Bliss independence assumes two agents act via statistically independent mechanisms on non-overlapping targets.",
+        "A sham combination (compound mixed with itself) always satisfies Loewe additivity (CI = 1.0).",
+        "An empirical Hill slope n_H = 3.2 proves that the receptor physically contains at least four binding sites."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "pharmacology-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish phenomenological steepness n_H from literal binding-site stoichiometry.",
+        "solution": "Statements 0, 1, and 2 are accurate; n_H is phenomenological and reflects signal amplification as well as cooperativity.",
+        "lesson_ids": [
+          "pharmacology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-5:logit-slope",
+      "type": "single_choice",
+      "prompt": "In a Hill-plot regression of ln(f / (1 - f)) against ln([C]), what geometric feature equals the Hill coefficient n_H?",
+      "options": [
+        "The slope of the straight line",
+        "The vertical intercept at ln([C]) = 0",
+        "The negative reciprocal of the x-intercept",
+        "The area between EC10 and EC90"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Rearrange f = [C]^n_H / (EC50^n_H + [C]^n_H) to solve for f / (1 - f).",
+        "solution": "ln(f/(1-f)) = n_H * ln([C]) - n_H * ln(EC50), so n_H is the slope.",
+        "lesson_ids": [
+          "pharmacology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-5:sham-bliss-artifact",
+      "type": "single_choice",
+      "prompt": "Why can a sham combination of a steep-Hill compound (n_H = 3.0) with itself appear 'synergistic' under Bliss independence despite being non-synergistic under Loewe?",
+      "options": [
+        "Because (x + x)^3 exceeds 2 * x^3 at low concentrations, creating excess response above additive survival probability",
+        "Because Loewe additivity forbids steep Hill slopes",
+        "Because Bliss independence requires negative fractional effects",
+        "Because two aliquots of the same compound bind allosterically to one another"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare f(2x) against 2*f(x) - f(x)^2 for a convex threshold curve near the toe of the sigmoid.",
+        "solution": "Superlinear rise at the toe of a steep sigmoid makes f(2x) > 2*f(x) - f(x)^2, mimicking Bliss synergy.",
+        "lesson_ids": [
+          "pharmacology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-6:acid-partition-ratio",
+      "type": "numeric",
+      "prompt": "A synthetic weak acid (pKa = 4.4) equilibrates passively across a membrane permeable only to neutral HA, separating Chamber 1 (pH 7.4) and Chamber 2 (pH 5.4). Calculate the equilibrium total concentration ratio C_1 / C_2. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 91.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use C_1 / C_2 = (1 + 10^(pH1 - pKa)) / (1 + 10^(pH2 - pKa)).",
+        "solution": "C_1 / C_2 = (1 + 10^3) / (1 + 10^1) = 1001 / 11 = 91.0000.",
+        "lesson_ids": [
+          "pharmacology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ph-02",
+            "prompt": "An alternate synthetic weak acid (pKa = 5.0) equilibrates across a neutral-only membrane separating Chamber 1 (pH 7.0) and Chamber 2 (pH 6.0). Calculate C_1 / C_2. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 9.181818181818182,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (1 + 10^(7.0 - 5.0)) / (1 + 10^(6.0 - 5.0)).",
+              "solution": "C_1 / C_2 = (1 + 100) / (1 + 10) = 101 / 11 = 9.1818.",
+              "lesson_ids": [
+                "pharmacology-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-6:base-unionized-fraction",
+      "type": "numeric",
+      "prompt": "A synthetic weak base with pKa = 8.4 is dissolved in a buffer held at pH = 7.4. Calculate the unionized neutral fraction f_un. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.09090909090909091,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use f_un,base = 1 / (1 + 10^(pKa - pH)).",
+        "solution": "f_un = 1 / (1 + 10^(8.4 - 7.4)) = 1 / 11 = 0.09091.",
+        "lesson_ids": [
+          "pharmacology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-6:ion-trapping-di",
+      "type": "data_interpretation",
+      "prompt": "Evaluate pH-partitioning across Chamber A (pH 7.4) and Chamber B (pH 5.4) for a weak base (pKa = 8.0) and a weak acid (log P = 2.50, pKa = 5.4). Enter numeric answers as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "pharmacology-6-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "base_ratio",
+          "type": "numeric",
+          "prompt": "Equilibrium concentration ratio C_B / C_A for weak base (pKa = 8.0) between Chamber B (pH 5.4) and Chamber A (pH 7.4).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "logd_eff",
+          "type": "numeric",
+          "prompt": "Effective log D_7.4 for weak acid (log P = 2.50, pKa = 5.4) at pH 7.4.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "trapping_direction",
+          "type": "single_choice",
+          "prompt": "Which species experiences ion trapping inside an acidic chamber (pH 5.4) relative to a neutral chamber (pH 7.4)?",
+          "options": [
+            "Weak bases accumulate in the acidic chamber because protonated BH+ is membrane-impermeable",
+            "Weak acids accumulate in the acidic chamber because neutral HA is trapped",
+            "Both weak acids and weak bases concentrate equally in the acidic chamber"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "base_ratio",
+            "type": "numeric",
+            "answer": 80.12475911760292,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "logd_eff",
+            "type": "numeric",
+            "answer": 0.49567862621735737,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "trapping_direction",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use C_B/C_A = (1 + 10^(pKa - pH_B))/(1 + 10^(pKa - pH_A)) and log D = log P + log10(f_un).",
+        "solution": "C_B/C_A = 80.1248, log D_7.4 = 0.4957, and weak bases trap in the acidic chamber.",
+        "lesson_ids": [
+          "pharmacology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-6:ph-partition-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate principle of passive pH-partitioning across idealized lipid membranes.",
+      "options": [
+        "At passive steady state for neutral-only permeation, unionized concentration is equal on both sides of the membrane.",
+        "Weak acids concentrate on the higher-pH (more alkaline) side of a pH gradient.",
+        "Increasing ionization lowers log D_pH below intrinsic neutral log P.",
+        "When pH = pKa, 90% of a weak acid exists in the unionized neutral form."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "pharmacology-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that at pH = pKa, ionized and unionized species are equal (50% each).",
+        "solution": "Statements 0, 1, and 2 hold; at pH = pKa, f_un = 0.50 (50%).",
+        "lesson_ids": [
+          "pharmacology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-6:acid-logd-shift",
+      "type": "single_choice",
+      "prompt": "For a weak acid with pKa = 4.0 and log P = 3.0, what happens to log D when buffer pH rises from 4.0 to 7.0?",
+      "options": [
+        "log D drops by roughly 2.70 units because f_un falls from 0.50 to ~0.0010",
+        "log D increases by 3.0 units because A- is more lipophilic",
+        "log D stays fixed at 3.0 because log P is pH-independent",
+        "log D becomes negative only when pH drops below pKa"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare log10(1/2) = -0.301 with log10(1/1001) = -3.000.",
+        "solution": "Rising pH ionizes the weak acid, reducing f_un from 0.50 to ~10^-3 and dropping log D from 2.70 to ~0.00.",
+        "lesson_ids": [
+          "pharmacology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-6:ion-permeability-limit",
+      "type": "single_choice",
+      "prompt": "Why do real membranes exhibit smaller trapping ratios than the ideal pH-partitioning formula predicts across a 4-unit pH gradient?",
+      "options": [
+        "Finite nonzero membrane permeability of the ionized species (P_ion > 0) provides a leak pathway",
+        "Henderson-Hasselbalch ratios reverse sign above delta-pH = 2",
+        "Neutral solute concentration vanishes inside the lipid core",
+        "pKa increases linearly with membrane thickness"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "If charged species leak slowly across the bilayer, extreme gradients relax below ideal neutral-only predictions.",
+        "solution": "Finite ion permeability P_ion > 0 limits extreme equilibrium concentration ratios.",
+        "lesson_ids": [
+          "pharmacology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-7:one-comp-halflife",
+      "type": "numeric",
+      "prompt": "An abstract one-compartment chamber has apparent volume V = 40.0 L and first-order clearance CL = 5.0 L/h. Calculate the elimination half-life t_1/2 in hours. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5.545177444479562,
+        "unit": "h",
+        "tolerance": 0.03,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute k_e = CL / V and t_1/2 = ln(2) / k_e.",
+        "solution": "k_e = 5.0 / 40.0 = 0.125 h^-1, so t_1/2 = ln(2) / 0.125 = 5.5452 h.",
+        "lesson_ids": [
+          "pharmacology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "pk1-02",
+            "prompt": "An alternate one-compartment synthetic chamber has V = 30.0 L and CL = 6.0 L/h. Calculate t_1/2 in hours. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 3.4657359027997265,
+              "unit": "h",
+              "tolerance": 0.03,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute k_e = CL / V and t_1/2 = ln(2) / k_e.",
+              "solution": "k_e = 0.20 h^-1, so t_1/2 = ln(2) / 0.20 = 3.4657 h.",
+              "lesson_ids": [
+                "pharmacology-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-7:zero-order-css",
+      "type": "numeric",
+      "prompt": "A constant zero-order mass inflow R_0 = 24.0 mg/h enters a well-mixed synthetic chamber with CL = 4.0 L/h and V = 32.0 L. Calculate the steady-state concentration C_ss in mg/L. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 6.0,
+        "unit": "mg/L",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "At steady state, V dC/dt = R_0 - CL * C_ss = 0.",
+        "solution": "C_ss = R_0 / CL = 24.0 / 4.0 = 6.0 mg/L.",
+        "lesson_ids": [
+          "pharmacology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-7:one-comp-auc-di",
+      "type": "data_interpretation",
+      "prompt": "Analyze a linear one-compartment impulse trace (M_0 = 150.0 mg, V = 30.0 L, CL = 6.0 L/h). Enter numeric answers as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "pharmacology-7-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "auc_inf",
+          "type": "numeric",
+          "prompt": "Total exposure AUC_{0->inf} in mg*h/L after impulse M_0 = 150.0 mg into V = 30.0 L, CL = 6.0 L/h.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "c_at_10h",
+          "type": "numeric",
+          "prompt": "Chamber concentration C(10 h) in mg/L.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "auc_invariance",
+          "type": "single_choice",
+          "prompt": "If apparent volume V doubles to 60.0 L while CL stays 6.0 L/h and M_0 stays 150.0 mg, what happens to AUC_{0->inf}?",
+          "options": [
+            "AUC_{0->inf} remains 25.0 mg*h/L because AUC = M_0 / CL is independent of V",
+            "AUC_{0->inf} halves because initial concentration C_0 halves",
+            "AUC_{0->inf} doubles because half-life t_1/2 doubles"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "auc_inf",
+            "type": "numeric",
+            "answer": 25.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "c_at_10h",
+            "type": "numeric",
+            "answer": 0.6766764161830635,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "auc_invariance",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use AUC = M_0 / CL and C(t) = (M_0/V)*exp(-(CL/V)*t).",
+        "solution": "AUC = 25.0 mg*h/L, C(10 h) = 5.0 * exp(-2) = 0.6767 mg/L, and AUC = M_0/CL is V-invariant.",
+        "lesson_ids": [
+          "pharmacology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-7:one-comp-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate property of a linear one-compartment synthetic chamber.",
+      "options": [
+        "Clearance CL and volume V are independent primary parameters, whereas k_e = CL / V is derived.",
+        "Under constant zero-order inflow R_0 starting from C(0) = 0, C(t) reaches 75% of C_ss after two half-lives.",
+        "Doubling zero-order inflow R_0 doubles C_ss without changing the time required to reach 90% of steady state.",
+        "Increasing V while holding CL fixed decreases total AUC_{0->inf} following a fixed impulse M_0."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "pharmacology-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether V appears in AUC = M_0 / CL.",
+        "solution": "Statements 0, 1, and 2 hold; AUC_{0->inf} depends only on M_0 and CL.",
+        "lesson_ids": [
+          "pharmacology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-7:five-halflives",
+      "type": "single_choice",
+      "prompt": "Starting from zero initial mass under constant zero-order inflow R_0, what percentage of C_ss is reached after exactly 5 elimination half-lives?",
+      "options": [
+        "96.875%",
+        "87.50%",
+        "99.90%",
+        "50.00%"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate 1 - (1/2)^5.",
+        "solution": "1 - 2^-5 = 1 - 1/32 = 31/32 = 96.875%.",
+        "lesson_ids": [
+          "pharmacology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-7:trapezoidal-tail",
+      "type": "single_choice",
+      "prompt": "In non-compartmental analysis of a discrete synthetic concentration trace ending at (t_n, C_n), how is the unmeasured terminal tail AUC_{t_n -> inf} estimated assuming monoexponential decay?",
+      "options": [
+        "C_n / k_e using the log-linear terminal slope k_e",
+        "C_n * k_e",
+        "0.5 * C_n * t_n",
+        "C_0 / t_n"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Integrate C_n * exp(-k_e * (t - t_n)) from t_n to infinity.",
+        "solution": "Integrating the terminal exponential gives C_n / k_e.",
+        "lesson_ids": [
+          "pharmacology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-8:accumulation-ratio",
+      "type": "numeric",
+      "prompt": "Identical synthetic mass impulses are injected into a linear one-compartment chamber (t_1/2 = 6.0 h) at fixed interval Delta_t = 12.0 h. Calculate the steady-state peak accumulation ratio R_acc = C_ss,max / C_0. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.3333333333333333,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate R_acc = 1 / (1 - exp(-k_e * Delta_t)) with exp(-k_e * Delta_t) = 2^(-Delta_t / t_1/2).",
+        "solution": "Over 2 half-lives, residual fraction is 0.25, so R_acc = 1 / (1 - 0.25) = 1.3333.",
+        "lesson_ids": [
+          "pharmacology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "acc-02",
+            "prompt": "Identical synthetic impulses enter a chamber (t_1/2 = 8.0 h) every Delta_t = 8.0 h. Calculate R_acc = C_ss,max / C_0. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 2.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use R_acc = 1 / (1 - 2^(-Delta_t / t_1/2)).",
+              "solution": "Over 1 half-life, residual fraction is 0.50, so R_acc = 1 / 0.50 = 2.0000.",
+              "lesson_ids": [
+                "pharmacology-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-8:bateman-tmax",
+      "type": "numeric",
+      "prompt": "A synthetic first-order absorption reservoir (k_a = 1.20 h^-1) transfers solute into a central chamber (k_e = 0.20 h^-1). Calculate the time to peak concentration t_max in hours. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.791759469228055,
+        "unit": "h",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Apply t_max = ln(k_a / k_e) / (k_a - k_e).",
+        "solution": "t_max = ln(1.20 / 0.20) / (1.20 - 0.20) = ln(6) = 1.7918 h.",
+        "lesson_ids": [
+          "pharmacology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-8:superposition-absorption-di",
+      "type": "data_interpretation",
+      "prompt": "Analyze a first-order reservoir model with F = 0.80, M_0 = 100.0 mg, V = 25.0 L, CL = 5.0 L/h (k_e = 0.20 h^-1), k_a = 1.20 h^-1, and repeated interval Delta_t = 8.0 h. Enter numeric answers as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "pharmacology-8-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "css_avg",
+          "type": "numeric",
+          "prompt": "Time-averaged steady-state concentration C_avg,ss in mg/L for F = 0.80, M_0 = 100.0 mg, CL = 5.0 L/h, Delta_t = 8.0 h.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "c_peak",
+          "type": "numeric",
+          "prompt": "Single-input peak concentration C_max in mg/L for F = 0.80, M_0 = 100.0 mg, V = 25.0 L, k_a = 1.20 h^-1, k_e = 0.20 h^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "flip_flop_note",
+          "type": "single_choice",
+          "prompt": "In the Bateman equation, what happens to t_max if k_a and k_e are swapped numerically?",
+          "options": [
+            "t_max remains identical because ln(k_a/k_e)/(k_a - k_e) = ln(k_e/k_a)/(k_e - k_a)",
+            "t_max flips sign and becomes negative",
+            "t_max increases by factor k_a / k_e"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "css_avg",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "c_peak",
+            "type": "numeric",
+            "answer": 2.2362467800690538,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "flip_flop_note",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute C_avg,ss = F*M_0/(CL*Delta_t) and C_max = (F*M_0/V)*exp(-k_e*t_max).",
+        "solution": "C_avg,ss = 2.0 mg/L, C_max = 2.2362 mg/L, and t_max is symmetric in (k_a, k_e).",
+        "lesson_ids": [
+          "pharmacology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-8:superposition-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate property of linear periodic impulse superposition and Bateman first-order input.",
+      "options": [
+        "At periodic steady state, C_ss,max - C_ss,min equals single-impulse C_0 = M_0 / V.",
+        "Mean steady-state concentration C_avg,ss depends on F*M_0/(CL*Delta_t) and is independent of V.",
+        "At t = t_max in the Bateman curve, instantaneous input rate k_a * A_in equals instantaneous elimination rate CL * C.",
+        "Raising k_a from 1.20 h^-1 to 2.40 h^-1 increases total AUC_{0->inf} when F and CL remain fixed."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "pharmacology-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether k_a alters total AUC = F * M_0 / CL.",
+        "solution": "Statements 0, 1, and 2 hold; k_a changes peak timing and height, not total AUC.",
+        "lesson_ids": [
+          "pharmacology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-8:peak-trough-swing",
+      "type": "single_choice",
+      "prompt": "For periodic impulses injected at interval Delta_t = 2 * t_1/2, what is the steady-state peak-to-trough ratio C_ss,max / C_ss,min?",
+      "options": [
+        "4.0",
+        "2.0",
+        "1.333",
+        "0.25"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute exp(+k_e * Delta_t) = 2^(Delta_t / t_1/2).",
+        "solution": "C_ss,min = C_ss,max * exp(-k_e * Delta_t) = C_ss,max * 0.25, so peak/trough = 4.0.",
+        "lesson_ids": [
+          "pharmacology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-8:tmax-mass-independence",
+      "type": "single_choice",
+      "prompt": "In a linear one-compartment Bateman input model, how does doubling input mass M_0 affect peak time t_max?",
+      "options": [
+        "t_max remains completely unchanged because linear rates k_a and k_e do not depend on mass",
+        "t_max doubles proportionally with M_0",
+        "t_max halves because elimination accelerates",
+        "t_max shifts rightward by ln(2) / k_e"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect t_max = ln(k_a / k_e) / (k_a - k_e).",
+        "solution": "Because M_0 cancels when solving dC/dt = 0, t_max is mass-independent in linear models.",
+        "lesson_ids": [
+          "pharmacology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-9:two-comp-eigenvalues",
+      "type": "numeric",
+      "prompt": "A synthetic two-compartment mammillary system has micro-rate constants k_10 = 0.25 h^-1, k_12 = 0.45 h^-1, and k_21 = 0.30 h^-1. Calculate the fast hybrid eigenvalue alpha in h^-1. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.9183300132670378,
+        "unit": "h^-1",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Solve lambda^2 - (k_10 + k_12 + k_21)*lambda + k_10*k_21 = 0 taking the larger root.",
+        "solution": "alpha + beta = 1.00, alpha*beta = 0.075, so alpha = (1 + sqrt(0.70))/2 = 0.9183 h^-1.",
+        "lesson_ids": [
+          "pharmacology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "pk2-02",
+            "prompt": "An alternate two-compartment system has k_10 = 0.40 h^-1, k_12 = 0.60 h^-1, and k_21 = 0.20 h^-1. Calculate the fast eigenvalue alpha in h^-1. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 1.1291502622129181,
+              "unit": "h^-1",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Solve lambda^2 - 1.20*lambda + 0.080 = 0 taking the larger root.",
+              "solution": "alpha = (1.20 + sqrt(1.44 - 0.32))/2 = 1.1292 h^-1.",
+              "lesson_ids": [
+                "pharmacology-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-9:two-comp-vss",
+      "type": "numeric",
+      "prompt": "Given central volume V_1 = 12.0 L and exchange constants k_12 = 0.45 h^-1 and k_21 = 0.30 h^-1, calculate the equilibrium steady-state volume of distribution V_ss in liters. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 30.0,
+        "unit": "L",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 3
+        }
+      },
+      "feedback": {
+        "hint": "Apply V_ss = V_1 * (1 + k_12 / k_21).",
+        "solution": "V_ss = 12.0 * (1 + 1.50) = 30.0 L.",
+        "lesson_ids": [
+          "pharmacology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-9:biexponential-di",
+      "type": "data_interpretation",
+      "prompt": "Analyze two-compartment eigenvalues (k_10 = 0.25, k_12 = 0.45, k_21 = 0.30 h^-1) and integrate C_1(t) = 8.0*exp(-1.0*t) + 4.0*exp(-0.10*t) mg/L. Enter numeric answers as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "pharmacology-9-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "beta_rate",
+          "type": "numeric",
+          "prompt": "Slow hybrid eigenvalue beta in h^-1 for k_10 = 0.25, k_12 = 0.45, k_21 = 0.30 h^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "auc_total",
+          "type": "numeric",
+          "prompt": "Total AUC_{0->inf} in mg*h/L for bi-exponential trace C_1(t) = 8.0*exp(-1.0*t) + 4.0*exp(-0.10*t).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "vbeta_vs_vss",
+          "type": "single_choice",
+          "prompt": "Why does terminal-phase volume V_beta = CL / beta strictly exceed equilibrium V_ss during the post-distribution phase?",
+          "options": [
+            "Ongoing irreversible exit from V_1 keeps peripheral mass A_2 above its steady-state ratio relative to A_1",
+            "Clearance CL is zero during the alpha distribution phase",
+            "V_beta equals V_1 minus peripheral volume V_2"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "beta_rate",
+            "type": "numeric",
+            "answer": 0.08166998673296222,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "auc_total",
+            "type": "numeric",
+            "answer": 48.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "vbeta_vs_vss",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute beta = (S - sqrt(S^2 - 4P))/2 and integrate A/alpha + B/beta.",
+        "solution": "beta = 0.0817 h^-1, AUC = 8.0 + 40.0 = 48.0 mg*h/L, and pseudo-equilibrium excess in A_2 makes V_beta > V_ss.",
+        "lesson_ids": [
+          "pharmacology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-9:two-comp-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate relationship in a linear two-compartment mammillary system with elimination from central V_1 only.",
+      "options": [
+        "The sum of hybrid rate constants equals alpha + beta = k_10 + k_12 + k_21.",
+        "The product of hybrid rate constants equals alpha * beta = k_10 * k_21.",
+        "Total clearance equals CL = k_10 * V_1 = M_0 / (A/alpha + B/beta).",
+        "Equilibrium volume V_ss depends on elimination constant k_10."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "pharmacology-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check V_ss = V_1 * (1 + k_12/k_21) to see whether k_10 appears.",
+        "solution": "Statements 0, 1, and 2 hold; V_ss is independent of k_10.",
+        "lesson_ids": [
+          "pharmacology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-9:volume-ordering",
+      "type": "single_choice",
+      "prompt": "Which strict ordering always holds among apparent distribution volumes in a linear two-compartment mammillary model (k_10, k_12, k_21 > 0)?",
+      "options": [
+        "V_1 < V_ss < V_beta",
+        "V_beta < V_ss < V_1",
+        "V_ss < V_1 < V_beta",
+        "V_1 = V_ss = V_beta"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare V_1, V_1*(1 + k_12/k_21), and CL / beta.",
+        "solution": "Since k_12/k_21 > 0 and beta < k_10*k_21/(k_21+k_12), V_1 < V_ss < V_beta always holds.",
+        "lesson_ids": [
+          "pharmacology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-9:distribution-vs-elimination",
+      "type": "single_choice",
+      "prompt": "When an impulse enters V_1 and decays by 70% within the first hour primarily via transfer into peripheral chamber V_2 (k_12 >> k_10), what mistake occurs if an analyst mistakes the initial alpha slope for true elimination rate k_10?",
+      "options": [
+        "They drastically overestimate irreversible clearance CL and underestimate true terminal persistence",
+        "They overestimate V_ss by neglecting V_1",
+        "They find negative AUC_{0->inf}",
+        "They predict zero peripheral accumulation"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distribution moves mass reversibly out of V_1 without permanently removing it from the system.",
+        "solution": "Confusing distribution alpha with irreversible elimination k_10 overestimates clearance and misses slow terminal washout.",
+        "lesson_ids": [
+          "pharmacology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-10:mm-steady-state",
+      "type": "numeric",
+      "prompt": "A synthetic chamber exhibits saturable Michaelis-Menten elimination with Vmax = 60.0 mg/h and Km = 10.0 mg/L under constant zero-order inflow R_0 = 45.0 mg/h. Calculate the steady-state concentration C_ss in mg/L. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 30.0,
+        "unit": "mg/L",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Solve R_0 = Vmax * C_ss / (Km + C_ss).",
+        "solution": "C_ss = Km * R_0 / (Vmax - R_0) = 10.0 * 45.0 / 15.0 = 30.0 mg/L.",
+        "lesson_ids": [
+          "pharmacology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "mm-02",
+            "prompt": "An alternate saturable chamber has Vmax = 80.0 mg/h, Km = 12.0 mg/L, and constant inflow R_0 = 60.0 mg/h. Calculate C_ss in mg/L. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 36.0,
+              "unit": "mg/L",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "mass": 1,
+                "length": -3
+              }
+            },
+            "feedback": {
+              "hint": "Apply C_ss = Km * R_0 / (Vmax - R_0).",
+              "solution": "C_ss = 12.0 * 60.0 / 20.0 = 36.0 mg/L.",
+              "lesson_ids": [
+                "pharmacology-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-10:mm-decay-time",
+      "type": "numeric",
+      "prompt": "In a chamber with normalized capacity v_max = Vmax/V = 4.0 mg/(L*h) and Km = 8.0 mg/L (zero inflow), calculate the time in hours required for concentration to decay from C_0 = 16.0 mg/L to C(t) = 4.0 mg/L. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.772588722239782,
+        "unit": "h",
+        "tolerance": 0.03,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Use t = [Km * ln(C_0 / C(t)) + (C_0 - C(t))] / v_max.",
+        "solution": "t = (8.0*ln(4) + 12.0) / 4.0 = 2*ln(4) + 3 = 5.7726 h.",
+        "lesson_ids": [
+          "pharmacology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-10:nonlinear-fu-di",
+      "type": "data_interpretation",
+      "prompt": "Evaluate apparent saturable clearance at C = 20.0 mg/L (Vmax = 60.0 mg/h, Km = 10.0 mg/L) and unbound scaling (f_u = 0.050, C_total,ss = 40.0 mg/L). Enter numeric answers as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "pharmacology-10-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "cl_at_c",
+          "type": "numeric",
+          "prompt": "Apparent clearance CL(C) in L/h at C = 20.0 mg/L when Vmax = 60.0 mg/h and Km = 10.0 mg/L.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cu_ss",
+          "type": "numeric",
+          "prompt": "Unbound steady-state concentration C_u,ss in mg/L when f_u = 0.050 and C_total,ss = 40.0 mg/L.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fu_invariance",
+          "type": "single_choice",
+          "prompt": "In a low-extraction linear chamber receiving constant inflow R_0, what happens if free fraction f_u doubles while intrinsic clearance CL_int stays constant?",
+          "options": [
+            "C_total,ss halves while unbound active concentration C_u,ss remains strictly invariant",
+            "Both C_total,ss and C_u,ss double proportionally",
+            "C_u,ss doubles while C_total,ss stays constant"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cl_at_c",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cu_ss",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fu_invariance",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use CL(C) = Vmax/(Km + C), C_u = f_u * C_total, and C_u,ss = R_0 / CL_int.",
+        "solution": "CL(20) = 2.0 L/h, C_u,ss = 2.0 mg/L, and C_u,ss = R_0/CL_int is invariant to f_u in low-extraction linear chambers.",
+        "lesson_ids": [
+          "pharmacology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-10:mm-fu-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate feature of Michaelis-Menten clearance and unbound scaling.",
+      "options": [
+        "When C << Km, clearance approaches constant Vmax / Km and decay is approximately exponential.",
+        "When C >> Km, mass elimination rate approaches constant zero-order Vmax.",
+        "When inflow R_0 approaches Vmax, steady-state concentration diverges hyperbolically.",
+        "Doubling impulse mass M_0 in the saturated regime increases AUC_{0->inf} by exactly two-fold."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "pharmacology-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that clearance drops as C rises, so AUC grows more than proportionally with M_0.",
+        "solution": "Statements 0, 1, and 2 hold; saturation causes super-proportional (>2x) increases in AUC.",
+        "lesson_ids": [
+          "pharmacology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-10:no-steady-state",
+      "type": "single_choice",
+      "prompt": "What happens in a pure Michaelis-Menten chamber if constant zero-order inflow R_0 exceeds Vmax?",
+      "options": [
+        "No finite steady state exists; concentration rises continuously at asymptotic rate (R_0 - Vmax)/V",
+        "Concentration plateaus at Km * R_0 / (R_0 - Vmax)",
+        "Apparent clearance rises above Vmax/Km to restore balance",
+        "Km shifts upward automatically until Vmax equals R_0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare maximum elimination capacity Vmax against constant supply rate R_0.",
+        "solution": "When supply R_0 > Vmax, elimination saturates below supply and mass accumulates indefinitely.",
+        "lesson_ids": [
+          "pharmacology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-10:hockey-stick-curve",
+      "type": "single_choice",
+      "prompt": "On a semi-log plot of ln(C) versus time following a very large impulse (C_0 >> Km), what characteristic shape appears as concentration falls through Km?",
+      "options": [
+        "An initial shallow convex shoulder (zero-order phase) curving downward into a steeper linear exponential tail (first-order phase)",
+        "A straight line with constant slope from t = 0 onward",
+        "An immediate steep vertical drop followed by an upward rebound",
+        "A concave upward curve whose slope flattens as C drops below Km"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "At C >> Km, -d(ln C)/dt = v_max/C is small; as C drops below Km, -d(ln C)/dt increases to v_max/Km.",
+        "solution": "Relative fractional decay accelerates as C drops below Km, creating a convex downward hockey-stick curve.",
+        "lesson_ids": [
+          "pharmacology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-11:reversible-aucr",
+      "type": "numeric",
+      "prompt": "A synthetic substrate is cleared with fraction metabolized f_m = 0.80 through a pathway inhibited reversibly by [I]_u = 6.0 uM (K_i = 2.0 uM). Calculate the static exposure ratio AUCR = AUC'/AUC. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.5,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply AUCR = 1 / (f_m / (1 + [I]_u/K_i) + (1 - f_m)).",
+        "solution": "AUCR = 1 / (0.80/4.0 + 0.20) = 1 / 0.40 = 2.500.",
+        "lesson_ids": [
+          "pharmacology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ddi-02",
+            "prompt": "An alternate substrate has f_m = 0.90 through a pathway inhibited reversibly by [I]_u = 8.0 uM (K_i = 1.0 uM). Calculate AUCR. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 5.0,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply AUCR = 1 / (f_m / (1 + [I]_u/K_i) + (1 - f_m)).",
+              "solution": "AUCR = 1 / (0.90/9.0 + 0.10) = 1 / 0.20 = 5.000.",
+              "lesson_ids": [
+                "pharmacology-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-11:tdi-enzyme-fraction",
+      "type": "numeric",
+      "prompt": "A mechanism-based enzyme inactivator has k_inact = 0.060 min^-1, K_I = 4.0 uM, unbound [I]_u = 2.0 uM, and basal enzyme turnover k_deg = 0.0050 min^-1. Calculate the steady-state remaining active enzyme fraction E_ss / E_0. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.19999999999999998,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute k_obs = k_inact * [I]_u / (K_I + [I]_u), then E_ss/E_0 = k_deg / (k_deg + k_obs).",
+        "solution": "k_obs = 0.020 min^-1, so E_ss/E_0 = 0.0050 / (0.0050 + 0.020) = 0.200.",
+        "lesson_ids": [
+          "pharmacology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-11:ddi-ratios-di",
+      "type": "data_interpretation",
+      "prompt": "Reconcile mechanism-based inactivation parameters (k_inact = 0.060 min^-1, K_I = 4.0 uM, [I]_u = 2.0 uM, k_deg = 0.0050 min^-1, f_m = 0.75). Enter numeric answers as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "pharmacology-11-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "kobs",
+          "type": "numeric",
+          "prompt": "Pseudo-first-order inactivation rate k_obs in min^-1 for k_inact = 0.060 min^-1, K_I = 4.0 uM, [I]_u = 2.0 uM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "aucr_tdi",
+          "type": "numeric",
+          "prompt": "TDI exposure ratio AUCR_TDI when f_m = 0.75 and k_obs / k_deg = 4.0.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fm_ceiling",
+          "type": "single_choice",
+          "prompt": "What is the theoretical maximum AUCR achievable at infinite inhibitor concentration when f_m = 0.75?",
+          "options": [
+            "4.0, set by the uninhibited orthogonal clearance fraction 1 / (1 - f_m)",
+            "Infinite AUCR regardless of orthogonal pathways",
+            "1.75, equal to 1 + f_m"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "kobs",
+            "type": "numeric",
+            "answer": 0.02,
+            "unit": "",
+            "tolerance": 0.001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "aucr_tdi",
+            "type": "numeric",
+            "answer": 2.5,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fm_ceiling",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate k_obs, substitute k_obs/k_deg = 4.0 into AUCR_TDI, and evaluate the [I] -> inf limit.",
+        "solution": "k_obs = 0.020 min^-1, AUCR_TDI = 2.500, and maximum AUCR = 1/(1 - 0.75) = 4.0.",
+        "lesson_ids": [
+          "pharmacology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-11:ddi-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate principle of static mechanistic enzyme inhibition ratios.",
+      "options": [
+        "A single pathway with f_m = 0.50 can never produce an exposure ratio above AUCR = 2.0 by inhibition alone.",
+        "In TDI, persistent enzyme loss depends on the ratio k_obs / k_deg rather than reversible affinity alone.",
+        "After removing a mechanism-based inactivator, enzyme activity recovers on the de novo synthesis timescale 1 / k_deg.",
+        "If f_m = 0.95 and [I]_u = K_i, AUCR equals 1.05."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "pharmacology-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Evaluate 1 / (0.95/2 + 0.05) = 1 / 0.525 = 1.905.",
+        "solution": "Statements 0, 1, and 2 hold; at f_m = 0.95 and [I]_u = K_i, AUCR = 1.905.",
+        "lesson_ids": [
+          "pharmacology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-11:two-pathway-fm",
+      "type": "single_choice",
+      "prompt": "Why does inhibiting a minor pathway (f_m = 0.20) by 90% cause only a minimal change in total substrate AUC (AUCR = 1.22)?",
+      "options": [
+        "The orthogonal 80% clearance pathway continues clearing substrate unhindered, bounding total clearance drop",
+        "Reversible inhibitors automatically upregulate the minor pathway",
+        "Total AUC depends only on distribution volume V_ss",
+        "K_i drops proportionally whenever f_m < 0.50"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute 1 / (0.20*0.10 + 0.80) = 1 / 0.82 = 1.22.",
+        "solution": "High orthogonal clearance (1 - f_m = 0.80) buffers total substrate exposure against single-pathway blockade.",
+        "lesson_ids": [
+          "pharmacology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-11:tdi-preincubation",
+      "type": "single_choice",
+      "prompt": "Which in-vitro assay signature distinguishes mechanism-based inactivation (TDI) from rapid reversible inhibition?",
+      "options": [
+        "IC50 shifts progressively leftward as pre-incubation duration with cofactor increases before substrate addition",
+        "Inhibition reverses instantaneously upon 100-fold buffer dilution",
+        "Hill slope equals exactly 1.0 with zero pre-incubation time dependence",
+        "Adding excess substrate completely prevents loss of enzyme activity even after covalent adduction"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Covalent inactivation accumulates irreversibly over pre-incubation time t.",
+        "solution": "Time-dependent leftward IC50 shift with pre-incubation is the classic diagnostic signature of TDI.",
+        "lesson_ids": [
+          "pharmacology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-12:idr-steady-state",
+      "type": "numeric",
+      "prompt": "An indirect-response Model I (inhibition of k_in) has k_in = 12.0 units/h, k_out = 0.30 h^-1, I_max = 0.80, and IC50 = 10.0 nM. Calculate the steady-state response R_ss at constant concentration C = 30.0 nM. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 16.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute R_0 = k_in / k_out, then R_ss = R_0 * (1 - I_max * C / (IC50 + C)).",
+        "solution": "R_0 = 40.0, H_1 = 1 - 0.80*(30/40) = 0.40, so R_ss = 40.0 * 0.40 = 16.00.",
+        "lesson_ids": [
+          "pharmacology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "idr-02",
+            "prompt": "An alternate Model I turnover system has k_in = 15.0 units/h, k_out = 0.25 h^-1, I_max = 0.90, and IC50 = 20.0 nM. Calculate R_ss at constant C = 40.0 nM. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 24.0,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute R_0 = k_in / k_out and R_ss = R_0 * (1 - I_max * C / (IC50 + C)).",
+              "solution": "R_0 = 60.0, H_1 = 1 - 0.90*(40/60) = 0.40, so R_ss = 24.00.",
+              "lesson_ids": [
+                "pharmacology-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-12:desensitization-fraction",
+      "type": "numeric",
+      "prompt": "In a two-state receptor desensitization model, receptors transition from active R_A to refractory R_D at rate k_des * theta with k_des = 0.12 min^-1 (held at theta = 1.0) and recover at k_res = 0.030 min^-1. Calculate the steady-state active receptor fraction f_A,ss. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.2,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply f_A,ss = k_res / (k_res + k_des * theta).",
+        "solution": "f_A,ss = 0.030 / (0.030 + 0.12) = 0.200.",
+        "lesson_ids": [
+          "pharmacology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-12:turnover-hysteresis-di",
+      "type": "data_interpretation",
+      "prompt": "Analyze indirect-response turnover (k_in = 12.0 units/h, k_out = 0.30 h^-1) under Model IV (S_max = 3.0, SC50 = 20.0 nM, C = 40.0 nM) and transient hysteresis direction. Enter numeric answers as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "pharmacology-12-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r0_base",
+          "type": "numeric",
+          "prompt": "Baseline turnover steady state R_0 = k_in / k_out for k_in = 12.0 units/h and k_out = 0.30 h^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rss_m4",
+          "type": "numeric",
+          "prompt": "Steady-state response R_ss under Model IV (stimulation of k_out) with S_max = 3.0, SC50 = 20.0 nM at C = 40.0 nM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "hysteresis_loop",
+          "type": "single_choice",
+          "prompt": "When plotting R(t) versus C(t) during a transient pulse for a Model III stimulation system with slow k_out, which hysteresis orientation emerges?",
+          "options": [
+            "Counter-clockwise hysteresis (response peaks after concentration and remains elevated as C falls)",
+            "Clockwise hysteresis (response peaks before concentration due to rapid tolerance)",
+            "Zero hysteresis (strictly superimposed rising and falling trajectories)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r0_base",
+            "type": "numeric",
+            "answer": 40.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rss_m4",
+            "type": "numeric",
+            "answer": 13.333333333333334,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "hysteresis_loop",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute R_0 = k_in/k_out and R_ss = R_0 / (1 + S_max*C/(SC50+C)).",
+        "solution": "R_0 = 40.0, R_ss,IV = 13.3333, and slow turnover lag generates counter-clockwise hysteresis.",
+        "lesson_ids": [
+          "pharmacology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-12:idr-desens-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about indirect-response turnover models and receptor desensitization.",
+      "options": [
+        "Baseline steady state prior to perturbation equals R_0 = k_in / k_out across all four Dayneka-Jusko models.",
+        "Inhibiting loss rate k_out (Model II) raises steady-state response R_ss above R_0.",
+        "Receptor desensitization during sustained agonist exposure produces clockwise hysteresis in R vs C plots.",
+        "In Model I (inhibiting k_in), the return to baseline after drug washout is governed by I_max rather than k_out."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "pharmacology-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check what parameter controls recovery of R(t) once C -> 0.",
+        "solution": "Statements 0, 1, and 2 hold; post-washout return in Model I relaxes exponentially at rate k_out.",
+        "lesson_ids": [
+          "pharmacology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-12:model-iii-vs-iv",
+      "type": "single_choice",
+      "prompt": "Which indirect-response model produces an **increase** in R(t) by accelerating production rate k_in?",
+      "options": [
+        "Model III (stimulation of k_in)",
+        "Model I (inhibition of k_in)",
+        "Model IV (stimulation of k_out)",
+        "Model II (inhibition of k_out)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Models I & II inhibit; Models III & IV stimulate.",
+        "solution": "Model III stimulates k_in, driving R_ss upward by factor (1 + S_max*C/(SC50+C)).",
+        "lesson_ids": [
+          "pharmacology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-12:desensitization-relaxation-rate",
+      "type": "single_choice",
+      "prompt": "How fast does active receptor pool R_A(t) relax toward its new steady state during constant agonist occupancy theta = 1.0?",
+      "options": [
+        "With effective rate constant k_res + k_des * theta",
+        "With rate constant k_des - k_res",
+        "With rate constant k_res only",
+        "Instantaneously regardless of k_des and k_res"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect the coefficient of R_A in dR_A/dt = k_res*R_T - (k_res + k_des*theta)*R_A.",
+        "solution": "Relaxation rate equals the sum of forward and reverse rates: k_res + k_des * theta.",
+        "lesson_ids": [
+          "pharmacology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-13:ph02-occupancy",
+      "type": "numeric",
+      "prompt": "Using labs/receptor-compartment-traces.csv, recompute the predicted Gaddum competitive occupancy theta_pred for record PH02. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.6666666666666666,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute ([A]/Kd) / (1 + [A]/Kd + [B]/Kb) from PH02 row values.",
+        "solution": "For PH02: (40/10)/(1 + 40/10 + 25/25) = 4.0/6.0 = 0.6667.",
+        "lesson_ids": [
+          "pharmacology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ph06-occ",
+            "prompt": "Using labs/receptor-compartment-traces.csv, recompute predicted Gaddum occupancy theta_pred for record PH06. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.6,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute ([A]/Kd) / (1 + [A]/Kd + [B]/Kb) from PH06 row values.",
+              "solution": "For PH06: (48/8)/(1 + 48/8 + 60/20) = 6.0/10.0 = 0.6000.",
+              "lesson_ids": [
+                "pharmacology-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-13:ph04-auc",
+      "type": "numeric",
+      "prompt": "Using labs/receptor-compartment-traces.csv, recompute total compartmental exposure AUC_pred in mg*h/L for record PH04. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 32.0,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate M_0 / (k_10 * V_1) from PH04.",
+        "solution": "AUC_pred = 160.0 / (0.25 * 20.0) = 32.0000 mg*h/L.",
+        "lesson_ids": [
+          "pharmacology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile records PH01, PH03, and PH04 in labs/receptor-compartment-traces.csv against Gaddum and two-compartment mass-balance equations. Enter numeric answers as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "pharmacology-13-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "ph01_vss",
+          "type": "numeric",
+          "prompt": "Predicted V_ss in L for record PH01.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ph03_auc",
+          "type": "numeric",
+          "prompt": "Predicted AUC in mg*h/L for record PH03.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ph04_occ_pred",
+          "type": "numeric",
+          "prompt": "Predicted Gaddum occupancy theta_pred for record PH04.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ph04_diag",
+          "type": "single_choice",
+          "prompt": "How does PH04 measured_occupancy (0.7500) compare against Gaddum prediction?",
+          "options": [
+            "PH04 exceeds Gaddum prediction by +0.2500, indicating an unmodeled allosteric or reserve artifact",
+            "PH04 matches Gaddum prediction identically within rounding error",
+            "PH04 falls below Gaddum prediction due to missing AUC channel"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ph01_vss",
+            "type": "numeric",
+            "answer": 45.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ph03_auc",
+            "type": "numeric",
+            "answer": 40.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ph04_occ_pred",
+            "type": "numeric",
+            "answer": 0.5,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ph04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute V_ss = V_1*(1+k_12/k_21), AUC = M_0/(k_10*V_1), and Gaddum theta_pred.",
+        "solution": "PH01 V_ss = 45.00 L, PH03 AUC = 40.00 mg*h/L, and PH04 Gaddum theta_pred = 0.5000 vs 0.7500 recorded.",
+        "lesson_ids": [
+          "pharmacology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-13:lab-provenance-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate provenance and data-hygiene rule for labs/receptor-compartment-traces.csv.",
+      "options": [
+        "PH01-PH03 share identical compartmental constants (V_1, k_10, k_12, k_21, M_0) and form a correlated ligand-sweep, not independent replicates.",
+        "The blank measured_auc_mg_h_l cell in PH05 denotes an unrecorded channel and must never be imputed as zero.",
+        "PH04 matches two-compartment V_ss and AUC even while failing receptor occupancy reconciliation.",
+        "All six records represent real patient clinical pharmacokinetics measurements."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "pharmacology-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify data_status = synthetic-original and correlated sweep fields.",
+        "solution": "Statements 0, 1, and 2 hold; all traces are synthetic-original teaching records.",
+        "lesson_ids": [
+          "pharmacology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-13:ph05-missing-rule",
+      "type": "single_choice",
+      "prompt": "Why would replacing the blank measured_auc_mg_h_l cell in PH05 with 0.0 corrupt compartmental reconciliation?",
+      "options": [
+        "It would falsely imply infinite clearance CL despite finite k_10 = 0.25 h^-1 and V_1 = 20.0 L predicting AUC = 32.0 mg*h/L",
+        "It would force V_ss to become negative",
+        "It would change agonist_nm in PH04",
+        "It would convert Gaddum occupancy into a Hill equation"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall AUC = M_0 / CL; zero AUC requires M_0 = 0 or infinite CL.",
+        "solution": "Zero-imputing an unrecorded AUC cell falsely implies zero exposure / infinite clearance.",
+        "lesson_ids": [
+          "pharmacology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-13:sweep-independence",
+      "type": "single_choice",
+      "prompt": "If an analyst averages measured_vss_l across all six rows PH01-PH06 assuming n = 6 independent degrees of freedom, what statistical error occurs?",
+      "options": [
+        "Pseudo-replication: only two distinct chamber parameter sets (ligand-sweep and chamber-sweep) exist across the six rows",
+        "Simpson's paradox reverses V_ss ordering",
+        "Zero-order saturation invalidates V_1",
+        "Schild slope becomes negative"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check run_family and repeated compartmental constants across PH01..PH03 and PH04..PH06.",
+        "solution": "Rows within each sweep share identical compartmental parameters, so treating n = 6 as independent overstates precision.",
+        "lesson_ids": [
+          "pharmacology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-14:effect-peak-time",
+      "type": "numeric",
+      "prompt": "A synthetic Sheiner effect-compartment model couples central monoexponential decay (k_e = 0.25 h^-1) to an effect biophase (k_e0 = 1.00 h^-1). Calculate the effect-site peak time t_peak,e in hours. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.8483924814931874,
+        "unit": "h",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Apply t_peak,e = ln(k_e0 / k_e) / (k_e0 - k_e).",
+        "solution": "t_peak,e = ln(1.00 / 0.25) / (1.00 - 0.25) = ln(4) / 0.75 = 1.8484 h.",
+        "lesson_ids": [
+          "pharmacology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ke0-02",
+            "prompt": "An alternate effect-compartment link has k_e = 0.20 h^-1 and k_e0 = 0.80 h^-1. Calculate t_peak,e in hours. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 2.310490601866484,
+              "unit": "h",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Apply t_peak,e = ln(k_e0 / k_e) / (k_e0 - k_e).",
+              "solution": "t_peak,e = ln(4) / 0.60 = 2.3105 h.",
+              "lesson_ids": [
+                "pharmacology-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-14:coupled-target-occ",
+      "type": "numeric",
+      "prompt": "A synthetic chamber receives steady inflow R_0 = 60.0 nmol/h with CL = 6.0 L/h, free fraction f_u = 0.20, and target dissociation constant Kd_target = 0.50 nM. Calculate steady-state fractional target occupancy theta_target. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.8,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute C_u,ss = f_u * R_0 / CL in nM, then theta_target = C_u,ss / (Kd_target + C_u,ss).",
+        "solution": "C_u,ss = 0.20 * 10.0 = 2.0 nM, so theta_target = 2.0 / 2.50 = 0.800.",
+        "lesson_ids": [
+          "pharmacology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-14:coupled-tradeoffs-di",
+      "type": "data_interpretation",
+      "prompt": "Evaluate coupled steady-state exposure and off-target engagement (R_0 = 45.0 nmol/h, CL = 5.0 L/h, f_u = 0.10, Kd_off = 29.1 nM). Enter numeric answers as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "pharmacology-14-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "cuss",
+          "type": "numeric",
+          "prompt": "Unbound steady-state concentration C_u,ss in nM for R_0 = 45.0 nmol/h, CL = 5.0 L/h, f_u = 0.10.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "theta_off",
+          "type": "numeric",
+          "prompt": "Off-target occupancy theta_off at C_u,ss = 0.90 nM with Kd_off = 29.1 nM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decoupled_lever",
+          "type": "single_choice",
+          "prompt": "Which structural modification improves target-versus-off-target occupancy ratio without lowering target engagement?",
+          "options": [
+            "Increasing Kd_off / Kd_target selectivity ratio while holding C_u,ss near Kd_target",
+            "Raising inflow R_0 ten-fold while keeping Kd_off/Kd_target fixed",
+            "Increasing f_u ten-fold in a low-extraction chamber"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cuss",
+            "type": "numeric",
+            "answer": 0.9,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "theta_off",
+            "type": "numeric",
+            "answer": 0.030000000000000002,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decoupled_lever",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Calculate C_u,ss = f_u*R_0/CL and theta_off = C_u,ss/(Kd_off + C_u,ss).",
+        "solution": "C_u,ss = 0.90 nM, theta_off = 0.030, and intrinsic affinity ratio Kd_off/Kd_target governs selectivity.",
+        "lesson_ids": [
+          "pharmacology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-14:tradeoffs-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate coupled trade-off across effect-compartment and multi-constraint screening models.",
+      "options": [
+        "Raising effect-site equilibration rate k_e0 shortens t_peak,e and reduces central-to-effect hysteresis.",
+        "Total area under the effect-site curve integral(C_e dt) equals central AUC = C_0 / k_e regardless of k_e0.",
+        "Adjusting distribution volume V_d tunes half-life t_1/2 without changing steady-state unbound concentration C_u,ss.",
+        "Lowering f_m increases reversible enzyme-inhibition AUCR."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "pharmacology-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether lower f_m raises or lowers AUCR = 1 / (f_m/(1+[I]/Ki) + 1 - f_m).",
+        "solution": "Statements 0, 1, and 2 hold; lowering f_m shrinks DDI vulnerability toward 1.0.",
+        "lesson_ids": [
+          "pharmacology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-14:ke0-limit",
+      "type": "single_choice",
+      "prompt": "In the Sheiner link model, what happens to effect-site concentration C_e(t) in the rapid-equilibration limit k_e0 >> k_e?",
+      "options": [
+        "C_e(t) rapidly tracks central concentration C_p(t) with negligible hysteresis lag",
+        "C_e(t) approaches zero everywhere",
+        "t_peak,e diverges to infinity",
+        "Central clearance CL increases proportionally with k_e0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check dC_e/dt = k_e0*(C_p - C_e) as k_e0 -> inf.",
+        "solution": "Rapid biophase equilibration eliminates temporal lag so C_e(t) -> C_p(t).",
+        "lesson_ids": [
+          "pharmacology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-14:coupling-decoupled-lever",
+      "type": "single_choice",
+      "prompt": "Suppose a synthetic candidate passes theta_target, theta_off, C_u,ss, and AUCR, failing ONLY the lower half-life bound (t_1/2 = 2.5 h < 4.0 h). Which single parameter adjustment fixes t_1/2 without altering C_u,ss, theta_target, theta_off, or AUCR?",
+      "options": [
+        "Increasing apparent distribution volume V_d while keeping CL, R_0, f_u, and f_m fixed",
+        "Halving clearance CL while holding R_0 constant",
+        "Doubling f_m",
+        "Doubling R_0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check which steady-state equations contain V_d.",
+        "solution": "V_d appears solely in t_1/2 = ln(2)*V_d/CL, leaving steady-state C_u,ss, occupancies, and AUCR untouched.",
+        "lesson_ids": [
+          "pharmacology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-project-guide:rehearsal-r1-cuss",
+      "type": "numeric",
+      "prompt": "Using assignments/pkpd-rehearsal.csv, calculate steady-state unbound concentration C_u,ss in nM for rehearsal candidate R_PH1. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 10.0,
+        "unit": "nM",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Apply C_u,ss = f_u * R_0 / CL.",
+        "solution": "For R_PH1: C_u,ss = 0.25 * (200.0 / 5.0) = 10.00 nM.",
+        "lesson_ids": [
+          "pharmacology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "r2-cuss",
+            "prompt": "Using assignments/pkpd-rehearsal.csv, calculate C_u,ss in nM for rehearsal candidate R_PH2. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 25.0,
+              "unit": "nM",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "amount": 1,
+                "length": -3
+              }
+            },
+            "feedback": {
+              "hint": "Apply C_u,ss = f_u * R_0 / CL.",
+              "solution": "For R_PH2: C_u,ss = 0.50 * (250.0 / 5.0) = 25.00 nM.",
+              "lesson_ids": [
+                "pharmacology-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-project-guide:rehearsal-r1-thalf",
+      "type": "numeric",
+      "prompt": "Using assignments/pkpd-rehearsal.csv, calculate chamber elimination half-life t_1/2 in hours for rehearsal candidate R_PH1. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5.545177444479562,
+        "unit": "h",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Apply t_1/2 = ln(2) * V_d / CL.",
+        "solution": "For R_PH1: t_1/2 = ln(2) * 40.0 / 5.0 = 5.545 h.",
+        "lesson_ids": [
+          "pharmacology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Evaluate all five coupled screening metrics across R_PH1 and R_PH2 in assignments/pkpd-rehearsal.csv (theta_target >= 0.750, theta_off <= 0.100, AUCR <= 2.00, 4.00 <= t_1/2 <= 24.0 h, C_u,ss <= 20.0 nM). Enter numeric answers as bare numbers.",
+      "points": 5,
+      "objective_ids": [
+        "pharmacology-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_tt",
+          "type": "numeric",
+          "prompt": "Target occupancy theta_target for R_PH1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_tt",
+          "type": "numeric",
+          "prompt": "Target occupancy theta_target for R_PH2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_aucr",
+          "type": "numeric",
+          "prompt": "Static reversible AUCR for R_PH1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_aucr",
+          "type": "numeric",
+          "prompt": "Static reversible AUCR for R_PH2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate satisfies all five synthetic screening thresholds jointly?",
+          "options": [
+            "Only R_PH1 passes all five thresholds; R_PH2 fails all five criteria",
+            "Both R_PH1 and R_PH2 pass all five thresholds",
+            "Only R_PH2 passes all five thresholds"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_tt",
+            "type": "numeric",
+            "answer": 0.8,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_tt",
+            "type": "numeric",
+            "answer": 0.7142857142857143,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_aucr",
+            "type": "numeric",
+            "answer": 1.6666666666666667,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_aucr",
+            "type": "numeric",
+            "answer": 2.7777777777777777,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute C_u,ss, occupancies, AUCR, and t_1/2 independently for both rows.",
+        "solution": "R_PH1 passes (theta_t=0.800, AUCR=1.667); R_PH2 fails all five (theta_t=0.714, AUCR=2.778).",
+        "lesson_ids": [
+          "pharmacology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every simplifying idealization embedded in the five-equation synthetic PK/PD screening guide.",
+      "options": [
+        "It assumes instantaneous central mixing (one compartment) rather than multi-compartment distribution.",
+        "It assumes linear unsaturated clearance (C << Km) and constant free fraction f_u.",
+        "It assumes Langmuir target occupancy without receptor reserve (tau -> 0) or ligand depletion.",
+        "It calibrates individualized clinical interventions directly from static AUCR."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "pharmacology-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check Section 6 limitations of the project guide.",
+        "solution": "Statements 0, 1, and 2 describe real model idealizations; clinical application is strictly excluded.",
+        "lesson_ids": [
+          "pharmacology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-project-guide:rehearsal-r2-to",
+      "type": "single_choice",
+      "prompt": "What is the off-target occupancy theta_off for rehearsal candidate R_PH2 in assignments/pkpd-rehearsal.csv?",
+      "options": [
+        "0.200",
+        "0.080",
+        "0.714",
+        "0.500"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute C_u,ss / (Kd_off + C_u,ss) using R_PH2 C_u,ss = 25.0 nM and Kd_off = 100.0 nM.",
+        "solution": "theta_off = 25.0 / (100.0 + 25.0) = 0.200 (failing <= 0.100).",
+        "lesson_ids": [
+          "pharmacology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-project-guide:project-scope-boundary",
+      "type": "single_choice",
+      "prompt": "What does passing all five inequalities in assessment-specs/pkpd-candidates.csv establish?",
+      "options": [
+        "Only internal algebraic consistency against simplified synthetic thresholds; zero clinical efficacy, therapeutic, or regulatory claims",
+        "Direct clinical readiness without additional modeling",
+        "Regulatory approval for therapeutic administration",
+        "Proof that nonlinear Michaelis-Menten saturation cannot occur"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Keep synthetic screening distinct from clinical, dosing, and regulatory conclusions.",
+        "solution": "Algebraic threshold screening verifies only simplified mathematical criteria on synthetic parameters.",
+        "lesson_ids": [
+          "pharmacology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-15:synth-cuss",
+      "type": "numeric",
+      "prompt": "In an end-to-end synthetic chamber chain with inflow R_0 = 120.0 nmol/h, clearance CL = 8.0 L/h, and free fraction f_u = 0.25, calculate steady-state unbound concentration C_u,ss in nM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3.75,
+        "unit": "nM",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Apply C_u,ss = f_u * R_0 / CL.",
+        "solution": "C_u,ss = 0.25 * (120.0 / 8.0) = 3.75 nM.",
+        "lesson_ids": [
+          "pharmacology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "syn-02",
+            "prompt": "In an alternate synthetic chamber chain with R_0 = 90.0 nmol/h, CL = 6.0 L/h, and f_u = 0.20, calculate C_u,ss in nM. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 3.0,
+              "unit": "nM",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "amount": 1,
+                "length": -3
+              }
+            },
+            "feedback": {
+              "hint": "Apply C_u,ss = f_u * R_0 / CL.",
+              "solution": "C_u,ss = 0.20 * (90.0 / 6.0) = 3.00 nM.",
+              "lesson_ids": [
+                "pharmacology-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-15:synth-hill-occ",
+      "type": "numeric",
+      "prompt": "Passing C_u,ss = 3.75 nM into a cooperative Hill transducer with EC50 = 1.25 nM and n_H = 2.0, calculate the fractional response E / Emax. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.9,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate (C / EC50)^2 / (1 + (C / EC50)^2) where C / EC50 = 3.0.",
+        "solution": "3^2 / (1 + 3^2) = 9 / 10 = 0.90.",
+        "lesson_ids": [
+          "pharmacology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-15:synth-audit-di",
+      "type": "data_interpretation",
+      "prompt": "Audit a cumulative synthetic cascade (V_1 = 10.0 L, k_12 = 0.60, k_21 = 0.40 h^-1; f_m = 0.60, [I]_u/K_i = 4.0; Model I R_0 = 50.0, I_max = 0.80, IC50 = 2.0 nM, C = 6.0 nM). Enter numeric answers as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "pharmacology-15-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "vss_l",
+          "type": "numeric",
+          "prompt": "Two-compartment V_ss in L for V_1 = 10.0 L, k_12 = 0.60 h^-1, k_21 = 0.40 h^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "aucr",
+          "type": "numeric",
+          "prompt": "Static reversible AUCR for f_m = 0.60 and [I]_u / K_i = 4.0.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rss",
+          "type": "numeric",
+          "prompt": "Model I indirect-response steady state R_ss for R_0 = 50.0, I_max = 0.80, IC50 = 2.0 nM at C = 6.0 nM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "limiting_check",
+          "type": "single_choice",
+          "prompt": "Which conservation check verifies dimensional consistency across the cumulative chain?",
+          "options": [
+            "In linear chambers, AUC = M_0 / CL stays invariant to V_ss and C_u,ss = R_0 / CL_int stays invariant to f_u",
+            "V_ss scales inversely with clearance CL",
+            "AUCR exceeds 1 / (1 - f_m) whenever n_H > 1"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "vss_l",
+            "type": "numeric",
+            "answer": 25.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "aucr",
+            "type": "numeric",
+            "answer": 1.923076923076923,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rss",
+            "type": "numeric",
+            "answer": 19.999999999999996,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "limiting_check",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute V_ss = V_1*(1+k_12/k_21), AUCR = 1/(f_m/5 + 1 - f_m), and R_ss = R_0*(1 - I_max*0.75).",
+        "solution": "V_ss = 25.0 L, AUCR = 1.9231, R_ss = 20.00, and mass-balance invariants hold.",
+        "lesson_ids": [
+          "pharmacology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-15:synth-limits-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate limiting-case check in cumulative PK/PD cascades.",
+      "options": [
+        "When C_u,ss >> EC50, an inhibitor-induced doubling of C_u,ss produces minimal extra Hill response.",
+        "When k_out << k_e, downstream turnover dynamics dominates the duration of response hysteresis.",
+        "Saturating enzyme elimination (C ~ Km) breaks linear AUC superposition and amplifies exposure sensitivity.",
+        "Increasing V_ss alone permanently elevates steady-state unbound concentration C_u,ss under constant inflow R_0."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "pharmacology-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether V_ss appears in C_u,ss = f_u * R_0 / CL.",
+        "solution": "Statements 0, 1, and 2 hold; V_ss affects transient time-to-steady-state, not final C_u,ss.",
+        "lesson_ids": [
+          "pharmacology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-15:dimensional-check",
+      "type": "single_choice",
+      "prompt": "If mass inflow R_0 is expressed in nmol/h and clearance CL in L/h, what unit does R_0 / CL carry?",
+      "options": [
+        "nM (nmol/L)",
+        "mg/L",
+        "h^-1",
+        "L/nmol"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Divide nmol/h by L/h.",
+        "solution": "(nmol/h) / (L/h) = nmol/L = nM.",
+        "lesson_ids": [
+          "pharmacology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-15:coupled-uncertainty",
+      "type": "single_choice",
+      "prompt": "Why does propagating a 20% uncertainty in C_u,ss through a steep Hill switch (n_H = 3.0) near C_u,ss = EC50 amplify downstream response uncertainty relative to saturation?",
+      "options": [
+        "The local log-concentration sensitivity slope dE/d(ln C) peaks at EC50 with magnitude proportional to n_H * Emax / 4",
+        "Steep Hill curves invert C_u,ss signs near EC50",
+        "Clearance CL becomes proportional to n_H",
+        "Baseline R_0 vanishes when n_H > 2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Differentiate f = C^n / (EC50^n + C^n) with respect to ln(C) at C = EC50.",
+        "solution": "At C = EC50, df/d(ln C) = n_H / 4, maximizing amplification of exposure perturbations.",
+        "lesson_ids": [
+          "pharmacology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-16:flipflop-tmax",
+      "type": "numeric",
+      "prompt": "Two Bateman parameterizations\u2014Model A (k_a = 1.20 h^-1, k_e = 0.30 h^-1) and flip-flop Model B (k_a = 0.30 h^-1, k_e = 1.20 h^-1)\u2014produce identical normalized concentration-time shapes. Calculate their shared peak time t_max in hours. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.5403270679109897,
+        "unit": "h",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Apply t_max = ln(k_a / k_e) / (k_a - k_e).",
+        "solution": "t_max = ln(4.0) / 0.90 = 1.5403 h for both parameterizations.",
+        "lesson_ids": [
+          "pharmacology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "id-02",
+            "prompt": "An alternate flip-flop pair uses (k_a, k_e) = (1.50, 0.50) h^-1 and (0.50, 1.50) h^-1. Calculate their shared t_max in hours. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 1.0986122886681098,
+              "unit": "h",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Apply t_max = ln(k_a / k_e) / (k_a - k_e).",
+              "solution": "t_max = ln(3.0) / 1.00 = 1.0986 h.",
+              "lesson_ids": [
+                "pharmacology-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-16:op-degeneracy-ratio",
+      "type": "numeric",
+      "prompt": "Operational Model 2 has tissue ceiling Emax = 125.0 units and transducer ratio tau = 1.50. Calculate its observable agonist asymptote E_asym in response units. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 75.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply E_asym = Emax * tau / (1 + tau).",
+        "solution": "E_asym = 125.0 * 1.50 / 2.50 = 75.00 units.",
+        "lesson_ids": [
+          "pharmacology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-16:identifiability-di",
+      "type": "data_interpretation",
+      "prompt": "Verify exact quantitative degeneracies between Operational Models 1 & 2 and Bateman flip-flop Models A & B. Enter numeric answers as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "pharmacology-16-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "ec50_m1",
+          "type": "numeric",
+          "prompt": "Observable EC50 in nM for Operational Model 1 (Emax = 100.0, tau = 3.0, K_A = 40.0 nM).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ec50_m2",
+          "type": "numeric",
+          "prompt": "Observable EC50 in nM for Operational Model 2 (Emax = 125.0, tau = 1.5, K_A = 25.0 nM).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "vf_ratio",
+          "type": "numeric",
+          "prompt": "Apparent volume ratio (V/F)_A / (V/F)_B required to match peak concentration when k_a,A = 1.20 h^-1 and k_a,B = 0.30 h^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "probe_choice",
+          "type": "single_choice",
+          "prompt": "Which pair of orthogonal experiments breaks both Bateman flip-flop symmetry and operational (tau, K_A) degeneracy?",
+          "options": [
+            "Direct central impulse injection (to isolate k_e and V) plus Furchgott irreversible receptor inactivation (to isolate K_A)",
+            "Repeating the exact same oral-like concentration trace at a higher input mass",
+            "Plotting the single agonist curve on a linear rather than logarithmic axis"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ec50_m1",
+            "type": "numeric",
+            "answer": 10.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ec50_m2",
+            "type": "numeric",
+            "answer": 10.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "vf_ratio",
+            "type": "numeric",
+            "answer": 4.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "probe_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare EC50 = K_A/(1+tau), compare prefactors k_a/(V/F) at fixed shape, and identify orthogonal probes.",
+        "solution": "Both operational models yield EC50 = 10.0 nM and E_asym = 75.0; flip-flop models differ by V_A/V_B = 4.0; direct central impulse + Furchgott inactivation break both degeneracies.",
+        "lesson_ids": [
+          "pharmacology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-16:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about structural parameter identifiability in synthetic pharmacology.",
+      "options": [
+        "A single extravascular-like Bateman trace leaves (k_a, k_e) symmetric up to apparent volume scaling V/F.",
+        "A single operational agonist curve determines only E_asym and EC50, leaving three parameters (Emax, tau, K_A) non-identifiable.",
+        "Multi-decade antagonist titration distinguishes saturable allosteric NAM shifts from unbounded competitive Schild shifts.",
+        "Increasing numerical ODE solver precision resolves structural algebraic non-identifiability without new experiments."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "pharmacology-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish numerical integration accuracy from structural algebraic rank deficiency.",
+        "solution": "Statements 0, 1, and 2 hold; higher solver precision cannot resolve algebraic non-identifiability.",
+        "lesson_ids": [
+          "pharmacology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-16:kinetics-degeneracy",
+      "type": "single_choice",
+      "prompt": "In a single-compartment Bateman curve without central impulse data, why does flip-flop kinetics risk misidentifying clearance CL?",
+      "options": [
+        "Because unknown bioavailability F couples with V, scaling apparent V/F and CL/F by k_a / k_e when rates are swapped",
+        "Because t_max depends only on V",
+        "Because terminal AUC changes sign when k_a < k_e",
+        "Because Bateman curves always have Hill slope > 2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare C(t) prefactor F*M_0*k_a / (V*(k_a - k_e)) under parameter swap.",
+        "solution": "Swapping k_a and k_e requires scaling V/F (and thus CL/F) by k_a/k_e to keep concentrations identical.",
+        "lesson_ids": [
+          "pharmacology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-16:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "What boundary strictly governs all parameter identifiability and screening analyses in this pharmacology package?",
+      "options": [
+        "All analyses apply exclusively to synthetic mathematical models and exclude clinical application, therapeutic regimens, and regulatory approvals",
+        "Unique parameter recovery guarantees clinical efficacy across patient populations",
+        "Furchgott inactivation protocols authorize regulatory IND filing",
+        "Two-compartment eigenvalues determine clinical prescription intervals directly"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Verify the package scope exclusions in course.json and scope-crosswalk.md.",
+        "solution": "Every calculation in this package is bounded to synthetic teaching models without clinical or regulatory claims.",
+        "lesson_ids": [
+          "pharmacology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}
