@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "pharmacology",
+  "cases": [
+    {
+      "id": "pharmacology:case",
+      "prompt": "A synthetic Bateman curve yields t_max = 1.540 h and matches both (k_a=1.20, k_e=0.30 h^-1) and (0.30, 1.20 h^-1), while a steady-state agonist curve yields EC50 = 10.0 nM and E_asym = 75.0 for both (Emax=100, tau=3.0, K_A=40 nM) and (Emax=125, tau=1.5, K_A=25 nM). Explain why neither single curve identifies parameters uniquely and propose orthogonal perturbations that resolve both degeneracies without clinical claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "pharmacology-16-objective-1",
+        "pharmacology-16-objective-2",
+        "pharmacology-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "pharmacology-case-criterion-1",
+          "criterion": "Explains Bateman flip-flop symmetry in t_max and normalized shape, showing apparent V/F scales by k_a/k_e and requires direct central impulse injection to isolate k_e.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "pharmacology-case-criterion-2",
+          "criterion": "Shows that (Emax, tau, K_A) maps onto only two observables (E_asym, EC50) and requires Furchgott irreversible receptor inactivation or orthogonal binding displacement to identify K_A.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "pharmacology-case-criterion-3",
+          "criterion": "Keeps conclusions strictly bounded to synthetic mathematical identifiability without clinical, therapeutic, or regulatory claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "pharmacology:project-m1-occupancy",
+      "prompt": "Coupled synthetic PK/PD project milestone 1 (suggested week 13). Compute C_u,ss, target occupancy theta_target, and off-target occupancy theta_off for candidates P_PH1..P_PH4 in assessment-specs/pkpd-candidates.csv and check theta_target >= 0.750 and theta_off <= 0.100 (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "pharmacology-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I calculated C_u,ss = f_u * R_0 / CL in nM and evaluated theta_target and theta_off for all four project candidates independently.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I flagged P_PH3 as failing both theta_target (0.667 < 0.750) and theta_off (0.200 > 0.100), while P_PH1, P_PH2, and P_PH4 satisfy both occupancy bounds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the Langmuir non-depleted occupancy idealization (tau -> 0, [R]_T << Kd).",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "pharmacology:project-m2-compartment",
+      "prompt": "Coupled synthetic PK/PD project milestone 2 (suggested week 13). Compute chamber half-life t_1/2 = ln(2)*V_d/CL and verify C_u,ss <= 20.0 nM and 4.00 h <= t_1/2 <= 24.0 h for P_PH1..P_PH4 (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "pharmacology-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I calculated t_1/2 in hours accurately from V_d and CL for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I confirmed P_PH1 (6.931 h), P_PH2 (6.931 h), and P_PH4 (11.090 h) meet both exposure and half-life bounds while P_PH3 fails both (C_u,ss = 24.0 nM, t_1/2 = 2.310 h).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted that one-compartment t_1/2 ignores rapid initial two-compartment distribution phases.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "pharmacology:project-m3-ddi",
+      "prompt": "Coupled synthetic PK/PD project milestone 3 (suggested week 13). Compute static reversible enzyme-inhibition AUCR for P_PH1..P_PH4, check AUCR <= 2.00, and compare each against the parallel-pathway ceiling 1/(1 - f_m) (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "pharmacology-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed AUCR = 1 / (f_m/(1 + [I]_u/K_i) + (1 - f_m)) accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I flagged both P_PH2 (AUCR = 2.500 > 2.00) and P_PH3 (AUCR = 2.778 > 2.00) as failing the DDI bound while P_PH1 (1.500) and P_PH4 (1.600) pass.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I compared every candidate AUCR against its asymptotic ceiling 1/(1 - f_m).",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "pharmacology:project-m4-screening",
+      "prompt": "Coupled synthetic PK/PD project milestone 4 (suggested week 14). Apply all five thresholds jointly to P_PH1..P_PH4 in assessment-specs/pkpd-candidates.csv, name every passing candidate and every failure mode, and confirm pipeline agreement with pkpd-rehearsal.csv (Project Task 4).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "pharmacology-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I verified my calculation workflow on pkpd-rehearsal.csv (R_PH1 passes all 5; R_PH2 fails all 5) before screening P_PH1..P_PH4.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_PH1 and P_PH4 as passing all five checks, P_PH2 as failing ONLY AUCR (2.500 > 2.00), and P_PH3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I documented quantitative sensitivity margins for adjusting f_m or selectivity ratio Kd_off/Kd_target.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "pharmacology:project-m5-identifiability",
+      "prompt": "Coupled synthetic PK/PD project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five equations, propose an orthogonal analytical check for each, and separate algebraic screening from clinical, therapeutic, or regulatory claims (Project Tasks 5-7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "pharmacology-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., single-compartment instantaneous mixing, linear C << Km clearance, static [I]_u, zero receptor reserve tau -> 0).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed orthogonal analytical checks (e.g., central impulse sampling, multi-level R_0 titration, Furchgott inactivation, time-dependent TDI pre-incubation).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated mathematical constraint satisfaction from clinical application, therapeutic administration, and regulatory approval.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}
