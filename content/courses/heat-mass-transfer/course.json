@@ -1,0 +1,1705 @@
+{
+  "schema_version": "1.0",
+  "id": "heat-mass-transfer",
+  "title": "Heat and Mass Transfer",
+  "description": "Quantitative Year 3 heat and mass transfer linking steady 1D/radial conduction and thermal resistance networks, internal heat generation and extended-surface fins, transient lumped-capacitance and semi-infinite/Heisler conduction, 2D finite-difference discretization and stability, external and internal forced convection, natural convection, pool boiling CHF and Nusselt condensation, LMTD and effectiveness-NTU heat exchangers, thermal radiation view factors and gray diffuse radiosity enclosures, steady/unsteady Fickian diffusion, convective mass transfer and Chilton-Colburn analogies, coupled evaporative cooling, and multi-constraint thermal-diffusive trade-offs across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Mechanical engineering",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Heat and Mass Transfer course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV convection/exchanger/mass-transfer virtual lab, 1 optional coupled thermal-diffusive project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "differential-equations",
+      "thermodynamics",
+      "fluid-mechanics"
+    ],
+    "recommended_course_ids": [],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Ordinary and partial differential equations (separation of variables, eigenvalue problems)",
+      "Engineering thermodynamics (First and Second Laws, enthalpy, latent heat) and incompressible fluid mechanics (Reynolds scaling, boundary layers)"
+    ],
+    "statement": "Recommended sequence: Differential Equations; Engineering Thermodynamics; Fluid Mechanics. These project-planned dependencies do not establish any university admission, engineering licensure, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "heat-mass-transfer-outcome-1",
+      "description": "Formulate steady 1D planar, cylindrical, and spherical thermal resistance networks, internal heat generation profiles, and extended-surface fin efficiencies and effectiveness bounds.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "heat-mass-transfer-outcome-2",
+      "description": "Analyze transient lumped-capacitance cooling (Bi < 0.1), first-term Heisler spatial modes, semi-infinite erf conduction, and 2D finite-difference discretization with explicit FTCS stability limits.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "heat-mass-transfer-outcome-3",
+      "description": "Apply external flat-plate/bluff-body forced convection, internal laminar/turbulent tube correlations, and buoyancy-driven natural convection (Gr, Ra, Ri) models.",
+      "bloom": "apply"
+    },
+    {
+      "id": "heat-mass-transfer-outcome-4",
+      "description": "Quantify pool boiling Zuber CHF, Nusselt laminar film condensation, and heat exchanger performance with fouling via LMTD and effectiveness-NTU methods.",
+      "bloom": "apply"
+    },
+    {
+      "id": "heat-mass-transfer-outcome-5",
+      "description": "Evaluate blackbody radiation, view factors, gray diffuse enclosure radiosity networks with shields, and steady/unsteady Fickian mass diffusion with Stefan drift and Thiele scaling.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "heat-mass-transfer-outcome-6",
+      "description": "Predict convective mass transfer via the Chilton-Colburn analogy and coupled evaporative balances, reconcile synthetic multi-channel traces while preserving blank records, screen multi-constraint thermal-diffusive designs, and diagnose model identifiability limits.",
+      "bloom": "evaluate"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "heat-mass-transfer-1-objective-1",
+      "description": "Compute planar, cylindrical, spherical, and contact thermal resistances in steady 1D composite networks.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-1"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-1-objective-2",
+      "description": "Derive and evaluate cylindrical and spherical critical radii of insulation relative to bare pipe radii.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-1"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-1-objective-3",
+      "description": "Bound effective 2D composite resistance using isothermal-plane and adiabatic-partition 1D approximations.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-1"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-2-objective-1",
+      "description": "Solve steady 1D planar and cylindrical conduction equations with uniform volumetric heat generation for surface and peak temperatures.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-1"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-2-objective-2",
+      "description": "Derive quasi-1D fin temperature profiles and evaluate fin efficiency eta_f under infinite, adiabatic, and corrected-length tip conditions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-1"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-2-objective-3",
+      "description": "Evaluate fin effectiveness epsilon_f and overall fin-array efficiency eta_o to justify extended surfaces quantitatively.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-1"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-3-objective-1",
+      "description": "Apply the Biot criterion (Bi < 0.1) and lumped-capacitance thermal time constant tau_t to transient cooling and heating.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-2"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-3-objective-2",
+      "description": "Evaluate one-dimensional spatial transient temperatures for Fo > 0.2 using first-term Heisler eigenmode scaling.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-2"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-3-objective-3",
+      "description": "Compute semi-infinite solid temperature histories, surface fluxes, and instantaneous contact temperatures via erf/erfc and effusivity.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-2"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-4-objective-1",
+      "description": "Calculate steady 2D conduction heat rates using geometric conduction shape factors S.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-2"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-4-objective-2",
+      "description": "Formulate steady control-volume finite-difference equations for interior, insulated, convective, and corner nodes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-2"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-4-objective-3",
+      "description": "Derive and apply explicit FTCS mesh Fourier stability criteria at interior and convective boundary nodes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-2"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-5-objective-1",
+      "description": "Relate Prandtl number Pr = nu/alpha to velocity versus thermal boundary-layer thickness ratios and wall temperature gradients.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-3"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-5-objective-2",
+      "description": "Compute local and plate-averaged Nusselt numbers and convection coefficients across laminar and mixed flat-plate flows.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-3"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-5-objective-3",
+      "description": "Apply Whitaker sphere and Hilpert cylinder correlations and connect skin friction to heat transfer via Colburn j_H.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-3"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-6-objective-1",
+      "description": "Apply internal bulk mean temperature energy balances under uniform surface heat flux and isothermal wall boundary conditions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-3"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-6-objective-2",
+      "description": "Compute turbulent internal convection coefficients using Dittus-Boelter and Gnielinski correlations alongside laminar limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-3"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-6-objective-3",
+      "description": "Determine hydrodynamic/thermal entry lengths and hydraulic diameters D_h for noncircular ducts.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-3"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-7-objective-1",
+      "description": "Calculate Grashof, Rayleigh, and Richardson numbers and apply Churchill-Chu correlations for vertical-plate natural convection.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-3"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-7-objective-2",
+      "description": "Distinguish pool-boiling regimes and compute Zuber critical heat flux CHF limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-4"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-7-objective-3",
+      "description": "Compute laminar film condensation convection coefficients on vertical plates and horizontal tubes using Nusselt theory.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-4"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-8-objective-1",
+      "description": "Construct overall heat transfer conductances UA incorporating inner/outer convection, cylindrical walls, and fouling resistances.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-4"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-8-objective-2",
+      "description": "Evaluate parallel-flow and counterflow LMTD heat duties and geometric correction factors F.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-4"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-8-objective-3",
+      "description": "Rate heat exchangers directly using capacity-rate ratios C_r, NTU, and effectiveness relationships.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-4"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-9-objective-1",
+      "description": "Calculate blackbody emissive power, Wien peak wavelengths, spectral band fractions, and Kirchhoff gray-diffuse properties.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-5"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-9-objective-2",
+      "description": "Determine diffuse view factors F_ij using reciprocity, enclosure summation, and symmetry rules.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-5"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-9-objective-3",
+      "description": "Solve two-surface and shielded gray diffuse enclosure radiosity networks and reradiating surfaces.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-5"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-10-objective-1",
+      "description": "Evaluate Fick's first law molar fluxes comparing equimolar counterdiffusion against stagnant Stefan drift.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-5"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-10-objective-2",
+      "description": "Compute Thiele modulus phi and effectiveness factor eta_cat for steady 1D diffusion with first-order reaction.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-5"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-10-objective-3",
+      "description": "Apply semi-infinite erf solutions to unsteady Fickian concentration penetration.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-5"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-11-objective-1",
+      "description": "Relate Sherwood, Schmidt, and Lewis numbers to convective mass-transfer boundary layers.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-11-objective-2",
+      "description": "Predict convective mass transfer coefficients h_m from heat transfer h via the Chilton-Colburn analogy.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-11-objective-3",
+      "description": "Calculate two-film overall mass-transfer coefficients K_L using Henry partitioning and identify rate-controlling films.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-12-objective-1",
+      "description": "Formulate coupled sensible-latent surface energy balances for adiabatic wet-bulb evaporation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-12-objective-2",
+      "description": "Explain the Lewis relation (Le ~ 1) and quantify how ambient humidity or radiation shifts steady wetted surface temperature.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-12-objective-3",
+      "description": "Compute quasi-steady spherical droplet evaporation lifetimes via the D^2-law.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-13-objective-1",
+      "description": "Recompute Dittus-Boelter h_pred and counterflow epsilon-NTU heat duty Q_pred across synthetic trace records HM01-HM06.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-13-objective-2",
+      "description": "Diagnose energy-balance deficits in HM04 and compute Chilton-Colburn predicted molar fluxes N''_{A,pred}.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-13-objective-3",
+      "description": "Preserve unrecorded mass-flux fields (HM05) and non-independent correlated sweep provenance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-14-objective-1",
+      "description": "Quantify how convective coefficient h changes propagate simultaneously into T_wall, Biot number, and diffusive species loss N''_A.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-14-objective-2",
+      "description": "Evaluate five-channel coupled thermal-diffusive feasibility margins simultaneously.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-14-objective-3",
+      "description": "Identify decoupled conductive levers (L_w, k_w) versus tightly coupled convective levers (h) to resolve wall overheating.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-project-guide-objective-1",
+      "description": "Compute lumped Biot numbers, steady wall junction temperatures, and Chilton-Colburn species fluxes across rehearsal and project candidates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-project-guide-objective-2",
+      "description": "Evaluate counterflow exchanger duties and fin-array efficiencies against five joint screening thresholds.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-project-guide-objective-3",
+      "description": "Separate algebraic thermal-diffusive screening from ASME vessel certification, clinical thermal ablation, or plant operation claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-15-objective-1",
+      "description": "Chain internal convection, radiation, cylindrical conduction, exchanger NTU, and Chilton-Colburn mass transfer in an integrated audit.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-15-objective-2",
+      "description": "Verify L -> 0, Bi -> 0, NTU -> 0, C_r -> 0, shield (N+1)^(-1), and Thiele asymptotic limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-15-objective-3",
+      "description": "Propagate correlation uncertainties and verify dimensional consistency across coupled transport equations.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-16-objective-1",
+      "description": "Diagnose parameter non-uniqueness in series conduction-convection, radiation-convection, and two-film mass-transfer fits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-16-objective-2",
+      "description": "Design orthogonal thickness, velocity (Wilson plot), and temperature-level perturbations that break degeneracies.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-16-objective-3",
+      "description": "Distinguish mathematical model identifiability from experimental calibration, clinical thermal dosing, or regulatory certification.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "heat-mass-transfer-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Steady 1D conduction & thermal resistance networks",
+        "lesson_ids": [
+          "heat-mass-transfer-1"
+        ],
+        "assessment_ids": [
+          "heat-mass-transfer-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Internal heat generation & extended-surface fin analysis",
+        "lesson_ids": [
+          "heat-mass-transfer-2"
+        ],
+        "assessment_ids": [
+          "heat-mass-transfer-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Transient conduction: lumped capacitance, Heisler & semi-infinite media",
+        "lesson_ids": [
+          "heat-mass-transfer-3"
+        ],
+        "assessment_ids": [
+          "heat-mass-transfer-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "2D conduction, shape factors & finite-difference stability",
+        "lesson_ids": [
+          "heat-mass-transfer-4"
+        ],
+        "assessment_ids": [
+          "heat-mass-transfer-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "External forced convection & boundary-layer scaling",
+        "lesson_ids": [
+          "heat-mass-transfer-5"
+        ],
+        "assessment_ids": [
+          "heat-mass-transfer-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Internal forced convection in circular tubes & ducts",
+        "lesson_ids": [
+          "heat-mass-transfer-6"
+        ],
+        "assessment_ids": [
+          "heat-mass-transfer-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Natural convection, pool boiling CHF & laminar film condensation",
+        "lesson_ids": [
+          "heat-mass-transfer-7"
+        ],
+        "assessment_ids": [
+          "heat-mass-transfer-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Heat exchangers: fouling, LMTD & effectiveness-NTU",
+        "lesson_ids": [
+          "heat-mass-transfer-8"
+        ],
+        "assessment_ids": [
+          "heat-mass-transfer-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Thermal radiation, view factors & gray diffuse enclosures",
+        "lesson_ids": [
+          "heat-mass-transfer-9"
+        ],
+        "assessment_ids": [
+          "heat-mass-transfer-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Steady & unsteady Fickian diffusion, Stefan drift & Thiele scaling",
+        "lesson_ids": [
+          "heat-mass-transfer-10"
+        ],
+        "assessment_ids": [
+          "heat-mass-transfer-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Convective mass transfer, Chilton-Colburn analogy & two-film resistance",
+        "lesson_ids": [
+          "heat-mass-transfer-11"
+        ],
+        "assessment_ids": [
+          "heat-mass-transfer-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Coupled evaporative heat/mass transfer & synthetic trace virtual lab",
+        "lesson_ids": [
+          "heat-mass-transfer-12",
+          "heat-mass-transfer-13"
+        ],
+        "assessment_ids": [
+          "heat-mass-transfer-12-practice",
+          "heat-mass-transfer-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Coupled thermal-diffusive trade-offs & optional audit project guide",
+        "lesson_ids": [
+          "heat-mass-transfer-14",
+          "heat-mass-transfer-project-guide"
+        ],
+        "assessment_ids": [
+          "heat-mass-transfer-14-practice",
+          "heat-mass-transfer-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative quantitative synthesis & model-identifiability case analysis",
+        "lesson_ids": [
+          "heat-mass-transfer-15",
+          "heat-mass-transfer-16"
+        ],
+        "assessment_ids": [
+          "heat-mass-transfer-15-practice",
+          "heat-mass-transfer-16-practice",
+          "heat-mass-transfer-integrative-project",
+          "heat-mass-transfer-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, virtual lab, and optional project durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "heat-mass-transfer-module-1",
+      "title": "Steady One-Dimensional Conduction and Thermal Resistance Networks",
+      "source_ids": [
+        "heat-mass-transfer-ref-mit-ocw-2-51-syllabus",
+        "heat-mass-transfer-ref-lienhard-ahtt",
+        "heat-mass-transfer-ref-openstax-uphy2-heat-transfer"
+      ],
+      "lessons": [
+        {
+          "id": "heat-mass-transfer-1",
+          "title": "Steady One-Dimensional Conduction and Thermal Resistance Networks",
+          "reading": "modules/01-steady-1d-conduction-resistance-networks.md",
+          "worked_example": "For a composite plane wall (A = 2.00 m^2, L_A = 0.050 m at k_A = 1.25 W/(m*K), L_B = 0.100 m at k_B = 0.250 W/(m*K), contact R''_c = 0.0050 m^2*K/W, h_1 = 40.0, h_2 = 10.0 W/(m^2*K)), series resistance sums to 0.2850 K/W and DeltaT = 600 K drives 2105.3 W; a r_i = 0.010 m pipe with k_ins = 0.160 W/(m*K) in h_o = 8.0 W/(m^2*K) has r_cr = 0.020 m.",
+          "objectives": [
+            "heat-mass-transfer-1-objective-1",
+            "heat-mass-transfer-1-objective-2",
+            "heat-mass-transfer-1-objective-3"
+          ],
+          "question_ids": [
+            "heat-mass-transfer-1:composite-wall-resistance",
+            "heat-mass-transfer-1:cylindrical-shell-heat-rate",
+            "heat-mass-transfer-1:resistance-critical-radius-table",
+            "heat-mass-transfer-1:conduction-principles-select",
+            "heat-mass-transfer-1:fourier-minus-sign",
+            "heat-mass-transfer-1:parallel-path-bounds"
+          ],
+          "card_ids": [
+            "heat-mass-transfer-1-card-1",
+            "heat-mass-transfer-1-card-2",
+            "heat-mass-transfer-1-card-3",
+            "heat-mass-transfer-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-module-2",
+      "title": "Internal Heat Generation and Extended-Surface Fin Analysis",
+      "source_ids": [
+        "heat-mass-transfer-ref-mit-ocw-2-51-syllabus",
+        "heat-mass-transfer-ref-lienhard-ahtt"
+      ],
+      "lessons": [
+        {
+          "id": "heat-mass-transfer-2",
+          "title": "Internal Heat Generation and Extended-Surface Fin Analysis",
+          "reading": "modules/02-internal-generation-and-extended-surface-fins.md",
+          "worked_example": "A 0.040 m thick plate (L = 0.020 m, k = 20.0 W/(m*K), q_dot = 5.00e5 W/m^3, h = 250.0 W/(m^2*K), T_inf = 300.0 K) reaches T_s = 340.0 K and T_max = 345.0 K; an adiabatic-tip pin fin (D = 0.0080 m, L = 0.060 m, k = 180.0 W/(m*K), h = 36.0 W/(m^2*K), theta_b = 60.0 K) yields m*L = 0.600, eta_f = 0.8951, q_f = 2.916 W, and effectiveness 26.85.",
+          "objectives": [
+            "heat-mass-transfer-2-objective-1",
+            "heat-mass-transfer-2-objective-2",
+            "heat-mass-transfer-2-objective-3"
+          ],
+          "question_ids": [
+            "heat-mass-transfer-2:slab-generation-tmax",
+            "heat-mass-transfer-2:pin-fin-efficiency",
+            "heat-mass-transfer-2:generation-fin-metrics-table",
+            "heat-mass-transfer-2:fin-generation-select",
+            "heat-mass-transfer-2:fin-corrected-length",
+            "heat-mass-transfer-2:overall-array-efficiency"
+          ],
+          "card_ids": [
+            "heat-mass-transfer-2-card-1",
+            "heat-mass-transfer-2-card-2",
+            "heat-mass-transfer-2-card-3",
+            "heat-mass-transfer-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-module-3",
+      "title": "Transient Conduction: Lumped Capacitance, Spatial Eigenmodes, and Semi-Infinite Media",
+      "source_ids": [
+        "heat-mass-transfer-ref-mit-ocw-2-51-calendar",
+        "heat-mass-transfer-ref-lienhard-ahtt"
+      ],
+      "lessons": [
+        {
+          "id": "heat-mass-transfer-3",
+          "title": "Transient Conduction: Lumped Capacitance, Spatial Eigenmodes, and Semi-Infinite Media",
+          "reading": "modules/03-transient-conduction-lumped-heisler-semi-infinite.md",
+          "worked_example": "A metallic sphere (D = 0.040 m, k = 45.0 W/(m*K), rho = 7800 kg/m^3, c_p = 460 J/(kg*K), h = 150.0 W/(m^2*K)) satisfies Bi = 0.0222 < 0.1 with tau_t = 159.47 s, cooling from 600 K to 441.3 K in 120 s (T_inf = 300 K); a semi-infinite ceramic at x = 0.020 m, t = 100 s yields eta = 1.000 and T = 331.5 K.",
+          "objectives": [
+            "heat-mass-transfer-3-objective-1",
+            "heat-mass-transfer-3-objective-2",
+            "heat-mass-transfer-3-objective-3"
+          ],
+          "question_ids": [
+            "heat-mass-transfer-3:lumped-sphere-temp",
+            "heat-mass-transfer-3:semi-infinite-erf-temp",
+            "heat-mass-transfer-3:transient-conduction-table",
+            "heat-mass-transfer-3:transient-regimes-select",
+            "heat-mass-transfer-3:biot-vs-nusselt",
+            "heat-mass-transfer-3:semi-infinite-limit"
+          ],
+          "card_ids": [
+            "heat-mass-transfer-3-card-1",
+            "heat-mass-transfer-3-card-2",
+            "heat-mass-transfer-3-card-3",
+            "heat-mass-transfer-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-module-4",
+      "title": "Two-Dimensional Conduction, Shape Factors, and Finite-Difference Methods",
+      "source_ids": [
+        "heat-mass-transfer-ref-mit-ocw-2-51-readings",
+        "heat-mass-transfer-ref-lienhard-ahtt"
+      ],
+      "lessons": [
+        {
+          "id": "heat-mass-transfer-4",
+          "title": "Two-Dimensional Conduction, Shape Factors, and Finite-Difference Methods",
+          "reading": "modules/04-two-dimensional-finite-difference-conduction.md",
+          "worked_example": "On a steady square grid with neighbors 420, 340, 380, and 300 K (q_dot = 0), an interior node settles at 360.0 K; an explicit 2D flat convective boundary node (Delta_x = 0.025 m, k = 15.0 W/(m*K), alpha = 5.00e-6 m^2/s, h = 120.0 W/(m^2*K)) has Bi_dx = 0.200, Fo_max = 0.2273, and Delta_t_max = 28.41 s.",
+          "objectives": [
+            "heat-mass-transfer-4-objective-1",
+            "heat-mass-transfer-4-objective-2",
+            "heat-mass-transfer-4-objective-3"
+          ],
+          "question_ids": [
+            "heat-mass-transfer-4:steady-2d-interior-node",
+            "heat-mass-transfer-4:explicit-convective-dt-max",
+            "heat-mass-transfer-4:shape-factor-boundary-table",
+            "heat-mass-transfer-4:finite-difference-select",
+            "heat-mass-transfer-4:adiabatic-mirror-node",
+            "heat-mass-transfer-4:shape-factor-linearity"
+          ],
+          "card_ids": [
+            "heat-mass-transfer-4-card-1",
+            "heat-mass-transfer-4-card-2",
+            "heat-mass-transfer-4-card-3",
+            "heat-mass-transfer-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-module-5",
+      "title": "External Forced Convection and Boundary-Layer Scaling",
+      "source_ids": [
+        "heat-mass-transfer-ref-mit-ocw-2-51-syllabus",
+        "heat-mass-transfer-ref-lienhard-ahtt"
+      ],
+      "lessons": [
+        {
+          "id": "heat-mass-transfer-5",
+          "title": "External Forced Convection and Boundary-Layer Scaling",
+          "reading": "modules/05-external-forced-convection-boundary-layers.md",
+          "worked_example": "Air (nu = 1.60e-5 m^2/s, k_f = 0.0260 W/(m*K), Pr = 0.710) at 12.0 m/s over a 0.500 m laminar plate gives Re_L = 3.75e5, Nu_bar_L = 362.7, and h_bar_L = 18.86 W/(m^2*K); extending the plate to 1.20 m triggers mixed transition (Re_L = 9.00e5) and lifts h_bar_L to 24.64 W/(m^2*K).",
+          "objectives": [
+            "heat-mass-transfer-5-objective-1",
+            "heat-mass-transfer-5-objective-2",
+            "heat-mass-transfer-5-objective-3"
+          ],
+          "question_ids": [
+            "heat-mass-transfer-5:laminar-flat-plate-h",
+            "heat-mass-transfer-5:mixed-flat-plate-h",
+            "heat-mass-transfer-5:external-bluff-analogy-table",
+            "heat-mass-transfer-5:external-convection-select",
+            "heat-mass-transfer-5:prandtl-physical-meaning",
+            "heat-mass-transfer-5:stagnation-cylinder-h"
+          ],
+          "card_ids": [
+            "heat-mass-transfer-5-card-1",
+            "heat-mass-transfer-5-card-2",
+            "heat-mass-transfer-5-card-3",
+            "heat-mass-transfer-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-module-6",
+      "title": "Internal Forced Convection in Tubes and Noncircular Ducts",
+      "source_ids": [
+        "heat-mass-transfer-ref-mit-ocw-2-51-calendar",
+        "heat-mass-transfer-ref-lienhard-ahtt",
+        "heat-mass-transfer-ref-nist-webbook-fluid"
+      ],
+      "lessons": [
+        {
+          "id": "heat-mass-transfer-6",
+          "title": "Internal Forced Convection in Tubes and Noncircular Ducts",
+          "reading": "modules/06-internal-forced-convection-tubes-ducts.md",
+          "worked_example": "Liquid (0.120 kg/s, c_p = 4180 J/(kg*K), k_f = 0.620 W/(m*K), mu = 6.00e-4 Pa*s, Pr = 4.045) in a heated smooth tube (D = 0.020 m, L = 3.00 m, T_s = 360.0 K, T_{m,i} = 310.0 K) yields Re_D = 12,732, Nu_D = 77.26, h = 2395 W/(m^2*K), outlet T_{m,o} = 339.67 K, and q = 14,882 W.",
+          "objectives": [
+            "heat-mass-transfer-6-objective-1",
+            "heat-mass-transfer-6-objective-2",
+            "heat-mass-transfer-6-objective-3"
+          ],
+          "question_ids": [
+            "heat-mass-transfer-6:dittus-boelter-tube-h",
+            "heat-mass-transfer-6:isothermal-wall-outlet-temp",
+            "heat-mass-transfer-6:internal-duct-metrics-table",
+            "heat-mass-transfer-6:internal-convection-select",
+            "heat-mass-transfer-6:bulk-mean-definition",
+            "heat-mass-transfer-6:entry-region-h"
+          ],
+          "card_ids": [
+            "heat-mass-transfer-6-card-1",
+            "heat-mass-transfer-6-card-2",
+            "heat-mass-transfer-6-card-3",
+            "heat-mass-transfer-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-module-7",
+      "title": "Natural Convection and Phase-Change Heat Transfer",
+      "source_ids": [
+        "heat-mass-transfer-ref-mit-ocw-2-51-readings",
+        "heat-mass-transfer-ref-lienhard-ahtt",
+        "heat-mass-transfer-ref-nist-webbook-fluid"
+      ],
+      "lessons": [
+        {
+          "id": "heat-mass-transfer-7",
+          "title": "Natural Convection and Phase-Change Heat Transfer",
+          "reading": "modules/07-natural-convection-and-phase-change.md",
+          "worked_example": "A 0.600 m vertical plate at 360 K in 300 K air gives Ra_L = 7.702e8, Nu_bar_L = 87.22, and h_bar_L = 4.128 W/(m^2*K); by contrast, saturated vapor condensing in a laminar film on a D = 0.025 m horizontal tube (DeltaT = 20.0 K) achieves Nusselt h_bar_D = 11,698 W/(m^2*K).",
+          "objectives": [
+            "heat-mass-transfer-7-objective-1",
+            "heat-mass-transfer-7-objective-2",
+            "heat-mass-transfer-7-objective-3"
+          ],
+          "question_ids": [
+            "heat-mass-transfer-7:vertical-plate-natural-conv",
+            "heat-mass-transfer-7:nusselt-horizontal-condensation",
+            "heat-mass-transfer-7:natural-phase-change-table",
+            "heat-mass-transfer-7:phase-change-select",
+            "heat-mass-transfer-7:horizontal-vs-vertical-cond",
+            "heat-mass-transfer-7:boussinesq-meaning"
+          ],
+          "card_ids": [
+            "heat-mass-transfer-7-card-1",
+            "heat-mass-transfer-7-card-2",
+            "heat-mass-transfer-7-card-3",
+            "heat-mass-transfer-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-module-8",
+      "title": "Heat Exchangers: Overall Coefficient, LMTD, and Effectiveness-NTU Analysis",
+      "source_ids": [
+        "heat-mass-transfer-ref-mit-ocw-2-51-syllabus",
+        "heat-mass-transfer-ref-lienhard-ahtt"
+      ],
+      "lessons": [
+        {
+          "id": "heat-mass-transfer-8",
+          "title": "Heat Exchangers: Overall Coefficient, LMTD, and Effectiveness-NTU Analysis",
+          "reading": "modules/08-heat-exchangers-lmtd-and-effectiveness-ntu.md",
+          "worked_example": "A counterflow heat exchanger (C_h = 3000 W/K at 450 K, C_c = 4500 W/K at 300 K, UA = 4500 W/K) yields NTU = 1.500, C_r = 0.6667, effectiveness 0.6606, q = 297.27 kW, T_{h,o} = 350.91 K, and T_{c,o} = 366.06 K, exceeding parallel-flow effectiveness 0.5507 (247.84 kW).",
+          "objectives": [
+            "heat-mass-transfer-8-objective-1",
+            "heat-mass-transfer-8-objective-2",
+            "heat-mass-transfer-8-objective-3"
+          ],
+          "question_ids": [
+            "heat-mass-transfer-8:counterflow-lmtd",
+            "heat-mass-transfer-8:counterflow-ntu-duty",
+            "heat-mass-transfer-8:exchanger-comparison-table",
+            "heat-mass-transfer-8:exchanger-select",
+            "heat-mass-transfer-8:lmtd-equal-delta-limit",
+            "heat-mass-transfer-8:ntu-cmin-denominator"
+          ],
+          "card_ids": [
+            "heat-mass-transfer-8-card-1",
+            "heat-mass-transfer-8-card-2",
+            "heat-mass-transfer-8-card-3",
+            "heat-mass-transfer-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-module-9",
+      "title": "Thermal Radiation, View Factors, and Gray Diffuse Enclosure Networks",
+      "source_ids": [
+        "heat-mass-transfer-ref-mit-ocw-2-51-calendar",
+        "heat-mass-transfer-ref-lienhard-ahtt"
+      ],
+      "lessons": [
+        {
+          "id": "heat-mass-transfer-9",
+          "title": "Thermal Radiation, View Factors, and Gray Diffuse Enclosure Networks",
+          "reading": "modules/09-thermal-radiation-and-surface-enclosures.md",
+          "worked_example": "Two infinite parallel gray diffuse plates at 800 K (epsilon_1 = 0.400) and 400 K (epsilon_2 = 0.600) exchange 6876.1 W/m^2 across resistance 3.1667; inserting a double-sided radiation shield (epsilon_s = 0.100) raises total resistance to 22.1667 and cuts radiative flux by 85.7% to 982.3 W/m^2.",
+          "objectives": [
+            "heat-mass-transfer-9-objective-1",
+            "heat-mass-transfer-9-objective-2",
+            "heat-mass-transfer-9-objective-3"
+          ],
+          "question_ids": [
+            "heat-mass-transfer-9:wien-peak-wavelength",
+            "heat-mass-transfer-9:two-plate-radiosity-flux",
+            "heat-mass-transfer-9:view-factor-shield-table",
+            "heat-mass-transfer-9:radiation-principles-select",
+            "heat-mass-transfer-9:radiosity-definition",
+            "heat-mass-transfer-9:solar-selective-surface"
+          ],
+          "card_ids": [
+            "heat-mass-transfer-9-card-1",
+            "heat-mass-transfer-9-card-2",
+            "heat-mass-transfer-9-card-3",
+            "heat-mass-transfer-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-module-10",
+      "title": "Steady and Unsteady Fickian Mass Diffusion",
+      "source_ids": [
+        "heat-mass-transfer-ref-mit-ocw-10-302-syllabus",
+        "heat-mass-transfer-ref-mit-ocw-10-302-readings"
+      ],
+      "lessons": [
+        {
+          "id": "heat-mass-transfer-10",
+          "title": "Steady and Unsteady Fickian Mass Diffusion",
+          "reading": "modules/10-steady-and-unsteady-fickian-mass-diffusion.md",
+          "worked_example": "Vapor A diffusing through stagnant gas B across L = 0.050 m (c = 40.0 mol/m^3, D_AB = 2.50e-5 m^2/s) from x_{A,1} = 0.250 to x_{A,2} = 0.050 gives Stefan flux 4.728e-3 mol/(m^2*s), exceeding equimolar 4.000e-3 by 18.2%; a porous slab (phi = 1.897) yields catalyst effectiveness eta_cat = 0.5039.",
+          "objectives": [
+            "heat-mass-transfer-10-objective-1",
+            "heat-mass-transfer-10-objective-2",
+            "heat-mass-transfer-10-objective-3"
+          ],
+          "question_ids": [
+            "heat-mass-transfer-10:stefan-diffusion-flux",
+            "heat-mass-transfer-10:thiele-effectiveness",
+            "heat-mass-transfer-10:diffusion-comparison-table",
+            "heat-mass-transfer-10:fickian-diffusion-select",
+            "heat-mass-transfer-10:thiele-physical-ratio",
+            "heat-mass-transfer-10:solids-diffusivity-scale"
+          ],
+          "card_ids": [
+            "heat-mass-transfer-10-card-1",
+            "heat-mass-transfer-10-card-2",
+            "heat-mass-transfer-10-card-3",
+            "heat-mass-transfer-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-module-11",
+      "title": "Convective Mass Transfer and the Heat-Mass Analogy",
+      "source_ids": [
+        "heat-mass-transfer-ref-mit-ocw-10-302-calendar",
+        "heat-mass-transfer-ref-mit-ocw-2-51-readings"
+      ],
+      "lessons": [
+        {
+          "id": "heat-mass-transfer-11",
+          "title": "Convective Mass Transfer and the Heat-Mass Analogy",
+          "reading": "modules/11-convective-mass-transfer-and-heat-mass-analogy.md",
+          "worked_example": "Dry air (rho*c_p = 1180 J/(m^3*K), k_f = 0.0265 W/(m*K), Pr = 0.710, Le = 1.12) at Re_D = 25,000 in a D = 0.0250 m tube gives Nu_D = 66.16, h = 70.13 W/(m^2*K), Chilton-Colburn h_m = 0.05511 m/s, and molar flux N''_A = 2.755e-3 mol/(m^2*s) for Delta_c_A = 0.0500 mol/m^3.",
+          "objectives": [
+            "heat-mass-transfer-11-objective-1",
+            "heat-mass-transfer-11-objective-2",
+            "heat-mass-transfer-11-objective-3"
+          ],
+          "question_ids": [
+            "heat-mass-transfer-11:chilton-colburn-hm",
+            "heat-mass-transfer-11:two-film-overall-kl",
+            "heat-mass-transfer-11:convective-mass-table",
+            "heat-mass-transfer-11:mass-analogy-select",
+            "heat-mass-transfer-11:sherwood-vs-nusselt",
+            "heat-mass-transfer-11:sparingly-soluble-control"
+          ],
+          "card_ids": [
+            "heat-mass-transfer-11-card-1",
+            "heat-mass-transfer-11-card-2",
+            "heat-mass-transfer-11-card-3",
+            "heat-mass-transfer-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-module-12",
+      "title": "Coupled Evaporative Heat and Mass Transfer",
+      "source_ids": [
+        "heat-mass-transfer-ref-mit-ocw-2-51-fall-2008",
+        "heat-mass-transfer-ref-mit-ocw-10-302-fall-2004"
+      ],
+      "lessons": [
+        {
+          "id": "heat-mass-transfer-12",
+          "title": "Coupled Evaporative Heat and Mass Transfer",
+          "reading": "modules/12-coupled-evaporative-heat-mass-transfer.md",
+          "worked_example": "Dry air at T_inf = 315.0 K (rho*c_p = 1150 J/(m^3*K), Le = 0.900, rho_{v,inf} = 0.0060 kg/m^3) flowing with h = 40.0 W/(m^2*K) over a wet wick at T_w = 295.0 K gives h_m = 0.03731 m/s, q''_conv = 800.0 W/m^2, m''_evap = 3.265e-4 kg/(m^2*s), and surface vapor density 0.01475 kg/m^3.",
+          "objectives": [
+            "heat-mass-transfer-12-objective-1",
+            "heat-mass-transfer-12-objective-2",
+            "heat-mass-transfer-12-objective-3"
+          ],
+          "question_ids": [
+            "heat-mass-transfer-12:wet-bulb-evap-flux",
+            "heat-mass-transfer-12:droplet-d2-lifetime",
+            "heat-mass-transfer-12:evaporative-balance-table",
+            "heat-mass-transfer-12:evaporative-coupling-select",
+            "heat-mass-transfer-12:lewis-number-effect",
+            "heat-mass-transfer-12:d2-law-assumption"
+          ],
+          "card_ids": [
+            "heat-mass-transfer-12-card-1",
+            "heat-mass-transfer-12-card-2",
+            "heat-mass-transfer-12-card-3",
+            "heat-mass-transfer-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-module-13",
+      "title": "Virtual Lab: Convective Heat Transfer, Counterflow Exchanger & Chilton-Colburn Trace Reconciliation",
+      "source_ids": [
+        "heat-mass-transfer-ref-mit-ocw-2-51-readings",
+        "heat-mass-transfer-ref-mit-ocw-10-302-readings"
+      ],
+      "lessons": [
+        {
+          "id": "heat-mass-transfer-13",
+          "title": "Virtual Lab: Convective Heat Transfer, Counterflow Exchanger & Chilton-Colburn Trace Reconciliation",
+          "reading": "labs/convection-exchanger-diffusion-lab.md",
+          "worked_example": "For trace HM01 in convection-exchanger-diffusion-traces.csv, Nu_D = 50.869 gives h_pred = 53.921 W/(m^2*K), NTU = 1.400 and C_r = 0.6667 give Q_pred = 19,224.2 W, and Chilton-Colburn yields h_m = 0.04237 m/s and N''_{A,pred} = 1.9067e-3 mol/(m^2*s), matching all logged channels.",
+          "objectives": [
+            "heat-mass-transfer-13-objective-1",
+            "heat-mass-transfer-13-objective-2",
+            "heat-mass-transfer-13-objective-3"
+          ],
+          "question_ids": [
+            "heat-mass-transfer-13:hm02-h-pred",
+            "heat-mass-transfer-13:hm06-q-pred",
+            "heat-mass-transfer-13:lab-reconciliation",
+            "heat-mass-transfer-13:lab-provenance-select",
+            "heat-mass-transfer-13:hm05-missing-rule",
+            "heat-mass-transfer-13:reynolds-sweep-invariance"
+          ],
+          "card_ids": [
+            "heat-mass-transfer-13-card-1",
+            "heat-mass-transfer-13-card-2",
+            "heat-mass-transfer-13-card-3",
+            "heat-mass-transfer-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-module-14",
+      "title": "Coupled Thermal-Diffusive Multi-Constraint System Trade-Offs",
+      "source_ids": [
+        "heat-mass-transfer-ref-mit-ocw-2-51-syllabus",
+        "heat-mass-transfer-ref-mit-ocw-10-302-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "heat-mass-transfer-14",
+          "title": "Coupled Thermal-Diffusive Multi-Constraint System Trade-Offs",
+          "reading": "modules/13-coupled-thermal-diffusive-tradeoffs.md",
+          "worked_example": "A coupled module (h = 46.0 W/(m^2*K), L_c = 0.014 m, k_s = 14.0 W/(m*K), q''_wall = 3800 W/m^2, L_w = 0.020 m, k_w = 20.0 W/(m*K), UA = 600 W/K, C_min = 300 W/K, C_max = 500 W/K, m*L_f = 0.800, A_f/A_t = 0.700) yields Bi = 0.0460, T_wall = 386.41 K, Q = 27,140 W, N''_A = 1.397e-3 mol/(m^2*s), and eta_o = 0.8810.",
+          "objectives": [
+            "heat-mass-transfer-14-objective-1",
+            "heat-mass-transfer-14-objective-2",
+            "heat-mass-transfer-14-objective-3"
+          ],
+          "question_ids": [
+            "heat-mass-transfer-14:coupled-twall",
+            "heat-mass-transfer-14:coupled-mass-flux",
+            "heat-mass-transfer-14:coupled-constraints-table",
+            "heat-mass-transfer-14:tradeoffs-select",
+            "heat-mass-transfer-14:convective-vs-conductive-dom",
+            "heat-mass-transfer-14:coupling-decoupled-lever"
+          ],
+          "card_ids": [
+            "heat-mass-transfer-14-card-1",
+            "heat-mass-transfer-14-card-2",
+            "heat-mass-transfer-14-card-3",
+            "heat-mass-transfer-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-module-15",
+      "title": "Coupled Thermal-Diffusive Multi-Constraint Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "heat-mass-transfer-ref-mit-ocw-2-51-syllabus",
+        "heat-mass-transfer-ref-mit-ocw-10-302-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "heat-mass-transfer-project-guide",
+          "title": "Coupled Thermal-Diffusive Multi-Constraint Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/thermal-mass-audit-project-guide.md",
+          "worked_example": "For separate worked candidate X_HM (h = 44.0 W/(m^2*K), L_c = 0.013 m, k_s = 13.0 W/(m*K), q''_wall = 3500 W/m^2, L_w = 0.022 m, k_w = 21.0 W/(m*K), UA = 620 W/K, C_min = 305 W/K, C_max = 500 W/K), Bi = 0.0440, T_wall = 383.21 K, Q = 27,676 W, N''_A = 1.336e-3 mol/(m^2*s), and eta_o = 0.8923, clearing all five thresholds.",
+          "objectives": [
+            "heat-mass-transfer-project-guide-objective-1",
+            "heat-mass-transfer-project-guide-objective-2",
+            "heat-mass-transfer-project-guide-objective-3"
+          ],
+          "question_ids": [
+            "heat-mass-transfer-project-guide:rehearsal-r1-twall",
+            "heat-mass-transfer-project-guide:rehearsal-r1-q",
+            "heat-mass-transfer-project-guide:rehearsal-full-reconcile",
+            "heat-mass-transfer-project-guide:rehearsal-assumptions",
+            "heat-mass-transfer-project-guide:rehearsal-r1-na-check",
+            "heat-mass-transfer-project-guide:project-scope-boundary"
+          ],
+          "card_ids": [
+            "heat-mass-transfer-project-guide-card-1",
+            "heat-mass-transfer-project-guide-card-2",
+            "heat-mass-transfer-project-guide-card-3",
+            "heat-mass-transfer-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-module-16",
+      "title": "Cumulative Quantitative Synthesis: Multi-Mode Transport Limits",
+      "source_ids": [
+        "heat-mass-transfer-ref-lienhard-ahtt",
+        "heat-mass-transfer-ref-mit-ocw-10-302-calendar"
+      ],
+      "lessons": [
+        {
+          "id": "heat-mass-transfer-15",
+          "title": "Cumulative Quantitative Synthesis: Multi-Mode Transport Limits",
+          "reading": "modules/14-cumulative-quantitative-synthesis.md",
+          "worked_example": "An integrated conduit audit (Re_D = 30,000, Pr = 0.710, D = 0.030 m, k_f = 0.0280 W/(m*K), rho*c_p = 1160 J/(m^3*K), Le = 1.10) yields h_i = 71.40 W/(m^2*K) and h_m = 0.05776 m/s; outer wall radiation (450 K to 300 K, epsilon = 0.800) emits 1492.7 W/m^2 while the counterflow exchanger (UA = 600, C_min = 400, C_r = 0.500) delivers 27,556 W.",
+          "objectives": [
+            "heat-mass-transfer-15-objective-1",
+            "heat-mass-transfer-15-objective-2",
+            "heat-mass-transfer-15-objective-3"
+          ],
+          "question_ids": [
+            "heat-mass-transfer-15:synth-h-internal",
+            "heat-mass-transfer-15:synth-rad-flux",
+            "heat-mass-transfer-15:synth-audit-table",
+            "heat-mass-transfer-15:synth-limits-select",
+            "heat-mass-transfer-15:dimensional-check-ch",
+            "heat-mass-transfer-15:coupled-uncertainty-bound"
+          ],
+          "card_ids": [
+            "heat-mass-transfer-15-card-1",
+            "heat-mass-transfer-15-card-2",
+            "heat-mass-transfer-15-card-3",
+            "heat-mass-transfer-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-mass-transfer-module-17",
+      "title": "Case Analysis: Model Discrimination and Parameter Identifiability in Heat and Mass Transfer",
+      "source_ids": [
+        "heat-mass-transfer-ref-mit-ocw-2-51-readings",
+        "heat-mass-transfer-ref-mit-ocw-10-302-readings"
+      ],
+      "lessons": [
+        {
+          "id": "heat-mass-transfer-16",
+          "title": "Case Analysis: Model Discrimination and Parameter Identifiability in Heat and Mass Transfer",
+          "reading": "modules/15-model-identifiability-case-analysis.md",
+          "worked_example": "Two wall models (M1: k_w = 2.00 W/(m*K), h = 66.67 W/(m^2*K); M2: k_w = 4.00 W/(m*K), h = 50.00 W/(m^2*K)) both give R''_tot = 0.0250 m^2*K/W at L_w = 0.020 m, yet split cleanly to 0.0450 versus 0.0350 m^2*K/W at L_w = 0.060 m, breaking series resistance degeneracy.",
+          "objectives": [
+            "heat-mass-transfer-16-objective-1",
+            "heat-mass-transfer-16-objective-2",
+            "heat-mass-transfer-16-objective-3"
+          ],
+          "question_ids": [
+            "heat-mass-transfer-16:discrim-m1-res",
+            "heat-mass-transfer-16:discrim-delta-res",
+            "heat-mass-transfer-16:model-identifiability-table",
+            "heat-mass-transfer-16:identifiability-select",
+            "heat-mass-transfer-16:wilson-plot-intercept",
+            "heat-mass-transfer-16:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "heat-mass-transfer-16-card-1",
+            "heat-mass-transfer-16-card-2",
+            "heat-mass-transfer-16-card-3",
+            "heat-mass-transfer-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "heat-mass-transfer-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Steady One-Dimensional Conduction and Thermal Resistance Networks practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "heat-mass-transfer-1-objective-1",
+        "heat-mass-transfer-1-objective-2",
+        "heat-mass-transfer-1-objective-3",
+        "heat-mass-transfer-outcome-1"
+      ],
+      "question_ids": [
+        "heat-mass-transfer-1:composite-wall-resistance",
+        "heat-mass-transfer-1:cylindrical-shell-heat-rate",
+        "heat-mass-transfer-1:resistance-critical-radius-table",
+        "heat-mass-transfer-1:conduction-principles-select",
+        "heat-mass-transfer-1:fourier-minus-sign",
+        "heat-mass-transfer-1:parallel-path-bounds"
+      ],
+      "points": 10
+    },
+    {
+      "id": "heat-mass-transfer-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Internal Heat Generation and Extended-Surface Fin Analysis practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "heat-mass-transfer-2-objective-1",
+        "heat-mass-transfer-2-objective-2",
+        "heat-mass-transfer-2-objective-3",
+        "heat-mass-transfer-outcome-1"
+      ],
+      "question_ids": [
+        "heat-mass-transfer-2:slab-generation-tmax",
+        "heat-mass-transfer-2:pin-fin-efficiency",
+        "heat-mass-transfer-2:generation-fin-metrics-table",
+        "heat-mass-transfer-2:fin-generation-select",
+        "heat-mass-transfer-2:fin-corrected-length",
+        "heat-mass-transfer-2:overall-array-efficiency"
+      ],
+      "points": 10
+    },
+    {
+      "id": "heat-mass-transfer-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Transient Conduction: Lumped Capacitance, Spatial Eigenmodes, and Semi-Infinite Media practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "heat-mass-transfer-3-objective-1",
+        "heat-mass-transfer-3-objective-2",
+        "heat-mass-transfer-3-objective-3",
+        "heat-mass-transfer-outcome-2"
+      ],
+      "question_ids": [
+        "heat-mass-transfer-3:lumped-sphere-temp",
+        "heat-mass-transfer-3:semi-infinite-erf-temp",
+        "heat-mass-transfer-3:transient-conduction-table",
+        "heat-mass-transfer-3:transient-regimes-select",
+        "heat-mass-transfer-3:biot-vs-nusselt",
+        "heat-mass-transfer-3:semi-infinite-limit"
+      ],
+      "points": 10
+    },
+    {
+      "id": "heat-mass-transfer-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Two-Dimensional Conduction, Shape Factors, and Finite-Difference Methods practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "heat-mass-transfer-4-objective-1",
+        "heat-mass-transfer-4-objective-2",
+        "heat-mass-transfer-4-objective-3",
+        "heat-mass-transfer-outcome-2"
+      ],
+      "question_ids": [
+        "heat-mass-transfer-4:steady-2d-interior-node",
+        "heat-mass-transfer-4:explicit-convective-dt-max",
+        "heat-mass-transfer-4:shape-factor-boundary-table",
+        "heat-mass-transfer-4:finite-difference-select",
+        "heat-mass-transfer-4:adiabatic-mirror-node",
+        "heat-mass-transfer-4:shape-factor-linearity"
+      ],
+      "points": 10
+    },
+    {
+      "id": "heat-mass-transfer-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "External Forced Convection and Boundary-Layer Scaling practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "heat-mass-transfer-5-objective-1",
+        "heat-mass-transfer-5-objective-2",
+        "heat-mass-transfer-5-objective-3",
+        "heat-mass-transfer-outcome-3"
+      ],
+      "question_ids": [
+        "heat-mass-transfer-5:laminar-flat-plate-h",
+        "heat-mass-transfer-5:mixed-flat-plate-h",
+        "heat-mass-transfer-5:external-bluff-analogy-table",
+        "heat-mass-transfer-5:external-convection-select",
+        "heat-mass-transfer-5:prandtl-physical-meaning",
+        "heat-mass-transfer-5:stagnation-cylinder-h"
+      ],
+      "points": 10
+    },
+    {
+      "id": "heat-mass-transfer-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Internal Forced Convection in Tubes and Noncircular Ducts practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "heat-mass-transfer-6-objective-1",
+        "heat-mass-transfer-6-objective-2",
+        "heat-mass-transfer-6-objective-3",
+        "heat-mass-transfer-outcome-3"
+      ],
+      "question_ids": [
+        "heat-mass-transfer-6:dittus-boelter-tube-h",
+        "heat-mass-transfer-6:isothermal-wall-outlet-temp",
+        "heat-mass-transfer-6:internal-duct-metrics-table",
+        "heat-mass-transfer-6:internal-convection-select",
+        "heat-mass-transfer-6:bulk-mean-definition",
+        "heat-mass-transfer-6:entry-region-h"
+      ],
+      "points": 10
+    },
+    {
+      "id": "heat-mass-transfer-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Natural Convection and Phase-Change Heat Transfer practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "heat-mass-transfer-7-objective-1",
+        "heat-mass-transfer-7-objective-2",
+        "heat-mass-transfer-7-objective-3",
+        "heat-mass-transfer-outcome-3"
+      ],
+      "question_ids": [
+        "heat-mass-transfer-7:vertical-plate-natural-conv",
+        "heat-mass-transfer-7:nusselt-horizontal-condensation",
+        "heat-mass-transfer-7:natural-phase-change-table",
+        "heat-mass-transfer-7:phase-change-select",
+        "heat-mass-transfer-7:horizontal-vs-vertical-cond",
+        "heat-mass-transfer-7:boussinesq-meaning"
+      ],
+      "points": 10
+    },
+    {
+      "id": "heat-mass-transfer-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Heat Exchangers: Overall Coefficient, LMTD, and Effectiveness-NTU Analysis practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "heat-mass-transfer-8-objective-1",
+        "heat-mass-transfer-8-objective-2",
+        "heat-mass-transfer-8-objective-3",
+        "heat-mass-transfer-outcome-4"
+      ],
+      "question_ids": [
+        "heat-mass-transfer-8:counterflow-lmtd",
+        "heat-mass-transfer-8:counterflow-ntu-duty",
+        "heat-mass-transfer-8:exchanger-comparison-table",
+        "heat-mass-transfer-8:exchanger-select",
+        "heat-mass-transfer-8:lmtd-equal-delta-limit",
+        "heat-mass-transfer-8:ntu-cmin-denominator"
+      ],
+      "points": 10
+    },
+    {
+      "id": "heat-mass-transfer-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Thermal Radiation, View Factors, and Gray Diffuse Enclosure Networks practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "heat-mass-transfer-9-objective-1",
+        "heat-mass-transfer-9-objective-2",
+        "heat-mass-transfer-9-objective-3",
+        "heat-mass-transfer-outcome-5"
+      ],
+      "question_ids": [
+        "heat-mass-transfer-9:wien-peak-wavelength",
+        "heat-mass-transfer-9:two-plate-radiosity-flux",
+        "heat-mass-transfer-9:view-factor-shield-table",
+        "heat-mass-transfer-9:radiation-principles-select",
+        "heat-mass-transfer-9:radiosity-definition",
+        "heat-mass-transfer-9:solar-selective-surface"
+      ],
+      "points": 10
+    },
+    {
+      "id": "heat-mass-transfer-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Steady and Unsteady Fickian Mass Diffusion practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "heat-mass-transfer-10-objective-1",
+        "heat-mass-transfer-10-objective-2",
+        "heat-mass-transfer-10-objective-3",
+        "heat-mass-transfer-outcome-5"
+      ],
+      "question_ids": [
+        "heat-mass-transfer-10:stefan-diffusion-flux",
+        "heat-mass-transfer-10:thiele-effectiveness",
+        "heat-mass-transfer-10:diffusion-comparison-table",
+        "heat-mass-transfer-10:fickian-diffusion-select",
+        "heat-mass-transfer-10:thiele-physical-ratio",
+        "heat-mass-transfer-10:solids-diffusivity-scale"
+      ],
+      "points": 10
+    },
+    {
+      "id": "heat-mass-transfer-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Convective Mass Transfer and the Heat-Mass Analogy practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "heat-mass-transfer-11-objective-1",
+        "heat-mass-transfer-11-objective-2",
+        "heat-mass-transfer-11-objective-3",
+        "heat-mass-transfer-outcome-6"
+      ],
+      "question_ids": [
+        "heat-mass-transfer-11:chilton-colburn-hm",
+        "heat-mass-transfer-11:two-film-overall-kl",
+        "heat-mass-transfer-11:convective-mass-table",
+        "heat-mass-transfer-11:mass-analogy-select",
+        "heat-mass-transfer-11:sherwood-vs-nusselt",
+        "heat-mass-transfer-11:sparingly-soluble-control"
+      ],
+      "points": 10
+    },
+    {
+      "id": "heat-mass-transfer-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coupled Evaporative Heat and Mass Transfer practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "heat-mass-transfer-12-objective-1",
+        "heat-mass-transfer-12-objective-2",
+        "heat-mass-transfer-12-objective-3",
+        "heat-mass-transfer-outcome-6"
+      ],
+      "question_ids": [
+        "heat-mass-transfer-12:wet-bulb-evap-flux",
+        "heat-mass-transfer-12:droplet-d2-lifetime",
+        "heat-mass-transfer-12:evaporative-balance-table",
+        "heat-mass-transfer-12:evaporative-coupling-select",
+        "heat-mass-transfer-12:lewis-number-effect",
+        "heat-mass-transfer-12:d2-law-assumption"
+      ],
+      "points": 10
+    },
+    {
+      "id": "heat-mass-transfer-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: convective heat transfer, exchanger & diffusion traces (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "heat-mass-transfer-13-objective-1",
+        "heat-mass-transfer-13-objective-2",
+        "heat-mass-transfer-13-objective-3",
+        "heat-mass-transfer-outcome-6"
+      ],
+      "question_ids": [
+        "heat-mass-transfer-13:hm02-h-pred",
+        "heat-mass-transfer-13:hm06-q-pred",
+        "heat-mass-transfer-13:lab-reconciliation",
+        "heat-mass-transfer-13:lab-provenance-select",
+        "heat-mass-transfer-13:hm05-missing-rule",
+        "heat-mass-transfer-13:reynolds-sweep-invariance"
+      ],
+      "points": 10
+    },
+    {
+      "id": "heat-mass-transfer-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coupled Thermal-Diffusive Multi-Constraint System Trade-Offs practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "heat-mass-transfer-14-objective-1",
+        "heat-mass-transfer-14-objective-2",
+        "heat-mass-transfer-14-objective-3",
+        "heat-mass-transfer-outcome-6"
+      ],
+      "question_ids": [
+        "heat-mass-transfer-14:coupled-twall",
+        "heat-mass-transfer-14:coupled-mass-flux",
+        "heat-mass-transfer-14:coupled-constraints-table",
+        "heat-mass-transfer-14:tradeoffs-select",
+        "heat-mass-transfer-14:convective-vs-conductive-dom",
+        "heat-mass-transfer-14:coupling-decoupled-lever"
+      ],
+      "points": 10
+    },
+    {
+      "id": "heat-mass-transfer-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Coupled thermal-diffusive project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "heat-mass-transfer-project-guide-objective-1",
+        "heat-mass-transfer-project-guide-objective-2",
+        "heat-mass-transfer-project-guide-objective-3",
+        "heat-mass-transfer-outcome-6"
+      ],
+      "question_ids": [
+        "heat-mass-transfer-project-guide:rehearsal-r1-twall",
+        "heat-mass-transfer-project-guide:rehearsal-r1-q",
+        "heat-mass-transfer-project-guide:rehearsal-full-reconcile",
+        "heat-mass-transfer-project-guide:rehearsal-assumptions",
+        "heat-mass-transfer-project-guide:rehearsal-r1-na-check",
+        "heat-mass-transfer-project-guide:project-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "heat-mass-transfer-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: Multi-Mode Transport Limits practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "heat-mass-transfer-15-objective-1",
+        "heat-mass-transfer-15-objective-2",
+        "heat-mass-transfer-15-objective-3",
+        "heat-mass-transfer-outcome-6"
+      ],
+      "question_ids": [
+        "heat-mass-transfer-15:synth-h-internal",
+        "heat-mass-transfer-15:synth-rad-flux",
+        "heat-mass-transfer-15:synth-audit-table",
+        "heat-mass-transfer-15:synth-limits-select",
+        "heat-mass-transfer-15:dimensional-check-ch",
+        "heat-mass-transfer-15:coupled-uncertainty-bound"
+      ],
+      "points": 10
+    },
+    {
+      "id": "heat-mass-transfer-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Discrimination and Parameter Identifiability in Heat and Mass Transfer practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "heat-mass-transfer-16-objective-1",
+        "heat-mass-transfer-16-objective-2",
+        "heat-mass-transfer-16-objective-3",
+        "heat-mass-transfer-outcome-6"
+      ],
+      "question_ids": [
+        "heat-mass-transfer-16:discrim-m1-res",
+        "heat-mass-transfer-16:discrim-delta-res",
+        "heat-mass-transfer-16:model-identifiability-table",
+        "heat-mass-transfer-16:identifiability-select",
+        "heat-mass-transfer-16:wilson-plot-intercept",
+        "heat-mass-transfer-16:scope-exclusion-check"
+      ],
+      "points": 10
+    },
+    {
+      "id": "heat-mass-transfer-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Coupled thermal-diffusive audit project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "heat-mass-transfer-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Heat and mass transfer integrative model-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/convection-exchanger-diffusion-traces.csv",
+    "assignments/thermal-mass-rehearsal.csv",
+    "assessment-specs/thermal-mass-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Heat and Mass Transfer course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV virtual lab, optional coupled thermal-diffusive project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All geometries, conductivities, convection coefficients, emissivities, diffusivities, and trace records are synthetic teaching models rather than experimental measurements.",
+    "Clinical thermal-ablation or hyperthermia dosing, medical-device FDA or EMA regulatory approval, clinical trials, pharmaceutical drug-release commercialization, industrial ASME pressure-vessel or boiler safety certification, and operational plant commissioning recipes are explicitly out of scope.",
+    "Nuclear reactor two-phase subchannel CHF licensing correlations are deferred to nuclear-thermal-hydraulics-materials.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "Clinical thermal-ablation protocols, human hyperthermia or cryotherapy dosing, medical-device FDA/EMA regulatory approval, and clinical trials.",
+    "Pharmaceutical drug-release commercialization, industrial ASME pressure-vessel or boiler safety certification, and operational plant commissioning recipes.",
+    "Nuclear two-phase subchannel CHF licensing (deferred to nuclear-thermal-hydraulics-materials).",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}
