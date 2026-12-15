@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "biotherapeutic-manufacturing",
+  "cards": [
+    {
+      "id": "biotherapeutic-manufacturing-1-card-1",
+      "lesson_id": "biotherapeutic-manufacturing-1",
+      "front": "Trapezoidal IVCD & titer",
+      "back": "IVCD = sum 0.5*(X_{v,k-1}+X_{v,k})*Delta t; Delta P [g/L] = 1e-3 * q_p [pg/(cell*h)] * IVCD [10^6 cells*h/mL].",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-1-card-2",
+      "lesson_id": "biotherapeutic-manufacturing-1",
+      "front": "Exponential doubling time",
+      "back": "X_v(t) = X_v0 * exp(mu*t), with doubling time t_d = ln(2) / mu.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-1-card-3",
+      "lesson_id": "biotherapeutic-manufacturing-1",
+      "front": "Specific substrate uptake",
+      "back": "q_S = 10^3 * Delta S / IVCD, and apparent yield Y_P/S = Delta P / Delta S = q_p / q_S.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-1-card-4",
+      "lesson_id": "biotherapeutic-manufacturing-1",
+      "front": "Stationary-phase expression",
+      "back": "Even when mu -> 0, sustained high X_v and positive q_p continue adding linearly to IVCD and titer.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-2-card-1",
+      "lesson_id": "biotherapeutic-manufacturing-2",
+      "front": "Fed-batch dilution term",
+      "back": "dP/dt = q_p*X_v - (F/V)*P; true net mass produced is Delta M_P = V_f*P_f - V_0*P_0.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-2-card-2",
+      "lesson_id": "biotherapeutic-manufacturing-2",
+      "front": "Perfusion cell balance",
+      "back": "At steady state, mu = D_b + (1 - R)*D_p; washout occurs when (1 - R)*D_p + D_b > mu_max.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-2-card-3",
+      "lesson_id": "biotherapeutic-manufacturing-2",
+      "front": "Cell-specific perfusion rate",
+      "back": "CSPR = D / X_v [mL/(10^6 cells*h) = 10^3 pL/(cell*h)]; STY = D_p * P_perm.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-2-card-4",
+      "lesson_id": "biotherapeutic-manufacturing-2",
+      "front": "Chemostat limit (R = 0)",
+      "back": "With zero retention (R = 0) and zero bleed (D_b = 0), steady state reduces to mu = D_p.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-3-card-1",
+      "lesson_id": "biotherapeutic-manufacturing-3",
+      "front": "OTR vs. OUR balance",
+      "back": "OTR = k_La*(C* - C_L) = OUR = q_O2*X_v, setting minimum k_La = (q_O2*X_v)/(C* - C_L).",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-3-card-2",
+      "lesson_id": "biotherapeutic-manufacturing-3",
+      "front": "Kolmogorov eddy microscale",
+      "back": "eta = (nu^3 / epsilon)^(1/4) where epsilon = P_g / (rho*V) and nu = mu / rho.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-3-card-3",
+      "lesson_id": "biotherapeutic-manufacturing-3",
+      "front": "Van't Riet k_La scaling",
+      "back": "k_La proportional to (P_g/V)^alpha * v_s^beta in turbulent sparged stirred vessels.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-3-card-4",
+      "lesson_id": "biotherapeutic-manufacturing-3",
+      "front": "Geometric scale-up conflict",
+      "back": "Constant P/V increases tip speed as s^(1/3), whereas constant v_tip drops P/V as s^-1.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-4-card-1",
+      "lesson_id": "biotherapeutic-manufacturing-4",
+      "front": "Ambler disc-stack Sigma",
+      "back": "Sigma = 2*pi*N_disc*omega^2*(r2^3 - r1^3) / (3*g*tan(theta)) [m^2].",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-4-card-2",
+      "lesson_id": "biotherapeutic-manufacturing-4",
+      "front": "Centrifuge Q/Sigma scaling",
+      "back": "Matching 50% cutoff d_50 across geometrically dissimilar bowls requires Q_2 = Q_1*(Sigma_2/Sigma_1).",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-4-card-3",
+      "lesson_id": "biotherapeutic-manufacturing-4",
+      "front": "Ambler 50% Stokes cutoff",
+      "back": "v_g50 = Q/(2*Sigma) = Delta rho * d_50^2 * g / (18 * mu).",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-4-card-4",
+      "lesson_id": "biotherapeutic-manufacturing-4",
+      "front": "Centrifuge shear trade-off",
+      "back": "Excessive rpm lyses fragile cells in feed zones, liberating sub-micron debris and DNA.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-5-card-1",
+      "lesson_id": "biotherapeutic-manufacturing-5",
+      "front": "Gradual pore blocking (V_max)",
+      "back": "t/V = 1/Q_0 + t/V_max; plotting t/V vs. elapsed time t gives slope 1/V_max and intercept 1/Q_0.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-5-card-2",
+      "lesson_id": "biotherapeutic-manufacturing-5",
+      "front": "Finite-time V_max sizing",
+      "back": "A_min = V_batch/v_max + V_batch/(J_0*t_b), scaled by safety factor SF.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-5-card-3",
+      "lesson_id": "biotherapeutic-manufacturing-5",
+      "front": "Darcy cake filtration (Ruth)",
+      "back": "t/(V/A) = mu*R_m/Delta P + [mu*alpha*c_s/(2*Delta P)]*(V/A), linear in filtrate volume V.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-5-card-4",
+      "lesson_id": "biotherapeutic-manufacturing-5",
+      "front": "Capacity vs. hydraulic term",
+      "back": "As batch time t_b -> infinity, required filter area approaches the floor V_batch / v_max.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-6-card-1",
+      "lesson_id": "biotherapeutic-manufacturing-6",
+      "front": "Transmembrane pressure (TMP)",
+      "back": "TMP = (P_f + P_r)/2 - P_p driving filtration across the TFF module.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-6-card-2",
+      "lesson_id": "biotherapeutic-manufacturing-6",
+      "front": "Concentration polarization flux",
+      "back": "Film-theory gel plateau: J = k_m * ln(C_w / C_b), independent of TMP.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-6-card-3",
+      "lesson_id": "biotherapeutic-manufacturing-6",
+      "front": "CVDF solute washout",
+      "back": "C(N_D)/C_0 = exp(-N_D*(1 - sigma)); nonzero rejection sigma > 0 increases required diavolumes.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-6-card-4",
+      "lesson_id": "biotherapeutic-manufacturing-6",
+      "front": "Optimal UF1 concentration",
+      "back": "Maximizing C_b * J gives optimal pre-DF concentration C_b* = C_w / e (~0.3679*C_w).",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-7-card-1",
+      "lesson_id": "biotherapeutic-manufacturing-7",
+      "front": "Single-component Langmuir",
+      "back": "q = q_max*K_L*C / (1 + K_L*C), with dilute Henry slope q_max*K_L and saturation q_max.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-7-card-2",
+      "lesson_id": "biotherapeutic-manufacturing-7",
+      "front": "Competitive Langmuir displacement",
+      "back": "q_i = q_max*K_i*C_i / (1 + sum_j K_j*C_j); competing species suppress bound capacity.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-7-card-3",
+      "lesson_id": "biotherapeutic-manufacturing-7",
+      "front": "Van Deemter optimal velocity",
+      "back": "H = A + B/u + C*u is minimized at u_opt = sqrt(B/C) with H_min = A + 2*sqrt(B*C).",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-7-card-4",
+      "lesson_id": "biotherapeutic-manufacturing-7",
+      "front": "Shock front vs. diffuse tail",
+      "back": "Concave-downward favorable Langmuir isotherms sharpen frontal loading into shock waves.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-8-card-1",
+      "lesson_id": "biotherapeutic-manufacturing-8",
+      "front": "Void-corrected DBC_10%",
+      "back": "DBC_10% = C_0*(V_10% - epsilon*V_col) / V_col [g/L resin].",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-8-card-2",
+      "lesson_id": "biotherapeutic-manufacturing-8",
+      "front": "Length of Unused Bed (LUB)",
+      "back": "LUB = L*(1 - t_10%/t_stoich), giving DBC(L) ~ EBC*(1 - LUB/L).",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-8-card-3",
+      "lesson_id": "biotherapeutic-manufacturing-8",
+      "front": "Residence time tau",
+      "back": "tau = L / u_s = V_col / Q, setting pore-diffusion time inside the packed bed.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-8-card-4",
+      "lesson_id": "biotherapeutic-manufacturing-8",
+      "front": "Constant-tau pressure scaling",
+      "back": "Kozeny-Carman Delta P proportional to u_s*L; doubling L at fixed tau quadruples Delta P.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-9-card-1",
+      "lesson_id": "biotherapeutic-manufacturing-9",
+      "front": "Volume-corrected LRV",
+      "back": "LRV_i = log10((C_in,i * V_in,i) / (C_out,i * V_out,i)), accounting for stream concentration/dilution.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-9-card-2",
+      "lesson_id": "biotherapeutic-manufacturing-9",
+      "front": "Orthogonal LRV additivity",
+      "back": "LRV_total = sum LRV_i holds only across mechanistically independent separation/inactivation modes.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-9-card-3",
+      "lesson_id": "biotherapeutic-manufacturing-9",
+      "front": "First-order inactivation time",
+      "back": "LRV(t) = k_inact*t / ln(10) -> t_req = LRV_target * ln(10) / k_inact.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-9-card-4",
+      "lesson_id": "biotherapeutic-manufacturing-9",
+      "front": "Conceptual LRV boundary",
+      "back": "Algebraic LRV balances are synthetic educational checks, never clinical or regulatory clearance.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-10-card-1",
+      "lesson_id": "biotherapeutic-manufacturing-10",
+      "front": "Compounding train yield",
+      "back": "Y_overall = prod(Y_k), so required harvest mass is M_harvest = M_target / Y_overall.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-10-card-2",
+      "lesson_id": "biotherapeutic-manufacturing-10",
+      "front": "Product-normalized ppm",
+      "back": "R_imp [ppm] = (C_imp / C_prod)*10^6 = mg impurity / kg product, invariant to dilution.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-10-card-3",
+      "lesson_id": "biotherapeutic-manufacturing-10",
+      "front": "Step clearance factor CF",
+      "back": "CF_k = R_imp,in / R_imp,out = Y_p,k / Y_imp,k; low product yield penalizes CF.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-10-card-4",
+      "lesson_id": "biotherapeutic-manufacturing-10",
+      "front": "Pooling Pareto trade-off",
+      "back": "Narrowing elution cut-points raises monomer purity at the direct expense of monomer yield.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-11-card-1",
+      "lesson_id": "biotherapeutic-manufacturing-11",
+      "front": "Capture buffer budget",
+      "back": "V_buf,chrom = N_cyc * n_CV * V_col, where N_cyc = ceil(M_load / (DBC * V_col)).",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-11-card-2",
+      "lesson_id": "biotherapeutic-manufacturing-11",
+      "front": "Single-use bag working fill",
+      "back": "Discrete bags needed = ceil(V_buf / (f_work * V_nom)), typically f_work = 0.80.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-11-card-3",
+      "lesson_id": "biotherapeutic-manufacturing-11",
+      "front": "Inline concentrate WFI balance",
+      "back": "V_conc = V_use / DF and V_WFI = V_use * (1 - 1/DF) for DF-fold concentrate conditioning.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-11-card-4",
+      "lesson_id": "biotherapeutic-manufacturing-11",
+      "front": "Cleanroom footprint reduction",
+      "back": "10x inline dilution cuts local buffer tote storage volume by 90%, shifting load to WFI.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-12-card-1",
+      "lesson_id": "biotherapeutic-manufacturing-12",
+      "front": "Process capability C_p & C_pk",
+      "back": "C_p = (USL - LSL)/(6*sigma); C_pk = min((USL - mu)/(3*sigma), (mu - LSL)/(3*sigma)).",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-12-card-2",
+      "lesson_id": "biotherapeutic-manufacturing-12",
+      "front": "One-sided capability C_pu",
+      "back": "For an upper impurity limit only, C_pu = (USL - mu) / (3*sigma).",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-12-card-3",
+      "lesson_id": "biotherapeutic-manufacturing-12",
+      "front": "PAR vs. coupled Design Space",
+      "back": "Nonzero interaction beta_12 causes univariate PAR box corners to violate CQA limits.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-12-card-4",
+      "lesson_id": "biotherapeutic-manufacturing-12",
+      "front": "Linear variance propagation",
+      "back": "For independent inputs, sigma_y^2 ~ sum (dy/dx_i)^2 * sigma_xi^2.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-13-card-1",
+      "lesson_id": "biotherapeutic-manufacturing-13",
+      "front": "Centrifuge recovery model",
+      "back": "In downstream-train-traces.csv, Y_cent,pred = exp(-0.040 * Q / Sigma).",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-13-card-2",
+      "lesson_id": "biotherapeutic-manufacturing-13",
+      "front": "Capture mass-balance audit",
+      "back": "Y_cap,calc = M_eluted / M_load flags BM04 (0.8600 vs. reported 0.9450) as capture-yield-mismatch.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-13-card-3",
+      "lesson_id": "biotherapeutic-manufacturing-13",
+      "front": "Blank unrecorded channel rule",
+      "back": "Blank post_tff_hcp_ppm in BM05 means unrecorded, never 0 ppm.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-13-card-4",
+      "lesson_id": "biotherapeutic-manufacturing-13",
+      "front": "Correlated sweep provenance",
+      "back": "BM01-BM03 share fixed Sigma, V_col, DBC, and N_D and are not independent statistical replicates.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-14-card-1",
+      "lesson_id": "biotherapeutic-manufacturing-14",
+      "front": "Titer-invariant harvest load",
+      "back": "At fixed bioreactor volume V_br, raising titer increases M_cap without changing Q/Sigma.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-14-card-2",
+      "lesson_id": "biotherapeutic-manufacturing-14",
+      "front": "Downstream bottleneck shift",
+      "back": "High upstream titer shifts plant constraints to capture cycles N_cyc and buffer prep.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-14-card-3",
+      "lesson_id": "biotherapeutic-manufacturing-14",
+      "front": "TFF area sizing equation",
+      "back": "A_TFF = V_perm / (k_m * ln(C_w/C_b) * t_TFF).",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-14-card-4",
+      "lesson_id": "biotherapeutic-manufacturing-14",
+      "front": "Decoupled cycle lever",
+      "back": "Raising DBC or column diameter lowers N_cyc without perturbing Q/Sigma or TFF N_D.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-project-guide-card-1",
+      "lesson_id": "biotherapeutic-manufacturing-project-guide",
+      "front": "Five project screening bounds",
+      "back": "Q/Sigma <= 3.00 L/(m^2*h), N_cyc <= 6.00, C_salt <= 0.50 mM, HCP <= 10.0 ppm, C_pk >= 1.33.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-project-guide-card-2",
+      "lesson_id": "biotherapeutic-manufacturing-project-guide",
+      "front": "Candidate PB2 single failure",
+      "back": "P_B2 clears Q/Sigma, N_cyc, C_salt, and C_pk yet fails HCP_final (15.0 > 10.0 ppm).",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-project-guide-card-3",
+      "lesson_id": "biotherapeutic-manufacturing-project-guide",
+      "front": "Rehearsal verification gate",
+      "back": "Verify pipeline equations on R_TRAIN_1 (pass) and R_TRAIN_2 (fail) before scoring P_B1..P_B4.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-project-guide-card-4",
+      "lesson_id": "biotherapeutic-manufacturing-project-guide",
+      "front": "Screening vs. approval scope",
+      "back": "Clearing five synthetic inequalities provides no BLA/CMC regulatory or human dosing claims.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-15-card-1",
+      "lesson_id": "biotherapeutic-manufacturing-15",
+      "front": "End-to-end mass conservation",
+      "back": "M_purified = 10^-6 * V_br * q_p * IVCD * prod(Y_k) [kg].",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-15-card-2",
+      "lesson_id": "biotherapeutic-manufacturing-15",
+      "front": "Diafiltration asymptotic limits",
+      "back": "As N_D -> 0 or sigma_s -> 1, C_salt/C_0 -> 1 (zero washout).",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-15-card-3",
+      "lesson_id": "biotherapeutic-manufacturing-15",
+      "front": "Centrifuge & Langmuir limits",
+      "back": "As Sigma -> infinity, Y_cent -> 1; as K_L*C -> infinity, q -> q_max.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-15-card-4",
+      "lesson_id": "biotherapeutic-manufacturing-15",
+      "front": "Quadrature yield uncertainty",
+      "back": "Independent fractional yield uncertainties add in quadrature: (sigma_Ytot/Y_tot)^2 = sum (sigma_Yk/Y_k)^2.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-16-card-1",
+      "lesson_id": "biotherapeutic-manufacturing-16",
+      "front": "DO steady-state degeneracy",
+      "back": "Single-point DO balance fixes only q_O2/k_La; dynamic gassing-out breaks the degeneracy.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-16-card-2",
+      "lesson_id": "biotherapeutic-manufacturing-16",
+      "front": "Low-C Langmuir degeneracy",
+      "back": "At low C, different (q_max, K_L) pairs match; high-C saturation sweeps separate them.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-16-card-3",
+      "lesson_id": "biotherapeutic-manufacturing-16",
+      "front": "Multi-Cb TFF identification",
+      "back": "Plotting J vs. ln(C_b) across multiple C_b values uniquely resolves slope -k_m and intercept C_w.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "biotherapeutic-manufacturing-16-card-4",
+      "lesson_id": "biotherapeutic-manufacturing-16",
+      "front": "Identifiability scope limit",
+      "back": "Mathematical parameter identifiability confers no clinical, regulatory, or commercial release authority.",
+      "objective_ids": [
+        "biotherapeutic-manufacturing-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

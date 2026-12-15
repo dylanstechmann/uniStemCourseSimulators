@@ -1,0 +1,4904 @@
+{
+  "schema_version": "1.0",
+  "course_id": "biotherapeutic-manufacturing",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "biotherapeutic-manufacturing-1:batch-titer-gl",
+      "type": "numeric",
+      "prompt": "A synthetic constant-volume batch culture starts at zero product and records viable cell densities [1.0, 5.0, 14.0, 22.0, 20.0] x 10^6 cells/mL at [0, 48, 96, 144, 192] h with constant specific productivity q_p = 1.25 pg/(cell*h). Using trapezoidal IVCD, calculate final harvest titer. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.09,
+        "unit": "g/L",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "mass": 1
+        }
+      },
+      "feedback": {
+        "hint": "Integrate X_v(t) via trapezoids across each 48 h step, then multiply 1e-3 * q_p * IVCD.",
+        "solution": "IVCD = 2472.0 x 10^6 cells*h/mL; P = 1e-3 * 1.25 * 2472.0 = 3.0900 g/L.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "titer-02",
+            "prompt": "An alternate synthetic constant-volume batch starts at zero product and logs viable cell densities [0.8, 4.2, 12.6, 19.4, 17.0] x 10^6 cells/mL at [0, 48, 96, 144, 192] h with q_p = 1.30 pg/(cell*h). Calculate final harvest titer using trapezoidal IVCD. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 2.8142400000000007,
+              "unit": "g/L",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": -3,
+                "mass": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate trapezoidal IVCD over the four 48 h intervals and multiply by 1e-3 * 1.30.",
+              "solution": "IVCD = 2164.8 x 10^6 cells*h/mL; P = 2.8142 g/L.",
+              "lesson_ids": [
+                "biotherapeutic-manufacturing-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-1:doubling-time-h",
+      "type": "numeric",
+      "prompt": "During exponential growth in a synthetic suspension culture, viable cell density rises from 0.40 x 10^6 cells/mL to 2.50 x 10^6 cells/mL over 36.0 h with negligible death. Calculate the culture doubling time t_d. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 13.61647435258854,
+        "unit": "h",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute mu = ln(2.50 / 0.40) / 36.0 and then t_d = ln(2) / mu.",
+        "solution": "mu = 0.05091 h^-1; t_d = 13.616 h.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-1:ivcd-metabolic-table",
+      "type": "data_interpretation",
+      "prompt": "For the 192 h synthetic batch trajectory ([1.0, 5.0, 14.0, 22.0, 20.0] x 10^6 cells/mL at [0, 48, 96, 144, 192] h), total glucose consumed is 22.0 g/L and final product titer is 3.090 g/L. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-1-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "ivcd",
+          "type": "numeric",
+          "prompt": "Trapezoidal IVCD in units of 10^6 cells*h/mL.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "qs",
+          "type": "numeric",
+          "prompt": "Mean specific glucose uptake q_S in pg/(cell*h).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "stationary",
+          "type": "single_choice",
+          "prompt": "Why does volumetric product titer keep increasing after exponential division slows near 144-192 h?",
+          "options": [
+            "Stationary viable cells retain high X_v and positive q_p, adding linearly to IVCD",
+            "Trapezoidal integration forces product concentration to double even when q_p = 0",
+            "Cell lysis converts intracellular glucose directly into extracellular antibody"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ivcd",
+            "type": "numeric",
+            "answer": 2472.0,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "qs",
+            "type": "numeric",
+            "answer": 8.89967637540453,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "stationary",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Sum the four 48 h trapezoids for IVCD, then divide 10^3 * Delta S by IVCD.",
+        "solution": "IVCD = 2472.0; q_S = 1000 * 22.0 / 2472.0 = 8.900 pg/(cell*h).",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-1:kinetics-select",
+      "type": "multiple_select",
+      "prompt": "Select all mathematically valid statements about batch cell growth and recombinant expression kinetics.",
+      "options": [
+        "A unit conversion identity gives 1 pg/(cell*h) = 1 mg/(10^9 cells*h).",
+        "Product-to-substrate yield Y_P/S equals q_p / q_S when both rates share a common IVCD.",
+        "If X_v drops instantaneously to zero, volumetric titer continues rising at constant rate q_p.",
+        "Non-growth-associated expression can produce most of a fed-batch titer during stationary plateau."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the dimensional equivalence of pg/(cell*h) and the definition dP/dt = q_p * X_v.",
+        "solution": "Statements 1, 2, and 4 are exact consequences of dP/dt = q_p * X_v; when X_v = 0, synthesis ceases.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-1:metabolic-shift",
+      "type": "single_choice",
+      "prompt": "During late stationary phase, a synthetic mammalian culture switches from net lactate excretion to net lactate consumption while maintaining viable cell density. Which effect does this shift have on apparent carbon utilization?",
+      "options": [
+        "It reduces base-addition osmolality drift and improves apparent product-on-glucose stoichiometry",
+        "It drives viable cell density to zero immediately through exponential washout",
+        "It forces specific productivity q_p to become negative by reversing translation",
+        "It halves the trapezoidal IVCD without changing X_v(t)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Lactate re-assimilation recovers wasted carbon and reduces acid accumulation.",
+        "solution": "Consuming excreted lactate limits pH/base-addition stress and improves overall carbon efficiency.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-1:ivcd-units",
+      "type": "single_choice",
+      "prompt": "If IVCD is reported as 3000 x 10^6 cells*h/mL and specific productivity is 2.00 pg/(cell*h) in a constant-volume batch, what is the predicted titer gain in g/L?",
+      "options": [
+        "6.00 g/L",
+        "0.600 g/L",
+        "60.0 g/L",
+        "0.060 g/L"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply Delta P [g/L] = 10^-3 * q_p [pg/(cell*h)] * IVCD [10^6 cells*h/mL].",
+        "solution": "10^-3 * 2.00 * 3000 = 6.00 g/L.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-2:perfusion-bleed-lh",
+      "type": "numeric",
+      "prompt": "A 500 L synthetic perfusion bioreactor operates at steady viable cell density with permeate dilution rate D_p = 0.060 h^-1, retention efficiency R = 0.96, and intrinsic growth rate mu = 0.022 h^-1 (negligible cell death). Calculate the required cell bleed volumetric flow rate F_b. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 9.799999999999997,
+        "unit": "L/h",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 3,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Solve mu = D_b + (1 - R)*D_p for D_b, then multiply by reactor volume V = 500 L.",
+        "solution": "D_b = 0.022 - 0.04 * 0.060 = 0.0196 h^-1; F_b = 500 * 0.0196 = 9.80 L/h.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "bleed-02",
+            "prompt": "A 400 L synthetic perfusion bioreactor operates at steady state with D_p = 0.075 h^-1, cell retention R = 0.95, and intrinsic growth rate mu = 0.024 h^-1. Calculate the required cell bleed flow rate F_b. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 8.1,
+              "unit": "L/h",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 3,
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Compute D_b = mu - (1 - R)*D_p and multiply by 400 L.",
+              "solution": "F_b = 400 * (0.024 - 0.05 * 0.075) = 8.10 L/h.",
+              "lesson_ids": [
+                "biotherapeutic-manufacturing-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-2:fedbatch-mass-g",
+      "type": "numeric",
+      "prompt": "In a synthetic fed-batch culture, working volume expands from 1000 L (titer 0.80 g/L) at day 3 to 1450 L (titer 4.20 g/L) at harvest via product-free nutrient feeds. Calculate the total net product mass generated over this interval. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5290.0,
+        "unit": "g",
+        "tolerance": 5.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1
+        }
+      },
+      "feedback": {
+        "hint": "Subtract initial total mass V_0*P_0 from final total mass V_f*P_f.",
+        "solution": "Delta M_P = 1450 * 4.20 - 1000 * 0.80 = 6090 - 800 = 5290.0 g.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-2:perfusion-metrics-table",
+      "type": "data_interpretation",
+      "prompt": "The 500 L perfusion bioreactor above (D_p = 0.060 h^-1, D_b = 0.0196 h^-1) maintains X_v = 45.0 x 10^6 cells/mL and steady permeate harvest titer P_perm = 1.85 g/L. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-2-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "cspr",
+          "type": "numeric",
+          "prompt": "Cell-specific perfusion rate (CSPR) in pL/(cell*h).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sty",
+          "type": "numeric",
+          "prompt": "Permeate space-time yield (STY) in g/(L*h).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "washout",
+          "type": "single_choice",
+          "prompt": "At zero bleed (D_b = 0) with R = 0.96 and mu_max = 0.022 h^-1, above what permeate dilution rate D_p does cell washout begin?",
+          "options": [
+            "0.550 h^-1",
+            "0.022 h^-1",
+            "0.088 h^-1"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cspr",
+            "type": "numeric",
+            "answer": 1.7688888888888887,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sty",
+            "type": "numeric",
+            "answer": 0.111,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "washout",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Total dilution D = D_p + D_b; CSPR [pL/(cell*h)] = 1000 * D / X_v; washout occurs when (1-R)D_p > mu_max.",
+        "solution": "CSPR = 1000 * 0.0796 / 45.0 = 1.769 pL/(cell*h); STY = 0.1110 g/(L*h); D_p,max = 0.022/0.04 = 0.550 h^-1.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-2:balances-select",
+      "type": "multiple_select",
+      "prompt": "Select all true statements regarding fed-batch dilution and perfusion cell retention.",
+      "options": [
+        "A product-free feed adds a negative dilution term -(F/V)*P to dP/dt.",
+        "Increasing retention efficiency R toward 1 raises the maximum permeate dilution rate before washout.",
+        "Multiplying harvest titer change (P_f - P_0) by initial volume V_0 accurately yields net fed-batch mass produced.",
+        "At steady state, total perfusion dilution rate D equals permeate dilution D_p plus bleed dilution D_b."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Expand d(V*P)/dt = V*dP/dt + P*dV/dt and inspect the perfusion steady-state cell balance.",
+        "solution": "Statements 1, 2, and 4 follow directly from unsteady fed-batch and steady-state perfusion mass balances.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-2:chemostat-limit",
+      "type": "single_choice",
+      "prompt": "What happens to the steady-state perfusion cell balance mu = D_b + (1 - R)*D_p when the retention filter fails completely (R = 0) and bleed is closed (D_b = 0)?",
+      "options": [
+        "It reduces to the ideal chemostat identity mu = D_p, triggering washout if D_p > mu_max",
+        "Viable cell density increases without bound regardless of D_p",
+        "CSPR becomes undefined because permeate flow stops",
+        "Product mass balance forces P_perm to double instantaneously"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Set R = 0 and D_b = 0 in the cell balance.",
+        "solution": "With R = 0 and D_b = 0, no cells are retained selectively, recovering the standard chemostat limit mu = D_p.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-2:diluted-titer",
+      "type": "single_choice",
+      "prompt": "At a moment in fed-batch operation when q_p = 0.80 pg/(cell*h), X_v = 10.0 x 10^6 cells/mL, P = 4.00 g/L, and F/V = 0.0020 h^-1, what is the instantaneous sign and magnitude of dP/dt?",
+      "options": [
+        "0.000 g/(L*h) — synthesis exactly cancels feed dilution",
+        "+0.0080 g/(L*h) — feed dilution has zero effect on P",
+        "-0.0080 g/(L*h) — product is consumed by feed",
+        "+0.0160 g/(L*h) — feed doubles productivity"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate dP/dt = 1e-3 * q_p * X_v - (F/V)*P.",
+        "solution": "Synthesis = 1e-3 * 0.80 * 10.0 = 0.0080 g/(L*h), dilution = 0.0020 * 4.00 = 0.0080 g/(L*h), so dP/dt = 0.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-3:required-kla",
+      "type": "numeric",
+      "prompt": "A synthetic stirred bioreactor holds X_v = 25.0 x 10^6 cells/mL with specific oxygen uptake q_O2 = 0.320 pmol/(cell*h), oxygen saturation C* = 0.210 mmol/L, and target dissolved oxygen C_L = 0.070 mmol/L. Calculate the minimum required mass-transfer coefficient k_La. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 57.142857142857146,
+        "unit": "1/h",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Set OTR = k_La*(C* - C_L) equal to OUR = q_O2 * X_v.",
+        "solution": "OUR = 0.320 * 25.0 = 8.00 mmol/(L*h); k_La = 8.00 / (0.210 - 0.070) = 57.14 1/h.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "kla-02",
+            "prompt": "An alternate bioreactor operates at X_v = 30.0 x 10^6 cells/mL with q_O2 = 0.280 pmol/(cell*h), C* = 0.205 mmol/L, and target C_L = 0.065 mmol/L. Calculate the minimum required k_La. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 60.00000000000001,
+              "unit": "1/h",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Divide OUR = 0.280 * 30.0 by driving force (0.205 - 0.065).",
+              "solution": "k_La = 8.40 / 0.140 = 60.00 1/h.",
+              "lesson_ids": [
+                "biotherapeutic-manufacturing-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-3:kolmogorov-eta",
+      "type": "numeric",
+      "prompt": "For synthetic broth with density rho = 1010 kg/m^3, dynamic viscosity mu = 1.20e-3 Pa*s, and gassed power input P_g/V = 85.0 W/m^3, calculate the Kolmogorov turbulent eddy microscale eta. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 66.814468224864,
+        "unit": "μm",
+        "tolerance": 0.8,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute nu = mu/rho, epsilon = (P_g/V)/rho, and eta = (nu^3 / epsilon)^(1/4).",
+        "solution": "nu = 1.188e-6 m^2/s, eps = 0.08416 m^2/s^3; eta = 66.81 μm.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-3:scaleup-transfer-table",
+      "type": "data_interpretation",
+      "prompt": "Using a Van't Riet correlation k_La proportional to (P_g/V)^0.40 * v_s^0.50, scale from baseline k_La1 = 45.0 h^-1 by raising P_g/V by 1.80x and superficial gas velocity v_s by 1.44x; separately, a 0.45 m impeller turns at 120 rpm (2.0 rps). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-3-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "kla_scaled",
+          "type": "numeric",
+          "prompt": "Scaled mass-transfer coefficient k_La2 in h^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "vtip",
+          "type": "numeric",
+          "prompt": "Impeller tip speed v_tip in m/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "our_val",
+          "type": "numeric",
+          "prompt": "OUR in mmol/(L*h) for q_O2 = 0.320 pmol/(cell*h) at X_v = 25.0 x 10^6 cells/mL.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "conflict",
+          "type": "single_choice",
+          "prompt": "Under geometric similarity (D2 = s*D1), keeping P/V constant across scale-up causes what change to impeller tip speed v_tip?",
+          "options": [
+            "v_tip increases proportional to s^(1/3), elevating local impeller-blade shear",
+            "v_tip decreases proportional to s^(-1), eliminating shear stress",
+            "v_tip remains strictly constant whenever P/V is matched"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "kla_scaled",
+            "type": "numeric",
+            "answer": 68.31290622752549,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "vtip",
+            "type": "numeric",
+            "answer": 2.827433388230814,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "our_val",
+            "type": "numeric",
+            "answer": 8.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "conflict",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply (1.80^0.40)*(1.44^0.50) to k_La1, and v_tip = pi * N * D_i.",
+        "solution": "k_La2 = 68.31 h^-1; v_tip = pi * 2.0 * 0.45 = 2.827 m/s; OUR = 8.00 mmol/(L*h).",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-3:shear-scaling-select",
+      "type": "multiple_select",
+      "prompt": "Select all physically accurate consequences of turbulent bioreactor scale-up.",
+      "options": [
+        "Maintaining constant impeller tip speed during geometric scale-up causes P/V to drop as 1/s.",
+        "Raising energy dissipation rate epsilon shrinks the Kolmogorov microscale as epsilon^(-1/4).",
+        "Constant Reynolds number scaling preserves both k_La and mixing time simultaneously at 10,000 L.",
+        "Local energy dissipation near impeller blade tips exceeds tank-averaged P_g/(rho*V)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Evaluate N*D_i = const in P = N_p*rho*N^3*D_i^5 / D_i^3 and inspect eta = (nu^3/epsilon)^(1/4).",
+        "solution": "Statements 1, 2, and 4 hold in turbulent stirred tanks; constant-Re drops P/V as s^-4.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-3:eta-diameter-rule",
+      "type": "single_choice",
+      "prompt": "Why do suspension mammalian cells (~15 um diameter) tolerate turbulent agitation well when average Kolmogorov eddy scale eta is 70 um?",
+      "options": [
+        "Eddies much larger than the cell convect the cell bodily rather than applying steep velocity gradients across its membrane",
+        "Oxygen solubility C* rises exponentially whenever eta exceeds 50 um",
+        "Turbulent viscosity drops to zero inside eddies larger than 20 um",
+        "Impeller power number N_p automatically drops below 0.01"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare cell length scale to the viscous dissipation eddy size eta.",
+        "solution": "When eta >> d_cell, fluid motion across a cell diameter is nearly uniform solid-body rotation/translation, minimizing membrane strain.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-3:gas-holdup-driving",
+      "type": "single_choice",
+      "prompt": "If pure oxygen enrichment doubles saturation C* from 0.210 to 0.420 mmol/L at fixed C_L = 0.070 mmol/L and fixed OUR = 7.00 mmol/(L*h), by what factor does required k_La change?",
+      "options": [
+        "It drops by a factor of 2.50 (from 50.0 to 20.0 h^-1)",
+        "It doubles from 50.0 to 100.0 h^-1",
+        "It remains unchanged because OUR is constant",
+        "It drops by exactly 50% to 25.0 h^-1"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare driving force (C* - C_L) before and after enrichment.",
+        "solution": "Driving force increases from 0.140 to 0.350 mmol/L (2.50x), reducing required k_La from 50.0 to 20.0 h^-1.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-4:disc-sigma-m2",
+      "type": "numeric",
+      "prompt": "A synthetic disc-stack centrifuge contains N_disc = 80 conical discs spinning at 5400 rpm with inner radius r1 = 0.080 m, outer radius r2 = 0.200 m, and cone half-angle theta = 40.0 deg (g = 9.80665 m/s^2). Calculate the Ambler equivalent settling area Sigma. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 48755.65397911476,
+        "unit": "m^2",
+        "tolerance": 150.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2
+        }
+      },
+      "feedback": {
+        "hint": "Convert 5400 rpm to rad/s and evaluate 2*pi*N*omega^2*(r2^3 - r1^3)/(3*g*tan(theta)).",
+        "solution": "omega = 565.49 rad/s; Sigma = 48755.7 m^2.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "sigma-02",
+            "prompt": "An alternate disc-stack centrifuge has N_disc = 90 discs spinning at 4800 rpm with r1 = 0.090 m, r2 = 0.220 m, and cone half-angle theta = 42.0 deg (g = 9.80665 m/s^2). Calculate Sigma. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 53499.60942187499,
+              "unit": "m^2",
+              "tolerance": 150.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2
+              }
+            },
+            "feedback": {
+              "hint": "Convert 4800 rpm to rad/s and substitute into Ambler's Sigma formula.",
+              "solution": "omega = 502.65 rad/s; Sigma = 53499.6 m^2.",
+              "lesson_ids": [
+                "biotherapeutic-manufacturing-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-4:scaled-feed-lh",
+      "type": "numeric",
+      "prompt": "A pilot centrifuge (Sigma_1 = 1200 m^2) clarifies synthetic harvest broth at Q_1 = 180 L/h. Using constant Q/Sigma similarity, calculate the scaled feed flow rate Q_2 for the production centrifuge above (Sigma_2 = 48755.7 m^2). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 7313.348096867214,
+        "unit": "L/h",
+        "tolerance": 25.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 3,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Apply Q_2 = Q_1 * (Sigma_2 / Sigma_1).",
+        "solution": "Q_2 = 180 * (48755.7 / 1200) = 7313.3 L/h.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-4:centrifuge-cutoff-table",
+      "type": "data_interpretation",
+      "prompt": "The production centrifuge (Sigma = 48755.7 m^2) runs at Q = 1800 L/h on broth with Delta rho = 60.0 kg/m^3 and viscosity mu = 1.20e-3 Pa*s (g = 9.80665 m/s^2). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-4-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "q_sigma",
+          "type": "numeric",
+          "prompt": "Clarification loading parameter Q/Sigma in L/(m^2*h).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "d50_um",
+          "type": "numeric",
+          "prompt": "Ambler 50% Stokes cutoff particle diameter d_50 in um (using v_g50 = Q/(2*Sigma)).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "lysis",
+          "type": "single_choice",
+          "prompt": "Why can raising rotational speed rpm excessively degrade downstream depth-filter capacity?",
+          "options": [
+            "High feed-zone shear lyses fragile cells, creating sub-micron debris and DNA that foul depth filters",
+            "Higher rpm reverses Stokes settling so heavy cells float to the centrate outlet",
+            "Higher rpm forces Sigma to decrease proportionally to 1/omega^2"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "q_sigma",
+            "type": "numeric",
+            "answer": 0.03691879511596866,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "d50_um",
+            "type": "numeric",
+            "answer": 0.43385881311414887,
+            "unit": "",
+            "tolerance": 0.015,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "lysis",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute Q/Sigma directly, convert Q to m^3/s for v_g50 = Q/(2*Sigma), and solve d_50 = sqrt(18*mu*v_g50/(Delta rho * g)).",
+        "solution": "Q/Sigma = 0.03692 L/(m^2*h); d_50 = 0.434 um.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-4:sigma-select",
+      "type": "multiple_select",
+      "prompt": "Select all mathematically valid dependencies in Ambler's disc-stack Sigma equation.",
+      "options": [
+        "Sigma scales quadratically with angular rotational speed omega^2.",
+        "Decreasing cone half-angle theta increases Sigma via 1/tan(theta).",
+        "Sigma depends linearly on fluid viscosity mu and particle density difference Delta rho.",
+        "Doubling the number of discs N_disc doubles Sigma at fixed bowl geometry and speed."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Inspect Sigma = 2*pi*N_disc*omega^2*(r2^3 - r1^3)/(3*g*tan(theta)).",
+        "solution": "Sigma is a purely geometric/kinematic equipment capacity independent of broth properties mu and Delta rho.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-4:ambler-factor-two",
+      "type": "single_choice",
+      "prompt": "In Ambler's 50%-capture criterion v_g50 = Q / (2*Sigma), why does the factor of 2 appear compared to 100% capture?",
+      "options": [
+        "Half of uniformly distributed inlet particles enter closer than midpoint to the upper disc wall and settle within half the channel height",
+        "Conical discs spin in two opposite directions inside the bowl",
+        "Stokes drag law doubles viscosity under centrifugal acceleration",
+        "Centrifugal acceleration applies only to the outer half of r2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider a particle entering at the exact midpoint of the disc channel gap.",
+        "solution": "Particles entering at the channel midpoint travel half the full slot distance, requiring v_g = Q/(2*Sigma) for 50% capture.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-4:density-diff-drop",
+      "type": "single_choice",
+      "prompt": "If high media osmolality lowers Delta rho between cells and broth from 60 to 30 kg/m^3 at fixed Q and Sigma, how does the 50% cutoff diameter d_50 change?",
+      "options": [
+        "d_50 increases by sqrt(2) (about 1.414x), allowing larger particles to escape into centrate",
+        "d_50 decreases by half, improving clarification",
+        "d_50 doubles linearly because v_g is linear in d_p",
+        "d_50 stays identical because Sigma is unchanged"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve d_50 proportional to 1 / sqrt(Delta rho).",
+        "solution": "Since v_g proportional to Delta rho * d_p^2, halving Delta rho increases d_50 by sqrt(2).",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-5:depth-area-m2",
+      "type": "numeric",
+      "prompt": "A synthetic depth-filtration train must clarify V_batch = 2400 L within t_b = 2.50 h using media characterized by v_max = 180 L/m^2 and clean initial flux J_0 = 140 L/(m^2*h). Applying a 1.20x engineering safety factor (SF = 1.20), calculate the design filter area A_design. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 24.228571428571428,
+        "unit": "m^2",
+        "tolerance": 0.3,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2
+        }
+      },
+      "feedback": {
+        "hint": "Compute A_min = V_batch/v_max + V_batch/(J_0*t_b), then multiply by SF = 1.20.",
+        "solution": "A_min = 13.333 + 6.857 = 20.190 m^2; A_design = 1.20 * 20.190 = 24.23 m^2.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "area-02",
+            "prompt": "An alternate depth-filtration batch must process V_batch = 3000 L in t_b = 3.00 h using media with v_max = 200 L/m^2 and J_0 = 125 L/(m^2*h). Applying SF = 1.25, calculate A_design. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 28.75,
+              "unit": "m^2",
+              "tolerance": 0.3,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 1.25 * (3000/200 + 3000/(125*3.0)).",
+              "solution": "A_design = 1.25 * (15.0 + 8.0) = 28.75 m^2.",
+              "lesson_ids": [
+                "biotherapeutic-manufacturing-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-5:vmax-bench-l",
+      "type": "numeric",
+      "prompt": "A constant-pressure bench gradual-pore-blocking trial collects cumulative filtrate V = 0.350 L at t = 10.0 min and V = 0.800 L at t = 40.0 min. Using t/V = 1/Q_0 + t/V_max, calculate the asymptotic filter capacity V_max. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.4000000000000001,
+        "unit": "L",
+        "tolerance": 0.03,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 3
+        }
+      },
+      "feedback": {
+        "hint": "Compute slope = (t2/V2 - t1/V1)/(t2 - t1) = 1/V_max.",
+        "solution": "t/V = [28.571, 50.000] min/L -> slope = 0.7143 L^-1 -> V_max = 1.400 L.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-5:filtration-diagnostics-table",
+      "type": "data_interpretation",
+      "prompt": "The bench trial above used filter area A_test = 0.0025 m^2 (25 cm^2). Separately, a constant-pressure cake-filtration run at Delta P = 1.00e5 Pa, mu = 1.20e-3 Pa*s, and c_s = 4.00 kg/m^3 exhibits Ruth plot slope b = 1.80e4 s/m^2 in t/(V/A) vs. (V/A). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-5-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "j0_lmh",
+          "type": "numeric",
+          "prompt": "Initial clean flux J_0 in L/(m^2*h) from the gradual pore-blocking intercept.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "vmax_lm2",
+          "type": "numeric",
+          "prompt": "Specific capacity v_max in L/m^2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "alpha_1e11",
+          "type": "numeric",
+          "prompt": "Specific cake resistance alpha in units of 10^11 m/kg from the Ruth slope.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mech",
+          "type": "single_choice",
+          "prompt": "Which plot is strictly linear under incompressible Darcy cake filtration?",
+          "options": [
+            "t/V plotted versus cumulative filtrate volume V",
+            "t/V plotted versus elapsed time t",
+            "V plotted versus exp(-t)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "j0_lmh",
+            "type": "numeric",
+            "answer": 1120.0,
+            "unit": "",
+            "tolerance": 15.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "vmax_lm2",
+            "type": "numeric",
+            "answer": 560.0,
+            "unit": "",
+            "tolerance": 10.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "alpha_1e11",
+            "type": "numeric",
+            "answer": 7.500000000000001,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mech",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Extract 1/Q_0 from t/V at 10 min minus slope*10, and solve alpha = 2*Delta P * b / (mu * c_s).",
+        "solution": "J_0 = 1120.0 L/(m^2*h); v_max = 560.0 L/m^2; alpha = 7.50 x 10^11 m/kg.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-5:filtration-select",
+      "type": "multiple_select",
+      "prompt": "Select all valid interpretations of depth-filtration V_max and Darcy cake equations.",
+      "options": [
+        "As allowed batch duration t_b increases, required area A_min approaches the capacity floor V_batch/v_max.",
+        "In gradual pore blocking, t/V is linear in elapsed time t with slope 1/V_max.",
+        "Adding a tighter membrane layer always raises v_max by reducing alpha.",
+        "Halving the allowed batch filtration time t_b doubles the hydraulic resistance term V_batch/(J_0*t_b)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Inspect A_min = V/v_max + V/(J_0*t_b) and t/V = 1/Q_0 + t/V_max.",
+        "solution": "Statements 1, 2, and 4 are exact properties of the V_max sizing equation.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-5:infinite-time-limit",
+      "type": "single_choice",
+      "prompt": "In the gradual pore-blocking model V(t) = (Q_0*t)/(1 + Q_0*t/V_max), what physical meaning does V_max carry?",
+      "options": [
+        "The maximum cumulative filtrate volume achievable as t approaches infinity before complete pore occlusion",
+        "The initial clean water flux measured at t = 0",
+        "The pressure drop across an un-fouled membrane",
+        "The total mass of dry cake deposited per square meter"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Take the limit of V(t) as t -> infinity.",
+        "solution": "As t -> infinity, Q_0*t dominates 1, so V(t) -> V_max asymptotically.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-5:ruth-slope-visc",
+      "type": "single_choice",
+      "prompt": "If colder process fluid doubles broth viscosity mu at constant Delta P, c_s, and cake resistance alpha, how does the Ruth plot slope b = mu*alpha*c_s/(2*Delta P) change?",
+      "options": [
+        "Slope b doubles, halving instantaneous filtration throughput at fixed cumulative volume",
+        "Slope b drops by half because viscous drag reduces cake porosity",
+        "Slope b remains unchanged because alpha is constant",
+        "Slope b quadruples with viscosity squared"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Observe the linear dependence of b on mu.",
+        "solution": "Since b is directly proportional to mu, doubling viscosity doubles the Ruth slope.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-6:df-buffer-l",
+      "type": "numeric",
+      "prompt": "A synthetic constant-volume diafiltration (CVDF) holds V_0 = 80.0 L retentate containing 150.0 mM buffer salt with membrane salt rejection sigma_s = 0.040. Calculate the exchange buffer volume V_D needed to reduce salt concentration to 0.250 mM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 533.0774712680122,
+        "unit": "L",
+        "tolerance": 4.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 3
+        }
+      },
+      "feedback": {
+        "hint": "Solve C/C_0 = exp(-N_D*(1 - sigma_s)) for N_D, then V_D = N_D * V_0.",
+        "solution": "N_D = -ln(0.250/150.0)/0.960 = 6.663; V_D = 80.0 * 6.663 = 533.1 L.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "vd-02",
+            "prompt": "An alternate CVDF step holds V_0 = 120.0 L retentate with 200.0 mM salt and salt rejection sigma_s = 0.050. Calculate buffer volume V_D needed to wash salt down to 0.500 mM. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 756.8165743715346,
+              "unit": "L",
+              "tolerance": 5.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 3
+              }
+            },
+            "feedback": {
+              "hint": "Compute N_D = -ln(0.500/200.0)/0.950 and multiply by 120.0 L.",
+              "solution": "V_D = 756.8 L.",
+              "lesson_ids": [
+                "biotherapeutic-manufacturing-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-6:film-flux-lmh",
+      "type": "numeric",
+      "prompt": "Operating in the concentration-polarized regime with mass-transfer coefficient k_m = 28.0 L/(m^2*h), wall gel concentration C_w = 240.0 g/L, and bulk protein concentration C_b = 60.0 g/L, calculate the predicted permeate flux J. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 38.816242111356935,
+        "unit": "L/m^2/h",
+        "tolerance": 0.4,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Apply film theory J = k_m * ln(C_w / C_b).",
+        "solution": "J = 28.0 * ln(240.0 / 60.0) = 28.0 * ln(4) = 38.82 L/m^2/h.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-6:tff-ufdf-table",
+      "type": "data_interpretation",
+      "prompt": "For the synthetic TFF skid above (C_w = 240.0 g/L, N_D = 6.6635 diavolumes), feed/retentate/permeate pressures are P_f = 0.220 MPa, P_r = 0.080 MPa, and P_p = 0.015 MPa, and product rejection is sigma_p = 0.996. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-6-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "tmp_mpa",
+          "type": "numeric",
+          "prompt": "Transmembrane pressure TMP in MPa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "c_opt",
+          "type": "numeric",
+          "prompt": "Optimal pre-diafiltration concentration C_b* = C_w/e in g/L.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "y_df_pct",
+          "type": "numeric",
+          "prompt": "Product yield (%) retained after 6.6635 diavolumes at sigma_p = 0.996.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "regime",
+          "type": "single_choice",
+          "prompt": "Once the membrane reaches the gel-polarized plateau J = k_m ln(C_w/C_b), how does raising TMP affect steady permeate flux?",
+          "options": [
+            "Flux stays essentially invariant because the boundary layer thickens to offset higher TMP",
+            "Flux increases linearly with TMP regardless of C_b",
+            "Salt rejection sigma_s drops to negative values"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tmp_mpa",
+            "type": "numeric",
+            "answer": 0.135,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "c_opt",
+            "type": "numeric",
+            "answer": 88.29106588114617,
+            "unit": "",
+            "tolerance": 0.8,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "y_df_pct",
+            "type": "numeric",
+            "answer": 97.3698205895164,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "regime",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute TMP = (Pf+Pr)/2 - Pp, C_b* = C_w/e, and Y = 100 * exp(-N_D*(1 - sigma_p)).",
+        "solution": "TMP = 0.135 MPa; C_b* = 88.29 g/L; Y_DF = 97.37%.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-6:tff-select",
+      "type": "multiple_select",
+      "prompt": "Select all mathematically valid principles of UF/DF tangential-flow filtration.",
+      "options": [
+        "Pre-concentrating product to C_w/e before diafiltration maximizes C_b * J and minimizes membrane area-time.",
+        "Nonzero salt rejection sigma_s > 0 increases the diavolumes required for a target salt washout ratio.",
+        "In the pressure-dependent clean-water regime, permeate flux is independent of TMP.",
+        "Increasing tangential crossflow velocity thins the concentration-polarization boundary layer and raises k_m."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the derivative of C_b*ln(C_w/C_b) and the exponent -N_D*(1 - sigma_s).",
+        "solution": "Statements 1, 2, and 4 hold; clean-water flux varies linearly with TMP.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-6:diavolume-double",
+      "type": "single_choice",
+      "prompt": "With ideal zero salt rejection (sigma_s = 0), how does increasing diafiltration from 3.0 to 6.0 diavolumes change residual salt fraction C/C_0?",
+      "options": [
+        "Residual fraction squares (drops from e^-3 = 4.98% to e^-6 = 0.248%)",
+        "Residual fraction drops by exactly half (from 4.98% to 2.49%)",
+        "Residual fraction falls linearly to zero at N_D = 6.0",
+        "Residual fraction increases because retentate volume doubles"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare exp(-6) to exp(-3).",
+        "solution": "Because washout is exponential, doubling N_D squares the remaining fraction: (e^-3)^2 = e^-6.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-6:seq-uf-df",
+      "type": "single_choice",
+      "prompt": "Why is executing diafiltration at very dilute feed concentration (C_b = 5.0 g/L when C_w = 240 g/L) inefficient compared to UF1-DF-UF2?",
+      "options": [
+        "Retentate volume V_0 is unnecessarily large, multiplying diafiltration buffer demand V_D = N_D*V_0",
+        "Concentration polarization J drops to zero at low C_b",
+        "Protein sieving rejection sigma_p drops to zero below 10 g/L",
+        "TMP becomes negative when V_0 is large"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall V_0 = M_p / C_b and V_D = N_D * V_0.",
+        "solution": "Lower C_b inflates V_0 inversely, wasting large buffer volumes per diavolume despite high flux.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-7:langmuir-q-gl",
+      "type": "numeric",
+      "prompt": "A synthetic affinity resin obeys a single-component Langmuir isotherm with q_max = 85.0 g/L and K_L = 0.450 L/g. Calculate equilibrium bound capacity q at liquid concentration C = 2.50 g/L. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 45.0,
+        "unit": "g/L",
+        "tolerance": 0.4,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "mass": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate q = q_max * K_L * C / (1 + K_L * C).",
+        "solution": "q = (85.0 * 0.450 * 2.50) / (1 + 1.125) = 45.00 g/L.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "lang-02",
+            "prompt": "An alternate synthetic affinity resin has q_max = 92.0 g/L and K_L = 0.350 L/g. Calculate equilibrium bound capacity q at C = 3.00 g/L. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 47.1219512195122,
+              "unit": "g/L",
+              "tolerance": 0.4,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": -3,
+                "mass": 1
+              }
+            },
+            "feedback": {
+              "hint": "Substitute q_max = 92.0, K_L = 0.350, and C = 3.00 into the Langmuir isotherm.",
+              "solution": "q = (92.0 * 1.05) / 2.05 = 47.12 g/L.",
+              "lesson_ids": [
+                "biotherapeutic-manufacturing-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-7:van-deemter-uopt",
+      "type": "numeric",
+      "prompt": "A synthetic packed column has Van Deemter coefficients A = 0.030 cm, B = 1.80 cm^2/h, and C = 0.0020 h. Calculate the optimal linear velocity u_opt that minimizes plate height H. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 30.0,
+        "unit": "cm/h",
+        "tolerance": 0.4,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Differentiate H = A + B/u + C*u and solve u_opt = sqrt(B/C).",
+        "solution": "u_opt = sqrt(1.80 / 0.0020) = 30.00 cm/h.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-7:chrom-plate-table",
+      "type": "data_interpretation",
+      "prompt": "For the 20.0 cm column above (A = 0.030 cm, B = 1.80 cm^2/h, C = 0.0020 h) at u_opt = 30.0 cm/h, and for the affinity resin above (q_max = 85.0 g/L, K_1 = 0.450 L/g, C_1 = 2.50 g/L) challenged with a competing species (K_2 = 0.800 L/g, C_2 = 1.20 g/L), enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-7-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "hmin_mm",
+          "type": "numeric",
+          "prompt": "Minimum plate height H_min in mm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "plates_n",
+          "type": "numeric",
+          "prompt": "Theoretical plate count N = L / H_min.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "q1_comp",
+          "type": "numeric",
+          "prompt": "Competitive Langmuir uptake q_1 in g/L resin.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "front",
+          "type": "single_choice",
+          "prompt": "What frontal wave profile does a favorable concave-downward Langmuir isotherm generate during loading?",
+          "options": [
+            "A self-sharpening shock front because higher concentrations travel faster",
+            "A spreading diffuse front because higher concentrations travel slower",
+            "Zero dispersion regardless of velocity or mass-transfer resistance"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "hmin_mm",
+            "type": "numeric",
+            "answer": 1.5000000000000002,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "plates_n",
+            "type": "numeric",
+            "answer": 133.33333333333331,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "q1_comp",
+            "type": "numeric",
+            "answer": 30.996758508914102,
+            "unit": "",
+            "tolerance": 0.4,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "front",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute H_min = A + 2*sqrt(B*C) (in cm, multiply by 10 for mm), N = 20/H_min, and include K_2*C_2 in the competitive denominator.",
+        "solution": "H_min = 1.500 mm; N = 133.3; q_1 = 31.00 g/L.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-7:chrom-select",
+      "type": "multiple_select",
+      "prompt": "Select all mathematically valid statements about Langmuir and Van Deemter chromatography models.",
+      "options": [
+        "At high linear velocities u >> u_opt, plate height rises linearly as H ~ C*u.",
+        "In Purnell's resolution equation, doubling theoretical plates N increases R_s by sqrt(2).",
+        "Raising competing impurity concentration C_2 increases target protein capacity q_1 under competitive Langmuir binding.",
+        "In the dilute limit K_L*C << 1, the Langmuir isotherm approaches linear partitioning q ~ (q_max*K_L)*C."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Examine H(u), R_s proportional to sqrt(N), and the competitive Langmuir denominator.",
+        "solution": "Statements 1, 2, and 4 are exact; competing adsorbates decrease q_1 by occupying shared sites.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-7:van-deemter-macromol",
+      "type": "single_choice",
+      "prompt": "Why do large 150 kDa monoclonal antibodies exhibit large Van Deemter C-terms compared to small organic molecules?",
+      "options": [
+        "Their low pore diffusivity slows radial mass transfer into resin beads, broadening peaks at high velocity",
+        "Their high diffusivity causes extreme longitudinal B/u spreading at high flow",
+        "They cannot undergo eddy dispersion (A = 0)",
+        "Their Langmuir K_L equals zero"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall that C scales inversely with effective solute diffusivity D_eff (C proportional to d_p^2 / D_eff).",
+        "solution": "Large hydrodynamic radius lowers diffusivity, inflating C*u mass-transfer resistance.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-7:henry-slope",
+      "type": "single_choice",
+      "prompt": "For a Langmuir resin with q_max = 100 g/L and K_L = 0.250 L/g, what is the initial linear Henry slope dq/dC evaluated at C = 0?",
+      "options": [
+        "25.0 (dimensionless ratio of bound g/L to mobile g/L)",
+        "400 (q_max / K_L)",
+        "0.250",
+        "100"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate dq/dC at C -> 0 for q = q_max*K_L*C/(1 + K_L*C).",
+        "solution": "At C = 0, dq/dC = q_max * K_L = 100 * 0.250 = 25.0.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-8:dbc10-gl",
+      "type": "numeric",
+      "prompt": "A V_col = 2.50 L chromatography column with interstitial void fraction eps = 0.38 is loaded with C_0 = 2.80 g/L feed until 10% breakthrough occurs at V_10% = 56.0 L. Calculate the void-corrected 10% dynamic binding capacity DBC_10%. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 61.65599999999999,
+        "unit": "g/L",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "mass": 1
+        }
+      },
+      "feedback": {
+        "hint": "Subtract void volume eps*V_col from V_10%, multiply by C_0, and divide by V_col.",
+        "solution": "DBC_10% = 2.80 * (56.0 - 0.38*2.50) / 2.50 = 61.656 g/L.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "dbc-02",
+            "prompt": "A V_col = 4.00 L column with eps = 0.40 is loaded with C_0 = 3.20 g/L feed until 10% breakthrough at V_10% = 74.0 L. Calculate void-corrected DBC_10%. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 57.92000000000001,
+              "unit": "g/L",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": -3,
+                "mass": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 3.20 * (74.0 - 0.40*4.00) / 4.00.",
+              "solution": "DBC_10% = 57.920 g/L.",
+              "lesson_ids": [
+                "biotherapeutic-manufacturing-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-8:scaled-dp-mpa",
+      "type": "numeric",
+      "prompt": "A 15.0 cm packed bed exhibits laminar Kozeny-Carman pressure drop Delta P_1 = 0.090 MPa at fixed residence time tau. If bed height is doubled to 30.0 cm while maintaining the same residence time tau (and fluid viscosity/porosity/bead diameter), calculate the new pressure drop Delta P_2. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.36,
+        "unit": "MPa",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "At fixed tau = L/u_s, doubling L forces u_s to double, so Delta P proportional to u_s*L scales as L^2.",
+        "solution": "Delta P_2 = 0.090 * (30.0/15.0)^2 = 0.090 * 4 = 0.360 MPa.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-8:breakthrough-lub-table",
+      "type": "data_interpretation",
+      "prompt": "A 20.0 cm bed runs at superficial velocity u_s = 240 cm/h and reaches 10% breakthrough at t_10% = 42.0 min versus stoichiometric saturation time t_stoich = 52.5 min. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-8-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "tau_min",
+          "type": "numeric",
+          "prompt": "Superficial residence time tau in minutes.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "lub_cm",
+          "type": "numeric",
+          "prompt": "Length of Unused Bed (LUB) in cm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "scale_rule",
+          "type": "single_choice",
+          "prompt": "How should column dimensions be scaled from pilot to plant to preserve both residence time tau and pressure drop Delta P?",
+          "options": [
+            "Keep bed height L and superficial velocity u_s constant while increasing column diameter D",
+            "Double bed height L and keep volumetric flow Q constant",
+            "Halve bead diameter d_p while doubling superficial velocity u_s"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tau_min",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "lub_cm",
+            "type": "numeric",
+            "answer": 3.999999999999999,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "scale_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute tau = (L/u_s)*60 and LUB = L*(1 - t_10%/t_stoich).",
+        "solution": "tau = (20/240)*60 = 5.00 min; LUB = 20*(1 - 42/52.5) = 4.00 cm.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-8:dbc-select",
+      "type": "multiple_select",
+      "prompt": "Select all true statements regarding dynamic binding capacity and packed-bed hydraulics.",
+      "options": [
+        "Increasing residence time tau allows deeper pore diffusion and generally increases DBC_10% toward EBC.",
+        "In Kozeny-Carman flow, halving resin bead diameter d_p quadruples pressure drop Delta P at fixed u_s and L.",
+        "Diameter scale-up at fixed L and u_s preserves residence time tau without increasing Delta P.",
+        "Length of Unused Bed (LUB) equals zero whenever breakthrough is shallow and broad."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check tau = L/u_s, LUB = L*(1 - t_10%/t_stoich), and Delta P proportional to u_s*L/d_p^2.",
+        "solution": "Statements 1, 2, and 3 are true; broad breakthrough leaves a large LUB, not zero.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-8:thomas-slope",
+      "type": "single_choice",
+      "prompt": "In the constant-pattern Thomas breakthrough curve, what happens to the sharpness of the breakthrough front as mass-transfer coefficient k_T increases at fixed flow rate Q?",
+      "options": [
+        "The breakthrough front sharpens, shrinking LUB and raising DBC_10% closer to EBC",
+        "The breakthrough front flattens, driving DBC_10% toward zero",
+        "Stoichiometric capacity q_0*V_col decreases linearly with k_T",
+        "Void volume epsilon*V_col increases to 100% of bed volume"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Examine the exponent (k_T/Q)*(q_0*V_col - C_0*V_load).",
+        "solution": "Larger k_T steepens the transition between C/C_0 = 0 and 1, reducing LUB and increasing DBC_10%.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-8:lub-scaling",
+      "type": "single_choice",
+      "prompt": "If constant-pattern mass transfer produces LUB = 4.0 cm on a resin with EBC = 70.0 g/L, what DBC_10% is predicted when column bed height is L = 25.0 cm?",
+      "options": [
+        "58.8 g/L",
+        "70.0 g/L",
+        "11.2 g/L",
+        "46.0 g/L"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate DBC = EBC * (1 - LUB / L).",
+        "solution": "DBC = 70.0 * (1 - 4.0/25.0) = 70.0 * 0.84 = 58.8 g/L.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-9:lrv-margin",
+      "type": "numeric",
+      "prompt": "In a strictly conceptual mass-balance exercise, a synthetic feed carries log10 load = 8.40 across three orthogonal clearance steps with LRV = [4.80, 5.00, 5.40] against a conceptual residual ceiling of -6.00 log10 (LRV_req = 14.40). Calculate the safety margin Delta LRV = LRV_total - LRV_req. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.8000000000000007,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum the three orthogonal LRVs and subtract LRV_req = 8.40 + 6.00.",
+        "solution": "LRV_total = 15.20; Delta LRV = 15.20 - 14.40 = 0.80.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "lrv-02",
+            "prompt": "In an alternate conceptual mass-balance exercise, feed log10 load = 8.10 traverses three orthogonal steps with LRV = [4.50, 4.90, 5.20] against a conceptual ceiling of -5.50 log10 (LRV_req = 13.60). Calculate Delta LRV. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 1.0000000000000018,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (4.50 + 4.90 + 5.20) - 13.60.",
+              "solution": "Delta LRV = 14.60 - 13.60 = 1.00.",
+              "lesson_ids": [
+                "biotherapeutic-manufacturing-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-9:inactivation-time-min",
+      "type": "numeric",
+      "prompt": "An idealized first-order chemical inactivation step exhibits effective decay constant k_inact = 0.230 min^-1. Calculate the minimum conceptual hold time t required to achieve LRV = 4.50. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 45.050577906405245,
+        "unit": "min",
+        "tolerance": 0.3,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Use t = LRV * ln(10) / k_inact.",
+        "solution": "t = 4.50 * ln(10) / 0.230 = 45.05 min.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-9:clearance-balance-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic concentration-coupled clearance step receives V_in = 400.0 L at C_in = 2.50e7 entities/mL and discharges V_out = 50.0 L at C_out = 1.00e3 entities/mL. Separately, consider the 8.40 log10 load train above (LRV_total = 15.20). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-9-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "lrv_step",
+          "type": "numeric",
+          "prompt": "Volume-corrected step LRV = log10((V_in*C_in)/(V_out*C_out)).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "res_log10",
+          "type": "numeric",
+          "prompt": "Post-train conceptual log10 residual count (8.40 - 15.20).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ortho",
+          "type": "single_choice",
+          "prompt": "Why may two identical nanofilters placed in series NOT have their standalone LRV values summed blindly?",
+          "options": [
+            "Correlated subpopulation or pore-size defects can pass both identical barriers, violating independence",
+            "Logarithms cannot exceed 10.0 in physical filtration units",
+            "Second-stage filtration reverses concentration ratios mathematically"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lrv_step",
+            "type": "numeric",
+            "answer": 5.301029995663981,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "res_log10",
+            "type": "numeric",
+            "answer": -6.800000000000001,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ortho",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Multiply C*V before taking log10 ratio, and verify orthogonality requirements.",
+        "solution": "LRV_step = log10((400*2.5e7)/(50*1e3)) = 5.301; residual = -6.80 log10.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-9:lrv-select",
+      "type": "multiple_select",
+      "prompt": "Select all valid principles of conceptual LRV clearance accounting.",
+      "options": [
+        "Volume changes across concentration or dilution steps must be included via N = C*V.",
+        "Adding LRV values across steps requires distinct, mechanistically orthogonal clearance modes.",
+        "A synthetic LRV calculation alone establishes regulatory approval and clinical viral safety.",
+        "Under first-order inactivation, required hold time scales linearly with target LRV."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check total-load conservation and the explicit scope boundaries of synthetic LRV math.",
+        "solution": "Statements 1, 2, and 4 are true; algebraic LRV balances do not grant regulatory or clinical clearance.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-9:volume-bias",
+      "type": "single_choice",
+      "prompt": "If a step concentrates pool volume by 10-fold (V_in / V_out = 10) while entity concentration C_out equals C_in / 10^4, what is the true volume-corrected LRV versus the uncorrected concentration ratio?",
+      "options": [
+        "True LRV is 5.0 (1.0 higher than the uncorrected concentration log ratio of 4.0)",
+        "True LRV is 3.0 (1.0 lower than the concentration log ratio)",
+        "Both give exactly 4.0 because volume cancels",
+        "True LRV is 40.0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate log10((V_in/V_out)*(C_in/C_out)).",
+        "solution": "log10(10 * 10^4) = 5.0; concentrating without increasing C_out removed 10x more total entities.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-9:non-operational-lrv",
+      "type": "single_choice",
+      "prompt": "Which scope boundary applies strictly to all LRV and clearance exercises in this module?",
+      "options": [
+        "They are abstract mass-balance exercises providing no clinical safety or regulatory authorization claims",
+        "They certify commercial facility sterility without experimental spiking studies",
+        "They determine human therapeutic dosing ceilings directly from LRV",
+        "They replace GMP membrane integrity testing"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the course's non-clinical and non-regulatory scope boundaries.",
+        "solution": "Synthetic LRV models are strictly conceptual educational exercises.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-10:harvest-mass-kg",
+      "type": "numeric",
+      "prompt": "A synthetic four-step purification train has step product yields [0.94, 0.88, 0.92, 0.95]. To recover M_purified = 4.50 kg of final product, calculate the required upstream harvest mass M_harvest. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 6.224300554599012,
+        "unit": "kg",
+        "tolerance": 0.04,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1
+        }
+      },
+      "feedback": {
+        "hint": "Multiply the four yields to get Y_overall, then divide 4.50 kg by Y_overall.",
+        "solution": "Y_overall = 0.7230; M_harvest = 4.50 / 0.7230 = 6.224 kg.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "harv-02",
+            "prompt": "An alternate four-step train has yields [0.92, 0.85, 0.90, 0.96] and targets M_purified = 5.00 kg. Calculate required harvest mass M_harvest. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 7.400303116415648,
+              "unit": "kg",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "mass": 1
+              }
+            },
+            "feedback": {
+              "hint": "Divide 5.00 kg by (0.92 * 0.85 * 0.90 * 0.96).",
+              "solution": "M_harvest = 7.400 kg.",
+              "lesson_ids": [
+                "biotherapeutic-manufacturing-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-10:hcp-out-ppm",
+      "type": "numeric",
+      "prompt": "A polishing column receives feed with 2400 ppm HCP (mg HCP / kg product) and runs at product yield Y_p = 0.90 with impurity carryover fraction Y_imp = 0.015. Calculate the post-step HCP ratio in ppm. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 39.99999999999999,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute clearance factor CF = Y_p / Y_imp and divide 2400 ppm by CF.",
+        "solution": "CF = 0.90 / 0.015 = 60.0; HCP_out = 2400 / 60.0 = 40.00 ppm.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-10:cqa-accounting-table",
+      "type": "data_interpretation",
+      "prompt": "For the four-step train above (yields [0.94, 0.88, 0.92, 0.95]) and polishing step (Y_p = 0.90, Y_imp = 0.015), suppose the polishing pool collects 94.0 g monomer alongside 1.20 g aggregate. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-10-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "y_overall_pct",
+          "type": "numeric",
+          "prompt": "Overall four-step train yield in percent (%).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cf_step",
+          "type": "numeric",
+          "prompt": "Polishing impurity clearance factor CF = Y_p / Y_imp.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mono_pct",
+          "type": "numeric",
+          "prompt": "Monomer purity percentage in the collected polishing pool.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pareto",
+          "type": "single_choice",
+          "prompt": "What happens when elution collection cut-points are narrowed to reject tailing high-molecular-weight aggregates?",
+          "options": [
+            "Monomer purity rises while step product yield drops along a yield-purity Pareto trade-off",
+            "Both monomer purity and step product yield increase simultaneously without bound",
+            "Product-normalized HCP ppm increases because volume shrinks"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "y_overall_pct",
+            "type": "numeric",
+            "answer": 72.29727999999999,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cf_step",
+            "type": "numeric",
+            "answer": 60.00000000000001,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mono_pct",
+            "type": "numeric",
+            "answer": 98.73949579831933,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pareto",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Multiply yields for %, divide Y_p by Y_imp for CF, and compute 100*M_mono/(M_mono + M_agg).",
+        "solution": "Y_overall = 72.30%; CF = 60.0; Monomer = 98.74%.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-10:cqa-select",
+      "type": "multiple_select",
+      "prompt": "Select all mathematically sound rules for CQA mass and impurity accounting.",
+      "options": [
+        "Expressing impurities in mg/kg product (ppm) makes impurity tracking invariant to simple dilution.",
+        "If a unit removes 80% of HCP (Y_imp = 0.20) at only 20% product yield (Y_p = 0.20), net ppm purity is unchanged (CF = 1).",
+        "Overall train recovery equals the arithmetic mean of individual unit yields.",
+        "Aggregate partitioning depends on pooling cut-points along the elution chromatogram."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check product-normalized ratios and multiplicative yield compounding.",
+        "solution": "Statements 1, 2, and 4 hold; series yields multiply rather than average.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-10:ppm-dilution",
+      "type": "single_choice",
+      "prompt": "If an ultrafiltration step concentrates a pool 5-fold (reducing volume 5x) with 100% retention of both mAb and a large HCP contaminant, how does the HCP ratio in ppm change?",
+      "options": [
+        "It stays identical because both C_HCP and C_mAb increase 5-fold",
+        "It drops 5-fold because volume shrinks",
+        "It increases 5-fold because C_HCP increases 5-fold",
+        "It increases 25-fold"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate (C_HCP / C_mAb) * 10^6 when both scale by 5x.",
+        "solution": "Concentration factors cancel in the product-normalized ppm ratio.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-10:yield-compounding",
+      "type": "single_choice",
+      "prompt": "Raising per-step yield from 85% to 92% across each of 4 identical steps increases overall four-step train recovery from:",
+      "options": [
+        "52.2% to 71.6%",
+        "85.0% to 92.0%",
+        "68.0% to 73.6%",
+        "34.0% to 36.8%"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare 0.85^4 versus 0.92^4.",
+        "solution": "0.85^4 = 0.5220 (52.2%) and 0.92^4 = 0.7164 (71.6%).",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-11:batch-buffer-l",
+      "type": "numeric",
+      "prompt": "A synthetic capture step loads 8.40 kg (8400 g) onto a V_col = 40.0 L column with DBC = 42.0 g/L using 22.0 CV/cycle of buffer, followed by TFF diafiltration of V_ret = 60.0 L over N_D = 7.0 diavolumes. Calculate total batch buffer volume V_buf,total. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4820.0,
+        "unit": "L",
+        "tolerance": 10.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 3
+        }
+      },
+      "feedback": {
+        "hint": "Compute N_cyc = 8400 / (42.0 * 40.0), multiply by 22.0 * 40.0, and add N_D * V_ret.",
+        "solution": "N_cyc = 5.0 cycles -> V_chrom = 4400 L + V_DF = 420 L = 4820.0 L.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "vbuf-02",
+            "prompt": "An alternate batch loads 9.60 kg (9600 g) onto a 40.0 L column with DBC = 40.0 g/L using 20.0 CV/cycle, followed by TFF diafiltration of V_ret = 75.0 L over N_D = 8.0 diavolumes. Calculate total batch buffer volume. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 5400.0,
+              "unit": "L",
+              "tolerance": 10.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 3
+              }
+            },
+            "feedback": {
+              "hint": "Compute N_cyc = 9600 / (40*40) = 6 cycles, then sum chromatography and TFF buffers.",
+              "solution": "V_buf = 6*20*40 + 8*75 = 4800 + 600 = 5400.0 L.",
+              "lesson_ids": [
+                "biotherapeutic-manufacturing-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-11:inline-wfi-l",
+      "type": "numeric",
+      "prompt": "An inline buffer conditioning skid dilutes a 12x concentrated stock (DF = 12) with Water for Injection (WFI) to deliver V_use = 4800 L of point-of-use buffer. Calculate the required WFI volume V_WFI. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4400.0,
+        "unit": "L",
+        "tolerance": 5.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 3
+        }
+      },
+      "feedback": {
+        "hint": "Use V_conc = V_use / DF and V_WFI = V_use - V_conc.",
+        "solution": "V_conc = 4800/12 = 400 L; V_WFI = 4800 - 400 = 4400.0 L.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-11:resource-sizing-table",
+      "type": "data_interpretation",
+      "prompt": "Using the 4820 L total batch buffer budget above (5.0 capture cycles, 1000 L nominal single-use bags limited to 80% working fill = 800 L usable/bag), enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-11-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "n_cyc",
+          "type": "numeric",
+          "prompt": "Required capture column cycles N_cyc.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "n_bags",
+          "type": "numeric",
+          "prompt": "Minimum integer count of 1000 L bags needed at 80% fill.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "inline",
+          "type": "single_choice",
+          "prompt": "What primary cleanroom advantage does 10x inline buffer dilution provide over 1x batch tank staging?",
+          "options": [
+            "It shrinks local cleanroom tote/bag storage volume by 90%, shifting dilution to central WFI piping",
+            "It eliminates all WFI water consumption across the facility",
+            "It increases chromatography CV demand per cycle by 10-fold"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "n_cyc",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "n_bags",
+            "type": "numeric",
+            "answer": 7.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "inline",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Divide V_buf = 4820 L by 800 L usable volume and round up to whole bags.",
+        "solution": "N_cyc = 5.0; ceil(4820 / 800) = 7 bags.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-11:buffer-select",
+      "type": "multiple_select",
+      "prompt": "Select all accurate relationships for biomanufacturing buffer and single-use resource scaling.",
+      "options": [
+        "Doubling column DBC_10% halves required cycle count N_cyc and halves capture buffer volume at fixed load.",
+        "Respecting an 80% working-fill limit increases discrete bag count above ceil(V_buf / V_nom).",
+        "Inline dilution at DF = 20 cuts stock concentrate tank volume by 95% relative to 1x preparation.",
+        "Raising column bed volume V_col at fixed DBC and n_CV reduces total batch buffer volume when cycles stay constant."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check V_chrom = N_cyc * n_CV * V_col and V_conc = V_use / DF.",
+        "solution": "Statements 1, 2, and 3 are true; if N_cyc is fixed, larger V_col increases V_chrom proportionally.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-11:inline-conc-limit",
+      "type": "single_choice",
+      "prompt": "Which physicochemical constraint places an upper ceiling on the concentration factor DF of an inline buffer stock?",
+      "options": [
+        "Salt solubility limits and temperature-dependent precipitation in cold-room storage",
+        "Column Void Fraction epsilon exceeding 1.0",
+        "Kolmogorov eddy length dropping below 1 um",
+        "Van Deemter B-term vanishing at zero velocity"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider what happens when a high-molarity buffer concentrate is cooled.",
+        "solution": "Solubility ceilings and precipitation prevent arbitrary concentration factors (typically capping DF at 5x-20x).",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-11:wfi-peak-demand",
+      "type": "single_choice",
+      "prompt": "If an inline skid draws 4400 L of WFI over a 2.0 h capture campaign, what minimum steady WFI supply rate must the loop sustain (neglecting surge buffering)?",
+      "options": [
+        "2200 L/h",
+        "4400 L/h",
+        "8800 L/h",
+        "440 L/h"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Divide WFI volume by delivery duration.",
+        "solution": "4400 L / 2.0 h = 2200 L/h.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-12:cpk-index",
+      "type": "numeric",
+      "prompt": "A synthetic monomer-purity distribution has mean mu = 98.2% and standard deviation sigma = 0.45% against LSL = 95.0% and USL = 100.0%. Calculate the process capability index C_pk. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.333333333333331,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate min((USL - mu)/(3*sigma), (mu - LSL)/(3*sigma)).",
+        "solution": "C_pu = 1.80 / 1.35 = 1.333; C_pl = 3.20 / 1.35 = 2.370; C_pk = 1.333.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "cpk-02",
+            "prompt": "An alternate synthetic monomer distribution has mean mu = 97.6% and sigma = 0.50% against LSL = 95.0% and USL = 100.0%. Calculate C_pk. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 1.6000000000000039,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate min((100 - 97.6)/(3*0.50), (97.6 - 95.0)/(3*0.50)).",
+              "solution": "C_pk = 2.40 / 1.50 = 1.600.",
+              "lesson_ids": [
+                "biotherapeutic-manufacturing-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-12:rsm-corner-y",
+      "type": "numeric",
+      "prompt": "A synthetic QbD response surface predicts yield y(x_1, x_2) = 92.0 - 1.8*x_1 - 2.4*x_2 - 1.5*x_1*x_2 - 0.8*x_1^2 - 0.6*x_2^2 in coded variables x_i in [-1, +1]. Evaluate the predicted response at the corner (x_1, x_2) = (+1.0, +1.0). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 84.9,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute x_1 = 1.0 and x_2 = 1.0 carefully into every linear, interaction, and quadratic term.",
+        "solution": "y(1, 1) = 92.0 - 1.8 - 2.4 - 1.5 - 0.8 - 0.6 = 84.90.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-12:qbd-cpk-table",
+      "type": "data_interpretation",
+      "prompt": "Using the monomer distribution above (LSL = 95.0, USL = 100.0, sigma = 0.45) and a linearized CQA sensitivity model with dy/dx_1 = 4.0 (sigma_x1 = 0.15) and dy/dx_2 = -3.0 (sigma_x2 = 0.20), enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-12-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "cp",
+          "type": "numeric",
+          "prompt": "Potential capability index C_p = (USL - LSL) / (6*sigma).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sigma_y",
+          "type": "numeric",
+          "prompt": "Propagated output standard deviation sigma_y from independent inputs.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "par_ds",
+          "type": "single_choice",
+          "prompt": "Why does combining univariate Proven Acceptable Ranges (PARs) into a rectangular box fail to define a true multivariate Design Space?",
+          "options": [
+            "Nonzero interaction (beta_12) and curvature terms can push corners outside CQA bounds even when axial points pass",
+            "Univariate PARs are always strictly narrower than any coupled Design Space",
+            "Process capability C_pk equals C_p whenever beta_12 is nonzero"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cp",
+            "type": "numeric",
+            "answer": 1.8518518518518516,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sigma_y",
+            "type": "numeric",
+            "answer": 0.8485281374238571,
+            "unit": "",
+            "tolerance": 0.015,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "par_ds",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute C_p = 5.0/(6*0.45) and sigma_y = sqrt((4*0.15)^2 + (-3*0.20)^2).",
+        "solution": "C_p = 1.852; sigma_y = sqrt(0.36 + 0.36) = 0.8485.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-12:qbd-select",
+      "type": "multiple_select",
+      "prompt": "Select all statistically sound properties of QbD Design Space and C_pk metrics.",
+      "options": [
+        "C_pk is always less than or equal to C_p, with equality only when mu sits at the exact midpoint (LSL + USL)/2.",
+        "Shifting process mean mu toward USL lowers C_pk even if variance sigma^2 stays constant.",
+        "A C_pk >= 1.33 implies a process mean is at least 4 sigma from the nearest specification limit.",
+        "Combining two independent variance sources adds their standard deviations linearly (sigma_y = sigma_1 + sigma_2)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check definitions of C_p, C_pk, and quadrature variance propagation.",
+        "solution": "Statements 1, 2, and 3 are exact; independent variances (not standard deviations) add linearly.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-12:one-sided-cpk",
+      "type": "single_choice",
+      "prompt": "For an upper-bounded host cell protein specification USL = 10.0 ppm (no lower specification limit), operating at mean mu = 4.0 ppm and sigma = 1.0 ppm, what is the one-sided capability C_pu?",
+      "options": [
+        "2.00",
+        "1.33",
+        "3.00",
+        "0.67"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply C_pu = (USL - mu) / (3 * sigma).",
+        "solution": "C_pu = (10.0 - 4.0) / (3 * 1.0) = 2.00.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-12:interaction-sign",
+      "type": "single_choice",
+      "prompt": "In y = 90.0 - 2.0*x_1*x_2, at which corners does the interaction term reduce y below 90.0?",
+      "options": [
+        "(+1, +1) and (-1, -1), where x_1*x_2 = +1",
+        "(+1, -1) and (-1, +1), where x_1*x_2 = -1",
+        "Only (+1, +1), because (-1)*(-1) = -1",
+        "At the center point (0, 0)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate the sign of -2.0 * x_1 * x_2 at all four corners.",
+        "solution": "Both (+1,+1) and (-1,-1) yield x_1*x_2 = +1, lowering y to 88.0.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-13:bm02-ycent",
+      "type": "numeric",
+      "prompt": "For synthetic trace BM02 in downstream-train-traces.csv (feed_flow_l_h = 2000.0 L/h, sigma_area_m2 = 1000.0 m^2), recompute the predicted centrifuge harvest recovery Y_cent = exp(-0.040 * Q / Sigma). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.9231163463866358,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate exp(-0.040 * (2000.0 / 1000.0)).",
+        "solution": "Q/Sigma = 2.00; Y_cent = exp(-0.080) = 0.92312.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "bm06-ycent",
+            "prompt": "For synthetic trace BM06 in downstream-train-traces.csv (feed_flow_l_h = 2400.0 L/h, sigma_area_m2 = 1200.0 m^2), recompute Y_cent = exp(-0.040 * Q / Sigma). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.9231163463866358,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate exp(-0.040 * (2400.0 / 1200.0)).",
+              "solution": "Q/Sigma = 2.00; Y_cent = exp(-0.080) = 0.92312.",
+              "lesson_ids": [
+                "biotherapeutic-manufacturing-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-13:bm06-residual-salt",
+      "type": "numeric",
+      "prompt": "For trace BM06 in downstream-train-traces.csv (initial_salt_mm = 160.0 mM, diavolumes_nd = 8.5, salt_sieving_sigma = 0.04), recompute the post-TFF residual salt concentration C_salt,res in mM. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.04573798316758539,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate C_0 * exp(-N_D * (1 - sigma_s)).",
+        "solution": "C_salt = 160.0 * exp(-8.5 * 0.96) = 0.04574 mM.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile records BM03 and BM04 in downstream-train-traces.csv. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "bm03_ycent",
+          "type": "numeric",
+          "prompt": "Predicted centrifuge harvest recovery Y_cent for BM03 (Q=2500 L/h, Sigma=1000 m^2).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bm03_ncyc",
+          "type": "numeric",
+          "prompt": "Capture cycle load N_cyc = load_mass_g / (dbc_10_g_l * col_vol_l) for BM03.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bm04_ycap",
+          "type": "numeric",
+          "prompt": "True mass-balance capture yield M_eluted / M_load for BM04.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bm04_diag",
+          "type": "single_choice",
+          "prompt": "How should the discrepancy in BM04 between reported_cap_yield (0.9450) and eluted/load mass balance (0.8600) be classified?",
+          "options": [
+            "Flag BM04 as capture-yield-mismatch and reject reported_cap_yield until mass balance reconciles",
+            "Overwrite eluted_mass_g silently so it matches 0.9450",
+            "Treat BM04 as zero-yield failure"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "bm03_ycent",
+            "type": "numeric",
+            "answer": 0.9048374180359595,
+            "unit": "",
+            "tolerance": 0.001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bm03_ncyc",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bm04_ycap",
+            "type": "numeric",
+            "answer": 0.8599999999999999,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bm04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check exp(-0.040*2.50), 5250/(42*25), and 4334.4/5040.0.",
+        "solution": "BM03 Y_cent = 0.90484, N_cyc = 5.00; BM04 Y_cap = 0.8600 vs. reported 0.9450.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-13:lab-provenance-select",
+      "type": "multiple_select",
+      "prompt": "Select all valid data-hygiene rules when analyzing downstream-train-traces.csv.",
+      "options": [
+        "BM01-BM03 form a correlated resin-load-sweep sharing fixed Sigma, col_vol_l, DBC, and N_D, not independent replicates.",
+        "Blank post_tff_hcp_ppm in BM05 denotes an unrecorded analytical channel and must not be imputed as 0 ppm.",
+        "Imputing BM05 blank HCP as 0 ppm is safe because 0 represents average downstream clearance.",
+        "BM04 capture-yield-mismatch must remain flagged rather than averaged with complete records."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Review correlated sweep provenance and missing-channel handling in the lab guide.",
+        "solution": "Statements 1, 2, and 4 uphold data integrity; setting blank HCP to 0 fabricates infinite clearance.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-13:bm05-missing-rule",
+      "type": "single_choice",
+      "prompt": "Why is replacing the blank post_tff_hcp_ppm cell in BM05 with 0.0 scientifically invalid?",
+      "options": [
+        "Substituting 0.0 falsely claims complete HCP elimination rather than missing measurement",
+        "Zero ppm forces residual_salt_mm to become infinite",
+        "Zero ppm prevents calculating centrifuge recovery Y_cent",
+        "Blank cells automatically equal 100 ppm in CSV files"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish missing data (NA/unrecorded) from a measured zero concentration.",
+        "solution": "A blank channel indicates no measurement was recorded, never zero impurity concentration.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-13:bm01-bm03-trend",
+      "type": "single_choice",
+      "prompt": "Across the resin-load-sweep (BM01 -> BM02 -> BM03), why does centrifuge recovery Y_cent decline monotonically from 0.9418 to 0.9048?",
+      "options": [
+        "Feed flow rate Q increases from 1500 to 2500 L/h at fixed Sigma = 1000 m^2, raising Q/Sigma",
+        "Diavolumes N_D drop from 8.5 to 5.5 across BM01-BM03",
+        "Column volume V_col shrinks from 30 L to 25 L",
+        "Reported capture yield rises above 1.0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect feed_flow_l_h and sigma_area_m2 across BM01..BM03.",
+        "solution": "Raising Q at fixed Sigma elevates Q/Sigma from 1.50 to 2.50, lowering exp(-0.040*Q/Sigma).",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-14:coupled-cycles",
+      "type": "numeric",
+      "prompt": "A 2000 L synthetic bioreactor achieves titer 4.50 g/L with harvest clarification yield 0.94, feeding a 40.0 L Protein A column with DBC_10% = 45.0 g/L. Calculate the capture cycle count N_cyc = M_cap / (DBC * V_col). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4.7,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute M_cap = 2000 * 4.50 * 0.94 g and divide by (45.0 * 40.0).",
+        "solution": "M_cap = 8460 g; N_cyc = 8460 / 1800 = 4.70.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "cyc-02",
+            "prompt": "An intensified 2000 L bioreactor reaches titer 6.00 g/L with harvest yield 0.92, feeding a 40.0 L column with DBC_10% = 46.0 g/L. Calculate N_cyc. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 6.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (2000 * 6.00 * 0.92) / (46.0 * 40.0).",
+              "solution": "N_cyc = 11040 / 1840 = 6.00.",
+              "lesson_ids": [
+                "biotherapeutic-manufacturing-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-14:coupled-tff-area",
+      "type": "numeric",
+      "prompt": "A TFF skid operating with k_m = 25.0 L/(m^2*h), C_w = 220.0 g/L, and C_b = 70.0 g/L must remove 1600 L of permeate within 3.00 h. Calculate the required TFF membrane area A_TFF. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 18.629579528208403,
+        "unit": "m^2",
+        "tolerance": 0.3,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2
+        }
+      },
+      "feedback": {
+        "hint": "Compute J = k_m * ln(C_w/C_b), then A_TFF = V_perm / (J * t_TFF).",
+        "solution": "J = 28.63 L/(m^2*h); A_TFF = 1600 / (28.63 * 3.0) = 18.63 m^2.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-14:coupled-constraints-table",
+      "type": "data_interpretation",
+      "prompt": "Using the 4.70-cycle capture train above (V_col = 40.0 L, 24.0 CV/cycle) and TFF flux (k_m = 25.0 L/m^2/h, C_w = 220 g/L, C_b = 70 g/L), enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-14-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "vbuf_chrom",
+          "type": "numeric",
+          "prompt": "Capture chromatography buffer volume V_buf in L.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "flux_j",
+          "type": "numeric",
+          "prompt": "TFF permeate flux J in L/(m^2*h).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "lever",
+          "type": "single_choice",
+          "prompt": "If bioreactor titer doubles from 4.5 to 9.0 g/L at fixed V_br = 2000 L, which downstream parameter remains unchanged?",
+          "options": [
+            "Centrifuge hydraulic load Q/Sigma (since harvest broth volume V_br is fixed)",
+            "Capture cycle count N_cyc (assuming fixed V_col and DBC)",
+            "Capture chromatography buffer demand V_buf"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "vbuf_chrom",
+            "type": "numeric",
+            "answer": 4512.0,
+            "unit": "",
+            "tolerance": 15.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "flux_j",
+            "type": "numeric",
+            "answer": 28.628307607575067,
+            "unit": "",
+            "tolerance": 0.4,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "lever",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 4.70 * 24.0 * 40.0 and 25.0 * ln(220/70).",
+        "solution": "V_buf = 4512.0 L; J = 28.63 L/(m^2*h); Q/Sigma depends on V_br, not titer.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-14:tradeoffs-select",
+      "type": "multiple_select",
+      "prompt": "Select all valid coupled trade-offs across an integrated biomanufacturing train.",
+      "options": [
+        "Raising resin DBC_10% reduces capture cycles N_cyc and capture buffer volume simultaneously.",
+        "Doubling bioreactor titer at fixed working volume doubles capture mass load without changing harvest broth volume.",
+        "Increasing column bed volume V_col at fixed N_cyc and n_CV lowers total buffer consumption.",
+        "Raising TFF crossflow rate to boost k_m reduces required membrane area A_TFF for a fixed permeate volume."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Trace how V_br, titer, DBC, V_col, and k_m enter each unit equation.",
+        "solution": "Statements 1, 2, and 4 are true; larger V_col at fixed N_cyc increases buffer consumption.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-14:bottleneck-shift",
+      "type": "single_choice",
+      "prompt": "When upstream cell-culture engineering raises titer 5-fold at constant bioreactor volume, where does the plant bottleneck typically migrate?",
+      "options": [
+        "Downstream to affinity capture cycles, resin cost, and buffer preparation capacity",
+        "Upstream to bioreactor liquid volume V_br",
+        "To centrifuge hydraulic loading Q/Sigma, which rises 5-fold",
+        "To TFF diavolume count N_D for salt removal, which rises 5-fold"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Contrast volume-dependent units (centrifuge) with mass-dependent units (capture chromatography).",
+        "solution": "Higher titer scales product mass linearly while broth volume stays fixed, stressing capture and buffers.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-14:decoupled-lever",
+      "type": "single_choice",
+      "prompt": "A synthetic train passes Q/Sigma, TFF washout, HCP, and C_pk checks, failing ONLY the N_cyc <= 6.0 cycle-time limit due to high upstream titer. Which single change resolves N_cyc without perturbing Q/Sigma or TFF salt washout?",
+      "options": [
+        "Increase capture column diameter (larger V_col) or deploy a higher-DBC resin",
+        "Double bioreactor working volume V_br",
+        "Halve centrifuge Sigma area",
+        "Increase TFF diavolumes N_D from 7 to 12"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Identify the parameters appearing solely in N_cyc = M_cap / (DBC * V_col).",
+        "solution": "Increasing V_col or DBC directly reduces N_cyc without affecting harvest Q/Sigma or TFF N_D.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-project-guide:rehearsal-r1-ncyc",
+      "type": "numeric",
+      "prompt": "For rehearsal candidate R_TRAIN_1 in assignments/purification-train-rehearsal.csv, compute capture resin cycle count N_cyc = (V_br * titer * harvest_yield) / (DBC * V_col). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5.013333333333334,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute (2000 * 4.80 * 0.94) / (45.0 * 40.0).",
+        "solution": "N_cyc = 9024 / 1800 = 5.0133.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "r2-ncyc",
+            "prompt": "For rehearsal candidate R_TRAIN_2 in assignments/purification-train-rehearsal.csv, compute capture cycle count N_cyc. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 7.868421052631579,
+              "unit": "",
+              "tolerance": 0.04,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute (2000 * 6.50 * 0.92) / (38.0 * 40.0).",
+              "solution": "N_cyc = 11960 / 1520 = 7.8684.",
+              "lesson_ids": [
+                "biotherapeutic-manufacturing-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-project-guide:rehearsal-r1-cpk",
+      "type": "numeric",
+      "prompt": "For rehearsal candidate R_TRAIN_1 in assignments/purification-train-rehearsal.csv, compute process capability index C_pk. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.5079365079365123,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate min((100.0 - 98.1)/(3*0.42), (98.1 - 95.0)/(3*0.42)).",
+        "solution": "C_pk = 1.90 / 1.26 = 1.5079.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Evaluate the remaining coupled metrics for rehearsal candidates R_TRAIN_1 and R_TRAIN_2 in assignments/purification-train-rehearsal.csv. Enter numeric responses as bare numbers.",
+      "points": 5,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_csalt",
+          "type": "numeric",
+          "prompt": "R_TRAIN_1 residual TFF salt C_salt,res in mM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_csalt",
+          "type": "numeric",
+          "prompt": "R_TRAIN_2 residual TFF salt C_salt,res in mM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_hcp",
+          "type": "numeric",
+          "prompt": "R_TRAIN_1 final HCP in ppm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_hcp",
+          "type": "numeric",
+          "prompt": "R_TRAIN_2 final HCP in ppm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate satisfies all five screening bounds (Q/Sigma <= 3.00, N_cyc <= 6.00, C_salt <= 0.50 mM, HCP <= 10.0 ppm, C_pk >= 1.33)?",
+          "options": [
+            "Only R_TRAIN_1 passes all five checks; R_TRAIN_2 fails all five",
+            "Only R_TRAIN_2 passes all five checks",
+            "Both R_TRAIN_1 and R_TRAIN_2 pass all five checks"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_csalt",
+            "type": "numeric",
+            "answer": 0.19410331581987736,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_csalt",
+            "type": "numeric",
+            "answer": 1.3642915652543737,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_hcp",
+            "type": "numeric",
+            "answer": 7.5,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_hcp",
+            "type": "numeric",
+            "answer": 18.333333333333332,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply C_salt = C_0 * exp(-N_D*(1-sigma_s)) and HCP = HCP_load / (CF_cap * CF_pol).",
+        "solution": "R_TRAIN_1: C_salt=0.1941 mM, HCP=7.50 ppm (PASS); R_TRAIN_2: C_salt=1.3643 mM, HCP=18.33 ppm (FAIL).",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select all simplifying assumptions embedded in the five-equation purification-train screening model.",
+      "options": [
+        "Centrifuge Q/Sigma uses fixed clarification scaling without explicit shear-lysis HCP generation.",
+        "Capture N_cyc assumes constant DBC_10% independent of feed flow velocity or resin cycling age.",
+        "TFF washout assumes constant salt rejection sigma_s without Donnan shifts across ionic strength.",
+        "The screening inequalities directly certify GMP commercial lot release without further experiments."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Review the idealizations in Section 2 and Section 6 of the Project Guide.",
+        "solution": "Assumptions 1, 2, and 3 are algebraic idealizations; screening inequalities confer zero regulatory or commercial release claims.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-project-guide:rehearsal-r2-qsig",
+      "type": "numeric",
+      "prompt": "For rehearsal candidate R_TRAIN_2 in assignments/purification-train-rehearsal.csv, compute centrifuge load ratio Q/Sigma in L/(m^2*h). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3.6,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide feed_flow_l_h (3600.0) by sigma_area_m2 (1000.0).",
+        "solution": "Q/Sigma = 3600.0 / 1000.0 = 3.60 L/(m^2*h) (> 3.00 bound).",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-project-guide:project-scope-boundary",
+      "type": "single_choice",
+      "prompt": "Which conclusion is strictly out of bounds when reporting that candidate P_B1 passes all five project screening inequalities?",
+      "options": [
+        "Claiming P_B1 is ready for FDA/EMA BLA filing, clinical trials, or human dosing",
+        "Noting P_B1 satisfies the five synthetic algebraic thresholds with positive margins",
+        "Recommending orthogonal analytical checks of constant-sigma_s and constant-DBC assumptions",
+        "Comparing P_B1 margins against P_B2 single-channel HCP failure"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Separate mathematical feasibility screening from regulatory, clinical, or dosing claims.",
+        "solution": "Clinical translation, regulatory submissions, and therapeutic dosing are strictly excluded.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-15:synth-purified-kg",
+      "type": "numeric",
+      "prompt": "An integrated 2000 L synthetic batch attains IVCD = 4200 x 10^6 cells*h/mL at q_p = 1.20 pg/(cell*h), followed by five purification steps with yields [0.94, 0.96, 0.91, 0.93, 0.97]. Calculate final purified product mass M_purified. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 7.467164070911998,
+        "unit": "kg",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute titer = 1e-3*q_p*IVCD, harvest mass = V_br*titer (g), multiply by product of five yields, and convert to kg.",
+        "solution": "Titer = 5.04 g/L; M_harv = 10.08 kg; Y_tot = 0.7408; M_purified = 7.467 kg.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "synth-02",
+            "prompt": "An alternate 1800 L batch achieves IVCD = 3800 x 10^6 cells*h/mL at q_p = 1.15 pg/(cell*h) with five-step yields [0.95, 0.95, 0.90, 0.92, 0.98]. Calculate final purified product mass M_purified. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 5.7604653036,
+              "unit": "kg",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "mass": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 1.800 * (1e-3*1.15*3800) * (0.95*0.95*0.90*0.92*0.98).",
+              "solution": "M_purified = 5.760 kg.",
+              "lesson_ids": [
+                "biotherapeutic-manufacturing-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-15:synth-buffer-l",
+      "type": "numeric",
+      "prompt": "Continuing the 2000 L batch above (titer = 5.04 g/L, harvest + depth yields 0.94 and 0.96), capture uses a 40.0 L column (DBC = 45.0 g/L, 25.0 CV/cycle) and TFF diafilters V_ret = 100.0 L over N_D = 7.0 diavolumes. Calculate total batch buffer volume V_buf. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5753.439999999999,
+        "unit": "L",
+        "tolerance": 15.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 3
+        }
+      },
+      "feedback": {
+        "hint": "Compute capture load M_cap = 2000*5.04*0.94*0.96, then N_cyc, then N_cyc*25*40 + 7*100.",
+        "solution": "N_cyc = 5.053; V_buf = 5053.4 + 700 = 5753.4 L.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-15:synth-audit-table",
+      "type": "data_interpretation",
+      "prompt": "For the integrated train above (titer = 5.04 g/L, TFF C_0 = 150 mM, N_D = 7.0, sigma_s = 0.04; feed HCP = 20,000 ppm, CF_cap = 50.0, CF_pol = 45.0), enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-15-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "titer_gl",
+          "type": "numeric",
+          "prompt": "Upstream harvest titer in g/L.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "csalt_mm",
+          "type": "numeric",
+          "prompt": "Post-TFF residual salt in mM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "hcp_ppm",
+          "type": "numeric",
+          "prompt": "Post-polishing residual HCP in ppm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "asymp",
+          "type": "single_choice",
+          "prompt": "Which asymptotic limit holds as solute rejection sigma_s approaches 1.0 in CVDF?",
+          "options": [
+            "C_salt / C_0 approaches 1.0 regardless of diavolume count N_D (zero washout)",
+            "C_salt / C_0 drops instantaneously to zero at N_D = 1",
+            "Buffer volume V_D approaches zero automatically"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "titer_gl",
+            "type": "numeric",
+            "answer": 5.039999999999999,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "csalt_mm",
+            "type": "numeric",
+            "answer": 0.18098073209370605,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "hcp_ppm",
+            "type": "numeric",
+            "answer": 8.88888888888889,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "asymp",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check 1e-3*1.20*4200, 150*exp(-7.0*0.96), and 20000/(50*45).",
+        "solution": "Titer = 5.04 g/L; C_salt = 0.1810 mM; HCP = 8.89 ppm.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-15:synth-limits-select",
+      "type": "multiple_select",
+      "prompt": "Select all mathematically exact asymptotic limits of the course equations.",
+      "options": [
+        "As centrifuge Sigma -> infinity at finite Q, Y_cent = exp(-k_c * Q / Sigma) -> 1.",
+        "As Van Deemter velocity u -> 0, plate height H = A + B/u + C*u -> infinity.",
+        "As Langmuir concentration C -> infinity, bound capacity q -> q_max.",
+        "As N_D -> infinity with sigma_s = 0, protein diafiltration yield exp(-N_D*(1 - sigma_p)) rises to 1."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Evaluate each formula in the stated limit.",
+        "solution": "Limits 1, 2, and 3 are exact; as N_D -> infinity with sigma_p < 1, protein leakage drives yield toward 0.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-15:dimensional-check",
+      "type": "single_choice",
+      "prompt": "Verify the units of 1e-3 * q_p [pg/(cell*h)] * IVCD [10^6 cells*h/mL]. What dimensional concentration unit results?",
+      "options": [
+        "g/L (identical to mg/mL)",
+        "kg/L",
+        "mg/L",
+        "g/h"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Convert 1 pg = 1e-12 g and 10^6 cells/mL = 10^9 cells/L.",
+        "solution": "10^-12 g * 10^9 / L = 10^-3 g/L per unit q_p*IVCD, giving g/L.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-15:coupled-uncertainty",
+      "type": "single_choice",
+      "prompt": "If four independent purification steps each carry a 2.0% relative yield uncertainty (sigma_Y / Y = 0.020), what is the approximate relative uncertainty on overall four-step yield Y_overall?",
+      "options": [
+        "4.0% (sqrt(4) * 2.0%)",
+        "8.0% (4 * 2.0%)",
+        "2.0%",
+        "0.0016%"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Sum fractional variances in quadrature: sqrt(4 * 0.020^2).",
+        "solution": "sqrt(4) * 2.0% = 4.0% relative uncertainty.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-16:discrim-q1-high",
+      "type": "numeric",
+      "prompt": "Two Langmuir models (M1: q_max = 75.0 g/L, K_L = 0.500 L/g; M2: q_max = 125.0 g/L, K_L = 0.250 L/g) match identically at C = 1.00 g/L (q = 25.0 g/L). Calculate M1 equilibrium uptake q_1 at high concentration C = 8.00 g/L. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 60.0,
+        "unit": "g/L",
+        "tolerance": 0.3,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "mass": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate 75.0 * 0.500 * 8.00 / (1 + 0.500 * 8.00).",
+        "solution": "q_1(8.00) = 300.0 / 5.0 = 60.00 g/L.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "m1-02",
+            "prompt": "An alternate Langmuir model has q_max = 80.0 g/L and K_L = 0.400 L/g. Calculate equilibrium uptake q at high feed concentration C = 10.0 g/L. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 64.0,
+              "unit": "g/L",
+              "tolerance": 0.3,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": -3,
+                "mass": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 80.0 * 0.400 * 10.0 / (1 + 0.400 * 10.0).",
+              "solution": "q(10.0) = 320.0 / 5.0 = 64.00 g/L.",
+              "lesson_ids": [
+                "biotherapeutic-manufacturing-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-16:discrim-delta-q",
+      "type": "numeric",
+      "prompt": "At C = 8.00 g/L in the two-model discrimination test above (M1: q_max = 75.0, K_L = 0.500; M2: q_max = 125.0, K_L = 0.250), calculate the separation |q_2(8.00) - q_1(8.00)| in g/L. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 23.33333333333333,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute q_2(8.00) = 125*0.25*8/(1+2) and subtract q_1(8.00) = 60.0.",
+        "solution": "q_2 = 83.333 g/L, q_1 = 60.00 g/L -> |Delta q| = 23.33 g/L.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-16:model-identifiability-table",
+      "type": "data_interpretation",
+      "prompt": "A single TFF flux reading leaves (k_m, C_w) non-unique, whereas measuring two bulk concentrations yields J_1 = 28.0 L/(m^2*h) at C_b1 = 50.0 g/L and J_2 = 14.0 L/(m^2*h) at C_b2 = 100.0 g/L. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-16-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "km_lmh",
+          "type": "numeric",
+          "prompt": "Resolved mass-transfer coefficient k_m in L/(m^2*h).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cw_gl",
+          "type": "numeric",
+          "prompt": "Resolved wall gel concentration C_w in g/L.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "do_probe",
+          "type": "single_choice",
+          "prompt": "Which orthogonal experiment breaks the steady-state oxygen balance degeneracy between k_La and q_O2?",
+          "options": [
+            "Perform a dynamic gassing-out or step-agitation transient to measure k_La independently of cells",
+            "Repeat the exact same steady-state DO reading at identical X_v and agitation",
+            "Multiply steady-state OTR by batch volume V_br"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "km_lmh",
+            "type": "numeric",
+            "answer": 20.19773057244549,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cw_gl",
+            "type": "numeric",
+            "answer": 199.99999999999994,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "do_probe",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute k_m = (J1 - J2)/ln(Cb2/Cb1) and C_w = Cb1 * exp(J1/k_m).",
+        "solution": "k_m = 14.0 / ln(2) = 20.20 L/(m^2*h); C_w = 200.0 g/L.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-16:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select all genuinely identifiable parameter recovery strategies in synthetic bioprocess modeling.",
+      "options": [
+        "Measuring Van Deemter plate height H across low, intermediate, and high u separately identifies A, B, and C.",
+        "Sampling Langmuir binding across both dilute and near-saturating concentrations separates K_L from q_max.",
+        "Measuring TFF flux at two or more bulk concentrations C_b breaks the (k_m, C_w) curve degeneracy.",
+        "A single steady-state dissolved oxygen reading uniquely determines both k_La and q_O2."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Match number of independent experimental axes to number of unknown model parameters.",
+        "solution": "Strategies 1, 2, and 3 provide orthogonal information; a single DO reading fixes only q_O2/k_La.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-16:van-deemter-degeneracy",
+      "type": "single_choice",
+      "prompt": "Why does measuring HETP = 0.15 cm at a single linear velocity u = 30 cm/h fail to identify Van Deemter coefficients (A, B, C)?",
+      "options": [
+        "One scalar equation A + B/30 + 30*C = 0.15 leaves a two-dimensional family of solutions",
+        "Van Deemter B vanishes at 30 cm/h",
+        "Column length L cancels out of plate count N",
+        "Eddy dispersion A is always negative at 30 cm/h"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Count equations (1) versus unknowns (3: A, B, C).",
+        "solution": "Three parameters cannot be uniquely inverted from a single scalar HETP observation.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-16:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "When an identifiable mathematical model fits synthetic bioprocess traces cleanly, what boundary remains strictly outside its scope?",
+      "options": [
+        "Regulatory BLA/CMC authorization, clinical trial execution, commercial lot release, and human dosing",
+        "Evaluating parameter sensitivity across synthetic concentration sweeps",
+        "Detecting multi-model divergence in predicted Langmuir saturation curves",
+        "Verifying unit conservation across mass balances"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish mathematical model identifiability from clinical and regulatory decisions.",
+        "solution": "Synthetic model identifiability makes no regulatory, clinical, commercial release, or dosing claims.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}
