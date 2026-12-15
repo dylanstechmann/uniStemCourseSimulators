@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons, 102 public practice items (with 17 seeded `authored-variants-v1` variants across numeric items), 68 retrieval cards, 1 synthetic CSV strain-rosette and buckling virtual lab (`labs/mechanics-rosette-buckling-lab.md`), 1 optional structural shaft-vessel-column audit project guide (`assignments/shaft-beam-pressure-project-guide.md`) with rehearsal and candidate CSVs, and 6 zero-point self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory: 17 modules/lessons, 102 public practice items (with 18 seeded `authored-variants-v1` variants across numeric items), 68 retrieval cards, 1 synthetic CSV strain-rosette and buckling virtual lab (`labs/mechanics-rosette-buckling-lab.md`), 1 optional structural shaft-vessel-column audit project guide (`assignments/shaft-beam-pressure-project-guide.md`) with rehearsal and candidate CSVs, and 6 zero-point self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

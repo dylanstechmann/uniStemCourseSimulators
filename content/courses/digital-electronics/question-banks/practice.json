@@ -1112,7 +1112,7 @@
     {
       "id": "digital-electronics-5:rc-prop-delay-ps",
       "type": "numeric",
-      "prompt": "A synthetic CMOS inverter with effective pull-down resistance R_eff = 1500 ohm drives total capacitive load C_L = 80.0 fF (8.0e-14 F). Compute the 50%-to-50% falling propagation delay t_pHL = ln(2)*R_eff*C_L in picoseconds (enter the bare number).",
+      "prompt": "A synthetic CMOS inverter with effective pull-down resistance R_eff = 1500 ohm drives total capacitive load C_L = 80.0 fF (8.0×10⁻¹⁴ F). Compute the 50%-to-50% falling propagation delay t_pHL = ln(2)*R_eff*C_L in picoseconds (enter the bare number).",
       "points": 1,
       "objective_ids": [
         "digital-electronics-5-objective-1"
@@ -1126,8 +1126,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Multiply ln(2) = 0.69315 by 1500 ohm and 8.0e-14 F, then convert seconds to ps (x 1e12).",
-        "solution": "t_pHL = 0.69315 * 1500 * 8.0e-14 = 8.3178e-11 s = 83.18 ps.",
+        "hint": "Multiply ln(2) = 0.69315 by 1500 ohm and 8.0×10⁻¹⁴ F, then convert seconds to ps (x 1×10¹²).",
+        "solution": "t_pHL = 0.69315 * 1500 * 8.0×10⁻¹⁴ = 8.3178×10⁻¹¹ s = 83.18 ps.",
         "lesson_ids": [
           "digital-electronics-5"
         ],
@@ -1156,7 +1156,7 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Compute 0.69315 * 1200 * 120e-15 * 1e12.",
+              "hint": "Compute 0.69315 * 1200 * 120e-15 * 1×10¹².",
               "solution": "t_pHL = 99.81 ps.",
               "lesson_ids": [
                 "digital-electronics-5"
@@ -1184,8 +1184,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Apply P_dyn = alpha * C_L * V_DD^2 * f and multiply watts by 1e6 for microwatts.",
-        "solution": "P_dyn = 0.20 * 8.0e-14 * 1.44 * 2.5e8 = 5.7600e-06 W = 5.76 uW.",
+        "hint": "Apply P_dyn = alpha * C_L * V_DD^2 * f and multiply watts by 1×10⁶ for microwatts.",
+        "solution": "P_dyn = 0.20 * 8.0×10⁻¹⁴ * 1.44 * 2.5×10⁸ = 5.7600×10⁻⁶ W = 5.76 uW.",
         "lesson_ids": [
           "digital-electronics-5"
         ],
@@ -1948,8 +1948,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Evaluate exp(t_r / tau) / (T_0 * f_c * f_d) with T_0 = 1.2e-10 s, f_c = 2.0e8 Hz, f_d = 5.0e6 Hz.",
-        "solution": "exp(2.95/0.18) = exp(16.3889) = 1.311e7; denominator = 1.2e5; MTBF = 109.25 s.",
+        "hint": "Evaluate exp(t_r / tau) / (T_0 * f_c * f_d) with T_0 = 1.2×10⁻¹⁰ s, f_c = 2.0×10⁸ Hz, f_d = 5.0×10⁶ Hz.",
+        "solution": "exp(2.95/0.18) = exp(16.3889) = 1.311×10⁷; denominator = 1.2×10⁵; MTBF = 109.25 s.",
         "lesson_ids": [
           "digital-electronics-8"
         ],
@@ -1978,8 +1978,8 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Evaluate exp(3.60/0.20) / (1.0e-10 * 2.5e8 * 4.0e6).",
-              "solution": "exp(18.0) / 1.0e5 = 656.60 s.",
+              "hint": "Evaluate exp(3.60/0.20) / (1.0×10⁻¹⁰ * 2.5×10⁸ * 4.0×10⁶).",
+              "solution": "exp(18.0) / 1.0×10⁵ = 656.60 s.",
               "lesson_ids": [
                 "digital-electronics-8"
               ],
@@ -2087,7 +2087,7 @@
       },
       "feedback": {
         "hint": "Removing 1.80 ns logic adds 1.80 ns to t_r, multiplying MTBF by exp(1.80 / 0.18) = exp(10).",
-        "solution": "t_r = 4.75 ns, MTBF multiplies by exp(10) = 22026.5x (to 2.406e+06 s), and S=R=1 forces Q=~Q=0.",
+        "solution": "t_r = 4.75 ns, MTBF multiplies by exp(10) = 22026.5x (to 2.406×10⁶ s), and S=R=1 forces Q=~Q=0.",
         "lesson_ids": [
           "digital-electronics-8"
         ],
@@ -3362,7 +3362,7 @@
     {
       "id": "digital-electronics-13:de06-mtbf-yr",
       "type": "numeric",
-      "prompt": "Using labs/digital-timing-cdc-traces.csv, recompute the two-flop CDC synchronizer MTBF in years for trace DE06 (t_r = 6.20 ns, tau = 0.20 ns, T_0 = 0.10 ns, f_c = 156.25 MHz, f_d = 10.0 MHz, 1 yr = 3.1536e7 s). Enter the bare number.",
+      "prompt": "Using labs/digital-timing-cdc-traces.csv, recompute the two-flop CDC synchronizer MTBF in years for trace DE06 (t_r = 6.20 ns, tau = 0.20 ns, T_0 = 0.10 ns, f_c = 156.25 MHz, f_d = 10.0 MHz, 1 yr = 3.1536×10⁷ s). Enter the bare number.",
       "points": 1,
       "objective_ids": [
         "digital-electronics-13-objective-3"
@@ -3376,8 +3376,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Compute exp(6.20/0.20) / (1e-10 * 156.25e6 * 10e6 * 3.1536e7).",
-        "solution": "exp(31.0) / 4.9275e12 = 5.8953 yr.",
+        "hint": "Compute exp(6.20/0.20) / (1×10⁻¹⁰ * 156.25e6 * 10e6 * 3.1536×10⁷).",
+        "solution": "exp(31.0) / 4.9275×10¹² = 5.8953 yr.",
         "lesson_ids": [
           "digital-electronics-13"
         ],
@@ -3592,8 +3592,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Evaluate exp(4.80 / 0.18) / (1.0e-10 * 2.0e8 * 2.0e7).",
-        "solution": "exp(26.6667) / 4.0e5 = 9.5307e+05 s (~11.0 days).",
+        "hint": "Evaluate exp(4.80 / 0.18) / (1.0×10⁻¹⁰ * 2.0×10⁸ * 2.0×10⁷).",
+        "solution": "exp(26.6667) / 4.0×10⁵ = 9.5307×10⁵ s (~11.0 days).",
         "lesson_ids": [
           "digital-electronics-14"
         ],
@@ -3622,8 +3622,8 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Evaluate exp(5.00 / 0.20) / (1.0e-10 * 1.9e8 * 1.5e7).",
-              "solution": "exp(25.0) / 2.85e5 = 2.5265e+05 s.",
+              "hint": "Evaluate exp(5.00 / 0.20) / (1.0×10⁻¹⁰ * 1.9×10⁸ * 1.5×10⁷).",
+              "solution": "exp(25.0) / 2.85×10⁵ = 2.5265×10⁵ s.",
               "lesson_ids": [
                 "digital-electronics-14"
               ],
@@ -3924,7 +3924,7 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Evaluate alpha * C_eff * V_DD^2 * f_op * 1e-3 + P_leak.",
+        "hint": "Evaluate alpha * C_eff * V_DD^2 * f_op * 1×10⁻³ + P_leak.",
         "solution": "P_dyn = 0.25*40*1.8^2*115e-3 = 3.726 mW; P_tot = 3.726 + 2.50 = 6.226 mW.",
         "lesson_ids": [
           "digital-electronics-project-guide"
@@ -3968,7 +3968,7 @@
         {
           "id": "r1_mtbf_1e5",
           "type": "numeric",
-          "prompt": "Two-flop CDC synchronizer MTBF for R_DIG_1 divided by 1e5 years.",
+          "prompt": "Two-flop CDC synchronizer MTBF for R_DIG_1 divided by 1×10⁵ years.",
           "unit": "",
           "points": 1
         },
@@ -4039,7 +4039,7 @@
       },
       "feedback": {
         "hint": "Evaluate all 5 equations from assignments/digital-interface-audit-project-guide.md for R_DIG_1 and R_DIG_2.",
-        "solution": "R_DIG_1 passes (NM_min=0.550 V, MTBF=7.737e+05 yr); R_DIG_2 fails all 5 (hold=0.000 ns, MTBF=7.69 yr).",
+        "solution": "R_DIG_1 passes (NM_min=0.550 V, MTBF=7.737×10⁵ yr); R_DIG_2 fails all 5 (hold=0.000 ns, MTBF=7.69 yr).",
         "lesson_ids": [
           "digital-electronics-project-guide"
         ],
@@ -4174,7 +4174,7 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Compute 0.30 * 50.0 * 1.20^2 * 80.0 * 1e-3 + 1.20.",
+        "hint": "Compute 0.30 * 50.0 * 1.20^2 * 80.0 * 1×10⁻³ + 1.20.",
         "solution": "P_dyn = 1.728 mW; P_tot = 1.728 + 1.20 = 2.928 mW.",
         "lesson_ids": [
           "digital-electronics-15"
@@ -4204,7 +4204,7 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Compute 0.25 * 40.0 * 1.50^2 * 120.0 * 1e-3 + 1.50.",
+              "hint": "Compute 0.25 * 40.0 * 1.50^2 * 120.0 * 1×10⁻³ + 1.50.",
               "solution": "P_dyn = 2.700 mW; P_tot = 4.200 mW.",
               "lesson_ids": [
                 "digital-electronics-15"
@@ -4262,7 +4262,7 @@
         {
           "id": "mtbf_1e8_yr",
           "type": "numeric",
-          "prompt": "Baseline two-flop MTBF (in units of 1e8 years) at f_op = 100 MHz.",
+          "prompt": "Baseline two-flop MTBF (in units of 1×10⁸ years) at f_op = 100 MHz.",
           "unit": "",
           "points": 1
         },
@@ -4312,8 +4312,8 @@
         ]
       },
       "feedback": {
-        "hint": "Savings = 100*(6.860 - 2.928)/6.860; evaluate exp(49)/(1e-10 * 1e8 * 1e7 * 3.1536e7) / 1e8.",
-        "solution": "Savings = 57.32%; baseline MTBF = 6.048e8 yr; t_r -> 0 collapses exp(t_r/tau) -> 1.",
+        "hint": "Savings = 100*(6.860 - 2.928)/6.860; evaluate exp(49)/(1×10⁻¹⁰ * 1×10⁸ * 1×10⁷ * 3.1536×10⁷) / 1×10⁸.",
+        "solution": "Savings = 57.32%; baseline MTBF = 6.048×10⁸ yr; t_r -> 0 collapses exp(t_r/tau) -> 1.",
         "lesson_ids": [
           "digital-electronics-15"
         ],
@@ -4368,12 +4368,12 @@
     {
       "id": "digital-electronics-15:dimensional-power-check",
       "type": "single_choice",
-      "prompt": "Which unit identity verifies the conversion factor 1e-3 in P_dyn [mW] = alpha * C_eff [pF] * V_DD^2 [V^2] * f_op [MHz] * 1e-3?",
+      "prompt": "Which unit identity verifies the conversion factor 1×10⁻³ in P_dyn [mW] = alpha * C_eff [pF] * V_DD^2 [V^2] * f_op [MHz] * 1×10⁻³?",
       "options": [
-        "(1e-12 F) * V^2 * (1e6 s^-1) = 1e-6 W = 1e-3 mW",
-        "(1e-12 F) * V^2 * (1e6 s^-1) = 1e-3 W = 1 mW",
-        "(1e-9 F) * V^2 * (1e6 s^-1) = 1e-6 W",
-        "(1e-12 F) * V^2 * (1e3 s^-1) = 1e-3 mW"
+        "(1×10⁻¹² F) * V^2 * (1×10⁶ s^-1) = 1×10⁻⁶ W = 1×10⁻³ mW",
+        "(1×10⁻¹² F) * V^2 * (1×10⁶ s^-1) = 1×10⁻³ W = 1 mW",
+        "(1×10⁻⁹ F) * V^2 * (1×10⁶ s^-1) = 1×10⁻⁶ W",
+        "(1×10⁻¹² F) * V^2 * (1×10³ s^-1) = 1×10⁻³ mW"
       ],
       "points": 1,
       "objective_ids": [
@@ -4383,8 +4383,8 @@
         "answer": 0
       },
       "feedback": {
-        "hint": "1 pF = 1e-12 F and 1 MHz = 1e6 Hz; 1e-12 * 1e6 = 1e-6 W = 0.001 mW.",
-        "solution": "1 pF * 1 V^2 * 1 MHz = 1e-6 W = 1e-3 mW.",
+        "hint": "1 pF = 1×10⁻¹² F and 1 MHz = 1×10⁶ Hz; 1×10⁻¹² * 1×10⁶ = 1×10⁻⁶ W = 0.001 mW.",
+        "solution": "1 pF * 1 V^2 * 1 MHz = 1×10⁻⁶ W = 1×10⁻³ mW.",
         "lesson_ids": [
           "digital-electronics-15"
         ],

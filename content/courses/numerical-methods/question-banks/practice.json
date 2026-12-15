@@ -6,7 +6,7 @@
     {
       "id": "numerical-methods-1:ulp-spacing-bin64",
       "type": "numeric",
-      "prompt": "Under IEEE-754 binary64 arithmetic (53-bit significand, machine epsilon 2^-52), compute the unit-in-the-last-place spacing ulp(100.0) scaled by 10^14 (i.e., ulp(100.0) * 1e14). Enter the numerical value only.",
+      "prompt": "Under IEEE-754 binary64 arithmetic (53-bit significand, machine epsilon 2^-52), compute the unit-in-the-last-place spacing ulp(100.0) scaled by 10^14 (i.e., ulp(100.0) * 1×10¹⁴). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "numerical-methods-1-objective-1"
@@ -20,8 +20,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Find E with 2^E <= 100 < 2^(E+1), then evaluate 2^(E - 52) * 1e14.",
-        "solution": "Since 64 = 2^6 <= 100 < 128 = 2^7, E = 6, so ulp(100.0) = 2^-46 = 1.421085e-14, giving 1.421085 when scaled by 1e14.",
+        "hint": "Find E with 2^E <= 100 < 2^(E+1), then evaluate 2^(E - 52) * 1×10¹⁴.",
+        "solution": "Since 64 = 2^6 <= 100 < 128 = 2^7, E = 6, so ulp(100.0) = 2^-46 = 1.421085×10⁻¹⁴, giving 1.421085 when scaled by 1×10¹⁴.",
         "lesson_ids": [
           "numerical-methods-1"
         ],
@@ -40,7 +40,7 @@
         "variants": [
           {
             "id": "ulp-02",
-            "prompt": "Under IEEE-754 binary64 arithmetic (machine epsilon 2^-52), compute the spacing ulp(1000.0) scaled by 10^13 (i.e., ulp(1000.0) * 1e13). Enter the numerical value only.",
+            "prompt": "Under IEEE-754 binary64 arithmetic (machine epsilon 2^-52), compute the spacing ulp(1000.0) scaled by 10^13 (i.e., ulp(1000.0) * 1×10¹³). Enter the numerical value only.",
             "solution_spec": {
               "answer": 1.1368683772161603,
               "unit": "",
@@ -50,8 +50,8 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Find E with 2^E <= 1000 < 2^(E+1), then compute 2^(E - 52) * 1e13.",
-              "solution": "Since 512 = 2^9 <= 1000 < 1024 = 2^10, E = 9, so ulp(1000.0) = 2^-43 = 1.136868e-13, giving 1.136868 when scaled by 1e13.",
+              "hint": "Find E with 2^E <= 1000 < 2^(E+1), then compute 2^(E - 52) * 1×10¹³.",
+              "solution": "Since 512 = 2^9 <= 1000 < 1024 = 2^10, E = 9, so ulp(1000.0) = 2^-43 = 1.136868×10⁻¹³, giving 1.136868 when scaled by 1×10¹³.",
               "lesson_ids": [
                 "numerical-methods-1"
               ],
@@ -122,7 +122,7 @@
     {
       "id": "numerical-methods-1:cancellation-vieta-table",
       "type": "data_interpretation",
-      "prompt": "Audit two subtractive cancellation remedies in IEEE-754 binary64: (a) f(x) = sqrt(x^2 + 1) - x at x = 1.00e4 via rationalization, and (b) the smaller-magnitude root x_2 of x^2 + 2000*x + 1 = 0 via Vieta's formula. Enter numeric responses as bare numbers.",
+      "prompt": "Audit two subtractive cancellation remedies in IEEE-754 binary64: (a) f(x) = sqrt(x^2 + 1) - x at x = 1.00×10⁴ via rationalization, and (b) the smaller-magnitude root x_2 of x^2 + 2000*x + 1 = 0 via Vieta's formula. Enter numeric responses as bare numbers.",
       "points": 4,
       "objective_ids": [
         "numerical-methods-1-objective-3"
@@ -131,31 +131,31 @@
         {
           "id": "rat_1e5",
           "type": "numeric",
-          "prompt": "Value of f(1.00e4) * 1e5 computed via 1e5 / (sqrt(x^2 + 1) + x).",
+          "prompt": "Value of f(1.00×10⁴) * 1×10⁵ computed via 1×10⁵ / (sqrt(x^2 + 1) + x).",
           "unit": "",
           "points": 1
         },
         {
           "id": "vieta_x2_1e4",
           "type": "numeric",
-          "prompt": "Smaller-magnitude root x_2 scaled by 1e4 (i.e., x_2 * 1e4).",
+          "prompt": "Smaller-magnitude root x_2 scaled by 1×10⁴ (i.e., x_2 * 1×10⁴).",
           "unit": "",
           "points": 1
         },
         {
           "id": "digits_lost",
           "type": "numeric",
-          "prompt": "Approximate decimal digits lost in naive sqrt(x^2+1) - x at x = 1.00e4 via log10(2*x^2).",
+          "prompt": "Approximate decimal digits lost in naive sqrt(x^2+1) - x at x = 1.00×10⁴ via log10(2*x^2).",
           "unit": "",
           "points": 1
         },
         {
           "id": "stability_diag",
           "type": "single_choice",
-          "prompt": "Why does the naive evaluation of f(1.00e4) lose roughly 8 decimal digits despite kappa ~ 1?",
+          "prompt": "Why does the naive evaluation of f(1.00×10⁴) lose roughly 8 decimal digits despite kappa ~ 1?",
           "options": [
             "The problem is well-conditioned, but subtracting two nearly equal rounded terms amplifies prior rounding errors.",
-            "The relative condition number of f(x) at x = 1.00e4 exceeds 10^8.",
+            "The relative condition number of f(x) at x = 1.00×10⁴ exceeds 10^8.",
             "IEEE-754 binary64 numbers overflow above x = 10^4."
           ],
           "points": 1
@@ -202,7 +202,7 @@
       },
       "feedback": {
         "hint": "Rationalize sqrt(x^2+1)-x = 1/(sqrt(x^2+1)+x), and use x_2 = c / (a * x_1) with x_1 = -1000 - sqrt(10^6 - 1).",
-        "solution": "f(1e4)*1e5 = 5.000000, x_2*1e4 = -5.000001, and log10(2e8) = 8.30 lost digits from subtractive cancellation even though kappa ~ 1.",
+        "solution": "f(1×10⁴)*1×10⁵ = 5.000000, x_2*1×10⁴ = -5.000001, and log10(2×10⁸) = 8.30 lost digits from subtractive cancellation even though kappa ~ 1.",
         "lesson_ids": [
           "numerical-methods-1"
         ],
@@ -323,7 +323,7 @@
     {
       "id": "numerical-methods-2:bisection-steps",
       "type": "numeric",
-      "prompt": "Bisection starts on bracket [1.0, 3.5] where f(1.0)*f(3.5) < 0. Compute the minimum integer number of bracket halvings n required to guarantee interval width (b_n - a_n) <= 1.0e-5. Enter the integer only.",
+      "prompt": "Bisection starts on bracket [1.0, 3.5] where f(1.0)*f(3.5) < 0. Compute the minimum integer number of bracket halvings n required to guarantee interval width (b_n - a_n) <= 1.0×10⁻⁵. Enter the integer only.",
       "points": 1,
       "objective_ids": [
         "numerical-methods-2-objective-1"
@@ -337,8 +337,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Solve (b_0 - a_0) / 2^n <= tol, giving n = ceil(log2(2.5 / 1e-5)).",
-        "solution": "n = ceil(log2(2.5 / 1e-5)) = ceil(17.9316) = 18.",
+        "hint": "Solve (b_0 - a_0) / 2^n <= tol, giving n = ceil(log2(2.5 / 1×10⁻⁵)).",
+        "solution": "n = ceil(log2(2.5 / 1×10⁻⁵)) = ceil(17.9316) = 18.",
         "lesson_ids": [
           "numerical-methods-2"
         ],
@@ -357,7 +357,7 @@
         "variants": [
           {
             "id": "bisect-02",
-            "prompt": "Bisection starts on bracket [2.0, 6.0] where f(2.0)*f(6.0) < 0. Compute the minimum integer number of bracket halvings n required to guarantee interval width (b_n - a_n) <= 5.0e-5. Enter the integer only.",
+            "prompt": "Bisection starts on bracket [2.0, 6.0] where f(2.0)*f(6.0) < 0. Compute the minimum integer number of bracket halvings n required to guarantee interval width (b_n - a_n) <= 5.0×10⁻⁵. Enter the integer only.",
             "solution_spec": {
               "answer": 17,
               "unit": "",
@@ -367,8 +367,8 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Compute ceil(log2((6.0 - 2.0) / 5.0e-5)).",
-              "solution": "n = ceil(log2(4.0 / 5e-5)) = ceil(16.2877) = 17.",
+              "hint": "Compute ceil(log2((6.0 - 2.0) / 5.0×10⁻⁵)).",
+              "solution": "n = ceil(log2(4.0 / 5×10⁻⁵)) = ceil(16.2877) = 17.",
               "lesson_ids": [
                 "numerical-methods-2"
               ],
@@ -439,7 +439,7 @@
     {
       "id": "numerical-methods-2:aitken-multiplicity-table",
       "type": "data_interpretation",
-      "prompt": "Evaluate x_{k+1} = (3 - x_k)^(1/3) from x_0 = 1.2000 (giving x_1 = 1.2164404, x_2 = 1.2127229) using Aitken Delta^2 extrapolation, and separately estimate the achievable root accuracy |dr| for a triple root (m = 3, f'''(r) = 12.0) with residual noise |delta| = 1.0e-15. Enter numeric responses as bare numbers.",
+      "prompt": "Evaluate x_{k+1} = (3 - x_k)^(1/3) from x_0 = 1.2000 (giving x_1 = 1.2164404, x_2 = 1.2127229) using Aitken Delta^2 extrapolation, and separately estimate the achievable root accuracy |dr| for a triple root (m = 3, f'''(r) = 12.0) with residual noise |delta| = 1.0×10⁻¹⁵. Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "numerical-methods-2-objective-3"
@@ -455,7 +455,7 @@
         {
           "id": "mult_err_1e5",
           "type": "numeric",
-          "prompt": "Triple-root error floor |dr| scaled by 1e5 (i.e., |dr| * 1e5).",
+          "prompt": "Triple-root error floor |dr| scaled by 1×10⁵ (i.e., |dr| * 1×10⁵).",
           "unit": "",
           "points": 1
         },
@@ -502,7 +502,7 @@
       },
       "feedback": {
         "hint": "Use x_hat_0 = x_0 - (x_1 - x_0)^2 / (x_2 - 2*x_1 + x_0) and |dr| = (m! * |delta| / |f^(m)(r)|)^(1/m).",
-        "solution": "Aitken yields x_hat_0 = 1.2134103, triple-root noise floor is 7.937e-06 (0.794e-5), and negative g'(r) with |g'(r)| < 1 produces alternating linear convergence.",
+        "solution": "Aitken yields x_hat_0 = 1.2134103, triple-root noise floor is 7.937×10⁻⁶ (0.794×10⁻⁵), and negative g'(r) with |g'(r)| < 1 produces alternating linear convergence.",
         "lesson_ids": [
           "numerical-methods-2"
         ],
@@ -590,12 +590,12 @@
     {
       "id": "numerical-methods-2:banach-aposteriori",
       "type": "single_choice",
-      "prompt": "If a contraction mapping has Lipschitz constant L = 0.80 on [a, b] and two consecutive iterates satisfy |x_k - x_{k-1}| = 1.0e-3, what is the tightest Banach a posteriori bound on |x_k - r|?",
+      "prompt": "If a contraction mapping has Lipschitz constant L = 0.80 on [a, b] and two consecutive iterates satisfy |x_k - x_{k-1}| = 1.0×10⁻³, what is the tightest Banach a posteriori bound on |x_k - r|?",
       "options": [
-        "4.0e-3",
-        "8.0e-4",
-        "1.0e-3",
-        "5.0e-3"
+        "4.0×10⁻³",
+        "8.0×10⁻⁴",
+        "1.0×10⁻³",
+        "5.0×10⁻³"
       ],
       "points": 1,
       "objective_ids": [
@@ -606,7 +606,7 @@
       },
       "feedback": {
         "hint": "Use |x_k - r| <= (L / (1 - L)) * |x_k - x_{k-1}|.",
-        "solution": "L / (1 - L) = 0.80 / 0.20 = 4.0, so |x_k - r| <= 4.0 * 1.0e-3 = 4.0e-3.",
+        "solution": "L / (1 - L) = 0.80 / 0.20 = 4.0, so |x_k - r| <= 4.0 * 1.0×10⁻³ = 4.0×10⁻³.",
         "lesson_ids": [
           "numerical-methods-2"
         ],
@@ -755,7 +755,7 @@
         {
           "id": "e2_pred_1e5",
           "type": "numeric",
-          "prompt": "Predicted error C_N * (x_1 - r)^2 scaled by 1e5 (i.e., |e_2,pred| * 1e5).",
+          "prompt": "Predicted error C_N * (x_1 - r)^2 scaled by 1×10⁵ (i.e., |e_2,pred| * 1×10⁵).",
           "unit": "",
           "points": 1
         },
@@ -802,7 +802,7 @@
       },
       "feedback": {
         "hint": "For f(x) = x^3 - 10, f'(r) = 3r^2 and f''(r) = 6r, so C_N = 1/r.",
-        "solution": "C_N = 1 / 10^(1/3) = 0.464159, predicted |e_2|*1e5 = 6.9448, and secant achieves higher Ostrowski efficiency 1.618 > 1.414 when f and f' cost equally.",
+        "solution": "C_N = 1 / 10^(1/3) = 0.464159, predicted |e_2|*1×10⁵ = 6.9448, and secant achieves higher Ostrowski efficiency 1.618 > 1.414 when f and f' cost equally.",
         "lesson_ids": [
           "numerical-methods-3"
         ],
@@ -923,7 +923,7 @@
     {
       "id": "numerical-methods-4:lu-flops-scale",
       "type": "numeric",
-      "prompt": "Using the leading operation count (2/3)*n^3 FLOPs for dense LU factorization of an n x n matrix, compute the LU factorization FLOPs for n = 600 scaled by 10^-8 (i.e., FLOPs / 1e8). Enter the numerical value only.",
+      "prompt": "Using the leading operation count (2/3)*n^3 FLOPs for dense LU factorization of an n x n matrix, compute the LU factorization FLOPs for n = 600 scaled by 10^-8 (i.e., FLOPs / 1×10⁸). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "numerical-methods-4-objective-1"
@@ -937,8 +937,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Evaluate (2/3) * 600^3 / 1e8.",
-        "solution": "(2/3) * 600^3 = 1.44e8 FLOPs, or 1.4400 when divided by 1e8.",
+        "hint": "Evaluate (2/3) * 600^3 / 1×10⁸.",
+        "solution": "(2/3) * 600^3 = 1.44×10⁸ FLOPs, or 1.4400 when divided by 1×10⁸.",
         "lesson_ids": [
           "numerical-methods-4"
         ],
@@ -957,7 +957,7 @@
         "variants": [
           {
             "id": "lu-02",
-            "prompt": "Using (2/3)*n^3 FLOPs for dense LU factorization, compute the LU factorization FLOPs for n = 900 scaled by 10^-8 (i.e., FLOPs / 1e8). Enter the numerical value only.",
+            "prompt": "Using (2/3)*n^3 FLOPs for dense LU factorization, compute the LU factorization FLOPs for n = 900 scaled by 10^-8 (i.e., FLOPs / 1×10⁸). Enter the numerical value only.",
             "solution_spec": {
               "answer": 4.86,
               "unit": "",
@@ -967,8 +967,8 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Evaluate (2/3) * 900^3 / 1e8.",
-              "solution": "(2/3) * 900^3 = 4.86e8 FLOPs, or 4.8600 when divided by 1e8.",
+              "hint": "Evaluate (2/3) * 900^3 / 1×10⁸.",
+              "solution": "(2/3) * 900^3 = 4.86×10⁸ FLOPs, or 4.8600 when divided by 1×10⁸.",
               "lesson_ids": [
                 "numerical-methods-4"
               ],
@@ -1039,7 +1039,7 @@
     {
       "id": "numerical-methods-4:growth-factor-table",
       "type": "data_interpretation",
-      "prompt": "Gaussian elimination is applied to A = [[1.0e-4, 2.0], [1.0, 1.0]] without pivoting and with partial pivoting. Compute the growth factor rho_n = max|U_ij| / max|A_ij| for both cases. Enter numeric responses as bare numbers.",
+      "prompt": "Gaussian elimination is applied to A = [[1.0×10⁻⁴, 2.0], [1.0, 1.0]] without pivoting and with partial pivoting. Compute the growth factor rho_n = max|U_ij| / max|A_ij| for both cases. Enter numeric responses as bare numbers.",
       "points": 4,
       "objective_ids": [
         "numerical-methods-4-objective-2"
@@ -1118,7 +1118,7 @@
         ]
       },
       "feedback": {
-        "hint": "Without pivoting, l_21 = 1e4 and U_22 = 1 - 2e4 = -19999 (max|A| = 2.0). With partial pivoting, swap rows so l_21 = 1e-4.",
+        "hint": "Without pivoting, l_21 = 1×10⁴ and U_22 = 1 - 2×10⁴ = -19999 (max|A| = 2.0). With partial pivoting, swap rows so l_21 = 1×10⁻⁴.",
         "solution": "Unpivoted growth is 9999.5, pivoted growth is 1.0, and pivoted U_22 = 1.999900.",
         "lesson_ids": [
           "numerical-methods-4"
@@ -1138,7 +1138,7 @@
       "type": "multiple_select",
       "prompt": "Select every accurate statement about LU factorization, Cholesky decomposition, and the tridiagonal Thomas algorithm.",
       "options": [
-        "Cholesky factorization A = L L^T of an SPD matrix requires roughly (1/3) n^3 FLOPs\u2014half the cost of general LU\u2014and needs no pivoting.",
+        "Cholesky factorization A = L L^T of an SPD matrix requires roughly (1/3) n^3 FLOPs—half the cost of general LU—and needs no pivoting.",
         "Solving for each additional right-hand side b_k after PA = LU is stored costs O(n^2) FLOPs via forward and backward substitution.",
         "The Thomas algorithm solves an n x n diagonally dominant tridiagonal system in O(n) FLOPs and O(n) memory without fill-in.",
         "Partial pivoting guarantees that the Wilkinson growth factor rho_n <= 2 for every matrix A in R^(n x n)."
@@ -1240,7 +1240,7 @@
     {
       "id": "numerical-methods-5:normal-eq-cond",
       "type": "numeric",
-      "prompt": "Consider the 3x2 tall matrix A = [[1, 1], [delta, 0], [0, delta]] with delta = 2.0e-4. Compute kappa_2(A) = sigma_1 / sigma_2 = sqrt(2 + delta^2) / delta. Enter the numerical value only.",
+      "prompt": "Consider the 3x2 tall matrix A = [[1, 1], [delta, 0], [0, delta]] with delta = 2.0×10⁻⁴. Compute kappa_2(A) = sigma_1 / sigma_2 = sqrt(2 + delta^2) / delta. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "numerical-methods-5-objective-1"
@@ -1255,7 +1255,7 @@
       },
       "feedback": {
         "hint": "Compute sigma_1 = sqrt(2 + delta^2) and sigma_2 = delta, then divide.",
-        "solution": "sigma_1 = sqrt(2 + 4e-8) ~ 1.414214, sigma_2 = 2e-4, so kappa_2(A) = 7071.07 (whereas kappa_2(A^T A) = 5.00e+07).",
+        "solution": "sigma_1 = sqrt(2 + 4×10⁻⁸) ~ 1.414214, sigma_2 = 2×10⁻⁴, so kappa_2(A) = 7071.07 (whereas kappa_2(A^T A) = 5.00×10⁷).",
         "lesson_ids": [
           "numerical-methods-5"
         ],
@@ -1274,7 +1274,7 @@
         "variants": [
           {
             "id": "qr-02",
-            "prompt": "Consider the 3x2 matrix A = [[1, 1], [delta, 0], [0, delta]] with delta = 5.0e-4. Compute kappa_2(A) = sqrt(2 + delta^2) / delta. Enter the numerical value only.",
+            "prompt": "Consider the 3x2 matrix A = [[1, 1], [delta, 0], [0, delta]] with delta = 5.0×10⁻⁴. Compute kappa_2(A) = sqrt(2 + delta^2) / delta. Enter the numerical value only.",
             "solution_spec": {
               "answer": 2828.4273015228796,
               "unit": "",
@@ -1284,7 +1284,7 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Evaluate sqrt(2 + (5e-4)^2) / 5e-4.",
+              "hint": "Evaluate sqrt(2 + (5×10⁻⁴)^2) / 5×10⁻⁴.",
               "solution": "kappa_2(A) = 2828.43.",
               "lesson_ids": [
                 "numerical-methods-5"
@@ -1356,7 +1356,7 @@
     {
       "id": "numerical-methods-5:householder-tsvd-table",
       "type": "data_interpretation",
-      "prompt": "Evaluate two orthogonal-factorization operations: (a) Householder vector v = x + sign(x_1)||x||_2 e_1 mapping x = [6, 8, 0]^T to [-10, 0, 0]^T, and (b) Truncated SVD (TSVD) with singular values (10.0, 2.0, 1.0e-4) and projections u_i^T b = (2.0, 1.0, 0.010), comparing full pseudoinverse ||x_LS||_2 against rank-2 TSVD ||x_TSVD||_2. Enter numeric responses as bare numbers.",
+      "prompt": "Evaluate two orthogonal-factorization operations: (a) Householder vector v = x + sign(x_1)||x||_2 e_1 mapping x = [6, 8, 0]^T to [-10, 0, 0]^T, and (b) Truncated SVD (TSVD) with singular values (10.0, 2.0, 1.0×10⁻⁴) and projections u_i^T b = (2.0, 1.0, 0.010), comparing full pseudoinverse ||x_LS||_2 against rank-2 TSVD ||x_TSVD||_2. Enter numeric responses as bare numbers.",
       "points": 4,
       "objective_ids": [
         "numerical-methods-5-objective-2"
@@ -1435,7 +1435,7 @@
         ]
       },
       "feedback": {
-        "hint": "v_1 = 6 + 10 = 16; ||x_TSVD||_2 = sqrt((2/10)^2 + (1/2)^2); ||x_LS||_2 adds (0.01/1e-4)^2 = 100^2.",
+        "hint": "v_1 = 6 + 10 = 16; ||x_TSVD||_2 = sqrt((2/10)^2 + (1/2)^2); ||x_LS||_2 adds (0.01/1×10⁻⁴)^2 = 100^2.",
         "solution": "v_1 = 16.0, ||x_TSVD||_2 = 0.53852, and full ||x_LS||_2 = 100.0014 due to 1/sigma_3 amplification.",
         "lesson_ids": [
           "numerical-methods-5"
@@ -1506,7 +1506,7 @@
         "answer": 0
       },
       "feedback": {
-        "hint": "Think about what happens to x_1 - ||x||_2 when x = [1, 1e-10]^T.",
+        "hint": "Think about what happens to x_1 - ||x||_2 when x = [1, 1×10⁻¹⁰]^T.",
         "solution": "If x is nearly parallel to e_1, subtracting ||x||_2 from x_1 suffers catastrophic cancellation; adding with matching sign preserves full precision.",
         "lesson_ids": [
           "numerical-methods-5"
@@ -1990,7 +1990,7 @@
     {
       "id": "numerical-methods-7:chebyshev-error-table",
       "type": "data_interpretation",
-      "prompt": "Evaluate Chebyshev interpolation bounds across three benchmarks: (a) the largest root x_0 = cos(pi / (2*(n+1))) for n+1 = 5 nodes on [-1, 1], (b) Cauchy remainder bound max|e^x - P_4(x)| on [-1, 1] using 5 Chebyshev nodes (|f^(5)| <= e), scaled by 1e3, and (c) rescaled nodal bound max |omega_4(x)| for 4 Chebyshev roots on [0, 6]. Enter numeric responses as bare numbers.",
+      "prompt": "Evaluate Chebyshev interpolation bounds across three benchmarks: (a) the largest root x_0 = cos(pi / (2*(n+1))) for n+1 = 5 nodes on [-1, 1], (b) Cauchy remainder bound max|e^x - P_4(x)| on [-1, 1] using 5 Chebyshev nodes (|f^(5)| <= e), scaled by 1×10³, and (c) rescaled nodal bound max |omega_4(x)| for 4 Chebyshev roots on [0, 6]. Enter numeric responses as bare numbers.",
       "points": 4,
       "objective_ids": [
         "numerical-methods-7-objective-2"
@@ -2006,7 +2006,7 @@
         {
           "id": "exp_bound_1e3",
           "type": "numeric",
-          "prompt": "Cauchy error bound for e^x on [-1, 1] with 5 Chebyshev nodes, scaled by 1e3.",
+          "prompt": "Cauchy error bound for e^x on [-1, 1] with 5 Chebyshev nodes, scaled by 1×10³.",
           "unit": "",
           "points": 1
         },
@@ -2069,8 +2069,8 @@
         ]
       },
       "feedback": {
-        "hint": "Use cos(pi/10), e / (5! * 2^4) * 1e3, and 2 * (6/4)^4.",
-        "solution": "x_0 = 0.951057, error bound*1e3 = 1.4158, rescaled bound = 10.125, and Runge oscillations stem from exponential Lebesgue constant and boundary nodal growth.",
+        "hint": "Use cos(pi/10), e / (5! * 2^4) * 1×10³, and 2 * (6/4)^4.",
+        "solution": "x_0 = 0.951057, error bound*1×10³ = 1.4158, rescaled bound = 10.125, and Runge oscillations stem from exponential Lebesgue constant and boundary nodal growth.",
         "lesson_ids": [
           "numerical-methods-7"
         ],
@@ -2263,8 +2263,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Evaluate (5/384) * (0.050^4) * 16.0 * 1e4.",
-        "solution": "(5/384) * 6.25e-6 * 16.0 * 1e4 = 0.013021.",
+        "hint": "Evaluate (5/384) * (0.050^4) * 16.0 * 1×10⁴.",
+        "solution": "(5/384) * 6.25×10⁻⁶ * 16.0 * 1×10⁴ = 0.013021.",
         "lesson_ids": [
           "numerical-methods-8"
         ],
@@ -2293,8 +2293,8 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Evaluate (5/384) * (0.100^4) * 16.0 * 1e4.",
-              "solution": "(5/384) * 1e-4 * 16.0 * 1e4 = 0.208333.",
+              "hint": "Evaluate (5/384) * (0.100^4) * 16.0 * 1×10⁴.",
+              "solution": "(5/384) * 1×10⁻⁴ * 16.0 * 1×10⁴ = 0.208333.",
               "lesson_ids": [
                 "numerical-methods-8"
               ],
@@ -2624,7 +2624,7 @@
     {
       "id": "numerical-methods-9:diff-quad-table",
       "type": "data_interpretation",
-      "prompt": "Analyze finite-difference step balancing and composite quadrature: (a) optimal central-difference step h_opt = (3 * eps_f / M_3)^(1/3) for eps_f = 1.0e-15 and M_3 = 24.0, (b) composite trapezoid T_4 on [0, 2] for f(x) = x^2 (N = 4, h = 0.5), and (c) exact error T_4 - int_0^2 x^2 dx. Enter numeric responses as bare numbers.",
+      "prompt": "Analyze finite-difference step balancing and composite quadrature: (a) optimal central-difference step h_opt = (3 * eps_f / M_3)^(1/3) for eps_f = 1.0×10⁻¹⁵ and M_3 = 24.0, (b) composite trapezoid T_4 on [0, 2] for f(x) = x^2 (N = 4, h = 0.5), and (c) exact error T_4 - int_0^2 x^2 dx. Enter numeric responses as bare numbers.",
       "points": 4,
       "objective_ids": [
         "numerical-methods-9-objective-2"
@@ -2633,7 +2633,7 @@
         {
           "id": "hopt_1e5",
           "type": "numeric",
-          "prompt": "Optimal central-difference step h_opt scaled by 1e5 (i.e., h_opt * 1e5).",
+          "prompt": "Optimal central-difference step h_opt scaled by 1×10⁵ (i.e., h_opt * 1×10⁵).",
           "unit": "",
           "points": 1
         },
@@ -2703,8 +2703,8 @@
         ]
       },
       "feedback": {
-        "hint": "h_opt = (3e-15 / 24)^(1/3) = 5e-6; T_4 = 0.5*(0 + 0.25 + 1 + 2.25 + 2) = 2.75.",
-        "solution": "h_opt = 5.000e-06 (0.500e-5), T_4 = 2.7500, error = 0.083333, and n-point Gauss-Legendre is exact to degree 2n - 1.",
+        "hint": "h_opt = (3×10⁻¹⁵ / 24)^(1/3) = 5×10⁻⁶; T_4 = 0.5*(0 + 0.25 + 1 + 2.25 + 2) = 2.75.",
+        "solution": "h_opt = 5.000×10⁻⁶ (0.500×10⁻⁵), T_4 = 2.7500, error = 0.083333, and n-point Gauss-Legendre is exact to degree 2n - 1.",
         "lesson_ids": [
           "numerical-methods-9"
         ],
@@ -2792,12 +2792,12 @@
     {
       "id": "numerical-methods-9:finite-diff-noise",
       "type": "single_choice",
-      "prompt": "When estimating f'(x) from noisy measurements f_tilde = f + eta with noise amplitude sigma_eta = 1e-3, why does shrinking step h below ~1e-4 worsen the derivative estimate?",
+      "prompt": "When estimating f'(x) from noisy measurements f_tilde = f + eta with noise amplitude sigma_eta = 1×10⁻³, why does shrinking step h below ~1×10⁻⁴ worsen the derivative estimate?",
       "options": [
         "Noise amplification scales as O(sigma_eta / h), dominating over O(h^2) truncation error as h decreases.",
-        "Taylor's theorem breaks down for step sizes smaller than 1e-4.",
+        "Taylor's theorem breaks down for step sizes smaller than 1×10⁻⁴.",
         "Smaller h makes the central difference stencil asymmetric.",
-        "Floating-point addition becomes non-commutative below 1e-4."
+        "Floating-point addition becomes non-commutative below 1×10⁻⁴."
       ],
       "points": 1,
       "objective_ids": [
@@ -2883,7 +2883,7 @@
     {
       "id": "numerical-methods-10:adaptive-step-update",
       "type": "numeric",
-      "prompt": "An embedded RK5(4) step controller (lower-order exponent q = 4, scaling power 1/(q+1) = 1/5) tries step h = 0.10, measures local error err = 3.2e-5 against tol = 1.0e-6, and applies safety factor s = 0.90. Compute the adjusted step h_new. Enter the numerical value only.",
+      "prompt": "An embedded RK5(4) step controller (lower-order exponent q = 4, scaling power 1/(q+1) = 1/5) tries step h = 0.10, measures local error err = 3.2×10⁻⁵ against tol = 1.0×10⁻⁶, and applies safety factor s = 0.90. Compute the adjusted step h_new. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "numerical-methods-10-objective-2"
@@ -2917,7 +2917,7 @@
         "variants": [
           {
             "id": "adapt-02",
-            "prompt": "An embedded RK4(3) step controller (q = 3, power 1/(q+1) = 1/4) tries h = 0.16, measures err = 1.6e-4 against tol = 1.0e-5, and uses safety factor s = 0.85. Compute h_new. Enter the numerical value only.",
+            "prompt": "An embedded RK4(3) step controller (q = 3, power 1/(q+1) = 1/4) tries h = 0.16, measures err = 1.6×10⁻⁴ against tol = 1.0×10⁻⁵, and uses safety factor s = 0.85. Compute h_new. Enter the numerical value only.",
             "solution_spec": {
               "answer": 0.068,
               "unit": "",
@@ -3338,7 +3338,7 @@
       },
       "feedback": {
         "hint": "Eigenvalues are -800 and -0.4 (triangular matrix); Forward Euler requires |1 + h*(-800)| <= 1; solve 0.25*y1^2 + y1 - 1 = 0.",
-        "solution": "S = 2000, Forward Euler h_max = 2.50e-3, Backward Euler y_1 = 0.828427, and L-stability damps stiff modes to zero.",
+        "solution": "S = 2000, Forward Euler h_max = 2.50×10⁻³, Backward Euler y_1 = 0.828427, and L-stability damps stiff modes to zero.",
         "lesson_ids": [
           "numerical-methods-11"
         ],
@@ -3776,7 +3776,7 @@
     {
       "id": "numerical-methods-13:nm02-emp-order",
       "type": "numeric",
-      "prompt": "Using labs/solver-convergence-traces.csv for trace NM02 (error_coarse = 1.00e-3, error_fine = 2.50e-4 under step halving h -> h/2), recompute the empirical convergence order p_emp = ln(e_h / e_{h/2}) / ln(2). Enter the numerical value only.",
+      "prompt": "Using labs/solver-convergence-traces.csv for trace NM02 (error_coarse = 1.00×10⁻³, error_fine = 2.50×10⁻⁴ under step halving h -> h/2), recompute the empirical convergence order p_emp = ln(e_h / e_{h/2}) / ln(2). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "numerical-methods-13-objective-1"
@@ -3790,7 +3790,7 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Compute ln(1.00e-3 / 2.50e-4) / ln(2) = ln(4) / ln(2).",
+        "hint": "Compute ln(1.00×10⁻³ / 2.50×10⁻⁴) / ln(2) = ln(4) / ln(2).",
         "solution": "p_emp = ln(4) / ln(2) = 2.0000, matching theoretical_order = 2.0.",
         "lesson_ids": [
           "numerical-methods-13"
@@ -3810,7 +3810,7 @@
         "variants": [
           {
             "id": "nm06-order",
-            "prompt": "Using labs/solver-convergence-traces.csv for trace NM06 (error_coarse = 6.25e-7, error_fine = 3.90625e-8 under step halving), recompute the empirical convergence order p_emp. Enter the numerical value only.",
+            "prompt": "Using labs/solver-convergence-traces.csv for trace NM06 (error_coarse = 6.25×10⁻⁷, error_fine = 3.90625×10⁻⁸ under step halving), recompute the empirical convergence order p_emp. Enter the numerical value only.",
             "solution_spec": {
               "answer": 4.0,
               "unit": "",
@@ -3820,7 +3820,7 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Compute ln(6.25e-7 / 3.90625e-8) / ln(2) = ln(16) / ln(2).",
+              "hint": "Compute ln(6.25×10⁻⁷ / 3.90625×10⁻⁸) / ln(2) = ln(16) / ln(2).",
               "solution": "p_emp = ln(16) / ln(2) = 4.0000, matching theoretical_order = 4.0.",
               "lesson_ids": [
                 "numerical-methods-13"
@@ -3849,7 +3849,7 @@
       },
       "feedback": {
         "hint": "With sqrt(400) = 20, compute 2 * (19/21)^40 * 100.",
-        "solution": "rho_CG = 3.650919e-02, or 3.6509 when scaled by 100.",
+        "solution": "rho_CG = 3.650919×10⁻², or 3.6509 when scaled by 100.",
         "lesson_ids": [
           "numerical-methods-13"
         ],
@@ -3879,7 +3879,7 @@
             },
             "feedback": {
               "hint": "With sqrt(256) = 16, compute 2 * (15/17)^32 * 100.",
-              "solution": "rho_CG = 3.644054e-02, or 3.6441 when scaled by 100.",
+              "solution": "rho_CG = 3.644054×10⁻², or 3.6441 when scaled by 100.",
               "lesson_ids": [
                 "numerical-methods-13"
               ],
@@ -3971,7 +3971,7 @@
         ]
       },
       "feedback": {
-        "hint": "Compute ln(1.60e-4 / 4.44e-5)/ln(2) for NM04, and 1/(1 + |z|) for NM04 and NM06.",
+        "hint": "Compute ln(1.60×10⁻⁴ / 4.44×10⁻⁵)/ln(2) for NM04, and 1/(1 + |z|) for NM04 and NM06.",
         "solution": "NM04 p_emp = 1.8494 << 4.0, NM04 |R_BE| = 0.0400, NM06 |R_BE| = 0.0100.",
         "lesson_ids": [
           "numerical-methods-13"
@@ -4428,8 +4428,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Compute dx = 2.0 / 100 = 0.020 m, then Fo = 5.0e-4 * 0.30 / (0.020^2).",
-        "solution": "dx = 0.020 m, so Fo = 1.5e-4 / 4.0e-4 = 0.3750 <= 0.500.",
+        "hint": "Compute dx = 2.0 / 100 = 0.020 m, then Fo = 5.0×10⁻⁴ * 0.30 / (0.020^2).",
+        "solution": "dx = 0.020 m, so Fo = 1.5×10⁻⁴ / 4.0×10⁻⁴ = 0.3750 <= 0.500.",
         "lesson_ids": [
           "numerical-methods-project-guide"
         ],
@@ -4458,8 +4458,8 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Compute dx = 2.0 / 50 = 0.040 m, then Fo = 5.0e-4 * 2.00 / (0.040^2).",
-              "solution": "dx = 0.040 m, so Fo = 1.0e-3 / 1.6e-3 = 0.6250 > 0.500.",
+              "hint": "Compute dx = 2.0 / 50 = 0.040 m, then Fo = 5.0×10⁻⁴ * 2.00 / (0.040^2).",
+              "solution": "dx = 0.040 m, so Fo = 1.0×10⁻³ / 1.6×10⁻³ = 0.6250 > 0.500.",
               "lesson_ids": [
                 "numerical-methods-project-guide"
               ],
@@ -4472,7 +4472,7 @@
     {
       "id": "numerical-methods-project-guide:rehearsal-r1-rho-cg",
       "type": "numeric",
-      "prompt": "Using assignments/pde-solver-rehearsal.csv for R_SOLVER_1 (cg_kappa = 100.0, cg_iters = 55), compute the CG energy-norm contraction bound rho_CG scaled by 10^5 (i.e., rho_CG * 1e5). Enter the numerical value only.",
+      "prompt": "Using assignments/pde-solver-rehearsal.csv for R_SOLVER_1 (cg_kappa = 100.0, cg_iters = 55), compute the CG energy-norm contraction bound rho_CG scaled by 10^5 (i.e., rho_CG * 1×10⁵). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "numerical-methods-project-guide-objective-2"
@@ -4486,8 +4486,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "With sqrt(100) = 10, evaluate 2 * (9/11)^55 * 1e5.",
-        "solution": "rho_CG = 3.219366e-05, or 3.2194 when scaled by 1e5.",
+        "hint": "With sqrt(100) = 10, evaluate 2 * (9/11)^55 * 1×10⁵.",
+        "solution": "rho_CG = 3.219366×10⁻⁵, or 3.2194 when scaled by 1×10⁵.",
         "lesson_ids": [
           "numerical-methods-project-guide"
         ],
@@ -4517,7 +4517,7 @@
             },
             "feedback": {
               "hint": "With sqrt(400) = 20, evaluate 2 * (19/21)^40 * 100.",
-              "solution": "rho_CG = 3.650919e-02, or 3.6509 when scaled by 100.",
+              "solution": "rho_CG = 3.650919×10⁻², or 3.6509 when scaled by 100.",
               "lesson_ids": [
                 "numerical-methods-project-guide"
               ],
@@ -4530,7 +4530,7 @@
     {
       "id": "numerical-methods-project-guide:rehearsal-full-reconcile",
       "type": "data_interpretation",
-      "prompt": "Reconcile all screening metrics for R_SOLVER_1 and R_SOLVER_2 in assignments/pde-solver-rehearsal.csv against thresholds Pe_h <= 2.00, Fo <= 0.500, rho_CG <= 1.00e-4, E_disc <= 2.50e-3, and W_tot <= 5.00e9. Enter numeric responses as bare numbers.",
+      "prompt": "Reconcile all screening metrics for R_SOLVER_1 and R_SOLVER_2 in assignments/pde-solver-rehearsal.csv against thresholds Pe_h <= 2.00, Fo <= 0.500, rho_CG <= 1.00×10⁻⁴, E_disc <= 2.50×10⁻³, and W_tot <= 5.00×10⁹. Enter numeric responses as bare numbers.",
       "points": 5,
       "objective_ids": [
         "numerical-methods-project-guide-objective-2"
@@ -4553,14 +4553,14 @@
         {
           "id": "r1_edisc_1e3",
           "type": "numeric",
-          "prompt": "Spatial discretization error proxy E_disc * 1e3 for R_SOLVER_1.",
+          "prompt": "Spatial discretization error proxy E_disc * 1×10³ for R_SOLVER_1.",
           "unit": "",
           "points": 1
         },
         {
           "id": "r2_wtot_1e9",
           "type": "numeric",
-          "prompt": "Total computational work W_tot scaled by 1e-9 (in billions of FLOPs) for R_SOLVER_2.",
+          "prompt": "Total computational work W_tot scaled by 1×10⁻⁹ (in billions of FLOPs) for R_SOLVER_2.",
           "unit": "",
           "points": 1
         },
@@ -4627,7 +4627,7 @@
       },
       "feedback": {
         "hint": "Compute dx = L/N first, then Pe_h = u*dx/alpha, E_disc = C_err*dx^2, and W_tot = N_t * W_step.",
-        "solution": "R_SOLVER_1: Pe_h=1.60, E_disc*1e3=1.60; R_SOLVER_2: Pe_h=3.20, W_tot=6.00e9.",
+        "solution": "R_SOLVER_1: Pe_h=1.60, E_disc*1×10³=1.60; R_SOLVER_2: Pe_h=3.20, W_tot=6.00×10⁹.",
         "lesson_ids": [
           "numerical-methods-project-guide"
         ],
@@ -4682,12 +4682,12 @@
     {
       "id": "numerical-methods-project-guide:rehearsal-r2-edisc",
       "type": "single_choice",
-      "prompt": "For R_SOLVER_2 (L = 2.0 m, N = 50, C_err = 2.5), what is E_disc = C_err * dx^2 and how does it compare to the 2.50e-3 screening bound?",
+      "prompt": "For R_SOLVER_2 (L = 2.0 m, N = 50, C_err = 2.5), what is E_disc = C_err * dx^2 and how does it compare to the 2.50×10⁻³ screening bound?",
       "options": [
-        "4.00e-3, exceeding the 2.50e-3 bound by 60%.",
-        "1.60e-3, passing below the 2.50e-3 bound.",
-        "2.50e-3, matching the threshold identically.",
-        "1.00e-2, exceeding the bound by 4x."
+        "4.00×10⁻³, exceeding the 2.50×10⁻³ bound by 60%.",
+        "1.60×10⁻³, passing below the 2.50×10⁻³ bound.",
+        "2.50×10⁻³, matching the threshold identically.",
+        "1.00×10⁻², exceeding the bound by 4x."
       ],
       "points": 1,
       "objective_ids": [
@@ -4698,7 +4698,7 @@
       },
       "feedback": {
         "hint": "Compute dx = 2.0 / 50 = 0.040 m, then 2.5 * (0.040^2).",
-        "solution": "dx = 0.040 m gives E_disc = 2.5 * 0.0016 = 4.00e-3 > 2.50e-3.",
+        "solution": "dx = 0.040 m gives E_disc = 2.5 * 0.0016 = 4.00×10⁻³ > 2.50×10⁻³.",
         "lesson_ids": [
           "numerical-methods-project-guide"
         ],
@@ -4806,7 +4806,7 @@
     {
       "id": "numerical-methods-15:ftcs-dt-max",
       "type": "numeric",
-      "prompt": "An explicit FTCS heat-equation solver uses thermal diffusivity alpha = 4.0e-4 m^2/s and spatial step dx = 0.020 m. Compute the maximum stable time step dt_max in seconds satisfying Fo = alpha*dt/dx^2 <= 0.50. Enter the value and unit.",
+      "prompt": "An explicit FTCS heat-equation solver uses thermal diffusivity alpha = 4.0×10⁻⁴ m^2/s and spatial step dx = 0.020 m. Compute the maximum stable time step dt_max in seconds satisfying Fo = alpha*dt/dx^2 <= 0.50. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "numerical-methods-15-objective-2"
@@ -4823,7 +4823,7 @@
       },
       "feedback": {
         "hint": "Solve dt_max = 0.50 * dx^2 / alpha.",
-        "solution": "dt_max = 0.50 * (0.020^2) / 4.0e-4 = 0.5000 s.",
+        "solution": "dt_max = 0.50 * (0.020^2) / 4.0×10⁻⁴ = 0.5000 s.",
         "lesson_ids": [
           "numerical-methods-15"
         ],
@@ -4842,7 +4842,7 @@
         "variants": [
           {
             "id": "ftcs-02",
-            "prompt": "An explicit FTCS heat-equation solver uses diffusivity alpha = 2.5e-4 m^2/s and spatial step dx = 0.010 m. Compute the maximum stable time step dt_max in seconds satisfying Fo <= 0.50. Enter the value and unit.",
+            "prompt": "An explicit FTCS heat-equation solver uses diffusivity alpha = 2.5×10⁻⁴ m^2/s and spatial step dx = 0.010 m. Compute the maximum stable time step dt_max in seconds satisfying Fo <= 0.50. Enter the value and unit.",
             "solution_spec": {
               "answer": 0.2,
               "unit": "s",
@@ -4854,8 +4854,8 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate 0.50 * (0.010^2) / 2.5e-4.",
-              "solution": "dt_max = 0.50 * 1.0e-4 / 2.5e-4 = 0.2000 s.",
+              "hint": "Evaluate 0.50 * (0.010^2) / 2.5×10⁻⁴.",
+              "solution": "dt_max = 0.50 * 1.0×10⁻⁴ / 2.5×10⁻⁴ = 0.2000 s.",
               "lesson_ids": [
                 "numerical-methods-15"
               ],
@@ -4868,7 +4868,7 @@
     {
       "id": "numerical-methods-15:pde-stability-table",
       "type": "data_interpretation",
-      "prompt": "Evaluate stability metrics on a 1D advection-diffusion grid (c = 0.90 m/s, alpha = 6.0e-3 m^2/s, dx = 0.012 m, dt = 0.010 s) and a separate FTCS diffusion run with r = 0.40 at Nyquist mode theta = pi. Enter numeric responses as bare numbers.",
+      "prompt": "Evaluate stability metrics on a 1D advection-diffusion grid (c = 0.90 m/s, alpha = 6.0×10⁻³ m^2/s, dx = 0.012 m, dt = 0.010 s) and a separate FTCS diffusion run with r = 0.40 at Nyquist mode theta = pi. Enter numeric responses as bare numbers.",
       "points": 4,
       "objective_ids": [
         "numerical-methods-15-objective-3"
@@ -5069,7 +5069,7 @@
     {
       "id": "numerical-methods-16:degen-m1-fine",
       "type": "numeric",
-      "prompt": "Two error models match at coarse step h_0 = 0.050 (E = 5.00e-3): M1 predicts E_1(h) = 2.0 * h^2 and M2 predicts E_2(h) = 800.0 * h^4. Compute M1's error E_1(0.025) scaled by 10^3 (i.e., E_1 * 1e3) at halved step h_1 = 0.025. Enter the numerical value only.",
+      "prompt": "Two error models match at coarse step h_0 = 0.050 (E = 5.00×10⁻³): M1 predicts E_1(h) = 2.0 * h^2 and M2 predicts E_2(h) = 800.0 * h^4. Compute M1's error E_1(0.025) scaled by 10^3 (i.e., E_1 * 1×10³) at halved step h_1 = 0.025. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "numerical-methods-16-objective-1"
@@ -5083,8 +5083,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Evaluate 2.0 * (0.025^2) * 1e3.",
-        "solution": "E_1(0.025) = 2.0 * 6.25e-4 = 1.250e-3 (or 1.250 when scaled by 1e3).",
+        "hint": "Evaluate 2.0 * (0.025^2) * 1×10³.",
+        "solution": "E_1(0.025) = 2.0 * 6.25×10⁻⁴ = 1.250×10⁻³ (or 1.250 when scaled by 1×10³).",
         "lesson_ids": [
           "numerical-methods-16"
         ],
@@ -5103,7 +5103,7 @@
         "variants": [
           {
             "id": "m1-02",
-            "prompt": "Two error models match at h_0 = 0.040 (E = 1.60e-3): M1 predicts E_1(h) = 1.0 * h^2 and M2 predicts E_2(h) = 625.0 * h^4. Compute E_1(0.020) scaled by 10^3 at h_1 = 0.020. Enter the numerical value only.",
+            "prompt": "Two error models match at h_0 = 0.040 (E = 1.60×10⁻³): M1 predicts E_1(h) = 1.0 * h^2 and M2 predicts E_2(h) = 625.0 * h^4. Compute E_1(0.020) scaled by 10^3 at h_1 = 0.020. Enter the numerical value only.",
             "solution_spec": {
               "answer": 0.4,
               "unit": "",
@@ -5113,8 +5113,8 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Evaluate 1.0 * (0.020^2) * 1e3.",
-              "solution": "E_1(0.020) = 4.000e-4 (or 0.400 when scaled by 1e3).",
+              "hint": "Evaluate 1.0 * (0.020^2) * 1×10³.",
+              "solution": "E_1(0.020) = 4.000×10⁻⁴ (or 0.400 when scaled by 1×10³).",
               "lesson_ids": [
                 "numerical-methods-16"
               ],
@@ -5141,8 +5141,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Compute (2.0 * 0.025^2) / (800.0 * 0.025^4) = 1.25e-3 / 3.125e-4.",
-        "solution": "E_1 / E_2 = 1.250e-3 / 3.125e-4 = 4.0000, cleanly breaking the h_0 = 0.050 degeneracy.",
+        "hint": "Compute (2.0 * 0.025^2) / (800.0 * 0.025^4) = 1.25×10⁻³ / 3.125×10⁻⁴.",
+        "solution": "E_1 / E_2 = 1.250×10⁻³ / 3.125×10⁻⁴ = 4.0000, cleanly breaking the h_0 = 0.050 degeneracy.",
         "lesson_ids": [
           "numerical-methods-16"
         ],
@@ -5171,7 +5171,7 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Compute 4.0e-4 / 1.0e-4.",
+              "hint": "Compute 4.0×10⁻⁴ / 1.0×10⁻⁴.",
               "solution": "E_1 / E_2 = 4.0000.",
               "lesson_ids": [
                 "numerical-methods-16"
@@ -5185,7 +5185,7 @@
     {
       "id": "numerical-methods-16:error-budget-table",
       "type": "data_interpretation",
-      "prompt": "Audit the error-budget floor for a sparse linear solver with condition number kappa_2(A) = 1.80e7 in binary64 (u_64 = 2^-53) and binary32 (u_32 = 2^-24), alongside model M2 (E_2 = 800.0 * h^4) at h_1 = 0.025. Enter numeric responses as bare numbers.",
+      "prompt": "Audit the error-budget floor for a sparse linear solver with condition number kappa_2(A) = 1.80×10⁷ in binary64 (u_64 = 2^-53) and binary32 (u_32 = 2^-24), alongside model M2 (E_2 = 800.0 * h^4) at h_1 = 0.025. Enter numeric responses as bare numbers.",
       "points": 4,
       "objective_ids": [
         "numerical-methods-16-objective-2"
@@ -5194,14 +5194,14 @@
         {
           "id": "e2_fine_1e4",
           "type": "numeric",
-          "prompt": "M2 error E_2(0.025) scaled by 1e4 (i.e., E_2 * 1e4).",
+          "prompt": "M2 error E_2(0.025) scaled by 1×10⁴ (i.e., E_2 * 1×10⁴).",
           "unit": "",
           "points": 1
         },
         {
           "id": "rf64_1e9",
           "type": "numeric",
-          "prompt": "Binary64 rounding floor kappa * u_64 scaled by 1e9 (i.e., kappa * u_64 * 1e9).",
+          "prompt": "Binary64 rounding floor kappa * u_64 scaled by 1×10⁹ (i.e., kappa * u_64 * 1×10⁹).",
           "unit": "",
           "points": 1
         },
@@ -5215,7 +5215,7 @@
         {
           "id": "mms_probe",
           "type": "single_choice",
-          "prompt": "When an empirical spatial refinement curve plateaus at ~1e-5 instead of dropping as h^2, which orthogonal check isolates solver-tolerance truncation from a discretization bug?",
+          "prompt": "When an empirical spatial refinement curve plateaus at ~1×10⁻⁵ instead of dropping as h^2, which orthogonal check isolates solver-tolerance truncation from a discretization bug?",
           "options": [
             "Tighten iterative solver tolerance eps_alg by 100x at fixed h and check whether total error drops.",
             "Coarsen the spatial grid to 4 points.",
@@ -5264,8 +5264,8 @@
         ]
       },
       "feedback": {
-        "hint": "E_2(0.025) = 800*(0.025^4) = 3.125e-4; u_64 = 2^-53 ~ 1.1102e-16; u_32 = 2^-24 ~ 5.9605e-8.",
-        "solution": "E_2*1e4 = 3.1250, binary64 floor*1e9 = 1.9984, binary32 floor = 1.0729 (> 1, losing all digits!).",
+        "hint": "E_2(0.025) = 800*(0.025^4) = 3.125×10⁻⁴; u_64 = 2^-53 ~ 1.1102×10⁻¹⁶; u_32 = 2^-24 ~ 5.9605×10⁻⁸.",
+        "solution": "E_2*1×10⁴ = 3.1250, binary64 floor*1×10⁹ = 1.9984, binary32 floor = 1.0729 (> 1, losing all digits!).",
         "lesson_ids": [
           "numerical-methods-16"
         ],
@@ -5285,7 +5285,7 @@
       "prompt": "Select every accurate statement about Method of Manufactured Solutions (MMS) verification and solver error budgets.",
       "options": [
         "MMS chooses an analytic test field u_m, derives exact forcing f_m = L(u_m), and measures discrete convergence rates without needing physical closed-form solutions.",
-        "Observing a tiny backward linear residual ||Ax - b|| <= 1e-9 does not bound forward error ||x - x*|| below 1e-9 when kappa(A) >> 1.",
+        "Observing a tiny backward linear residual ||Ax - b|| <= 1×10⁻⁹ does not bound forward error ||x - x*|| below 1×10⁻⁹ when kappa(A) >> 1.",
         "Isolating spatial order requires holding temporal error and iterative solver residuals orders of magnitude below spatial truncation error.",
         "Matching a manufactured solution proves the physical PDE model is clinically valid and regulatory-certified."
       ],

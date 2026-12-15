@@ -8,7 +8,7 @@ Given $n + 1$ distinct nodes $x_0, x_1, \dots, x_n$ and values $y_i = f(x_i)$, t
 
 Constructing $P_n$ via the **Lagrange basis** uses cardinal polynomials $\ell_j(x) = \prod_{k \neq j} \frac{x - x_k}{x_j - x_k}$ (where $\ell_j(x_i) = \delta_{ij}$), giving $P_n(x) = \sum_{j=0}^n y_j \ell_j(x)$—or in $O(n)$ barycentric form for fast stable evaluation. Equivalently, **Newton's divided-difference representation** builds $P_n(x)$ incrementally:
 
-$$P_n(x) = f[x_0] + f[x_0, x_1](x - x_0) + \dots + f[x_0, \dots, x_n]\prod_{j=0}^{n-1}(x - x_j),$$
+$$P_n(x) = f[x_0] + f[x_0, x_1]\,(x - x_0) + \dots + f[x_0, \dots, x_n]\prod_{j=0}^{n-1}(x - x_j),$$
 
 where $f[x_i, \dots, x_{i+k}] = \frac{f[x_{i+1}, \dots, x_{i+k}] - f[x_i, \dots, x_{i+k-1}]}{x_{i+k} - x_i}$. Adding a new node $(x_{n+1}, y_{n+1})$ updates only one diagonal of the divided-difference table without recomputing prior terms.
 

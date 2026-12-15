@@ -8,7 +8,7 @@ Metabolic biotransformation converts lipophilic xenobiotics into polar, water-so
 
 ## 2. In Vitro Microsomal Intrinsic Clearance ($CL_{\text{int,u}}$) and Well-Stirred Extraction
 
-In substrate-depletion microsomal incubations ($[C]_0 \ll K_m$), parent concentration decays exponentially as $[C](t) = [C]_0 e^{-k_{\text{dep}} t}$ with half-life $t_{1/2} = \ln 2 / k_{\text{dep}}$. Normalizing for microsomal protein concentration $C_{\text{prot}}$ ($\text{mg/mL}$) and correcting for nonspecific lipid binding ($f_{u,\text{inc}}$) defines **unbound intrinsic clearance**:
+In substrate-depletion microsomal incubations ($[C]_0 \ll K_m$), parent concentration decays exponentially as $[C]\!(t) = [C]_0 e^{-k_{\text{dep}} t}$ with half-life $t_{1/2} = \ln 2 / k_{\text{dep}}$. Normalizing for microsomal protein concentration $C_{\text{prot}}$ ($\text{mg/mL}$) and correcting for nonspecific lipid binding ($f_{u,\text{inc}}$) defines **unbound intrinsic clearance**:
 
 $$CL_{\text{int}} = \frac{1000\,\ln 2}{t_{1/2}\,C_{\text{prot}}}, \qquad CL_{\text{int,u}} = \frac{CL_{\text{int}}}{f_{u,\text{inc}}} = \frac{1000\,\ln 2}{t_{1/2}\,C_{\text{prot}}\,f_{u,\text{inc}}} \quad \left[\mu\text{L}\cdot\text{min}^{-1}\cdot\text{mg}^{-1}\right].$$
 

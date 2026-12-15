@@ -23,8 +23,8 @@
         }
       },
       "feedback": {
-        "hint": "Integrate X_v(t) via trapezoids across each 48 h step, then multiply 1e-3 * q_p * IVCD.",
-        "solution": "IVCD = 2472.0 x 10^6 cells*h/mL; P = 1e-3 * 1.25 * 2472.0 = 3.0900 g/L.",
+        "hint": "Integrate X_v(t) via trapezoids across each 48 h step, then multiply 1×10⁻³ * q_p * IVCD.",
+        "solution": "IVCD = 2472.0 x 10^6 cells*h/mL; P = 1×10⁻³ * 1.25 * 2472.0 = 3.0900 g/L.",
         "lesson_ids": [
           "biotherapeutic-manufacturing-1"
         ],
@@ -56,7 +56,7 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate trapezoidal IVCD over the four 48 h intervals and multiply by 1e-3 * 1.30.",
+              "hint": "Evaluate trapezoidal IVCD over the four 48 h intervals and multiply by 1×10⁻³ * 1.30.",
               "solution": "IVCD = 2164.8 x 10^6 cells*h/mL; P = 2.8142 g/L.",
               "lesson_ids": [
                 "biotherapeutic-manufacturing-1"
@@ -552,8 +552,8 @@
         "answer": 0
       },
       "feedback": {
-        "hint": "Evaluate dP/dt = 1e-3 * q_p * X_v - (F/V)*P.",
-        "solution": "Synthesis = 1e-3 * 0.80 * 10.0 = 0.0080 g/(L*h), dilution = 0.0020 * 4.00 = 0.0080 g/(L*h), so dP/dt = 0.",
+        "hint": "Evaluate dP/dt = 1×10⁻³ * q_p * X_v - (F/V)*P.",
+        "solution": "Synthesis = 1×10⁻³ * 0.80 * 10.0 = 0.0080 g/(L*h), dilution = 0.0020 * 4.00 = 0.0080 g/(L*h), so dP/dt = 0.",
         "lesson_ids": [
           "biotherapeutic-manufacturing-2"
         ],
@@ -632,7 +632,7 @@
     {
       "id": "biotherapeutic-manufacturing-3:kolmogorov-eta",
       "type": "numeric",
-      "prompt": "For synthetic broth with density rho = 1010 kg/m^3, dynamic viscosity mu = 1.20e-3 Pa*s, and gassed power input P_g/V = 85.0 W/m^3, calculate the Kolmogorov turbulent eddy microscale eta. Enter the value and unit.",
+      "prompt": "For synthetic broth with density rho = 1010 kg/m^3, dynamic viscosity mu = 1.20×10⁻³ Pa*s, and gassed power input P_g/V = 85.0 W/m^3, calculate the Kolmogorov turbulent eddy microscale eta. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "biotherapeutic-manufacturing-3-objective-2"
@@ -649,7 +649,7 @@
       },
       "feedback": {
         "hint": "Compute nu = mu/rho, epsilon = (P_g/V)/rho, and eta = (nu^3 / epsilon)^(1/4).",
-        "solution": "nu = 1.188e-6 m^2/s, eps = 0.08416 m^2/s^3; eta = 66.81 μm.",
+        "solution": "nu = 1.188×10⁻⁶ m^2/s, eps = 0.08416 m^2/s^3; eta = 66.81 μm.",
         "lesson_ids": [
           "biotherapeutic-manufacturing-3"
         ],
@@ -964,7 +964,7 @@
     {
       "id": "biotherapeutic-manufacturing-4:centrifuge-cutoff-table",
       "type": "data_interpretation",
-      "prompt": "The production centrifuge (Sigma = 48755.7 m^2) runs at Q = 1800 L/h on broth with Delta rho = 60.0 kg/m^3 and viscosity mu = 1.20e-3 Pa*s (g = 9.80665 m/s^2). Enter numeric responses as bare numbers.",
+      "prompt": "The production centrifuge (Sigma = 48755.7 m^2) runs at Q = 1800 L/h on broth with Delta rho = 60.0 kg/m^3 and viscosity mu = 1.20×10⁻³ Pa*s (g = 9.80665 m/s^2). Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "biotherapeutic-manufacturing-4-objective-3"
@@ -1244,7 +1244,7 @@
     {
       "id": "biotherapeutic-manufacturing-5:filtration-diagnostics-table",
       "type": "data_interpretation",
-      "prompt": "The bench trial above used filter area A_test = 0.0025 m^2 (25 cm^2). Separately, a constant-pressure cake-filtration run at Delta P = 1.00e5 Pa, mu = 1.20e-3 Pa*s, and c_s = 4.00 kg/m^3 exhibits Ruth plot slope b = 1.80e4 s/m^2 in t/(V/A) vs. (V/A). Enter numeric responses as bare numbers.",
+      "prompt": "The bench trial above used filter area A_test = 0.0025 m^2 (25 cm^2). Separately, a constant-pressure cake-filtration run at Delta P = 1.00×10⁵ Pa, mu = 1.20×10⁻³ Pa*s, and c_s = 4.00 kg/m^3 exhibits Ruth plot slope b = 1.80×10⁴ s/m^2 in t/(V/A) vs. (V/A). Enter numeric responses as bare numbers.",
       "points": 4,
       "objective_ids": [
         "biotherapeutic-manufacturing-5-objective-3"
@@ -2419,7 +2419,7 @@
     {
       "id": "biotherapeutic-manufacturing-9:clearance-balance-table",
       "type": "data_interpretation",
-      "prompt": "A synthetic concentration-coupled clearance step receives V_in = 400.0 L at C_in = 2.50e7 entities/mL and discharges V_out = 50.0 L at C_out = 1.00e3 entities/mL. Separately, consider the 8.40 log10 load train above (LRV_total = 15.20). Enter numeric responses as bare numbers.",
+      "prompt": "A synthetic concentration-coupled clearance step receives V_in = 400.0 L at C_in = 2.50×10⁷ entities/mL and discharges V_out = 50.0 L at C_out = 1.00×10³ entities/mL. Separately, consider the 8.40 log10 load train above (LRV_total = 15.20). Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "biotherapeutic-manufacturing-9-objective-3"
@@ -2482,7 +2482,7 @@
       },
       "feedback": {
         "hint": "Multiply C*V before taking log10 ratio, and verify orthogonality requirements.",
-        "solution": "LRV_step = log10((400*2.5e7)/(50*1e3)) = 5.301; residual = -6.80 log10.",
+        "solution": "LRV_step = log10((400*2.5×10⁷)/(50*1×10³)) = 5.301; residual = -6.80 log10.",
         "lesson_ids": [
           "biotherapeutic-manufacturing-9"
         ],
@@ -4342,7 +4342,7 @@
         }
       },
       "feedback": {
-        "hint": "Compute titer = 1e-3*q_p*IVCD, harvest mass = V_br*titer (g), multiply by product of five yields, and convert to kg.",
+        "hint": "Compute titer = 1×10⁻³*q_p*IVCD, harvest mass = V_br*titer (g), multiply by product of five yields, and convert to kg.",
         "solution": "Titer = 5.04 g/L; M_harv = 10.08 kg; Y_tot = 0.7408; M_purified = 7.467 kg.",
         "lesson_ids": [
           "biotherapeutic-manufacturing-15"
@@ -4374,7 +4374,7 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate 1.800 * (1e-3*1.15*3800) * (0.95*0.95*0.90*0.92*0.98).",
+              "hint": "Evaluate 1.800 * (1×10⁻³*1.15*3800) * (0.95*0.95*0.90*0.92*0.98).",
               "solution": "M_purified = 5.760 kg.",
               "lesson_ids": [
                 "biotherapeutic-manufacturing-15"
@@ -4501,7 +4501,7 @@
         ]
       },
       "feedback": {
-        "hint": "Check 1e-3*1.20*4200, 150*exp(-7.0*0.96), and 20000/(50*45).",
+        "hint": "Check 1×10⁻³*1.20*4200, 150*exp(-7.0*0.96), and 20000/(50*45).",
         "solution": "Titer = 5.04 g/L; C_salt = 0.1810 mM; HCP = 8.89 ppm.",
         "lesson_ids": [
           "biotherapeutic-manufacturing-15"
@@ -4557,7 +4557,7 @@
     {
       "id": "biotherapeutic-manufacturing-15:dimensional-check",
       "type": "single_choice",
-      "prompt": "Verify the units of 1e-3 * q_p [pg/(cell*h)] * IVCD [10^6 cells*h/mL]. What dimensional concentration unit results?",
+      "prompt": "Verify the units of 1×10⁻³ * q_p [pg/(cell*h)] * IVCD [10^6 cells*h/mL]. What dimensional concentration unit results?",
       "options": [
         "g/L (identical to mg/mL)",
         "kg/L",
@@ -4572,7 +4572,7 @@
         "answer": 0
       },
       "feedback": {
-        "hint": "Convert 1 pg = 1e-12 g and 10^6 cells/mL = 10^9 cells/L.",
+        "hint": "Convert 1 pg = 1×10⁻¹² g and 10^6 cells/mL = 10^9 cells/L.",
         "solution": "10^-12 g * 10^9 / L = 10^-3 g/L per unit q_p*IVCD, giving g/L.",
         "lesson_ids": [
           "biotherapeutic-manufacturing-15"

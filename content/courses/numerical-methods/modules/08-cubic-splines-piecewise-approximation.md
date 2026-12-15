@@ -39,7 +39,7 @@ Consider uniform nodes $x = (0, 1, 2, 3)$ ($h_0 = h_1 = h_2 = 1$) with values $y
 1. **Tridiagonal natural-spline system ($M_0 = M_3 = 0$):**
    - At $i = 1$: $1\cdot M_0 + 4 M_1 + 1\cdot M_2 = 6\left(\frac{0 - 1}{1} - \frac{1 - 0}{1}\right) = -12$.
    - At $i = 2$: $1\cdot M_1 + 4 M_2 + 1\cdot M_3 = 6\left(\frac{0 - 0}{1} - \frac{0 - 1}{1}\right) = +6$.
-   - Solving $4M_1 + M_2 = -12$ and $M_1 + 4M_2 = 6$: $15 M_1 = -54 \implies M_1 = -3.60$, and $M_2 = 6 - 4(-3.60) = \text{wait: } M_2 = (6 - (-3.60))/4 = +2.40$.
+   - Solving $4M_1 + M_2 = -12$ and $M_1 + 4M_2 = 6$: $15 M_1 = -54 \implies M_1 = -3.60$, and $M_2 = (6 - M_1)/4 = (6 - (-3.60))/4 = +2.40$.
 2. **Evaluated cubic piece on $[0, 1]$:** Using $S_0(x) = \frac{M_1}{6h_0}(x - x_0)^3 + \left(\frac{y_1 - y_0}{h_0} - \frac{M_1 h_0}{6}\right)(x - x_0) + y_0$:
    $$S_0(0.5) = \frac{-3.60}{6}(0.5)^3 + \left(1 - \frac{-3.60}{6}\right)(0.5) = -0.075 + 1.60(0.5) = 0.725.$$
 3. **Hall–Meyer error bound:** If $f(x) = \sin(\pi x)$ on $[0, 2]$ ($|f^{(4)}|_\infty = \pi^4 \approx 97.409$) with clamped spline spacing $h = 0.10$, $\|f - S\|_\infty \le \frac{5}{384}(0.10)^4 \pi^4 \approx 1.268 \times 10^{-4}$.

@@ -1298,7 +1298,7 @@
     {
       "id": "bioethics-5:collision-probability",
       "type": "numeric",
-      "prompt": "An 18-SNP genotype profile has match probability P_match = (0.35)^18 = 6.212e-9 in a reference population of N = 100,000 individuals. Compute the probability P_collision that at least one other person shares that profile. Enter the numerical value only.",
+      "prompt": "An 18-SNP genotype profile has match probability P_match = (0.35)^18 = 6.212×10⁻⁹ in a reference population of N = 100,000 individuals. Compute the probability P_collision that at least one other person shares that profile. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "bioethics-5-objective-2"
@@ -1313,7 +1313,7 @@
       },
       "feedback": {
         "hint": "Evaluate 1 - (1 - P_match)^(N - 1) ~ (N - 1) * P_match.",
-        "solution": "P_collision = 1 - (1 - 6.212e-9)^99999 = 6.2099e-04.",
+        "solution": "P_collision = 1 - (1 - 6.212×10⁻⁹)^99999 = 6.2099×10⁻⁴.",
         "lesson_ids": [
           "bioethics-5"
         ],
@@ -1332,7 +1332,7 @@
         "variants": [
           {
             "id": "coll-02",
-            "prompt": "In an alternate population of N = 200,000 individuals, an 18-SNP profile has P_match = (0.38)^18 = 2.750e-8. Compute P_collision = 1 - (1 - P_match)^(N - 1). Enter the numerical value only.",
+            "prompt": "In an alternate population of N = 200,000 individuals, an 18-SNP profile has P_match = (0.38)^18 = 2.750×10⁻⁸. Compute P_collision = 1 - (1 - P_match)^(N - 1). Enter the numerical value only.",
             "solution_spec": {
               "answer": 0.005444370193870451,
               "unit": "",
@@ -1343,7 +1343,7 @@
             },
             "feedback": {
               "hint": "Evaluate 1 - (1 - 0.38^18)^199999.",
-              "solution": "P_collision = 5.4444e-03.",
+              "solution": "P_collision = 5.4444×10⁻³.",
               "lesson_ids": [
                 "bioethics-5"
               ],
@@ -1572,7 +1572,7 @@
       },
       "feedback": {
         "hint": "Evaluate sqrt(2) / (1500 * 0.40).",
-        "solution": "sigma_DP = sqrt(2) / 600 = 2.3570e-03.",
+        "solution": "sigma_DP = sqrt(2) / 600 = 2.3570×10⁻³.",
         "lesson_ids": [
           "bioethics-6"
         ],
@@ -1602,7 +1602,7 @@
             },
             "feedback": {
               "hint": "Evaluate sqrt(2) / (800 * 0.50).",
-              "solution": "sigma_DP = sqrt(2) / 400 = 3.5355e-03.",
+              "solution": "sigma_DP = sqrt(2) / 400 = 3.5355×10⁻³.",
               "lesson_ids": [
                 "bioethics-6"
               ],
@@ -1615,7 +1615,7 @@
     {
       "id": "bioethics-6:dp-snr",
       "type": "numeric",
-      "prompt": "In the n = 1,500, epsilon = 0.40 cohort (sigma_DP = 2.3570e-3), the true minor allele frequency is p_MAF = 0.120. Compute the signal-to-noise ratio SNR = p_MAF / sigma_DP. Enter the numerical value only.",
+      "prompt": "In the n = 1,500, epsilon = 0.40 cohort (sigma_DP = 2.3570×10⁻³), the true minor allele frequency is p_MAF = 0.120. Compute the signal-to-noise ratio SNR = p_MAF / sigma_DP. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "bioethics-6-objective-1"
@@ -1630,7 +1630,7 @@
       },
       "feedback": {
         "hint": "Compute 0.120 * 1500 * 0.40 / sqrt(2).",
-        "solution": "SNR = 0.120 / 2.3570e-3 = 50.91.",
+        "solution": "SNR = 0.120 / 2.3570×10⁻³ = 50.91.",
         "lesson_ids": [
           "bioethics-6"
         ],
@@ -1753,7 +1753,7 @@
       },
       "feedback": {
         "hint": "epsilon_tot = k * epsilon_q, b = 1/(n * epsilon_q), SNR = p_MAF / (sqrt(2)*b).",
-        "solution": "eps_tot = 1.25; b = 8.00e-3; sigma_DP = 1.131e-2; SNR = 1.768.",
+        "solution": "eps_tot = 1.25; b = 8.00×10⁻³; sigma_DP = 1.131×10⁻²; SNR = 1.768.",
         "lesson_ids": [
           "bioethics-6"
         ],
@@ -2174,7 +2174,7 @@
     {
       "id": "bioethics-8:chimera-leakage-prob",
       "type": "numeric",
-      "prompt": "A synthetic lineage-locked donor stem-cell line seeds N_seed = 250 progenitors with off-target colonization probability p_col = 2.00e-5 per progenitor. Compute the probability P_leak that at least one progenitor colonizes the sensitive off-target compartment. Enter the numerical value only.",
+      "prompt": "A synthetic lineage-locked donor stem-cell line seeds N_seed = 250 progenitors with off-target colonization probability p_col = 2.00×10⁻⁵ per progenitor. Compute the probability P_leak that at least one progenitor colonizes the sensitive off-target compartment. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "bioethics-8-objective-1"
@@ -2189,7 +2189,7 @@
       },
       "feedback": {
         "hint": "Use P_leak = 1 - (1 - p_col)^N_seed.",
-        "solution": "P_leak = 1 - (1 - 2.00e-5)^250 = 4.9876e-03.",
+        "solution": "P_leak = 1 - (1 - 2.00×10⁻⁵)^250 = 4.9876×10⁻³.",
         "lesson_ids": [
           "bioethics-8"
         ],
@@ -2208,7 +2208,7 @@
         "variants": [
           {
             "id": "leak-02",
-            "prompt": "An alternate line seeds N_seed = 400 progenitors with attenuated probability p_col = 1.50e-5 per progenitor. Compute P_leak. Enter the numerical value only.",
+            "prompt": "An alternate line seeds N_seed = 400 progenitors with attenuated probability p_col = 1.50×10⁻⁵ per progenitor. Compute P_leak. Enter the numerical value only.",
             "solution_spec": {
               "answer": 0.0059820806773143165,
               "unit": "",
@@ -2218,8 +2218,8 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Evaluate 1 - (1 - 1.50e-5)^400.",
-              "solution": "P_leak = 5.9821e-03.",
+              "hint": "Evaluate 1 - (1 - 1.50×10⁻⁵)^400.",
+              "solution": "P_leak = 5.9821×10⁻³.",
               "lesson_ids": [
                 "bioethics-8"
               ],
@@ -2290,7 +2290,7 @@
     {
       "id": "bioethics-8:organoid-chimera-table",
       "type": "data_interpretation",
-      "prompt": "Compare baseline unattenuated chimera seeding (N_seed = 250, p_col = 2.00e-3) against lineage-locked seeding (attenuation kappa = 100, p'_col = 2.00e-5) alongside the neural organoid oversight score (R_N = 0.78 > hard trigger 0.70, composite S = 0.383 < 0.50).",
+      "prompt": "Compare baseline unattenuated chimera seeding (N_seed = 250, p_col = 2.00×10⁻³) against lineage-locked seeding (attenuation kappa = 100, p'_col = 2.00×10⁻⁵) alongside the neural organoid oversight score (R_N = 0.78 > hard trigger 0.70, composite S = 0.383 < 0.50).",
       "points": 3,
       "objective_ids": [
         "bioethics-8-objective-2"
@@ -2474,7 +2474,7 @@
     {
       "id": "bioethics-9:off-target-accumulation",
       "type": "numeric",
-      "prompt": "A nuclease exhibits independent off-target cleavage probability p_off = 2.50e-4 at each of L = 80 candidate homologous genomic sites. Compute the probability P_any-off of at least one unintended off-target edit. Enter the numerical value only.",
+      "prompt": "A nuclease exhibits independent off-target cleavage probability p_off = 2.50×10⁻⁴ at each of L = 80 candidate homologous genomic sites. Compute the probability P_any-off of at least one unintended off-target edit. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "bioethics-9-objective-1"
@@ -2489,7 +2489,7 @@
       },
       "feedback": {
         "hint": "Use P_any-off = 1 - (1 - p_off)^L.",
-        "solution": "P_any-off = 1 - (1 - 2.50e-4)^80 = 0.01980.",
+        "solution": "P_any-off = 1 - (1 - 2.50×10⁻⁴)^80 = 0.01980.",
         "lesson_ids": [
           "bioethics-9"
         ],
@@ -2508,7 +2508,7 @@
         "variants": [
           {
             "id": "off-02",
-            "prompt": "An alternate nuclease has p_off = 3.00e-4 across L = 50 candidate sites. Compute P_any-off. Enter the numerical value only.",
+            "prompt": "An alternate nuclease has p_off = 3.00×10⁻⁴ across L = 50 candidate sites. Compute P_any-off. Enter the numerical value only.",
             "solution_spec": {
               "answer": 0.014890277339705382,
               "unit": "",
@@ -2518,7 +2518,7 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Evaluate 1 - (1 - 3.0e-4)^50.",
+              "hint": "Evaluate 1 - (1 - 3.0×10⁻⁴)^50.",
               "solution": "P_any-off = 0.01489.",
               "lesson_ids": [
                 "bioethics-9"
@@ -2788,8 +2788,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Compute the independent product 0.05*0.04*0.10 = 2.00e-4, then combine with p_cm.",
-        "solution": "P_total = 0.002 + 0.998 * 2.00e-4 = 2.1996e-03.",
+        "hint": "Compute the independent product 0.05*0.04*0.10 = 2.00×10⁻⁴, then combine with p_cm.",
+        "solution": "P_total = 0.002 + 0.998 * 2.00×10⁻⁴ = 2.1996×10⁻³.",
         "lesson_ids": [
           "bioethics-10"
         ],
@@ -2818,8 +2818,8 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Compute 0.004 + 0.996 * 1.00e-4.",
-              "solution": "P_total = 4.0996e-03.",
+              "hint": "Compute 0.004 + 0.996 * 1.00×10⁻⁴.",
+              "solution": "P_total = 4.0996×10⁻³.",
               "lesson_ids": [
                 "bioethics-10"
               ],
@@ -3058,7 +3058,7 @@
     {
       "id": "bioethics-10:common-mode-dominance",
       "type": "single_choice",
-      "prompt": "When P_ind = 1.0e-4 and common-mode gap p_cm = 5.0e-3, what fraction of total breach risk stems from the common-mode gap?",
+      "prompt": "When P_ind = 1.0×10⁻⁴ and common-mode gap p_cm = 5.0×10⁻³, what fraction of total breach risk stems from the common-mode gap?",
       "options": [
         "Over 98% of total breach risk",
         "Less than 2% of total breach risk",
@@ -3073,8 +3073,8 @@
         "answer": 0
       },
       "feedback": {
-        "hint": "Compare 5.0e-3 against 5.0e-3 + 1.0e-4.",
-        "solution": "5.0e-3 / 5.1e-3 ~ 98.0% of total risk comes from the common-mode vulnerability.",
+        "hint": "Compare 5.0×10⁻³ against 5.0×10⁻³ + 1.0×10⁻⁴.",
+        "solution": "5.0×10⁻³ / 5.1×10⁻³ ~ 98.0% of total risk comes from the common-mode vulnerability.",
         "lesson_ids": [
           "bioethics-10"
         ],
@@ -3781,7 +3781,7 @@
       },
       "feedback": {
         "hint": "Compute sqrt(2) / (2500 * 1.00) and multiply by 1000.",
-        "solution": "sigma_DP = 5.6569e-04, so 10^3 * sigma_DP = 0.5657.",
+        "solution": "sigma_DP = 5.6569×10⁻⁴, so 10^3 * sigma_DP = 0.5657.",
         "lesson_ids": [
           "bioethics-13"
         ],
@@ -3811,7 +3811,7 @@
             },
             "feedback": {
               "hint": "Compute sqrt(2) / (2400 * 0.75) * 1000.",
-              "solution": "sigma_DP = 7.8567e-04, so 10^3 * sigma_DP = 0.7857.",
+              "solution": "sigma_DP = 7.8567×10⁻⁴, so 10^3 * sigma_DP = 0.7857.",
               "lesson_ids": [
                 "bioethics-13"
               ],
@@ -4115,7 +4115,7 @@
       },
       "feedback": {
         "hint": "Compute 1000 * sqrt(2) / (500 * 0.25).",
-        "solution": "sigma_DP = 1.1314e-02, so 10^3 * sigma_DP = 11.314.",
+        "solution": "sigma_DP = 1.1314×10⁻², so 10^3 * sigma_DP = 11.314.",
         "lesson_ids": [
           "bioethics-14"
         ],
@@ -4145,7 +4145,7 @@
             },
             "feedback": {
               "hint": "Compute 1000 * sqrt(2) / (900 * 0.25).",
-              "solution": "sigma_DP = 6.2854e-03, so 10^3 * sigma_DP = 6.285.",
+              "solution": "sigma_DP = 6.2854×10⁻³, so 10^3 * sigma_DP = 6.285.",
               "lesson_ids": [
                 "bioethics-14"
               ],
@@ -4981,7 +4981,7 @@
       "prompt": "When prior odds R and bias u are uncertain across plausible ranges, what is the soundest analytical practice in a governance audit?",
       "options": [
         "Propagating parameter intervals across PPV and reporting sensitivity bounds rather than treating a single point estimate as certainty.",
-        "Rounding all probabilities below 1e-2 to zero.",
+        "Rounding all probabilities below 1×10⁻² to zero.",
         "Treating correlated institutional sweeps as independent replications.",
         "Dropping whichever domain fails its threshold."
       ],

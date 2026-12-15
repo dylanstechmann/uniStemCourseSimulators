@@ -630,7 +630,7 @@
         }
       },
       "feedback": {
-        "hint": "Compute a = A_s*f_y / (0.85*f'_c*b), then phi*M_n = 0.90*A_s*f_y*(d - a/2)*1e-6.",
+        "hint": "Compute a = A_s*f_y / (0.85*f'_c*b), then phi*M_n = 0.90*A_s*f_y*(d - a/2)*1×10⁻⁶.",
         "solution": "a = 94.12 mm, c = 110.73 mm, epsilon_t = 0.01109 >= 0.005, phi*M_n = 357.54 kN*m.",
         "lesson_ids": [
           "structural-design-site-systems-3"
@@ -664,7 +664,7 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate a = A_s*f_y/(0.85*f'_c*b) and phi*M_n = 0.90*A_s*f_y*(d - a/2)*1e-6.",
+              "hint": "Evaluate a = A_s*f_y/(0.85*f'_c*b) and phi*M_n = 0.90*A_s*f_y*(d - a/2)*1×10⁻⁶.",
               "solution": "a = 84.71 mm, phi*M_n = 469.61 kN*m.",
               "lesson_ids": [
                 "structural-design-site-systems-3"
@@ -791,7 +791,7 @@
         ]
       },
       "feedback": {
-        "hint": "Compute a = A_s*f_y/(0.85*f'_c*b), c = a/0.85, epsilon_t = 0.003*(d - c)/c, and V_c = 0.17*sqrt(f'_c)*b_w*d*1e-3.",
+        "hint": "Compute a = A_s*f_y/(0.85*f'_c*b), c = a/0.85, epsilon_t = 0.003*(d - c)/c, and V_c = 0.17*sqrt(f'_c)*b_w*d*1×10⁻³.",
         "solution": "a = 94.12 mm, epsilon_t = 0.01109 (>= 0.005 tension-controlled), V_c = 169.47 kN.",
         "lesson_ids": [
           "structural-design-site-systems-3"
@@ -931,7 +931,7 @@
         }
       },
       "feedback": {
-        "hint": "Check KL/r against 4.71*sqrt(E/F_y) = 113.4, then compute Fe, Fcr = (0.658^(Fy/Fe))*Fy, and 0.90*Fcr*Ag*1e-3.",
+        "hint": "Check KL/r against 4.71*sqrt(E/F_y) = 113.4, then compute Fe, Fcr = (0.658^(Fy/Fe))*Fy, and 0.90*Fcr*Ag*1×10⁻³.",
         "solution": "KL/r = 72.0 <= 113.4 (inelastic); Fe = 380.77 MPa, Fcr = 236.11 MPa, phi_c*P_n = 1955.02 kN.",
         "lesson_ids": [
           "structural-design-site-systems-4"
@@ -2360,7 +2360,7 @@
       },
       "feedback": {
         "hint": "Convert mm/h to m/s and ha to m^2.",
-        "solution": "Converting mm/h to m/s (divide by 3.6e6) and ha to m^2 (multiply by 1e4) gives 10^4 / 3.6e6 = 1/360.",
+        "solution": "Converting mm/h to m/s (divide by 3.6×10⁶) and ha to m^2 (multiply by 1×10⁴) gives 10^4 / 3.6×10⁶ = 1/360.",
         "lesson_ids": [
           "structural-design-site-systems-8"
         ],
@@ -2710,7 +2710,7 @@
     {
       "id": "structural-design-site-systems-10:flownet-seepage-rate",
       "type": "numeric",
-      "prompt": "A 2D isotropic flow net beneath a 40.0 m long excavation cutoff wall has N_f = 4 flow channels and N_d = 10 equipotential drops across hydraulic head difference Delta_H = 5.20 m, with soil hydraulic conductivity k = 4.50e-5 m/s. Compute the total seepage inflow Q = k * Delta_H * (N_f / N_d) * L * 1000. Enter value and unit.",
+      "prompt": "A 2D isotropic flow net beneath a 40.0 m long excavation cutoff wall has N_f = 4 flow channels and N_d = 10 equipotential drops across hydraulic head difference Delta_H = 5.20 m, with soil hydraulic conductivity k = 4.50×10⁻⁵ m/s. Compute the total seepage inflow Q = k * Delta_H * (N_f / N_d) * L * 1000. Enter value and unit.",
       "points": 1,
       "objective_ids": [
         "structural-design-site-systems-10-objective-1"
@@ -2728,7 +2728,7 @@
       },
       "feedback": {
         "hint": "Compute q = k*Delta_H*(N_f/N_d) in m^2/s, multiply by L = 40.0 m, and convert m^3/s to L/s (*1000).",
-        "solution": "q = 4.5e-5 * 5.20 * 0.4 = 9.36e-5 m^2/s; Q = 9.36e-5 * 40.0 * 1000 = 3.744 L/s.",
+        "solution": "q = 4.5×10⁻⁵ * 5.20 * 0.4 = 9.36×10⁻⁵ m^2/s; Q = 9.36×10⁻⁵ * 40.0 * 1000 = 3.744 L/s.",
         "lesson_ids": [
           "structural-design-site-systems-10"
         ],
@@ -2747,7 +2747,7 @@
         "variants": [
           {
             "id": "seep-02",
-            "prompt": "An alternate 35.0 m cutoff wall has N_f = 5 flow channels, N_d = 12 equipotential drops, head difference Delta_H = 4.80 m, and k = 6.00e-5 m/s. Compute the total seepage inflow Q. Enter value and unit.",
+            "prompt": "An alternate 35.0 m cutoff wall has N_f = 5 flow channels, N_d = 12 equipotential drops, head difference Delta_H = 4.80 m, and k = 6.00×10⁻⁵ m/s. Compute the total seepage inflow Q. Enter value and unit.",
             "solution_spec": {
               "answer": 4.2,
               "unit": "L/s",
@@ -2761,7 +2761,7 @@
             },
             "feedback": {
               "hint": "Evaluate k*Delta_H*(N_f/N_d)*L*1000.",
-              "solution": "Q = 6.0e-5 * 4.80 * (5/12) * 35.0 * 1000 = 4.200 L/s.",
+              "solution": "Q = 6.0×10⁻⁵ * 4.80 * (5/12) * 35.0 * 1000 = 4.200 L/s.",
               "lesson_ids": [
                 "structural-design-site-systems-10"
               ],
@@ -4199,7 +4199,7 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Compute a = A_s*f_y/(0.85*f'_c*b), phi*M_n = 0.90*A_s*f_y*(d - a/2)*1e-6, and divide M_u by phi*M_n.",
+        "hint": "Compute a = A_s*f_y/(0.85*f'_c*b), phi*M_n = 0.90*A_s*f_y*(d - a/2)*1×10⁻⁶, and divide M_u by phi*M_n.",
         "solution": "phi*M_n(R_FAC_1) = 441.86 kN*m, DCR_RC = 380.0 / 441.86 = 0.8600.",
         "lesson_ids": [
           "structural-design-site-systems-project-guide"

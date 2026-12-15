@@ -1042,7 +1042,7 @@
           "id": "gene-therapy-12",
           "title": "Off-Target Editing Detection: Binomial Sequencing Sensitivity, UMI Collapsing & Statistical Power",
           "reading": "modules/12-off-target-ngs-binomial-power.md",
-          "worked_example": "Achieving 95% power (alpha = 0.05) at p_true = 0.0015 requires n_min = ln(0.05)/ln(0.9985) = 1996 independent molecules. Collapsing 24000 raw reads with PCR duplication c_dup = 8.0 leaves n_UMI = 3000 molecules and exact 95% upper bound 1 - 0.05^(1/3000) = 9.981e-4, whereas raw reads falsely report 1.248e-4.",
+          "worked_example": "Achieving 95% power (alpha = 0.05) at p_true = 0.0015 requires n_min = ln(0.05)/ln(0.9985) = 1996 independent molecules. Collapsing 24000 raw reads with PCR duplication c_dup = 8.0 leaves n_UMI = 3000 molecules and exact 95% upper bound 1 - 0.05^(1/3000) = 9.981×10⁻⁴, whereas raw reads falsely report 1.248×10⁻⁴.",
           "objectives": [
             "gene-therapy-12-objective-1",
             "gene-therapy-12-objective-2",
@@ -1078,7 +1078,7 @@
           "id": "gene-therapy-13",
           "title": "Virtual Lab: Synthetic ddPCR Titer, Empty/Full Capsid & Off-Target NGS Reconciliation",
           "reading": "labs/vector-assay-traces-lab.md",
-          "worked_example": "For GT01 in vector-assay-traces.csv (lot-alpha-sweep), ddPCR gives lambda_hat = -ln(12130/20000) = 0.50005, qPCR slope -3.321928 gives E = 1.000 and R_pred = 4.000, UV A_260/A_280 = 1.210 yields f_full = 0.77707, and NGS gives VAF = 8.00e-4. GT04 flags a 2.40x qPCR fold mismatch, while GT05 keeps ngs_alt_reads blank (unrecorded).",
+          "worked_example": "For GT01 in vector-assay-traces.csv (lot-alpha-sweep), ddPCR gives lambda_hat = -ln(12130/20000) = 0.50005, qPCR slope -3.321928 gives E = 1.000 and R_pred = 4.000, UV A_260/A_280 = 1.210 yields f_full = 0.77707, and NGS gives VAF = 8.00×10⁻⁴. GT04 flags a 2.40x qPCR fold mismatch, while GT05 keeps ngs_alt_reads blank (unrecorded).",
           "objectives": [
             "gene-therapy-13-objective-1",
             "gene-therapy-13-objective-2",
@@ -1113,7 +1113,7 @@
           "id": "gene-therapy-14",
           "title": "Coupled Vector Design Trade-Offs: Packaging, MOI/VCN Window, Capsid Purity & Off-Target Constraints",
           "reading": "modules/13-coupled-vector-design-tradeoffs.md",
-          "worked_example": "A synthetic candidate (4935 bp, MOI = 150, eta = 0.0090, R_obs = 1.180, N_reads = 2500, n_alt = 2) passes F_trans = 0.7408, VCN_pos = 1.8225, f_full = 0.7319, and VAF = 8.0e-4, but fails packaging (f_pack = 1.050) and NGS power (P_det = 0.9180). Decoupled poly(A) compaction and raising N_reads to 4000 restore feasibility.",
+          "worked_example": "A synthetic candidate (4935 bp, MOI = 150, eta = 0.0090, R_obs = 1.180, N_reads = 2500, n_alt = 2) passes F_trans = 0.7408, VCN_pos = 1.8225, f_full = 0.7319, and VAF = 8.0×10⁻⁴, but fails packaging (f_pack = 1.050) and NGS power (P_det = 0.9180). Decoupled poly(A) compaction and raising N_reads to 4000 restore feasibility.",
           "objectives": [
             "gene-therapy-14-objective-1",
             "gene-therapy-14-objective-2",
@@ -1148,7 +1148,7 @@
           "id": "gene-therapy-project-guide",
           "title": "Coupled Vector-QC & Synthetic Cassette Screening Project Guide (Optional, Ungraded)",
           "reading": "assignments/vector-qc-audit-project-guide.md",
-          "worked_example": "Separate candidate X_VEC (4277 bp, MOI = 135, eta = 0.010, R_obs = 1.200, N_reads = 4200, n_alt = 3) yields f_pack = 0.9100 <= 1.000, F_trans = 0.7408 >= 0.600, VCN_pos = 1.8225 <= 2.00, f_full = 0.7619 >= 0.700, P_det = 0.9850 >= 0.950, and VAF = 7.143e-4 <= 0.0020. Rehearsal R_VEC_1 passes all checks while R_VEC_2 fails.",
+          "worked_example": "Separate candidate X_VEC (4277 bp, MOI = 135, eta = 0.010, R_obs = 1.200, N_reads = 4200, n_alt = 3) yields f_pack = 0.9100 <= 1.000, F_trans = 0.7408 >= 0.600, VCN_pos = 1.8225 <= 2.00, f_full = 0.7619 >= 0.700, P_det = 0.9850 >= 0.950, and VAF = 7.143×10⁻⁴ <= 0.0020. Rehearsal R_VEC_1 passes all checks while R_VEC_2 fails.",
           "objectives": [
             "gene-therapy-project-guide-objective-1",
             "gene-therapy-project-guide-objective-2",
@@ -1183,7 +1183,7 @@
           "id": "gene-therapy-15",
           "title": "Cumulative Quantitative Synthesis: End-to-End Vector Mass Balance, Editing Partition & Assay Power",
           "reading": "modules/14-cumulative-quantitative-synthesis.md",
-          "worked_example": "Chaining capsid purity (R_obs = 1.230 -> f_full = 0.8077 on 2.00e12 capsids/mL -> 1.615e12 vg/mL), antibody attenuation (D = 120, D_50 = 40 -> f_free = 0.750), MOI_vg = 200 (eta = 0.0080 -> lambda = 1.200, F_trans = 0.6988), and Cas9 HDR (k_cut = 0.10 h^-1, T = 20 h, f_HDR = 0.25) gives 15.11% population HDR and 9.981e-4 off-target upper bound.",
+          "worked_example": "Chaining capsid purity (R_obs = 1.230 -> f_full = 0.8077 on 2.00×10¹² capsids/mL -> 1.615×10¹² vg/mL), antibody attenuation (D = 120, D_50 = 40 -> f_free = 0.750), MOI_vg = 200 (eta = 0.0080 -> lambda = 1.200, F_trans = 0.6988), and Cas9 HDR (k_cut = 0.10 h^-1, T = 20 h, f_HDR = 0.25) gives 15.11% population HDR and 9.981×10⁻⁴ off-target upper bound.",
           "objectives": [
             "gene-therapy-15-objective-1",
             "gene-therapy-15-objective-2",

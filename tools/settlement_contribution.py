@@ -428,9 +428,9 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "rationale": "Analog electronics provides transistor-level amplification, active filtering, feedback compensation, and low-noise sensor front-end modeling across robotic actuator drivers, laboratory instrumentation, and aerial telemetry receivers.",
     },
     "digital-electronics": {
-        "primary_zone": "drone-ops",
-        "secondary_zones": ("robotics-bay", "training-center"),
-        "rationale": "Combinational/sequential logic, CMOS timing closure, FSM synthesis, and CDC synchronizers underpin drone-ops avionics timing interfaces and robotic actuator/sensor digital controllers alongside core ECE training.",
+        "primary_zone": "robotics-bay",
+        "secondary_zones": ("drone-ops", "training-center"),
+        "rationale": "Combinational/sequential logic, CMOS timing closure, FSM synthesis, and CDC synchronizers underpin robotic actuator/sensor digital controllers and drone-ops avionics timing interfaces alongside core ECE training.",
     },
     "signals-and-systems": {
         "primary_zone": "drone-ops",

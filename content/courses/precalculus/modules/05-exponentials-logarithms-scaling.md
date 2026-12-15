@@ -4,7 +4,7 @@
 
 ## 1. Discrete vs. Continuous Exponential Scaling
 
-An exponential function $f(t) = A_0 b^t$ ($A_0 > 0, b > 0, b \neq 1$) scales multiplicatively by factor $b$ over every unit step $\Delta t = 1$. In periodic compounding at nominal annual rate $r$ over $n$ periods per year, $A(t) = A_0\left(1 + \frac{r}{n}\right)^{nt}$. Letting $n \to \infty$ produces continuous exponential scaling $A(t) = A_0 e^{rt}$, where $e = \lim_{m \to \infty}(1 + 1/m)^m \approx 2.718281828$.
+An exponential function $f(t) = A_0 b^t$ ($A_0 > 0, b > 0, b \neq 1$) scales multiplicatively by factor $b$ over every unit step $\Delta t = 1$. In periodic compounding at nominal annual rate $r$ over $n$ periods per year, $A(t) = A_0\left(1 + \frac{r}{n}\right)^{nt}$. Letting $n \to \infty$ produces continuous exponential scaling $A(t) = A_0 e^{rt}$, where $e = \lim_{m \to \infty}(1 + 1/m)^m \approx 2.71828183$.
 
 For continuous growth ($k > 0$) or decay ($k < 0$) written $y(t) = y_0 e^{kt}$, solving $y(t) = 2y_0$ yields doubling time $t_d = \frac{\ln 2}{k}$ ($k > 0$), while solving $y(t) = \frac{1}{2}y_0$ yields half-life $t_{1/2} = \frac{\ln 2}{|k|}$ ($k < 0$). Notice that neither $t_d$ nor $t_{1/2}$ depends on the initial amplitude $y_0$.
 

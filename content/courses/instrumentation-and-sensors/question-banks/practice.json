@@ -293,7 +293,7 @@
     {
       "id": "instrumentation-and-sensors-2:thermal-probe-settling",
       "type": "numeric",
-      "prompt": "A synthetic lumped thermal probe (rho = 8000 kg/m^3, c_p = 480 J/(kg*K), V = 1.50e-8 m^3, A = 3.00e-5 m^2) sits in fluid with h = 300 W/(m^2*K). Calculate the time required to complete 95% of a step temperature change in seconds. Enter the value and unit.",
+      "prompt": "A synthetic lumped thermal probe (rho = 8000 kg/m^3, c_p = 480 J/(kg*K), V = 1.50×10⁻⁸ m^3, A = 3.00×10⁻⁵ m^2) sits in fluid with h = 300 W/(m^2*K). Calculate the time required to complete 95% of a step temperature change in seconds. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "instrumentation-and-sensors-2-objective-1"
@@ -329,7 +329,7 @@
         "variants": [
           {
             "id": "probe-02",
-            "prompt": "An alternate lumped thermal probe (rho = 7800 kg/m^3, c_p = 500 J/(kg*K), V = 2.00e-8 m^3, A = 4.00e-5 m^2) sits in fluid with h = 260 W/(m^2*K). Calculate the time required to complete 95% of a step temperature change in seconds. Enter the value and unit.",
+            "prompt": "An alternate lumped thermal probe (rho = 7800 kg/m^3, c_p = 500 J/(kg*K), V = 2.00×10⁻⁸ m^3, A = 4.00×10⁻⁵ m^2) sits in fluid with h = 260 W/(m^2*K). Calculate the time required to complete 95% of a step temperature change in seconds. Enter the value and unit.",
             "solution_spec": {
               "answer": 22.467992051654928,
               "unit": "s",
@@ -571,7 +571,7 @@
     {
       "id": "instrumentation-and-sensors-3:mems-natural-freq",
       "type": "numeric",
-      "prompt": "A synthetic MEMS accelerometer has proof mass m = 3.50e-8 kg and suspension spring stiffness k = 2.40 N/m. Calculate its undamped natural frequency f_n in hertz. Enter the value and unit.",
+      "prompt": "A synthetic MEMS accelerometer has proof mass m = 3.50×10⁻⁸ kg and suspension spring stiffness k = 2.40 N/m. Calculate its undamped natural frequency f_n in hertz. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "instrumentation-and-sensors-3-objective-1"
@@ -588,7 +588,7 @@
       },
       "feedback": {
         "hint": "Use f_n = (1 / (2*pi)) * sqrt(k / m).",
-        "solution": "omega_n = sqrt(2.40 / 3.50e-8) = 8280.79 rad/s; f_n = 1317.93 Hz.",
+        "solution": "omega_n = sqrt(2.40 / 3.50×10⁻⁸) = 8280.79 rad/s; f_n = 1317.93 Hz.",
         "lesson_ids": [
           "instrumentation-and-sensors-3"
         ],
@@ -607,7 +607,7 @@
         "variants": [
           {
             "id": "mems-02",
-            "prompt": "An alternate synthetic MEMS accelerometer has proof mass m = 5.00e-8 kg and suspension spring stiffness k = 3.20 N/m. Calculate its undamped natural frequency f_n in hertz. Enter the value and unit.",
+            "prompt": "An alternate synthetic MEMS accelerometer has proof mass m = 5.00×10⁻⁸ kg and suspension spring stiffness k = 3.20 N/m. Calculate its undamped natural frequency f_n in hertz. Enter the value and unit.",
             "solution_spec": {
               "answer": 1273.239544735163,
               "unit": "Hz",
@@ -619,7 +619,7 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate (1 / (2*pi)) * sqrt(3.20 / 5.00e-8).",
+              "hint": "Evaluate (1 / (2*pi)) * sqrt(3.20 / 5.00×10⁻⁸).",
               "solution": "omega_n = 8000 rad/s; f_n = 8000 / (2*pi) = 1273.24 Hz.",
               "lesson_ids": [
                 "instrumentation-and-sensors-3"
@@ -851,7 +851,7 @@
     {
       "id": "instrumentation-and-sensors-4:quarter-bridge-exact",
       "type": "numeric",
-      "prompt": "A single active strain gauge (G_F = 2.05) in an equal-arm quarter Wheatstone bridge excited by V_ex = 5.00 V experiences tensile strain of 1800 microstrain (1.80e-3). Using the exact nonlinear bridge formula, calculate V_out in millivolts. Enter the value and unit.",
+      "prompt": "A single active strain gauge (G_F = 2.05) in an equal-arm quarter Wheatstone bridge excited by V_ex = 5.00 V experiences tensile strain of 1800 microstrain (1.80×10⁻³). Using the exact nonlinear bridge formula, calculate V_out in millivolts. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "instrumentation-and-sensors-4-objective-1"
@@ -890,7 +890,7 @@
         "variants": [
           {
             "id": "qb-02",
-            "prompt": "An alternate single active strain gauge (G_F = 2.00) in an equal-arm quarter Wheatstone bridge excited by V_ex = 8.00 V experiences tensile strain of 1200 microstrain (1.20e-3). Using the exact nonlinear bridge formula, calculate V_out in millivolts. Enter the value and unit.",
+            "prompt": "An alternate single active strain gauge (G_F = 2.00) in an equal-arm quarter Wheatstone bridge excited by V_ex = 8.00 V experiences tensile strain of 1200 microstrain (1.20×10⁻³). Using the exact nonlinear bridge formula, calculate V_out in millivolts. Enter the value and unit.",
             "solution_spec": {
               "answer": 4.79424690371554,
               "unit": "mV",
@@ -905,7 +905,7 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate delta = 2.00 * 1.20e-3 = 0.00240 and V_out = 8.00 * delta / (4 + 2*delta).",
+              "hint": "Evaluate delta = 2.00 * 1.20×10⁻³ = 0.00240 and V_out = 8.00 * delta / (4 + 2*delta).",
               "solution": "delta = 0.002400; V_out = 4.7942 mV.",
               "lesson_ids": [
                 "instrumentation-and-sensors-4"
@@ -1144,7 +1144,7 @@
       ],
       "solution_spec": {
         "answer": 3588.182581929083,
-        "unit": "\u03a9",
+        "unit": "Ω",
         "tolerance": 15.0,
         "unit_required": true,
         "significant_figures": null,
@@ -1157,7 +1157,7 @@
       },
       "feedback": {
         "hint": "Use R(T) = R_0 * exp(Beta * (1/T - 1/T_0)) with temperatures in kelvin.",
-        "solution": "1/323.15 - 1/298.15 = -2.5947e-4 K^-1; R = 10000 * exp(-1.0249) = 3588.18 ohm.",
+        "solution": "1/323.15 - 1/298.15 = -2.5947×10⁻⁴ K^-1; R = 10000 * exp(-1.0249) = 3588.18 ohm.",
         "lesson_ids": [
           "instrumentation-and-sensors-5"
         ],
@@ -1179,7 +1179,7 @@
             "prompt": "An alternate synthetic NTC thermistor has R_0 = 10000 ohm at T_0 = 298.15 K and Beta = 3600 K. Calculate its resistance at T = 338.15 K in ohms. Enter the value and unit.",
             "solution_spec": {
               "answer": 2397.1699967861964,
-              "unit": "\u03a9",
+              "unit": "Ω",
               "tolerance": 15.0,
               "unit_required": true,
               "significant_figures": null,
@@ -1205,7 +1205,7 @@
     {
       "id": "instrumentation-and-sensors-5:rtd-cvd-temp",
       "type": "numeric",
-      "prompt": "A 4-wire Pt1000 RTD (R_0 = 1000 ohm at 0 C, Callendar-Van Dusen A = 3.9083e-3 C^-1, B = -5.775e-7 C^-2) measures R = 1573.25 ohm. Solve the quadratic Callendar-Van Dusen equation for temperature in kelvin (T = t_C + 273.15). Enter the value and unit.",
+      "prompt": "A 4-wire Pt1000 RTD (R_0 = 1000 ohm at 0 C, Callendar-Van Dusen A = 3.9083×10⁻³ C^-1, B = -5.775×10⁻⁷ C^-2) measures R = 1573.25 ohm. Solve the quadratic Callendar-Van Dusen equation for temperature in kelvin (T = t_C + 273.15). Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "instrumentation-and-sensors-5-objective-2"
@@ -1491,7 +1491,7 @@
     {
       "id": "instrumentation-and-sensors-6:charge-amp-pole",
       "type": "numeric",
-      "prompt": "A piezoelectric charge amplifier uses feedback capacitor C_f = 1.00 nF in parallel with bleed resistor R_f = 200 Mohm (2.00e8 ohm). Calculate the lower -3 dB high-pass cutoff frequency f_L in hertz. Enter the value and unit.",
+      "prompt": "A piezoelectric charge amplifier uses feedback capacitor C_f = 1.00 nF in parallel with bleed resistor R_f = 200 Mohm (2.00×10⁸ ohm). Calculate the lower -3 dB high-pass cutoff frequency f_L in hertz. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "instrumentation-and-sensors-6-objective-1"
@@ -1508,7 +1508,7 @@
       },
       "feedback": {
         "hint": "Evaluate f_L = 1 / (2*pi*R_f*C_f).",
-        "solution": "f_L = 1 / (2*pi * 2.00e8 * 1.00e-9) = 0.7958 Hz.",
+        "solution": "f_L = 1 / (2*pi * 2.00×10⁸ * 1.00×10⁻⁹) = 0.7958 Hz.",
         "lesson_ids": [
           "instrumentation-and-sensors-6"
         ],
@@ -1794,7 +1794,7 @@
       },
       "feedback": {
         "hint": "Sum spectral power densities 2*q*(I_ph + I_dark) + 4*k_B*T/R_f, multiply by B, and take sqrt.",
-        "solution": "i_n,shot^2 = 1.605e-24, i_n,Rf^2 = 1.657e-25 A^2/Hz; I_n,rms = 210.42 pA.",
+        "solution": "i_n,shot^2 = 1.605×10⁻²⁴, i_n,Rf^2 = 1.657×10⁻²⁵ A^2/Hz; I_n,rms = 210.42 pA.",
         "lesson_ids": [
           "instrumentation-and-sensors-7"
         ],
@@ -2100,7 +2100,7 @@
     {
       "id": "instrumentation-and-sensors-8:clark-probe-table",
       "type": "data_interpretation",
-      "prompt": "A synthetic amperometric Clark oxygen sensor (n = 4 electrons) has cathode area A = 1.20e-6 m^2, polymer membrane thickness L_m = 25.0 um, O_2 diffusivity D_m = 2.00e-9 m^2/s, and dissolved membrane surface concentration C_m = 0.250 mol/m^3. Enter numeric responses as bare numbers.",
+      "prompt": "A synthetic amperometric Clark oxygen sensor (n = 4 electrons) has cathode area A = 1.20×10⁻⁶ m^2, polymer membrane thickness L_m = 25.0 um, O_2 diffusivity D_m = 2.00×10⁻⁹ m^2/s, and dissolved membrane surface concentration C_m = 0.250 mol/m^3. Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "instrumentation-and-sensors-8-objective-3"
@@ -2338,7 +2338,7 @@
               }
             },
             "feedback": {
-              "hint": "Compute G = 100, CMRR_lin = 1e5, and V_out = G*V_diff + (G/1e5)*V_cm.",
+              "hint": "Compute G = 100, CMRR_lin = 1×10⁵, and V_out = G*V_diff + (G/1×10⁵)*V_cm.",
               "solution": "G = 100.0; V_out = 1.500 + 0.00250 = 1.50250 V.",
               "lesson_ids": [
                 "instrumentation-and-sensors-9"
@@ -2352,7 +2352,7 @@
     {
       "id": "instrumentation-and-sensors-9:magnetic-loop-pickup",
       "type": "numeric",
-      "prompt": "An untwisted sensor cable forms a rectangular ground loop of area A_loop = 40.0 cm^2 (4.00e-3 m^2) perpendicular to a 60.0 Hz stray magnetic flux density B_rms = 0.250 mT (2.50e-4 T). Calculate the induced RMS interference voltage in millivolts. Enter the value and unit.",
+      "prompt": "An untwisted sensor cable forms a rectangular ground loop of area A_loop = 40.0 cm^2 (4.00×10⁻³ m^2) perpendicular to a 60.0 Hz stray magnetic flux density B_rms = 0.250 mT (2.50×10⁻⁴ T). Calculate the induced RMS interference voltage in millivolts. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "instrumentation-and-sensors-9-objective-2"
@@ -2372,7 +2372,7 @@
       },
       "feedback": {
         "hint": "Apply Faraday's law for sinusoidal flux: V_ind,rms = 2*pi*f*B_rms*A_loop.",
-        "solution": "V_ind,rms = 2*pi*60*(2.50e-4)*(4.00e-3) = 0.3770 mV.",
+        "solution": "V_ind,rms = 2*pi*60*(2.50×10⁻⁴)*(4.00×10⁻³) = 0.3770 mV.",
         "lesson_ids": [
           "instrumentation-and-sensors-9"
         ],
@@ -2452,7 +2452,7 @@
       },
       "feedback": {
         "hint": "Compute 1/CMRR_eff = 10^(-5) + Delta_R_s/R_cm and check Stage-1 outputs V_cm +/- (G_1/2)*V_diff.",
-        "solution": "G = 50.0; 1/CMRR_eff = 1e-5 + 5e-6 = 1.5e-5 -> CMRR_eff = 66666.7; Stage-1 node reaches +3.425 V.",
+        "solution": "G = 50.0; 1/CMRR_eff = 1×10⁻⁵ + 5×10⁻⁶ = 1.5×10⁻⁵ -> CMRR_eff = 66666.7; Stage-1 node reaches +3.425 V.",
         "lesson_ids": [
           "instrumentation-and-sensors-9"
         ],
@@ -2932,7 +2932,7 @@
       },
       "feedback": {
         "hint": "Find f_stop = f_c * (10^(A_dB/10) - 1)^(1/(2*N)), then set f_s = f_pass + f_stop.",
-        "solution": "f_stop = 150 * (1e6 - 1)^(1/8) = 843.51 Hz; f_s = 0.150 + 0.8435 = 0.9935 kHz.",
+        "solution": "f_stop = 150 * (1×10⁶ - 1)^(1/8) = 843.51 Hz; f_s = 0.150 + 0.8435 = 0.9935 kHz.",
         "lesson_ids": [
           "instrumentation-and-sensors-11"
         ],
@@ -3225,7 +3225,7 @@
     {
       "id": "instrumentation-and-sensors-12:adc-enob-jitter-table",
       "type": "data_interpretation",
-      "prompt": "A 16-bit ADC (V_FSR = 5.00 V) logs SINAD = 86.0 dB at f_in = 10.0 kHz with RMS clock aperture jitter t_j,rms = 500 ps (5.00e-10 s). Enter numeric responses as bare numbers.",
+      "prompt": "A 16-bit ADC (V_FSR = 5.00 V) logs SINAD = 86.0 dB at f_in = 10.0 kHz with RMS clock aperture jitter t_j,rms = 500 ps (5.00×10⁻¹⁰ s). Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "instrumentation-and-sensors-12-objective-1"
@@ -3428,7 +3428,7 @@
         }
       },
       "feedback": {
-        "hint": "Evaluate V_ex * G_F * (strain_micro * 1e-6) * ina_gain for IS02.",
+        "hint": "Evaluate V_ex * G_F * (strain_micro * 1×10⁻⁶) * ina_gain for IS02.",
         "solution": "V_br(IS02) = 5.00 * 2.00 * 800e-6 * 250 = 2.00000 V.",
         "lesson_ids": [
           "instrumentation-and-sensors-13"
@@ -3496,7 +3496,7 @@
         }
       },
       "feedback": {
-        "hint": "Evaluate (rtd_i_ex_ma * 1e-3) * rtd_r0_ohm * (1 + rtd_alpha_per_k * delta_t_k).",
+        "hint": "Evaluate (rtd_i_ex_ma * 1×10⁻³) * rtd_r0_ohm * (1 + rtd_alpha_per_k * delta_t_k).",
         "solution": "V_rtd(IS03) = 0.001 * 100.0 * (1 + 0.00385 * 120.0) = 0.146200 V.",
         "lesson_ids": [
           "instrumentation-and-sensors-13"
@@ -4035,7 +4035,7 @@
         }
       },
       "feedback": {
-        "hint": "Evaluate V_ex * G_F * (strain_fs_micro * 1e-6) * ina_gain for R_DAQ_1.",
+        "hint": "Evaluate V_ex * G_F * (strain_fs_micro * 1×10⁻⁶) * ina_gain for R_DAQ_1.",
         "solution": "V_out,fs(R_DAQ_1) = 5.00 * 2.00 * 1500e-6 * 250 = 3.7500 V.",
         "lesson_ids": [
           "instrumentation-and-sensors-project-guide"
@@ -4353,7 +4353,7 @@
       },
       "feedback": {
         "hint": "Compute weights [400, 100, 100], S_w, S_wx, S_wy, S_wxx, S_wxy, and m_hat = (S_w*S_wxy - S_wx*S_wy)/Delta.",
-        "solution": "S_w = 600, S_wx = 1200, S_wxx = 8000, Delta = 3.36e6; m_hat = 0.50143.",
+        "solution": "S_w = 600, S_wx = 1200, S_wxx = 8000, Delta = 3.36×10⁶; m_hat = 0.50143.",
         "lesson_ids": [
           "instrumentation-and-sensors-15"
         ],
@@ -4382,7 +4382,7 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Use weights [400, 100, 100], Delta = 5.25e6, and evaluate m_hat.",
+              "hint": "Use weights [400, 100, 100], Delta = 5.25×10⁶, and evaluate m_hat.",
               "solution": "m_hat = 0.59886.",
               "lesson_ids": [
                 "instrumentation-and-sensors-15"
@@ -4411,7 +4411,7 @@
       },
       "feedback": {
         "hint": "Evaluate sqrt(S_w / (S_w*S_wxx - S_wx^2)).",
-        "solution": "sigma_m_hat = sqrt(600 / 3.36e6) = 0.01336.",
+        "solution": "sigma_m_hat = sqrt(600 / 3.36×10⁶) = 0.01336.",
         "lesson_ids": [
           "instrumentation-and-sensors-15"
         ],
@@ -4697,7 +4697,7 @@
     {
       "id": "instrumentation-and-sensors-16:cmrr-imbalance-separation",
       "type": "numeric",
-      "prompt": "Two competing INA models (both with G = 100, CMRR_INA = 100 dB = 1e5) produce identical V_cm,err = 3.00 mV at V_cm = 3.00 V when leads are balanced (Delta_R_s = 0), but differ in common-mode input impedance (M1: R_cm = 20.0 Mohm; M2: R_cm = 200 Mohm). Injecting Delta_R_s = 1.00 kohm separates their output errors by how many microvolts (uV)? Enter the numerical value only.",
+      "prompt": "Two competing INA models (both with G = 100, CMRR_INA = 100 dB = 1×10⁵) produce identical V_cm,err = 3.00 mV at V_cm = 3.00 V when leads are balanced (Delta_R_s = 0), but differ in common-mode input impedance (M1: R_cm = 20.0 Mohm; M2: R_cm = 200 Mohm). Injecting Delta_R_s = 1.00 kohm separates their output errors by how many microvolts (uV)? Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "instrumentation-and-sensors-16-objective-2"
@@ -4711,7 +4711,7 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Evaluate G*V_cm*(1e-5 + Delta_R_s/R_cm) for M1 and M2 and take their difference in uV.",
+        "hint": "Evaluate G*V_cm*(1×10⁻⁵ + Delta_R_s/R_cm) for M1 and M2 and take their difference in uV.",
         "solution": "M1 error = 18.00 mV, M2 error = 4.50 mV; separation = 13500.0 uV.",
         "lesson_ids": [
           "instrumentation-and-sensors-16"

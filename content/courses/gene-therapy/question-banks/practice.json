@@ -422,7 +422,7 @@
     {
       "id": "gene-therapy-2:moi-poisson-table",
       "type": "data_interpretation",
-      "prompt": "A synthetic assay mixes 4.0e5 target cells with 7.2e7 vector genomes (MOI = 180) having effective productivity eta_trans = 0.0050. Evaluate the Poisson transduction metrics and enter numeric responses as bare numbers.",
+      "prompt": "A synthetic assay mixes 4.0×10⁵ target cells with 7.2×10⁷ vector genomes (MOI = 180) having effective productivity eta_trans = 0.0050. Evaluate the Poisson transduction metrics and enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "gene-therapy-2-objective-2"
@@ -1335,7 +1335,7 @@
         {
           "id": "kd_fold",
           "type": "numeric",
-          "prompt": "Fold increase in K_D from a +2.20 kcal/mol mismatch: exp(ddG_mm / (R*T)) with R = 1.987e-3 kcal/(mol*K).",
+          "prompt": "Fold increase in K_D from a +2.20 kcal/mol mismatch: exp(ddG_mm / (R*T)) with R = 1.987×10⁻³ kcal/(mol*K).",
           "unit": "",
           "points": 1
         },
@@ -1388,7 +1388,7 @@
         ]
       },
       "feedback": {
-        "hint": "Compute exp(2.20 / (1.987e-3 * 310.15)) and scale K_m by (1 + 2.00) = 3.00.",
+        "hint": "Compute exp(2.20 / (1.987×10⁻³ * 310.15)) and scale K_m by (1 + 2.00) = 3.00.",
         "solution": "K_D,mm / K_D,perf = 35.51-fold; K_m,app = 30.0 nM -> Knockdown = 50.0%.",
         "lesson_ids": [
           "gene-therapy-5"
@@ -1584,7 +1584,7 @@
         }
       },
       "feedback": {
-        "hint": "First compute phosphate moles n_P = (1.32e-3 g) / (330 g/mol) = 4.00 umol, then multiply by N/P = 6.0.",
+        "hint": "First compute phosphate moles n_P = (1.32×10⁻³ g) / (330 g/mol) = 4.00 umol, then multiply by N/P = 6.0.",
         "solution": "n_P = 4.00 umol; n_N = 6.0 * 4.00 = 24.00 umol.",
         "lesson_ids": [
           "gene-therapy-6"
@@ -1616,7 +1616,7 @@
               }
             },
             "feedback": {
-              "hint": "Compute n_P = 2.64e-3 / 330 mol = 8.00 umol, then multiply by 5.0.",
+              "hint": "Compute n_P = 2.64×10⁻³ / 330 mol = 8.00 umol, then multiply by 5.0.",
               "solution": "n_P = 8.00 umol; n_N = 5.0 * 8.00 = 40.00 umol.",
               "lesson_ids": [
                 "gene-therapy-6"
@@ -1814,7 +1814,7 @@
     {
       "id": "gene-therapy-7:pam-search-time",
       "type": "numeric",
-      "prompt": "A synthetic genome contains N_PAM = 3.0e8 candidate PAM motifs interrogated sequentially by N_RNP = 1000 active Cas9 RNP complexes operating independently in parallel, with mean dwell time tau_PAM = 2.0e-3 s per PAM. Calculate the characteristic search time tau_search = N_PAM * tau_PAM / N_RNP in seconds. Enter the value and unit (s).",
+      "prompt": "A synthetic genome contains N_PAM = 3.0×10⁸ candidate PAM motifs interrogated sequentially by N_RNP = 1000 active Cas9 RNP complexes operating independently in parallel, with mean dwell time tau_PAM = 2.0×10⁻³ s per PAM. Calculate the characteristic search time tau_search = N_PAM * tau_PAM / N_RNP in seconds. Enter the value and unit (s).",
       "points": 1,
       "objective_ids": [
         "gene-therapy-7-objective-1"
@@ -1831,7 +1831,7 @@
       },
       "feedback": {
         "hint": "Multiply N_PAM by tau_PAM and divide by N_RNP = 1000.",
-        "solution": "tau_search = (3.0e8 * 2.0e-3) / 1000 = 600.0 s.",
+        "solution": "tau_search = (3.0×10⁸ * 2.0×10⁻³) / 1000 = 600.0 s.",
         "lesson_ids": [
           "gene-therapy-7"
         ],
@@ -1850,7 +1850,7 @@
         "variants": [
           {
             "id": "search-02",
-            "prompt": "An alternate model has N_PAM = 2.5e8 motifs interrogated by N_RNP = 2500 active RNPs with tau_PAM = 1.5e-3 s. Calculate tau_search in seconds. Enter the value and unit (s).",
+            "prompt": "An alternate model has N_PAM = 2.5×10⁸ motifs interrogated by N_RNP = 2500 active RNPs with tau_PAM = 1.5×10⁻³ s. Calculate tau_search in seconds. Enter the value and unit (s).",
             "solution_spec": {
               "answer": 150.0,
               "unit": "s",
@@ -1862,7 +1862,7 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate (2.5e8 * 1.5e-3) / 2500.",
+              "hint": "Evaluate (2.5×10⁸ * 1.5×10⁻³) / 2500.",
               "solution": "tau_search = 150.0 s.",
               "lesson_ids": [
                 "gene-therapy-7"
@@ -1996,8 +1996,8 @@
         ]
       },
       "feedback": {
-        "hint": "Compute 1 - exp(-0.060*24) = 0.76307, multiply by 0.300 * 100%, and evaluate exp(-3.00/(1.987e-3*310.15)).",
-        "solution": "Edited = 76.31%, HDR = 22.89%, mismatch ratio = 7.6886e-03.",
+        "hint": "Compute 1 - exp(-0.060*24) = 0.76307, multiply by 0.300 * 100%, and evaluate exp(-3.00/(1.987×10⁻³*310.15)).",
+        "solution": "Edited = 76.31%, HDR = 22.89%, mismatch ratio = 7.6886×10⁻³.",
         "lesson_ids": [
           "gene-therapy-7"
         ],
@@ -2418,7 +2418,7 @@
     {
       "id": "gene-therapy-9:ddpcr-concentration",
       "type": "numeric",
-      "prompt": "A synthetic ddPCR assay partitions a sample into N_tot = 20000 droplets of uniform volume V_d = 0.80 nL (8.0e-4 uL) and observes N_neg = 9000 negative droplets. Calculate the template concentration in copies/uL (lambda_hat / V_d,uL). Enter the numerical value only.",
+      "prompt": "A synthetic ddPCR assay partitions a sample into N_tot = 20000 droplets of uniform volume V_d = 0.80 nL (8.0×10⁻⁴ uL) and observes N_neg = 9000 negative droplets. Calculate the template concentration in copies/uL (lambda_hat / V_d,uL). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "gene-therapy-9-objective-1"
@@ -2432,7 +2432,7 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Compute lambda_hat = -ln(9000 / 20000), then divide by 8.0e-4 uL.",
+        "hint": "Compute lambda_hat = -ln(9000 / 20000), then divide by 8.0×10⁻⁴ uL.",
         "solution": "lambda_hat = 0.79851 copies/droplet; C = 998.1 copies/uL.",
         "lesson_ids": [
           "gene-therapy-9"
@@ -2452,7 +2452,7 @@
         "variants": [
           {
             "id": "ddpcr-02",
-            "prompt": "An alternate ddPCR run measures N_tot = 20000 droplets (V_d = 0.85 nL = 8.5e-4 uL) with N_neg = 12000 negative droplets. Calculate template concentration in copies/uL. Enter the numerical value only.",
+            "prompt": "An alternate ddPCR run measures N_tot = 20000 droplets (V_d = 0.85 nL = 8.5×10⁻⁴ uL) with N_neg = 12000 negative droplets. Calculate template concentration in copies/uL. Enter the numerical value only.",
             "solution_spec": {
               "answer": 600.9713220776362,
               "unit": "",
@@ -2462,7 +2462,7 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Evaluate -ln(12000/20000) / 8.5e-4.",
+              "hint": "Evaluate -ln(12000/20000) / 8.5×10⁻⁴.",
               "solution": "lambda_hat = 0.51083; C = 601.0 copies/uL.",
               "lesson_ids": [
                 "gene-therapy-9"
@@ -3391,7 +3391,7 @@
       },
       "feedback": {
         "hint": "Compute n_UMI = 18000 / 6.0 = 3000, then evaluate 1 - 0.05^(1/3000).",
-        "solution": "n_UMI = 3000; p_upper,95 = 9.9808e-04.",
+        "solution": "n_UMI = 3000; p_upper,95 = 9.9808×10⁻⁴.",
         "lesson_ids": [
           "gene-therapy-12"
         ],
@@ -3421,7 +3421,7 @@
             },
             "feedback": {
               "hint": "Compute n_UMI = 20000 / 10.0 = 2000, then evaluate 1 - 0.05^(1/2000).",
-              "solution": "n_UMI = 2000; p_upper,95 = 1.4967e-03.",
+              "solution": "n_UMI = 2000; p_upper,95 = 1.4967×10⁻³.",
               "lesson_ids": [
                 "gene-therapy-12"
               ],
@@ -3814,7 +3814,7 @@
       },
       "feedback": {
         "hint": "Compute E = 10^(-1/-3.584963)-1 = 0.9008 for GT04, then 1.9008^2.5; evaluate GT03 f_full and GT02 6/5000.",
-        "solution": "GT04 R_pred = 4.981 vs measured 11.956; GT03 f_full = 0.8544; GT02 VAF = 1.2000e-03.",
+        "solution": "GT04 R_pred = 4.981 vs measured 11.956; GT03 f_full = 0.8544; GT02 VAF = 1.2000×10⁻³.",
         "lesson_ids": [
           "gene-therapy-13"
         ],
@@ -4552,7 +4552,7 @@
     {
       "id": "gene-therapy-15:synth-vg-titer",
       "type": "numeric",
-      "prompt": "A synthetic capsid suspension has total particle titer C_tot = 4.00e12 capsids/mL and UV absorbance ratio R_obs = 1.215 (R_E = 0.600, R_F = 1.350, alpha = 1.250). Calculate the full-genome concentration C_vg = f_full * C_tot in units of 10^12 vg/mL. Enter the numerical value only.",
+      "prompt": "A synthetic capsid suspension has total particle titer C_tot = 4.00×10¹² capsids/mL and UV absorbance ratio R_obs = 1.215 (R_E = 0.600, R_F = 1.350, alpha = 1.250). Calculate the full-genome concentration C_vg = f_full * C_tot in units of 10^12 vg/mL. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "gene-therapy-15-objective-1"
@@ -4586,7 +4586,7 @@
         "variants": [
           {
             "id": "synth-vg-02",
-            "prompt": "An alternate suspension has C_tot = 5.00e12 capsids/mL and R_obs = 1.185 (R_E = 0.600, R_F = 1.350, alpha = 1.250). Calculate C_vg in units of 10^12 vg/mL. Enter the numerical value only.",
+            "prompt": "An alternate suspension has C_tot = 5.00×10¹² capsids/mL and R_obs = 1.185 (R_E = 0.600, R_F = 1.350, alpha = 1.250). Calculate C_vg in units of 10^12 vg/mL. Enter the numerical value only.",
             "solution_spec": {
               "answer": 3.6966824644549763,
               "unit": "",
@@ -4731,8 +4731,8 @@
         ]
       },
       "feedback": {
-        "hint": "Compute ddPCR lambdas for VCN, harmonic half-life for episomes, and (1 - 0.05^(1/4000))*1e4.",
-        "solution": "VCN = 5.551; t_1/2,eff = 22.45 h; p_upper,95 = 7.4865e-04.",
+        "hint": "Compute ddPCR lambdas for VCN, harmonic half-life for episomes, and (1 - 0.05^(1/4000))*1×10⁴.",
+        "solution": "VCN = 5.551; t_1/2,eff = 22.45 h; p_upper,95 = 7.4865×10⁻⁴.",
         "lesson_ids": [
           "gene-therapy-15"
         ],

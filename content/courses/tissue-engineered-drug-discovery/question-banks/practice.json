@@ -99,7 +99,7 @@
     {
       "id": "tissue-engineered-drug-discovery-1:dilution-occupancy-table",
       "type": "data_interpretation",
-      "prompt": "A synthetic 3D chamber (V_media = 3.00 uL) houses 2.00e5 cells secreting a cytokine at 3.00e-21 mol/(cell*s) over 3600 s; separately, the quadratic depletion model above yields C_free = 13.956 nM at K_d = 5.00 nM. Enter numeric values as bare numbers.",
+      "prompt": "A synthetic 3D chamber (V_media = 3.00 uL) houses 2.00×10⁵ cells secreting a cytokine at 3.00×10⁻²¹ mol/(cell*s) over 3600 s; separately, the quadratic depletion model above yields C_free = 13.956 nM at K_d = 5.00 nM. Enter numeric values as bare numbers.",
       "points": 3,
       "objective_ids": [
         "tissue-engineered-drug-discovery-1-objective-2"
@@ -283,7 +283,7 @@
     {
       "id": "tissue-engineered-drug-discovery-2:isometric-flow-ul-min",
       "type": "numeric",
-      "prompt": "A synthetic reference liver compartment has V_ref = 1600 mL and Q_ref = 1280 mL/min. To build a microphysiological chip at volume reduction factor alpha_vol = 4.00e4 while matching reference residence time tau = V/Q directly, calculate the required chip flow rate in uL/min. Enter the numerical value only.",
+      "prompt": "A synthetic reference liver compartment has V_ref = 1600 mL and Q_ref = 1280 mL/min. To build a microphysiological chip at volume reduction factor alpha_vol = 4.00×10⁴ while matching reference residence time tau = V/Q directly, calculate the required chip flow rate in uL/min. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "tissue-engineered-drug-discovery-2-objective-2"
@@ -317,7 +317,7 @@
         "variants": [
           {
             "id": "flow-02",
-            "prompt": "An alternate synthetic liver compartment has V_ref = 1200 mL and Q_ref = 900 mL/min. At volume reduction factor alpha_vol = 3.00e4 with direct residence-time matching, calculate the required chip flow rate in uL/min. Enter the numerical value only.",
+            "prompt": "An alternate synthetic liver compartment has V_ref = 1200 mL and Q_ref = 900 mL/min. At volume reduction factor alpha_vol = 3.00×10⁴ with direct residence-time matching, calculate the required chip flow rate in uL/min. Enter the numerical value only.",
             "solution_spec": {
               "answer": 30.0,
               "unit": "",
@@ -327,7 +327,7 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Compute V_chip = 1200 mL / 3.00e4 in uL and divide by tau_ref = 1200/900 min.",
+              "hint": "Compute V_chip = 1200 mL / 3.00×10⁴ in uL and divide by tau_ref = 1200/900 min.",
               "solution": "V_chip = 40.0 uL and tau_ref = 1.3333 min, so Q_chip = 30 uL/min.",
               "lesson_ids": [
                 "tissue-engineered-drug-discovery-2"
@@ -341,7 +341,7 @@
     {
       "id": "tissue-engineered-drug-discovery-2:allometric-flow-ul-min",
       "type": "numeric",
-      "prompt": "Using the same synthetic reference liver (Q_ref = 1280 mL/min) and mass reduction factor alpha = 4.00e4, apply pure metabolic allometric flow scaling Q_allo = Q_ref * alpha^(-0.75). Calculate Q_allo in uL/min. Enter the numerical value only.",
+      "prompt": "Using the same synthetic reference liver (Q_ref = 1280 mL/min) and mass reduction factor alpha = 4.00×10⁴, apply pure metabolic allometric flow scaling Q_allo = Q_ref * alpha^(-0.75). Calculate Q_allo in uL/min. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "tissue-engineered-drug-discovery-2-objective-1"
@@ -355,8 +355,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Convert 1280 mL/min to uL/min (1.28e6 uL/min) and multiply by (4.00e4)^(-0.75).",
-        "solution": "Q_allo = 1.28e6 * (4.00e4)^(-0.75) = 452.5 uL/min.",
+        "hint": "Convert 1280 mL/min to uL/min (1.28×10⁶ uL/min) and multiply by (4.00×10⁴)^(-0.75).",
+        "solution": "Q_allo = 1.28×10⁶ * (4.00×10⁴)^(-0.75) = 452.5 uL/min.",
         "lesson_ids": [
           "tissue-engineered-drug-discovery-2"
         ],
@@ -373,7 +373,7 @@
     {
       "id": "tissue-engineered-drug-discovery-2:scaling-ratio-table",
       "type": "data_interpretation",
-      "prompt": "A coupled synthetic kidney module has V_k,ref = 320 mL and Q_k,ref = 960 mL/min at alpha_vol = 4.00e4 alongside the 40.0 uL liver module under allometric flow Q_allo = 452.55 uL/min. Enter numeric fields as bare numbers.",
+      "prompt": "A coupled synthetic kidney module has V_k,ref = 320 mL and Q_k,ref = 960 mL/min at alpha_vol = 4.00×10⁴ alongside the 40.0 uL liver module under allometric flow Q_allo = 452.55 uL/min. Enter numeric fields as bare numbers.",
       "points": 3,
       "objective_ids": [
         "tissue-engineered-drug-discovery-2-objective-3"
@@ -491,7 +491,7 @@
     {
       "id": "tissue-engineered-drug-discovery-2:tau-exponent-check",
       "type": "single_choice",
-      "prompt": "If organ mass is scaled down by a factor alpha = 1.00e4 using Q proportional to M^(3/4) and V proportional to M^1, by what factor does residence time tau = V/Q decrease on the chip?",
+      "prompt": "If organ mass is scaled down by a factor alpha = 1.00×10⁴ using Q proportional to M^(3/4) and V proportional to M^1, by what factor does residence time tau = V/Q decrease on the chip?",
       "options": [
         "A factor of 10 (since 10^4^(1/4) = 10).",
         "A factor of 1000 (since 10^4^(3/4) = 1000).",
@@ -557,7 +557,7 @@
     {
       "id": "tissue-engineered-drug-discovery-3:slab-damkohler",
       "type": "numeric",
-      "prompt": "A synthetic single-side-perfused hydrogel slab of thickness L = 150 um has zero-order oxygen uptake R_max = 0.0080 mol/(m^3*s), effective diffusivity D_eff = 1.50e-9 m^2/s, and perfused surface concentration C_0 = 0.200 mol/m^3. Calculate the dimensionless Damkohler number Da. Enter the numerical value only.",
+      "prompt": "A synthetic single-side-perfused hydrogel slab of thickness L = 150 um has zero-order oxygen uptake R_max = 0.0080 mol/(m^3*s), effective diffusivity D_eff = 1.50×10⁻⁹ m^2/s, and perfused surface concentration C_0 = 0.200 mol/m^3. Calculate the dimensionless Damkohler number Da. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "tissue-engineered-drug-discovery-3-objective-1"
@@ -572,7 +572,7 @@
       },
       "feedback": {
         "hint": "Compute Da = R_max * L^2 / (D_eff * C_0) with L in meters.",
-        "solution": "Da = 0.0080 * (1.50e-4)^2 / (1.50e-9 * 0.200) = 0.6000.",
+        "solution": "Da = 0.0080 * (1.50×10⁻⁴)^2 / (1.50×10⁻⁹ * 0.200) = 0.6000.",
         "lesson_ids": [
           "tissue-engineered-drug-discovery-3"
         ],
@@ -591,7 +591,7 @@
         "variants": [
           {
             "id": "da-02",
-            "prompt": "An alternate synthetic hydrogel slab of thickness L = 200 um has R_max = 0.0075 mol/(m^3*s), D_eff = 1.50e-9 m^2/s, and C_0 = 0.200 mol/m^3. Calculate the dimensionless Damkohler number Da. Enter the numerical value only.",
+            "prompt": "An alternate synthetic hydrogel slab of thickness L = 200 um has R_max = 0.0075 mol/(m^3*s), D_eff = 1.50×10⁻⁹ m^2/s, and C_0 = 0.200 mol/m^3. Calculate the dimensionless Damkohler number Da. Enter the numerical value only.",
             "solution_spec": {
               "answer": 1.0,
               "unit": "",
@@ -601,8 +601,8 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Evaluate R_max * L^2 / (D_eff * C_0) with L = 2.00e-4 m.",
-              "solution": "Da = 0.0075 * (2.00e-4)^2 / (1.50e-9 * 0.200) = 1.0000.",
+              "hint": "Evaluate R_max * L^2 / (D_eff * C_0) with L = 2.00×10⁻⁴ m.",
+              "solution": "Da = 0.0075 * (2.00×10⁻⁴)^2 / (1.50×10⁻⁹ * 0.200) = 1.0000.",
               "lesson_ids": [
                 "tissue-engineered-drug-discovery-3"
               ],
@@ -615,7 +615,7 @@
     {
       "id": "tissue-engineered-drug-discovery-3:slab-effectiveness",
       "type": "numeric",
-      "prompt": "A planar 3D hydrogel slab of half-thickness L = 200 um carries a first-order enzymatic reaction with k_1 = 0.090 s^-1 and substrate D_eff = 4.00e-10 m^2/s. Calculate the dimensionless Thiele effectiveness factor eta = tanh(phi)/phi. Enter the numerical value only.",
+      "prompt": "A planar 3D hydrogel slab of half-thickness L = 200 um carries a first-order enzymatic reaction with k_1 = 0.090 s^-1 and substrate D_eff = 4.00×10⁻¹⁰ m^2/s. Calculate the dimensionless Thiele effectiveness factor eta = tanh(phi)/phi. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "tissue-engineered-drug-discovery-3-objective-2"
@@ -630,7 +630,7 @@
       },
       "feedback": {
         "hint": "First compute phi = L * sqrt(k_1 / D_eff), then eta = tanh(phi) / phi.",
-        "solution": "phi = 2.00e-4 * sqrt(0.090 / 4.00e-10) = 3.0000, so eta = 0.3317.",
+        "solution": "phi = 2.00×10⁻⁴ * sqrt(0.090 / 4.00×10⁻¹⁰) = 3.0000, so eta = 0.3317.",
         "lesson_ids": [
           "tissue-engineered-drug-discovery-3"
         ],
@@ -647,7 +647,7 @@
     {
       "id": "tissue-engineered-drug-discovery-3:transport-limits-table",
       "type": "data_interpretation",
-      "prompt": "Evaluate oxygen and matrix-diffusion limits for a synthetic hydrogel (porosity 0.80, partition 0.90, tortuosity 1.60, D_0 = 2.00e-9 m^2/s), basal slab concentration at Da = 0.600 (C_0 = 0.200 mol/m^3), and critical spherical spheroid radius (D_eff = 1.50e-9 m^2/s, R_max = 0.0080 mol/(m^3*s), C_0 = 0.200 mol/m^3). Enter numeric fields as bare numbers.",
+      "prompt": "Evaluate oxygen and matrix-diffusion limits for a synthetic hydrogel (porosity 0.80, partition 0.90, tortuosity 1.60, D_0 = 2.00×10⁻⁹ m^2/s), basal slab concentration at Da = 0.600 (C_0 = 0.200 mol/m^3), and critical spherical spheroid radius (D_eff = 1.50×10⁻⁹ m^2/s, R_max = 0.0080 mol/(m^3*s), C_0 = 0.200 mol/m^3). Enter numeric fields as bare numbers.",
       "points": 4,
       "objective_ids": [
         "tissue-engineered-drug-discovery-3-objective-3"
@@ -727,7 +727,7 @@
       },
       "feedback": {
         "hint": "Use D_eff = D_0 * eps * K_p / tau_tort, C(0) = C_0 * (1 - Da/2), and R_s,max = sqrt(6 * D_eff * C_0 / R_max).",
-        "solution": "D_eff = 0.900e-9 m^2/s, C(0) = 0.140 mol/m^3, R_s,max = 474.3 um.",
+        "solution": "D_eff = 0.900×10⁻⁹ m^2/s, C(0) = 0.140 mol/m^3, R_s,max = 474.3 um.",
         "lesson_ids": [
           "tissue-engineered-drug-discovery-3"
         ],
@@ -848,7 +848,7 @@
     {
       "id": "tissue-engineered-drug-discovery-4:wall-shear-pa",
       "type": "numeric",
-      "prompt": "Culture medium (viscosity 8.00e-4 Pa*s) perfuses a rectangular microchannel (width 500 um, height 100 um) at Q = 18.0 uL/min. Using the parallel-plate approximation, calculate wall shear stress tau_w in Pa. Enter the value and unit.",
+      "prompt": "Culture medium (viscosity 8.00×10⁻⁴ Pa*s) perfuses a rectangular microchannel (width 500 um, height 100 um) at Q = 18.0 uL/min. Using the parallel-plate approximation, calculate wall shear stress tau_w in Pa. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "tissue-engineered-drug-discovery-4-objective-1"
@@ -866,8 +866,8 @@
         }
       },
       "feedback": {
-        "hint": "Convert Q to m^3/s (1 uL/min = 1e-9/60 m^3/s) and evaluate tau_w = 6 * mu * Q / (w * h^2).",
-        "solution": "tau_w = 6 * 8.00e-4 * 3.00e-10 / (5.00e-4 * 1.00e-8) = 0.2880 Pa.",
+        "hint": "Convert Q to m^3/s (1 uL/min = 1×10⁻⁹/60 m^3/s) and evaluate tau_w = 6 * mu * Q / (w * h^2).",
+        "solution": "tau_w = 6 * 8.00×10⁻⁴ * 3.00×10⁻¹⁰ / (5.00×10⁻⁴ * 1.00×10⁻⁸) = 0.2880 Pa.",
         "lesson_ids": [
           "tissue-engineered-drug-discovery-4"
         ],
@@ -886,7 +886,7 @@
         "variants": [
           {
             "id": "tau-02",
-            "prompt": "An alternate microchannel (width 600 um, height 100 um, viscosity 8.00e-4 Pa*s) runs at Q = 12.0 uL/min. Calculate wall shear stress tau_w in Pa. Enter the value and unit.",
+            "prompt": "An alternate microchannel (width 600 um, height 100 um, viscosity 8.00×10⁻⁴ Pa*s) runs at Q = 12.0 uL/min. Calculate wall shear stress tau_w in Pa. Enter the value and unit.",
             "solution_spec": {
               "answer": 0.16000000000000003,
               "unit": "Pa",
@@ -900,7 +900,7 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate 6 * mu * Q / (w * h^2) with Q = 2.00e-10 m^3/s and w = 6.00e-4 m.",
+              "hint": "Evaluate 6 * mu * Q / (w * h^2) with Q = 2.00×10⁻¹⁰ m^3/s and w = 6.00×10⁻⁴ m.",
               "solution": "tau_w = 0.1600 Pa.",
               "lesson_ids": [
                 "tissue-engineered-drug-discovery-4"
@@ -914,7 +914,7 @@
     {
       "id": "tissue-engineered-drug-discovery-4:peclet-transverse",
       "type": "numeric",
-      "prompt": "In the same 500 um wide microchannel at Q = 18.0 uL/min, a dissolved test molecule has diffusivity D = 5.00e-10 m^2/s. Calculate the dimensionless transverse Peclet number Pe_h = Q / (w * D). Enter the numerical value only.",
+      "prompt": "In the same 500 um wide microchannel at Q = 18.0 uL/min, a dissolved test molecule has diffusivity D = 5.00×10⁻¹⁰ m^2/s. Calculate the dimensionless transverse Peclet number Pe_h = Q / (w * D). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "tissue-engineered-drug-discovery-4-objective-2"
@@ -928,8 +928,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Convert Q to m^3/s (3.00e-10 m^3/s) and divide by w * D.",
-        "solution": "Pe_h = 3.00e-10 / (5.00e-4 * 5.00e-10) = 1200.0000.",
+        "hint": "Convert Q to m^3/s (3.00×10⁻¹⁰ m^3/s) and divide by w * D.",
+        "solution": "Pe_h = 3.00×10⁻¹⁰ / (5.00×10⁻⁴ * 5.00×10⁻¹⁰) = 1200.0000.",
         "lesson_ids": [
           "tissue-engineered-drug-discovery-4"
         ],
@@ -946,7 +946,7 @@
     {
       "id": "tissue-engineered-drug-discovery-4:microchannel-hydro-table",
       "type": "data_interpretation",
-      "prompt": "For the synthetic microchannel above (w = 500 um, h = 100 um, L_ch = 25.0 mm, Q = 18.0 uL/min, rho = 1000 kg/m^3, mu = 8.00e-4 Pa*s, Pe_h = 1.20), compute Reynolds number, pressure drop, and Taylor-Aris dispersion enhancement. Enter numeric fields as bare numbers.",
+      "prompt": "For the synthetic microchannel above (w = 500 um, h = 100 um, L_ch = 25.0 mm, Q = 18.0 uL/min, rho = 1000 kg/m^3, mu = 8.00×10⁻⁴ Pa*s, Pe_h = 1.20), compute Reynolds number, pressure drop, and Taylor-Aris dispersion enhancement. Enter numeric fields as bare numbers.",
       "points": 4,
       "objective_ids": [
         "tissue-engineered-drug-discovery-4-objective-3"
@@ -1300,7 +1300,7 @@
         ]
       },
       "feedback": {
-        "hint": "Compute 1/(2*pi*1300*0.400e-6) and evaluate Re(Z) at omega = 2*pi*12.5.",
+        "hint": "Compute 1/(2*pi*1300*0.400×10⁻⁶) and evaluate Re(Z) at omega = 2*pi*12.5.",
         "solution": "f_c = 306.07 Hz, Re(Z at 12.5 Hz) = 1347.84 Ohm.",
         "lesson_ids": [
           "tissue-engineered-drug-discovery-5"
@@ -1422,7 +1422,7 @@
     {
       "id": "tissue-engineered-drug-discovery-6:papp-ab",
       "type": "numeric",
-      "prompt": "Under sink conditions across a 0.330 cm^2 barrier, a compound dosed apically at C_0 = 12.0 uM (12.0 nmol/cm^3) appears in the basolateral receiver at dQ/dt = 7.92e-5 nmol/s. Calculate P_app(A->B) in units of 10^-5 cm/s (e.g. enter 2.0 for 2.0e-5 cm/s). Enter the numerical value only.",
+      "prompt": "Under sink conditions across a 0.330 cm^2 barrier, a compound dosed apically at C_0 = 12.0 uM (12.0 nmol/cm^3) appears in the basolateral receiver at dQ/dt = 7.92×10⁻⁵ nmol/s. Calculate P_app(A->B) in units of 10^-5 cm/s (e.g. enter 2.0 for 2.0×10⁻⁵ cm/s). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "tissue-engineered-drug-discovery-6-objective-1"
@@ -1437,7 +1437,7 @@
       },
       "feedback": {
         "hint": "Compute P_app = (dQ/dt) / (A_mem * C_0) in cm/s, then multiply by 10^5.",
-        "solution": "P_app = 7.92e-5 / (0.330 * 12.0) = 2.000e-05 cm/s = 2.000 x 10^-5 cm/s.",
+        "solution": "P_app = 7.92×10⁻⁵ / (0.330 * 12.0) = 2.000×10⁻⁵ cm/s = 2.000 x 10^-5 cm/s.",
         "lesson_ids": [
           "tissue-engineered-drug-discovery-6"
         ],
@@ -1456,7 +1456,7 @@
         "variants": [
           {
             "id": "papp-02",
-            "prompt": "In an alternate sink-condition run across 0.330 cm^2 at C_0 = 10.0 uM (10.0 nmol/cm^3), receiver flux is dQ/dt = 6.60e-5 nmol/s. Calculate P_app(A->B) in units of 10^-5 cm/s. Enter the numerical value only.",
+            "prompt": "In an alternate sink-condition run across 0.330 cm^2 at C_0 = 10.0 uM (10.0 nmol/cm^3), receiver flux is dQ/dt = 6.60×10⁻⁵ nmol/s. Calculate P_app(A->B) in units of 10^-5 cm/s. Enter the numerical value only.",
             "solution_spec": {
               "answer": 1.9999999999999998,
               "unit": "",
@@ -1466,8 +1466,8 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Compute 6.60e-5 / (0.330 * 10.0) in cm/s and express in 10^-5 cm/s.",
-              "solution": "P_app = 2.000e-05 cm/s = 2.000 x 10^-5 cm/s.",
+              "hint": "Compute 6.60×10⁻⁵ / (0.330 * 10.0) in cm/s and express in 10^-5 cm/s.",
+              "solution": "P_app = 2.000×10⁻⁵ cm/s = 2.000 x 10^-5 cm/s.",
               "lesson_ids": [
                 "tissue-engineered-drug-discovery-6"
               ],
@@ -1480,7 +1480,7 @@
     {
       "id": "tissue-engineered-drug-discovery-6:efflux-ratio",
       "type": "numeric",
-      "prompt": "In the paired basolateral-to-apical experiment under identical geometry (0.330 cm^2, C_0 = 12.0 nmol/cm^3), receiver appearance rate is dQ/dt = 2.772e-4 nmol/s. Given P_app(A->B) = 2.00e-5 cm/s, calculate the dimensionless efflux ratio ER = P_app(B->A)/P_app(A->B). Enter the numerical value only.",
+      "prompt": "In the paired basolateral-to-apical experiment under identical geometry (0.330 cm^2, C_0 = 12.0 nmol/cm^3), receiver appearance rate is dQ/dt = 2.772×10⁻⁴ nmol/s. Given P_app(A->B) = 2.00×10⁻⁵ cm/s, calculate the dimensionless efflux ratio ER = P_app(B->A)/P_app(A->B). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "tissue-engineered-drug-discovery-6-objective-2"
@@ -1494,8 +1494,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Compute P_app(B->A) and divide by P_app(A->B) = 2.00e-5 cm/s.",
-        "solution": "P_app(B->A) = 7.00e-5 cm/s, so ER = 7.00 / 2.00 = 3.50.",
+        "hint": "Compute P_app(B->A) and divide by P_app(A->B) = 2.00×10⁻⁵ cm/s.",
+        "solution": "P_app(B->A) = 7.00×10⁻⁵ cm/s, so ER = 7.00 / 2.00 = 3.50.",
         "lesson_ids": [
           "tissue-engineered-drug-discovery-6"
         ],
@@ -1512,7 +1512,7 @@
     {
       "id": "tissue-engineered-drug-discovery-6:permeability-series-table",
       "type": "data_interpretation",
-      "prompt": "If blank insert-plus-UBL permeability is P_blank = 8.00e-5 cm/s alongside P_total(A->B) = 2.00e-5 cm/s, and total mass dosed was 2.40 nmol with end masses 1.84 nmol (donor), 0.28 nmol (receiver), and 0.08 nmol (cell/membrane), complete the reconciliation. Enter numeric fields as bare numbers.",
+      "prompt": "If blank insert-plus-UBL permeability is P_blank = 8.00×10⁻⁵ cm/s alongside P_total(A->B) = 2.00×10⁻⁵ cm/s, and total mass dosed was 2.40 nmol with end masses 1.84 nmol (donor), 0.28 nmol (receiver), and 0.08 nmol (cell/membrane), complete the reconciliation. Enter numeric fields as bare numbers.",
       "points": 3,
       "objective_ids": [
         "tissue-engineered-drug-discovery-6-objective-3"
@@ -1575,7 +1575,7 @@
       },
       "feedback": {
         "hint": "Use 1/P_cell = 1/P_total - 1/P_blank and sum recovered masses over 2.40 nmol.",
-        "solution": "P_cell = 2.667e-5 cm/s and R_MB = 91.67%.",
+        "solution": "P_cell = 2.667×10⁻⁵ cm/s and R_MB = 91.67%.",
         "lesson_ids": [
           "tissue-engineered-drug-discovery-6"
         ],
@@ -1754,7 +1754,7 @@
     {
       "id": "tissue-engineered-drug-discovery-7:sorp-penetration-um",
       "type": "numeric",
-      "prompt": "A test compound diffuses into a thick PDMS wall with sorption diffusivity D_PDMS = 2.00e-7 cm^2/s over t = 7200 s. Calculate the characteristic diffusive penetration depth delta_sorp = sqrt(2 * D_PDMS * t) in um. Enter the value and unit.",
+      "prompt": "A test compound diffuses into a thick PDMS wall with sorption diffusivity D_PDMS = 2.00×10⁻⁷ cm^2/s over t = 7200 s. Calculate the characteristic diffusive penetration depth delta_sorp = sqrt(2 * D_PDMS * t) in um. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "tissue-engineered-drug-discovery-7-objective-2"
@@ -1770,8 +1770,8 @@
         }
       },
       "feedback": {
-        "hint": "Compute delta_sorp in cm, then convert cm to um (1 cm = 1e4 um).",
-        "solution": "delta_sorp = sqrt(2 * 2.00e-7 * 7200) = 0.05367 cm = 536.7 um.",
+        "hint": "Compute delta_sorp in cm, then convert cm to um (1 cm = 1×10⁴ um).",
+        "solution": "delta_sorp = sqrt(2 * 2.00×10⁻⁷ * 7200) = 0.05367 cm = 536.7 um.",
         "lesson_ids": [
           "tissue-engineered-drug-discovery-7"
         ],
@@ -1788,7 +1788,7 @@
     {
       "id": "tissue-engineered-drug-discovery-7:sorption-mitigation-table",
       "type": "data_interpretation",
-      "prompt": "Compare sorption across: (a) wetted area 0.500 cm^2, media volume 2.50e-3 cm^3, delta_sorp = 0.053666 cm; (b) serum medium with f_u,med = 0.500, K_PDMS = 3.00, r_V = 1.00; and (c) a COC chip with gasket ratio r_V = 0.080 (f_u,med = 1.0, K_PDMS = 3.00). Enter numeric fields as bare numbers.",
+      "prompt": "Compare sorption across: (a) wetted area 0.500 cm^2, media volume 2.50×10⁻³ cm^3, delta_sorp = 0.053666 cm; (b) serum medium with f_u,med = 0.500, K_PDMS = 3.00, r_V = 1.00; and (c) a COC chip with gasket ratio r_V = 0.080 (f_u,med = 1.0, K_PDMS = 3.00). Enter numeric fields as bare numbers.",
       "points": 4,
       "objective_ids": [
         "tissue-engineered-drug-discovery-7-objective-3"
@@ -3493,7 +3493,7 @@
       },
       "feedback": {
         "hint": "Compute C_free = C_nom / (1 + K_PDMS * r_V) in pmol/cm^3 (1 uM = 1000 pmol/cm^3), then flux / C_free.",
-        "solution": "f_free = 0.500 -> C_free = 5000 pmol/cm^3 -> P_app,pred = 2.000 x 10^-5 cm/s (twice the erroneously reported nominal 1.00e-5).",
+        "solution": "f_free = 0.500 -> C_free = 5000 pmol/cm^3 -> P_app,pred = 2.000 x 10^-5 cm/s (twice the erroneously reported nominal 1.00×10⁻⁵).",
         "lesson_ids": [
           "tissue-engineered-drug-discovery-13"
         ],
@@ -3542,7 +3542,7 @@
           "type": "single_choice",
           "prompt": "What is the primary diagnostic finding in record MPS04?",
           "options": [
-            "measured_p_app_cm_s (1.00e-5) was erroneously normalized by nominal C_nom instead of sorption-corrected C_free (2.00e-5).",
+            "measured_p_app_cm_s (1.00×10⁻⁵) was erroneously normalized by nominal C_nom instead of sorption-corrected C_free (2.00×10⁻⁵).",
             "Wall shear stress tau_w failed Poiseuille conservation.",
             "TEER was unrecorded in MPS04."
           ],
@@ -3590,7 +3590,7 @@
       },
       "feedback": {
         "hint": "Recompute f_free for MPS03 (1/(1+2*4)=1/9), Z' for MPS05, and (1300-100)*0.33 for MPS06.",
-        "solution": "MPS03 P_app = 2.70e-5 cm/s, MPS05 Z' = 0.7100, MPS06 TEER = 396.0 Ohm*cm^2.",
+        "solution": "MPS03 P_app = 2.70×10⁻⁵ cm/s, MPS05 Z' = 0.7100, MPS06 TEER = 396.0 Ohm*cm^2.",
         "lesson_ids": [
           "tissue-engineered-drug-discovery-13"
         ],
@@ -3769,7 +3769,7 @@
     {
       "id": "tissue-engineered-drug-discovery-14:coupled-da",
       "type": "numeric",
-      "prompt": "The same concept uses a single-side-perfused hydrogel slab of thickness L = 170 um with R_max = 0.0070 mol/(m^3*s), D_eff = 1.70e-9 m^2/s, and C_0 = 0.200 mol/m^3. Calculate its Damkohler number Da. Enter the numerical value only.",
+      "prompt": "The same concept uses a single-side-perfused hydrogel slab of thickness L = 170 um with R_max = 0.0070 mol/(m^3*s), D_eff = 1.70×10⁻⁹ m^2/s, and C_0 = 0.200 mol/m^3. Calculate its Damkohler number Da. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "tissue-engineered-drug-discovery-14-objective-1"
@@ -4293,7 +4293,7 @@
     {
       "id": "tissue-engineered-drug-discovery-15:synth-damkohler",
       "type": "numeric",
-      "prompt": "In an integrated gut-liver MPS audit, a 160 um hydrogel slab has R_max = 0.0060 mol/(m^3*s), D_eff = 1.80e-9 m^2/s, and C_0 = 0.200 mol/m^3. Calculate its Damkohler number Da. Enter the numerical value only.",
+      "prompt": "In an integrated gut-liver MPS audit, a 160 um hydrogel slab has R_max = 0.0060 mol/(m^3*s), D_eff = 1.80×10⁻⁹ m^2/s, and C_0 = 0.200 mol/m^3. Calculate its Damkohler number Da. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "tissue-engineered-drug-discovery-15-objective-1"
@@ -4327,7 +4327,7 @@
         "variants": [
           {
             "id": "da16-02",
-            "prompt": "In an alternate integrated audit, a 150 um hydrogel slab has R_max = 0.0080 mol/(m^3*s), D_eff = 1.80e-9 m^2/s, and C_0 = 0.200 mol/m^3. Calculate Da. Enter the numerical value only.",
+            "prompt": "In an alternate integrated audit, a 150 um hydrogel slab has R_max = 0.0080 mol/(m^3*s), D_eff = 1.80×10⁻⁹ m^2/s, and C_0 = 0.200 mol/m^3. Calculate Da. Enter the numerical value only.",
             "solution_spec": {
               "answer": 0.49999999999999994,
               "unit": "",
@@ -4337,7 +4337,7 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Evaluate 0.0080*(150e-6)^2/(1.80e-9*0.200).",
+              "hint": "Evaluate 0.0080*(150e-6)^2/(1.80×10⁻⁹*0.200).",
               "solution": "Da = 0.5000.",
               "lesson_ids": [
                 "tissue-engineered-drug-discovery-15"

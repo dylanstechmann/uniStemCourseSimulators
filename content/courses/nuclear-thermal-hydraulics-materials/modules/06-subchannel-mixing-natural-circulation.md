@@ -26,7 +26,7 @@ Doubling decay power increases passive mass flow only by $2^{1/3} \approx 1.260$
 
 First, consider two subchannels with $\dot{m}_1 = \dot{m}_2 = 0.300\text{ kg/s}$, $q'_1 = 36.0\text{ kW/m}$, $q'_2 = 24.0\text{ kW/m}$, entering an axial step $\Delta z = 0.50\text{ m}$ at $h_1 - h_2 = 20.0\text{ kJ/kg}$ with $W'_{12} = 0.120\text{ kg/(m}\cdot\text{s)}$. Hot-channel enthalpy rise over $\Delta z$ is:
 
-$$\Delta h_1 = \frac{\left[36.0 - 0.120(20.0)\right](0.50)}{0.300} = \frac{16.80}{0.300} = 56.00\text{ kJ/kg},$$
+$$\Delta h_1 = \frac{\left[36.0 - 0.120(20.0)\right]\!(0.50)}{0.300} = \frac{16.80}{0.300} = 56.00\text{ kJ/kg},$$
 
 compared with $60.00\text{ kJ/kg}$ without mixing.
 

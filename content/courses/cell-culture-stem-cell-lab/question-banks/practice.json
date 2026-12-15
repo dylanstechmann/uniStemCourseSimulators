@@ -6,7 +6,7 @@
     {
       "id": "cell-culture-stem-cell-lab-1:reynolds-downflow",
       "type": "numeric",
-      "prompt": "A synthetic biosafety cabinet downflow channel has hydraulic diameter D_h = 0.080 m and mean air speed v = 0.35 m/s (air density 1.20 kg/m^3, viscosity 1.81e-5 Pa*s). Calculate the dimensionless channel Reynolds number Re. Enter the numerical value only.",
+      "prompt": "A synthetic biosafety cabinet downflow channel has hydraulic diameter D_h = 0.080 m and mean air speed v = 0.35 m/s (air density 1.20 kg/m^3, viscosity 1.81×10⁻⁵ Pa*s). Calculate the dimensionless channel Reynolds number Re. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "cell-culture-stem-cell-lab-1-objective-1"
@@ -21,7 +21,7 @@
       },
       "feedback": {
         "hint": "Compute Re = rho * v * D_h / mu using consistent SI units.",
-        "solution": "Re = (1.20 * 0.35 * 0.080) / 1.81e-5 = 1856.35.",
+        "solution": "Re = (1.20 * 0.35 * 0.080) / 1.81×10⁻⁵ = 1856.35.",
         "lesson_ids": [
           "cell-culture-stem-cell-lab-1"
         ],
@@ -40,7 +40,7 @@
         "variants": [
           {
             "id": "q1-v2",
-            "prompt": "An alternate synthetic cabinet channel has hydraulic diameter D_h = 0.075 m and mean air speed v = 0.42 m/s (air density 1.20 kg/m^3, viscosity 1.81e-5 Pa*s). Calculate the dimensionless channel Reynolds number Re. Enter the numerical value only.",
+            "prompt": "An alternate synthetic cabinet channel has hydraulic diameter D_h = 0.075 m and mean air speed v = 0.42 m/s (air density 1.20 kg/m^3, viscosity 1.81×10⁻⁵ Pa*s). Calculate the dimensionless channel Reynolds number Re. Enter the numerical value only.",
             "solution_spec": {
               "answer": 2088.3977900552486,
               "unit": "",
@@ -50,8 +50,8 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Evaluate Re = (1.20 * 0.42 * 0.075) / 1.81e-5.",
-              "solution": "Re = (1.20 * 0.42 * 0.075) / 1.81e-5 = 2088.40.",
+              "hint": "Evaluate Re = (1.20 * 0.42 * 0.075) / 1.81×10⁻⁵.",
+              "solution": "Re = (1.20 * 0.42 * 0.075) / 1.81×10⁻⁵ = 2088.40.",
               "lesson_ids": [
                 "cell-culture-stem-cell-lab-1"
               ],
@@ -98,7 +98,7 @@
     {
       "id": "cell-culture-stem-cell-lab-1:airflow-hepa-table",
       "type": "data_interpretation",
-      "prompt": "Evaluate a synthetic Class II cabinet configuration: two 99.97% HEPA filters in series, a 5.0 um aqueous droplet (rho_p = 1050 kg/m^3, rho_a = 1.20 kg/m^3, mu = 1.81e-5 Pa*s, g = 9.81 m/s^2), and sash exhaust Q_exh = 0.180 m^3/s across sash area A_sash = 0.360 m^2. Enter numeric values as bare numbers.",
+      "prompt": "Evaluate a synthetic Class II cabinet configuration: two 99.97% HEPA filters in series, a 5.0 um aqueous droplet (rho_p = 1050 kg/m^3, rho_a = 1.20 kg/m^3, mu = 1.81×10⁻⁵ Pa*s, g = 9.81 m/s^2), and sash exhaust Q_exh = 0.180 m^3/s across sash area A_sash = 0.360 m^2. Enter numeric values as bare numbers.",
       "points": 4,
       "objective_ids": [
         "cell-culture-stem-cell-lab-1-objective-2"
@@ -128,10 +128,10 @@
         {
           "id": "leak_regime",
           "type": "single_choice",
-          "prompt": "What happens to net penetration if a 0.05% (5e-4) gasket bypass leak occurs around the filter cascade?",
+          "prompt": "What happens to net penetration if a 0.05% (5×10⁻⁴) gasket bypass leak occurs around the filter cascade?",
           "options": [
-            "Bypass leakage (~5.0e-4) dominates intact filter penetration (9.0e-8) by orders of magnitude",
-            "Series filters cancel gasket leaks multiplicatively to 2.5e-7",
+            "Bypass leakage (~5.0×10⁻⁴) dominates intact filter penetration (9.0×10⁻⁸) by orders of magnitude",
+            "Series filters cancel gasket leaks multiplicatively to 2.5×10⁻⁷",
             "Laminar downflow eliminates particle transport through gasket gaps"
           ],
           "points": 1
@@ -178,7 +178,7 @@
       },
       "feedback": {
         "hint": "Multiply (1 - 0.9997)^2 for P_tot, convert Stokes m/s to mm/s (*1000), and divide Q_exh by A_sash.",
-        "solution": "P_tot = 9.00e-08, v_s = 0.7895 mm/s, v_in = 0.500 m/s, and bypass leakage dominates intact filter media.",
+        "solution": "P_tot = 9.00×10⁻⁸, v_s = 0.7895 mm/s, v_in = 0.500 m/s, and bypass leakage dominates intact filter media.",
         "lesson_ids": [
           "cell-culture-stem-cell-lab-1"
         ],
@@ -314,7 +314,7 @@
       },
       "feedback": {
         "hint": "Compute (N_live / k) * D * 10^4, then divide by 10^6.",
-        "solution": "Mean per square = 216/4 = 54.0; C_v = 54.0 * 2.0 * 1e4 = 1.080 x 10^6 cells/mL.",
+        "solution": "Mean per square = 216/4 = 54.0; C_v = 54.0 * 2.0 * 1×10⁴ = 1.080 x 10^6 cells/mL.",
         "lesson_ids": [
           "cell-culture-stem-cell-lab-2"
         ],
@@ -343,8 +343,8 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Evaluate (285 / 5) * 2.5 * 1e4 / 1e6.",
-              "solution": "Mean per square = 285/5 = 57.0; C_v = 57.0 * 2.5 * 1e4 / 1e6 = 1.425 x 10^6 cells/mL.",
+              "hint": "Evaluate (285 / 5) * 2.5 * 1×10⁴ / 1×10⁶.",
+              "solution": "Mean per square = 285/5 = 57.0; C_v = 57.0 * 2.5 * 1×10⁴ / 1×10⁶ = 1.425 x 10^6 cells/mL.",
               "lesson_ids": [
                 "cell-culture-stem-cell-lab-2"
               ],
@@ -590,7 +590,7 @@
     {
       "id": "cell-culture-stem-cell-lab-3:lag-doubling-time",
       "type": "numeric",
-      "prompt": "A synthetic culture seeded at N_0 = 2.0e5 viable cells reaches N_f = 1.6e6 cells at t = 78.0 h, including an initial lag duration t_lag = 12.0 h before exponential growth begins. Calculate the lag-corrected doubling time t_d in hours. Enter the value and unit.",
+      "prompt": "A synthetic culture seeded at N_0 = 2.0×10⁵ viable cells reaches N_f = 1.6×10⁶ cells at t = 78.0 h, including an initial lag duration t_lag = 12.0 h before exponential growth begins. Calculate the lag-corrected doubling time t_d in hours. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "cell-culture-stem-cell-lab-3-objective-1"
@@ -626,7 +626,7 @@
         "variants": [
           {
             "id": "q1-v2",
-            "prompt": "An alternate synthetic culture seeded at N_0 = 1.5e5 viable cells reaches N_f = 2.4e6 cells at t = 90.0 h, including an initial lag duration t_lag = 10.0 h. Calculate the lag-corrected doubling time t_d in hours. Enter the value and unit.",
+            "prompt": "An alternate synthetic culture seeded at N_0 = 1.5×10⁵ viable cells reaches N_f = 2.4×10⁶ cells at t = 90.0 h, including an initial lag duration t_lag = 10.0 h. Calculate the lag-corrected doubling time t_d in hours. Enter the value and unit.",
             "solution_spec": {
               "answer": 20.0,
               "unit": "h",
@@ -638,7 +638,7 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate (90.0 - 10.0) / log2(2.4e6 / 1.5e5).",
+              "hint": "Evaluate (90.0 - 10.0) / log2(2.4×10⁶ / 1.5×10⁵).",
               "solution": "Delta_PDL = log2(16) = 4.00; t_d = (90.0 - 10.0) / 4.00 = 20.00 h.",
               "lesson_ids": [
                 "cell-culture-stem-cell-lab-3"
@@ -652,7 +652,7 @@
     {
       "id": "cell-culture-stem-cell-lab-3:seeding-volume-ml",
       "type": "numeric",
-      "prompt": "You wish to seed 6 destination wells (area 9.60 cm^2 per well) at target density 2.50e4 cells/cm^2 using a well-mixed harvest suspension at 1.20e6 cells/mL. Calculate the total suspension volume V_seed required in mL. Enter the value and unit.",
+      "prompt": "You wish to seed 6 destination wells (area 9.60 cm^2 per well) at target density 2.50×10⁴ cells/cm^2 using a well-mixed harvest suspension at 1.20×10⁶ cells/mL. Calculate the total suspension volume V_seed required in mL. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "cell-culture-stem-cell-lab-3-objective-1"
@@ -669,7 +669,7 @@
       },
       "feedback": {
         "hint": "Multiply target density * well area * well count, then divide by harvest concentration.",
-        "solution": "Total cells = 2.50e4 * 9.60 * 6 = 1.44e6; V_seed = 1.44e6 / 1.20e6 = 1.200 mL.",
+        "solution": "Total cells = 2.50×10⁴ * 9.60 * 6 = 1.44×10⁶; V_seed = 1.44×10⁶ / 1.20×10⁶ = 1.200 mL.",
         "lesson_ids": [
           "cell-culture-stem-cell-lab-3"
         ],
@@ -686,7 +686,7 @@
     {
       "id": "cell-culture-stem-cell-lab-3:growth-pdl-table",
       "type": "data_interpretation",
-      "prompt": "A culture seeded at N_0 = 3.00e5 cells yields N_f = 2.40e6 cells in 12.0 mL suspension; 1.50 mL is passaged forward, and the lag-corrected doubling time is 22.0 h. Enter numeric responses as bare numbers.",
+      "prompt": "A culture seeded at N_0 = 3.00×10⁵ cells yields N_f = 2.40×10⁶ cells in 12.0 mL suspension; 1.50 mL is passaged forward, and the lag-corrected doubling time is 22.0 h. Enter numeric responses as bare numbers.",
       "points": 4,
       "objective_ids": [
         "cell-culture-stem-cell-lab-3-objective-2"
@@ -765,7 +765,7 @@
         ]
       },
       "feedback": {
-        "hint": "Evaluate log2(2.40e6 / 3.00e5), 12.0 / 1.50, and ln(2) / 22.0.",
+        "hint": "Evaluate log2(2.40×10⁶ / 3.00×10⁵), 12.0 / 1.50, and ln(2) / 22.0.",
         "solution": "Delta_PDL = 3.00, split ratio S = 8.0, mu = 0.03151 h^-1, and P counts events rather than doublings.",
         "lesson_ids": [
           "cell-culture-stem-cell-lab-3"
@@ -1181,7 +1181,7 @@
     {
       "id": "cell-culture-stem-cell-lab-5:normoxic-radius-um",
       "type": "numeric",
-      "prompt": "Using steady-state spherical reaction-diffusion with D_O2 = 2.00e-5 cm^2/s, surface oxygen C_0 = 0.200 mM, critical hypoxic threshold C_crit = 0.020 mM, and volumetric consumption q_O2 = 6.00e-2 mM/s, calculate the maximum normoxic aggregate radius R_max in micrometers (um). Enter the value and unit.",
+      "prompt": "Using steady-state spherical reaction-diffusion with D_O2 = 2.00×10⁻⁵ cm^2/s, surface oxygen C_0 = 0.200 mM, critical hypoxic threshold C_crit = 0.020 mM, and volumetric consumption q_O2 = 6.00×10⁻² mM/s, calculate the maximum normoxic aggregate radius R_max in micrometers (um). Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "cell-culture-stem-cell-lab-5-objective-1"
@@ -1198,7 +1198,7 @@
       },
       "feedback": {
         "hint": "Compute R_max = sqrt(6 * D_O2 * (C_0 - C_crit) / q_O2) in cm, then multiply by 10^4 to convert to um.",
-        "solution": "R_max = 1e4 * sqrt(6 * 2.00e-5 * 0.180 / 6.00e-2) = 189.7 um.",
+        "solution": "R_max = 1×10⁴ * sqrt(6 * 2.00×10⁻⁵ * 0.180 / 6.00×10⁻²) = 189.7 um.",
         "lesson_ids": [
           "cell-culture-stem-cell-lab-5"
         ],
@@ -1217,7 +1217,7 @@
         "variants": [
           {
             "id": "q1-v2",
-            "prompt": "In an alternate synthetic aggregate with D_O2 = 2.00e-5 cm^2/s, C_0 = 0.180 mM, C_crit = 0.020 mM, and elevated consumption q_O2 = 8.00e-2 mM/s, calculate R_max in um. Enter the value and unit.",
+            "prompt": "In an alternate synthetic aggregate with D_O2 = 2.00×10⁻⁵ cm^2/s, C_0 = 0.180 mM, C_crit = 0.020 mM, and elevated consumption q_O2 = 8.00×10⁻² mM/s, calculate R_max in um. Enter the value and unit.",
             "solution_spec": {
               "answer": 154.9193338482967,
               "unit": "μm",
@@ -1229,8 +1229,8 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate 1e4 * sqrt(6 * 2.00e-5 * 0.160 / 8.00e-2).",
-              "solution": "R_max = 1e4 * sqrt(2.40e-4) = 154.9 um.",
+              "hint": "Evaluate 1×10⁴ * sqrt(6 * 2.00×10⁻⁵ * 0.160 / 8.00×10⁻²).",
+              "solution": "R_max = 1×10⁴ * sqrt(2.40×10⁻⁴) = 154.9 um.",
               "lesson_ids": [
                 "cell-culture-stem-cell-lab-5"
               ],
@@ -1243,7 +1243,7 @@
     {
       "id": "cell-culture-stem-cell-lab-5:parallel-plate-shear",
       "type": "numeric",
-      "prompt": "Medium of viscosity mu = 8.0e-4 Pa*s flows at Q = 2.50e-7 m^3/s through a parallel-plate perfusion chamber of width w = 0.010 m and gap height h = 4.00e-4 m. Calculate the wall shear stress tau_w in Pa. Enter the value and unit.",
+      "prompt": "Medium of viscosity mu = 8.0×10⁻⁴ Pa*s flows at Q = 2.50×10⁻⁷ m^3/s through a parallel-plate perfusion chamber of width w = 0.010 m and gap height h = 4.00×10⁻⁴ m. Calculate the wall shear stress tau_w in Pa. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "cell-culture-stem-cell-lab-5-objective-1"
@@ -1262,7 +1262,7 @@
       },
       "feedback": {
         "hint": "Use tau_w = 6 * mu * Q / (w * h^2).",
-        "solution": "tau_w = 6 * 8.0e-4 * 2.50e-7 / (0.010 * (4.00e-4)^2) = 0.750 Pa.",
+        "solution": "tau_w = 6 * 8.0×10⁻⁴ * 2.50×10⁻⁷ / (0.010 * (4.00×10⁻⁴)^2) = 0.750 Pa.",
         "lesson_ids": [
           "cell-culture-stem-cell-lab-5"
         ],
@@ -1279,7 +1279,7 @@
     {
       "id": "cell-culture-stem-cell-lab-5:attachment-diffusion-table",
       "type": "data_interpretation",
-      "prompt": "Evaluate a synthetic aggregate of radius R = 210 um (0.0210 cm) under D_O2 = 2.00e-5 cm^2/s, C_0 = 0.200 mM, q_O2 = 6.00e-2 mM/s (C_crit = 0 limit), and matrix ligand [L] = 25.0 nM with K_d = 15.0 nM. Enter numeric answers as bare numbers.",
+      "prompt": "Evaluate a synthetic aggregate of radius R = 210 um (0.0210 cm) under D_O2 = 2.00×10⁻⁵ cm^2/s, C_0 = 0.200 mM, q_O2 = 6.00×10⁻² mM/s (C_crit = 0 limit), and matrix ligand [L] = 25.0 nM with K_d = 15.0 nM. Enter numeric answers as bare numbers.",
       "points": 4,
       "objective_ids": [
         "cell-culture-stem-cell-lab-5-objective-2"
@@ -1649,7 +1649,7 @@
         ]
       },
       "feedback": {
-        "hint": "Compute (1.90^5)/(2.0^1), (1250 - 0.25*2125)/(1 - 0.025), and 100*(1 - exp(-2*4000*5e-6)).",
+        "hint": "Compute (1.90^5)/(2.0^1), (1250 - 0.25*2125)/(1 - 0.025), and 100*(1 - exp(-2*4000*5×10⁻⁶)).",
         "solution": "Pfaffl FC = 12.38, I_1,true = 737.2, doublet rate = 3.92%, and FMO accounts for cross-channel spread.",
         "lesson_ids": [
           "cell-culture-stem-cell-lab-6"
@@ -2443,7 +2443,7 @@
     {
       "id": "cell-culture-stem-cell-lab-9:ledger-attribution-table",
       "type": "data_interpretation",
-      "prompt": "From the joined contingency table (a=9, b=1, c=1, d=9) and a harvest of 3.20e6 cells split at 1:8 into the next vessel, compute the following metrics as bare numbers.",
+      "prompt": "From the joined contingency table (a=9, b=1, c=1, d=9) and a harvest of 3.20×10⁶ cells split at 1:8 into the next vessel, compute the following metrics as bare numbers.",
       "points": 4,
       "objective_ids": [
         "cell-culture-stem-cell-lab-9-objective-2"
@@ -2935,7 +2935,7 @@
     {
       "id": "cell-culture-stem-cell-lab-11:pipette-tip-shear",
       "type": "numeric",
-      "prompt": "A clump suspension (viscosity mu = 8.00e-4 Pa*s) is triturated at Q = 1.50e-6 m^3/s (1.50 mL/s) through a cylindrical tip orifice of inner radius r_tip = 4.00e-4 m (0.400 mm). Calculate the Poiseuille wall shear stress tau_tip in Pa. Enter the value and unit.",
+      "prompt": "A clump suspension (viscosity mu = 8.00×10⁻⁴ Pa*s) is triturated at Q = 1.50×10⁻⁶ m^3/s (1.50 mL/s) through a cylindrical tip orifice of inner radius r_tip = 4.00×10⁻⁴ m (0.400 mm). Calculate the Poiseuille wall shear stress tau_tip in Pa. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "cell-culture-stem-cell-lab-11-objective-1"
@@ -2954,7 +2954,7 @@
       },
       "feedback": {
         "hint": "Evaluate tau_tip = 4 * mu * Q / (pi * r_tip^3).",
-        "solution": "tau_tip = 4 * 8.00e-4 * 1.50e-6 / (pi * (4.00e-4)^3) = 23.87 Pa.",
+        "solution": "tau_tip = 4 * 8.00×10⁻⁴ * 1.50×10⁻⁶ / (pi * (4.00×10⁻⁴)^3) = 23.87 Pa.",
         "lesson_ids": [
           "cell-culture-stem-cell-lab-11"
         ],
@@ -2973,7 +2973,7 @@
         "variants": [
           {
             "id": "q1-v2",
-            "prompt": "In an alternate gentle trituration pass (mu = 8.00e-4 Pa*s) at Q = 1.20e-6 m^3/s through a wider tip radius r_tip = 5.00e-4 m, calculate tau_tip in Pa. Enter the value and unit.",
+            "prompt": "In an alternate gentle trituration pass (mu = 8.00×10⁻⁴ Pa*s) at Q = 1.20×10⁻⁶ m^3/s through a wider tip radius r_tip = 5.00×10⁻⁴ m, calculate tau_tip in Pa. Enter the value and unit.",
             "solution_spec": {
               "answer": 9.778479703566049,
               "unit": "Pa",
@@ -2987,7 +2987,7 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate 4 * 8.00e-4 * 1.20e-6 / (pi * (5.00e-4)^3).",
+              "hint": "Evaluate 4 * 8.00×10⁻⁴ * 1.20×10⁻⁶ / (pi * (5.00×10⁻⁴)^3).",
               "solution": "tau_tip = 9.78 Pa.",
               "lesson_ids": [
                 "cell-culture-stem-cell-lab-11"
@@ -3589,7 +3589,7 @@
     {
       "id": "cell-culture-stem-cell-lab-13:cc03-rmax-um",
       "type": "numeric",
-      "prompt": "From labs/culture-qc-traces.csv for record CC03 (D_O2 = 2.00e-5 cm^2/s, c0_o2_mM = 0.180 mM, q_o2_mM_s = 6.75e-2 mM/s), compute the zero-C_crit normoxic aggregate radius limit R_max in um. Enter the value and unit.",
+      "prompt": "From labs/culture-qc-traces.csv for record CC03 (D_O2 = 2.00×10⁻⁵ cm^2/s, c0_o2_mM = 0.180 mM, q_o2_mM_s = 6.75×10⁻² mM/s), compute the zero-C_crit normoxic aggregate radius limit R_max in um. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "cell-culture-stem-cell-lab-13-objective-1"
@@ -3605,8 +3605,8 @@
         }
       },
       "feedback": {
-        "hint": "Evaluate 1e4 * sqrt(6 * 2.00e-5 * 0.180 / 6.75e-2).",
-        "solution": "R_max = 1e4 * sqrt(3.20e-4) = 178.89 um.",
+        "hint": "Evaluate 1×10⁴ * sqrt(6 * 2.00×10⁻⁵ * 0.180 / 6.75×10⁻²).",
+        "solution": "R_max = 1×10⁴ * sqrt(3.20×10⁻⁴) = 178.89 um.",
         "lesson_ids": [
           "cell-culture-stem-cell-lab-13"
         ],
@@ -3824,7 +3824,7 @@
     {
       "id": "cell-culture-stem-cell-lab-14:coupled-rho-o2",
       "type": "numeric",
-      "prompt": "A synthetic clump-passaged culture has aggregate radius R_agg = 165 um, D_O2 = 2.00e-5 cm^2/s, surface oxygen C_0 = 0.200 mM, and consumption q_O2 = 6.00e-2 mM/s (C_crit = 0). Calculate the dimensionless normoxic radius ratio rho_O2 = R_agg / R_max. Enter the numerical value only.",
+      "prompt": "A synthetic clump-passaged culture has aggregate radius R_agg = 165 um, D_O2 = 2.00×10⁻⁵ cm^2/s, surface oxygen C_0 = 0.200 mM, and consumption q_O2 = 6.00×10⁻² mM/s (C_crit = 0). Calculate the dimensionless normoxic radius ratio rho_O2 = R_agg / R_max. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "cell-culture-stem-cell-lab-14-objective-1"
@@ -3838,7 +3838,7 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Compute R_max = 1e4 * sqrt(6 * 2.00e-5 * 0.200 / 6.00e-2) = 200 um, then divide 165 by R_max.",
+        "hint": "Compute R_max = 1×10⁴ * sqrt(6 * 2.00×10⁻⁵ * 0.200 / 6.00×10⁻²) = 200 um, then divide 165 by R_max.",
         "solution": "R_max = 200.0 um; rho_O2 = 165 / 200.0 = 0.825.",
         "lesson_ids": [
           "cell-culture-stem-cell-lab-14"
@@ -3858,7 +3858,7 @@
         "variants": [
           {
             "id": "q1-v2",
-            "prompt": "In an alternate concept with R_agg = 210 um, C_0 = 0.180 mM, D_O2 = 2.00e-5 cm^2/s, and q_O2 = 6.00e-2 mM/s, calculate rho_O2 = R_agg / R_max. Enter the numerical value only.",
+            "prompt": "In an alternate concept with R_agg = 210 um, C_0 = 0.180 mM, D_O2 = 2.00×10⁻⁵ cm^2/s, and q_O2 = 6.00×10⁻² mM/s, calculate rho_O2 = R_agg / R_max. Enter the numerical value only.",
             "solution_spec": {
               "answer": 1.1067971810589328,
               "unit": "",
@@ -3868,7 +3868,7 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Compute R_max = 1e4 * sqrt(6 * 2.00e-5 * 0.180 / 6.00e-2) and divide 210 by R_max.",
+              "hint": "Compute R_max = 1×10⁴ * sqrt(6 * 2.00×10⁻⁵ * 0.180 / 6.00×10⁻²) and divide 210 by R_max.",
               "solution": "rho_O2 = 1.1068.",
               "lesson_ids": [
                 "cell-culture-stem-cell-lab-14"
@@ -3882,7 +3882,7 @@
     {
       "id": "cell-culture-stem-cell-lab-14:coupled-residual-myco",
       "type": "numeric",
-      "prompt": "With mycoplasma PCR Se = 0.960 and Sp = 0.990 at prior contamination prevalence pi = 0.060, calculate the post-negative residual contamination probability P_res = 1 - NPV (dimensionless fraction). Enter the numerical value only (e.g., 2.57e-3).",
+      "prompt": "With mycoplasma PCR Se = 0.960 and Sp = 0.990 at prior contamination prevalence pi = 0.060, calculate the post-negative residual contamination probability P_res = 1 - NPV (dimensionless fraction). Enter the numerical value only (e.g., 2.57×10⁻³).",
       "points": 1,
       "objective_ids": [
         "cell-culture-stem-cell-lab-14-objective-1"
@@ -3897,7 +3897,7 @@
       },
       "feedback": {
         "hint": "Evaluate ((1 - Se)*pi) / ((1 - Se)*pi + Sp*(1 - pi)).",
-        "solution": "P_res = (0.040 * 0.060) / (0.040 * 0.060 + 0.990 * 0.940) = 2.5723e-03.",
+        "solution": "P_res = (0.040 * 0.060) / (0.040 * 0.060 + 0.990 * 0.940) = 2.5723×10⁻³.",
         "lesson_ids": [
           "cell-culture-stem-cell-lab-14"
         ],
@@ -4177,7 +4177,7 @@
     {
       "id": "cell-culture-stem-cell-lab-project-guide:rehearsal-r1-rho-o2",
       "type": "numeric",
-      "prompt": "From assignments/hpsc-qc-rehearsal.csv, compute the dimensionless normoxic radius ratio rho_O2 = R_agg / R_max for R_QC_1 (D_O2 = 2.00e-5 cm^2/s). Enter the numerical value only.",
+      "prompt": "From assignments/hpsc-qc-rehearsal.csv, compute the dimensionless normoxic radius ratio rho_O2 = R_agg / R_max for R_QC_1 (D_O2 = 2.00×10⁻⁵ cm^2/s). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "cell-culture-stem-cell-lab-project-guide-objective-1"
@@ -4191,7 +4191,7 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Evaluate R_max = 1e4 * sqrt(6 * D_O2 * C_0 / q_O2) = 200 um and divide R_agg by R_max.",
+        "hint": "Evaluate R_max = 1×10⁴ * sqrt(6 * D_O2 * C_0 / q_O2) = 200 um and divide R_agg by R_max.",
         "solution": "rho_O2(R_QC_1) = 160.0 / 200.0 = 0.800.",
         "lesson_ids": [
           "cell-culture-stem-cell-lab-project-guide"
@@ -4305,8 +4305,8 @@
         ]
       },
       "feedback": {
-        "hint": "Compute pH, exp(-alpha/B - beta*B), and 1e3 * (1 - NPV) for R_QC_1 and R_QC_2.",
-        "solution": "R_QC_1 pH = 7.367, R_thaw = 0.8281; R_QC_2 pH = 7.003, 1e3*P_res = 11.27; only R_QC_1 passes.",
+        "hint": "Compute pH, exp(-alpha/B - beta*B), and 1×10³ * (1 - NPV) for R_QC_1 and R_QC_2.",
+        "solution": "R_QC_1 pH = 7.367, R_thaw = 0.8281; R_QC_2 pH = 7.003, 1×10³*P_res = 11.27; only R_QC_1 passes.",
         "lesson_ids": [
           "cell-culture-stem-cell-lab-project-guide"
         ],
@@ -4427,7 +4427,7 @@
     {
       "id": "cell-culture-stem-cell-lab-15:synth-rmax-um",
       "type": "numeric",
-      "prompt": "In an integrated synthetic audit (D_O2 = 2.00e-5 cm^2/s, surface O2 C_0 = 0.210 mM, consumption q_O2 = 5.25e-2 mM/s, C_crit = 0), calculate the maximum normoxic radius R_max in um. Enter the value and unit.",
+      "prompt": "In an integrated synthetic audit (D_O2 = 2.00×10⁻⁵ cm^2/s, surface O2 C_0 = 0.210 mM, consumption q_O2 = 5.25×10⁻² mM/s, C_crit = 0), calculate the maximum normoxic radius R_max in um. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "cell-culture-stem-cell-lab-15-objective-1"
@@ -4443,8 +4443,8 @@
         }
       },
       "feedback": {
-        "hint": "Evaluate 1e4 * sqrt(6 * 2.00e-5 * 0.210 / 5.25e-2).",
-        "solution": "R_max = 1e4 * sqrt(4.80e-4) = 219.09 um.",
+        "hint": "Evaluate 1×10⁴ * sqrt(6 * 2.00×10⁻⁵ * 0.210 / 5.25×10⁻²).",
+        "solution": "R_max = 1×10⁴ * sqrt(4.80×10⁻⁴) = 219.09 um.",
         "lesson_ids": [
           "cell-culture-stem-cell-lab-15"
         ],
@@ -4463,7 +4463,7 @@
         "variants": [
           {
             "id": "q1-v2",
-            "prompt": "In an alternate audit (D_O2 = 2.00e-5 cm^2/s, C_0 = 0.190 mM, q_O2 = 5.70e-2 mM/s, C_crit = 0), calculate R_max in um. Enter the value and unit.",
+            "prompt": "In an alternate audit (D_O2 = 2.00×10⁻⁵ cm^2/s, C_0 = 0.190 mM, q_O2 = 5.70×10⁻² mM/s, C_crit = 0), calculate R_max in um. Enter the value and unit.",
             "solution_spec": {
               "answer": 200.0,
               "unit": "μm",
@@ -4475,8 +4475,8 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate 1e4 * sqrt(6 * 2.00e-5 * 0.190 / 5.70e-2).",
-              "solution": "R_max = 1e4 * sqrt(4.00e-4) = 200.00 um.",
+              "hint": "Evaluate 1×10⁴ * sqrt(6 * 2.00×10⁻⁵ * 0.190 / 5.70×10⁻²).",
+              "solution": "R_max = 1×10⁴ * sqrt(4.00×10⁻⁴) = 200.00 um.",
               "lesson_ids": [
                 "cell-culture-stem-cell-lab-15"
               ],
@@ -4521,7 +4521,7 @@
     {
       "id": "cell-culture-stem-cell-lab-15:synth-audit-table",
       "type": "data_interpretation",
-      "prompt": "Complete the remaining calculations of the integrated audit (N_0 = 1.60e5 -> N_f = 2.56e6; 25 shared of 26 query and 26 reference STR alleles; alpha = 0.12, beta = 0.060 at B = 1.20 C/min). Enter numeric responses as bare numbers.",
+      "prompt": "Complete the remaining calculations of the integrated audit (N_0 = 1.60×10⁵ -> N_f = 2.56×10⁶; 25 shared of 26 query and 26 reference STR alleles; alpha = 0.12, beta = 0.060 at B = 1.20 C/min). Enter numeric responses as bare numbers.",
       "points": 4,
       "objective_ids": [
         "cell-culture-stem-cell-lab-15-objective-2"

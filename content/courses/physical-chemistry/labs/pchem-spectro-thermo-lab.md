@@ -44,12 +44,12 @@ For `PC01` (`Synthetic-System-A1`, part of `thermo-sweep`):
   $$P_{2,\text{pred}} = 100.0\exp\left[-\frac{38{,}000}{8.31446}\left(\frac{1}{380.0} - \frac{1}{350.0}\right)\right] = 280.360\text{ kPa}.$$
 - **Anharmonic transition:** $\tilde{\nu}_{0\to 1,\text{pred}} = 1850.0 - 2(14.0) = 1822.0\text{ cm}^{-1}$.
 - **Eyring rate constant:** With $\Delta H^\ddagger = 48{,}000\text{ J/mol}$ and $\Delta S^\ddagger = -35.0\text{ J/(mol}\cdot\text{K)}$ at $T_2 = 380.0\text{ K}$:
-  $$k_{\text{TST,pred}} = \frac{k_B(380.0)}{h}\exp\left(\frac{-35.0}{8.31446} - \frac{48{,}000}{8.31446 \times 380.0}\right) = 2.9683e+04\text{ s}^{-1}.$$
+  $$k_{\text{TST,pred}} = \frac{k_B(380.0)}{h}\exp\left(\frac{-35.0}{8.31446} - \frac{48{,}000}{8.31446 \times 380.0}\right) = 2.9683 \times 10^{4}\text{ s}^{-1}.$$
   All three channels match the recorded `PC01` trace.
 
 ## 5. Analysis Sequence and Self-Check
 
-1. Recompute $P_{2,\text{pred}}$ and $k_{\text{TST,pred}}$ for all six records (`PC01`–`PC06`). Identify why `PC04` fails kinetic reconciliation: its predicted Eyring rate is $6.0106e+04\text{ s}^{-1}$, exactly $4.00\times$ higher than the recorded $1.5027 \times 10^4\text{ s}^{-1}$ (consistent with a non-unit transmission factor $\kappa = 0.25$ or a pre-equilibrium shift).
+1. Recompute $P_{2,\text{pred}}$ and $k_{\text{TST,pred}}$ for all six records (`PC01`–`PC06`). Identify why `PC04` fails kinetic reconciliation: its predicted Eyring rate is $6.0106 \times 10^{4}\text{ s}^{-1}$, exactly $4.00\times$ higher than the recorded $1.5027 \times 10^4\text{ s}^{-1}$ (consistent with a non-unit transmission factor $\kappa = 0.25$ or a pre-equilibrium shift).
 2. Recompute $\tilde{\nu}_{0\to 1,\text{pred}}$ across the dataset, explicitly keeping `PC05` (`measured_nu_01_cm1`) flagged as unrecorded rather than substituting zero (which would imply a zero vibrational frequency).
 3. Recognize that `PC01`–`PC03` share common base parameters within `thermo-sweep` and cannot be treated as independent statistical samples.
 4. Complete the public formative checks in **Practice gradebook** (`Virtual lab: synthetic spectroscopic, equilibrium, and kinetic trace reconciliation`).

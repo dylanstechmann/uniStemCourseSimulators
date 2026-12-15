@@ -39,8 +39,8 @@ Because $\Delta C_{\text{drop}}$ scales quadratically with $R_t^2$ (times a loga
 Evaluate a synthetic hepatic construct with capillary radius $R_c = 4.0\ \mu\text{m}$, outer Krogh cylinder radius $R_t = 40.0\ \mu\text{m}$, interface oxygen concentration $C_0 = 0.120\text{ mol/m}^3$, effective diffusivity $D = 2.00 \times 10^{-9}\text{ m}^2/\text{s}$, and consumption $Q_0 = 0.080\text{ mol}/(\text{m}^3\cdot\text{s})$:
 
 1. **Concentration drop at $r = R_t$:** With $R_t / R_c = 10.0$ and $R_c / R_t = 0.10$:
-   $$\Delta C_{\text{drop}} = \frac{0.080 \times (40.0 \times 10^{-6})^2}{4 \times 2.00 \times 10^{-9}}\left[2\ln(10) - 1 + 0.01\right] = 0.0160\,(3.6152) = 0.05784\text{ mol/m}^3.$$
-   Wait—verify the constant factor carefully: $\frac{0.080 \times 1.60 \times 10^{-9}}{8.00 \times 10^{-9}} = 0.0160$, wait: with $Q_0 = 0.080$, $0.0160 \times 3.6152 = 0.05784\text{ mol/m}^3$, whereas if $Q_0 = 0.120\text{ mol}/(\text{m}^3\cdot\text{s})$, $\Delta C_{\text{drop}} = 0.0240 \times 3.6152 = 0.08676\text{ mol/m}^3$. Let us keep $Q_0 = 0.080$ here:
+   $$\Delta C_{\text{drop}} = \frac{0.080 \times (40.0 \times 10^{-6})^2}{4 \times 2.00 \times 10^{-9}}\left[2\ln(10) - 1 + 0.01\right] = 0.0160\,(3.6152) = 0.05784\text{ mol/m}^3,$$
+   where the geometric prefactor is $\frac{0.080 \times 1.60 \times 10^{-9}}{8.00 \times 10^{-9}} = 0.0160\text{ mol/m}^3$ (for comparison, raising consumption to $Q_0 = 0.120\text{ mol}/(\text{m}^3\cdot\text{s})$ increases $\Delta C_{\text{drop}}$ to $0.08676\text{ mol/m}^3$). With $Q_0 = 0.080$:
    $$C(R_t) = 0.120 - 0.05784 = 0.06216\text{ mol/m}^3, \qquad Da = \frac{0.080 \times (40 \times 10^{-6})^2}{2.00 \times 10^{-9} \times 0.120} = 0.5333.$$
 2. **Capillary wall flux:** $J(R_c) = \frac{0.080\left((40\times 10^{-6})^2 - (4\times 10^{-6})^2\right)}{2(4\times 10^{-6})} = 1.584 \times 10^{-5}\text{ mol}/(\text{m}^2\cdot\text{s})$.
 

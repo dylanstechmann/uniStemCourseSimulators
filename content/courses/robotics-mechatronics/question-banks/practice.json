@@ -1681,7 +1681,7 @@
     {
       "id": "robotics-mechatronics-7:optimal-gear-ratio",
       "type": "numeric",
-      "prompt": "A servo drive accelerates a purely inertial load J_L = 0.180 kg*m^2 using a motor with rotor inertia J_m = 2.00e-4 kg*m^2 (massless ideal gearhead). Calculate the inertia-matching gear ratio N_opt = sqrt(J_L / J_m) that maximizes load acceleration for a given motor torque. Enter the numerical value only.",
+      "prompt": "A servo drive accelerates a purely inertial load J_L = 0.180 kg*m^2 using a motor with rotor inertia J_m = 2.00×10⁻⁴ kg*m^2 (massless ideal gearhead). Calculate the inertia-matching gear ratio N_opt = sqrt(J_L / J_m) that maximizes load acceleration for a given motor torque. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "robotics-mechatronics-7-objective-1"
@@ -1695,7 +1695,7 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Compute sqrt(0.180 / 2.00e-4).",
+        "hint": "Compute sqrt(0.180 / 2.00×10⁻⁴).",
         "solution": "N_opt = sqrt(900) = 30.00.",
         "lesson_ids": [
           "robotics-mechatronics-7"
@@ -1715,7 +1715,7 @@
         "variants": [
           {
             "id": "nopt-02",
-            "prompt": "With rotor inertia J_m = 2.00e-4 kg*m^2 driving a larger inertial load J_L = 0.320 kg*m^2, calculate the inertia-matching gear ratio N_opt = sqrt(J_L / J_m). Enter the numerical value only.",
+            "prompt": "With rotor inertia J_m = 2.00×10⁻⁴ kg*m^2 driving a larger inertial load J_L = 0.320 kg*m^2, calculate the inertia-matching gear ratio N_opt = sqrt(J_L / J_m). Enter the numerical value only.",
             "solution_spec": {
               "answer": 40.0,
               "unit": "",
@@ -1725,7 +1725,7 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Compute sqrt(0.320 / 2.00e-4).",
+              "hint": "Compute sqrt(0.320 / 2.00×10⁻⁴).",
               "solution": "N_opt = sqrt(1600) = 40.00.",
               "lesson_ids": [
                 "robotics-mechatronics-7"
@@ -1775,7 +1775,7 @@
     {
       "id": "robotics-mechatronics-7:actuator-budget-table",
       "type": "data_interpretation",
-      "prompt": "For the same motor-gearhead system (J_m = 2.00e-4 kg*m^2, J_L = 0.180 kg*m^2, N = 30.0, eta = 0.90, K_t = K_e = 0.200 N*m/A, R_a = 0.80 Ohm, tau_L = 18.0 N*m) running at steady load speed omega_L = 4.00 rad/s, complete the drive audit. Enter numeric responses as bare numbers.",
+      "prompt": "For the same motor-gearhead system (J_m = 2.00×10⁻⁴ kg*m^2, J_L = 0.180 kg*m^2, N = 30.0, eta = 0.90, K_t = K_e = 0.200 N*m/A, R_a = 0.80 Ohm, tau_L = 18.0 N*m) running at steady load speed omega_L = 4.00 rad/s, complete the drive audit. Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "robotics-mechatronics-7-objective-2"
@@ -1784,7 +1784,7 @@
         {
           "id": "jeff_1e4",
           "type": "numeric",
-          "prompt": "Effective motor-shaft inertia J_eff = J_m + J_L/N^2 scaled by 1e4 (in 10^-4 kg*m^2).",
+          "prompt": "Effective motor-shaft inertia J_eff = J_m + J_L/N^2 scaled by 1×10⁴ (in 10^-4 kg*m^2).",
           "unit": "",
           "points": 1
         },
@@ -1837,8 +1837,8 @@
         ]
       },
       "feedback": {
-        "hint": "Evaluate (J_m + J_L/N^2)*1e4, use omega_m = N*omega_L for back-EMF, and recall kinetic energy equivalence 0.5 J_L dq_L^2 = 0.5 (J_L/N^2) dq_m^2.",
-        "solution": "J_eff = 4.00e-4 kg*m^2, V_req = 26.6667 V, and reflected inertia scales as 1/N^2.",
+        "hint": "Evaluate (J_m + J_L/N^2)*1×10⁴, use omega_m = N*omega_L for back-EMF, and recall kinetic energy equivalence 0.5 J_L dq_L^2 = 0.5 (J_L/N^2) dq_m^2.",
+        "solution": "J_eff = 4.00×10⁻⁴ kg*m^2, V_req = 26.6667 V, and reflected inertia scales as 1/N^2.",
         "lesson_ids": [
           "robotics-mechatronics-7"
         ],
@@ -2034,7 +2034,7 @@
       },
       "feedback": {
         "hint": "Divide one quadrature angular step (2*pi / 4000 rad) by T_s = 0.0050 s.",
-        "solution": "Delta_theta = 2*pi/4000 = 1.5708e-3 rad, so Delta_omega = 1.5708e-3 / 0.0050 = 0.31416 rad/s.",
+        "solution": "Delta_theta = 2*pi/4000 = 1.5708×10⁻³ rad, so Delta_omega = 1.5708×10⁻³ / 0.0050 = 0.31416 rad/s.",
         "lesson_ids": [
           "robotics-mechatronics-8"
         ],
@@ -3351,7 +3351,7 @@
     {
       "id": "robotics-mechatronics-13:rm02-reflected-inertia",
       "type": "numeric",
-      "prompt": "From labs/mechatronic-telemetry-traces.csv, evaluate the effective motor-shaft inertia J_eff = J_m + J_L / N^2 for trace RM02, scaled by 1e4 (in units of 10^-4 kg*m^2). Enter the numerical value only.",
+      "prompt": "From labs/mechatronic-telemetry-traces.csv, evaluate the effective motor-shaft inertia J_eff = J_m + J_L / N^2 for trace RM02, scaled by 1×10⁴ (in units of 10^-4 kg*m^2). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "robotics-mechatronics-13-objective-1"
@@ -3365,8 +3365,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Read J_m, J_L, and N for RM02, compute J_m + J_L/N^2, and multiply by 1e4.",
-        "solution": "For RM02, J_eff = 1.20e-4 + 0.0480 / 25.0^2 = 1.968000e-04 kg*m^2 (1.9680 x 10^-4 kg*m^2).",
+        "hint": "Read J_m, J_L, and N for RM02, compute J_m + J_L/N^2, and multiply by 1×10⁴.",
+        "solution": "For RM02, J_eff = 1.20×10⁻⁴ + 0.0480 / 25.0^2 = 1.968000×10⁻⁴ kg*m^2 (1.9680 x 10^-4 kg*m^2).",
         "lesson_ids": [
           "robotics-mechatronics-13"
         ],
@@ -3385,7 +3385,7 @@
         "variants": [
           {
             "id": "rm06-jeff",
-            "prompt": "From labs/mechatronic-telemetry-traces.csv, evaluate the effective motor-shaft inertia J_eff = J_m + J_L / N^2 for trace RM06, scaled by 1e4 (in units of 10^-4 kg*m^2). Enter the numerical value only.",
+            "prompt": "From labs/mechatronic-telemetry-traces.csv, evaluate the effective motor-shaft inertia J_eff = J_m + J_L / N^2 for trace RM06, scaled by 1×10⁴ (in units of 10^-4 kg*m^2). Enter the numerical value only.",
             "solution_spec": {
               "answer": 2.611111111111111,
               "unit": "",
@@ -3395,8 +3395,8 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Read J_m, J_L, and N for RM06 and multiply J_eff by 1e4.",
-              "solution": "For RM06, J_eff = 1.50e-4 + 0.0360 / 18.0^2 = 2.611111e-04 kg*m^2 (2.6111 x 10^-4 kg*m^2).",
+              "hint": "Read J_m, J_L, and N for RM06 and multiply J_eff by 1×10⁴.",
+              "solution": "For RM06, J_eff = 1.50×10⁻⁴ + 0.0360 / 18.0^2 = 2.611111×10⁻⁴ kg*m^2 (2.6111 x 10^-4 kg*m^2).",
               "lesson_ids": [
                 "robotics-mechatronics-13"
               ],
@@ -3642,7 +3642,7 @@
     {
       "id": "robotics-mechatronics-14:coupled-motor-torque",
       "type": "numeric",
-      "prompt": "A geared joint (J_m = 1.50e-4 kg*m^2, J_L = 0.250 kg*m^2, N = 25.0, eta = 0.90) accelerates at ddq = 10.0 rad/s^2 against gravity torque tau_grav = 30.0 N*m. Compute the peak motor shaft torque tau_m = J_m N ddq + (tau_grav + J_L ddq) / (N eta) in N*m. Enter the value and unit.",
+      "prompt": "A geared joint (J_m = 1.50×10⁻⁴ kg*m^2, J_L = 0.250 kg*m^2, N = 25.0, eta = 0.90) accelerates at ddq = 10.0 rad/s^2 against gravity torque tau_grav = 30.0 N*m. Compute the peak motor shaft torque tau_m = J_m N ddq + (tau_grav + J_L ddq) / (N eta) in N*m. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "robotics-mechatronics-14-objective-1"
@@ -3680,7 +3680,7 @@
         "variants": [
           {
             "id": "ctau-02",
-            "prompt": "With the same drive (J_m = 1.50e-4 kg*m^2, J_L = 0.250 kg*m^2, eta = 0.90, ddq = 10.0 rad/s^2, tau_grav = 30.0 N*m), increase the gear ratio to N = 35.0. Compute peak motor shaft torque tau_m in N*m. Enter the value and unit.",
+            "prompt": "With the same drive (J_m = 1.50×10⁻⁴ kg*m^2, J_L = 0.250 kg*m^2, eta = 0.90, ddq = 10.0 rad/s^2, tau_grav = 30.0 N*m), increase the gear ratio to N = 35.0. Compute peak motor shaft torque tau_m in N*m. Enter the value and unit.",
             "solution_spec": {
               "answer": 1.0842460317460318,
               "unit": "N*m",
@@ -3694,7 +3694,7 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate 1.50e-4*35*10 + 32.5/(35*0.90).",
+              "hint": "Evaluate 1.50×10⁻⁴*35*10 + 32.5/(35*0.90).",
               "solution": "tau_m = 0.0525 + 1.03175 = 1.08425 N*m.",
               "lesson_ids": [
                 "robotics-mechatronics-14"
@@ -3708,7 +3708,7 @@
     {
       "id": "robotics-mechatronics-14:coupled-bus-voltage",
       "type": "numeric",
-      "prompt": "If the gear ratio is raised to N = 50.0 (keeping J_m = 1.50e-4 kg*m^2, J_L = 0.250 kg*m^2, eta = 0.90, tau_grav = 30.0 N*m, ddq = 10.0 rad/s^2, K_t = K_e = 0.220 N*m/A, R_a = 0.65 Ohm) at peak load velocity dq = 4.00 rad/s, compute the required terminal voltage V_req = (tau_m / K_t) R_a + K_e N dq in volts. Enter the value and unit.",
+      "prompt": "If the gear ratio is raised to N = 50.0 (keeping J_m = 1.50×10⁻⁴ kg*m^2, J_L = 0.250 kg*m^2, eta = 0.90, tau_grav = 30.0 N*m, ddq = 10.0 rad/s^2, K_t = K_e = 0.220 N*m/A, R_a = 0.65 Ohm) at peak load velocity dq = 4.00 rad/s, compute the required terminal voltage V_req = (tau_m / K_t) R_a + K_e N dq in volts. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "robotics-mechatronics-14-objective-3"
@@ -3745,7 +3745,7 @@
     {
       "id": "robotics-mechatronics-14:coupled-tradeoff-table",
       "type": "data_interpretation",
-      "prompt": "Evaluate the N = 25.0 versus N = 50.0 gear-ratio trade-off for J_m = 1.50e-4 kg*m^2, J_L = 0.250 kg*m^2, eta = 0.90, tau_grav = 30.0 N*m, ddq = 10.0 rad/s^2, dq = 4.00 rad/s, K_t = 0.220 N*m/A, R_a = 0.65 Ohm. Enter numeric responses as bare numbers.",
+      "prompt": "Evaluate the N = 25.0 versus N = 50.0 gear-ratio trade-off for J_m = 1.50×10⁻⁴ kg*m^2, J_L = 0.250 kg*m^2, eta = 0.90, tau_grav = 30.0 N*m, ddq = 10.0 rad/s^2, dq = 4.00 rad/s, K_t = 0.220 N*m/A, R_a = 0.65 Ohm. Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "robotics-mechatronics-14-objective-1"
@@ -4006,7 +4006,7 @@
       },
       "feedback": {
         "hint": "Plug R_DRV_1 parameters into tau_m = J_m*N*ddq + (tau_grav + J_L*ddq)/(N*eta).",
-        "solution": "For R_DRV_1, tau_m = 1.50e-4*30*8 + (28.0 + 0.240*8)/(30*0.90) = 1.14415 N*m.",
+        "solution": "For R_DRV_1, tau_m = 1.50×10⁻⁴*30*8 + (28.0 + 0.240*8)/(30*0.90) = 1.14415 N*m.",
         "lesson_ids": [
           "robotics-mechatronics-project-guide"
         ],
@@ -4190,8 +4190,8 @@
         "answer": 0
       },
       "feedback": {
-        "hint": "Evaluate 0.320 / (20.0^2 * 1.00e-4).",
-        "solution": "gamma_J = 0.320 / (400 * 1e-4) = 0.320 / 0.040 = 8.00 > 4.00.",
+        "hint": "Evaluate 0.320 / (20.0^2 * 1.00×10⁻⁴).",
+        "solution": "gamma_J = 0.320 / (400 * 1×10⁻⁴) = 0.320 / 0.040 = 8.00 > 4.00.",
         "lesson_ids": [
           "robotics-mechatronics-project-guide"
         ],
@@ -4541,7 +4541,7 @@
     {
       "id": "robotics-mechatronics-16:discrim-d1-current",
       "type": "numeric",
-      "prompt": "Two synthetic drive models D1 (K_t = 0.200 N*m/A, b_eff = 2.00e-3 N*m*s/rad) and D2 (K_t = 0.220 N*m/A, b_eff = 2.75e-3 N*m*s/rad) predict identical current I = 1.500 A at omega_m = 40.0 rad/s under load tau_eff = 0.220 N*m. Using I = (tau_eff + b_eff omega_m) / K_t, compute D1's predicted current in amperes at omega_m = 100.0 rad/s. Enter the value and unit.",
+      "prompt": "Two synthetic drive models D1 (K_t = 0.200 N*m/A, b_eff = 2.00×10⁻³ N*m*s/rad) and D2 (K_t = 0.220 N*m/A, b_eff = 2.75×10⁻³ N*m*s/rad) predict identical current I = 1.500 A at omega_m = 40.0 rad/s under load tau_eff = 0.220 N*m. Using I = (tau_eff + b_eff omega_m) / K_t, compute D1's predicted current in amperes at omega_m = 100.0 rad/s. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "robotics-mechatronics-16-objective-1"
@@ -4557,7 +4557,7 @@
         }
       },
       "feedback": {
-        "hint": "Evaluate (0.220 + 2.00e-3 * 100.0) / 0.200.",
+        "hint": "Evaluate (0.220 + 2.00×10⁻³ * 100.0) / 0.200.",
         "solution": "I_D1(100) = (0.220 + 0.200) / 0.200 = 2.1000 A.",
         "lesson_ids": [
           "robotics-mechatronics-16"
@@ -4577,7 +4577,7 @@
         "variants": [
           {
             "id": "d1-02",
-            "prompt": "Compute model D1's (K_t = 0.200 N*m/A, b_eff = 2.00e-3 N*m*s/rad) predicted current in amperes at omega_m = 80.0 rad/s under load tau_eff = 0.220 N*m. Enter the value and unit.",
+            "prompt": "Compute model D1's (K_t = 0.200 N*m/A, b_eff = 2.00×10⁻³ N*m*s/rad) predicted current in amperes at omega_m = 80.0 rad/s under load tau_eff = 0.220 N*m. Enter the value and unit.",
             "solution_spec": {
               "answer": 1.9,
               "unit": "A",
@@ -4589,7 +4589,7 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate (0.220 + 2.00e-3 * 80.0) / 0.200.",
+              "hint": "Evaluate (0.220 + 2.00×10⁻³ * 80.0) / 0.200.",
               "solution": "I_D1(80) = (0.220 + 0.160) / 0.200 = 1.9000 A.",
               "lesson_ids": [
                 "robotics-mechatronics-16"
@@ -4603,7 +4603,7 @@
     {
       "id": "robotics-mechatronics-16:discrim-delta-amp",
       "type": "numeric",
-      "prompt": "At omega_m = 100.0 rad/s and load tau_eff = 0.220 N*m, compute the current separation |I_D2 - I_D1| in amperes between D1 (K_t = 0.200 N*m/A, b_eff = 2.00e-3 N*m*s/rad) and D2 (K_t = 0.220 N*m/A, b_eff = 2.75e-3 N*m*s/rad). Enter the value and unit.",
+      "prompt": "At omega_m = 100.0 rad/s and load tau_eff = 0.220 N*m, compute the current separation |I_D2 - I_D1| in amperes between D1 (K_t = 0.200 N*m/A, b_eff = 2.00×10⁻³ N*m*s/rad) and D2 (K_t = 0.220 N*m/A, b_eff = 2.75×10⁻³ N*m*s/rad). Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "robotics-mechatronics-16-objective-2"
@@ -4637,7 +4637,7 @@
     {
       "id": "robotics-mechatronics-16:model-identifiability-table",
       "type": "data_interpretation",
-      "prompt": "Examine D2 (K_t = 0.220 N*m/A, b_eff = 2.75e-3 N*m*s/rad) at omega_m = 100.0 rad/s, and separately two EKF filters producing identical gain K = 0.800: E1 (P_pred = 0.080 m^2, R = 0.020 m^2) versus E2 (P_pred = 0.160 m^2, R = 0.040 m^2) on innovation residual y = 0.300 m. Enter numeric responses as bare numbers.",
+      "prompt": "Examine D2 (K_t = 0.220 N*m/A, b_eff = 2.75×10⁻³ N*m*s/rad) at omega_m = 100.0 rad/s, and separately two EKF filters producing identical gain K = 0.800: E1 (P_pred = 0.080 m^2, R = 0.020 m^2) versus E2 (P_pred = 0.160 m^2, R = 0.040 m^2) on innovation residual y = 0.300 m. Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "robotics-mechatronics-16-objective-2"

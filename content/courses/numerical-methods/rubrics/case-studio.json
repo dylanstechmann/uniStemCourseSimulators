@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "numerical-methods:case",
-      "prompt": "A synthetic 1D advection-diffusion solver reports a single scalar L2 error E = 1.60e-3 at spatial step h = 0.040 and CG residual tolerance eps_alg = 1.0e-4. Explain why neither a single-grid error norm nor a small backward linear residual uniquely identifies spatial convergence order or forward solution error, and propose two orthogonal verification probes (MMS refinement and tolerance tightening) without making software-certification or regulatory claims.",
+      "prompt": "A synthetic 1D advection-diffusion solver reports a single scalar L2 error E = 1.60×10⁻³ at spatial step h = 0.040 and CG residual tolerance eps_alg = 1.0×10⁻⁴. Explain why neither a single-grid error norm nor a small backward linear residual uniquely identifies spatial convergence order or forward solution error, and propose two orthogonal verification probes (MMS refinement and tolerance tightening) without making software-certification or regulatory claims.",
       "mode": "self-assessment",
       "objective_ids": [
         "numerical-methods-16-objective-1",
@@ -68,7 +68,7 @@
     },
     {
       "id": "numerical-methods:project-m2-cg-bound",
-      "prompt": "Coupled PDE & iterative solver project milestone 2 (suggested week 13). Compute the Conjugate Gradient Chebyshev energy-norm contraction bound rho_CG = 2 * ((sqrt(kappa) - 1)/(sqrt(kappa) + 1))^k_CG for P_NM1..P_NM4 and verify against the 1.00e-4 contraction threshold (Project Task 2).",
+      "prompt": "Coupled PDE & iterative solver project milestone 2 (suggested week 13). Compute the Conjugate Gradient Chebyshev energy-norm contraction bound rho_CG = 2 * ((sqrt(kappa) - 1)/(sqrt(kappa) + 1))^k_CG for P_NM1..P_NM4 and verify against the 1.00×10⁻⁴ contraction threshold (Project Task 2).",
       "mode": "self-assessment",
       "objective_ids": [
         "numerical-methods-project-guide-objective-1"
@@ -82,7 +82,7 @@
         },
         {
           "id": "project-m2-criterion-2",
-          "criterion": "I verified that P_NM1, P_NM2, and P_NM4 satisfy rho_CG <= 1.00e-4 while P_NM3 exceeds it (2.214e-2).",
+          "criterion": "I verified that P_NM1, P_NM2, and P_NM4 satisfy rho_CG <= 1.00×10⁻⁴ while P_NM3 exceeds it (2.214×10⁻²).",
           "points": 0,
           "levels": []
         },
@@ -99,7 +99,7 @@
     },
     {
       "id": "numerical-methods:project-m3-error-flops",
-      "prompt": "Coupled PDE & iterative solver project milestone 3 (suggested week 13). Compute spatial discretization error proxy E_disc = C_err * dx^2 and total FLOP budget W_tot = N_t * W_step for P_NM1..P_NM4 and evaluate margins below 2.50e-3 and 5.00e9 FLOPs (Project Task 3).",
+      "prompt": "Coupled PDE & iterative solver project milestone 3 (suggested week 13). Compute spatial discretization error proxy E_disc = C_err * dx^2 and total FLOP budget W_tot = N_t * W_step for P_NM1..P_NM4 and evaluate margins below 2.50×10⁻³ and 5.00×10⁹ FLOPs (Project Task 3).",
       "mode": "self-assessment",
       "objective_ids": [
         "numerical-methods-project-guide-objective-2"
@@ -113,7 +113,7 @@
         },
         {
           "id": "project-m3-criterion-2",
-          "criterion": "I identified P_NM3 as violating both E_disc (5.00e-3 > 2.50e-3) and W_tot (6.40e9 > 5.00e9), while P_NM1, P_NM2, and P_NM4 satisfy both bounds.",
+          "criterion": "I identified P_NM3 as violating both E_disc (5.00×10⁻³ > 2.50×10⁻³) and W_tot (6.40×10⁹ > 5.00×10⁹), while P_NM1, P_NM2, and P_NM4 satisfy both bounds.",
           "points": 0,
           "levels": []
         },

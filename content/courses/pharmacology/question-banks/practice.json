@@ -223,7 +223,7 @@
     {
       "id": "pharmacology-1:kd-kinetic-ratio",
       "type": "single_choice",
-      "prompt": "For a reversible bimolecular receptor-ligand interaction with k_on = 2.0e6 M^-1 s^-1 and k_off = 0.010 s^-1, what does Kd equal?",
+      "prompt": "For a reversible bimolecular receptor-ligand interaction with k_on = 2.0×10⁶ M^-1 s^-1 and k_off = 0.010 s^-1, what does Kd equal?",
       "options": [
         "5.0 nM",
         "0.20 nM",
@@ -239,7 +239,7 @@
       },
       "feedback": {
         "hint": "Evaluate Kd = k_off / k_on and convert M to nM (1 M = 10^9 nM).",
-        "solution": "Kd = 0.010 / 2.0e6 = 5.0e-9 M = 5.0 nM.",
+        "solution": "Kd = 0.010 / 2.0×10⁶ = 5.0×10⁻⁹ M = 5.0 nM.",
         "lesson_ids": [
           "pharmacology-1"
         ],
@@ -388,7 +388,7 @@
     {
       "id": "pharmacology-2:schild-regression-di",
       "type": "data_interpretation",
-      "prompt": "Analyze a synthetic Schild regression where K_B = 25.0 nM (2.50e-8 M) and antagonist is tested up to [B] = 100.0 nM. Enter numeric answers as bare numbers.",
+      "prompt": "Analyze a synthetic Schild regression where K_B = 25.0 nM (2.50×10⁻⁸ M) and antagonist is tested up to [B] = 100.0 nM. Enter numeric answers as bare numbers.",
       "points": 3,
       "objective_ids": [
         "pharmacology-2-objective-2"
@@ -397,7 +397,7 @@
         {
           "id": "pa2",
           "type": "numeric",
-          "prompt": "Schild affinity index pA2 = -log10(K_B [M]) for K_B = 25.0 nM (2.50e-8 M).",
+          "prompt": "Schild affinity index pA2 = -log10(K_B [M]) for K_B = 25.0 nM (2.50×10⁻⁸ M).",
           "unit": "",
           "points": 1
         },
@@ -450,7 +450,7 @@
         ]
       },
       "feedback": {
-        "hint": "Convert nM to M (1e-9) for pA2 = -log10(K_B), use DR = 1 + [B]/K_B, and recall that pure competitive equilibrium requires unit Schild slope.",
+        "hint": "Convert nM to M (1×10⁻⁹) for pA2 = -log10(K_B), use DR = 1 + [B]/K_B, and recall that pure competitive equilibrium requires unit Schild slope.",
         "solution": "pA2 = 7.6021, DR = 5.0, and non-unit Schild slope indicates violation of simple single-site equilibrium.",
         "lesson_ids": [
           "pharmacology-2"
@@ -4532,7 +4532,7 @@
     {
       "id": "pharmacology-16:flipflop-tmax",
       "type": "numeric",
-      "prompt": "Two Bateman parameterizations\u2014Model A (k_a = 1.20 h^-1, k_e = 0.30 h^-1) and flip-flop Model B (k_a = 0.30 h^-1, k_e = 1.20 h^-1)\u2014produce identical normalized concentration-time shapes. Calculate their shared peak time t_max in hours. Enter the value and unit.",
+      "prompt": "Two Bateman parameterizations—Model A (k_a = 1.20 h^-1, k_e = 0.30 h^-1) and flip-flop Model B (k_a = 0.30 h^-1, k_e = 1.20 h^-1)—produce identical normalized concentration-time shapes. Calculate their shared peak time t_max in hours. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "pharmacology-16-objective-1"

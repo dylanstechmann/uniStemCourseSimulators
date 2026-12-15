@@ -26,7 +26,7 @@
       },
       "feedback": {
         "hint": "Use V_bi = V_T * ln(N_A * N_D / n_i^2).",
-        "solution": "V_bi = 0.02585 * ln(1.0e33 / 1.0e20) = 0.7738 V.",
+        "solution": "V_bi = 0.02585 * ln(1.0×10³³ / 1.0×10²⁰) = 0.7738 V.",
         "lesson_ids": [
           "analog-electronics-1"
         ],
@@ -74,14 +74,14 @@
     {
       "id": "analog-electronics-1:diode-rd",
       "type": "numeric",
-      "prompt": "A synthetic forward-biased silicon diode (n = 1.25, V_T = 25.85 mV) carries quiescent current I_DQ = 1.50 mA. Compute its small-signal incremental resistance r_d. Enter the value and unit (\u03a9).",
+      "prompt": "A synthetic forward-biased silicon diode (n = 1.25, V_T = 25.85 mV) carries quiescent current I_DQ = 1.50 mA. Compute its small-signal incremental resistance r_d. Enter the value and unit (Ω).",
       "points": 1,
       "objective_ids": [
         "analog-electronics-1-objective-3"
       ],
       "solution_spec": {
         "answer": 21.541666666666668,
-        "unit": "\u03a9",
+        "unit": "Ω",
         "tolerance": 0.2,
         "unit_required": true,
         "significant_figures": null,
@@ -94,7 +94,7 @@
       },
       "feedback": {
         "hint": "Evaluate r_d = n * V_T / I_DQ.",
-        "solution": "r_d = (1.25 * 0.02585) / 0.00150 = 21.542 \u03a9.",
+        "solution": "r_d = (1.25 * 0.02585) / 0.00150 = 21.542 Ω.",
         "lesson_ids": [
           "analog-electronics-1"
         ],
@@ -320,7 +320,7 @@
       },
       "feedback": {
         "hint": "Use delta_V_r = I_L / (f_r * C) with f_r = 120 Hz.",
-        "solution": "delta_V_r = 0.045 / (120 * 1.20e-3) = 0.3125 V.",
+        "solution": "delta_V_r = 0.045 / (120 * 1.20×10⁻³) = 0.3125 V.",
         "lesson_ids": [
           "analog-electronics-2"
         ],
@@ -368,14 +368,14 @@
     {
       "id": "analog-electronics-2:zener-rout",
       "type": "numeric",
-      "prompt": "A Zener shunt regulator uses series dropping resistor R_S = 120.0 \u03a9 and a diode with dynamic resistance r_z = 9.00 \u03a9 in breakdown. Compute the small-signal Thevenin output resistance R_out seen by the load. Enter the value and unit (\u03a9).",
+      "prompt": "A Zener shunt regulator uses series dropping resistor R_S = 120.0 Ω and a diode with dynamic resistance r_z = 9.00 Ω in breakdown. Compute the small-signal Thevenin output resistance R_out seen by the load. Enter the value and unit (Ω).",
       "points": 1,
       "objective_ids": [
         "analog-electronics-2-objective-2"
       ],
       "solution_spec": {
         "answer": 8.372093023255815,
-        "unit": "\u03a9",
+        "unit": "Ω",
         "tolerance": 0.05,
         "unit_required": true,
         "significant_figures": null,
@@ -388,7 +388,7 @@
       },
       "feedback": {
         "hint": "In the small-signal Norton/Thevenin model, V_S and V_Z0 are shorted so R_out = R_S || r_z.",
-        "solution": "R_out = (120 * 9.00) / 129.0 = 8.3721 \u03a9.",
+        "solution": "R_out = (120 * 9.00) / 129.0 = 8.3721 Ω.",
         "lesson_ids": [
           "analog-electronics-2"
         ],
@@ -405,7 +405,7 @@
     {
       "id": "analog-electronics-2:zener-table",
       "type": "data_interpretation",
-      "prompt": "A synthetic Zener shunt regulator has R_S = 120.0 \u03a9, r_z = 9.00 \u03a9, nominal V_O = 5.10 V, minimum supply V_S_min = 10.8 V, and maximum load current I_L_max = 25.0 mA.",
+      "prompt": "A synthetic Zener shunt regulator has R_S = 120.0 Ω, r_z = 9.00 Ω, nominal V_O = 5.10 V, minimum supply V_S_min = 10.8 V, and maximum load current I_L_max = 25.0 mA.",
       "points": 3,
       "objective_ids": [
         "analog-electronics-2-objective-2"
@@ -591,7 +591,7 @@
     {
       "id": "analog-electronics-3:bjt-divider-ic",
       "type": "numeric",
-      "prompt": "An NPN BJT is biased from V_CC = 15.0 V with R_1 = 40.0 k\u03a9, R_2 = 10.0 k\u03a9, R_E = 1.20 k\u03a9, V_BE = 0.700 V, and beta_F = 100 (neglecting V_A). Assuming forward-active operation, compute collector current I_C. Enter the value and unit (mA).",
+      "prompt": "An NPN BJT is biased from V_CC = 15.0 V with R_1 = 40.0 kΩ, R_2 = 10.0 kΩ, R_E = 1.20 kΩ, V_BE = 0.700 V, and beta_F = 100 (neglecting V_A). Assuming forward-active operation, compute collector current I_C. Enter the value and unit (mA).",
       "points": 1,
       "objective_ids": [
         "analog-electronics-3-objective-2"
@@ -608,7 +608,7 @@
       },
       "feedback": {
         "hint": "Compute Thevenin V_BB, R_B = R_1 || R_2, I_E = (V_BB - V_BE)/(R_E + R_B/(beta_F+1)), and I_C = (beta_F/(beta_F+1))*I_E.",
-        "solution": "V_BB = 3.00 V, R_B = 8.00 k\u03a9, I_C = 1.7802 mA.",
+        "solution": "V_BB = 3.00 V, R_B = 8.00 kΩ, I_C = 1.7802 mA.",
         "lesson_ids": [
           "analog-electronics-3"
         ],
@@ -627,7 +627,7 @@
         "variants": [
           {
             "id": "ic-02",
-            "prompt": "In the same four-resistor NPN bias circuit (V_CC = 15.0 V, R_1 = 40.0 k\u03a9, R_2 = 10.0 k\u03a9, R_E = 1.20 k\u03a9, V_BE = 0.700 V), beta_F increases to 250. Compute the new active-mode collector current I_C. Enter the value and unit (mA).",
+            "prompt": "In the same four-resistor NPN bias circuit (V_CC = 15.0 V, R_1 = 40.0 kΩ, R_2 = 10.0 kΩ, R_E = 1.20 kΩ, V_BE = 0.700 V), beta_F increases to 250. Compute the new active-mode collector current I_C. Enter the value and unit (mA).",
             "solution_spec": {
               "answer": 1.8596377749029753,
               "unit": "mA",
@@ -653,7 +653,7 @@
     {
       "id": "analog-electronics-3:bjt-vce",
       "type": "numeric",
-      "prompt": "A forward-active NPN transistor with beta_F = 90 operates from V_CC = 12.0 V with I_C = 1.80 mA, R_C = 3.00 k\u03a9, and R_E = 1.00 k\u03a9. Compute collector-emitter voltage V_CE (accounting for I_E = (beta_F+1)/beta_F * I_C). Enter the value and unit (V).",
+      "prompt": "A forward-active NPN transistor with beta_F = 90 operates from V_CC = 12.0 V with I_C = 1.80 mA, R_C = 3.00 kΩ, and R_E = 1.00 kΩ. Compute collector-emitter voltage V_CE (accounting for I_E = (beta_F+1)/beta_F * I_C). Enter the value and unit (V).",
       "points": 1,
       "objective_ids": [
         "analog-electronics-3-objective-1"
@@ -690,7 +690,7 @@
     {
       "id": "analog-electronics-3:bjt-regime-table",
       "type": "data_interpretation",
-      "prompt": "A synthetic NPN bias stage has V_CC = 10.0 V, Thevenin base V_BB = 2.70 V, R_B = 5.00 k\u03a9, R_E = 1.00 k\u03a9, R_C = 4.50 k\u03a9, V_BE = 0.700 V, and beta_F = 100 (V_CE_sat = 0.20 V).",
+      "prompt": "A synthetic NPN bias stage has V_CC = 10.0 V, Thevenin base V_BB = 2.70 V, R_B = 5.00 kΩ, R_E = 1.00 kΩ, R_C = 4.50 kΩ, V_BE = 0.700 V, and beta_F = 100 (V_CE_sat = 0.20 V).",
       "points": 3,
       "objective_ids": [
         "analog-electronics-3-objective-3"
@@ -881,7 +881,7 @@
     {
       "id": "analog-electronics-4:ce-degen-gain",
       "type": "numeric",
-      "prompt": "A degenerated common-emitter BJT amplifier (V_T = 25.0 mV, beta_0 = 100, r_o -> infinity) is biased at I_CQ = 1.25 mA with unbypassed R_E = 150 \u03a9 and effective collector load R_C' = 2.50 k\u03a9. Compute the midband voltage gain magnitude |v_o / v_b| (enter bare number).",
+      "prompt": "A degenerated common-emitter BJT amplifier (V_T = 25.0 mV, beta_0 = 100, r_o -> infinity) is biased at I_CQ = 1.25 mA with unbypassed R_E = 150 Ω and effective collector load R_C' = 2.50 kΩ. Compute the midband voltage gain magnitude |v_o / v_b| (enter bare number).",
       "points": 1,
       "objective_ids": [
         "analog-electronics-4-objective-2"
@@ -896,7 +896,7 @@
       },
       "feedback": {
         "hint": "Find g_m = I_CQ/V_T, r_pi = beta_0/g_m, and |A_v| = beta_0 * R_C' / (r_pi + (beta_0+1)*R_E).",
-        "solution": "g_m = 50.0 mS, r_pi = 2.00 k\u03a9, |A_v| = 14.577.",
+        "solution": "g_m = 50.0 mS, r_pi = 2.00 kΩ, |A_v| = 14.577.",
         "lesson_ids": [
           "analog-electronics-4"
         ],
@@ -915,7 +915,7 @@
         "variants": [
           {
             "id": "av-02",
-            "prompt": "If the bias current of the same degenerated CE stage (V_T = 25.0 mV, beta_0 = 100, R_E = 150 \u03a9, R_C' = 2.50 k\u03a9) doubles to I_CQ = 2.50 mA, compute the new voltage gain magnitude |v_o / v_b| (enter bare number).",
+            "prompt": "If the bias current of the same degenerated CE stage (V_T = 25.0 mV, beta_0 = 100, R_E = 150 Ω, R_C' = 2.50 kΩ) doubles to I_CQ = 2.50 mA, compute the new voltage gain magnitude |v_o / v_b| (enter bare number).",
             "solution_spec": {
               "answer": 15.479876160990711,
               "unit": "",
@@ -939,14 +939,14 @@
     {
       "id": "analog-electronics-4:cc-rout",
       "type": "numeric",
-      "prompt": "An emitter follower (V_T = 25.0 mV, beta_0 = 100, r_o -> infinity) is biased at I_CQ = 1.00 mA and driven from effective source resistance R_sig' = 1.50 k\u03a9. Compute the small-signal output resistance looking into the emitter R_out_e. Enter the value and unit (\u03a9).",
+      "prompt": "An emitter follower (V_T = 25.0 mV, beta_0 = 100, r_o -> infinity) is biased at I_CQ = 1.00 mA and driven from effective source resistance R_sig' = 1.50 kΩ. Compute the small-signal output resistance looking into the emitter R_out_e. Enter the value and unit (Ω).",
       "points": 1,
       "objective_ids": [
         "analog-electronics-4-objective-3"
       ],
       "solution_spec": {
         "answer": 39.603960396039604,
-        "unit": "\u03a9",
+        "unit": "Ω",
         "tolerance": 0.5,
         "unit_required": true,
         "significant_figures": null,
@@ -959,7 +959,7 @@
       },
       "feedback": {
         "hint": "Compute r_pi = beta_0 * V_T / I_CQ and divide (R_sig' + r_pi) by (beta_0 + 1).",
-        "solution": "r_pi = 2.50 k\u03a9, so R_out_e = (1500 + 2500) / 101 = 39.60 \u03a9.",
+        "solution": "r_pi = 2.50 kΩ, so R_out_e = (1500 + 2500) / 101 = 39.60 Ω.",
         "lesson_ids": [
           "analog-electronics-4"
         ],
@@ -992,7 +992,7 @@
         {
           "id": "ro_kohm",
           "type": "numeric",
-          "prompt": "Exact Early output resistance r_o = (V_A + V_CEQ) / I_CQ in k\u03a9 (enter bare number).",
+          "prompt": "Exact Early output resistance r_o = (V_A + V_CEQ) / I_CQ in kΩ (enter bare number).",
           "unit": "",
           "points": 1
         },
@@ -1039,7 +1039,7 @@
       },
       "feedback": {
         "hint": "Evaluate g_m = I_CQ/V_T and r_o = (V_A + V_CEQ)/I_CQ.",
-        "solution": "g_m = 80.0 mS, r_o = 50.0 k\u03a9, and CB presents low input resistance ~r_e.",
+        "solution": "g_m = 80.0 mS, r_o = 50.0 kΩ, and CB presents low input resistance ~r_e.",
         "lesson_ids": [
           "analog-electronics-4"
         ],
@@ -1129,7 +1129,7 @@
       "type": "single_choice",
       "prompt": "For an un-degenerated common-emitter BJT stage, what amplitude limit on |v_be| preserves reasonable small-signal linearity?",
       "options": [
-        "|v_be| << V_T (typically under 5\u201310 mV at room temperature)",
+        "|v_be| << V_T (typically under 5–10 mV at room temperature)",
         "|v_be| << V_A (up to several volts)",
         "|v_be| >= 0.70 V peak",
         "|v_be| equal to V_CC / 2"
@@ -1160,7 +1160,7 @@
     {
       "id": "analog-electronics-5:nmos-degen-vov",
       "type": "numeric",
-      "prompt": "An NMOS transistor (V_th = 0.700 V, k_n = 2.50 mA/V^2, lambda = 0) has gate fixed at V_G = 3.60 V and source resistor R_S = 1.20 k\u03a9 to ground. Assuming saturation, solve the quadratic equation for the overdrive voltage V_ov = V_GS - V_th. Enter the value and unit (V).",
+      "prompt": "An NMOS transistor (V_th = 0.700 V, k_n = 2.50 mA/V^2, lambda = 0) has gate fixed at V_G = 3.60 V and source resistor R_S = 1.20 kΩ to ground. Assuming saturation, solve the quadratic equation for the overdrive voltage V_ov = V_GS - V_th. Enter the value and unit (V).",
       "points": 1,
       "objective_ids": [
         "analog-electronics-5-objective-2"
@@ -1199,7 +1199,7 @@
         "variants": [
           {
             "id": "vov-02",
-            "prompt": "If the same NMOS stage (V_G = 3.60 V, V_th = 0.700 V, R_S = 1.20 k\u03a9, lambda = 0) uses a wider device with k_n = 4.00 mA/V^2, solve for the overdrive voltage V_ov. Enter the value and unit (V).",
+            "prompt": "If the same NMOS stage (V_G = 3.60 V, V_th = 0.700 V, R_S = 1.20 kΩ, lambda = 0) uses a wider device with k_n = 4.00 mA/V^2, solve for the overdrive voltage V_ov. Enter the value and unit (V).",
             "solution_spec": {
               "answer": 0.9104767985081296,
               "unit": "V",
@@ -1453,7 +1453,7 @@
     {
       "id": "analog-electronics-6:cascode-rout",
       "type": "numeric",
-      "prompt": "An NMOS telescopic cascode (M_1 driving M_2, g_mb2 = 0) has g_m2 = 2.50 mS, r_o2 = 40.0 k\u03a9, and r_o1 = 30.0 k\u03a9. Compute the exact cascode output resistance R_out_cas in k\u03a9 (enter bare number).",
+      "prompt": "An NMOS telescopic cascode (M_1 driving M_2, g_mb2 = 0) has g_m2 = 2.50 mS, r_o2 = 40.0 kΩ, and r_o1 = 30.0 kΩ. Compute the exact cascode output resistance R_out_cas in kΩ (enter bare number).",
       "points": 1,
       "objective_ids": [
         "analog-electronics-6-objective-3"
@@ -1468,7 +1468,7 @@
       },
       "feedback": {
         "hint": "Use R_out_cas = r_o2 + r_o1 + g_m2 * r_o2 * r_o1.",
-        "solution": "R_out_cas = 3070.0 k\u03a9.",
+        "solution": "R_out_cas = 3070.0 kΩ.",
         "lesson_ids": [
           "analog-electronics-6"
         ],
@@ -1487,7 +1487,7 @@
         "variants": [
           {
             "id": "cas-02",
-            "prompt": "If M_1's output resistance improves to r_o1 = 50.0 k\u03a9 while g_m2 = 2.50 mS and r_o2 = 40.0 k\u03a9 remain fixed (g_mb2 = 0), compute the exact cascode output resistance R_out_cas in k\u03a9 (enter bare number).",
+            "prompt": "If M_1's output resistance improves to r_o1 = 50.0 kΩ while g_m2 = 2.50 mS and r_o2 = 40.0 kΩ remain fixed (g_mb2 = 0), compute the exact cascode output resistance R_out_cas in kΩ (enter bare number).",
             "solution_spec": {
               "answer": 5090.0,
               "unit": "",
@@ -1498,7 +1498,7 @@
             },
             "feedback": {
               "hint": "Recompute r_o2 + r_o1 + g_m2*r_o2*r_o1.",
-              "solution": "R_out_cas = 5090.0 k\u03a9.",
+              "solution": "R_out_cas = 5090.0 kΩ.",
               "lesson_ids": [
                 "analog-electronics-6"
               ],
@@ -1511,7 +1511,7 @@
     {
       "id": "analog-electronics-6:source-follower-av",
       "type": "numeric",
-      "prompt": "An NMOS source follower (common-drain) with body tied to ground has g_m = 4.00 mS, body transconductance g_mb = 0.80 mS, and parallel source load R_L'' = R_L || R_S || r_o = 2.00 k\u03a9. Compute the midband voltage gain A_v (enter bare number).",
+      "prompt": "An NMOS source follower (common-drain) with body tied to ground has g_m = 4.00 mS, body transconductance g_mb = 0.80 mS, and parallel source load R_L'' = R_L || R_S || r_o = 2.00 kΩ. Compute the midband voltage gain A_v (enter bare number).",
       "points": 1,
       "objective_ids": [
         "analog-electronics-6-objective-2"
@@ -1804,7 +1804,7 @@
       },
       "feedback": {
         "hint": "Compute r_on = 1/(lambda_n*I_D), r_op = 1/(lambda_p*I_D), and |A_v0| = g_m1*(r_on || r_op).",
-        "solution": "r_on||r_op = 20.0 k\u03a9, |A_v0| = 70.00.",
+        "solution": "r_on||r_op = 20.0 kΩ, |A_v0| = 70.00.",
         "lesson_ids": [
           "analog-electronics-7"
         ],
@@ -1837,7 +1837,7 @@
         {
           "id": "widlar_r2",
           "type": "numeric",
-          "prompt": "Required Widlar emitter resistor R_2 in k\u03a9 (enter bare number).",
+          "prompt": "Required Widlar emitter resistor R_2 in kΩ (enter bare number).",
           "unit": "",
           "points": 1
         },
@@ -1886,7 +1886,7 @@
       },
       "feedback": {
         "hint": "Apply MOS lambda scaling and R_2 = (V_T / I_out) * ln(I_ref / I_out).",
-        "solution": "MOS I_out = 1.6132 mA, Widlar R_2 = 5.056 k\u03a9.",
+        "solution": "MOS I_out = 1.6132 mA, Widlar R_2 = 5.056 kΩ.",
         "lesson_ids": [
           "analog-electronics-7"
         ],
@@ -2007,7 +2007,7 @@
     {
       "id": "analog-electronics-8:diff-cmrr-db",
       "type": "numeric",
-      "prompt": "A matched NMOS differential pair with resistive loads R_D = 4.00 k\u03a9 has g_m = 2.50 mS per transistor (r_o -> infinity) and tail source resistance R_SS = 80.0 k\u03a9. Compute the single-ended common-mode rejection ratio CMRR in dB (enter bare number).",
+      "prompt": "A matched NMOS differential pair with resistive loads R_D = 4.00 kΩ has g_m = 2.50 mS per transistor (r_o -> infinity) and tail source resistance R_SS = 80.0 kΩ. Compute the single-ended common-mode rejection ratio CMRR in dB (enter bare number).",
       "points": 1,
       "objective_ids": [
         "analog-electronics-8-objective-2"
@@ -2041,7 +2041,7 @@
         "variants": [
           {
             "id": "cmrr-02",
-            "prompt": "If the tail source resistance increases to R_SS = 200.0 k\u03a9 (with g_m = 2.50 mS, R_D = 4.00 k\u03a9), compute the single-ended CMRR in dB (enter bare number).",
+            "prompt": "If the tail source resistance increases to R_SS = 200.0 kΩ (with g_m = 2.50 mS, R_D = 4.00 kΩ), compute the single-ended CMRR in dB (enter bare number).",
             "solution_spec": {
               "answer": 53.98808163630675,
               "unit": "",
@@ -2051,7 +2051,7 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Recompute |A_cm| with R_SS = 200 k\u03a9.",
+              "hint": "Recompute |A_cm| with R_SS = 200 kΩ.",
               "solution": "CMRR = 53.99 dB.",
               "lesson_ids": [
                 "analog-electronics-8"
@@ -2099,7 +2099,7 @@
     {
       "id": "analog-electronics-8:diff-table",
       "type": "data_interpretation",
-      "prompt": "Analyze a differential pair with g_m = 2.00 mS, R_D = 6.00 k\u03a9, r_o = 30.0 k\u03a9, overdrive V_ov = 300 mV, threshold mismatch delta_V_th = 1.50 mV, and drain-resistor mismatch delta_R_D / R_D = 2.0%.",
+      "prompt": "Analyze a differential pair with g_m = 2.00 mS, R_D = 6.00 kΩ, r_o = 30.0 kΩ, overdrive V_ov = 300 mV, threshold mismatch delta_V_th = 1.50 mV, and drain-resistor mismatch delta_R_D / R_D = 2.0%.",
       "points": 3,
       "objective_ids": [
         "analog-electronics-8-objective-3"
@@ -2166,7 +2166,7 @@
         ]
       },
       "feedback": {
-        "hint": "Use R_D || r_o = 5.00 k\u03a9 and |V_OS| = delta_V_th + (V_ov/2)*(delta_R_D/R_D).",
+        "hint": "Use R_D || r_o = 5.00 kΩ and |V_OS| = delta_V_th + (V_ov/2)*(delta_R_D/R_D).",
         "solution": "|A_dm| = 10.00, |V_OS| = 4.50 mV.",
         "lesson_ids": [
           "analog-electronics-8"
@@ -2288,7 +2288,7 @@
     {
       "id": "analog-electronics-9:octc-f3db",
       "type": "numeric",
-      "prompt": "A common-source NMOS amplifier (r_o -> infinity) has g_m = 5.00 mS, R_sig = 1.50 k\u03a9, R_D = 4.00 k\u03a9, C_gs = 2.50 pF, C_gd = 0.50 pF, and C_L = 3.00 pF. Compute the OCTC-estimated -3 dB bandwidth f_-3dB in MHz (enter bare number).",
+      "prompt": "A common-source NMOS amplifier (r_o -> infinity) has g_m = 5.00 mS, R_sig = 1.50 kΩ, R_D = 4.00 kΩ, C_gs = 2.50 pF, C_gd = 0.50 pF, and C_L = 3.00 pF. Compute the OCTC-estimated -3 dB bandwidth f_-3dB in MHz (enter bare number).",
       "points": 1,
       "objective_ids": [
         "analog-electronics-9-objective-3"
@@ -2322,7 +2322,7 @@
         "variants": [
           {
             "id": "octc-02",
-            "prompt": "If C_gd increases to 1.20 pF in the same CS stage (g_m = 5.00 mS, R_sig = 1.50 k\u03a9, R_D = 4.00 k\u03a9, C_gs = 2.50 pF, C_L = 3.00 pF), compute the new OCTC -3 dB bandwidth in MHz (enter bare number).",
+            "prompt": "If C_gd increases to 1.20 pF in the same CS stage (g_m = 5.00 mS, R_sig = 1.50 kΩ, R_D = 4.00 kΩ, C_gs = 2.50 pF, C_L = 3.00 pF), compute the new OCTC -3 dB bandwidth in MHz (enter bare number).",
             "solution_spec": {
               "answer": 2.7275911412492775,
               "unit": "",
@@ -2378,7 +2378,7 @@
     {
       "id": "analog-electronics-9:miller-table",
       "type": "data_interpretation",
-      "prompt": "For a common-source stage with g_m = 5.00 mS, R_D = 4.00 k\u03a9, and C_gd = 0.50 pF:",
+      "prompt": "For a common-source stage with g_m = 5.00 mS, R_D = 4.00 kΩ, and C_gd = 0.50 pF:",
       "points": 3,
       "objective_ids": [
         "analog-electronics-9-objective-2"
@@ -2620,7 +2620,7 @@
     {
       "id": "analog-electronics-10:class-b-tj",
       "type": "numeric",
-      "prompt": "Each output transistor in a +/-15.0 V Class B stage driving R_L = 8.00 \u03a9 has junction-to-ambient thermal resistance theta_JA = 15.0 K/W at ambient T_A = 25.0 degC. Using worst-case per-transistor dissipation P_D_max = V_CC^2 / (pi^2 * R_L), compute the maximum junction temperature T_J in degC (enter bare number).",
+      "prompt": "Each output transistor in a +/-15.0 V Class B stage driving R_L = 8.00 Ω has junction-to-ambient thermal resistance theta_JA = 15.0 K/W at ambient T_A = 25.0 degC. Using worst-case per-transistor dissipation P_D_max = V_CC^2 / (pi^2 * R_L), compute the maximum junction temperature T_J in degC (enter bare number).",
       "points": 1,
       "objective_ids": [
         "analog-electronics-10-objective-3"
@@ -2652,7 +2652,7 @@
     {
       "id": "analog-electronics-10:output-table",
       "type": "data_interpretation",
-      "prompt": "A two-stage amplifier cascades Stage 1 (A_v10 = -40.0, R_o1 = 10.0 k\u03a9) into an output buffer (R_i2 = 40.0 k\u03a9, A_v20 = 1.00, R_o2 = 20.0 \u03a9) driving R_L = 80.0 \u03a9; separately, a +/-15.0 V Class B stage drives R_L = 8.00 \u03a9.",
+      "prompt": "A two-stage amplifier cascades Stage 1 (A_v10 = -40.0, R_o1 = 10.0 kΩ) into an output buffer (R_i2 = 40.0 kΩ, A_v20 = 1.00, R_o2 = 20.0 Ω) driving R_L = 80.0 Ω; separately, a +/-15.0 V Class B stage drives R_L = 8.00 Ω.",
       "points": 3,
       "objective_ids": [
         "analog-electronics-10-objective-1"
@@ -2898,14 +2898,14 @@
     {
       "id": "analog-electronics-11:blackman-zport",
       "type": "numeric",
-      "prompt": "In a feedback amplifier, a port has zero-loop impedance Z_0 = 2.00 k\u03a9 (2000 \u03a9). Shorting the port disables feedback (T_SC = 0), while opening the port yields loop transmission T_OC = 99.0. Using Blackman's theorem, compute closed-loop port impedance Z_port. Enter the value and unit (\u03a9).",
+      "prompt": "In a feedback amplifier, a port has zero-loop impedance Z_0 = 2.00 kΩ (2000 Ω). Shorting the port disables feedback (T_SC = 0), while opening the port yields loop transmission T_OC = 99.0. Using Blackman's theorem, compute closed-loop port impedance Z_port. Enter the value and unit (Ω).",
       "points": 1,
       "objective_ids": [
         "analog-electronics-11-objective-1"
       ],
       "solution_spec": {
         "answer": 20.0,
-        "unit": "\u03a9",
+        "unit": "Ω",
         "tolerance": 0.2,
         "unit_required": true,
         "significant_figures": null,
@@ -2918,7 +2918,7 @@
       },
       "feedback": {
         "hint": "Apply Z_port = Z_0 * (1 + T_SC) / (1 + T_OC).",
-        "solution": "Z_port = 20.0 \u03a9.",
+        "solution": "Z_port = 20.0 Ω.",
         "lesson_ids": [
           "analog-electronics-11"
         ],
@@ -3181,7 +3181,7 @@
     {
       "id": "analog-electronics-12:opamp-noise-rms",
       "type": "numeric",
-      "prompt": "A single-pole non-inverting amplifier has noise gain G_n = 10.0, closed-loop bandwidth f_CL = 500.0 kHz, input white voltage noise e_nw = 6.00 nV/sqrt(Hz), and parallel feedback resistance R_p = R_1 || R_f = 1.80 k\u03a9 at T = 300 K (k_B = 1.380649 x 10^-23 J/K, neglect i_n and 1/f noise). Compute total output RMS noise v_n_out_rms in uV (enter bare number).",
+      "prompt": "A single-pole non-inverting amplifier has noise gain G_n = 10.0, closed-loop bandwidth f_CL = 500.0 kHz, input white voltage noise e_nw = 6.00 nV/sqrt(Hz), and parallel feedback resistance R_p = R_1 || R_f = 1.80 kΩ at T = 300 K (k_B = 1.380649 x 10^-23 J/K, neglect i_n and 1/f noise). Compute total output RMS noise v_n_out_rms in uV (enter bare number).",
       "points": 1,
       "objective_ids": [
         "analog-electronics-12-objective-3"
@@ -3213,7 +3213,7 @@
     {
       "id": "analog-electronics-12:opamp-nonideal-table",
       "type": "data_interpretation",
-      "prompt": "An op-amp with GBW = 8.00 MHz, |V_OS| = 0.50 mV, and input offset current I_OS = 20.0 nA is configured with noise gain G_n = 16.0 and parallel feedback resistance R_p = R_1 || R_f = 5.00 k\u03a9 (bias-compensated with R_c = R_p at the non-inverting terminal).",
+      "prompt": "An op-amp with GBW = 8.00 MHz, |V_OS| = 0.50 mV, and input offset current I_OS = 20.0 nA is configured with noise gain G_n = 16.0 and parallel feedback resistance R_p = R_1 || R_f = 5.00 kΩ (bias-compensated with R_c = R_p at the non-inverting terminal).",
       "points": 3,
       "objective_ids": [
         "analog-electronics-12-objective-2"
@@ -3668,7 +3668,7 @@
     {
       "id": "analog-electronics-13:cap-sweep-trend",
       "type": "single_choice",
-      "prompt": "Across AE04, AE05, and AE06 (cap-sweep) at fixed bias g_m = 0.800 mS and R_D = 8.0 k\u03a9, why does predicted f_-3dB drop by 40% from AE04 to AE06?",
+      "prompt": "Across AE04, AE05, and AE06 (cap-sweep) at fixed bias g_m = 0.800 mS and R_D = 8.0 kΩ, why does predicted f_-3dB drop by 40% from AE04 to AE06?",
       "options": [
         "Doubling C_gd (from 1.00 to 2.00 pF) and increasing C_L (from 6.0 to 10.0 pF) enlarges both Miller input capacitance and output RC delay.",
         "Transconductance g_m drops by half across cap-sweep.",
@@ -4242,7 +4242,7 @@
         "answer": 0
       },
       "feedback": {
-        "hint": "Compute 32.0e-9 * sqrt((pi/2) * 63.662e3) * 1e6.",
+        "hint": "Compute 32.0e-9 * sqrt((pi/2) * 63.662e3) * 1×10⁶.",
         "solution": "R_AFE_2 yields v_n_in_rms = 10.119 uV > 10.0 uV.",
         "lesson_ids": [
           "analog-electronics-project-guide"
@@ -4523,9 +4523,9 @@
       "type": "single_choice",
       "prompt": "Which unit identity holds identically when evaluating transistor-level analog front-end equations?",
       "options": [
-        "1 uA / 1 pF = 1 V/us, and 1 mS * 1 k\u03a9 = 1 (dimensionless).",
-        "1 uA / 1 pF = 1 mV/s, and 1 mS * 1 k\u03a9 = 1000.",
-        "1 k\u03a9 * 1 pF = 1 ms.",
+        "1 uA / 1 pF = 1 V/us, and 1 mS * 1 kΩ = 1 (dimensionless).",
+        "1 uA / 1 pF = 1 mV/s, and 1 mS * 1 kΩ = 1000.",
+        "1 kΩ * 1 pF = 1 ms.",
         "1 nV/sqrt(Hz) * sqrt(1 MHz) = 1 mV."
       ],
       "points": 1,
@@ -4537,7 +4537,7 @@
       },
       "feedback": {
         "hint": "Substitute powers of ten: 10^-6 / 10^-12 = 10^6 V/s = 1 V/us, and 10^-3 * 10^3 = 1.",
-        "solution": "10^-6 A / 10^-12 F = 1 V/us, and 10^-3 S * 10^3 \u03a9 = 1.",
+        "solution": "10^-6 A / 10^-12 F = 1 V/us, and 10^-3 S * 10^3 Ω = 1.",
         "lesson_ids": [
           "analog-electronics-15"
         ],
@@ -4587,7 +4587,7 @@
     {
       "id": "analog-electronics-16:discrim-c1-av",
       "type": "numeric",
-      "prompt": "Two competing CS models (C1: g_m = 3.00 mS, r_o = 30.0 k\u03a9; C2: g_m = 2.50 mS, r_o = 60.0 k\u03a9) both match |A_v| = 30.0 identically at R_D = 15.0 k\u03a9. Compute |A_v| for Model C1 when load resistance is stepped to R_D = 45.0 k\u03a9 at fixed DC bias (enter bare number).",
+      "prompt": "Two competing CS models (C1: g_m = 3.00 mS, r_o = 30.0 kΩ; C2: g_m = 2.50 mS, r_o = 60.0 kΩ) both match |A_v| = 30.0 identically at R_D = 15.0 kΩ. Compute |A_v| for Model C1 when load resistance is stepped to R_D = 45.0 kΩ at fixed DC bias (enter bare number).",
       "points": 1,
       "objective_ids": [
         "analog-electronics-16-objective-1"
@@ -4601,8 +4601,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Evaluate |A_v| = g_m * (R_D || r_o) for C1 at R_D = 45.0 k\u03a9.",
-        "solution": "C1 at 45.0 k\u03a9 = 54.00.",
+        "hint": "Evaluate |A_v| = g_m * (R_D || r_o) for C1 at R_D = 45.0 kΩ.",
+        "solution": "C1 at 45.0 kΩ = 54.00.",
         "lesson_ids": [
           "analog-electronics-16"
         ],
@@ -4621,7 +4621,7 @@
         "variants": [
           {
             "id": "c1-60k",
-            "prompt": "Compute |A_v| for Model C1 (g_m = 3.00 mS, r_o = 30.0 k\u03a9) if load resistance is stepped to R_D = 60.0 k\u03a9 at fixed DC bias (enter bare number).",
+            "prompt": "Compute |A_v| for Model C1 (g_m = 3.00 mS, r_o = 30.0 kΩ) if load resistance is stepped to R_D = 60.0 kΩ at fixed DC bias (enter bare number).",
             "solution_spec": {
               "answer": 60.0,
               "unit": "",
@@ -4632,7 +4632,7 @@
             },
             "feedback": {
               "hint": "Use 3.00 * (60.0 || 30.0).",
-              "solution": "C1 at 60.0 k\u03a9 = 60.00.",
+              "solution": "C1 at 60.0 kΩ = 60.00.",
               "lesson_ids": [
                 "analog-electronics-16"
               ],
@@ -4645,7 +4645,7 @@
     {
       "id": "analog-electronics-16:discrim-delta-av",
       "type": "numeric",
-      "prompt": "Compute the gain separation ||A_v_C2| - |A_v_C1|| between Model C2 (g_m = 2.50 mS, r_o = 60.0 k\u03a9) and Model C1 (g_m = 3.00 mS, r_o = 30.0 k\u03a9) at the stepped load R_D = 45.0 k\u03a9 (enter bare number).",
+      "prompt": "Compute the gain separation ||A_v_C2| - |A_v_C1|| between Model C2 (g_m = 2.50 mS, r_o = 60.0 kΩ) and Model C1 (g_m = 3.00 mS, r_o = 30.0 kΩ) at the stepped load R_D = 45.0 kΩ (enter bare number).",
       "points": 1,
       "objective_ids": [
         "analog-electronics-16-objective-2"
@@ -4677,7 +4677,7 @@
     {
       "id": "analog-electronics-16:model-identifiability-table",
       "type": "data_interpretation",
-      "prompt": "Analyze gain-load identifiability for Models C1 (g_m = 3.00 mS, r_o = 30.0 k\u03a9) and C2 (g_m = 2.50 mS, r_o = 60.0 k\u03a9) across R_D = 15.0 k\u03a9 and R_D = 45.0 k\u03a9.",
+      "prompt": "Analyze gain-load identifiability for Models C1 (g_m = 3.00 mS, r_o = 30.0 kΩ) and C2 (g_m = 2.50 mS, r_o = 60.0 kΩ) across R_D = 15.0 kΩ and R_D = 45.0 kΩ.",
       "points": 3,
       "objective_ids": [
         "analog-electronics-16-objective-2"
@@ -4686,14 +4686,14 @@
         {
           "id": "c2_high",
           "type": "numeric",
-          "prompt": "Midband gain magnitude |A_v_C2| at R_D = 45.0 k\u03a9 (enter bare number).",
+          "prompt": "Midband gain magnitude |A_v_C2| at R_D = 45.0 kΩ (enter bare number).",
           "unit": "",
           "points": 1
         },
         {
           "id": "inv_slope_c1",
           "type": "numeric",
-          "prompt": "Slope 1/g_m1 of the linear plot 1/|A_v| vs. 1/R_D for Model C1, in k\u03a9 (enter bare number).",
+          "prompt": "Slope 1/g_m1 of the linear plot 1/|A_v| vs. 1/R_D for Model C1, in kΩ (enter bare number).",
           "unit": "",
           "points": 1
         },
@@ -4703,7 +4703,7 @@
           "prompt": "Which orthogonal circuit perturbation isolates input Miller capacitance C_gs + C_gd*(1+|A_v|) from output load capacitance C_L?",
           "options": [
             "Stepping input source resistance R_sig at fixed R_D and fixed bias, which scales only the input-node time constant.",
-            "Repeating the exact same single-frequency gain check at R_D = 15.0 k\u03a9.",
+            "Repeating the exact same single-frequency gain check at R_D = 15.0 kΩ.",
             "Changing the DC supply label without altering R_sig or R_D."
           ],
           "points": 1
@@ -4740,7 +4740,7 @@
       },
       "feedback": {
         "hint": "Use 1/|A_v| = 1/(g_m*r_o) + (1/g_m)*(1/R_D) and inspect R_sig vs. R_D roles in tau_OCTC.",
-        "solution": "|A_v_C2|(45 k\u03a9) = 64.286, slope 1/g_m1 = 0.3333 k\u03a9.",
+        "solution": "|A_v_C2|(45 kΩ) = 64.286, slope 1/g_m1 = 0.3333 kΩ.",
         "lesson_ids": [
           "analog-electronics-16"
         ],

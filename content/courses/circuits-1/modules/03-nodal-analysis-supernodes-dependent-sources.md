@@ -39,7 +39,7 @@ Consider a three-node circuit (nodes 1, 2, 3 plus datum 0): an independent curre
    $$(e_3 - e_2) + 2\,e_3 = 6\,e_2 \implies 3\,e_3 = 7\,e_2 \implies e_3 = \frac{7}{3} e_2.$$
 3. **Solve for $e_2$, $e_1$, and $e_3$:**
    $$5\,e_2 - 2\left(\frac{7}{3} e_2\right) = 16.0 \implies \frac{1}{3} e_2 = 16.0 \implies e_2 = 48.0\text{ V}.$$
-   Wait: check that sign! Wait: if VCCS delivers $g_m v_2$ *into* node 3, KCL leaving node 3 equals $g_m e_2$, giving $(1/2 + 1)e_3 = (1/2 + 3)e_2 = 3.5 e_2$, so $e_3 = (7/3) e_2 = 112.0\text{ V}$ and $e_1 = 52.0\text{ V}$. Check node 1–2 KCL: $52/2 + 48/4 + (48-112)/2 = 26 + 12 - 32 = 6.00\text{ mA}$. Exact!
+   Since the VCCS delivers $g_m e_2$ *into* node 3, KCL gives $(1/2 + 1)e_3 = (1/2 + 3)e_2 = 3.5\,e_2$, yielding $e_3 = (7/3) e_2 = 112.0\text{ V}$ and $e_1 = 52.0\text{ V}$. Verification by supernode (1, 2) KCL confirms $52/2 + 48/4 + (48 - 112)/2 = 26 + 12 - 32 = 6.00\text{ mA}$.
 
 ## 5. Model Assumptions and Scope Boundaries
 

@@ -580,7 +580,7 @@
       ],
       "solution_spec": {
         "answer": 8.225,
-        "unit": "\u03bcs",
+        "unit": "μs",
         "tolerance": 0.02,
         "unit_required": true,
         "significant_figures": null,
@@ -612,7 +612,7 @@
             "prompt": "An alternate 64.0 MHz Cortex-M MCU triggers a priority-1 ISR (12 cycles stacking) with 384 cycles of PRIMASK masking, 4 cycles bus stall, and 112 cycles of priority-0 ISR interference. Compute worst-case latency L_max in microseconds. Enter value and unit.",
             "solution_spec": {
               "answer": 8.0,
-              "unit": "\u03bcs",
+              "unit": "μs",
               "tolerance": 0.02,
               "unit_required": true,
               "significant_figures": null,
@@ -642,7 +642,7 @@
       ],
       "solution_spec": {
         "answer": 2.075,
-        "unit": "\u03bcs",
+        "unit": "μs",
         "tolerance": 0.02,
         "unit_required": true,
         "significant_figures": null,
@@ -868,7 +868,7 @@
       },
       "feedback": {
         "hint": "Block ISR rate = 500,000 / 250 = 2000 Hz; multiply by 2.40 us and convert to percent.",
-        "solution": "U_dma = (500,000 / 250) * 2.40e-6 * 100% = 0.480%.",
+        "solution": "U_dma = (500,000 / 250) * 2.40×10⁻⁶ * 100% = 0.480%.",
         "lesson_ids": [
           "embedded-systems-4"
         ],
@@ -898,7 +898,7 @@
             },
             "feedback": {
               "hint": "Block rate = 400,000 / 200 = 2000 Hz; multiply by 3.00 us.",
-              "solution": "U_dma = 2000 * 3.00e-6 * 100% = 0.600%.",
+              "solution": "U_dma = 2000 * 3.00×10⁻⁶ * 100% = 0.600%.",
               "lesson_ids": [
                 "embedded-systems-4"
               ],
@@ -918,7 +918,7 @@
       ],
       "solution_spec": {
         "answer": 500.0,
-        "unit": "\u03bcs",
+        "unit": "μs",
         "tolerance": 0.5,
         "unit_required": true,
         "significant_figures": null,
@@ -1502,7 +1502,7 @@
       ],
       "solution_spec": {
         "answer": 1967.032534718124,
-        "unit": "\u03a9",
+        "unit": "Ω",
         "tolerance": 2.0,
         "unit_required": true,
         "significant_figures": null,
@@ -2038,8 +2038,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Compute 2 * pi * 15000 * 6e-9, take log10, and multiply by -20.",
-        "solution": "2*pi*15e3*6e-9 = 5.6549e-4; SNR_j = -20*log10(5.6549e-4) = 64.951 dB.",
+        "hint": "Compute 2 * pi * 15000 * 6×10⁻⁹, take log10, and multiply by -20.",
+        "solution": "2*pi*15e3*6×10⁻⁹ = 5.6549×10⁻⁴; SNR_j = -20*log10(5.6549×10⁻⁴) = 64.951 dB.",
         "lesson_ids": [
           "embedded-systems-8"
         ],
@@ -2068,8 +2068,8 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Compute -20*log10(2*pi*20e3*4e-9).",
-              "solution": "2*pi*20e3*4e-9 = 5.0265e-4; SNR_j = 65.975 dB.",
+              "hint": "Compute -20*log10(2*pi*20e3*4×10⁻⁹).",
+              "solution": "2*pi*20e3*4×10⁻⁹ = 5.0265×10⁻⁴; SNR_j = 65.975 dB.",
               "lesson_ids": [
                 "embedded-systems-8"
               ],
@@ -2542,10 +2542,10 @@
       "type": "single_choice",
       "prompt": "What is the numerical resolution (1 LSB) of signed 16-bit Q1.14 format?",
       "options": [
-        "6.104e-5",
-        "3.052e-5",
-        "1.221e-4",
-        "2.441e-4"
+        "6.104×10⁻⁵",
+        "3.052×10⁻⁵",
+        "1.221×10⁻⁴",
+        "2.441×10⁻⁴"
       ],
       "points": 1,
       "objective_ids": [
@@ -2556,7 +2556,7 @@
       },
       "feedback": {
         "hint": "Evaluate 2^-14 = 1 / 16384.",
-        "solution": "2^-14 = 6.1035e-5.",
+        "solution": "2^-14 = 6.1035×10⁻⁵.",
         "lesson_ids": [
           "embedded-systems-9"
         ],
@@ -2623,7 +2623,7 @@
       },
       "feedback": {
         "hint": "Iterate R_3^(k+1) = 2.40 + ceil(R_3/2.50)*0.80 + ceil(R_3/4.00)*1.00 from R_3^(0) = 2.40 ms.",
-        "solution": "2.40 -> 4.20 -> 6.00 -> 6.80 -> 7.80 -> 8.60 -> 8.60 ms (converged <= 10.0 ms).",
+        "solution": "2.40 -> 4.20 -> 6.00 -> 6.80 -> 6.80 ms (converged <= 10.0 ms).",
         "lesson_ids": [
           "embedded-systems-10"
         ],
@@ -2730,7 +2730,7 @@
         {
           "id": "ll_verdict",
           "type": "single_choice",
-          "prompt": "Because U = 0.810 > U_LL(3) = 0.7798 yet R_3 = 8.60 ms <= 10.0 ms, what does Liu-Layland tell us?",
+          "prompt": "Because U = 0.810 > U_LL(3) = 0.7798 yet R_3 = 6.80 ms <= 10.0 ms, what does Liu-Layland tell us?",
           "options": [
             "Liu-Layland is sufficient but not necessary; exceeding U_LL(3) is inconclusive and requires exact RTA.",
             "Liu-Layland proves task 3 always misses its deadline.",
@@ -3371,8 +3371,8 @@
         ]
       },
       "feedback": {
-        "hint": "t_close,min = 3000/50000 = 60.0 ms; CRC-16 detects all bursts <= 16 bits; 2^-16 = 1.5259e-5.",
-        "solution": "t_close,min = 60.0 ms, 16-bit burst detection, 2^-16 = 1.5259e-5 random miss rate, and independent RC clock avoids common-mode crystal stall.",
+        "hint": "t_close,min = 3000/50000 = 60.0 ms; CRC-16 detects all bursts <= 16 bits; 2^-16 = 1.5259×10⁻⁵.",
+        "solution": "t_close,min = 60.0 ms, 16-bit burst detection, 2^-16 = 1.5259×10⁻⁵ random miss rate, and independent RC clock avoids common-mode crystal stall.",
         "lesson_ids": [
           "embedded-systems-12"
         ],
@@ -3507,7 +3507,7 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Use ES02: R_p = 2700 ohm, C_bus = 110 pF; multiply 0.8473 * 2700 * 110 * 1e-3.",
+        "hint": "Use ES02: R_p = 2700 ohm, C_bus = 110 pF; multiply 0.8473 * 2700 * 110 * 1×10⁻³.",
         "solution": "t_r(ES02) = 0.8473 * 2700 * 110e-3 = 251.65 ns (0.25165 us).",
         "lesson_ids": [
           "embedded-systems-13"
@@ -3565,8 +3565,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Use ES06: f_in = 12000 Hz, t_j = 3.00e-9 s.",
-        "solution": "2*pi*12000*3e-9 = 2.2619e-4; SNR_j(ES06) = 72.910 dB.",
+        "hint": "Use ES06: f_in = 12000 Hz, t_j = 3.00×10⁻⁹ s.",
+        "solution": "2*pi*12000*3×10⁻⁹ = 2.2619×10⁻⁴; SNR_j(ES06) = 72.910 dB.",
         "lesson_ids": [
           "embedded-systems-13"
         ],
@@ -4323,7 +4323,7 @@
     {
       "id": "embedded-systems-project-guide:rehearsal-r2-snr",
       "type": "single_choice",
-      "prompt": "What is the SAR ADC aperture-jitter SNR (in dB) of R_NODE_2 (`f_in = 10000 Hz`, `adc_jitter_s = 1.0e-8 s`)?",
+      "prompt": "What is the SAR ADC aperture-jitter SNR (in dB) of R_NODE_2 (`f_in = 10000 Hz`, `adc_jitter_s = 1.0×10⁻⁸ s`)?",
       "options": [
         "64.04 dB",
         "73.93 dB",
@@ -4338,8 +4338,8 @@
         "answer": 0
       },
       "feedback": {
-        "hint": "Evaluate -20*log10(2*pi*10000*1e-8).",
-        "solution": "-20*log10(6.2832e-4) = 64.036 dB < 70.0 dB.",
+        "hint": "Evaluate -20*log10(2*pi*10000*1×10⁻⁸).",
+        "solution": "-20*log10(6.2832×10⁻⁴) = 64.036 dB < 70.0 dB.",
         "lesson_ids": [
           "embedded-systems-project-guide"
         ],

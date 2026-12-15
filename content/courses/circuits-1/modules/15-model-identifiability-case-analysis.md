@@ -11,7 +11,7 @@ A single scalar measurement at a two-terminal port cannot uniquely identify mult
 
 ## 2. Worked Example: Breaking $(L, C)$ Reactance Degeneracy
 
-Two candidate black-box series networks (`M1`: $R = 30.0\ \Omega$, $L = 40.0\text{ mH}$, $C = 50.0\ \\mu\text{F}$; `M2`: $R = 30.0\ \Omega$, $L = 20.0\text{ mH}$, $C = \infty$? Wait—let's make `M2` have finite $C$! Suppose at $\omega_1 = 1000\text{ rad/s}$, `M1` has $X_1 = 40.0 - 20.0 = +20.0\ \Omega$. For `M2`, pick $L = 60.0\text{ mH}$ and $C = 25.0\ \\mu\text{F}$, so at $\omega_1 = 1000\text{ rad/s}$, $X_1 = 60.0 - 40.0 = +20.0\ \Omega$!).
+Two candidate black-box series networks (`M1`: $R = 30.0\ \Omega$, $L = 40.0\text{ mH}$, $C = 50.0\ \mu\text{F}$; `M2`: $R = 30.0\ \Omega$, $L = 60.0\text{ mH}$, $C = 25.0\ \mu\text{F}$) both yield identical reactance $X_1 = +20.0\ \Omega$ at $\omega_1 = 1000\text{ rad/s}$ ($40.0 - 20.0$ for `M1` and $60.0 - 40.0$ for `M2`).
 
 1. **Degeneracy at $\omega_1 = 1000\text{ rad/s}$:** Both `M1` and `M2` exhibit identical impedance $Z(j1000) = 30.0 + j20.0\ \Omega$ ($|Z| = 36.056\ \Omega$, $\theta = 0.5880\text{ rad}$), so no single-frequency AC measurement at $1000\text{ rad/s}$ can distinguish them.
 2. **Orthogonal probe at $\omega_2 = 2000\text{ rad/s}$:**

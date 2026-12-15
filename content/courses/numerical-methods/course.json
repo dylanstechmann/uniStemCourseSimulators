@@ -650,7 +650,7 @@
           "id": "numerical-methods-1",
           "title": "IEEE-754 Floating-Point Arithmetic, Rounding Error, Conditioning & Stability",
           "reading": "modules/01-floating-point-error-conditioning.md",
-          "worked_example": "At x = 1.00e4, sqrt(x^2 + 1) - x has relative condition number kappa = 0.999999995 (~1), yet naive binary64 subtraction loses 8.3 decimal digits; rationalizing to 1/(sqrt(x^2+1)+x) yields 4.9999999875e-5 at full machine precision.",
+          "worked_example": "At x = 1.00×10⁴, sqrt(x^2 + 1) - x has relative condition number kappa = 0.99999999 (~1), yet naive binary64 subtraction loses 8.3 decimal digits; rationalizing to 1/(sqrt(x^2+1)+x) yields 4.99999999×10⁻⁵ at full machine precision.",
           "objectives": [
             "numerical-methods-1-objective-1",
             "numerical-methods-1-objective-2",
@@ -686,7 +686,7 @@
           "id": "numerical-methods-2",
           "title": "Root Finding I: Bisection Bracketing, Fixed-Point Contraction & Acceleration",
           "reading": "modules/02-root-finding-bracketing-fixed-point.md",
-          "worked_example": "On [1.0, 2.0] for x^3 + x - 3 = 0, bisection requires 14 steps for width <= 1e-4, whereas g_2(x) = (3-x)^(1/3) contracts with g_2'(r) = -0.2264 and a single Aitken Delta^2 extrapolation jumps from 1.2000 to 1.2134085.",
+          "worked_example": "On [1.0, 2.0] for x^3 + x - 3 = 0, bisection requires 14 steps for width <= 1×10⁻⁴, whereas g_2(x) = (3-x)^(1/3) contracts with g_2'(r) = -0.2264 and a single Aitken Delta^2 extrapolation jumps from 1.2000 to 1.2134085.",
           "objectives": [
             "numerical-methods-2-objective-1",
             "numerical-methods-2-objective-2",
@@ -722,7 +722,7 @@
           "id": "numerical-methods-3",
           "title": "Root Finding II: Newton-Raphson, Secant Method & Asymptotic Convergence Orders",
           "reading": "modules/03-root-finding-newton-secant-convergence.md",
-          "worked_example": "Starting at x_0 = 2.0 for x^2 - 5 = 0, Newton reaches x_2 = 2.236111 (error 4.3e-5, matching C_N e_1^2 = 4.34e-5), while secant order phi = 1.618 achieves higher Ostrowski efficiency 1.618 > 1.414 when f and f' cost equally.",
+          "worked_example": "Starting at x_0 = 2.0 for x^2 - 5 = 0, Newton reaches x_2 = 2.236111 (error 4.3×10⁻⁵, matching C_N e_1^2 = 4.34×10⁻⁵), while secant order phi = 1.618 achieves higher Ostrowski efficiency 1.618 > 1.414 when f and f' cost equally.",
           "objectives": [
             "numerical-methods-3-objective-1",
             "numerical-methods-3-objective-2",
@@ -758,7 +758,7 @@
           "id": "numerical-methods-4",
           "title": "Direct Linear Solvers: LU Factorization, Partial Pivoting, Growth Factor & Cholesky",
           "reading": "modules/04-direct-linear-solvers-lu-cholesky.md",
-          "worked_example": "For [[1e-4, 1], [1, 1]], unpivoted LU suffers growth factor rho = 9999, whereas partial pivoting swaps rows to yield rho = 1.0; on SPD matrices, Cholesky A = L L^T halves cost to (1/3)n^3 without pivoting.",
+          "worked_example": "For [[1×10⁻⁴, 1], [1, 1]], unpivoted LU suffers growth factor rho = 9999, whereas partial pivoting swaps rows to yield rho = 1.0; on SPD matrices, Cholesky A = L L^T halves cost to (1/3)n^3 without pivoting.",
           "objectives": [
             "numerical-methods-4-objective-1",
             "numerical-methods-4-objective-2",
@@ -794,7 +794,7 @@
           "id": "numerical-methods-5",
           "title": "Orthogonalization, Linear Least Squares, QR Factorization & SVD Regularization",
           "reading": "modules/05-least-squares-qr-svd.md",
-          "worked_example": "With delta = 1e-4 in A = [[1,1],[delta,0],[0,delta]], kappa_2(A) = 1.414e4 while normal equations square conditioning to kappa_2(A^T A) = 2.0e8; Householder QR keeps orthogonality loss at O(u) and TSVD suppresses small singular value noise.",
+          "worked_example": "With delta = 1×10⁻⁴ in A = [[1,1],[delta,0],[0,delta]], kappa_2(A) = 1.414×10⁴ while normal equations square conditioning to kappa_2(A^T A) = 2.0×10⁸; Householder QR keeps orthogonality loss at O(u) and TSVD suppresses small singular value noise.",
           "objectives": [
             "numerical-methods-5-objective-1",
             "numerical-methods-5-objective-2",
@@ -866,7 +866,7 @@
           "id": "numerical-methods-7",
           "title": "Polynomial Interpolation: Lagrange, Newton Divided Differences & Chebyshev Nodes",
           "reading": "modules/07-polynomial-interpolation-chebyshev.md",
-          "worked_example": "Divided differences over (0,1), (1,3), (3,13), (4,21) terminate at zero third difference to recover x^2+x+1, while 5 Chebyshev nodes on [-1,1] bound |omega_5| <= 2^-4 = 0.0625 and keep e^x error below 1.416e-3.",
+          "worked_example": "Divided differences over (0,1), (1,3), (3,13), (4,21) terminate at zero third difference to recover x^2+x+1, while 5 Chebyshev nodes on [-1,1] bound |omega_5| <= 2^-4 = 0.0625 and keep e^x error below 1.416×10⁻³.",
           "objectives": [
             "numerical-methods-7-objective-1",
             "numerical-methods-7-objective-2",
@@ -974,7 +974,7 @@
           "id": "numerical-methods-10",
           "title": "Initial-Value ODEs: Explicit Runge-Kutta, Local/Global Error & Adaptive Embedded Pairs",
           "reading": "modules/10-ode-runge-kutta-adaptive-stepping.md",
-          "worked_example": "One RK4 step of h = 0.20 on y' = -2y + t, y(0) = 1 yields y_1 = 0.6880 (error 1.0e-4 vs exact 0.6879), and an embedded RK3(2) controller with err = 8e-5, tol = 1e-5, s = 0.90 shrinks step h = 0.10 to h_new = 0.045.",
+          "worked_example": "One RK4 step of h = 0.20 on y' = -2y + t, y(0) = 1 yields y_1 = 0.6880 (error 1.0×10⁻⁴ vs exact 0.6879), and an embedded RK3(2) controller with err = 8×10⁻⁵, tol = 1×10⁻⁵, s = 0.90 shrinks step h = 0.10 to h_new = 0.045.",
           "objectives": [
             "numerical-methods-10-objective-1",
             "numerical-methods-10-objective-2",
@@ -1082,7 +1082,7 @@
           "id": "numerical-methods-13",
           "title": "Virtual Lab: Synthetic Solver Convergence, Stiff Stability & Conditioning Trace Reconciliation",
           "reading": "labs/numerical-solver-traces-lab.md",
-          "worked_example": "Record NM01 in solver-convergence-traces.csv reconciles p_emp = ln(4e-3/1e-3)/ln(2) = 2.000, CG bound 2*(4/6)^10 = 3.468e-2, and |R_BE| = 1/(1+4) = 0.2000, while NM04 flags order degradation (1.849 vs 4.0) and NM05 stays unrecorded.",
+          "worked_example": "Record NM01 in solver-convergence-traces.csv reconciles p_emp = ln(4×10⁻³/1×10⁻³)/ln(2) = 2.000, CG bound 2*(4/6)^10 = 3.468×10⁻², and |R_BE| = 1/(1+4) = 0.2000, while NM04 flags order degradation (1.849 vs 4.0) and NM05 stays unrecorded.",
           "objectives": [
             "numerical-methods-13-objective-1",
             "numerical-methods-13-objective-2",
@@ -1153,7 +1153,7 @@
           "id": "numerical-methods-project-guide",
           "title": "Coupled PDE & Iterative Solver Audit Project Guide (Optional, Ungraded)",
           "reading": "assignments/pde-solver-audit-project-guide.md",
-          "worked_example": "Fictional configuration X_SOLVER (L=1.5 m, N=75, dx=0.02 m, dt=0.24 s, kappa=81, k_CG=50) passes all five screening checks with Pe_h = 1.20 <= 2.0, Fo = 0.30 <= 0.50, rho_CG = 2.854e-5 <= 1e-4, E_disc = 1.60e-3 <= 2.50e-3, and W_tot = 1.50e9 <= 5e9.",
+          "worked_example": "Fictional configuration X_SOLVER (L=1.5 m, N=75, dx=0.02 m, dt=0.24 s, kappa=81, k_CG=50) passes all five screening checks with Pe_h = 1.20 <= 2.0, Fo = 0.30 <= 0.50, rho_CG = 2.854×10⁻⁵ <= 1×10⁻⁴, E_disc = 1.60×10⁻³ <= 2.50×10⁻³, and W_tot = 1.50×10⁹ <= 5×10⁹.",
           "objectives": [
             "numerical-methods-project-guide-objective-1",
             "numerical-methods-project-guide-objective-2",
@@ -1189,7 +1189,7 @@
           "id": "numerical-methods-15",
           "title": "Finite-Difference BVPs, Parabolic/Hyperbolic PDEs, CFL & Von Neumann Stability",
           "reading": "modules/14-finite-difference-bvp-pde-stability.md",
-          "worked_example": "For N = 80 Dirichlet Poisson, kappa_2 ~ 4(80)^2/pi^2 = 2593.8; for alpha = 2e-4 m^2/s and dx = 0.01 m, FTCS requires dt <= 0.250 s (Fo <= 0.50), while advection c = 0.80 m/s requires CFL dt <= 0.0125 s.",
+          "worked_example": "For N = 80 Dirichlet Poisson, kappa_2 ~ 4(80)^2/pi^2 = 2593.8; for alpha = 2×10⁻⁴ m^2/s and dx = 0.01 m, FTCS requires dt <= 0.250 s (Fo <= 0.50), while advection c = 0.80 m/s requires CFL dt <= 0.0125 s.",
           "objectives": [
             "numerical-methods-15-objective-1",
             "numerical-methods-15-objective-2",
@@ -1225,7 +1225,7 @@
           "id": "numerical-methods-16",
           "title": "Case Analysis: Error Budget Verification, Solver Conditioning & Discretization Identifiability",
           "reading": "modules/15-error-budget-identifiability-case-analysis.md",
-          "worked_example": "Hypotheses E_1 = 1.0*h^2 and E_2 = 25.0*h^3 both give 1.60e-3 at h_0 = 0.040, yet separate by factor 2.00 at h_1 = 0.020 (4.0e-4 vs 2.0e-4), while N=10^4 Poisson kappa*u_32 = 2.41 > 1 proves binary32 roundoff breakdown.",
+          "worked_example": "Hypotheses E_1 = 1.0*h^2 and E_2 = 25.0*h^3 both give 1.60×10⁻³ at h_0 = 0.040, yet separate by factor 2.00 at h_1 = 0.020 (4.0×10⁻⁴ vs 2.0×10⁻⁴), while N=10^4 Poisson kappa*u_32 = 2.41 > 1 proves binary32 roundoff breakdown.",
           "objectives": [
             "numerical-methods-16-objective-1",
             "numerical-methods-16-objective-2",

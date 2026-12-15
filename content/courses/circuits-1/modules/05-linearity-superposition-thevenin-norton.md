@@ -23,7 +23,7 @@ Three rigorous methods determine $R_{\text{th}}$:
 
 ## 3. Worked Example: Thevenin Equivalent with Dependent Source
 
-Consider a synthetic active one-port network between terminals $(a, b)$: an independent voltage source $V_s = 12.0\text{ V}$ feeds node $x$ through $R_1 = 6.00\ \Omega$; node $x$ connects to datum $b$ via $R_2 = 12.0\ \Omega$, and connects directly to output terminal $a$ through a CCCS supplying current $2.00\,i_1$ toward node $a$ in parallel with $R_3 = 4.00\ \Omega$, where $i_1$ is the current flowing right through $R_1$? Wait—let's keep the topology crystal clear: suppose $V_s = 12.0\text{ V}$ drives $R_1 = 6.00\ \Omega$ into node $a$, a resistor $R_2 = 12.0\ \Omega$ connects $a$ to $b$, and a VCCS of value $g_m v_a$ (with $g_m = 0.0500\text{ S}$) injects current *from* $b$ *into* node $a$, where $v_a = v_{ab}$.
+Consider a synthetic active one-port network between terminals $(a, b)$: an independent voltage source $V_s = 12.0\text{ V}$ drives $R_1 = 6.00\ \Omega$ into node $a$, a resistor $R_2 = 12.0\ \Omega$ connects $a$ to $b$, and a VCCS of value $g_m v_a$ (with $g_m = 0.0500\text{ S}$) injects current *from* $b$ *into* node $a$, where $v_a = v_{ab}$.
 
 1. **Open-circuit voltage $V_{\text{th}} = v_{ab}$ (at $i_{ab} = 0$):**
    KCL leaving node $a$:

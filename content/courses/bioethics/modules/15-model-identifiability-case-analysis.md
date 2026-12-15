@@ -30,7 +30,7 @@ Suppose two research programs (`Model M1`: low prior $R_1 = 0.25$, zero bias $u_
 1. **At standard $\alpha = 0.05$:**
    - $\text{PPV}_1(0.05) = \frac{0.200}{0.200 + 0.050} = 0.8000$.
    - $\text{PPV}_2(0.05) = \frac{0.80(0.80) + 0.40(0.20)(0.80)}{0.640 + 0.050 + 0.064 + 0.40(0.95)} = \frac{0.704}{1.134} = 0.6208$.
-   Even if $R_2$ is tuned so $\text{PPV}_2(0.05) = 0.8000$ (specifically $R_2 = \frac{0.80(0.05 + 0.38)}{0.20(0.80 + 0.08)} \approx 1.955$! Wait: let's check: at $R_2 = 1.9545, u_2 = 0.40$, $\text{PPV}_2(0.05) = 0.8000$ identically to `M1`!):
+   Even if $R_2$ is tuned to $R_2 = \frac{0.80(0.05 + 0.38)}{0.20(0.80 + 0.08)} \approx 1.9545$ (holding $u_2 = 0.40$), $\text{PPV}_2(0.05) = 0.8000$ matches `M1` identically at standard $\alpha = 0.05$:
 2. **Orthogonal perturbation ($\alpha = 0.005$, maintaining $1-\beta = 0.80$):**
    - $\text{PPV}_1(0.005) = \frac{0.200}{0.200 + 0.005} = 0.9756$ ($+0.1756$ jump!).
    - $\text{PPV}_2(0.005)$ with $R_2 = 1.9545, u_2 = 0.40$: numerator $= 1.71996$, denominator $= 1.71996 + 0.005 + 0.40(0.995) = 2.12296$, so $\text{PPV}_2(0.005) = 0.8102$ ($+0.0102$ barely moves!).

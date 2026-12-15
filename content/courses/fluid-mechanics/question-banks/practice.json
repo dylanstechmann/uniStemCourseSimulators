@@ -89,7 +89,7 @@
       },
       "feedback": {
         "hint": "Use Jurin's formula h = 4 * sigma * cos(theta) / (rho * g * D).",
-        "solution": "h = 4 * 0.0728 / (998 * 9.81 * 0.00160) = 1.8590e-02 m = 18.59 mm.",
+        "solution": "h = 4 * 0.0728 / (998 * 9.81 * 0.00160) = 1.8590×10⁻² m = 18.59 mm.",
         "lesson_ids": [
           "fluid-mechanics-1"
         ],
@@ -121,7 +121,7 @@
             },
             "feedback": {
               "hint": "Use h = 4 * sigma / (rho * g * D) with D = 0.00120 m.",
-              "solution": "h = 4 * 0.0728 / (998 * 9.81 * 0.00120) = 2.4786e-02 m = 24.79 mm.",
+              "solution": "h = 4 * 0.0728 / (998 * 9.81 * 0.00120) = 2.4786×10⁻² m = 24.79 mm.",
               "lesson_ids": [
                 "fluid-mechanics-1"
               ],
@@ -1635,7 +1635,7 @@
       },
       "feedback": {
         "hint": "Use Q = W * (U*h/2 - (h^3/(12*mu))*(dp/dx)).",
-        "solution": "Q = 0.250 * (0.00240 + 1.0667e-4) = 6.2667e-04 m^3/s.",
+        "solution": "Q = 0.250 * (0.00240 + 1.0667×10⁻⁴) = 6.2667×10⁻⁴ m^3/s.",
         "lesson_ids": [
           "fluid-mechanics-6"
         ],
@@ -1681,7 +1681,7 @@
     {
       "id": "fluid-mechanics-6:hagen-poiseuille-dp",
       "type": "numeric",
-      "prompt": "A synthetic liquid (mu = 0.00400 Pa*s) flows laminarly at Q = 1.50e-5 m^3/s through a horizontal circular tube of diameter D = 8.00 mm and length L = 2.40 m. Calculate the Hagen-Poiseuille pressure drop delta_p (enter value and Pa unit).",
+      "prompt": "A synthetic liquid (mu = 0.00400 Pa*s) flows laminarly at Q = 1.50×10⁻⁵ m^3/s through a horizontal circular tube of diameter D = 8.00 mm and length L = 2.40 m. Calculate the Hagen-Poiseuille pressure drop delta_p (enter value and Pa unit).",
       "points": 1,
       "objective_ids": [
         "fluid-mechanics-6-objective-3"
@@ -1700,7 +1700,7 @@
       },
       "feedback": {
         "hint": "Apply Hagen-Poiseuille: delta_p = 128 * mu * L * Q / (pi * D^4).",
-        "solution": "delta_p = 128 * 0.00400 * 2.40 * 1.50e-5 / (pi * 0.008^4) = 1432.39 Pa.",
+        "solution": "delta_p = 128 * 0.00400 * 2.40 * 1.50×10⁻⁵ / (pi * 0.008^4) = 1432.39 Pa.",
         "lesson_ids": [
           "fluid-mechanics-6"
         ],
@@ -1719,7 +1719,7 @@
         "variants": [
           {
             "id": "hp-dp-v2",
-            "prompt": "A synthetic liquid (mu = 0.00500 Pa*s) flows laminarly at Q = 1.20e-5 m^3/s through a horizontal circular tube of diameter D = 6.00 mm and length L = 3.00 m. Calculate the Hagen-Poiseuille pressure drop delta_p (enter value and Pa unit).",
+            "prompt": "A synthetic liquid (mu = 0.00500 Pa*s) flows laminarly at Q = 1.20×10⁻⁵ m^3/s through a horizontal circular tube of diameter D = 6.00 mm and length L = 3.00 m. Calculate the Hagen-Poiseuille pressure drop delta_p (enter value and Pa unit).",
             "solution_spec": {
               "answer": 5658.842421045168,
               "unit": "Pa",
@@ -2175,7 +2175,7 @@
     {
       "id": "fluid-mechanics-7:buckingham-pi-rank",
       "type": "single_choice",
-      "prompt": "Suppose pressure drop dp in a pipe depends on 6 variables (dp, D, L, V, rho, mu, eps \u2014 7 total variables) spanning 3 independent fundamental dimensions (M, L, T). How many independent dimensionless Pi groups describe the system?",
+      "prompt": "Suppose pressure drop dp in a pipe depends on 6 variables (dp, D, L, V, rho, mu, eps — 7 total variables) spanning 3 independent fundamental dimensions (M, L, T). How many independent dimensionless Pi groups describe the system?",
       "options": [
         "4 independent Pi groups (n - r = 7 - 3).",
         "3 independent Pi groups matching the number of base dimensions.",
@@ -2279,7 +2279,7 @@
     {
       "id": "fluid-mechanics-8:haaland-friction-headloss",
       "type": "numeric",
-      "prompt": "Water (nu = 1.00e-6 m^2/s) flows at V = 2.80 m/s through a D = 0.100 m, L = 150 m pipe (roughness eps = 0.00015 m, minor losses sum K_L = 4.50). Using Haaland's explicit friction formula and g = 9.81 m/s^2, calculate total head loss h_L (enter value and m unit).",
+      "prompt": "Water (nu = 1.00×10⁻⁶ m^2/s) flows at V = 2.80 m/s through a D = 0.100 m, L = 150 m pipe (roughness eps = 0.00015 m, minor losses sum K_L = 4.50). Using Haaland's explicit friction formula and g = 9.81 m/s^2, calculate total head loss h_L (enter value and m unit).",
       "points": 1,
       "objective_ids": [
         "fluid-mechanics-8-objective-2"
@@ -2296,7 +2296,7 @@
       },
       "feedback": {
         "hint": "Compute Re_D, Haaland f, and h_L = (f*(L/D) + sum K_L)*V^2/(2g).",
-        "solution": "Re = 2.80e+05, f = 0.02246, h_L = 15.26 m.",
+        "solution": "Re = 2.80×10⁵, f = 0.02246, h_L = 15.26 m.",
         "lesson_ids": [
           "fluid-mechanics-8"
         ],
@@ -2315,7 +2315,7 @@
         "variants": [
           {
             "id": "haaland-v2",
-            "prompt": "Water (nu = 1.00e-6 m^2/s) flows at V = 3.20 m/s through a D = 0.080 m, L = 120 m pipe (roughness eps = 0.00012 m, minor losses sum K_L = 3.50). Using Haaland's explicit friction formula and g = 9.81 m/s^2, calculate total head loss h_L (enter value and m unit).",
+            "prompt": "Water (nu = 1.00×10⁻⁶ m^2/s) flows at V = 3.20 m/s through a D = 0.080 m, L = 120 m pipe (roughness eps = 0.00012 m, minor losses sum K_L = 3.50). Using Haaland's explicit friction formula and g = 9.81 m/s^2, calculate total head loss h_L (enter value and m unit).",
             "solution_spec": {
               "answer": 19.458405469773822,
               "unit": "m",
@@ -2327,8 +2327,8 @@
               }
             },
             "feedback": {
-              "hint": "Compute Re_D = 2.56e5, Haaland f, and total head loss h_L.",
-              "solution": "Re = 2.56e+05, f = 0.02252, h_L = 19.46 m.",
+              "hint": "Compute Re_D = 2.56×10⁵, Haaland f, and total head loss h_L.",
+              "solution": "Re = 2.56×10⁵, f = 0.02252, h_L = 19.46 m.",
               "lesson_ids": [
                 "fluid-mechanics-8"
               ],
@@ -2341,7 +2341,7 @@
     {
       "id": "fluid-mechanics-8:noncircular-hydraulic-diameter",
       "type": "numeric",
-      "prompt": "Air (nu = 1.50e-5 m^2/s) flows at average speed 8.50 m/s through a rectangular duct of cross section 0.400 m by 0.200 m. Calculate the hydraulic-diameter Reynolds number Re_Dh. Enter the dimensionless numerical value only.",
+      "prompt": "Air (nu = 1.50×10⁻⁵ m^2/s) flows at average speed 8.50 m/s through a rectangular duct of cross section 0.400 m by 0.200 m. Calculate the hydraulic-diameter Reynolds number Re_Dh. Enter the dimensionless numerical value only.",
       "points": 1,
       "objective_ids": [
         "fluid-mechanics-8-objective-3"
@@ -2356,7 +2356,7 @@
       },
       "feedback": {
         "hint": "Compute D_h = 4 * A_c / P_w = 2*a*b/(a + b), then Re_Dh = V * D_h / nu.",
-        "solution": "D_h = 0.2667 m, Re_Dh = 8.50 * 0.2667 / 1.50e-5 = 151111.",
+        "solution": "D_h = 0.2667 m, Re_Dh = 8.50 * 0.2667 / 1.50×10⁻⁵ = 151111.",
         "lesson_ids": [
           "fluid-mechanics-8"
         ],
@@ -2375,7 +2375,7 @@
         "variants": [
           {
             "id": "duct-re-v2",
-            "prompt": "Air (nu = 1.50e-5 m^2/s) flows at average speed 7.20 m/s through a rectangular duct of cross section 0.500 m by 0.250 m. Calculate the hydraulic-diameter Reynolds number Re_Dh. Enter the dimensionless numerical value only.",
+            "prompt": "Air (nu = 1.50×10⁻⁵ m^2/s) flows at average speed 7.20 m/s through a rectangular duct of cross section 0.500 m by 0.250 m. Calculate the hydraulic-diameter Reynolds number Re_Dh. Enter the dimensionless numerical value only.",
             "solution_spec": {
               "answer": 160000.0,
               "unit": "",
@@ -2600,7 +2600,7 @@
     {
       "id": "fluid-mechanics-9:blasius-boundary-thickness",
       "type": "numeric",
-      "prompt": "Air (nu = 1.50e-5 m^2/s) flows steadily at U_inf = 4.00 m/s over a smooth zero-pressure-gradient flat plate. Calculate the Blasius laminar 99% boundary-layer thickness delta at x = 0.800 m (enter value and mm unit).",
+      "prompt": "Air (nu = 1.50×10⁻⁵ m^2/s) flows steadily at U_inf = 4.00 m/s over a smooth zero-pressure-gradient flat plate. Calculate the Blasius laminar 99% boundary-layer thickness delta at x = 0.800 m (enter value and mm unit).",
       "points": 1,
       "objective_ids": [
         "fluid-mechanics-9-objective-1"
@@ -2617,7 +2617,7 @@
       },
       "feedback": {
         "hint": "Evaluate Re_x = U_inf * x / nu and delta = 5.0 * x / sqrt(Re_x).",
-        "solution": "Re_x = 2.133e+05, delta = 5.0 * 0.800 / sqrt(2.133e+05) = 8.6603e-03 m = 8.660 mm.",
+        "solution": "Re_x = 2.133×10⁵, delta = 5.0 * 0.800 / sqrt(2.133×10⁵) = 8.6603×10⁻³ m = 8.660 mm.",
         "lesson_ids": [
           "fluid-mechanics-9"
         ],
@@ -2636,7 +2636,7 @@
         "variants": [
           {
             "id": "blasius-v2",
-            "prompt": "Air (nu = 1.50e-5 m^2/s) flows steadily at U_inf = 5.00 m/s over a smooth zero-pressure-gradient flat plate. Calculate the Blasius laminar 99% boundary-layer thickness delta at x = 0.600 m (enter value and mm unit).",
+            "prompt": "Air (nu = 1.50×10⁻⁵ m^2/s) flows steadily at U_inf = 5.00 m/s over a smooth zero-pressure-gradient flat plate. Calculate the Blasius laminar 99% boundary-layer thickness delta at x = 0.600 m (enter value and mm unit).",
             "solution_spec": {
               "answer": 6.7082039324993685,
               "unit": "mm",
@@ -2648,8 +2648,8 @@
               }
             },
             "feedback": {
-              "hint": "Compute Re_x = 2.00e5 and delta = 5.0 * 0.600 / sqrt(Re_x).",
-              "solution": "Re_x = 2.000e+05, delta = 6.708 mm.",
+              "hint": "Compute Re_x = 2.00×10⁵ and delta = 5.0 * 0.600 / sqrt(Re_x).",
+              "solution": "Re_x = 2.000×10⁵, delta = 6.708 mm.",
               "lesson_ids": [
                 "fluid-mechanics-9"
               ],
@@ -2662,7 +2662,7 @@
     {
       "id": "fluid-mechanics-9:turbulent-bl-drag",
       "type": "numeric",
-      "prompt": "Air (rho = 1.20 kg/m^3, nu = 1.50e-5 m^2/s) flows at U_inf = 20.0 m/s over one side of a smooth flat plate (length L = 3.00 m, width W = 1.50 m) assuming turbulent 1/7th-power boundary-layer drag C_D = 0.074 * Re_L^(-1/5). Calculate the friction drag force F_D (enter value and N unit).",
+      "prompt": "Air (rho = 1.20 kg/m^3, nu = 1.50×10⁻⁵ m^2/s) flows at U_inf = 20.0 m/s over one side of a smooth flat plate (length L = 3.00 m, width W = 1.50 m) assuming turbulent 1/7th-power boundary-layer drag C_D = 0.074 * Re_L^(-1/5). Calculate the friction drag force F_D (enter value and N unit).",
       "points": 1,
       "objective_ids": [
         "fluid-mechanics-9-objective-2"
@@ -2681,7 +2681,7 @@
       },
       "feedback": {
         "hint": "Compute Re_L = U_inf * L / nu, C_D = 0.074 * Re_L^(-0.2), and F_D = 0.5 * rho * U_inf^2 * L * W * C_D.",
-        "solution": "Re_L = 4.00e+06, C_D = 0.00354, F_D = 3.822 N.",
+        "solution": "Re_L = 4.00×10⁶, C_D = 0.00354, F_D = 3.822 N.",
         "lesson_ids": [
           "fluid-mechanics-9"
         ],
@@ -2700,7 +2700,7 @@
         "variants": [
           {
             "id": "turb-bl-v2",
-            "prompt": "Air (rho = 1.20 kg/m^3, nu = 1.50e-5 m^2/s) flows at U_inf = 25.0 m/s over one side of a smooth flat plate (length L = 4.00 m, width W = 1.20 m) assuming turbulent 1/7th-power boundary-layer drag C_D = 0.074 * Re_L^(-1/5). Calculate the friction drag force F_D (enter value and N unit).",
+            "prompt": "Air (rho = 1.20 kg/m^3, nu = 1.50×10⁻⁵ m^2/s) flows at U_inf = 25.0 m/s over one side of a smooth flat plate (length L = 4.00 m, width W = 1.20 m) assuming turbulent 1/7th-power boundary-layer drag C_D = 0.074 * Re_L^(-1/5). Calculate the friction drag force F_D (enter value and N unit).",
             "solution_spec": {
               "answer": 5.750723365177049,
               "unit": "N",
@@ -2715,7 +2715,7 @@
             },
             "feedback": {
               "hint": "Compute Re_L and F_D = 0.5 * rho * U_inf^2 * L * W * 0.074 * Re_L^(-0.2).",
-              "solution": "Re_L = 6.67e+06, F_D = 5.751 N.",
+              "solution": "Re_L = 6.67×10⁶, F_D = 5.751 N.",
               "lesson_ids": [
                 "fluid-mechanics-9"
               ],
@@ -2728,7 +2728,7 @@
     {
       "id": "fluid-mechanics-9:boundary-layer-integral-table",
       "type": "data_interpretation",
-      "prompt": "Water (nu = 1.00e-6 m^2/s) flows over a smooth flat plate at U_inf = 3.00 m/s; inspect the laminar Blasius boundary layer at x = 0.150 m. Enter numeric values as bare numbers.",
+      "prompt": "Water (nu = 1.00×10⁻⁶ m^2/s) flows over a smooth flat plate at U_inf = 3.00 m/s; inspect the laminar Blasius boundary layer at x = 0.150 m. Enter numeric values as bare numbers.",
       "points": 4,
       "objective_ids": [
         "fluid-mechanics-9-objective-1"
@@ -2808,7 +2808,7 @@
       },
       "feedback": {
         "hint": "Compute Re_x = U_inf * x / nu and multiply x by 1.721/sqrt(Re_x) and 0.664/sqrt(Re_x).",
-        "solution": "Re_x = 4.50e+05, delta* = 0.385 mm, theta = 0.148 mm, H = 2.59.",
+        "solution": "Re_x = 4.50×10⁵, delta* = 0.385 mm, theta = 0.148 mm, H = 2.59.",
         "lesson_ids": [
           "fluid-mechanics-9"
         ],
@@ -2929,7 +2929,7 @@
     {
       "id": "fluid-mechanics-10:stokes-terminal-settling",
       "type": "numeric",
-      "prompt": "A 80.0 um (8.00e-5 m) spherical mineral grain (rho_p = 2650 kg/m^3) settles steadily in quiescent water (rho_f = 998 kg/m^3, mu = 1.00e-3 Pa*s, g = 9.81 m/s^2) in the Stokes creeping-flow regime. Calculate its terminal settling velocity V_t (enter value and m/s unit).",
+      "prompt": "A 80.0 um (8.00×10⁻⁵ m) spherical mineral grain (rho_p = 2650 kg/m^3) settles steadily in quiescent water (rho_f = 998 kg/m^3, mu = 1.00×10⁻³ Pa*s, g = 9.81 m/s^2) in the Stokes creeping-flow regime. Calculate its terminal settling velocity V_t (enter value and m/s unit).",
       "points": 1,
       "objective_ids": [
         "fluid-mechanics-10-objective-2"
@@ -2947,7 +2947,7 @@
       },
       "feedback": {
         "hint": "Apply Stokes terminal speed V_t = (rho_p - rho_f) * g * D^2 / (18 * mu).",
-        "solution": "V_t = (2650 - 998) * 9.81 * (8.00e-5)^2 / (18 * 1.00e-3) = 0.0057622 m/s.",
+        "solution": "V_t = (2650 - 998) * 9.81 * (8.00×10⁻⁵)^2 / (18 * 1.00×10⁻³) = 0.0057622 m/s.",
         "lesson_ids": [
           "fluid-mechanics-10"
         ],
@@ -2966,7 +2966,7 @@
         "variants": [
           {
             "id": "stokes-v2",
-            "prompt": "A 50.0 um (5.00e-5 m) spherical mineral grain (rho_p = 2650 kg/m^3) settles steadily in quiescent water (rho_f = 998 kg/m^3, mu = 1.00e-3 Pa*s, g = 9.81 m/s^2) in the Stokes creeping-flow regime. Calculate its terminal settling velocity V_t (enter value and m/s unit).",
+            "prompt": "A 50.0 um (5.00×10⁻⁵ m) spherical mineral grain (rho_p = 2650 kg/m^3) settles steadily in quiescent water (rho_f = 998 kg/m^3, mu = 1.00×10⁻³ Pa*s, g = 9.81 m/s^2) in the Stokes creeping-flow regime. Calculate its terminal settling velocity V_t (enter value and m/s unit).",
             "solution_spec": {
               "answer": 0.00225085,
               "unit": "m/s",
@@ -2979,7 +2979,7 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate (rho_p - rho_f) * g * D^2 / (18 * mu) with D = 5.00e-5 m.",
+              "hint": "Evaluate (rho_p - rho_f) * g * D^2 / (18 * mu) with D = 5.00×10⁻⁵ m.",
               "solution": "V_t = 0.0022508 m/s.",
               "lesson_ids": [
                 "fluid-mechanics-10"
@@ -3089,7 +3089,7 @@
         {
           "id": "drag_crisis",
           "type": "single_choice",
-          "prompt": "Why do dimples on a golf ball or trip wires on a sphere cut drag near Re ~ 2e5?",
+          "prompt": "Why do dimples on a golf ball or trip wires on a sphere cut drag near Re ~ 2×10⁵?",
           "options": [
             "They trigger boundary-layer transition to turbulence, delaying separation and shrinking the low-pressure wake",
             "They make the boundary layer laminar over the entire rear surface",
@@ -4446,7 +4446,7 @@
         ]
       },
       "feedback": {
-        "hint": "Compute (p_atm - p_v)/(rho*g) - z_s - h_Ls and rho * a_wave * V / 1e6.",
+        "hint": "Compute (p_atm - p_v)/(rho*g) - z_s - h_Ls and rho * a_wave * V / 1×10⁶.",
         "solution": "NPSH_A = 6.21 m, surge = 2.647 MPa, head margin = 11.26 m; lowering z_s is decoupled.",
         "lesson_ids": [
           "fluid-mechanics-14"
@@ -4788,7 +4788,7 @@
         ]
       },
       "feedback": {
-        "hint": "Check P_shaft = rho*g*Q*H_pump/(eta*1000) and surge = rho*a_wave*V/1e6.",
+        "hint": "Check P_shaft = rho*g*Q*H_pump/(eta*1000) and surge = rho*a_wave*V/1×10⁶.",
         "solution": "R_LOOP_1 passes all five checks (P=8.79 kW, surge=2.647 MPa); R_LOOP_2 fails head, NPSH, power, and surge.",
         "lesson_ids": [
           "fluid-mechanics-project-guide"
@@ -4821,7 +4821,7 @@
         "answer": 0
       },
       "feedback": {
-        "hint": "Compute V = 0.0220 / (pi * 0.080^2 / 4) = 4.377 m/s and multiply by 998 * 1200 / 1e6.",
+        "hint": "Compute V = 0.0220 / (pi * 0.080^2 / 4) = 4.377 m/s and multiply by 998 * 1200 / 1×10⁶.",
         "solution": "R_LOOP_2 V = 4.377 m/s gives surge = 5.242 MPa > 3.50 MPa.",
         "lesson_ids": [
           "fluid-mechanics-project-guide"
@@ -5040,7 +5040,7 @@
     {
       "id": "fluid-mechanics-15:synth-audit-table",
       "type": "data_interpretation",
-      "prompt": "Perform a four-regime conservation audit (g = 9.81 m/s^2): (1) 2.00 m x 2.00 m vertical gate with centroid at 3.00 m depth in 1000 kg/m^3 water; (2) pipe friction h_f = 0.022*(60/0.100)*V^2/(2g) at V = 4.5312 m/s; (3) Blasius delta at x = 0.400 m in U_inf = 2.50 m/s air (nu = 1.50e-5 m^2/s); (4) critical depth y_c for Q = 6.00 m^3/s in a 2.00 m wide rectangular channel. Enter numeric values as bare numbers.",
+      "prompt": "Perform a four-regime conservation audit (g = 9.81 m/s^2): (1) 2.00 m x 2.00 m vertical gate with centroid at 3.00 m depth in 1000 kg/m^3 water; (2) pipe friction h_f = 0.022*(60/0.100)*V^2/(2g) at V = 4.5312 m/s; (3) Blasius delta at x = 0.400 m in U_inf = 2.50 m/s air (nu = 1.50×10⁻⁵ m^2/s); (4) critical depth y_c for Q = 6.00 m^3/s in a 2.00 m wide rectangular channel. Enter numeric values as bare numbers.",
       "points": 4,
       "objective_ids": [
         "fluid-mechanics-15-objective-1"

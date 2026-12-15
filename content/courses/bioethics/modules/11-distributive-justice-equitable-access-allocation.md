@@ -45,7 +45,7 @@ Suppose a synthetic genomics consortium compares two research-infrastructure all
 
 1. **Utilitarian mean ($\eta = 0$):**
    $$\bar{U}(X) = \frac{0.90 + 0.30}{2} = 0.600, \qquad \bar{U}(Y) = \frac{0.72 + 0.60}{2} = 0.660.$$
-   Wait—what if Allocation $Z$ has $u_1 = 0.96, u_2 = 0.36$ ($\bar{U}(Z) = 0.660$, equal mean to $Y$)?
+   Consider a third candidate Allocation $Z$ with $u_1 = 0.96, u_2 = 0.36$, which shares the exact same utilitarian mean $\bar{U}(Z) = 0.660$ as $Y$.
 2. **Atkinson EDE ($\eta = 2$, harmonic mean) comparing $Z$ vs. $Y$:**
    $$U_{\text{EDE}}(Z) = \frac{2(0.96)(0.36)}{0.96 + 0.36} = \frac{0.6912}{1.32} = 0.5236,$$
    $$U_{\text{EDE}}(Y) = \frac{2(0.72)(0.60)}{0.72 + 0.60} = \frac{0.8640}{1.32} = 0.6545.$$

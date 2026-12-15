@@ -68,7 +68,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-1:channel-dp-kpa",
       "type": "numeric",
-      "prompt": "Liquid coolant (rho = 740.0 kg/m^3, mu = 9.20e-5 Pa*s) flows upward at mass flux G = 3000 kg/(m^2*s) through a vertical channel of length L = 3.60 m and hydraulic diameter D_h = 0.0120 m with spacer loss sum K = 5.20 and McAdams friction f = 0.184 * Re^(-0.20) (g = 9.81 m/s^2). Calculate total channel pressure drop in kPa. Enter the numerical value only.",
+      "prompt": "Liquid coolant (rho = 740.0 kg/m^3, mu = 9.20×10⁻⁵ Pa*s) flows upward at mass flux G = 3000 kg/(m^2*s) through a vertical channel of length L = 3.60 m and hydraulic diameter D_h = 0.0120 m with spacer loss sum K = 5.20 and McAdams friction f = 0.184 * Re^(-0.20) (g = 9.81 m/s^2). Calculate total channel pressure drop in kPa. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-1-objective-2"
@@ -100,7 +100,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-1:hydraulics-table",
       "type": "data_interpretation",
-      "prompt": "A synthetic subchannel (D_h = 0.0115 m, L = 3.50 m) carries liquid coolant (rho = 750.0 kg/m^3, mu = 9.00e-5 Pa*s) at G = 2800 kg/(m^2*s). Enter numeric responses as bare numbers.",
+      "prompt": "A synthetic subchannel (D_h = 0.0115 m, L = 3.50 m) carries liquid coolant (rho = 750.0 kg/m^3, mu = 9.00×10⁻⁵ Pa*s) at G = 2800 kg/(m^2*s). Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-1-objective-2"
@@ -109,7 +109,7 @@
         {
           "id": "re_1e5",
           "type": "numeric",
-          "prompt": "Channel Reynolds number divided by 10^5 (Re / 1e5).",
+          "prompt": "Channel Reynolds number divided by 10^5 (Re / 1×10⁵).",
           "unit": "",
           "points": 1
         },
@@ -163,7 +163,7 @@
       },
       "feedback": {
         "hint": "Compute Re = G*D_h/mu, then f = 0.184*Re^(-0.20) and dp_fric = f*(L/D_h)*G^2/(2*rho).",
-        "solution": "Re = 357778 (3.578e5), dp_fric = 22.68 kPa, and form loss scales with G^2 while gravity is G-independent.",
+        "solution": "Re = 357778 (3.578×10⁵), dp_fric = 22.68 kPa, and form loss scales with G^2 while gravity is G-independent.",
         "lesson_ids": [
           "nuclear-thermal-hydraulics-materials-1"
         ],
@@ -222,7 +222,7 @@
       "options": [
         "Narrow rod-to-rod gaps create non-uniform peripheral wall shear and secondary turbulent eddies not captured by a single scalar D_h.",
         "Hydraulic diameter is defined using rod outer radius rather than wetted perimeter.",
-        "Incompressible fluids obey laminar Poiseuille scaling at Re = 4e5 inside square lattices.",
+        "Incompressible fluids obey laminar Poiseuille scaling at Re = 4×10⁵ inside square lattices.",
         "Hydrostatic gravity reverses sign inside square subchannels."
       ],
       "points": 1,
@@ -616,7 +616,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-3:chisholm-multiplier",
       "type": "numeric",
-      "prompt": "For turbulent-turbulent steam-water flow (C = 20) at x = 0.150, rho_f = 740.0 kg/m^3, rho_g = 36.0 kg/m^3, mu_f = 9.00e-5 Pa*s, and mu_g = 1.80e-5 Pa*s, compute the Chisholm two-phase liquid friction multiplier phi_f^2. Enter the dimensionless value only.",
+      "prompt": "For turbulent-turbulent steam-water flow (C = 20) at x = 0.150, rho_f = 740.0 kg/m^3, rho_g = 36.0 kg/m^3, mu_f = 9.00×10⁻⁵ Pa*s, and mu_g = 1.80×10⁻⁵ Pa*s, compute the Chisholm two-phase liquid friction multiplier phi_f^2. Enter the dimensionless value only.",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-3-objective-2"
@@ -832,7 +832,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-4:dittus-boelter-h",
       "type": "numeric",
-      "prompt": "Pressurized liquid coolant flows in a channel of hydraulic diameter D_h = 0.0120 m with k_f = 0.480 W/(m*K), Re_f = 3.20e5, and Pr_f = 0.900. Compute the Dittus-Boelter single-phase convective heat transfer coefficient h_1phi in W/(m^2*K). Enter the numerical value only.",
+      "prompt": "Pressurized liquid coolant flows in a channel of hydraulic diameter D_h = 0.0120 m with k_f = 0.480 W/(m*K), Re_f = 3.20×10⁵, and Pr_f = 0.900. Compute the Dittus-Boelter single-phase convective heat transfer coefficient h_1phi in W/(m^2*K). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-4-objective-1"
@@ -847,7 +847,7 @@
       },
       "feedback": {
         "hint": "Apply h_1phi = 0.023 * (k_f / D_h) * Re_f^0.8 * Pr_f^0.4.",
-        "solution": "h_1phi = 0.023*(0.480/0.0120)*(3.20e5)^0.8*(0.900)^0.4 = 22366.8 W/(m^2*K).",
+        "solution": "h_1phi = 0.023*(0.480/0.0120)*(3.20×10⁵)^0.8*(0.900)^0.4 = 22366.8 W/(m^2*K).",
         "lesson_ids": [
           "nuclear-thermal-hydraulics-materials-4"
         ],
@@ -866,7 +866,7 @@
         "variants": [
           {
             "id": "db-02",
-            "prompt": "In an alternate subchannel of D_h = 0.0115 m with k_f = 0.490 W/(m*K), Re_f = 3.80e5, and Pr_f = 0.880, compute the Dittus-Boelter heat transfer coefficient h_1phi in W/(m^2*K). Enter the numerical value only.",
+            "prompt": "In an alternate subchannel of D_h = 0.0115 m with k_f = 0.490 W/(m*K), Re_f = 3.80×10⁵, and Pr_f = 0.880, compute the Dittus-Boelter heat transfer coefficient h_1phi in W/(m^2*K). Enter the numerical value only.",
             "solution_spec": {
               "answer": 27092.309097257257,
               "unit": "",
@@ -890,7 +890,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-4:thom-wall-temp",
       "type": "numeric",
-      "prompt": "In saturated nucleate boiling at P = 15.5 MPa (T_sat = 618.0 K) and wall heat flux q'' = 1.44 MW/m^2, use the Thom correlation dT_sat = 22.65 * (q'' / 1e6)^0.5 * exp(-P / 8.70) [K] to compute cladding outer wall temperature T_w in K. Enter the value and unit.",
+      "prompt": "In saturated nucleate boiling at P = 15.5 MPa (T_sat = 618.0 K) and wall heat flux q'' = 1.44 MW/m^2, use the Thom correlation dT_sat = 22.65 * (q'' / 1×10⁶)^0.5 * exp(-P / 8.70) [K] to compute cladding outer wall temperature T_w in K. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-4-objective-2"
@@ -1382,7 +1382,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-6:nat-circ-flow",
       "type": "numeric",
-      "prompt": "A single-phase Boussinesq natural-circulation decay-heat loop removes Q_dec = 12.0 MW with thermal-center elevation difference dz_th = 7.50 m, loop hydraulic resistance R_loop = 2400 m^-4, rho_0 = 780.0 kg/m^3, beta = 1.40e-3 K^-1, c_p = 4500 J/(kg*K), and g = 9.81 m/s^2. Calculate steady-state mass flow rate m_dot in kg/s. Enter the value and unit.",
+      "prompt": "A single-phase Boussinesq natural-circulation decay-heat loop removes Q_dec = 12.0 MW with thermal-center elevation difference dz_th = 7.50 m, loop hydraulic resistance R_loop = 2400 m^-4, rho_0 = 780.0 kg/m^3, beta = 1.40×10⁻³ K^-1, c_p = 4500 J/(kg*K), and g = 9.81 m/s^2. Calculate steady-state mass flow rate m_dot in kg/s. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-6-objective-2"
@@ -1419,7 +1419,7 @@
         "variants": [
           {
             "id": "nc-02",
-            "prompt": "An alternate decay-heat loop removes Q_dec = 15.0 MW with dz_th = 9.00 m, R_loop = 2600 m^-4, rho_0 = 780.0 kg/m^3, beta = 1.40e-3 K^-1, c_p = 4500 J/(kg*K), and g = 9.81 m/s^2. Calculate steady-state mass flow rate m_dot in kg/s. Enter the value and unit.",
+            "prompt": "An alternate decay-heat loop removes Q_dec = 15.0 MW with dz_th = 9.00 m, R_loop = 2600 m^-4, rho_0 = 780.0 kg/m^3, beta = 1.40×10⁻³ K^-1, c_p = 4500 J/(kg*K), and g = 9.81 m/s^2. Calculate steady-state mass flow rate m_dot in kg/s. Enter the value and unit.",
             "solution_spec": {
               "answer": 57.77252958027873,
               "unit": "kg/s",
@@ -1480,7 +1480,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-6:loop-mixing-table",
       "type": "data_interpretation",
-      "prompt": "Analyze buoyancy driving head (rho_0 = 780 kg/m^3, beta = 1.40e-3 K^-1, g = 9.81 m/s^2) and subchannel enthalpy mixing. Enter numeric responses as bare numbers.",
+      "prompt": "Analyze buoyancy driving head (rho_0 = 780 kg/m^3, beta = 1.40×10⁻³ K^-1, g = 9.81 m/s^2) and subchannel enthalpy mixing. Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-6-objective-1"
@@ -1664,7 +1664,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-7:two-layer-removal",
       "type": "numeric",
-      "prompt": "An incident fast-neutron flux of 5.00e11 cm^-2*s^-1 strikes a two-layer shield consisting of t_1 = 24.0 cm steel (Sigma_R1 = 0.160 cm^-1) followed by t_2 = 60.0 cm borated water (Sigma_R2 = 0.105 cm^-1). Calculate the transmitted fast-neutron flux in cm^-2*s^-1. Enter the numerical value only (e.g. 2.13e7).",
+      "prompt": "An incident fast-neutron flux of 5.00×10¹¹ cm^-2*s^-1 strikes a two-layer shield consisting of t_1 = 24.0 cm steel (Sigma_R1 = 0.160 cm^-1) followed by t_2 = 60.0 cm borated water (Sigma_R2 = 0.105 cm^-1). Calculate the transmitted fast-neutron flux in cm^-2*s^-1. Enter the numerical value only (e.g. 2.13×10⁷).",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-7-objective-1"
@@ -1679,7 +1679,7 @@
       },
       "feedback": {
         "hint": "Evaluate phi_f = phi_f0 * exp(-(Sigma_R1*t_1 + Sigma_R2*t_2)).",
-        "solution": "Exponent = 10.140, so phi_f = 1.9734e+07 cm^-2*s^-1.",
+        "solution": "Exponent = 10.140, so phi_f = 1.9734×10⁷ cm^-2*s^-1.",
         "lesson_ids": [
           "nuclear-thermal-hydraulics-materials-7"
         ],
@@ -1698,7 +1698,7 @@
         "variants": [
           {
             "id": "rem-02",
-            "prompt": "An incident fast-neutron flux of 6.00e11 cm^-2*s^-1 strikes t_1 = 26.0 cm steel (Sigma_R1 = 0.165 cm^-1) followed by t_2 = 64.0 cm borated water (Sigma_R2 = 0.105 cm^-1). Calculate the transmitted fast-neutron flux in cm^-2*s^-1. Enter the numerical value only.",
+            "prompt": "An incident fast-neutron flux of 6.00×10¹¹ cm^-2*s^-1 strikes t_1 = 26.0 cm steel (Sigma_R1 = 0.165 cm^-1) followed by t_2 = 64.0 cm borated water (Sigma_R2 = 0.105 cm^-1). Calculate the transmitted fast-neutron flux in cm^-2*s^-1. Enter the numerical value only.",
             "solution_spec": {
               "answer": 9921309.65442664,
               "unit": "",
@@ -1709,7 +1709,7 @@
             },
             "feedback": {
               "hint": "Sum optical removal depths Sigma_R1*t_1 + Sigma_R2*t_2 before exponentiating.",
-              "solution": "phi_f = 9.9213e+06 cm^-2*s^-1.",
+              "solution": "phi_f = 9.9213×10⁶ cm^-2*s^-1.",
               "lesson_ids": [
                 "nuclear-thermal-hydraulics-materials-7"
               ],
@@ -1722,7 +1722,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-7:capture-gamma-flux",
       "type": "numeric",
-      "prompt": "A shield slab (thickness t = 14.0 cm, mu = 0.340 cm^-1, B_cap = 2.20) carries uniform thermal flux phi_th = 3.00e9 cm^-2*s^-1, capture cross section Sigma_c = 0.0750 cm^-1, and capture-gamma yield chi_gamma = 1.50 photons/capture. Using phi_gamma,cap = (S_gamma * B_cap / mu) * (1 - exp(-mu*t)) with S_gamma = chi_gamma * Sigma_c * phi_th, calculate the exit capture-gamma flux in 10^9 cm^-2*s^-1 (divide raw flux by 1e9). Enter the numerical value only.",
+      "prompt": "A shield slab (thickness t = 14.0 cm, mu = 0.340 cm^-1, B_cap = 2.20) carries uniform thermal flux phi_th = 3.00×10⁹ cm^-2*s^-1, capture cross section Sigma_c = 0.0750 cm^-1, and capture-gamma yield chi_gamma = 1.50 photons/capture. Using phi_gamma,cap = (S_gamma * B_cap / mu) * (1 - exp(-mu*t)) with S_gamma = chi_gamma * Sigma_c * phi_th, calculate the exit capture-gamma flux in 10^9 cm^-2*s^-1 (divide raw flux by 1×10⁹). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-7-objective-2"
@@ -1736,8 +1736,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Compute S_gamma = 1.50 * 0.0750 * 3.00e9, then multiply (S_gamma * B_cap / mu) by (1 - exp(-mu*t)) and divide by 1e9.",
-        "solution": "S_gamma = 3.375e+08 cm^-3*s^-1, phi_gamma,cap = 2.1651e+09 cm^-2*s^-1 (2.1651 x 10^9).",
+        "hint": "Compute S_gamma = 1.50 * 0.0750 * 3.00×10⁹, then multiply (S_gamma * B_cap / mu) by (1 - exp(-mu*t)) and divide by 1×10⁹.",
+        "solution": "S_gamma = 3.375×10⁸ cm^-3*s^-1, phi_gamma,cap = 2.1651×10⁹ cm^-2*s^-1 (2.1651 x 10^9).",
         "lesson_ids": [
           "nuclear-thermal-hydraulics-materials-7"
         ],
@@ -1763,7 +1763,7 @@
         {
           "id": "t_fast_1e4",
           "type": "numeric",
-          "prompt": "Fast-neutron transmission factor multiplied by 10^4 (T_n * 1e4).",
+          "prompt": "Fast-neutron transmission factor multiplied by 10^4 (T_n * 1×10⁴).",
           "unit": "",
           "points": 1
         },
@@ -1817,7 +1817,7 @@
       },
       "feedback": {
         "hint": "Compute T_n = exp(-(Sigma_R1*t_1 + Sigma_R2*t_2)) and T_gamma = B_eff*exp(-(mu_1*t_1 + mu_2*t_2)).",
-        "solution": "T_n = 3.0354e-04 (3.0354e-4), T_gamma = 8.0583e-05 (8.0583e-5), and outer high-Z reduces buildup and capture gammas.",
+        "solution": "T_n = 3.0354×10⁻⁴ (3.0354×10⁻⁴), T_gamma = 8.0583×10⁻⁵ (8.0583×10⁻⁵), and outer high-Z reduces buildup and capture gammas.",
         "lesson_ids": [
           "nuclear-thermal-hydraulics-materials-7"
         ],
@@ -1938,7 +1938,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-8:activation-eoi",
       "type": "numeric",
-      "prompt": "A synthetic alloy has target number density N_0 = 9.00e20 cm^-3, activation cross section sigma_act = 3.50 b (3.50e-24 cm^2), flux phi = 2.20e14 cm^-2*s^-1, daughter decay constant lambda_a = 1.40e-7 s^-1, and daughter burnup cross section sigma_a2 = 100 b (1.00e-22 cm^2). Calculate specific activity in GBq/cm^3 (1 GBq = 1e9 Bq) after irradiation t_irr = 1.80e7 s. Enter the numerical value only.",
+      "prompt": "A synthetic alloy has target number density N_0 = 9.00×10²⁰ cm^-3, activation cross section sigma_act = 3.50 b (3.50×10⁻²⁴ cm^2), flux phi = 2.20×10¹⁴ cm^-2*s^-1, daughter decay constant lambda_a = 1.40×10⁻⁷ s^-1, and daughter burnup cross section sigma_a2 = 100 b (1.00×10⁻²² cm^2). Calculate specific activity in GBq/cm^3 (1 GBq = 1×10⁹ Bq) after irradiation t_irr = 1.80×10⁷ s. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-8-objective-1"
@@ -1953,7 +1953,7 @@
       },
       "feedback": {
         "hint": "Compute R_0 = N_0*sigma_act*phi and lambda_eff = lambda_a + sigma_a2*phi, then A = (lambda_a*R_0/lambda_eff)*(1 - exp(-lambda_eff*t_irr)).",
-        "solution": "R_0 = 6.930e+11 cm^-3*s^-1, lambda_eff = 1.6200e-07 s^-1, A = 566.46 GBq/cm^3.",
+        "solution": "R_0 = 6.930×10¹¹ cm^-3*s^-1, lambda_eff = 1.6200×10⁻⁷ s^-1, A = 566.46 GBq/cm^3.",
         "lesson_ids": [
           "nuclear-thermal-hydraulics-materials-8"
         ],
@@ -1972,7 +1972,7 @@
         "variants": [
           {
             "id": "act-02",
-            "prompt": "An alternate synthetic alloy has N_0 = 7.50e20 cm^-3, sigma_act = 4.00 b, phi = 2.50e14 cm^-2*s^-1, lambda_a = 1.20e-7 s^-1, and sigma_a2 = 120 b. Calculate specific activity in GBq/cm^3 after t_irr = 2.00e7 s. Enter the numerical value only.",
+            "prompt": "An alternate synthetic alloy has N_0 = 7.50×10²⁰ cm^-3, sigma_act = 4.00 b, phi = 2.50×10¹⁴ cm^-2*s^-1, lambda_a = 1.20×10⁻⁷ s^-1, and sigma_a2 = 120 b. Calculate specific activity in GBq/cm^3 after t_irr = 2.00×10⁷ s. Enter the numerical value only.",
             "solution_spec": {
               "answer": 570.1277589792815,
               "unit": "",
@@ -1996,7 +1996,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-8:cooling-decay-power",
       "type": "numeric",
-      "prompt": "At shutdown, two activation isotopes have specific activities A_1(0) = 4.00e11 Bq/cm^3 (lambda_1 = 1.40e-7 s^-1, E_bar_1 = 1.40 MeV) and A_2(0) = 2.50e11 Bq/cm^3 (lambda_2 = 4.00e-8 s^-1, E_bar_2 = 2.20 MeV). Calculate total volumetric decay power in mW/cm^3 after cooling time t_c = 8.00e6 s (1 MeV = 1.60218e-13 J). Enter the numerical value only.",
+      "prompt": "At shutdown, two activation isotopes have specific activities A_1(0) = 4.00×10¹¹ Bq/cm^3 (lambda_1 = 1.40×10⁻⁷ s^-1, E_bar_1 = 1.40 MeV) and A_2(0) = 2.50×10¹¹ Bq/cm^3 (lambda_2 = 4.00×10⁻⁸ s^-1, E_bar_2 = 2.20 MeV). Calculate total volumetric decay power in mW/cm^3 after cooling time t_c = 8.00×10⁶ s (1 MeV = 1.60218×10⁻¹³ J). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-8-objective-2"
@@ -2010,8 +2010,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Decay each activity by exp(-lambda_k * t_c), multiply by E_bar_k * 1.60218e-13 J/MeV, sum, and convert W to mW.",
-        "solution": "A_tot = 3.120e+11 Bq/cm^3, P_act = 93.26 mW/cm^3.",
+        "hint": "Decay each activity by exp(-lambda_k * t_c), multiply by E_bar_k * 1.60218×10⁻¹³ J/MeV, sum, and convert W to mW.",
+        "solution": "A_tot = 3.120×10¹¹ Bq/cm^3, P_act = 93.26 mW/cm^3.",
         "lesson_ids": [
           "nuclear-thermal-hydraulics-materials-8"
         ],
@@ -2028,7 +2028,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-8:activation-table",
       "type": "data_interpretation",
-      "prompt": "Evaluate saturation and cooling factors for lambda_a = 1.20e-7 s^-1, sigma_a2 = 80 b (8.00e-23 cm^2), phi = 2.50e14 cm^-2*s^-1, t_irr = 1.50e7 s, and t_c = 1.00e7 s. Enter numeric responses as bare numbers.",
+      "prompt": "Evaluate saturation and cooling factors for lambda_a = 1.20×10⁻⁷ s^-1, sigma_a2 = 80 b (8.00×10⁻²³ cm^2), phi = 2.50×10¹⁴ cm^-2*s^-1, t_irr = 1.50×10⁷ s, and t_c = 1.00×10⁷ s. Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-8-objective-2"
@@ -2044,7 +2044,7 @@
         {
           "id": "cool_drop",
           "type": "numeric",
-          "prompt": "Post-shutdown cooling factor exp(-lambda_a * t_c) after t_c = 1.00e7 s.",
+          "prompt": "Post-shutdown cooling factor exp(-lambda_a * t_c) after t_c = 1.00×10⁷ s.",
           "unit": "",
           "points": 1
         },
@@ -2212,7 +2212,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-9:arc-dpa-rate",
       "type": "numeric",
-      "prompt": "A synthetic structural steel (E_d = 40.0 eV, c_arc = 0.280, b_arc = 0.560) receives NRT damage rate D_dot_NRT = 5.00e-7 dpa/s at damage energy T_d = 24.0 keV (24,000 eV). Using arc-dpa efficiency xi = (1 - c_arc)/(2*T_d/E_d)^b_arc + c_arc, calculate surviving defect production rate K_0 = xi * D_dot_NRT in 10^-7 dpa/s (multiply dpa/s by 1e7). Enter the numerical value only.",
+      "prompt": "A synthetic structural steel (E_d = 40.0 eV, c_arc = 0.280, b_arc = 0.560) receives NRT damage rate D_dot_NRT = 5.00×10⁻⁷ dpa/s at damage energy T_d = 24.0 keV (24,000 eV). Using arc-dpa efficiency xi = (1 - c_arc)/(2*T_d/E_d)^b_arc + c_arc, calculate surviving defect production rate K_0 = xi * D_dot_NRT in 10^-7 dpa/s (multiply dpa/s by 1×10⁷). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-9-objective-1"
@@ -2226,8 +2226,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Compute xi first from 2*T_d/E_d = 1200, then multiply by D_dot_NRT and scale by 1e7.",
-        "solution": "xi = 0.29358, K_0 = 1.4679e-07 dpa/s (1.4679 x 10^-7).",
+        "hint": "Compute xi first from 2*T_d/E_d = 1200, then multiply by D_dot_NRT and scale by 1×10⁷.",
+        "solution": "xi = 0.29358, K_0 = 1.4679×10⁻⁷ dpa/s (1.4679 x 10^-7).",
         "lesson_ids": [
           "nuclear-thermal-hydraulics-materials-9"
         ],
@@ -2246,7 +2246,7 @@
         "variants": [
           {
             "id": "arc-02",
-            "prompt": "An alternate alloy (E_d = 40.0 eV, c_arc = 0.300, b_arc = 0.550) receives D_dot_NRT = 6.00e-7 dpa/s at T_d = 16.0 keV (16,000 eV). Calculate surviving defect rate K_0 in 10^-7 dpa/s. Enter the numerical value only.",
+            "prompt": "An alternate alloy (E_d = 40.0 eV, c_arc = 0.300, b_arc = 0.550) receives D_dot_NRT = 6.00×10⁻⁷ dpa/s at T_d = 16.0 keV (16,000 eV). Calculate surviving defect rate K_0 in 10^-7 dpa/s. Enter the numerical value only.",
             "solution_spec": {
               "answer": 1.9063040467804957,
               "unit": "",
@@ -2256,7 +2256,7 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Evaluate xi = (1 - 0.300)/(800)^0.550 + 0.300, then K_0 * 1e7.",
+              "hint": "Evaluate xi = (1 - 0.300)/(800)^0.550 + 0.300, then K_0 * 1×10⁷.",
               "solution": "K_0 = 1.9063 x 10^-7 dpa/s.",
               "lesson_ids": [
                 "nuclear-thermal-hydraulics-materials-9"
@@ -2270,7 +2270,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-9:steady-vacancy-conc",
       "type": "numeric",
-      "prompt": "Solve the steady-state point-defect rate balance for vacancy concentration C_v (in 10^-11 atomic fraction, i.e., C_v * 1e11) given K_0 = 1.20e-7 dpa/s, K_iv = 1.00e16 s^-1, D_i = 2.00e-9 m^2/s, D_v = 4.00e-14 m^2/s, k_i^2 = 1.20e14 m^-2, and k_v^2 = 1.00e14 m^-2. Enter the numerical value only.",
+      "prompt": "Solve the steady-state point-defect rate balance for vacancy concentration C_v (in 10^-11 atomic fraction, i.e., C_v * 1×10¹¹) given K_0 = 1.20×10⁻⁷ dpa/s, K_iv = 1.00×10¹⁶ s^-1, D_i = 2.00×10⁻⁹ m^2/s, D_v = 4.00×10⁻¹⁴ m^2/s, k_i^2 = 1.20×10¹⁴ m^-2, and k_v^2 = 1.00×10¹⁴ m^-2. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-9-objective-2"
@@ -2285,7 +2285,7 @@
       },
       "feedback": {
         "hint": "Compute eta = 4*K_iv*K_0 / (D_i*D_v*k_i^2*k_v^2), then C_v = (k_i^2*D_i/(2*K_iv))*(sqrt(1 + eta) - 1).",
-        "solution": "eta = 5000.0000, C_v = 8.3661e-10 (83.6613 x 10^-11).",
+        "solution": "eta = 5000.0000, C_v = 8.3661×10⁻¹⁰ (83.6613 x 10^-11).",
         "lesson_ids": [
           "nuclear-thermal-hydraulics-materials-9"
         ],
@@ -2302,7 +2302,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-9:rate-theory-table",
       "type": "data_interpretation",
-      "prompt": "Evaluate the recombination parameter eta (using K_0 = 1.20e-7 dpa/s, K_iv = 1.00e16 s^-1, D_i = 2.00e-9 m^2/s, D_v = 4.00e-14 m^2/s, k_i^2 = 1.20e14 m^-2, k_v^2 = 1.00e14 m^-2) and combined sink strength k_v^2. Enter numeric responses as bare numbers.",
+      "prompt": "Evaluate the recombination parameter eta (using K_0 = 1.20×10⁻⁷ dpa/s, K_iv = 1.00×10¹⁶ s^-1, D_i = 2.00×10⁻⁹ m^2/s, D_v = 4.00×10⁻¹⁴ m^2/s, k_i^2 = 1.20×10¹⁴ m^-2, k_v^2 = 1.00×10¹⁴ m^-2) and combined sink strength k_v^2. Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-9-objective-2"
@@ -2318,7 +2318,7 @@
         {
           "id": "k2_tot_1e14",
           "type": "numeric",
-          "prompt": "Combined vacancy sink strength k_v^2 = rho_d + 4*pi*r_c*N_c in 10^14 m^-2 (rho_d = 1.50e14 m^-2, r_c = 5.00 nm, N_c = 2.00e21 m^-3).",
+          "prompt": "Combined vacancy sink strength k_v^2 = rho_d + 4*pi*r_c*N_c in 10^14 m^-2 (rho_d = 1.50×10¹⁴ m^-2, r_c = 5.00 nm, N_c = 2.00×10²¹ m^-3).",
           "unit": "",
           "points": 1
         },
@@ -2365,7 +2365,7 @@
       },
       "feedback": {
         "hint": "Compute eta and add dislocation sink rho_d to cavity sink 4*pi*r_c*N_c.",
-        "solution": "eta = 5000.0000, k_v^2 = 2.7566e14 m^-2, and C_v ~ K_0 (sink) vs. K_0^0.5 (recombination).",
+        "solution": "eta = 5000.0000, k_v^2 = 2.7566×10¹⁴ m^-2, and C_v ~ K_0 (sink) vs. K_0^0.5 (recombination).",
         "lesson_ids": [
           "nuclear-thermal-hydraulics-materials-9"
         ],
@@ -2544,7 +2544,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-10:irradiation-creep-pct",
       "type": "numeric",
-      "prompt": "Under equivalent stress sigma_eq = 150 MPa, 28.0 dpa, and fractional swelling dV/V_0 = 0.0450 (4.50%), use eps_irr = B_0*sigma_eq*dpa + D_0*sigma_eq*(dV/V_0) with B_0 = 2.20e-6 MPa^-1*dpa^-1 and D_0 = 8.50e-5 MPa^-1 to compute irradiation creep strain in % (multiply dimensionless strain by 100). Enter the value and unit.",
+      "prompt": "Under equivalent stress sigma_eq = 150 MPa, 28.0 dpa, and fractional swelling dV/V_0 = 0.0450 (4.50%), use eps_irr = B_0*sigma_eq*dpa + D_0*sigma_eq*(dV/V_0) with B_0 = 2.20×10⁻⁶ MPa^-1*dpa^-1 and D_0 = 8.50×10⁻⁵ MPa^-1 to compute irradiation creep strain in % (multiply dimensionless strain by 100). Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-10-objective-2"
@@ -2576,7 +2576,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-10:hardening-dbtt-table",
       "type": "data_interpretation",
-      "prompt": "Evaluate dispersed-barrier hardening (alpha_b = 0.35, M = 3.06, mu_s = 80.0e3 MPa, b = 2.50e-10 m, N_d = 4.50e22 m^-3, d_d = 4.00e-9 m) and DBTT shift. Enter numeric responses as bare numbers.",
+      "prompt": "Evaluate dispersed-barrier hardening (alpha_b = 0.35, M = 3.06, mu_s = 80.0e3 MPa, b = 2.50×10⁻¹⁰ m, N_d = 4.50×10²² m^-3, d_d = 4.00×10⁻⁹ m) and DBTT shift. Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-10-objective-3"
@@ -2760,14 +2760,14 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-11:parabolic-oxide-um",
       "type": "numeric",
-      "prompt": "A synthetic zirconium cladding coupon undergoes high-temperature steam exposure at T = 1250.0 K for t = 500.0 s with parabolic rate constant K_delta,0 = 1.60e7 um^2/s and activation energy Q_ox = 1.45e5 J/mol (R = 8.31446 J/(mol*K)). Calculate oxide thickness delta_ox in micrometers (um). Enter the value and unit.",
+      "prompt": "A synthetic zirconium cladding coupon undergoes high-temperature steam exposure at T = 1250.0 K for t = 500.0 s with parabolic rate constant K_delta,0 = 1.60×10⁷ um^2/s and activation energy Q_ox = 1.45×10⁵ J/mol (R = 8.31446 J/(mol*K)). Calculate oxide thickness delta_ox in micrometers (um). Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-11-objective-1"
       ],
       "solution_spec": {
         "answer": 83.55934489367887,
-        "unit": "\u03bcm",
+        "unit": "μm",
         "tolerance": 0.5,
         "unit_required": true,
         "significant_figures": null,
@@ -2796,10 +2796,10 @@
         "variants": [
           {
             "id": "ox-02",
-            "prompt": "An alternate synthetic zirconium cladding coupon is exposed at T = 1300.0 K for t = 450.0 s with K_delta,0 = 1.60e7 um^2/s and Q_ox = 1.45e5 J/mol (R = 8.31446 J/(mol*K)). Calculate oxide thickness delta_ox in micrometers (um). Enter the value and unit.",
+            "prompt": "An alternate synthetic zirconium cladding coupon is exposed at T = 1300.0 K for t = 450.0 s with K_delta,0 = 1.60×10⁷ um^2/s and Q_ox = 1.45×10⁵ J/mol (R = 8.31446 J/(mol*K)). Calculate oxide thickness delta_ox in micrometers (um). Enter the value and unit.",
             "solution_spec": {
               "answer": 103.66626074122367,
-              "unit": "\u03bcm",
+              "unit": "μm",
               "tolerance": 0.6,
               "unit_required": true,
               "significant_figures": null,
@@ -2854,7 +2854,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-11:hydride-tss-table",
       "type": "data_interpretation",
-      "prompt": "Evaluate hydrogen solubility at T = 580.0 K using C_TSS(T) = 1.20e5 * exp(-3.50e4 / (R * T)) [wppm] (R = 8.31446 J/(mol*K)) for cladding containing C_H = 250.0 wppm. Enter numeric responses as bare numbers.",
+      "prompt": "Evaluate hydrogen solubility at T = 580.0 K using C_TSS(T) = 1.20×10⁵ * exp(-3.50×10⁴ / (R * T)) [wppm] (R = 8.31446 J/(mol*K)) for cladding containing C_H = 250.0 wppm. Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-11-objective-3"
@@ -3038,7 +3038,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-12:phonon-centerline-k",
       "type": "numeric",
-      "prompt": "A synthetic oxide fuel pellet (porosity p = 0.050, Maxwell-Eucken factor f_p = (1 - p)/(1 + 1.5*p), A = 0.0420 m*K/W, B = 2.20e-4 m/W, C = 0) operates at surface temperature T_s = 680.0 K and linear heat rate q' = 32,000 W/m. Using the Kirchhoff phonon conductivity integral, calculate fuel centerline temperature T_cl in K. Enter the value and unit.",
+      "prompt": "A synthetic oxide fuel pellet (porosity p = 0.050, Maxwell-Eucken factor f_p = (1 - p)/(1 + 1.5*p), A = 0.0420 m*K/W, B = 2.20×10⁻⁴ m/W, C = 0) operates at surface temperature T_s = 680.0 K and linear heat rate q' = 32,000 W/m. Using the Kirchhoff phonon conductivity integral, calculate fuel centerline temperature T_cl in K. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-12-objective-1"
@@ -3074,7 +3074,7 @@
         "variants": [
           {
             "id": "kint-02",
-            "prompt": "An alternate oxide pellet (p = 0.060, A = 0.0420 m*K/W, B = 2.20e-4 m/W, C = 0) operates at T_s = 700.0 K and q' = 36,000 W/m. Calculate fuel centerline temperature T_cl in K. Enter the value and unit.",
+            "prompt": "An alternate oxide pellet (p = 0.060, A = 0.0420 m*K/W, B = 2.20×10⁻⁴ m/W, C = 0) operates at T_s = 700.0 K and q' = 36,000 W/m. Calculate fuel centerline temperature T_cl in K. Enter the value and unit.",
             "solution_spec": {
               "answer": 1659.3266647355276,
               "unit": "K",
@@ -3100,7 +3100,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-12:full-conductivity-qprime",
       "type": "numeric",
-      "prompt": "Including high-temperature electronic/radiative transport (k_f = f_p/(A + B*T) + C*T^3 with p = 0.050, f_p = (1 - p)/(1 + 1.5*p), A = 0.0420 m*K/W, B = 2.20e-4 m/W, C = 1.20e-11 W/(m*K^4)), compute the linear heat rate q' in kW/m required to drive centerline T_cl = 2400 K from T_s = 700 K. Enter the numerical value only.",
+      "prompt": "Including high-temperature electronic/radiative transport (k_f = f_p/(A + B*T) + C*T^3 with p = 0.050, f_p = (1 - p)/(1 + 1.5*p), A = 0.0420 m*K/W, B = 2.20×10⁻⁴ m/W, C = 1.20×10⁻¹¹ W/(m*K^4)), compute the linear heat rate q' in kW/m required to drive centerline T_cl = 2400 K from T_s = 700 K. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-12-objective-1"
@@ -3132,7 +3132,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-12:booth-fgr-table",
       "type": "data_interpretation",
-      "prompt": "Evaluate Booth fission-gas release for D_eff = 2.50e-19 m^2/s, t = 3.00e7 s, and grain radius a_gr = 10.0 um (1.00e-5 m). Enter numeric responses as bare numbers.",
+      "prompt": "Evaluate Booth fission-gas release for D_eff = 2.50×10⁻¹⁹ m^2/s, t = 3.00×10⁷ s, and grain radius a_gr = 10.0 um (1.00×10⁻⁵ m). Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-12-objective-3"
@@ -3374,7 +3374,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-13:thm06-swelling-pct",
       "type": "numeric",
-      "prompt": "From labs/th-materials-traces.csv, recompute the cumulative structural void swelling dV/V_0 in % for record THM06 (1 yr = 3.1536e7 s). Enter the value and unit.",
+      "prompt": "From labs/th-materials-traces.csv, recompute the cumulative structural void swelling dV/V_0 in % for record THM06 (1 yr = 3.1536×10⁷ s). Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-13-objective-2"
@@ -3388,7 +3388,7 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Compute dpa = sigma_d * fast_flux * 3.1536e7 * exposure_years, then S_0*(dpa - dpa_0).",
+        "hint": "Compute dpa = sigma_d * fast_flux * 3.1536×10⁷ * exposure_years, then S_0*(dpa - dpa_0).",
         "solution": "dpa = 25.544, swelling = 5.2632 %.",
         "lesson_ids": [
           "nuclear-thermal-hydraulics-materials-13"
@@ -3607,7 +3607,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-14:coupled-tcl",
       "type": "numeric",
-      "prompt": "For a coupled concept with A = 0.0420 m*K/W, B = 2.20e-4 m/W, porosity p = 0.050 (f_p = (1 - p)/(1 + 1.5*p)), pellet surface T_s = 680.0 K, and q'_peak = 32,000 W/m, compute peak centerline temperature T_cl in K. Enter the value and unit.",
+      "prompt": "For a coupled concept with A = 0.0420 m*K/W, B = 2.20×10⁻⁴ m/W, porosity p = 0.050 (f_p = (1 - p)/(1 + 1.5*p)), pellet surface T_s = 680.0 K, and q'_peak = 32,000 W/m, compute peak centerline temperature T_cl in K. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-14-objective-1"
@@ -3643,7 +3643,7 @@
         "variants": [
           {
             "id": "coupled-tcl-02",
-            "prompt": "For an alternate concept with A = 0.0420 m*K/W, B = 2.20e-4 m/W, p = 0.045, T_s = 675.0 K, and q'_peak = 34,000 W/m, compute peak centerline temperature T_cl in K. Enter the value and unit.",
+            "prompt": "For an alternate concept with A = 0.0420 m*K/W, B = 2.20×10⁻⁴ m/W, p = 0.045, T_s = 675.0 K, and q'_peak = 34,000 W/m, compute peak centerline temperature T_cl in K. Enter the value and unit.",
             "solution_spec": {
               "answer": 1493.4480466214645,
               "unit": "K",
@@ -3669,7 +3669,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-14:coupled-dt-nc",
       "type": "numeric",
-      "prompt": "Evaluate passive decay-heat loop temperature rise dT_nc in K for Q_dec = 12.0 MW, R_loop = 2600 m^-4, rho_0 = 780 kg/m^3, beta = 1.40e-3 K^-1, c_p = 4500 J/(kg*K), dz_th = 8.00 m, and g = 9.81 m/s^2. Enter the value and unit.",
+      "prompt": "Evaluate passive decay-heat loop temperature rise dT_nc in K for Q_dec = 12.0 MW, R_loop = 2600 m^-4, rho_0 = 780 kg/m^3, beta = 1.40×10⁻³ K^-1, c_p = 4500 J/(kg*K), dz_th = 8.00 m, and g = 9.81 m/s^2. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-14-objective-2"
@@ -3719,14 +3719,14 @@
         {
           "id": "t_n_1e5",
           "type": "numeric",
-          "prompt": "Two-layer shield transmission T_n multiplied by 10^5 (T_n * 1e5) for Sigma_R1=0.160 cm^-1, t_1=24.0 cm, Sigma_R2=0.105 cm^-1, t_2=62.0 cm.",
+          "prompt": "Two-layer shield transmission T_n multiplied by 10^5 (T_n * 1×10⁵) for Sigma_R1=0.160 cm^-1, t_1=24.0 cm, Sigma_R2=0.105 cm^-1, t_2=62.0 cm.",
           "unit": "",
           "points": 1
         },
         {
           "id": "lever",
           "type": "single_choice",
-          "prompt": "Which single-parameter adjustment fixes a fast-neutron shield violation (T_n > 1e-4) without altering MDNBR, T_cl, or dT_nc?",
+          "prompt": "Which single-parameter adjustment fixes a fast-neutron shield violation (T_n > 1×10⁻⁴) without altering MDNBR, T_cl, or dT_nc?",
           "options": [
             "Increasing outer borated-water shield thickness t_2",
             "Increasing peak linear heat rate q'_peak",
@@ -3765,8 +3765,8 @@
         ]
       },
       "feedback": {
-        "hint": "Compute q_CHF/q_peak and exp(-(Sigma_R1*t_1 + Sigma_R2*t_2)) * 1e5.",
-        "solution": "MDNBR = 1.800, T_n = 3.1993e-05 (3.1993e-5), and thickening t_2 is decoupled from core thermal margins.",
+        "hint": "Compute q_CHF/q_peak and exp(-(Sigma_R1*t_1 + Sigma_R2*t_2)) * 1×10⁵.",
+        "solution": "MDNBR = 1.800, T_n = 3.1993×10⁻⁵ (3.1993×10⁻⁵), and thickening t_2 is decoupled from core thermal margins.",
         "lesson_ids": [
           "nuclear-thermal-hydraulics-materials-14"
         ],
@@ -3854,7 +3854,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-14:decoupled-shield-fix",
       "type": "single_choice",
-      "prompt": "A concept passes alpha_exit, MDNBR, dT_nc, T_cl, and swelling limits, failing only T_n <= 1e-4. Which adjustment resolves T_n without perturbing the other five margins?",
+      "prompt": "A concept passes alpha_exit, MDNBR, dT_nc, T_cl, and swelling limits, failing only T_n <= 1×10⁻⁴. Which adjustment resolves T_n without perturbing the other five margins?",
       "options": [
         "Adding thickness to the ex-core borated-water shield layer t_2.",
         "Halving coolant mass flux G.",
@@ -4016,7 +4016,7 @@
         {
           "id": "decision",
           "type": "single_choice",
-          "prompt": "Under the six screening bounds (alpha <= 0.75, MDNBR >= 1.40, dT_nc <= 65 K, T_n <= 1e-4, T_cl <= 1950 K, swelling <= 4.0%), which rehearsal candidate passes?",
+          "prompt": "Under the six screening bounds (alpha <= 0.75, MDNBR >= 1.40, dT_nc <= 65 K, T_n <= 1×10⁻⁴, T_cl <= 1950 K, swelling <= 4.0%), which rehearsal candidate passes?",
           "options": [
             "Only R_THM_1 passes all six bounds; R_THM_2 fails all six",
             "Both R_THM_1 and R_THM_2 pass",
@@ -4256,7 +4256,7 @@
     {
       "id": "nuclear-thermal-hydraulics-materials-15:synth-tcl-k",
       "type": "numeric",
-      "prompt": "In the same synthesis audit (p = 0.050, f_p = (1 - p)/(1 + 1.5*p), A = 0.0420 m*K/W, B = 2.20e-4 m/W, T_s = 680.0 K, q' = 30,000 W/m), compute fuel centerline temperature T_cl in K. Enter the value and unit.",
+      "prompt": "In the same synthesis audit (p = 0.050, f_p = (1 - p)/(1 + 1.5*p), A = 0.0420 m*K/W, B = 2.20×10⁻⁴ m/W, T_s = 680.0 K, q' = 30,000 W/m), compute fuel centerline temperature T_cl in K. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-15-objective-1"
@@ -4313,7 +4313,7 @@
         {
           "id": "dt_nc_k",
           "type": "numeric",
-          "prompt": "Natural-circulation dT_nc in K (Q_dec = 10.0 MW, R_loop = 2500 m^-4, rho_0 = 780 kg/m^3, beta = 1.40e-3 K^-1, c_p = 4500 J/(kg*K), dz_th = 8.00 m).",
+          "prompt": "Natural-circulation dT_nc in K (Q_dec = 10.0 MW, R_loop = 2500 m^-4, rho_0 = 780 kg/m^3, beta = 1.40×10⁻³ K^-1, c_p = 4500 J/(kg*K), dz_th = 8.00 m).",
           "unit": "",
           "points": 1
         },

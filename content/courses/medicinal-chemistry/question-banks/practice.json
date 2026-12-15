@@ -6,7 +6,7 @@
     {
       "id": "medicinal-chemistry-1:dg-from-kd",
       "type": "numeric",
-      "prompt": "A synthetic noncovalent ligand binds its target with dissociation constant K_d = 15.0 nM at T = 298.15 K (R = 8.31446e-3 kJ/(mol*K), standard state 1 M). Calculate the standard Gibbs free energy of binding Delta G^o in kJ/mol. Include the value and unit.",
+      "prompt": "A synthetic noncovalent ligand binds its target with dissociation constant K_d = 15.0 nM at T = 298.15 K (R = 8.31446×10⁻³ kJ/(mol*K), standard state 1 M). Calculate the standard Gibbs free energy of binding Delta G^o in kJ/mol. Include the value and unit.",
       "points": 1,
       "objective_ids": [
         "medicinal-chemistry-1-objective-1"
@@ -26,7 +26,7 @@
       },
       "feedback": {
         "hint": "Convert 15.0 nM to 15.0e-9 M and evaluate Delta G^o = R * T * ln(K_d).",
-        "solution": "Delta G^o = (8.31446e-3)(298.15) * ln(1.50e-8) = -44.66 kJ/mol.",
+        "solution": "Delta G^o = (8.31446×10⁻³)(298.15) * ln(1.50×10⁻⁸) = -44.66 kJ/mol.",
         "lesson_ids": [
           "medicinal-chemistry-1"
         ],
@@ -45,7 +45,7 @@
         "variants": [
           {
             "id": "dg-02",
-            "prompt": "An alternate synthetic ligand exhibits K_d = 4.00 nM at physiological simulation temperature T = 310.15 K (R = 8.31446e-3 kJ/(mol*K)). Calculate Delta G^o in kJ/mol. Include the value and unit.",
+            "prompt": "An alternate synthetic ligand exhibits K_d = 4.00 nM at physiological simulation temperature T = 310.15 K (R = 8.31446×10⁻³ kJ/(mol*K)). Calculate Delta G^o in kJ/mol. Include the value and unit.",
             "solution_spec": {
               "answer": -49.86483968811065,
               "unit": "kJ/mol",
@@ -60,8 +60,8 @@
               }
             },
             "feedback": {
-              "hint": "Convert 4.00 nM to 4.00e-9 M at T = 310.15 K.",
-              "solution": "Delta G^o = (8.31446e-3)(310.15) * ln(4.00e-9) = -49.86 kJ/mol.",
+              "hint": "Convert 4.00 nM to 4.00×10⁻⁹ M at T = 310.15 K.",
+              "solution": "Delta G^o = (8.31446×10⁻³)(310.15) * ln(4.00×10⁻⁹) = -49.86 kJ/mol.",
               "lesson_ids": [
                 "medicinal-chemistry-1"
               ],
@@ -128,7 +128,7 @@
               }
             },
             "feedback": {
-              "hint": "Compute Delta G^o = R*T*ln(8.00e-9), then subtract from Delta H^o.",
+              "hint": "Compute Delta G^o = R*T*ln(8.00×10⁻⁹), then subtract from Delta H^o.",
               "solution": "Delta G^o = -46.22 kJ/mol, giving T*Delta S^o = 14.72 kJ/mol.",
               "lesson_ids": [
                 "medicinal-chemistry-1"
@@ -220,7 +220,7 @@
         ]
       },
       "feedback": {
-        "hint": "Evaluate Delta G^o = Delta H^o - T*Delta S^o, K_d = exp(Delta G^o / (R*T)) * 1e9 nM, and theta = [L]/([L]+K_d).",
+        "hint": "Evaluate Delta G^o = Delta H^o - T*Delta S^o, K_d = exp(Delta G^o / (R*T)) * 1×10⁹ nM, and theta = [L]/([L]+K_d).",
         "solution": "Delta G^o_A = -42.0 kJ/mol; Delta G^o_B = -42.0 kJ/mol gives K_d,B = 43.84 nM and occupancy 77.38% at 150 nM.",
         "lesson_ids": [
           "medicinal-chemistry-1"
@@ -722,7 +722,7 @@
     {
       "id": "medicinal-chemistry-3:residence-time-min",
       "type": "numeric",
-      "prompt": "A reversible inhibitor binds its target with association rate constant k_on = 2.50e6 M^-1 s^-1 and equilibrium dissociation constant K_d = 0.200 nM. Calculate its target residence time tau = 1 / k_off in minutes (min). Include the value and unit.",
+      "prompt": "A reversible inhibitor binds its target with association rate constant k_on = 2.50×10⁶ M^-1 s^-1 and equilibrium dissociation constant K_d = 0.200 nM. Calculate its target residence time tau = 1 / k_off in minutes (min). Include the value and unit.",
       "points": 1,
       "objective_ids": [
         "medicinal-chemistry-3-objective-3"
@@ -739,7 +739,7 @@
       },
       "feedback": {
         "hint": "Find k_off = k_on * K_d (in M), invert to get tau in seconds, then divide by 60.",
-        "solution": "k_off = 2.50e6 * 2.00e-10 = 5.00e-4 s^-1; tau = 2000 s = 33.33 min.",
+        "solution": "k_off = 2.50×10⁶ * 2.00×10⁻¹⁰ = 5.00×10⁻⁴ s^-1; tau = 2000 s = 33.33 min.",
         "lesson_ids": [
           "medicinal-chemistry-3"
         ],
@@ -758,7 +758,7 @@
         "variants": [
           {
             "id": "tau-02",
-            "prompt": "An alternate ligand exhibits k_on = 4.00e5 M^-1 s^-1 and K_d = 0.500 nM. Calculate its target residence time tau = 1 / k_off in minutes (min). Include the value and unit.",
+            "prompt": "An alternate ligand exhibits k_on = 4.00×10⁵ M^-1 s^-1 and K_d = 0.500 nM. Calculate its target residence time tau = 1 / k_off in minutes (min). Include the value and unit.",
             "solution_spec": {
               "answer": 83.33333333333333,
               "unit": "min",
@@ -771,7 +771,7 @@
             },
             "feedback": {
               "hint": "Compute k_off = k_on * K_d and convert 1/k_off from seconds to minutes.",
-              "solution": "k_off = 4.00e5 * 5.00e-10 = 2.00e-4 s^-1; tau = 5000 s = 83.33 min.",
+              "solution": "k_off = 4.00×10⁵ * 5.00×10⁻¹⁰ = 2.00×10⁻⁴ s^-1; tau = 5000 s = 83.33 min.",
               "lesson_ids": [
                 "medicinal-chemistry-3"
               ],
@@ -784,7 +784,7 @@
     {
       "id": "medicinal-chemistry-3:morrison-kinetics-table",
       "type": "data_interpretation",
-      "prompt": "A tight-binding assay uses [E]_T = 10.0 nM, K_i^app = 2.00 nM, and [I]_T = 8.00 nM; independently, jump dilution measures k_off = 3.00e-4 s^-1. Enter numeric fields as bare numbers.",
+      "prompt": "A tight-binding assay uses [E]_T = 10.0 nM, K_i^app = 2.00 nM, and [I]_T = 8.00 nM; independently, jump dilution measures k_off = 3.00×10⁻⁴ s^-1. Enter numeric fields as bare numbers.",
       "points": 4,
       "objective_ids": [
         "medicinal-chemistry-3-objective-2"
@@ -807,7 +807,7 @@
         {
           "id": "t_half_off_min",
           "type": "numeric",
-          "prompt": "Dissociation half-life t_{1/2,off} = ln(2)/k_off in min for k_off = 3.00e-4 s^-1.",
+          "prompt": "Dissociation half-life t_{1/2,off} = ln(2)/k_off in min for k_off = 3.00×10⁻⁴ s^-1.",
           "unit": "",
           "points": 1
         },
@@ -1326,7 +1326,7 @@
       },
       "feedback": {
         "hint": "Compute ER = 640 / 3.20 = 200, then R * 298.15 * ln(200).",
-        "solution": "ER = 200; Delta Delta G^o = (8.31446e-3)(298.15) * ln(200) = 13.13 kJ/mol.",
+        "solution": "ER = 200; Delta Delta G^o = (8.31446×10⁻³)(298.15) * ln(200) = 13.13 kJ/mol.",
         "lesson_ids": [
           "medicinal-chemistry-5"
         ],
@@ -1390,8 +1390,8 @@
         }
       },
       "feedback": {
-        "hint": "Compute k_B*T/h = 6.46247e12 s^-1, multiply by exp(-104.0/(0.00831446*310.15)), then t_1/2 = ln(2)/(2*k_rac*3600).",
-        "solution": "k_rac = 1.974e-05 s^-1, so t_1/2,rac = 4.877 h.",
+        "hint": "Compute k_B*T/h = 6.46247×10¹² s^-1, multiply by exp(-104.0/(0.00831446*310.15)), then t_1/2 = ln(2)/(2*k_rac*3600).",
+        "solution": "k_rac = 1.974×10⁻⁵ s^-1, so t_1/2,rac = 4.877 h.",
         "lesson_ids": [
           "medicinal-chemistry-5"
         ],
@@ -1423,7 +1423,7 @@
             },
             "feedback": {
               "hint": "Apply the same Eyring equation with Delta G^ddagger = 108.0 kJ/mol.",
-              "solution": "k_rac = 4.185e-06 s^-1, giving t_1/2,rac = 23.00 h.",
+              "solution": "k_rac = 4.185×10⁻⁶ s^-1, giving t_1/2,rac = 23.00 h.",
               "lesson_ids": [
                 "medicinal-chemistry-5"
               ],
@@ -2268,7 +2268,7 @@
     {
       "id": "medicinal-chemistry-8:kobs-covalent",
       "type": "numeric",
-      "prompt": "A two-step irreversible covalent inhibitor exhibits K_I = 120 nM and k_inact = 4.20e-3 s^-1. Calculate the pseudo-first-order inactivation rate constant k_obs at [I] = 60.0 nM in s^-1 (1/s). Include the value and unit.",
+      "prompt": "A two-step irreversible covalent inhibitor exhibits K_I = 120 nM and k_inact = 4.20×10⁻³ s^-1. Calculate the pseudo-first-order inactivation rate constant k_obs at [I] = 60.0 nM in s^-1 (1/s). Include the value and unit.",
       "points": 1,
       "objective_ids": [
         "medicinal-chemistry-8-objective-1"
@@ -2285,7 +2285,7 @@
       },
       "feedback": {
         "hint": "Apply k_obs = (k_inact * [I]) / (K_I + [I]).",
-        "solution": "k_obs = (4.20e-3 * 60.0) / (120.0 + 60.0) = 1.400e-03 1/s.",
+        "solution": "k_obs = (4.20×10⁻³ * 60.0) / (120.0 + 60.0) = 1.400×10⁻³ 1/s.",
         "lesson_ids": [
           "medicinal-chemistry-8"
         ],
@@ -2304,7 +2304,7 @@
         "variants": [
           {
             "id": "kobs-02",
-            "prompt": "An alternate covalent analog exhibits K_I = 250 nM and k_inact = 6.00e-3 s^-1. Calculate k_obs at [I] = 150 nM in 1/s. Include the value and unit.",
+            "prompt": "An alternate covalent analog exhibits K_I = 250 nM and k_inact = 6.00×10⁻³ s^-1. Calculate k_obs at [I] = 150 nM in 1/s. Include the value and unit.",
             "solution_spec": {
               "answer": 0.0022500000000000003,
               "unit": "1/s",
@@ -2316,8 +2316,8 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate (6.00e-3 * 150) / (250 + 150).",
-              "solution": "k_obs = (6.00e-3 * 150) / 400 = 2.250e-03 1/s.",
+              "hint": "Evaluate (6.00×10⁻³ * 150) / (250 + 150).",
+              "solution": "k_obs = (6.00×10⁻³ * 150) / 400 = 2.250×10⁻³ 1/s.",
               "lesson_ids": [
                 "medicinal-chemistry-8"
               ],
@@ -2330,7 +2330,7 @@
     {
       "id": "medicinal-chemistry-8:kinact-ki-ratio",
       "type": "numeric",
-      "prompt": "From the parameter set K_I = 120 nM and k_inact = 4.20e-3 s^-1, calculate the second-order covalent inactivation efficiency k_inact / K_I in M^-1*s^-1. Include the value and unit.",
+      "prompt": "From the parameter set K_I = 120 nM and k_inact = 4.20×10⁻³ s^-1, calculate the second-order covalent inactivation efficiency k_inact / K_I in M^-1*s^-1. Include the value and unit.",
       "points": 1,
       "objective_ids": [
         "medicinal-chemistry-8-objective-1"
@@ -2348,8 +2348,8 @@
         }
       },
       "feedback": {
-        "hint": "Convert K_I = 120 nM to 1.20e-7 M before dividing k_inact by K_I.",
-        "solution": "k_inact / K_I = 4.20e-3 / 1.20e-7 = 35000 M^-1*s^-1.",
+        "hint": "Convert K_I = 120 nM to 1.20×10⁻⁷ M before dividing k_inact by K_I.",
+        "solution": "k_inact / K_I = 4.20×10⁻³ / 1.20×10⁻⁷ = 35000 M^-1*s^-1.",
         "lesson_ids": [
           "medicinal-chemistry-8"
         ],
@@ -2368,7 +2368,7 @@
         "variants": [
           {
             "id": "eff-02",
-            "prompt": "For the alternate analog with K_I = 250 nM and k_inact = 6.00e-3 s^-1, calculate k_inact / K_I in M^-1*s^-1. Include the value and unit.",
+            "prompt": "For the alternate analog with K_I = 250 nM and k_inact = 6.00×10⁻³ s^-1, calculate k_inact / K_I in M^-1*s^-1. Include the value and unit.",
             "solution_spec": {
               "answer": 24000.0,
               "unit": "M^-1*s^-1",
@@ -2382,8 +2382,8 @@
               }
             },
             "feedback": {
-              "hint": "Convert 250 nM to 2.50e-7 M and divide 6.00e-3 by 2.50e-7.",
-              "solution": "k_inact / K_I = 6.00e-3 / 2.50e-7 = 24000 M^-1*s^-1.",
+              "hint": "Convert 250 nM to 2.50×10⁻⁷ M and divide 6.00×10⁻³ by 2.50×10⁻⁷.",
+              "solution": "k_inact / K_I = 6.00×10⁻³ / 2.50×10⁻⁷ = 24000 M^-1*s^-1.",
               "lesson_ids": [
                 "medicinal-chemistry-8"
               ],
@@ -2396,7 +2396,7 @@
     {
       "id": "medicinal-chemistry-8:warhead-selectivity-table",
       "type": "data_interpretation",
-      "prompt": "Compare covalent acrylamide W1 (K_I = 80.0 nM, k_inact = 2.40e-3 s^-1, k_GSH = 0.150 M^-1 s^-1) and hyper-reactive analog W2 (K_I = 400 nM, k_inact = 8.00e-3 s^-1, k_GSH = 2.50 M^-1 s^-1). Enter numeric fields as bare numbers.",
+      "prompt": "Compare covalent acrylamide W1 (K_I = 80.0 nM, k_inact = 2.40×10⁻³ s^-1, k_GSH = 0.150 M^-1 s^-1) and hyper-reactive analog W2 (K_I = 400 nM, k_inact = 8.00×10⁻³ s^-1, k_GSH = 2.50 M^-1 s^-1). Enter numeric fields as bare numbers.",
       "points": 4,
       "objective_ids": [
         "medicinal-chemistry-8-objective-3"
@@ -2475,7 +2475,7 @@
       },
       "feedback": {
         "hint": "Convert nM to M for k_inact/K_I; at [I] = K_I, k_obs = 0.5 * k_inact.",
-        "solution": "W1 k_inact/K_I = 30000 M^-1 s^-1, S_cov = 200000; W2 at [I] = K_I has k_obs = 4.00e-3 s^-1 so t_1/2 = 173.3 s.",
+        "solution": "W1 k_inact/K_I = 30000 M^-1 s^-1, S_cov = 200000; W2 at [I] = K_I has k_obs = 4.00×10⁻³ s^-1 so t_1/2 = 173.3 s.",
         "lesson_ids": [
           "medicinal-chemistry-8"
         ],
@@ -3580,7 +3580,7 @@
       },
       "feedback": {
         "hint": "Compute C_eq = V_D*C_D0/(V_D + V_A) = 50.0 uM, then P_e = -(V_D*V_A/((V_D+V_A)*A*t)) * ln(1 - C_A/C_eq).",
-        "solution": "C_eq = 50.0 uM; P_e = -2.3148e-5 * ln(1 - 18.0/50.0) = 1.0331e-05 cm/s.",
+        "solution": "C_eq = 50.0 uM; P_e = -2.3148×10⁻⁵ * ln(1 - 18.0/50.0) = 1.0331×10⁻⁵ cm/s.",
         "lesson_ids": [
           "medicinal-chemistry-12"
         ],
@@ -3613,7 +3613,7 @@
             },
             "feedback": {
               "hint": "Compute C_eq = 0.200*100/0.500 = 40.0 uM and substitute into the logarithmic PAMPA equation.",
-              "solution": "C_eq = 40.0 uM; P_e = 9.9076e-06 cm/s.",
+              "solution": "C_eq = 40.0 uM; P_e = 9.9076×10⁻⁶ cm/s.",
               "lesson_ids": [
                 "medicinal-chemistry-12"
               ],
@@ -3684,7 +3684,7 @@
     {
       "id": "medicinal-chemistry-12:caco2-efflux-table",
       "type": "data_interpretation",
-      "prompt": "Bidirectional MDCK-MDR1 permeability measures P_app,A->B = 14.0e-6 cm/s and P_app,B->A = 16.8e-6 cm/s for Analog E1, versus P_app,A->B = 2.40e-6 cm/s and P_app,B->A = 21.6e-6 cm/s for Analog E2. Enter numeric fields as bare numbers.",
+      "prompt": "Bidirectional MDCK-MDR1 permeability measures P_app,A->B = 14.0e-6 cm/s and P_app,B->A = 16.8e-6 cm/s for Analog E1, versus P_app,A->B = 2.40×10⁻⁶ cm/s and P_app,B->A = 21.6e-6 cm/s for Analog E2. Enter numeric fields as bare numbers.",
       "points": 4,
       "objective_ids": [
         "medicinal-chemistry-12-objective-2"
@@ -3966,7 +3966,7 @@
       },
       "feedback": {
         "hint": "Compute C_eq = 0.200*100/(0.200+0.300) = 40.0 uM, then P_e = -(V_D*V_A/((V_D+V_A)*A*t))*ln(1 - 18/40).",
-        "solution": "P_e(MC06) = 1.6607e-05 cm/s.",
+        "solution": "P_e(MC06) = 1.6607×10⁻⁵ cm/s.",
         "lesson_ids": [
           "medicinal-chemistry-13"
         ],
@@ -3999,7 +3999,7 @@
             },
             "feedback": {
               "hint": "Compute C_eq = 50.0 uM and evaluate the logarithmic PAMPA formula.",
-              "solution": "P_e(MC03) = 5.7514e-06 cm/s.",
+              "solution": "P_e(MC03) = 5.7514×10⁻⁶ cm/s.",
               "lesson_ids": [
                 "medicinal-chemistry-13"
               ],
@@ -4035,7 +4035,7 @@
         {
           "id": "mc02_pe_1e6",
           "type": "numeric",
-          "prompt": "Recomputed PAMPA P_e for MC02 in units of 1e-6 cm/s.",
+          "prompt": "Recomputed PAMPA P_e for MC02 in units of 1×10⁻⁶ cm/s.",
           "unit": "",
           "points": 1
         },
@@ -4090,7 +4090,7 @@
         ]
       },
       "feedback": {
-        "hint": "Check MC03 CL_int,u, MC04 IC50/(1 + [S]/K_m), and MC02 P_e * 1e6.",
+        "hint": "Check MC03 CL_int,u, MC04 IC50/(1 + [S]/K_m), and MC02 P_e * 1×10⁶.",
         "solution": "MC03 CL_int,u = 40.00, MC04 K_i,pred = 24.0 nM (vs recorded 80.0 nM), MC02 P_e = 13.0120e-6 cm/s.",
         "lesson_ids": [
           "medicinal-chemistry-13"
@@ -4803,7 +4803,7 @@
     {
       "id": "medicinal-chemistry-project-guide:rehearsal-r2-er",
       "type": "single_choice",
-      "prompt": "From assignments/ligand-mpo-rehearsal.csv, what is the Caco-2 efflux ratio ER of R_LIG_2 (P_app,A->B = 3.2e-6 cm/s, P_app,B->A = 19.2e-6 cm/s)?",
+      "prompt": "From assignments/ligand-mpo-rehearsal.csv, what is the Caco-2 efflux ratio ER of R_LIG_2 (P_app,A->B = 3.2×10⁻⁶ cm/s, P_app,B->A = 19.2e-6 cm/s)?",
       "options": [
         "6.00",
         "0.167",
@@ -4888,8 +4888,8 @@
         }
       },
       "feedback": {
-        "hint": "First find K_i = 60.0 / (1 + 100/25) = 12.0 nM = 1.20e-8 M, then Delta G^o = R*T*ln(K_i).",
-        "solution": "K_i = 12.0 nM -> Delta G^o = (8.31446e-3)(298.15)*ln(1.20e-8) = -45.21 kJ/mol.",
+        "hint": "First find K_i = 60.0 / (1 + 100/25) = 12.0 nM = 1.20×10⁻⁸ M, then Delta G^o = R*T*ln(K_i).",
+        "solution": "K_i = 12.0 nM -> Delta G^o = (8.31446×10⁻³)(298.15)*ln(1.20×10⁻⁸) = -45.21 kJ/mol.",
         "lesson_ids": [
           "medicinal-chemistry-15"
         ],
@@ -4923,7 +4923,7 @@
               }
             },
             "feedback": {
-              "hint": "Compute K_i = 110 / (1 + 4.5) = 20.0 nM, then R*T*ln(2.00e-8).",
+              "hint": "Compute K_i = 110 / (1 + 4.5) = 20.0 nM, then R*T*ln(2.00×10⁻⁸).",
               "solution": "K_i = 20.0 nM -> Delta G^o = -43.95 kJ/mol.",
               "lesson_ids": [
                 "medicinal-chemistry-15"
@@ -5146,8 +5146,8 @@
         "answer": 0
       },
       "feedback": {
-        "hint": "1 nM = 1e-9 M in the denominator.",
-        "solution": "Dividing by (K_I_nM * 1e-9 M) multiplies the numerical ratio by 10^9 to give M^-1 s^-1.",
+        "hint": "1 nM = 1×10⁻⁹ M in the denominator.",
+        "solution": "Dividing by (K_I_nM * 1×10⁻⁹ M) multiplies the numerical ratio by 10^9 to give M^-1 s^-1.",
         "lesson_ids": [
           "medicinal-chemistry-15"
         ],

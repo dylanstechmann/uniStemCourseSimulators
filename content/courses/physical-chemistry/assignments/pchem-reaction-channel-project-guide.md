@@ -34,7 +34,7 @@ Complete the seven tasks across Milestones M1–M5:
 2. Compute $\Delta_r G^\circ(T)$ for each candidate and verify $\Delta_r G^\circ \le -5.0\text{ kJ/mol}$.
 3. Compute $E_{\text{ZPE}}$ and $q_{\text{vib}}(T)$ from $\tilde{\nu}_e$ and $\tilde{\nu}_e x_e$, checking both spectroscopic bounds.
 4. Compute $k_{\text{TST}}(T)$ for each candidate against the $1.00\text{ s}^{-1}$ floor.
-5. Apply all five thresholds jointly to `P_C1..P_C4`, identifying every passing candidate (`P_C1` and `P_C4`), the single-channel Eyring failure of `P_C2` ($k_{\text{TST}} = 2.5833e-03\text{ s}^{-1} < 1.00\text{ s}^{-1}$), and the five-channel failure of `P_C3`.
+5. Apply all five thresholds jointly to `P_C1..P_C4`, identifying every passing candidate (`P_C1` and `P_C4`), the single-channel Eyring failure of `P_C2` ($k_{\text{TST}} = 2.5833 \times 10^{-3}\text{ s}^{-1} < 1.00\text{ s}^{-1}$), and the five-channel failure of `P_C3`.
 6. Identify at least two idealizations across the five coupled equations (e.g., truncated two-body virial $\phi$, temperature-independent $\Delta_r H^\circ/\Delta_r S^\circ$, single-mode harmonic $q_{\text{vib}}$, unit transmission $\kappa = 1$) and propose an orthogonal analytical check for each.
 7. Separate mathematical screening from chemical plant commissioning, regulatory approval (FDA/EMA), drug synthesis, and human dosing claims.
 

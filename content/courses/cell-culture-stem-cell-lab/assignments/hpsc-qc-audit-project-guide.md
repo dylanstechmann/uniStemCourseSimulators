@@ -51,7 +51,7 @@ Complete the seven project tasks across Milestones M1–M5:
 
 ## 4. Rehearsal Candidates (`R_QC_1` and `R_QC_2`)
 
-Before analyzing `P_C1..P_C4`, verify your calculation pipeline on [hpsc-qc-rehearsal.csv](/api/v1/courses/cell-culture-stem-cell-lab/resources/assignments/hpsc-qc-rehearsal.csv) using the same five thresholds. In this rehearsal pair, `R_QC_1` passes every check ($t_d = 22.00\text{ h}$, $\text{pH} = 7.367$, $\rho_{O_2} = 0.800$, $P_{\text{res}} = 1.681e-03$, $R_{\text{thaw}} = 0.8281$), whereas `R_QC_2` fails all five criteria (and scores $S_{\text{Tanabe}} = 0.6923 < 0.85$). Confirm your numbers in **Coupled hPSC lab-QC project rehearsal**.
+Before analyzing `P_C1..P_C4`, verify your calculation pipeline on [hpsc-qc-rehearsal.csv](/api/v1/courses/cell-culture-stem-cell-lab/resources/assignments/hpsc-qc-rehearsal.csv) using the same five thresholds. In this rehearsal pair, `R_QC_1` passes every check ($t_d = 22.00\text{ h}$, $\text{pH} = 7.367$, $\rho_{O_2} = 0.800$, $P_{\text{res}} = 1.681 \times 10^{-3}$, $R_{\text{thaw}} = 0.8281$), whereas `R_QC_2` fails all five criteria (and scores $S_{\text{Tanabe}} = 0.6923 < 0.85$). Confirm your numbers in **Coupled hPSC lab-QC project rehearsal**.
 
 ## 5. Worked Example: Separate Synthetic Candidate `X_QC`
 
@@ -59,7 +59,7 @@ Consider a distinct fictional candidate `X_QC` with $N_0 = 22{,}000$, $N_f = 176
 1. **Doubling time:** $t_d = 64.5 / \log_2(8) = 21.50\text{ h} \in [16.0, 28.0]$.
 2. **Buffer pH:** $\text{pH} = 6.10 + \log_{10}(25.5 / (30.0 \times 0.0469)) = 7.358 \in [7.20, 7.45]$.
 3. **Oxygen diffusion:** $R_{\max} = 202.5\text{ }\mu\text{m}$, so $\rho_{O_2} = 162.0 / 202.5 = 0.800 \le 1.00$.
-4. **Mycoplasma & STR:** $P_{\text{res}} = 1.463e-03 \le 5.00 \times 10^{-3}$ and $S_{\text{Tanabe}} = 50/52 = 0.9615$.
+4. **Mycoplasma & STR:** $P_{\text{res}} = 1.463 \times 10^{-3} \le 5.00 \times 10^{-3}$ and $S_{\text{Tanabe}} = 50/52 = 0.9615$.
 5. **Cryo recovery:** $R_{\text{thaw}} = \exp(-0.13/1.15 - 0.055 \times 1.15) = 0.8384 \ge 0.70$.
 
 ## 6. Limitations and Provenance

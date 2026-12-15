@@ -29,7 +29,7 @@ Consider a synthetic homonuclear diatomic ($\sigma = 2$, $B = 2.00\text{ cm}^{-1
 3. **Thermodynamic equilibrium constant:**
    $$K_p(500.0\text{ K}) = 4.50\,\exp\left(\frac{12{,}000}{8.31446 \times 500.0}\right) = 80.690, \qquad \Delta_r G^\circ = -R T \ln K_p = -18.25\text{ kJ/mol}.$$
 4. **Eyring rate constant:**
-   $$k_{\text{TST}}(500.0\text{ K}) = \frac{k_B(500.0)}{h}\exp\left(\frac{-25.0}{8.31446} - \frac{78{,}000}{8.31446 \times 500.0}\right) = 3.6603e+03\text{ s}^{-1}.$$
+   $$k_{\text{TST}}(500.0\text{ K}) = \frac{k_B(500.0)}{h}\exp\left(\frac{-25.0}{8.31446} - \frac{78{,}000}{8.31446 \times 500.0}\right) = 3.6603 \times 10^{3}\text{ s}^{-1}.$$
 
 ## 4. Model Assumptions and Scope Boundaries
 

@@ -785,7 +785,7 @@
           "id": "digital-electronics-5",
           "title": "CMOS Dynamic Switching, RC Propagation Delay & Power Dissipation",
           "reading": "modules/05-cmos-rc-delay-logical-effort-power.md",
-          "worked_example": "Driving C_L = 80.0 fF through R_eff = 1.50 kohm gives falling propagation delay t_pHL = 0.693 * 1500 * 8.0e-14 = 83.2 ps; at V_DD = 1.20 V, f = 250 MHz, and alpha = 0.20, dynamic power is 5.76 uW, while a 3-stage buffer driving H = 64 optimizes at f_hat = 4.0 and D_min = 15.0 tau_0.",
+          "worked_example": "Driving C_L = 80.0 fF through R_eff = 1.50 kohm gives falling propagation delay t_pHL = 0.693 * 1500 * 8.0×10⁻¹⁴ = 83.2 ps; at V_DD = 1.20 V, f = 250 MHz, and alpha = 0.20, dynamic power is 5.76 uW, while a 3-stage buffer driving H = 64 optimizes at f_hat = 4.0 and D_min = 15.0 tau_0.",
           "objectives": [
             "digital-electronics-5-objective-1",
             "digital-electronics-5-objective-2",
@@ -889,7 +889,7 @@
           "id": "digital-electronics-8",
           "title": "Bistable Storage, SR/D Latches, Edge-Triggered Flip-Flops & Metastability",
           "reading": "modules/08-latches-flip-flops-metastability.md",
-          "worked_example": "Sampling f_d = 5.0 MHz at f_c = 200 MHz with T_0 = 0.12 ns, tau = 0.18 ns, and t_r = 2.95 ns yields single-flop MTBF = exp(2.95/0.18)/(1.2e-10*2e8*5e6) = 109.3 s; removing 1.80 ns intermediate logic expands t_r to 4.75 ns and boosts MTBF by exp(10) = 22,026x to 2.41e6 s.",
+          "worked_example": "Sampling f_d = 5.0 MHz at f_c = 200 MHz with T_0 = 0.12 ns, tau = 0.18 ns, and t_r = 2.95 ns yields single-flop MTBF = exp(2.95/0.18)/(1.2×10⁻¹⁰*2×10⁸*5×10⁶) = 109.3 s; removing 1.80 ns intermediate logic expands t_r to 4.75 ns and boosts MTBF by exp(10) = 22,026x to 2.41×10⁶ s.",
           "objectives": [
             "digital-electronics-8-objective-1",
             "digital-electronics-8-objective-2",
@@ -1065,7 +1065,7 @@
           "id": "digital-electronics-13",
           "title": "Virtual Lab: Synthetic Timing Closure, Metastability & CDC Trace Reconciliation",
           "reading": "labs/digital-timing-cdc-lab.md",
-          "worked_example": "On trace DE01 (setup-sweep), T_clk=8.00 ns and t_skew=+0.10 ns yield setup slack 1.200 ns, hold slack 0.500 ns, and two-flop MTBF 2.197e4 yr (t_r=7.80 ns); DE04 flags a fast-path hold-slack mismatch (+0.320 predicted vs -0.3500 recorded), while DE05 preserves a blank unrecorded MTBF cell.",
+          "worked_example": "On trace DE01 (setup-sweep), T_clk=8.00 ns and t_skew=+0.10 ns yield setup slack 1.200 ns, hold slack 0.500 ns, and two-flop MTBF 2.197×10⁴ yr (t_r=7.80 ns); DE04 flags a fast-path hold-slack mismatch (+0.320 predicted vs -0.3500 recorded), while DE05 preserves a blank unrecorded MTBF cell.",
           "objectives": [
             "digital-electronics-13-objective-1",
             "digital-electronics-13-objective-2",
@@ -1100,7 +1100,7 @@
           "id": "digital-electronics-14",
           "title": "Clock-Domain Crossing (CDC): Multi-Flop Synchronizers, Gray Pointers & Async FIFOs",
           "reading": "modules/13-clock-domain-crossing-cdc-synchronizers.md",
-          "worked_example": "At f_B = 200 MHz (t_r = 4.80 ns, tau = 0.18 ns, T_0 = 0.10 ns, f_d = 20 MHz), a 2-flop synchronizer yields MTBF_2 = 9.53e5 s (~11.0 days), while a 3rd stage boosts MTBF_3 by exp(26.67) to 1.15e10 yr; an 80-word 100 MHz burst draining at 60 MHz requires at least 80 - 48 = 32 FIFO entries.",
+          "worked_example": "At f_B = 200 MHz (t_r = 4.80 ns, tau = 0.18 ns, T_0 = 0.10 ns, f_d = 20 MHz), a 2-flop synchronizer yields MTBF_2 = 9.53×10⁵ s (~11.0 days), while a 3rd stage boosts MTBF_3 by exp(26.67) to 1.15×10¹⁰ yr; an 80-word 100 MHz burst draining at 60 MHz requires at least 80 - 48 = 32 FIFO entries.",
           "objectives": [
             "digital-electronics-14-objective-1",
             "digital-electronics-14-objective-2",
@@ -1135,7 +1135,7 @@
           "id": "digital-electronics-project-guide",
           "title": "Coupled Digital Interface & Timing-CDC Audit Project Guide (Optional, Ungraded)",
           "reading": "assignments/digital-interface-audit-project-guide.md",
-          "worked_example": "For synthetic candidate X_DIG, NM_min = 0.550 V (>= 0.45 V), T_clk,min = 6.55 ns gives f_max = 152.67 MHz (>= 125 MHz), hold slack = 0.450 ns (>= 0.25 ns), P_tot = 5.402 mW (<= 10.0 mW), and two-flop CDC MTBF = 1.211e5 yr (>= 1000 yr), passing all five checks.",
+          "worked_example": "For synthetic candidate X_DIG, NM_min = 0.550 V (>= 0.45 V), T_clk,min = 6.55 ns gives f_max = 152.67 MHz (>= 125 MHz), hold slack = 0.450 ns (>= 0.25 ns), P_tot = 5.402 mW (<= 10.0 mW), and two-flop CDC MTBF = 1.211×10⁵ yr (>= 1000 yr), passing all five checks.",
           "objectives": [
             "digital-electronics-project-guide-objective-1",
             "digital-electronics-project-guide-objective-2",
@@ -1170,7 +1170,7 @@
           "id": "digital-electronics-15",
           "title": "Cumulative Quantitative Synthesis: Coupled CMOS, Timing, Power & CDC Limits",
           "reading": "modules/14-cumulative-quantitative-synthesis.md",
-          "worked_example": "Scaling a 50.0 pF (alpha = 0.30) controller from (1.80 V, 100 MHz, P_leak = 2.00 mW -> 6.860 mW) to (1.20 V, 80 MHz, P_leak = 1.20 mW -> 2.928 mW) cuts total power by 57.3%, while baseline t_r = 9.80 ns (tau = 0.20 ns) preserves MTBF = 6.048e8 yr before near-threshold tau growth.",
+          "worked_example": "Scaling a 50.0 pF (alpha = 0.30) controller from (1.80 V, 100 MHz, P_leak = 2.00 mW -> 6.860 mW) to (1.20 V, 80 MHz, P_leak = 1.20 mW -> 2.928 mW) cuts total power by 57.3%, while baseline t_r = 9.80 ns (tau = 0.20 ns) preserves MTBF = 6.048×10⁸ yr before near-threshold tau growth.",
           "objectives": [
             "digital-electronics-15-objective-1",
             "digital-electronics-15-objective-2",

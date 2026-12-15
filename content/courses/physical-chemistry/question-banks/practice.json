@@ -6,7 +6,7 @@
     {
       "id": "physical-chemistry-1:virial-z-factor",
       "type": "numeric",
-      "prompt": "A synthetic gas with van der Waals parameters a = 0.450 Pa*m^6/mol^2 and b = 5.20e-5 m^3/mol is held at T = 350.0 K and P = 2.00 MPa. Using B(T) = b - a/(RT) and Z = 1 + BP/(RT), calculate the compressibility factor Z. Enter the dimensionless numerical value only.",
+      "prompt": "A synthetic gas with van der Waals parameters a = 0.450 Pa*m^6/mol^2 and b = 5.20×10⁻⁵ m^3/mol is held at T = 350.0 K and P = 2.00 MPa. Using B(T) = b - a/(RT) and Z = 1 + BP/(RT), calculate the compressibility factor Z. Enter the dimensionless numerical value only.",
       "points": 1,
       "objective_ids": [
         "physical-chemistry-1-objective-1"
@@ -21,7 +21,7 @@
       },
       "feedback": {
         "hint": "Compute B(T) = b - a/(RT) in m^3/mol, then evaluate Z = 1 + B(T)*P/(R*T) with P in Pa.",
-        "solution": "B(350 K) = -1.0264e-04 m^3/mol, so Z = 1 + (-1.0264e-04)(2.00e6)/(8.31446*350) = 0.9295.",
+        "solution": "B(350 K) = -1.0264×10⁻⁴ m^3/mol, so Z = 1 + (-1.0264×10⁻⁴)(2.00×10⁶)/(8.31446*350) = 0.9295.",
         "lesson_ids": [
           "physical-chemistry-1"
         ],
@@ -40,7 +40,7 @@
         "variants": [
           {
             "id": "z-02",
-            "prompt": "An alternate synthetic gas with van der Waals parameters a = 0.380 Pa*m^6/mol^2 and b = 4.60e-5 m^3/mol is held at T = 310.0 K and P = 1.50 MPa. Using B(T) = b - a/(RT) and Z = 1 + BP/(RT), calculate Z. Enter the dimensionless value only.",
+            "prompt": "An alternate synthetic gas with van der Waals parameters a = 0.380 Pa*m^6/mol^2 and b = 4.60×10⁻⁵ m^3/mol is held at T = 310.0 K and P = 1.50 MPa. Using B(T) = b - a/(RT) and Z = 1 + BP/(RT), calculate Z. Enter the dimensionless value only.",
             "solution_spec": {
               "answer": 0.9409711261547917,
               "unit": "",
@@ -51,7 +51,7 @@
             },
             "feedback": {
               "hint": "Evaluate B(310 K) first, then multiply by P/(RT).",
-              "solution": "B(310 K) = -1.0143e-04 m^3/mol, giving Z = 0.9410.",
+              "solution": "B(310 K) = -1.0143×10⁻⁴ m^3/mol, giving Z = 0.9410.",
               "lesson_ids": [
                 "physical-chemistry-1"
               ],
@@ -64,7 +64,7 @@
     {
       "id": "physical-chemistry-1:fugacity-coeff",
       "type": "numeric",
-      "prompt": "At T = 340.0 K and P = 2.50 MPa, a synthetic gas obeys Z = 1 + B(T)P/(RT) with second virial coefficient B = -1.20e-4 m^3/mol. Compute the dimensionless fugacity coefficient phi = exp(BP/(RT)). Enter the numerical value only.",
+      "prompt": "At T = 340.0 K and P = 2.50 MPa, a synthetic gas obeys Z = 1 + B(T)P/(RT) with second virial coefficient B = -1.20×10⁻⁴ m^3/mol. Compute the dimensionless fugacity coefficient phi = exp(BP/(RT)). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "physical-chemistry-1-objective-2"
@@ -79,7 +79,7 @@
       },
       "feedback": {
         "hint": "Evaluate the dimensionless exponent x = B*P/(R*T) in SI units and take exp(x).",
-        "solution": "B*P/(RT) = (-1.20e-4 * 2.50e6)/(8.31446 * 340.0) = -0.10612, so phi = exp(-0.10612) = 0.8993.",
+        "solution": "B*P/(RT) = (-1.20×10⁻⁴ * 2.50×10⁶)/(8.31446 * 340.0) = -0.10612, so phi = exp(-0.10612) = 0.8993.",
         "lesson_ids": [
           "physical-chemistry-1"
         ],
@@ -98,7 +98,7 @@
         "variants": [
           {
             "id": "phi-02",
-            "prompt": "At T = 360.0 K and P = 3.00 MPa, a synthetic gas obeys Z = 1 + B(T)P/(RT) with B = -9.50e-5 m^3/mol. Compute the dimensionless fugacity coefficient phi = exp(BP/(RT)). Enter the numerical value only.",
+            "prompt": "At T = 360.0 K and P = 3.00 MPa, a synthetic gas obeys Z = 1 + B(T)P/(RT) with B = -9.50×10⁻⁵ m^3/mol. Compute the dimensionless fugacity coefficient phi = exp(BP/(RT)). Enter the numerical value only.",
             "solution_spec": {
               "answer": 0.9091768816972254,
               "unit": "",
@@ -108,7 +108,7 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Compute B*P/(RT) with P = 3.00e6 Pa and take exp().",
+              "hint": "Compute B*P/(RT) with P = 3.00×10⁶ Pa and take exp().",
               "solution": "B*P/(RT) = -0.09522, so phi = 0.9092.",
               "lesson_ids": [
                 "physical-chemistry-1"
@@ -122,7 +122,7 @@
     {
       "id": "physical-chemistry-1:eos-table",
       "type": "data_interpretation",
-      "prompt": "Analyze two synthetic EOS records: (A) a van der Waals fluid with a = 0.450 Pa*m^6/mol^2 and b = 5.20e-5 m^3/mol; (B) a real gas at T = 340.0 K, P = 25.0 bar with phi = 0.89931. Enter numeric values as bare numbers.",
+      "prompt": "Analyze two synthetic EOS records: (A) a van der Waals fluid with a = 0.450 Pa*m^6/mol^2 and b = 5.20×10⁻⁵ m^3/mol; (B) a real gas at T = 340.0 K, P = 25.0 bar with phi = 0.89931. Enter numeric values as bare numbers.",
       "points": 3,
       "objective_ids": [
         "physical-chemistry-1-objective-1"
@@ -306,7 +306,7 @@
     {
       "id": "physical-chemistry-2:vdw-isothermal-du",
       "type": "numeric",
-      "prompt": "One mole of a synthetic van der Waals gas (a = 0.400 Pa*m^6/mol^2) expands isothermally from V_1 = 2.50e-3 m^3 to V_2 = 1.00e-2 m^3. Using pi_T = a/V_m^2, calculate Delta U in J/mol. Enter the value and unit (J/mol).",
+      "prompt": "One mole of a synthetic van der Waals gas (a = 0.400 Pa*m^6/mol^2) expands isothermally from V_1 = 2.50×10⁻³ m^3 to V_2 = 1.00×10⁻² m^3. Using pi_T = a/V_m^2, calculate Delta U in J/mol. Enter the value and unit (J/mol).",
       "points": 1,
       "objective_ids": [
         "physical-chemistry-2-objective-1"
@@ -345,7 +345,7 @@
         "variants": [
           {
             "id": "du-02",
-            "prompt": "One mole of an alternate synthetic van der Waals gas (a = 0.500 Pa*m^6/mol^2) expands isothermally from V_1 = 2.00e-3 m^3 to V_2 = 8.00e-3 m^3. Calculate Delta U in J/mol. Enter the value and unit (J/mol).",
+            "prompt": "One mole of an alternate synthetic van der Waals gas (a = 0.500 Pa*m^6/mol^2) expands isothermally from V_1 = 2.00×10⁻³ m^3 to V_2 = 8.00×10⁻³ m^3. Calculate Delta U in J/mol. Enter the value and unit (J/mol).",
             "solution_spec": {
               "answer": 187.5,
               "unit": "J/mol",
@@ -442,7 +442,7 @@
     {
       "id": "physical-chemistry-2:thermo-identity-table",
       "type": "data_interpretation",
-      "prompt": "A synthetic liquid at T = 300.0 K has molar volume V_m = 1.80e-5 m^3/mol, isobaric expansion coefficient alpha = 3.20e-4 K^-1, and isothermal compressibility kappa_T = 6.50e-10 Pa^-1. Enter numeric answers as bare numbers.",
+      "prompt": "A synthetic liquid at T = 300.0 K has molar volume V_m = 1.80×10⁻⁵ m^3/mol, isobaric expansion coefficient alpha = 3.20×10⁻⁴ K^-1, and isothermal compressibility kappa_T = 6.50×10⁻¹⁰ Pa^-1. Enter numeric answers as bare numbers.",
       "points": 3,
       "objective_ids": [
         "physical-chemistry-2-objective-3"
@@ -956,7 +956,7 @@
         "physical-chemistry-4-objective-2"
       ],
       "solution_spec": {
-        "answer": -1.5612511283791264e-15,
+        "answer": 0.0,
         "unit": "kJ/mol",
         "tolerance": 0.08,
         "unit_required": true,
@@ -970,7 +970,7 @@
       },
       "feedback": {
         "hint": "Compute Delta_r G^o(T_2)/T_2 = Delta_r G^o(T_1)/T_1 + Delta_r H^o * (1/T_2 - 1/T_1), then multiply by T_2.",
-        "solution": "Delta_r G^o(450 K) = 450.0 * (8.00/300.0 + 24.0*(1/450.0 - 1/300.0)) = -0.000 kJ/mol.",
+        "solution": "Delta_r G^o(450 K) = 450.0 * (8.00/300.0 + 24.0*(1/450.0 - 1/300.0)) = 0.000 kJ/mol.",
         "lesson_ids": [
           "physical-chemistry-4"
         ],
@@ -1018,7 +1018,7 @@
     {
       "id": "physical-chemistry-4:joule-thomson-bar",
       "type": "numeric",
-      "prompt": "A synthetic gas at T = 320.0 K has V_m = 0.0250 m^3/mol, alpha = 4.20e-3 K^-1, and C_{P,m} = 38.0 J/(mol*K). Calculate the Joule-Thomson coefficient mu_JT in K/bar (1 bar = 1e5 Pa). Enter the numerical value only.",
+      "prompt": "A synthetic gas at T = 320.0 K has V_m = 0.0250 m^3/mol, alpha = 4.20×10⁻³ K^-1, and C_{P,m} = 38.0 J/(mol*K). Calculate the Joule-Thomson coefficient mu_JT in K/bar (1 bar = 1×10⁵ Pa). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "physical-chemistry-4-objective-3"
@@ -1032,8 +1032,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Compute mu_JT = V_m*(alpha*T - 1)/C_{P,m} in K/Pa, then multiply by 1e5 Pa/bar.",
-        "solution": "mu_JT = 0.0250*(4.20e-3*320 - 1)/38.0 * 1e5 = 22.632 K/bar.",
+        "hint": "Compute mu_JT = V_m*(alpha*T - 1)/C_{P,m} in K/Pa, then multiply by 1×10⁵ Pa/bar.",
+        "solution": "mu_JT = 0.0250*(4.20×10⁻³*320 - 1)/38.0 * 1×10⁵ = 22.632 K/bar.",
         "lesson_ids": [
           "physical-chemistry-4"
         ],
@@ -1052,7 +1052,7 @@
         "variants": [
           {
             "id": "jt-02",
-            "prompt": "An alternate synthetic gas at T = 300.0 K has V_m = 0.0200 m^3/mol, alpha = 4.50e-3 K^-1, and C_{P,m} = 35.0 J/(mol*K). Calculate mu_JT in K/bar. Enter the numerical value only.",
+            "prompt": "An alternate synthetic gas at T = 300.0 K has V_m = 0.0200 m^3/mol, alpha = 4.50×10⁻³ K^-1, and C_{P,m} = 35.0 J/(mol*K). Calculate mu_JT in K/bar. Enter the numerical value only.",
             "solution_spec": {
               "answer": 19.999999999999993,
               "unit": "",
@@ -1062,7 +1062,7 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Multiply V_m*(alpha*T - 1)/C_{P,m} by 1e5.",
+              "hint": "Multiply V_m*(alpha*T - 1)/C_{P,m} by 1×10⁵.",
               "solution": "mu_JT = 20.000 K/bar.",
               "lesson_ids": [
                 "physical-chemistry-4"
@@ -1076,7 +1076,7 @@
     {
       "id": "physical-chemistry-4:maxwell-table",
       "type": "data_interpretation",
-      "prompt": "A synthetic liquid at 300.0 K has V_m = 1.80e-5 m^3/mol and alpha = 4.00e-4 K^-1. Apply Maxwell relations to evaluate the isothermal property slopes below. Enter numeric responses as bare numbers.",
+      "prompt": "A synthetic liquid at 300.0 K has V_m = 1.80×10⁻⁵ m^3/mol and alpha = 4.00×10⁻⁴ K^-1. Apply Maxwell relations to evaluate the isothermal property slopes below. Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "physical-chemistry-4-objective-1"
@@ -1139,7 +1139,7 @@
       },
       "feedback": {
         "hint": "From dG = -S dT + V dP, (dS/dP)_T = -(dV/dT)_P = -alpha V, and (dH/dP)_T = V(1 - alpha T).",
-        "solution": "(dS_m/dP)_T = -7.2000e-03 J/(mol*K*MPa), (dH_m/dP)_T = 15.840 J/(mol*MPa), and dA gives (dS/dV)_T = (dP/dT)_V.",
+        "solution": "(dS_m/dP)_T = -7.2000×10⁻³ J/(mol*K*MPa), (dH_m/dP)_T = 15.840 J/(mol*MPa), and dA gives (dS/dV)_T = (dP/dT)_V.",
         "lesson_ids": [
           "physical-chemistry-4"
         ],
@@ -1376,7 +1376,7 @@
     {
       "id": "physical-chemistry-5:solution-phase-table",
       "type": "data_interpretation",
-      "prompt": "Analyze: (A) the synthetic Margules mixture at 300.0 K (A = 2.80 kJ/mol, x_1 = 0.400, P_1* = 60.0 kPa, P_2* = 40.0 kPa); (B) a pure solid-liquid transition at 280.0 K with Delta_fus H_m = 6.00 kJ/mol and Delta_fus V_m = -2.00e-6 m^3/mol. Enter numeric values as bare numbers.",
+      "prompt": "Analyze: (A) the synthetic Margules mixture at 300.0 K (A = 2.80 kJ/mol, x_1 = 0.400, P_1* = 60.0 kPa, P_2* = 40.0 kPa); (B) a pure solid-liquid transition at 280.0 K with Delta_fus H_m = 6.00 kJ/mol and Delta_fus V_m = -2.00×10⁻⁶ m^3/mol. Enter numeric values as bare numbers.",
       "points": 3,
       "objective_ids": [
         "physical-chemistry-5-objective-2"
@@ -1439,7 +1439,7 @@
         ]
       },
       "feedback": {
-        "hint": "Compute ln(gamma_2) = (A/(RT)) x_1^2, sum partial pressures, and convert Pa/K to MPa/K by 1e-6.",
+        "hint": "Compute ln(gamma_2) = (A/(RT)) x_1^2, sum partial pressures, and convert Pa/K to MPa/K by 1×10⁻⁶.",
         "solution": "gamma_2 = 1.1967, P_tot = 64.67 kPa, and dP/dT = -10.71 MPa/K.",
         "lesson_ids": [
           "physical-chemistry-5"
@@ -1677,7 +1677,7 @@
     {
       "id": "physical-chemistry-6:cell-thermo-table",
       "type": "data_interpretation",
-      "prompt": "A reversible synthetic two-electron galvanic cell (n = 2) has standard potential E^o = +0.920 V at 298.15 K and temperature coefficient (dE^o/dT)_P = -3.50e-4 V/K. Enter numeric responses as bare numbers.",
+      "prompt": "A reversible synthetic two-electron galvanic cell (n = 2) has standard potential E^o = +0.920 V at 298.15 K and temperature coefficient (dE^o/dT)_P = -3.50×10⁻⁴ V/K. Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "physical-chemistry-6-objective-3"
@@ -1879,7 +1879,7 @@
       },
       "feedback": {
         "hint": "Compute Delta E = (5^2 - 4^2)*h^2 / (8 * m_e * L^2), then lambda = h*c/Delta E and convert meters to nm.",
-        "solution": "Delta E = 4.4812e-19 J, so lambda = h*c/Delta E = 443.29 nm.",
+        "solution": "Delta E = 4.4812×10⁻¹⁹ J, so lambda = h*c/Delta E = 443.29 nm.",
         "lesson_ids": [
           "physical-chemistry-7"
         ],
@@ -1910,8 +1910,8 @@
               }
             },
             "feedback": {
-              "hint": "Use (4^2 - 3^2) = 7 and L = 0.950e-9 m.",
-              "solution": "Delta E = 4.6729e-19 J, giving lambda = 425.10 nm.",
+              "hint": "Use (4^2 - 3^2) = 7 and L = 0.950×10⁻⁹ m.",
+              "solution": "Delta E = 4.6729×10⁻¹⁹ J, giving lambda = 425.10 nm.",
               "lesson_ids": [
                 "physical-chemistry-7"
               ],
@@ -1924,7 +1924,7 @@
     {
       "id": "physical-chemistry-7:pib-ground-ev",
       "type": "numeric",
-      "prompt": "Calculate the zero-point ground-state energy E_1 (n = 1) of an electron confined to a 1D infinite box of width L = 0.600 nm, expressed in eV (1 eV = 1.60218e-19 J). Enter the numerical value in eV only.",
+      "prompt": "Calculate the zero-point ground-state energy E_1 (n = 1) of an electron confined to a 1D infinite box of width L = 0.600 nm, expressed in eV (1 eV = 1.60218×10⁻¹⁹ J). Enter the numerical value in eV only.",
       "points": 1,
       "objective_ids": [
         "physical-chemistry-7-objective-2"
@@ -1938,7 +1938,7 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Evaluate E_1 = h^2 / (8 * m_e * L^2) in joules and divide by 1.60218e-19 J/eV.",
+        "hint": "Evaluate E_1 = h^2 / (8 * m_e * L^2) in joules and divide by 1.60218×10⁻¹⁹ J/eV.",
         "solution": "E_1 = 1.0445 eV.",
         "lesson_ids": [
           "physical-chemistry-7"
@@ -1968,7 +1968,7 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Evaluate h^2/(8*m_e*(0.500e-9)^2) / e.",
+              "hint": "Evaluate h^2/(8*m_e*(0.500×10⁻⁹)^2) / e.",
               "solution": "E_1 = 1.5041 eV.",
               "lesson_ids": [
                 "physical-chemistry-7"
@@ -2135,9 +2135,9 @@
       "type": "single_choice",
       "prompt": "If an electron is localized within position uncertainty sigma_x = 0.100 nm, what is the minimum possible momentum uncertainty sigma_p = hbar / (2 sigma_x) in kg*m/s?",
       "options": [
-        "5.27e-25 kg*m/s",
-        "1.05e-24 kg*m/s",
-        "5.27e-34 kg*m/s",
+        "5.27×10⁻²⁵ kg*m/s",
+        "1.05×10⁻²⁴ kg*m/s",
+        "5.27×10⁻³⁴ kg*m/s",
         "0 kg*m/s because x and p_x commute"
       ],
       "points": 1,
@@ -2148,8 +2148,8 @@
         "answer": 0
       },
       "feedback": {
-        "hint": "Divide hbar = 1.05457e-34 J*s by 2 * 1.00e-10 m.",
-        "solution": "sigma_p,min = 1.05457e-34 / (2e-10) = 5.27e-25 kg*m/s.",
+        "hint": "Divide hbar = 1.05457×10⁻³⁴ J*s by 2 * 1.00×10⁻¹⁰ m.",
+        "solution": "sigma_p,min = 1.05457×10⁻³⁴ / (2×10⁻¹⁰) = 5.27×10⁻²⁵ kg*m/s.",
         "lesson_ids": [
           "physical-chemistry-7"
         ],
@@ -2166,7 +2166,7 @@
     {
       "id": "physical-chemistry-8:ho-force-constant",
       "type": "numeric",
-      "prompt": "A synthetic diatomic molecule has reduced mass mu = 7.50 u (1 u = 1.660539e-27 kg) and harmonic vibrational wavenumber nu_tilde = 1650 cm^-1. Calculate the bond force constant k in N/m. Enter the value and unit (N/m).",
+      "prompt": "A synthetic diatomic molecule has reduced mass mu = 7.50 u (1 u = 1.660539×10⁻²⁷ kg) and harmonic vibrational wavenumber nu_tilde = 1650 cm^-1. Calculate the bond force constant k in N/m. Enter the value and unit (N/m).",
       "points": 1,
       "objective_ids": [
         "physical-chemistry-8-objective-1"
@@ -2184,7 +2184,7 @@
       },
       "feedback": {
         "hint": "Convert nu_tilde to frequency nu = c * nu_tilde (in s^-1) and compute k = (2*pi*nu)^2 * mu.",
-        "solution": "mu = 1.2454e-26 kg and nu = 4.9466e+13 Hz, giving k = 1203.0 N/m.",
+        "solution": "mu = 1.2454×10⁻²⁶ kg and nu = 4.9466×10¹³ Hz, giving k = 1203.0 N/m.",
         "lesson_ids": [
           "physical-chemistry-8"
         ],
@@ -2216,7 +2216,7 @@
               }
             },
             "feedback": {
-              "hint": "Use nu = c * 140000 m^-1 and mu = 12.0 * 1.660539e-27 kg.",
+              "hint": "Use nu = c * 140000 m^-1 and mu = 12.0 * 1.660539×10⁻²⁷ kg.",
               "solution": "k = 1385.8 N/m.",
               "lesson_ids": [
                 "physical-chemistry-8"
@@ -2230,7 +2230,7 @@
     {
       "id": "physical-chemistry-8:barrier-tunneling",
       "type": "numeric",
-      "prompt": "An electron (m_e = 9.10938e-31 kg) with kinetic energy E = 1.50 eV encounters a rectangular barrier of height V_0 = 4.00 eV and width a = 0.450 nm. Using the thick-barrier formula T = 16*(E/V_0)*(1 - E/V_0)*exp(-2*kappa*a), calculate T. Enter the dimensionless numerical value only (use scientific notation).",
+      "prompt": "An electron (m_e = 9.10938×10⁻³¹ kg) with kinetic energy E = 1.50 eV encounters a rectangular barrier of height V_0 = 4.00 eV and width a = 0.450 nm. Using the thick-barrier formula T = 16*(E/V_0)*(1 - E/V_0)*exp(-2*kappa*a), calculate T. Enter the dimensionless numerical value only (use scientific notation).",
       "points": 1,
       "objective_ids": [
         "physical-chemistry-8-objective-2"
@@ -2245,7 +2245,7 @@
       },
       "feedback": {
         "hint": "Compute kappa = sqrt(2*m_e*(V_0 - E))/hbar with V_0 - E = 2.50 eV in joules, then evaluate 16*(E/V_0)*(1 - E/V_0)*exp(-2*kappa*a).",
-        "solution": "kappa = 8.1004e+09 m^-1 and 2*kappa*a = 7.2904, yielding T = 2.5577e-03.",
+        "solution": "kappa = 8.1004×10⁹ m^-1 and 2*kappa*a = 7.2904, yielding T = 2.5577×10⁻³.",
         "lesson_ids": [
           "physical-chemistry-8"
         ],
@@ -2274,8 +2274,8 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Evaluate kappa with V_0 - E = 3.20 eV and a = 0.350e-9 m.",
-              "solution": "T = 6.0326e-03.",
+              "hint": "Evaluate kappa with V_0 - E = 3.20 eV and a = 0.350×10⁻⁹ m.",
+              "solution": "T = 6.0326×10⁻³.",
               "lesson_ids": [
                 "physical-chemistry-8"
               ],
@@ -2288,7 +2288,7 @@
     {
       "id": "physical-chemistry-8:rotor-ho-table",
       "type": "data_interpretation",
-      "prompt": "Evaluate: (A) the zero-point vibrational energy of a mode at 1650 cm^-1; (B) a rigid rotor with reduced mass mu = 6.857 u and bond length r_e = 1.30e-10 m. Enter numeric responses as bare numbers.",
+      "prompt": "Evaluate: (A) the zero-point vibrational energy of a mode at 1650 cm^-1; (B) a rigid rotor with reduced mass mu = 6.857 u and bond length r_e = 1.30×10⁻¹⁰ m. Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "physical-chemistry-8-objective-3"
@@ -3170,7 +3170,7 @@
       },
       "feedback": {
         "hint": "Compute I = h / (8*pi^2*c*B) with B in m^-1 (200 m^-1), then r_e = sqrt(I/mu) and convert m to nm.",
-        "solution": "I = 1.3996e-46 kg*m^2, yielding r_e = 0.1026 nm.",
+        "solution": "I = 1.3996×10⁻⁴⁶ kg*m^2, yielding r_e = 0.1026 nm.",
         "lesson_ids": [
           "physical-chemistry-11"
         ],
@@ -3201,7 +3201,7 @@
               }
             },
             "feedback": {
-              "hint": "Use B = 160 m^-1 and mu = 10.00 * 1.660539e-27 kg.",
+              "hint": "Use B = 160 m^-1 and mu = 10.00 * 1.660539×10⁻²⁷ kg.",
               "solution": "r_e = 0.1026 nm.",
               "lesson_ids": [
                 "physical-chemistry-11"
@@ -3788,7 +3788,7 @@
       },
       "feedback": {
         "hint": "Evaluate (k_B * 420.0 / h) * exp(-40.0/R - 52000/(R * 420.0)).",
-        "solution": "k_TST(PC03) = 2.4306e+04 s^-1, matching the trace CSV.",
+        "solution": "k_TST(PC03) = 2.4306×10⁴ s^-1, matching the trace CSV.",
         "lesson_ids": [
           "physical-chemistry-13"
         ],
@@ -3820,7 +3820,7 @@
             },
             "feedback": {
               "hint": "Evaluate (k_B * 360.0 / h) * exp(-30.0/R - 45000/(R * 360.0)).",
-              "solution": "k_TST,pred(PC04) = 6.0106e+04 s^-1 (4.00x larger than measured_k_eyring_s1).",
+              "solution": "k_TST,pred(PC04) = 6.0106×10⁴ s^-1 (4.00x larger than measured_k_eyring_s1).",
               "lesson_ids": [
                 "physical-chemistry-13"
               ],
@@ -4034,7 +4034,7 @@
     {
       "id": "physical-chemistry-14:mean-free-path",
       "type": "numeric",
-      "prompt": "A synthetic gas with collision diameter d = 0.400 nm (sigma = pi*d^2) is at T = 350.0 K and P = 1.20e5 Pa. Calculate the mean free path lambda in nm. Enter the value and unit (nm).",
+      "prompt": "A synthetic gas with collision diameter d = 0.400 nm (sigma = pi*d^2) is at T = 350.0 K and P = 1.20×10⁵ Pa. Calculate the mean free path lambda in nm. Enter the value and unit (nm).",
       "points": 1,
       "objective_ids": [
         "physical-chemistry-14-objective-1"
@@ -4051,7 +4051,7 @@
       },
       "feedback": {
         "hint": "Use lambda = k_B*T / (sqrt(2)*pi*d^2*P) and convert meters to nm.",
-        "solution": "sigma = 5.0265e-19 m^2, giving lambda = 56.65 nm.",
+        "solution": "sigma = 5.0265×10⁻¹⁹ m^2, giving lambda = 56.65 nm.",
         "lesson_ids": [
           "physical-chemistry-14"
         ],
@@ -4070,7 +4070,7 @@
         "variants": [
           {
             "id": "mfp-02",
-            "prompt": "An alternate synthetic gas with collision diameter d = 0.350 nm is at T = 300.0 K and P = 8.00e4 Pa. Calculate the mean free path lambda in nm. Enter the value and unit (nm).",
+            "prompt": "An alternate synthetic gas with collision diameter d = 0.350 nm is at T = 300.0 K and P = 8.00×10⁴ Pa. Calculate the mean free path lambda in nm. Enter the value and unit (nm).",
             "solution_spec": {
               "answer": 95.12914450913208,
               "unit": "nm",
@@ -4082,7 +4082,7 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate k_B*300 / (sqrt(2)*pi*(3.50e-10)^2*8.00e4) in nm.",
+              "hint": "Evaluate k_B*300 / (sqrt(2)*pi*(3.50×10⁻¹⁰)^2*8.00×10⁴) in nm.",
               "solution": "lambda = 95.13 nm.",
               "lesson_ids": [
                 "physical-chemistry-14"
@@ -4158,7 +4158,7 @@
     {
       "id": "physical-chemistry-14:kinetics-table",
       "type": "data_interpretation",
-      "prompt": "Analyze: (A) a gas of molar mass M = 32.0 g/mol (0.0320 kg/mol) at 350.0 K; (B) a Lindemann unimolecular reaction with k_infty = 8.00e-4 s^-1 and activation rate constant k_1 = 2.40e-2 M^-1 s^-1 at bath concentration [M] = 0.0500 M. Enter numeric values as bare numbers.",
+      "prompt": "Analyze: (A) a gas of molar mass M = 32.0 g/mol (0.0320 kg/mol) at 350.0 K; (B) a Lindemann unimolecular reaction with k_infty = 8.00×10⁻⁴ s^-1 and activation rate constant k_1 = 2.40×10⁻² M^-1 s^-1 at bath concentration [M] = 0.0500 M. Enter numeric values as bare numbers.",
       "points": 3,
       "objective_ids": [
         "physical-chemistry-14-objective-3"
@@ -4221,7 +4221,7 @@
       },
       "feedback": {
         "hint": "Convert molar mass to kg/mol (0.0320) for v_rms, and use k_uni = k_infty*k_1*[M]/(k_infty + k_1*[M]).",
-        "solution": "v_rms = 522.32 m/s, k_uni = 4.8000e-04 s^-1, and Eyring slope = -Delta H^ddag / R.",
+        "solution": "v_rms = 522.32 m/s, k_uni = 4.8000×10⁻⁴ s^-1, and Eyring slope = -Delta H^ddag / R.",
         "lesson_ids": [
           "physical-chemistry-14"
         ],
@@ -4356,7 +4356,7 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Convert B to -2.40e-4 m^3/mol and P to 1.20e6 Pa, then evaluate exp(B*P/(R*T)).",
+        "hint": "Convert B to -2.40×10⁻⁴ m^3/mol and P to 1.20×10⁶ Pa, then evaluate exp(B*P/(R*T)).",
         "solution": "phi(R_CHEM_1) = 0.94390, so |phi - 1| = 0.05610 <= 0.120.",
         "lesson_ids": [
           "physical-chemistry-project-guide"
@@ -4386,7 +4386,7 @@
               "dimensions": null
             },
             "feedback": {
-              "hint": "Use B = -2.00e-4 m^3/mol and P = 4.50e6 Pa at T = 500.0 K.",
+              "hint": "Use B = -2.00×10⁻⁴ m^3/mol and P = 4.50×10⁶ Pa at T = 500.0 K.",
               "solution": "phi(R_CHEM_2) = 0.80534, so |phi - 1| = 0.19466 > 0.120.",
               "lesson_ids": [
                 "physical-chemistry-project-guide"
@@ -4449,7 +4449,7 @@
             },
             "feedback": {
               "hint": "Evaluate (k_B*500.0/h)*exp(-60.0/R - 140000/(R*500.0)).",
-              "solution": "k_TST(R_CHEM_2) = 1.8129e-05 s^-1 < 1.00 s^-1.",
+              "solution": "k_TST(R_CHEM_2) = 1.8129×10⁻⁵ s^-1 < 1.00 s^-1.",
               "lesson_ids": [
                 "physical-chemistry-project-guide"
               ],
@@ -4629,7 +4629,7 @@
         "answer": 0
       },
       "feedback": {
-        "hint": "Compute Theta_v / T = 6331 / 500 = 12.66 and exp(-12.66) ~ 3.2e-6.",
+        "hint": "Compute Theta_v / T = 6331 / 500 = 12.66 and exp(-12.66) ~ 3.2×10⁻⁶.",
         "solution": "When Theta_v / T >> 1, exp(-Theta_v / T) -> 0 and q_vib -> 1.0000.",
         "lesson_ids": [
           "physical-chemistry-project-guide"
@@ -4879,7 +4879,7 @@
         ]
       },
       "feedback": {
-        "hint": "Convert B to -1.50e-4 m^3/mol and P to 1.50e6 Pa; recall Delta_r G^o = -RT ln K_p / 1000.",
+        "hint": "Convert B to -1.50×10⁻⁴ m^3/mol and P to 1.50×10⁶ Pa; recall Delta_r G^o = -RT ln K_p / 1000.",
         "solution": "Delta_r G^o = -20.32 kJ/mol, q_vib = 1.0909, phi = 0.9520, and C_{V,vib,m} -> R.",
         "lesson_ids": [
           "physical-chemistry-15"

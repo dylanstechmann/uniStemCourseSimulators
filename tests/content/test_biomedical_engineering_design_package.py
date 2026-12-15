@@ -526,6 +526,17 @@ def test_biomedical_engineering_design_data_interpretation_items_recompute_and_g
     assert not grade(item, AttemptRequest(response={**response, first_fid: bad})).correct
 
 
+def test_bioheat_arrhenius_omega_val_rejects_zero_and_accepts_exact():
+    item = BANK[f"{CID}-9:bioheat-arrhenius-table"]
+    fields = expected_di_map()[f"{CID}-9:bioheat-arrhenius-table"]
+    valid_response = {
+        fid: str(val) if fid == "scope_rule" else f"{float(val):.12g}"
+        for fid, val in fields.items()
+    }
+    assert grade(item, AttemptRequest(response=valid_response)).correct
+    assert not grade(item, AttemptRequest(response={**valid_response, "omega_val": "0.0"})).correct
+
+
 def test_biomedical_engineering_design_choice_items_grade():
     for qid, item in sorted(BANK.items()):
         if item["type"] == "single_choice":

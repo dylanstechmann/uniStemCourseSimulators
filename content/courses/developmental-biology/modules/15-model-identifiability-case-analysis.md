@@ -19,7 +19,7 @@ Resolving each degeneracy requires **orthogonal perturbations** that probe disti
 
 ## 3. Worked Example: Synthetic Degenerate Models `Model-M1` vs. `Model-M2`
 
-Two synthetic morphogen models yield the **exact same** boundary coordinate $x_\theta = 138.63\ \mu\text{m}$ at source $C_0 = 80.0\text{ nM}$ and threshold $\theta = 10.0\text{ nM}$ (wait: $\ln(8) = 2.07944$, so $\lambda = 66.667\ \mu\text{m}$):
+Two synthetic morphogen models yield the **exact same** boundary coordinate $x_\theta = 138.63\ \mu\text{m}$ at source $C_0 = 80.0\text{ nM}$ and threshold $\theta = 10.0\text{ nM}$ ($\ln(8) = 2.07944$, so $\lambda = 138.63 / 2.07944 = 66.667\ \mu\text{m}$):
 - **`Model-M1` (Fast diffusion, fast clearance):** $D = 40.0\ \mu\text{m}^2/\text{s}$, $k = 0.00900\text{ s}^{-1} \implies \lambda = \sqrt{40.0/0.00900} = 66.667\ \mu\text{m}$.
 - **`Model-M2` (Slow diffusion, slow clearance):** $D = 10.0\ \mu\text{m}^2/\text{s}$, $k = 0.00225\text{ s}^{-1} \implies \lambda = \sqrt{10.0/0.00225} = 66.667\ \mu\text{m}$.
 

@@ -33,7 +33,7 @@ To obtain a minimal **POS** expression instead of SOP, minimize the off-set $\ov
 ## 4. Worked Example: 4-Variable K-Map with Don't-Cares
 
 Minimize $F(A, B, C, D) = \sum m(1, 3, 5, 7, 12, 13) + d(9, 11, 15)$:
-1. **Identify prime implicants:** Grouping $\{m_1, m_3, m_5, m_7\}$ with don't-cares $\{d_9, d_{11}, d_{15}\}$ plus $m_{13}$ forms an $8$-cell group across $A \in \{0,1\}, B \in \{0,1\}, C \in \{0,1\}$ where $D = 1$ everywhere! Wait—check every index in $\{1, 3, 5, 7, 9, 11, 13, 15\}$: all eight odd minterms have $D = 1$, and none of the odd minterms are in $F_{\text{OFF}}$! So $P_1 = D$ ($1$ literal) covers $\{m_1, m_3, m_5, m_7, m_{13}\}$ cleanly.
+1. **Identify prime implicants:** Grouping $\{m_1, m_3, m_5, m_7\}$ with don't-cares $\{d_9, d_{11}, d_{15}\}$ plus $m_{13}$ forms an $8$-cell group across $A \in \{0,1\}, B \in \{0,1\}, C \in \{0,1\}$ where $D = 1$ everywhere. Every odd index in $\{1, 3, 5, 7, 9, 11, 13, 15\}$ has $D = 1$ and none belongs to $F_{\text{OFF}}$, so the single-literal prime implicant $P_1 = D$ covers $\{m_1, m_3, m_5, m_7, m_{13}\}$.
 2. **Remaining on-set minterm:** Only $m_{12}$ ($1100_2$) remains uncovered. Its adjacent cells are $m_{13}$ ($1101_2$), $m_{14}$ ($0$), $m_8$ ($0$), and $m_4$ ($0$). Merging $\{m_{12}, m_{13}\}$ forms $P_2 = A B \overline{C}$ ($3$ literals).
 3. **Essentiality and minimal SOP:** $m_1$ is covered only by $P_1 = D$, and $m_{12}$ is covered only by $P_2 = A B \overline{C}$, so both PIs are essential:
    $$F_{\min} = D + A B \overline{C} \quad (4\text{ literals}).$$

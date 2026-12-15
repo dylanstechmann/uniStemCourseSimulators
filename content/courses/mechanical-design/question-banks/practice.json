@@ -662,7 +662,7 @@
     {
       "id": "mechanical-design-3:paris-cycles",
       "type": "numeric",
-      "prompt": "A synthetic steel specimen has Paris law parameters C = 2.0e-11 m/cycle/(MPa*sqrt(m))^3 and m = 3.0 with constant Y = 1.12. Under cyclic tensile stress range Delta_sigma = 160 MPa, calculate the number of cycles N_f required for an edge crack to grow from a_i = 1.50 mm to a_c = 12.0 mm. Enter the numerical value only.",
+      "prompt": "A synthetic steel specimen has Paris law parameters C = 2.0×10⁻¹¹ m/cycle/(MPa*sqrt(m))^3 and m = 3.0 with constant Y = 1.12. Under cyclic tensile stress range Delta_sigma = 160 MPa, calculate the number of cycles N_f required for an edge crack to grow from a_i = 1.50 mm to a_c = 12.0 mm. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "mechanical-design-3-objective-2"
@@ -677,7 +677,7 @@
       },
       "feedback": {
         "hint": "Integrate da/dN = C*(Y*Delta_sigma*sqrt(pi*a))^3 between a_i = 0.0015 m and a_c = 0.0120 m.",
-        "solution": "N_f = (0.0015^(-0.5) - 0.0120^(-0.5)) / (0.5 * 2.0e-11 * (1.12*160*sqrt(pi))^3) = 52089 cycles.",
+        "solution": "N_f = (0.0015^(-0.5) - 0.0120^(-0.5)) / (0.5 * 2.0×10⁻¹¹ * (1.12*160*sqrt(pi))^3) = 52089 cycles.",
         "lesson_ids": [
           "mechanical-design-3"
         ],
@@ -1252,7 +1252,7 @@
     {
       "id": "mechanical-design-5:miner-remaining-cycles",
       "type": "numeric",
-      "prompt": "A synthetic machine component has constant-amplitude fatigue life N_1 = 5.00e4 cycles at stress level 1 and N_2 = 2.00e5 cycles at stress level 2. After surviving n_1 = 2.00e4 cycles at level 1, how many cycles n_2 remain at stress level 2 according to Palmgren-Miner (D = 1)? Enter the numerical value only.",
+      "prompt": "A synthetic machine component has constant-amplitude fatigue life N_1 = 5.00×10⁴ cycles at stress level 1 and N_2 = 2.00×10⁵ cycles at stress level 2. After surviving n_1 = 2.00×10⁴ cycles at level 1, how many cycles n_2 remain at stress level 2 according to Palmgren-Miner (D = 1)? Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "mechanical-design-5-objective-3"
@@ -1267,7 +1267,7 @@
       },
       "feedback": {
         "hint": "Set n_1/N_1 + n_2/N_2 = 1 and solve for n_2.",
-        "solution": "n_1/N_1 = 0.40, leaving 0.60 of life at level 2: n_2 = 0.60 * 2.00e5 = 120000 cycles.",
+        "solution": "n_1/N_1 = 0.40, leaving 0.60 of life at level 2: n_2 = 0.60 * 2.00×10⁵ = 120000 cycles.",
         "lesson_ids": [
           "mechanical-design-5"
         ],
@@ -1284,7 +1284,7 @@
     {
       "id": "mechanical-design-5:goodman-miner-table",
       "type": "data_interpretation",
-      "prompt": "A synthetic steel rod (S_e = 260 MPa, S_ut = 780 MPa, S_y = 540 MPa) operates at local sigma_a = 140 MPa and sigma_m = 120 MPa. Separately, a duty block applies 4.0e4 cycles at life N_1 = 1.0e5 and 8.0e4 cycles at life N_2 = 4.0e5. Enter numeric responses as bare numbers.",
+      "prompt": "A synthetic steel rod (S_e = 260 MPa, S_ut = 780 MPa, S_y = 540 MPa) operates at local sigma_a = 140 MPa and sigma_m = 120 MPa. Separately, a duty block applies 4.0×10⁴ cycles at life N_1 = 1.0×10⁵ and 8.0×10⁴ cycles at life N_2 = 4.0×10⁵. Enter numeric responses as bare numbers.",
       "response_fields": [
         {
           "id": "n_gerber",
@@ -1564,7 +1564,7 @@
       },
       "feedback": {
         "hint": "Convert deflections to meters and compute sqrt(g * (m1*y1 + m2*y2) / (m1*y1^2 + m2*y2^2)).",
-        "solution": "omega_n = sqrt(9.81 * 6.66e-3 / 1.5138e-6) = 207.75 rad/s.",
+        "solution": "omega_n = sqrt(9.81 * 6.66×10⁻³ / 1.5138×10⁻⁶) = 207.75 rad/s.",
         "lesson_ids": [
           "mechanical-design-6"
         ],
@@ -2702,8 +2702,8 @@
         }
       },
       "feedback": {
-        "hint": "Compute L_D_rev = 60 * 1450 * 12000 and evaluate C_10 = P * (L_D_rev / 1e6)^(1/3).",
-        "solution": "L_D = 1.044e+09 rev; C_10 = 4.20 * (1044.0)^(1/3) = 42.61 kN.",
+        "hint": "Compute L_D_rev = 60 * 1450 * 12000 and evaluate C_10 = P * (L_D_rev / 1×10⁶)^(1/3).",
+        "solution": "L_D = 1.044×10⁹ rev; C_10 = 4.20 * (1044.0)^(1/3) = 42.61 kN.",
         "lesson_ids": [
           "mechanical-design-10"
         ],
@@ -2736,7 +2736,7 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate 5.00 * ((60 * 1200 * 10000)/1e6)^(1/3).",
+              "hint": "Evaluate 5.00 * ((60 * 1200 * 10000)/1×10⁶)^(1/3).",
               "solution": "C_10 = 44.81 kN.",
               "lesson_ids": [
                 "mechanical-design-10"
@@ -2769,7 +2769,7 @@
       },
       "feedback": {
         "hint": "Convert r, l, c to meters and evaluate T_f = 2 * pi^2 * mu * N_rps * r^3 * l / c.",
-        "solution": "T_f = 2*pi^2 * 0.025 * 30.0 * (0.025)^3 * 0.050 / 4.0e-5 = 0.2891 N*m.",
+        "solution": "T_f = 2*pi^2 * 0.025 * 30.0 * (0.025)^3 * 0.050 / 4.0×10⁻⁵ = 0.2891 N*m.",
         "lesson_ids": [
           "mechanical-design-10"
         ],
@@ -2865,7 +2865,7 @@
         ]
       },
       "feedback": {
-        "hint": "Evaluate P = 0.56*4.50 + 1.45*1.80, L5 = 0.62 * (1e6/(60*1200))*(38/P)^3, and S with P_proj = 1.80e6 Pa.",
+        "hint": "Evaluate P = 0.56*4.50 + 1.45*1.80, L5 = 0.62 * (1×10⁶/(60*1200))*(38/P)^3, and S with P_proj = 1.80×10⁶ Pa.",
         "solution": "P = 5.13 kN, L5 = 3499.9 h, S = 0.1628; lower viscosity reduces S and thins the hydrodynamic oil wedge.",
         "lesson_ids": [
           "mechanical-design-10"
@@ -3760,7 +3760,7 @@
         ]
       },
       "feedback": {
-        "hint": "Evaluate N_pred = 1e6 * (sigma_rev/S_e)^(1/b) for MD01 and MD04, and L_10 = (1e6/(60*rpm))*(C10/Peq)^3 for MD06.",
+        "hint": "Evaluate N_pred = 1×10⁶ * (sigma_rev/S_e)^(1/b) for MD01 and MD04, and L_10 = (1×10⁶/(60*rpm))*(C10/Peq)^3 for MD06.",
         "solution": "MD01 N_pred = 7499, MD04 N_pred = 13550 vs 1626 recorded, MD06 L10 = 7803.7 h.",
         "lesson_ids": [
           "mechanical-design-13"
@@ -3964,7 +3964,7 @@
         }
       },
       "feedback": {
-        "hint": "Evaluate new W_t = 2000*T / 108 mm, P_bearing = 1.25*W_t/1000, and L_10 = (1e6/(60*1250))*(50/P_b)^3 (or 1.20^3 * L_10_old).",
+        "hint": "Evaluate new W_t = 2000*T / 108 mm, P_bearing = 1.25*W_t/1000, and L_10 = (1×10⁶/(60*1250))*(50/P_b)^3 (or 1.20^3 * L_10_old).",
         "solution": "Larger d_p cuts W_t by 1.20x, boosting L_10 by 1.20^3 = 1.728x to 19288.4 h.",
         "lesson_ids": [
           "mechanical-design-14"
@@ -4377,7 +4377,7 @@
         ]
       },
       "feedback": {
-        "hint": "Evaluate L_10 = (1e6/(60*n))*(C10/P_b)^3, n_sep = F_i/((1-C)*P_flange), and dT = E_c/(m_d*460).",
+        "hint": "Evaluate L_10 = (1×10⁶/(60*n))*(C10/P_b)^3, n_sep = F_i/((1-C)*P_flange), and dT = E_c/(m_d*460).",
         "solution": "R_DRIVE_1: L10 = 19015.9 h, dT = 35.12 K; R_DRIVE_2: n_sep = 1.559, L10 = 471.6 h.",
         "lesson_ids": [
           "mechanical-design-project-guide"
@@ -4573,7 +4573,7 @@
         }
       },
       "feedback": {
-        "hint": "Compute P_eq = (0.30*5.0^3 + 0.70*3.0^3)^(1/3) and L_10 = (1e6/(60*1200))*(36.0/P_eq)^3.",
+        "hint": "Compute P_eq = (0.30*5.0^3 + 0.70*3.0^3)^(1/3) and L_10 = (1×10⁶/(60*1200))*(36.0/P_eq)^3.",
         "solution": "P_eq = 3.835 kN, yielding L_10 = 11489.4 h.",
         "lesson_ids": [
           "mechanical-design-15"
@@ -4591,7 +4591,7 @@
     {
       "id": "mechanical-design-15:synth-audit-table",
       "type": "data_interpretation",
-      "prompt": "Evaluate the chained metrics from Q1 (P = 20.0 kW, 1000 rpm, d_p = 80.0 mm; flange bolt F_i = 12.0 kN, C = 0.25, P_flange = W_t/1000) plus a Paris check (C = 2.0e-11, m = 3.0, Y = 1.12, Delta_sigma = 140 MPa, a_i = 1.00 mm to a_c = 10.0 mm). Enter numeric responses as bare numbers.",
+      "prompt": "Evaluate the chained metrics from Q1 (P = 20.0 kW, 1000 rpm, d_p = 80.0 mm; flange bolt F_i = 12.0 kN, C = 0.25, P_flange = W_t/1000) plus a Paris check (C = 2.0×10⁻¹¹, m = 3.0, Y = 1.12, Delta_sigma = 140 MPa, a_i = 1.00 mm to a_c = 10.0 mm). Enter numeric responses as bare numbers.",
       "response_fields": [
         {
           "id": "w_t",

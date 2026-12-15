@@ -96,7 +96,7 @@
     {
       "id": "drug-discovery-translation-1:screen-fdr-table",
       "type": "data_interpretation",
-      "prompt": "A synthetic perturbation panel tests m = 400 genes. Target X yields unpaired mu_treat = 30.0 (sd = 9.0) vs. mu_ctrl = 110.0 (sd = 12.0), and ranks second (i = 2) with raw p_(2) = 2.80e-4 while p_(3) = 9.00e-4. Enter numeric responses as bare numbers.",
+      "prompt": "A synthetic perturbation panel tests m = 400 genes. Target X yields unpaired mu_treat = 30.0 (sd = 9.0) vs. mu_ctrl = 110.0 (sd = 12.0), and ranks second (i = 2) with raw p_(2) = 2.80×10⁻⁴ while p_(3) = 9.00×10⁻⁴. Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "drug-discovery-translation-1-objective-2"
@@ -121,7 +121,7 @@
           "type": "single_choice",
           "prompt": "At BH target q = 0.10, which statement holds for ranks 2 and 3?",
           "options": [
-            "Rank 2 passes (0.056 <= 0.10) while rank 3 fails ((400/3)*9.0e-4 = 0.120 > 0.10)",
+            "Rank 2 passes (0.056 <= 0.10) while rank 3 fails ((400/3)*9.0×10⁻⁴ = 0.120 > 0.10)",
             "Both ranks 2 and 3 pass BH FDR control at q = 0.10",
             "Neither rank 2 nor rank 3 passes BH FDR control at q = 0.10"
           ],
@@ -159,7 +159,7 @@
       },
       "feedback": {
         "hint": "Use SSMD = (mu_t - mu_c) / sqrt(sd_t^2 + sd_c^2) and BH ratio (m/i)*p_(i).",
-        "solution": "SSMD = -80 / 15 = -5.3333; BH ratio at rank 2 is 200 * 2.80e-4 = 0.0560 <= 0.10, while rank 3 is 0.120 > 0.10.",
+        "solution": "SSMD = -80 / 15 = -5.3333; BH ratio at rank 2 is 200 * 2.80×10⁻⁴ = 0.0560 <= 0.10, while rank 3 is 0.120 > 0.10.",
         "lesson_ids": [
           "drug-discovery-translation-1"
         ],
@@ -507,7 +507,7 @@
       "type": "single_choice",
       "prompt": "On a screening plate where positive and negative controls achieve Z' = 0.78, the sample-library Z-factor drops sharply to Z = 0.15. What is the most plausible interpretation?",
       "options": [
-        "Substantial spread across library wells\u2014such as high true hit density, compound precipitation, or optical interference\u2014inflated sigma_s.",
+        "Substantial spread across library wells—such as high true hit density, compound precipitation, or optical interference—inflated sigma_s.",
         "The positive control wells lost all signal during the read.",
         "Z-factor uses median polish while Z'-factor uses arithmetic means.",
         "Plate row drift only affects control columns and never library wells."
@@ -862,7 +862,7 @@
     {
       "id": "drug-discovery-translation-4:spr-kd-nm",
       "type": "numeric",
-      "prompt": "An SPR 1:1 kinetic fit measures k_on = 2.50e5 M^-1 s^-1 and k_off = 3.00e-3 s^-1. Calculate the thermodynamic dissociation constant K_D in nM. Enter the value and unit.",
+      "prompt": "An SPR 1:1 kinetic fit measures k_on = 2.50×10⁵ M^-1 s^-1 and k_off = 3.00×10⁻³ s^-1. Calculate the thermodynamic dissociation constant K_D in nM. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "drug-discovery-translation-4-objective-1"
@@ -879,8 +879,8 @@
         }
       },
       "feedback": {
-        "hint": "Compute K_D = (k_off / k_on) * 1e9 nM.",
-        "solution": "K_D = (3.00e-3 / 2.50e5) * 1e9 = 12.00 nM.",
+        "hint": "Compute K_D = (k_off / k_on) * 1×10⁹ nM.",
+        "solution": "K_D = (3.00×10⁻³ / 2.50×10⁵) * 1×10⁹ = 12.00 nM.",
         "lesson_ids": [
           "drug-discovery-translation-4"
         ],
@@ -899,7 +899,7 @@
         "variants": [
           {
             "id": "kd-02",
-            "prompt": "An alternate SPR sensorgram measures k_on = 4.50e5 M^-1 s^-1 and k_off = 1.80e-3 s^-1. Calculate K_D in nM. Enter the value and unit.",
+            "prompt": "An alternate SPR sensorgram measures k_on = 4.50×10⁵ M^-1 s^-1 and k_off = 1.80×10⁻³ s^-1. Calculate K_D in nM. Enter the value and unit.",
             "solution_spec": {
               "answer": 4.0,
               "unit": "nM",
@@ -912,8 +912,8 @@
               }
             },
             "feedback": {
-              "hint": "Compute K_D = (1.80e-3 / 4.50e5) * 1e9 nM.",
-              "solution": "K_D = (1.80e-3 / 4.50e5) * 1e9 = 4.00 nM.",
+              "hint": "Compute K_D = (1.80×10⁻³ / 4.50×10⁵) * 1×10⁹ nM.",
+              "solution": "K_D = (1.80×10⁻³ / 4.50×10⁵) * 1×10⁹ = 4.00 nM.",
               "lesson_ids": [
                 "drug-discovery-translation-4"
               ],
@@ -926,7 +926,7 @@
     {
       "id": "drug-discovery-translation-4:spr-kobs-rate",
       "type": "numeric",
-      "prompt": "For the first ligand (k_on = 2.50e5 M^-1 s^-1, k_off = 3.00e-3 s^-1), calculate the observed pseudo-first-order association rate k_obs (in 1/s) at analyte concentration C = 40.0 nM. Enter the value and unit.",
+      "prompt": "For the first ligand (k_on = 2.50×10⁵ M^-1 s^-1, k_off = 3.00×10⁻³ s^-1), calculate the observed pseudo-first-order association rate k_obs (in 1/s) at analyte concentration C = 40.0 nM. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "drug-discovery-translation-4-objective-1"
@@ -943,7 +943,7 @@
       },
       "feedback": {
         "hint": "Use k_obs = k_on * C + k_off with C = 40.0e-9 M.",
-        "solution": "k_obs = (2.50e5)(40.0e-9) + 3.00e-3 = 0.0100 + 0.0030 = 0.0130 1/s.",
+        "solution": "k_obs = (2.50×10⁵)(40.0e-9) + 3.00×10⁻³ = 0.0100 + 0.0030 = 0.0130 1/s.",
         "lesson_ids": [
           "drug-discovery-translation-4"
         ],
@@ -960,7 +960,7 @@
     {
       "id": "drug-discovery-translation-4:spr-transport-table",
       "type": "data_interpretation",
-      "prompt": "Using k_on = 2.50e5 M^-1 s^-1 and k_off = 3.00e-3 s^-1 on a sensor surface with R_max = 60.0 RU and convective mass-transport coefficient k_m = 1.50e8 RU/(M*s), compute the kinetic metrics below. Enter numeric responses as bare numbers.",
+      "prompt": "Using k_on = 2.50×10⁵ M^-1 s^-1 and k_off = 3.00×10⁻³ s^-1 on a sensor surface with R_max = 60.0 RU and convective mass-transport coefficient k_m = 1.50×10⁸ RU/(M*s), compute the kinetic metrics below. Enter numeric responses as bare numbers.",
       "points": 4,
       "objective_ids": [
         "drug-discovery-translation-4-objective-2"
@@ -1161,7 +1161,7 @@
     {
       "id": "drug-discovery-translation-5:itc-gibbs-energy",
       "type": "numeric",
-      "prompt": "An ITC titration at T = 298.15 K (R = 8.31446 J/(mol*K)) measures K_D = 100 nM (1.00e-7 M). Calculate the standard binding free energy Delta_G_deg in kJ/mol (negative for favorable binding). Enter the value and unit.",
+      "prompt": "An ITC titration at T = 298.15 K (R = 8.31446 J/(mol*K)) measures K_D = 100 nM (1.00×10⁻⁷ M). Calculate the standard binding free energy Delta_G_deg in kJ/mol (negative for favorable binding). Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "drug-discovery-translation-5-objective-1"
@@ -1181,7 +1181,7 @@
       },
       "feedback": {
         "hint": "Use Delta_G_deg = R * T * ln(K_D / 1 M) in kJ/mol.",
-        "solution": "Delta_G_deg = 8.31446e-3 * 298.15 * ln(1.00e-7) = -39.956 kJ/mol.",
+        "solution": "Delta_G_deg = 8.31446×10⁻³ * 298.15 * ln(1.00×10⁻⁷) = -39.956 kJ/mol.",
         "lesson_ids": [
           "drug-discovery-translation-5"
         ],
@@ -1200,7 +1200,7 @@
         "variants": [
           {
             "id": "dg-02",
-            "prompt": "An optimized analog at T = 298.15 K achieves K_D = 50.0 nM (5.00e-8 M). Calculate Delta_G_deg in kJ/mol. Enter the value and unit.",
+            "prompt": "An optimized analog at T = 298.15 K achieves K_D = 50.0 nM (5.00×10⁻⁸ M). Calculate Delta_G_deg in kJ/mol. Enter the value and unit.",
             "solution_spec": {
               "answer": -41.67433547064864,
               "unit": "kJ/mol",
@@ -1215,8 +1215,8 @@
               }
             },
             "feedback": {
-              "hint": "Use Delta_G_deg = 2.47896 * ln(5.00e-8).",
-              "solution": "Delta_G_deg = 2.47896 * ln(5.00e-8) = -41.674 kJ/mol.",
+              "hint": "Use Delta_G_deg = 2.47896 * ln(5.00×10⁻⁸).",
+              "solution": "Delta_G_deg = 2.47896 * ln(5.00×10⁻⁸) = -41.674 kJ/mol.",
               "lesson_ids": [
                 "drug-discovery-translation-5"
               ],
@@ -2054,7 +2054,7 @@
     {
       "id": "drug-discovery-translation-8:caco2-papp-cms",
       "type": "numeric",
-      "prompt": "In a Transwell Caco-2 monolayer (area A = 1.20 cm^2, initial donor C_0 = 10.0 uM = 1.00e-8 mol/cm^3), steady-state apical-to-basolateral flux is dQ/dt = 0.0960 pmol/s (9.60e-14 mol/s). Calculate P_app in cm/s. Enter the value and unit.",
+      "prompt": "In a Transwell Caco-2 monolayer (area A = 1.20 cm^2, initial donor C_0 = 10.0 uM = 1.00×10⁻⁸ mol/cm^3), steady-state apical-to-basolateral flux is dQ/dt = 0.0960 pmol/s (9.60×10⁻¹⁴ mol/s). Calculate P_app in cm/s. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "drug-discovery-translation-8-objective-1"
@@ -2072,7 +2072,7 @@
       },
       "feedback": {
         "hint": "Evaluate P_app = (dQ/dt) / (A * C_0) in cm/s.",
-        "solution": "P_app = 9.60e-14 / (1.20 * 1.00e-8) = 8.000e-06 cm/s.",
+        "solution": "P_app = 9.60×10⁻¹⁴ / (1.20 * 1.00×10⁻⁸) = 8.000×10⁻⁶ cm/s.",
         "lesson_ids": [
           "drug-discovery-translation-8"
         ],
@@ -2091,7 +2091,7 @@
         "variants": [
           {
             "id": "papp-02",
-            "prompt": "In an alternate Caco-2 monolayer (area A = 1.20 cm^2, C_0 = 10.0 uM = 1.00e-8 mol/cm^3), steady-state flux is dQ/dt = 0.0600 pmol/s (6.00e-14 mol/s). Calculate P_app in cm/s. Enter the value and unit.",
+            "prompt": "In an alternate Caco-2 monolayer (area A = 1.20 cm^2, C_0 = 10.0 uM = 1.00×10⁻⁸ mol/cm^3), steady-state flux is dQ/dt = 0.0600 pmol/s (6.00×10⁻¹⁴ mol/s). Calculate P_app in cm/s. Enter the value and unit.",
             "solution_spec": {
               "answer": 5e-06,
               "unit": "cm/s",
@@ -2104,8 +2104,8 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate 6.00e-14 / (1.20 * 1.00e-8).",
-              "solution": "P_app = 6.00e-14 / 1.20e-8 = 5.000e-06 cm/s.",
+              "hint": "Evaluate 6.00×10⁻¹⁴ / (1.20 * 1.00×10⁻⁸).",
+              "solution": "P_app = 6.00×10⁻¹⁴ / 1.20×10⁻⁸ = 5.000×10⁻⁶ cm/s.",
               "lesson_ids": [
                 "drug-discovery-translation-8"
               ],
@@ -2150,7 +2150,7 @@
     {
       "id": "drug-discovery-translation-8:efflux-uwl-table",
       "type": "data_interpretation",
-      "prompt": "A compound yields P_app,A->B = 8.00e-6 cm/s and P_app,B->A = 24.0e-6 cm/s. Separately, a lipophilic analog has intrinsic membrane permeability P_m = 15.0e-6 cm/s and unstirred water layer ceiling P_UWL = 30.0e-6 cm/s. Enter numeric responses as bare numbers.",
+      "prompt": "A compound yields P_app,A->B = 8.00×10⁻⁶ cm/s and P_app,B->A = 24.0e-6 cm/s. Separately, a lipophilic analog has intrinsic membrane permeability P_m = 15.0e-6 cm/s and unstirred water layer ceiling P_UWL = 30.0e-6 cm/s. Enter numeric responses as bare numbers.",
       "points": 3,
       "objective_ids": [
         "drug-discovery-translation-8-objective-3"
@@ -2334,7 +2334,7 @@
     {
       "id": "drug-discovery-translation-9:hepatocyte-cl-int-u",
       "type": "numeric",
-      "prompt": "In an in-vitro hepatocyte stability assay (C_cell = 1.00e6 cells/mL, unbound incubation fraction f_u,inc = 0.60), a compound depletes with first-order rate k_dep = 0.0240 min^-1. Calculate unbound intrinsic clearance CL_int,u in uL/(min*10^6 cells). Enter the numerical value only.",
+      "prompt": "In an in-vitro hepatocyte stability assay (C_cell = 1.00×10⁶ cells/mL, unbound incubation fraction f_u,inc = 0.60), a compound depletes with first-order rate k_dep = 0.0240 min^-1. Calculate unbound intrinsic clearance CL_int,u in uL/(min*10^6 cells). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "drug-discovery-translation-9-objective-1"
@@ -2368,7 +2368,7 @@
         "variants": [
           {
             "id": "clint-02",
-            "prompt": "An analog incubated at C_cell = 1.00e6 cells/mL with f_u,inc = 0.50 depletes at k_dep = 0.0300 min^-1. Calculate CL_int,u in uL/(min*10^6 cells). Enter the numerical value only.",
+            "prompt": "An analog incubated at C_cell = 1.00×10⁶ cells/mL with f_u,inc = 0.50 depletes at k_dep = 0.0300 min^-1. Calculate CL_int,u in uL/(min*10^6 cells). Enter the numerical value only.",
             "solution_spec": {
               "answer": 60.0,
               "unit": "",
@@ -2720,7 +2720,7 @@
     {
       "id": "drug-discovery-translation-10:occupancy-kinetics-table",
       "type": "data_interpretation",
-      "prompt": "After rapid washout from theta_0 = 0.800 (C_u = 0 for t > 0), a ligand with k_off = 8.00e-4 s^-1 binds a target turning over at k_deg = 2.00e-4 s^-1. Separately, a high-density assay has [R]_T = 40.0 nM, K_D = 10.0 nM, and non-specific binding coefficient alpha_NSB = 1.50. Enter numeric responses as bare numbers.",
+      "prompt": "After rapid washout from theta_0 = 0.800 (C_u = 0 for t > 0), a ligand with k_off = 8.00×10⁻⁴ s^-1 binds a target turning over at k_deg = 2.00×10⁻⁴ s^-1. Separately, a high-density assay has [R]_T = 40.0 nM, K_D = 10.0 nM, and non-specific binding coefficient alpha_NSB = 1.50. Enter numeric responses as bare numbers.",
       "points": 4,
       "objective_ids": [
         "drug-discovery-translation-10-objective-2"
@@ -2888,7 +2888,7 @@
     {
       "id": "drug-discovery-translation-10:turnover-caps-residence",
       "type": "single_choice",
-      "prompt": "A covalent or ultra-slow-off inhibitor has k_off = 1.0e-6 s^-1 (tau ~ 11.6 days), yet target occupancy in proliferating cells drops with a 10-hour half-life (k_deg = 1.93e-5 s^-1). What limits occupancy durability?",
+      "prompt": "A covalent or ultra-slow-off inhibitor has k_off = 1.0×10⁻⁶ s^-1 (tau ~ 11.6 days), yet target occupancy in proliferating cells drops with a 10-hour half-life (k_deg = 1.93×10⁻⁵ s^-1). What limits occupancy durability?",
       "options": [
         "Cellular target protein turnover (synthesis and degradation at rate k_deg) dilutes occupied complexes with newly synthesized unliganded protein.",
         "Mass-transport limitation inside the cell nucleus.",
@@ -3689,7 +3689,7 @@
         ]
       },
       "feedback": {
-        "hint": "Use K_D = (k_off/k_on)*1e9, tau = 1/k_off, and CL_int,u = k_dep*1000/(C_cell*f_u_inc).",
+        "hint": "Use K_D = (k_off/k_on)*1×10⁹, tau = 1/k_off, and CL_int,u = k_dep*1000/(C_cell*f_u_inc).",
         "solution": "DD03 K_D = 120.00 nM; DD04 K_D,pred = 10.00 nM vs measured 42.00 nM; tau = 200.0 s; DD06 CL_int,u = 15.00.",
         "lesson_ids": [
           "drug-discovery-translation-13"
@@ -3875,7 +3875,7 @@
     {
       "id": "drug-discovery-translation-14:coupled-cl-int",
       "type": "numeric",
-      "prompt": "In the baseline lead candidate, hepatocyte depletion is k_dep = 0.0210 min^-1 at C_cell = 1.00e6 cells/mL with f_u,inc = 0.70. Calculate CL_int,u in uL/(min*10^6 cells). Enter the numerical value only.",
+      "prompt": "In the baseline lead candidate, hepatocyte depletion is k_dep = 0.0210 min^-1 at C_cell = 1.00×10⁶ cells/mL with f_u,inc = 0.70. Calculate CL_int,u in uL/(min*10^6 cells). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "drug-discovery-translation-14-objective-1"
@@ -4042,9 +4042,9 @@
     {
       "id": "drug-discovery-translation-14:efflux-coupled-drop",
       "type": "single_choice",
-      "prompt": "Adding a polar hydrogen-bond donor lowers passive P_app,A->B from 9.0e-6 to 3.0e-6 cm/s while P_app,B->A remains 12.0e-6 cm/s. Which gates fail simultaneously?",
+      "prompt": "Adding a polar hydrogen-bond donor lowers passive P_app,A->B from 9.0×10⁻⁶ to 3.0×10⁻⁶ cm/s while P_app,B->A remains 12.0e-6 cm/s. Which gates fail simultaneously?",
       "options": [
-        "Both permeability (3.0e-6 < 5.0e-6 cm/s) and efflux ratio (ER = 4.00 > 2.50) fail.",
+        "Both permeability (3.0×10⁻⁶ < 5.0×10⁻⁶ cm/s) and efflux ratio (ER = 4.00 > 2.50) fail.",
         "Only LLE fails while permeability and efflux improve.",
         "Neither permeability nor efflux changes because P_app,B->A stayed constant.",
         "Primary HTS Z'-factor drops below 0.50."
@@ -4058,7 +4058,7 @@
       },
       "feedback": {
         "hint": "Evaluate P_app,A->B and ER = P_app,B->A / P_app,A->B.",
-        "solution": "P_app,A->B = 3.0e-6 < 5.0e-6 cm/s and ER = 12.0 / 3.0 = 4.00 > 2.50, failing both transport bounds.",
+        "solution": "P_app,A->B = 3.0×10⁻⁶ < 5.0×10⁻⁶ cm/s and ER = 12.0 / 3.0 = 4.00 > 2.50, failing both transport bounds.",
         "lesson_ids": [
           "drug-discovery-translation-14"
         ],
@@ -4204,7 +4204,7 @@
     {
       "id": "drug-discovery-translation-project-guide:rehearsal-full-reconcile",
       "type": "data_interpretation",
-      "prompt": "Reconcile all remaining metrics for R_LEAD_1 and R_LEAD_2 in discovery-triage-rehearsal.csv against the six project screening thresholds (Z' >= 0.500, K_i <= 50.0 nM, LLE >= 4.50, P_app,A->B >= 5.00e-6 cm/s, ER <= 2.50, CL_int,u <= 40.0). Enter numeric responses as bare numbers.",
+      "prompt": "Reconcile all remaining metrics for R_LEAD_1 and R_LEAD_2 in discovery-triage-rehearsal.csv against the six project screening thresholds (Z' >= 0.500, K_i <= 50.0 nM, LLE >= 4.50, P_app,A->B >= 5.00×10⁻⁶ cm/s, ER <= 2.50, CL_int,u <= 40.0). Enter numeric responses as bare numbers.",
       "points": 5,
       "objective_ids": [
         "drug-discovery-translation-project-guide-objective-2"
@@ -4486,7 +4486,7 @@
     {
       "id": "drug-discovery-translation-15:synth-cl-int",
       "type": "numeric",
-      "prompt": "For the same integrated lead, hepatocyte depletion is k_dep = 0.0150 min^-1 at C_cell = 1.00e6 cells/mL with f_u,inc = 0.50. Calculate CL_int,u in uL/(min*10^6 cells). Enter the numerical value only.",
+      "prompt": "For the same integrated lead, hepatocyte depletion is k_dep = 0.0150 min^-1 at C_cell = 1.00×10⁶ cells/mL with f_u,inc = 0.50. Calculate CL_int,u in uL/(min*10^6 cells). Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "drug-discovery-translation-15-objective-1"
@@ -4518,7 +4518,7 @@
     {
       "id": "drug-discovery-translation-15:synth-audit-table",
       "type": "data_interpretation",
-      "prompt": "Chain the integrated audit for the K_i = 10.0 nM, CL_int,u = 30.0 lead (logD_74 = 2.30, P_app,A->B = 8.00e-6 cm/s, P_app,B->A = 16.0e-6 cm/s; perfusion scaling 2.00e9 cells -> CL_int,u,total = 60.0 mL/min, f_u,b = 0.20, Q_H = 18.0 mL/min; cellular assay C_total = 100 nM, f_u,assay = 0.20). Enter numeric responses as bare numbers.",
+      "prompt": "Chain the integrated audit for the K_i = 10.0 nM, CL_int,u = 30.0 lead (logD_74 = 2.30, P_app,A->B = 8.00×10⁻⁶ cm/s, P_app,B->A = 16.0e-6 cm/s; perfusion scaling 2.00×10⁹ cells -> CL_int,u,total = 60.0 mL/min, f_u,b = 0.20, Q_H = 18.0 mL/min; cellular assay C_total = 100 nM, f_u,assay = 0.20). Enter numeric responses as bare numbers.",
       "points": 4,
       "objective_ids": [
         "drug-discovery-translation-15-objective-1"
@@ -4691,7 +4691,7 @@
       "options": [
         "f_u,inc dominates variance (~96% of total relative squared error) because relative errors add in quadrature in multiplicative/quotient chains.",
         "k_dep dominates because it sits in the numerator.",
-        "Both contribute equally whenever cell concentration equals 1.00e6 cells/mL.",
+        "Both contribute equally whenever cell concentration equals 1.00×10⁶ cells/mL.",
         "Uncertainties cancel out in quotients."
       ],
       "points": 1,
@@ -4720,7 +4720,7 @@
     {
       "id": "drug-discovery-translation-16:discrim-m1-kobs",
       "type": "numeric",
-      "prompt": "Two competing binding models share K_D = 20.0 nM: Model M1 has k_on = 2.00e5 M^-1 s^-1 and k_off = 4.00e-3 s^-1, while Model M2 has k_on = 1.00e6 M^-1 s^-1 and k_off = 2.00e-2 s^-1. Calculate k_obs (in 1/s) for Model M1 at C = 50.0 nM. Enter the value and unit.",
+      "prompt": "Two competing binding models share K_D = 20.0 nM: Model M1 has k_on = 2.00×10⁵ M^-1 s^-1 and k_off = 4.00×10⁻³ s^-1, while Model M2 has k_on = 1.00×10⁶ M^-1 s^-1 and k_off = 2.00×10⁻² s^-1. Calculate k_obs (in 1/s) for Model M1 at C = 50.0 nM. Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "drug-discovery-translation-16-objective-1"
@@ -4737,7 +4737,7 @@
       },
       "feedback": {
         "hint": "Evaluate k_obs = k_on * C + k_off with C = 50.0e-9 M.",
-        "solution": "k_obs(M1) = (2.00e5)(50.0e-9) + 4.00e-3 = 0.0140 1/s.",
+        "solution": "k_obs(M1) = (2.00×10⁵)(50.0e-9) + 4.00×10⁻³ = 0.0140 1/s.",
         "lesson_ids": [
           "drug-discovery-translation-16"
         ],
@@ -4756,7 +4756,7 @@
         "variants": [
           {
             "id": "m1-02",
-            "prompt": "For Model M1 (k_on = 2.00e5 M^-1 s^-1, k_off = 4.00e-3 s^-1), calculate k_obs (in 1/s) at C = 100.0 nM. Enter the value and unit.",
+            "prompt": "For Model M1 (k_on = 2.00×10⁵ M^-1 s^-1, k_off = 4.00×10⁻³ s^-1), calculate k_obs (in 1/s) at C = 100.0 nM. Enter the value and unit.",
             "solution_spec": {
               "answer": 0.024,
               "unit": "1/s",
@@ -4768,8 +4768,8 @@
               }
             },
             "feedback": {
-              "hint": "Evaluate (2.00e5)(100.0e-9) + 4.00e-3.",
-              "solution": "k_obs(M1) = (2.00e5)(100.0e-9) + 4.00e-3 = 0.0240 1/s.",
+              "hint": "Evaluate (2.00×10⁵)(100.0e-9) + 4.00×10⁻³.",
+              "solution": "k_obs(M1) = (2.00×10⁵)(100.0e-9) + 4.00×10⁻³ = 0.0240 1/s.",
               "lesson_ids": [
                 "drug-discovery-translation-16"
               ],
@@ -4782,7 +4782,7 @@
     {
       "id": "drug-discovery-translation-16:discrim-delta-kobs",
       "type": "numeric",
-      "prompt": "At C = 50.0 nM, calculate the absolute separation |k_obs(M2) - k_obs(M1)| (in 1/s) between Model M2 (k_on = 1.00e6 M^-1 s^-1, k_off = 2.00e-2 s^-1) and Model M1 (k_on = 2.00e5 M^-1 s^-1, k_off = 4.00e-3 s^-1). Enter the value and unit.",
+      "prompt": "At C = 50.0 nM, calculate the absolute separation |k_obs(M2) - k_obs(M1)| (in 1/s) between Model M2 (k_on = 1.00×10⁶ M^-1 s^-1, k_off = 2.00×10⁻² s^-1) and Model M1 (k_on = 2.00×10⁵ M^-1 s^-1, k_off = 4.00×10⁻³ s^-1). Enter the value and unit.",
       "points": 1,
       "objective_ids": [
         "drug-discovery-translation-16-objective-2"
@@ -4816,7 +4816,7 @@
     {
       "id": "drug-discovery-translation-16:model-identifiability-table",
       "type": "data_interpretation",
-      "prompt": "Two compounds both measure k_dep = 0.0200 min^-1 at C_cell = 1.00e6 cells/mL. Equilibrium dialysis measures f_u,inc = 0.80 for Compound 1 and f_u,inc = 0.20 for Compound 2. Separately, compare well-stirred E_H (f_u,b = 0.50, Q_H = 15.0 mL/min) at CL_int,u,total = 200 mL/min vs. 1000 mL/min. Enter numeric responses as bare numbers.",
+      "prompt": "Two compounds both measure k_dep = 0.0200 min^-1 at C_cell = 1.00×10⁶ cells/mL. Equilibrium dialysis measures f_u,inc = 0.80 for Compound 1 and f_u,inc = 0.20 for Compound 2. Separately, compare well-stirred E_H (f_u,b = 0.50, Q_H = 15.0 mL/min) at CL_int,u,total = 200 mL/min vs. 1000 mL/min. Enter numeric responses as bare numbers.",
       "points": 4,
       "objective_ids": [
         "drug-discovery-translation-16-objective-1"

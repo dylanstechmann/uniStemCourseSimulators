@@ -26,7 +26,7 @@ $$e_{k+1} \approx \frac{f''(r)}{2\,f'(r)}\,e_k\,e_{k-1}.$$
 
 Assuming $|e_{k+1}| \sim A\,|e_k|^q$ gives $q^2 - q - 1 = 0$, whose positive root is the golden ratio:
 
-$$q = \varphi = \frac{1 + \sqrt{5}}{2} \approx 1.6180339887.$$
+$$q = \varphi = \frac{1 + \sqrt{5}}{2} \approx 1.61803399.$$
 
 Comparing efficiency per function evaluation via Ostrowski's efficiency index $q^{1/w}$ ($w$ evaluations per step): Newton uses $w = 2$ ($f$ and $f'$) giving $2^{1/2} \approx 1.414$, whereas secant uses $w = 1$ giving $1.618^1 \approx 1.618$, often outperforming Newton in total function calls when $f'$ costs as much as $f$.
 

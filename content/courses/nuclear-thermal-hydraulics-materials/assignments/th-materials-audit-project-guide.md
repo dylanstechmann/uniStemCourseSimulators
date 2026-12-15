@@ -61,7 +61,7 @@ Before evaluating `P_THM1`–`P_THM4`, verify your script or hand calculation on
 Consider a separate fictional candidate `X_THM` with $x_e = 0.135$, $\rho_f = 740\text{ kg/m}^3$, $\rho_g = 36\text{ kg/m}^3$, $S = 1.65$, $q''_{\text{peak}} = 1.28\text{ MW/m}^2$, $q''_{\text{CHF}} = 2.24\text{ MW/m}^2$, $\dot{Q}_{\text{dec}} = 11.0\text{ MW}$, $R_{\text{loop}} = 2500\text{ m}^{-4}$, $\rho_0 = 780\text{ kg/m}^3$, $\beta = 1.40 \times 10^{-3}\text{ K}^{-1}$, $c_p = 4500\text{ J/(kg}\cdot\text{K)}$, $\Delta z_{\text{th}} = 8.20\text{ m}$, $\Sigma_{R,1} = 0.160\text{ cm}^{-1}$, $t_1 = 24.0\text{ cm}$, $\Sigma_{R,2} = 0.105\text{ cm}^{-1}$, $t_2 = 62.0\text{ cm}$, $A = 0.0420\text{ m}\cdot\text{K/W}$, $B = 2.20 \times 10^{-4}\text{ m/W}$, $T_s = 675\text{ K}$, $q'_{\text{peak}} = 31{,}500\text{ W/m}$, $p = 0.050$, $\bar{\sigma}_D = 8.50 \times 10^{-22}\text{ cm}^2$, $\phi_{\text{fast}} = 2.45 \times 10^{14}\text{ cm}^{-2}\cdot\text{s}^{-1}$, $t_{\text{yr}} = 3.00\text{ yr}$, $\text{dpa}_0 = 10.0$, and $S_0 = 0.250\%/\text{dpa}$:
 
 1. **Hydraulics & DNB:** $\alpha_{\text{exit}} = 0.6604 \le 0.750$ and $\text{MDNBR} = 1.7500 \ge 1.40$.
-2. **Natural circulation & shielding:** $\Delta T_{\text{nc}} = 47.77\text{ K} \le 65.0\text{ K}$ and $T_n = 3.1993e-05 \le 1.00 \times 10^{-4}$.
+2. **Natural circulation & shielding:** $\Delta T_{\text{nc}} = 47.77\text{ K} \le 65.0\text{ K}$ and $T_n = 3.1993 \times 10^{-5} \le 1.00 \times 10^{-4}$.
 3. **Fuel centerline & swelling:** $T_{cl} = 1425.3\text{ K} \le 1950\text{ K}$ and $\Delta V/V_0 = 2.426\% \le 4.00\%$.
 
 ## 6. Limitations and Provenance

@@ -2880,14 +2880,14 @@
     {
       "id": "chemical-process-design-scale-up-11:filtration-cake-resistance",
       "type": "numeric",
-      "prompt": "Under a synthetic constant-pressure Ruth filtration model (slope K_p = mu*alpha*c / [2*A^2*Delta_P]), K_p = 4.0e5 s/m^6, viscosity mu = 0.002 Pa*s, concentration c = 25 kg/m^3, area A = 0.5 m^2, and Delta_P = 1.0e5 Pa. What is specific cake resistance alpha in m/kg? Enter the number only.",
+      "prompt": "Under a synthetic constant-pressure Ruth filtration model (slope K_p = mu*alpha*c / [2*A^2*Delta_P]), K_p = 4.0×10⁵ s/m^6, viscosity mu = 0.002 Pa*s, concentration c = 25 kg/m^3, area A = 0.5 m^2, and Delta_P = 1.0×10⁵ Pa. What is specific cake resistance alpha in m/kg? Enter the number only.",
       "points": 1,
       "objective_ids": [
         "chemical-process-design-scale-up-11-objective-2"
       ],
       "feedback": {
         "hint": "Recompute from the declared synthetic inputs and preserve the model and evidence boundary.",
-        "solution": "alpha = 2*(0.5^2)*(1.0e5)*(4.0e5)/(0.002*25) = 4.0e11 m/kg; compressibility across target Delta_P remains unverified.",
+        "solution": "alpha = 2*(0.5^2)*(1.0×10⁵)*(4.0×10⁵)/(0.002*25) = 4.0×10¹¹ m/kg; compressibility across target Delta_P remains unverified.",
         "lesson_ids": [
           "chemical-process-design-scale-up-10"
         ],
@@ -2914,7 +2914,7 @@
         "variants": [
           {
             "id": "alternate-1",
-            "prompt": "An alternate test has K_p = 3.0e5 s/m^6, mu = 0.0015 Pa*s, c = 20 kg/m^3, A = 0.4 m^2, and Delta_P = 1.5e5 Pa. What is alpha in m/kg? Enter the number only.",
+            "prompt": "An alternate test has K_p = 3.0×10⁵ s/m^6, mu = 0.0015 Pa*s, c = 20 kg/m^3, A = 0.4 m^2, and Delta_P = 1.5×10⁵ Pa. What is alpha in m/kg? Enter the number only.",
             "solution_spec": {
               "answer": 480000000000.00006,
               "unit": "",
@@ -2925,7 +2925,7 @@
             },
             "feedback": {
               "hint": "Recompute the alternate inputs independently; do not reuse the base answer or infer approval.",
-              "solution": "Alternate alpha = 2*(0.4^2)*(1.5e5)*(3.0e5)/(0.0015*20) = 4.8e11 m/kg.",
+              "solution": "Alternate alpha = 2*(0.4^2)*(1.5×10⁵)*(3.0×10⁵)/(0.0015*20) = 4.8×10¹¹ m/kg.",
               "lesson_ids": [
                 "chemical-process-design-scale-up-10"
               ],
@@ -2996,7 +2996,7 @@
     {
       "id": "chemical-process-design-scale-up-11:filtration-ruth-data",
       "type": "data_interpretation",
-      "prompt": "A synthetic constant-pressure filtration test records correlated cumulative points along one batch run at A = 0.50 m^2, Delta_P = 8.0e4 Pa, and mu = 0.0020 Pa*s: at V_1 = 0.02 m^3, (t/V)_1 = 6000 s/m^3; at V_2 = 0.06 m^3, (t/V)_2 = 14000 s/m^3. Using t/V = K_p*V + B (descriptive within-run pairs, not independent replicates), compute both fields below.",
+      "prompt": "A synthetic constant-pressure filtration test records correlated cumulative points along one batch run at A = 0.50 m^2, Delta_P = 8.0×10⁴ Pa, and mu = 0.0020 Pa*s: at V_1 = 0.02 m^3, (t/V)_1 = 6000 s/m^3; at V_2 = 0.06 m^3, (t/V)_2 = 14000 s/m^3. Using t/V = K_p*V + B (descriptive within-run pairs, not independent replicates), compute both fields below.",
       "points": 2.0,
       "objective_ids": [
         "chemical-process-design-scale-up-11-objective-2",
@@ -3022,7 +3022,7 @@
       ],
       "feedback": {
         "hint": "Compute the two-point slope K_p first, subtract K_p*V_1 from (t/V)_1 to obtain intercept B, then solve R_m = B*A*Delta_P/mu.",
-        "solution": "K_p = (14000 - 6000)/(0.06 - 0.02) = 200000 s/m^6; B = 6000 - 200000*0.02 = 2000 s/m^3, giving R_m = 2000*0.50*8.0e4/0.0020 = 4.0e10 m^-1.",
+        "solution": "K_p = (14000 - 6000)/(0.06 - 0.02) = 200000 s/m^6; B = 6000 - 200000*0.02 = 2000 s/m^3, giving R_m = 2000*0.50*8.0×10⁴/0.0020 = 4.0×10¹⁰ m^-1.",
         "lesson_ids": [
           "chemical-process-design-scale-up-10"
         ],
@@ -3476,7 +3476,7 @@
     {
       "id": "chemical-process-design-scale-up-13:bodenstein-number",
       "type": "numeric",
-      "prompt": "A synthetic continuous-flow microreactor of length L = 2.4 m operates at mean velocity u = 0.25 m/s with effective axial dispersion D_ax = 1.2e-3 m^2/s. What is the Bodenstein number Bo = u*L / D_ax? Enter the number only.",
+      "prompt": "A synthetic continuous-flow microreactor of length L = 2.4 m operates at mean velocity u = 0.25 m/s with effective axial dispersion D_ax = 1.2×10⁻³ m^2/s. What is the Bodenstein number Bo = u*L / D_ax? Enter the number only.",
       "points": 1,
       "objective_ids": [
         "chemical-process-design-scale-up-13-objective-2"
@@ -3510,7 +3510,7 @@
         "variants": [
           {
             "id": "alternate-1",
-            "prompt": "An alternate microreactor has L = 1.8 m, u = 0.30 m/s, and D_ax = 9.0e-4 m^2/s. What is Bo? Enter the number only.",
+            "prompt": "An alternate microreactor has L = 1.8 m, u = 0.30 m/s, and D_ax = 9.0×10⁻⁴ m^2/s. What is Bo? Enter the number only.",
             "solution_spec": {
               "answer": 600.0,
               "unit": "",
