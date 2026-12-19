@@ -1,4 +1,5 @@
 import { Fragment, useMemo, useRef, useState } from "react";
+import { benchProtocolsForCourse } from "../benchCatalog";
 import { studyToolsForCourse } from "../studyTools";
 import type {
   CourseSummary,
@@ -614,6 +615,7 @@ export function CourseCatalog({
       <div className="course-grid">
         {filtered.map((course) => {
           const toolCount = studyToolsForCourse(course.id).length;
+          const benchCount = benchProtocolsForCourse(course.id).length;
           return (
             <article className="card course-card" key={course.id}>
               <div className="card-top">
@@ -635,6 +637,11 @@ export function CourseCatalog({
                 {toolCount > 0 && (
                   <span className="tag">
                     {toolCount} study {toolCount === 1 ? "tool" : "tools"}
+                  </span>
+                )}
+                {benchCount > 0 && (
+                  <span className="tag">
+                    {benchCount} bench {benchCount === 1 ? "sim" : "sims"}
                   </span>
                 )}
                 {enrollments.some((item) => item.course_id === course.id) && (

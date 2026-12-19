@@ -7,6 +7,11 @@ import {
   type ReactNode,
 } from "react";
 import { api, errorMessage } from "../api";
+import {
+  benchCategories,
+  benchCategoryForProtocol,
+  type BenchCategory,
+} from "../benchCatalog";
 import HemocytometerField from "./HemocytometerField";
 import type {
   BenchAction,
@@ -57,6 +62,7 @@ function initialValue(param: BenchParam): BenchParamValue {
 
 export function BenchPractice({ protocolId }: { protocolId?: string }) {
   const [protocols, setProtocols] = useState<BenchProtocolSummary[]>([]);
+  const [category, setCategory] = useState<BenchCategory | "all">("all");
   const [error, setError] = useState("");
   useEffect(() => {
     api
@@ -66,6 +72,22 @@ export function BenchPractice({ protocolId }: { protocolId?: string }) {
   }, []);
   const selected =
     protocols.find((item) => item.id === protocolId) || protocols[0];
+  const visibleProtocols =
+    category === "all"
+      ? protocols
+      : protocols.filter(
+          (item) => benchCategoryForProtocol(item.id) === category,
+        );
+  const availableCategories = benchCategories.filter((cat) =>
+    protocols.some((item) => benchCategoryForProtocol(item.id) === cat.id),
+  );
+  const selectedInVisible =
+    !selected || visibleProtocols.some((item) => item.id === selected.id);
+  const activeCategoryLabel =
+    category === "all"
+      ? "All protocols"
+      : (benchCategories.find((item) => item.id === category)?.label ??
+        category);
   return (
     <>
       <span className="eyebrow">Rehearse · decide · debrief</span>
@@ -85,9 +107,42 @@ export function BenchPractice({ protocolId }: { protocolId?: string }) {
           {error}
         </p>
       )}
-      {protocols.length > 0 && (
-        <nav className="tabs" aria-label="Bench protocols">
-          {protocols.map((item) => (
+      {availableCategories.length > 1 && (
+        <div
+          className="tool-category-filters"
+          role="group"
+          aria-label="Filter bench protocols by domain"
+        >
+          <button
+            type="button"
+            aria-pressed={category === "all"}
+            onClick={() => setCategory("all")}
+          >
+            All protocols ({protocols.length})
+          </button>
+          {availableCategories.map((cat) => {
+            const count = protocols.filter(
+              (item) => benchCategoryForProtocol(item.id) === cat.id,
+            ).length;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                aria-pressed={category === cat.id}
+                onClick={() => setCategory(cat.id)}
+              >
+                {cat.label} ({count})
+              </button>
+            );
+          })}
+        </div>
+      )}
+      {visibleProtocols.length > 0 && (
+        <nav
+          className="tabs study-tool-navigation"
+          aria-label="Bench protocols"
+        >
+          {visibleProtocols.map((item) => (
             <a
               key={item.id}
               href={`#/bench/${encodeURIComponent(item.id)}`}
@@ -97,6 +152,12 @@ export function BenchPractice({ protocolId }: { protocolId?: string }) {
             </a>
           ))}
         </nav>
+      )}
+      {!selectedInVisible && selected && (
+        <p className="muted" role="status">
+          Showing {visibleProtocols.length} protocols in {activeCategoryLabel}.
+          Select a protocol above to switch from {selected.title}.
+        </p>
       )}
       {selected && <ProtocolRunner key={selected.id} id={selected.id} />}
     </>

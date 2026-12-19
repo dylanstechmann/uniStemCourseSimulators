@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "id": "electronic-bench-power-and-opamp-triage",
+  "version": "0.1.0",
+  "title": "Bench power bring-up & op-amp amplifier fault triage",
+  "layer": 2,
+  "summary": "Perform safe current-limited ±12 V bench bring-up on a synthetic 10× non-inverting op-amp stage, measure quiescent current, DC output offset, and 1 kHz oscilloscope response, distinguish a rail short, open feedback resistor, or missing decoupling oscillation, power down cleanly, and issue a pass or rework disposition.",
+  "scenario": "A freshly soldered open-hardware sensor amplifier board (nominal non-inverting gain 10 V/V, Rin = 10 kΩ, Rf = 90 kΩ, ±12 V rails, nominal quiescent current ~5 mA) arrives at the electronics test bench. Set a safe current limit before energizing rails, diagnose any hidden assembly fault without damaging the PCB, power down before concluding, and record the board disposition.",
+  "guided_steps": [
+    "Set the bench power-supply current limit to ≤ 25 mA before enabling ±12 V rails on an untested board.",
+    "Enable the ±12 V power rails and immediately check whether the supply stays in CV mode or clamps in CC mode.",
+    "Measure quiescent supply current (expected ~4–6 mA; CC clamp indicates a rail short; ~15–20 mA hints at HF oscillation).",
+    "If the rail did not clamp on a short, probe DC output offset with grounded input (expected near 0 V; rail saturation indicates an open feedback loop).",
+    "Enable the 1 kHz, 100 mVpk test sine and inspect the oscilloscope output (expected clean 1.00 Vpk sine; MHz ringing indicates missing decoupling).",
+    "Power OFF the rails before physical visual/continuity inspection and before ending the run.",
+    "Submit the classified finding and disposition: pass only a verified nominal board; tag any shorted, open-feedback, or oscillating board for PCB rework."
+  ],
+  "parameters": [
+    {
+      "name": "safe_bringup_limit_ma",
+      "value": 25.0,
+      "unit": "mA",
+      "label": "Safe initial PSU current limit",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Practice bring-up current ceiling for a single low-power op-amp stage (~5 mA nominal)."
+      }
+    },
+    {
+      "name": "nominal_gain_vv",
+      "value": 10.0,
+      "unit": "V/V",
+      "label": "Target closed-loop non-inverting gain",
+      "source": {
+        "kind": "cited",
+        "source_id": "analog-electronics-ref-libretexts-opamps",
+        "location": "Non-inverting amplifier gain 1 + Rf/Rin"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "set_psu_current_limit",
+      "label": "Set bench PSU current limit",
+      "params": [
+        {
+          "name": "limit_ma",
+          "label": "Current limit",
+          "type": "number",
+          "min": 5,
+          "max": 500,
+          "unit": "mA"
+        }
+      ]
+    },
+    {
+      "name": "enable_power_rails",
+      "label": "Enable ±12 V power rails",
+      "params": []
+    },
+    {
+      "name": "measure_quiescent_current",
+      "label": "Measure quiescent supply current",
+      "params": []
+    },
+    {
+      "name": "probe_dc_offset",
+      "label": "Probe DC output offset (DMM)",
+      "params": []
+    },
+    {
+      "name": "inject_test_sine",
+      "label": "Toggle 1 kHz, 100 mVpk test sine",
+      "params": [
+        {
+          "name": "enabled",
+          "label": "Test sine enabled",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "measure_scope_output",
+      "label": "Measure oscilloscope output waveform",
+      "params": []
+    },
+    {
+      "name": "inspect_decoupling_and_feedback",
+      "label": "Inspect decoupling caps & feedback path",
+      "params": []
+    },
+    {
+      "name": "disable_power_rails",
+      "label": "Power OFF ±12 V rails",
+      "params": []
+    },
+    {
+      "name": "submit_bench_verdict",
+      "label": "Submit fault triage & disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Board finding",
+          "type": "choice",
+          "options": [
+            {"value": "nominal-10x-stage", "label": "Nominal 10× amplifier stage"},
+            {"value": "rail-short", "label": "Power-rail solder short"},
+            {"value": "open-feedback", "label": "Open feedback resistor (DC rail saturation)"},
+            {"value": "missing-decoupling-oscillation", "label": "Missing supply decoupling causing HF oscillation"}
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "Board disposition",
+          "type": "choice",
+          "options": [
+            {"value": "pass-for-lab-use", "label": "Pass board for synthetic lab integration"},
+            {"value": "tag-for-pcb-rework", "label": "Tag board for PCB rework"}
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "current-limit-set-before-power",
+      "severity": "critical",
+      "description": "Configure the bench PSU current limit before enabling power rails.",
+      "rationale": "Powering an untested board at default 500 mA risks burning traces if a solder short exists.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-current-limit-value",
+      "severity": "critical",
+      "description": "Keep initial bring-up current limit ≤ 25 mA.",
+      "rationale": "A conservative limit above nominal 5 mA Iq protects components while exposing shorts immediately.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "quiescent-current-checked",
+      "severity": "major",
+      "description": "Measure quiescent supply current right after enabling rails.",
+      "rationale": "Abnormal Iq immediately distinguishes shorts and high-frequency oscillation from normal idle draw.",
+      "source": {
+        "kind": "cited",
+        "source_id": "circuits-1-ref-openstax-kirchhoff",
+        "location": "Current conservation and fault current screening in DC branches"
+      }
+    },
+    {
+      "id": "dc-operating-point-probed",
+      "severity": "major",
+      "description": "Probe DC output offset before AC testing.",
+      "rationale": "Rail saturation at DC exposes open feedback loops without needing an AC input.",
+      "source": {
+        "kind": "cited",
+        "source_id": "analog-electronics-ref-libretexts-opamps",
+        "location": "Negative feedback stabilization of DC operating point"
+      }
+    },
+    {
+      "id": "ac-response-probed",
+      "severity": "major",
+      "description": "Verify AC gain and stability on the oscilloscope.",
+      "rationale": "An oscilloscope reveals MHz oscillation that an average-reading DC multimeter can mask.",
+      "source": {
+        "kind": "cited",
+        "source_id": "analog-electronics-ref-mit-ocw-6-071j-spring-2006-notes",
+        "location": "Oscilloscope measurement of amplifier gain and stability"
+      }
+    },
+    {
+      "id": "rails-powered-down-at-end",
+      "severity": "critical",
+      "description": "Disable bench power rails cleanly before ending triage.",
+      "rationale": "Leaving rails energized on a test bench risks accidental shorting during rework or probe removal.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-classified",
+      "severity": "major",
+      "description": "Classify the board condition accurately from electrical measurements.",
+      "rationale": "Accurate triage directs rework to power bridges, feedback joints, or decoupling capacitors.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-board-disposition",
+      "severity": "critical",
+      "description": "Pass only a verified nominal board; tag any faulty or damaged board for rework.",
+      "rationale": "Integrating an oscillating or rail-saturated front-end corrupts downstream instrumentation.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "analog-electronics-ref-libretexts-opamps",
+      "use": "Conceptual reference for non-inverting op-amp closed-loop gain and negative feedback."
+    },
+    {
+      "source_id": "analog-electronics-ref-mit-ocw-6-071j-spring-2006-notes",
+      "use": "Conceptual reference for oscilloscope verification of amplifier gain and ringing."
+    },
+    {
+      "source_id": "circuits-1-ref-openstax-kirchhoff",
+      "use": "Conceptual reference for DC rail current checks."
+    }
+  ],
+  "limitations": [
+    "Synthetic low-voltage teaching model only; not electrical safety certification, IEC compliance, or live mains troubleshooting guidance.",
+    "Thermal drift, probe capacitance loading, op-amp input bias currents, and PCB ground-plane impedance are simplified.",
+    "Real electronics work requires proper ESD protection, bench supervision, and verified power-supply isolation."
+  ]
+}

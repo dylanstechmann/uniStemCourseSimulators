@@ -497,11 +497,11 @@ describe("materials and chemical engineering tools", () => {
       name: "Filter calculators by track",
     });
     expect(filterGroup).toBeInTheDocument();
-    const allBtn = screen.getByRole("button", { name: /All tools \(26\)/ });
+    const allBtn = screen.getByRole("button", { name: /All tools \(40\)/ });
     expect(allBtn).toHaveAttribute("aria-pressed", "true");
 
     const regenBtn = screen.getByRole("button", {
-      name: /Regenerative & Bioengineering \(4\)/,
+      name: /Regenerative & Bioengineering \(7\)/,
     });
     await user.click(regenBtn);
     expect(regenBtn).toHaveAttribute("aria-pressed", "true");
@@ -521,14 +521,16 @@ describe("materials and chemical engineering tools", () => {
     );
 
     const nuclearBtn = screen.getByRole("button", {
-      name: /Facilities, Energy & Nuclear \(9\)/,
+      name: /Facilities, Energy & Nuclear \(10\)/,
     });
     await user.click(nuclearBtn);
     expect(
       screen.getByRole("link", { name: "Six-factor neutron multiplication" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Showing 9 calculators in Facilities, Energy & Nuclear/),
+      screen.getByText(
+        /Showing 10 calculators in Facilities, Energy & Nuclear/,
+      ),
     ).toBeInTheDocument();
   });
 });

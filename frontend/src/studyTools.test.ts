@@ -330,7 +330,7 @@ describe("scientific study calculations", () => {
 
 describe("materials and chemical engineering study tools", () => {
   it("registers the study tools and their engineering course relationships", () => {
-    expect(studyTools).toHaveLength(26);
+    expect(studyTools).toHaveLength(40);
     expect(
       studyTools.find((tool) => tool.id === "water-storage-interval")
         ?.courseIds,
@@ -767,7 +767,7 @@ describe("storage vs generation dispatch and booking custody tool", () => {
 
 describe("Wave 4 cross-track study tools", () => {
   it("categorizes every tool across the 4 track groups and resolves course-linked tools", () => {
-    expect(studyTools).toHaveLength(26);
+    expect(studyTools).toHaveLength(40);
     const validCategories = new Set(studyToolCategories.map((item) => item.id));
     for (const tool of studyTools) {
       expect(validCategories.has(tool.category)).toBe(true);
@@ -926,5 +926,174 @@ describe("Wave 4 cross-track study tools", () => {
     expect(() =>
       calculate("adc-quantization-nyquist", { bits: "12.5" }),
     ).toThrow(/must be an integer/);
+  });
+});
+
+describe("Wave 5 full-catalog study tools", () => {
+  it("evaluates Hill receptor-ligand occupancy, pKd, and EC90/EC10 span", () => {
+    const res = calculate("dose-response-hill-binding");
+    expect(res[0].value).toBeCloseTo(200 / 3, 4);
+    expect(res[1].value).toBeCloseTo(200 / 3, 4);
+    expect(res[2].value).toBeCloseTo(-Math.log10(50e-9), 5);
+    expect(res[3].value).toBeCloseTo(81, 5);
+    expect(
+      calculate("dose-response-hill-binding", { hillN: "2" })[3].value,
+    ).toBeCloseTo(9, 5);
+    expect(
+      calculate("dose-response-hill-binding", { ligand: "0" })[0].value,
+    ).toBe(0);
+  });
+
+  it("computes population doublings, cumulative PDL, doubling time, and split ratio", () => {
+    const res = calculate("cell-population-doublings-passage");
+    expect(res[0].value).toBeCloseTo(3, 6);
+    expect(res[1].value).toBeCloseTo(13, 6);
+    expect(res[2].value).toBeCloseTo(Math.log(8) / 72, 6);
+    expect(res[3].value).toBeCloseTo(24, 6);
+    expect(res[4].value).toBeCloseTo(8, 6);
+    const declining = calculate("cell-population-doublings-passage", {
+      finalCells: "1",
+    });
+    expect(declining).toHaveLength(4);
+    expect(declining[0].value).toBeCloseTo(-1, 6);
+  });
+
+  it("computes Hardy-Weinberg allele frequencies, expected counts, and 1-df chi-square", () => {
+    const res = calculate("hardy-weinberg-chi-square");
+    expect(res[0].value).toBeCloseTo(0.65, 6);
+    expect(res[1].value).toBeCloseTo(0.35, 6);
+    expect(res[2].value).toBeCloseTo(42.25, 5);
+    expect(res[3].value).toBeCloseTo(45.5, 5);
+    expect(res[4].value).toBeCloseTo(12.25, 5);
+    expect(res[7].value).toBeCloseTo(1.46118, 4);
+    expect(() =>
+      calculate("hardy-weinberg-chi-square", { nAA: "0", nAa: "0", naa: "0" }),
+    ).toThrow(/greater than 0/);
+    expect(() =>
+      calculate("hardy-weinberg-chi-square", { nAA: "1.5" }),
+    ).toThrow(/must be an integer/);
+  });
+
+  it("computes Beer-Lambert transmittance, concentration, LOD, and LOQ", () => {
+    const res = calculate("beer-lambert-lod-calibration");
+    expect(res[0].value).toBeCloseTo(10 ** -0.45 * 100, 4);
+    expect(res[1].value).toBeCloseTo(30, 5);
+    expect(res[2].value).toBeCloseTo(0.44, 5);
+    expect(res[3].value).toBeCloseTo(1.33333, 4);
+  });
+
+  it("scales Arrhenius kinetics and Q10 across temperatures", () => {
+    const res = calculate("arrhenius-eyring-kinetics");
+    expect(res[0].value).toBeCloseTo(2.55095, 4);
+    expect(res[1].value).toBeCloseTo(0.00255095, 6);
+    expect(res[2].value).toBeCloseTo(Math.LN2 / res[1].value, 4);
+    expect(res[3].value).toBeCloseTo(2.193, 2);
+    expect(res[4].value).toBeCloseTo(60 / 4.184, 4);
+  });
+
+  it("computes series RLC resonant frequency, reactance balance, Q, and bandwidth", () => {
+    const res = calculate("rlc-impedance-resonance");
+    expect(res[0].value).toBeCloseTo(1591.5494, 2);
+    expect(res[3].value).toBeCloseTo(100, 2);
+    expect(Math.abs(res[4].value)).toBeLessThan(0.01);
+    expect(res[5].value).toBeCloseTo(1, 6);
+    expect(res[6].value).toBeCloseTo(1591.5494, 2);
+  });
+
+  it("compares inverting vs non-inverting op-amp signal gain while keeping noise-gain bandwidth", () => {
+    const nonInv = calculate("opamp-gain-gbw-margin");
+    expect(nonInv[0].value).toBeCloseTo(10, 6);
+    expect(nonInv[1].value).toBeCloseTo(10, 6);
+    expect(nonInv[2].value).toBeCloseTo(1000, 5);
+    expect(nonInv[3].value).toBeCloseTo(397.887, 2);
+
+    const inv = calculate("opamp-gain-gbw-margin", { topology: "inverting" });
+    expect(inv[0].value).toBeCloseTo(-9, 6);
+    expect(inv[1].value).toBeCloseTo(10, 6);
+    expect(inv[2].value).toBeCloseTo(1000, 5);
+    expect(() =>
+      calculate("opamp-gain-gbw-margin", { topology: "open-loop" }),
+    ).toThrow(/feedback topology/);
+  });
+
+  it("evaluates synchronous digital setup/hold slacks, fmax, and CMOS dynamic power", () => {
+    const res = calculate("digital-logic-timing-power");
+    expect(res[0].value).toBeCloseTo(8, 6);
+    expect(res[1].value).toBeCloseTo(2, 6);
+    expect(res[2].value).toBeCloseTo(0.7, 6);
+    expect(res[3].value).toBeCloseTo(125, 5);
+    expect(res[4].value).toBeCloseTo(3.24, 5);
+  });
+
+  it("computes damped spring-mass oscillator frequency, damping ratio, energy, and ωd", () => {
+    const res = calculate("projectile-harmonic-dynamics");
+    expect(res[0].value).toBeCloseTo(10, 6);
+    expect(res[1].value).toBeCloseTo((2 * Math.PI) / 10, 5);
+    expect(res[2].value).toBeCloseTo(40, 6);
+    expect(res[3].value).toBeCloseTo(0.1, 6);
+    expect(res[4].value).toBeCloseTo(1, 6);
+    expect(res[5].value).toBeCloseTo(10, 6);
+    expect(res[6].value).toBeCloseTo(10 * Math.sqrt(0.99), 5);
+  });
+
+  it("computes 2x2 matrix real/complex eigenvalues, singular values, and condition number", () => {
+    const real = calculate("matrix-2x2-eigen-condition");
+    expect(real[0].value).toBe(7);
+    expect(real[1].value).toBe(10);
+    expect(real[3].value).toBeCloseTo(5, 6);
+    expect(real[4].value).toBeCloseTo(2, 6);
+    expect(real[7].value).toBeCloseTo(2.618034, 4);
+
+    const rot = calculate("matrix-2x2-eigen-condition", {
+      a: "0",
+      b: "-1",
+      c: "1",
+      d: "0",
+    });
+    expect(rot[3].label).toContain("real part");
+    expect(rot[3].value).toBe(0);
+    expect(rot[4].value).toBeCloseTo(1, 6);
+    expect(rot[7].value).toBeCloseTo(1, 6);
+  });
+
+  it("compares Forward Euler vs RK4 stability and error on Dahlquist decay", () => {
+    const res = calculate("numerical-ode-stability-error");
+    expect(res[0].value).toBeCloseTo(0.5, 6);
+    expect(res[1].value).toBeCloseTo(0.5, 6);
+    expect(res[2].value).toBeCloseTo(Math.exp(-2), 6);
+    expect(res[3].value).toBeCloseTo(0.0625, 6);
+    expect(res[6].value).toBeLessThan(res[4].value);
+    expect(() =>
+      calculate("numerical-ode-stability-error", { stepsN: "4.5" }),
+    ).toThrow(/must be an integer/);
+  });
+
+  it("computes standard error, 95% CI half-width, Cohen's d, and 80%-power sample size", () => {
+    const res = calculate("sample-size-confidence-interval");
+    expect(res[0].value).toBeCloseTo(2, 6);
+    expect(res[1].value).toBeCloseTo(3.91993, 4);
+    expect(res[2].value).toBeCloseTo(0.5, 6);
+    expect(res[3].value).toBe(63);
+    expect(() =>
+      calculate("sample-size-confidence-interval", { nCurrent: "25.5" }),
+    ).toThrow(/must be an integer/);
+  });
+
+  it("compares exponential vs logistic growth and computes inflection time", () => {
+    const res = calculate("exponential-logistic-growth");
+    expect(res[0].value).toBeCloseTo(10 * Math.exp(4), 4);
+    expect(res[1].value).toBeCloseTo(1000 / (1 + 99 * Math.exp(-4)), 4);
+    expect(res[2].value).toBeCloseTo(Math.LN2 / 0.2, 5);
+    expect(res[4].value).toBeCloseTo(Math.log(99) / 0.2, 4);
+  });
+
+  it("computes solid circular shaft torsion, twist angle, von Mises stress, and yield margin", () => {
+    const res = calculate("bolt-preload-shaft-torsion");
+    expect(res[0].value).toBeCloseTo(((Math.PI * 0.025 ** 4) / 32) * 1e8, 5);
+    expect(res[1].value).toBeCloseTo(20.3718, 3);
+    expect(res[2].value).toBeCloseTo(65.1899, 3);
+    expect(res[3].value).toBeCloseTo(1.89119, 3);
+    expect(res[4].value).toBeCloseTo(114.731, 2);
+    expect(res[5].value).toBeCloseTo(250 / res[4].value, 4);
   });
 });

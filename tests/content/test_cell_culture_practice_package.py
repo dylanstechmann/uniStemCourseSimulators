@@ -927,7 +927,7 @@ def test_records_reading_case_sources_and_no_simulator_boundary():
     assert "#/bench/" not in json.dumps(module)
     stated(RECORDS_READING, "no bench protocol and no simulator model")
     protocol_files = list((ROOT / "content/bench/protocols").glob("*.json"))
-    assert len(protocol_files) == 14
+    assert len(protocol_files) == 17
     assert all("records" not in path.name and "traceability" not in path.name for path in protocol_files)
     case = next(case for case in CASES if case["id"] == "cell-culture-practice-8:case")
     stated(case["rubric"][0]["criterion"], "log₂(2.40/0.60) = 2", "12.0")

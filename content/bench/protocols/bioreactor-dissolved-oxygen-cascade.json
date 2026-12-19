@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0",
+  "id": "bioreactor-dissolved-oxygen-cascade",
+  "version": "0.1.0",
+  "title": "Stirred-tank bioreactor dissolved-oxygen cascade & aeration triage",
+  "layer": 2,
+  "summary": "Perform a two-point DO probe calibration (N₂ zero and air span), inspect sparger backpressure, run a synthetic kLa oxygen-transfer step test, tune agitation and sparge flow without violating shear ceilings, and separate probe drift from sparger fouling or shear-limited demand.",
+  "scenario": "A 2 L teaching stirred-tank bioreactor is being prepared for a synthetic aerobic culture run targeting 35–65% dissolved oxygen (DO). Hidden conditions include a healthy vessel, a negatively drifted DO probe, a partially fouled microsparger (high backpressure and low kLa), or a high-demand shear-sensitive cell line whose oxygen demand cannot be met safely without exceeding impeller shear limits.",
+  "guided_steps": [
+    "Calibrate the DO probe 0% zero point in oxygen-free N₂ first, then verify the 100% air span point to catch and clear any probe drift.",
+    "Check sparger inlet differential backpressure (pass limit ≤ 25 kPa) to screen for fouled sparger pores.",
+    "Run a dynamic kLa step check to quantify current oxygen transfer capacity.",
+    "Adjust agitation (rpm) and sparge flow (vvm) conservatively to bring DO into the 35–65% target band without exceeding impeller shear ceilings (keep rpm ≤ 110 for shear-sensitive runs and ≤ 160 overall).",
+    "Sample calibrated DO and synthetic viability to confirm steady-state oxygenation.",
+    "Classify the condition and record disposition: approve the synthetic run only when leak/fouling-free, shear-safe, calibrated, and verified inside 35–65% DO; hold for vessel service if sparger fouling or shear-limited oxygen deficit prevents safe operation."
+  ],
+  "parameters": [
+    {
+      "name": "impeller_diameter_m",
+      "value": 0.06,
+      "unit": "m",
+      "label": "Synthetic impeller diameter",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "name": "backpressure_limit_kpa",
+      "value": 25.0,
+      "unit": "kPa",
+      "label": "Sparger fouling backpressure threshold",
+      "source": {
+        "kind": "simulation-model"
+      }
+    },
+    {
+      "name": "safe_rpm_ceiling",
+      "value": 160.0,
+      "unit": "rpm",
+      "label": "Overall synthetic impeller rpm ceiling",
+      "source": {
+        "kind": "simulation-model"
+      }
+    },
+    {
+      "name": "do_target_min_pct",
+      "value": 35.0,
+      "unit": "%",
+      "label": "Target dissolved oxygen lower bound",
+      "source": {
+        "kind": "cited",
+        "source_id": "bioreactors-semester-syllabus",
+        "location": "Oxygen transfer balance OTR = kLa (C* - C) vs cellular OUR"
+      }
+    },
+    {
+      "name": "do_target_max_pct",
+      "value": 65.0,
+      "unit": "%",
+      "label": "Target dissolved oxygen upper bound",
+      "source": {
+        "kind": "cited",
+        "source_id": "transport",
+        "location": "Gas-liquid mass transfer and dissolved-oxygen operating band concepts"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "calibrate_do_zero_n2",
+      "label": "Calibrate DO probe 0% zero (N₂)",
+      "params": []
+    },
+    {
+      "name": "calibrate_do_span_air",
+      "label": "Calibrate DO probe 100% span (air)",
+      "params": []
+    },
+    {
+      "name": "check_sparger_backpressure",
+      "label": "Check sparger inlet backpressure",
+      "params": []
+    },
+    {
+      "name": "set_agitation_rpm",
+      "label": "Set agitation speed",
+      "params": [
+        {
+          "name": "rpm",
+          "label": "Agitation speed",
+          "type": "number",
+          "min": 30,
+          "max": 300,
+          "unit": "rpm"
+        }
+      ]
+    },
+    {
+      "name": "set_sparge_vvm",
+      "label": "Set sparge gas flow",
+      "params": [
+        {
+          "name": "vvm",
+          "label": "Sparge rate",
+          "type": "number",
+          "min": 0.01,
+          "max": 0.5,
+          "unit": "vvm"
+        }
+      ]
+    },
+    {
+      "name": "measure_kla_step",
+      "label": "Run dynamic kLa step check",
+      "params": []
+    },
+    {
+      "name": "sample_do_and_viability",
+      "label": "Sample DO & synthetic viability",
+      "params": []
+    },
+    {
+      "name": "record_batch_disposition",
+      "label": "Record finding & batch disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Vessel finding",
+          "type": "choice",
+          "options": [
+            {"value": "nominal-cascade", "label": "Nominal vessel & cascade"},
+            {"value": "do-probe-drift-resolved", "label": "DO probe drift detected & recalibrated"},
+            {"value": "sparger-fouling", "label": "Sparger fouling (elevated backpressure / low kLa)"},
+            {"value": "shear-limited-hold", "label": "Shear-limited oxygen demand exceeds safe rpm"}
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "Batch disposition",
+          "type": "choice",
+          "options": [
+            {"value": "approve-synthetic-run", "label": "Approve vessel for synthetic practice run"},
+            {"value": "hold-for-vessel-service", "label": "Hold vessel for sparger/hardware service"}
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "do-zero-calibrated",
+      "severity": "major",
+      "description": "Calibrate the DO probe 0% zero point in N₂ before relying on readings.",
+      "rationale": "An unzeroed electrochemical or optical DO probe produces biased low-oxygen alarms.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "do-span-calibrated",
+      "severity": "critical",
+      "description": "Calibrate the DO probe 100% air span point to catch and clear probe drift.",
+      "rationale": "Span drift can make an adequately oxygenated vessel look hypoxic and trigger destructive agitation spikes.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "backpressure-inspected",
+      "severity": "major",
+      "description": "Inspect sparger inlet backpressure.",
+      "rationale": "Rising inlet pressure separates physical sparger clogging from probe calibration errors.",
+      "source": {
+        "kind": "simulation-model"
+      }
+    },
+    {
+      "id": "kla-verified",
+      "severity": "major",
+      "description": "Run a dynamic kLa step check.",
+      "rationale": "Measuring mass-transfer coefficient kLa directly confirms gas-liquid transfer performance.",
+      "source": {
+        "kind": "cited",
+        "source_id": "bioreactors-semester-syllabus",
+        "location": "Dynamic kLa characterization for stirred-tank aeration"
+      }
+    },
+    {
+      "id": "shear-ceiling-respected",
+      "severity": "critical",
+      "description": "Keep agitation within the synthetic shear-safe rpm ceiling.",
+      "rationale": "Excessive impeller tip speed causes hydrodynamic cell damage in shear-sensitive cultures.",
+      "source": {
+        "kind": "cited",
+        "source_id": "transport",
+        "location": "Hydrodynamic shear constraints in biological reactors"
+      }
+    },
+    {
+      "id": "do-band-achieved",
+      "severity": "critical",
+      "description": "Bring a healthy or recalibrated vessel inside the 35–65% DO target band and confirm by sample.",
+      "rationale": "Confirmed steady-state oxygenation verifies the cascade before inoculation.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-classified",
+      "severity": "major",
+      "description": "Classify the vessel condition accurately from calibration, backpressure, kLa, and DO samples.",
+      "rationale": "Correct fault triage prevents replacing probes when spargers are clogged or vice versa.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-batch-disposition",
+      "severity": "critical",
+      "description": "Approve only a calibrated, fouling-free, shear-safe vessel inside target DO; hold otherwise.",
+      "rationale": "Inoculating an under-oxygenated or fouled bioreactor wastes seed stock and invalidates runs.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "bioreactors-semester-syllabus",
+      "use": "Conceptual scope reference for OTR/OUR oxygen transfer and stirred-tank kLa balances."
+    },
+    {
+      "source_id": "transport",
+      "use": "Conceptual reference for interphase oxygen transfer and hydrodynamic shear boundaries."
+    }
+  ],
+  "limitations": [
+    "Synthetic teaching model of oxygen-transfer triage only; not a biomanufacturing batch record, GMP release procedure, or equipment operating manual.",
+    "Foaming, CO2 stripping, pH cascade coupling, probe response lag, and pure-oxygen enrichment flammability hazards are omitted.",
+    "Real bioreactor runs require validated institutional SOPs, vessel pressure-relief inspections, and trained operators."
+  ]
+}

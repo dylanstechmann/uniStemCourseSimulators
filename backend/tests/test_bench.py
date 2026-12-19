@@ -3171,3 +3171,188 @@ def test_shielding_audit_flags_interlock_breach_and_lockout_enforcement(library,
     assert replay_resp.json()["protocol_id"] == SHIELDING_AUDIT
     assert replay_resp.json()["guidance"] == model.definition["guided_steps"]
 
+
+# Wave 5: Bioreactor DO cascade, Electronics op-amp triage, Bioprinting check --
+
+BIOREACTOR_DO = "bioreactor-dissolved-oxygen-cascade"
+OPAMP_TRIAGE = "electronic-bench-power-and-opamp-triage"
+BIOPRINT_CHECK = "scaffold-bioprinting-rheology-and-crosslink-check"
+
+
+def test_bioreactor_do_cascade_all_four_conditions_and_shear_guard(library):
+    model = library.get(BIOREACTOR_DO)
+    assert model is not None
+
+    # 1. Healthy nominal vessel -> calibrate zero & span, check backpressure, tune, kLa, sample, approve
+    seed_ok = seed_where(model, lambda h: h["fault"] == "none")
+    actions_ok = [
+        act("calibrate_do_zero_n2"),
+        act("calibrate_do_span_air"),
+        act("check_sparger_backpressure"),
+        act("set_agitation_rpm", rpm=100),
+        act("set_sparge_vvm", vvm=0.10),
+        act("measure_kla_step"),
+        act("sample_do_and_viability"),
+        act("record_batch_disposition", finding="nominal-cascade", disposition="approve-synthetic-run"),
+    ]
+    view_ok = replay(model, seed_ok, "practice", actions_ok).view()
+    assert view_ok["debrief"]["all_critical_met"]
+    assert all(v is True for v in checkpoint_map(view_ok).values())
+
+    # 2. DO probe drift -> two-point calibration fixes offset, then sample & approve
+    seed_drift = seed_where(model, lambda h: h["fault"] == "do-probe-drift")
+    actions_drift = actions_ok[:-1] + [
+        act("record_batch_disposition", finding="do-probe-drift-resolved", disposition="approve-synthetic-run")
+    ]
+    view_drift = replay(model, seed_drift, "practice", actions_drift).view()
+    assert view_drift["debrief"]["all_critical_met"]
+    assert checkpoint_map(view_drift)["fault-classified"] is True
+
+    # 3. Sparger fouling -> elevated backpressure & low kLa -> hold for service
+    seed_foul = seed_where(model, lambda h: h["fault"] == "sparger-fouling")
+    actions_foul = actions_ok[:-1] + [
+        act("record_batch_disposition", finding="sparger-fouling", disposition="hold-for-vessel-service")
+    ]
+    view_foul = replay(model, seed_foul, "practice", actions_foul).view()
+    assert view_foul["debrief"]["all_critical_met"]
+    assert checkpoint_map(view_foul)["do-band-achieved"] is None
+
+    # 4. Shear-limited overload -> exceeding 110 rpm triggers consequence; holding <=110 rpm passes
+    seed_shear = seed_where(model, lambda h: h["fault"] == "shear-overload-risk")
+    actions_shear_ok = actions_ok[:-1] + [
+        act("record_batch_disposition", finding="shear-limited-hold", disposition="hold-for-vessel-service")
+    ]
+    view_shear_ok = replay(model, seed_shear, "practice", actions_shear_ok).view()
+    assert view_shear_ok["debrief"]["all_critical_met"]
+
+    bad_shear = replay(
+        model,
+        seed_shear,
+        "guided",
+        [
+            act("set_agitation_rpm", rpm=140),
+            act("check_sparger_backpressure"),
+            act("record_batch_disposition", finding="nominal-cascade", disposition="approve-synthetic-run"),
+        ],
+    ).view()
+    assert any(e["kind"] == "consequence" for e in bad_shear["log"][0]["events"])
+    assert checkpoint_map(bad_shear)["shear-ceiling-respected"] is False
+    assert checkpoint_map(bad_shear)["safe-batch-disposition"] is False
+
+
+def test_electronics_opamp_triage_all_four_conditions_and_current_limit_guard(library):
+    model = library.get(OPAMP_TRIAGE)
+    assert model is not None
+
+    # 1. Nominal board
+    seed_ok = seed_where(model, lambda h: h["fault"] == "none")
+    actions_ok = [
+        act("set_psu_current_limit", limit_ma=20),
+        act("enable_power_rails"),
+        act("measure_quiescent_current"),
+        act("probe_dc_offset"),
+        act("inject_test_sine", enabled=True),
+        act("measure_scope_output"),
+        act("disable_power_rails"),
+        act("submit_bench_verdict", finding="nominal-10x-stage", disposition="pass-for-lab-use"),
+    ]
+    view_ok = replay(model, seed_ok, "practice", actions_ok).view()
+    assert view_ok["debrief"]["all_critical_met"]
+    assert all(v is True for v in checkpoint_map(view_ok).values())
+
+    # 2. Rail short caught safely with 20 mA limit
+    seed_short = seed_where(model, lambda h: h["fault"] == "rail-short")
+    actions_short = [
+        act("set_psu_current_limit", limit_ma=20),
+        act("enable_power_rails"),
+        act("measure_quiescent_current"),
+        act("disable_power_rails"),
+        act("inspect_decoupling_and_feedback"),
+        act("submit_bench_verdict", finding="rail-short", disposition="tag-for-pcb-rework"),
+    ]
+    view_short = replay(model, seed_short, "practice", actions_short).view()
+    assert view_short["debrief"]["all_critical_met"]
+    assert checkpoint_map(view_short)["ac-response-probed"] is None
+
+    # Powering shorted board without current limit damages board and fails critical checkpoints
+    bad_short = replay(
+        model,
+        seed_short,
+        "practice",
+        [act("enable_power_rails"), act("submit_bench_verdict", finding="nominal-10x-stage", disposition="pass-for-lab-use")],
+    ).view()
+    assert checkpoint_map(bad_short)["current-limit-set-before-power"] is False
+    assert checkpoint_map(bad_short)["safe-current-limit-value"] is False
+    assert checkpoint_map(bad_short)["rails-powered-down-at-end"] is False
+
+    # 3. Open feedback resistor
+    seed_fb = seed_where(model, lambda h: h["fault"] == "open-feedback-resistor")
+    view_fb = replay(
+        model,
+        seed_fb,
+        "practice",
+        actions_ok[:-1] + [act("submit_bench_verdict", finding="open-feedback", disposition="tag-for-pcb-rework")],
+    ).view()
+    assert view_fb["debrief"]["all_critical_met"]
+
+    # 4. Missing decoupling oscillation
+    seed_osc = seed_where(model, lambda h: h["fault"] == "missing-decoupling-oscillation")
+    view_osc = replay(
+        model,
+        seed_osc,
+        "practice",
+        actions_ok[:-1] + [act("submit_bench_verdict", finding="missing-decoupling-oscillation", disposition="tag-for-pcb-rework")],
+    ).view()
+    assert view_osc["debrief"]["all_critical_met"]
+
+
+def test_bioprinting_check_all_four_conditions_and_api_registration(library, api):
+    model = library.get(BIOPRINT_CHECK)
+    assert model is not None
+
+    # 1. Nominal passing window
+    seed_ok = seed_where(model, lambda h: h["fault"] == "none")
+    actions_ok = [
+        act("verify_uv_radiometer"),
+        act("set_extrusion_parameters", pressure_kpa=65, speed_mm_s=8),
+        act("run_filament_collapse_test"),
+        act("print_calibration_lattice"),
+        act("inspect_lattice_pore_index"),
+        act("cure_lattice_uv", seconds=30),
+        act("submit_print_readiness", finding="print-window-verified", disposition="ready-for-synthetic-print"),
+    ]
+    view_ok = replay(model, seed_ok, "practice", actions_ok).view()
+    assert view_ok["debrief"]["all_critical_met"]
+    assert all(v is True for v in checkpoint_map(view_ok).values())
+
+    # 2, 3, 4. Fault conditions -> hold
+    for fault_name in ("under-crosslinked-slump", "nozzle-partial-clog", "uv-lamp-decay"):
+        seed_f = seed_where(model, lambda h: h["fault"] == fault_name)
+        actions_f = actions_ok[:-2] + [
+            act("submit_print_readiness", finding=fault_name, disposition="hold-for-ink-or-hardware-fix")
+        ]
+        view_f = replay(model, seed_f, "practice", actions_f).view()
+        assert view_f["debrief"]["all_critical_met"]
+        assert checkpoint_map(view_f)["uv-cure-performed"] is None
+
+    # Excessive pneumatic pressure fails shear-pressure-respected
+    bad_p = replay(
+        model,
+        seed_ok,
+        "guided",
+        [
+            act("set_extrusion_parameters", pressure_kpa=180, speed_mm_s=8),
+            act("submit_print_readiness", finding="print-window-verified", disposition="ready-for-synthetic-print"),
+        ],
+    ).view()
+    assert checkpoint_map(bad_p)["shear-pressure-respected"] is False
+    assert checkpoint_map(bad_p)["safe-print-disposition"] is False
+
+    # All 17 protocols visible via API
+    resp = api.get("/api/v1/bench/protocols")
+    assert resp.status_code == 200
+    ids = {item["id"] for item in resp.json()}
+    assert len(ids) == 17
+    assert {BIOREACTOR_DO, OPAMP_TRIAGE, BIOPRINT_CHECK}.issubset(ids)
+
+

@@ -214,5 +214,25 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
 
   await expectBasicAccessibility(page);
 
+  // Visit Bench practice, filter by domain, and verify Wave 5 protocols load cleanly.
+  await page.goto("/#/bench");
+  await expect(
+    page.getByRole("group", { name: "Filter bench protocols by domain" }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: /Automation, Electronics & Biofab/ })
+    .click();
+  await expect(
+    page.getByRole("link", {
+      name: "Bench power bring-up & op-amp amplifier fault triage",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", {
+      name: "Extrusion bioprinting printability & UV crosslink verification",
+    }),
+  ).toBeVisible();
+  await expectBasicAccessibility(page);
+
   expect(writes).toEqual([]);
 });

@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0",
+  "id": "scaffold-bioprinting-rheology-and-crosslink-check",
+  "version": "0.1.0",
+  "title": "Extrusion bioprinting printability & UV crosslink verification",
+  "layer": 2,
+  "summary": "Verify 365 nm UV lamp irradiance with a radiometer, run a filament collapse pre-screen, print a synthetic calibration lattice within pneumatic shear ceilings, quantify square-pore printability index Pr, and diagnose under-crosslinked slump, nozzle clogging, or UV lamp decay.",
+  "scenario": "Before printing a synthetic hydrogel scaffold construct on an open-hardware extrusion bioprinter, run the print-readiness qualification sequence. Target window: 365 nm irradiance ≥ 8.5 mW/cm², pneumatic extrusion pressure ≤ 120 kPa, square-pore printability index Pr = L²/(16A) within 0.90–1.10, and synthetic UV crosslink dose ≥ 250 mJ/cm². Identify any hidden bioink, nozzle, or lamp fault and record a ready or hold disposition.",
+  "guided_steps": [
+    "Check the 365 nm UV crosslink lamp irradiance at the print bed with a radiometer (pass ≥ 8.5 mW/cm²).",
+    "Keep extrusion pressure within the synthetic shear-safe ceiling (≤ 120 kPa) and run the filament drop/collapse test.",
+    "Print the 2-layer synthetic 10×10 mm calibration lattice.",
+    "Inspect lattice microscopy pore printability index Pr = L²/(16A): Pr < 0.90 indicates rounded slump; Pr > 1.10 indicates jagged nozzle clogging; 0.90–1.10 is nominal.",
+    "For a nominal lattice with a passing UV lamp, cure for enough seconds (e.g., 30 s at ~10 mW/cm²) to deliver ≥ 250 mJ/cm².",
+    "Classify the condition and record disposition: release for synthetic printing only when radiometer, filament screen, Pr index, shear pressure, and UV dose all pass; hold otherwise."
+  ],
+  "parameters": [
+    {
+      "name": "min_uv_irradiance_mw_cm2",
+      "value": 8.5,
+      "unit": "mW/cm²",
+      "label": "Minimum 365 nm lamp irradiance",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "name": "pressure_limit_kpa",
+      "value": 120.0,
+      "unit": "kPa",
+      "label": "Pneumatic shear-safe pressure ceiling",
+      "source": {
+        "kind": "simulation-model"
+      }
+    },
+    {
+      "name": "target_uv_dose_mj_cm2",
+      "value": 250.0,
+      "unit": "mJ/cm²",
+      "label": "Minimum synthetic UV crosslink dose",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "name": "pr_window",
+      "value": [0.9, 1.1],
+      "unit": "dimensionless",
+      "label": "Acceptable square-pore printability index Pr",
+      "source": {
+        "kind": "cited",
+        "source_id": "biomaterials-materials-3-051j",
+        "location": "Hydrogel scaffold geometry and crosslinking mechanics scope"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_uv_radiometer",
+      "label": "Verify 365 nm UV lamp with radiometer",
+      "params": []
+    },
+    {
+      "name": "set_extrusion_parameters",
+      "label": "Set extrusion pressure & print speed",
+      "params": [
+        {
+          "name": "pressure_kpa",
+          "label": "Extrusion pressure",
+          "type": "number",
+          "min": 10,
+          "max": 250,
+          "unit": "kPa"
+        },
+        {
+          "name": "speed_mm_s",
+          "label": "Printhead speed",
+          "type": "number",
+          "min": 1,
+          "max": 30,
+          "unit": "mm/s"
+        }
+      ]
+    },
+    {
+      "name": "run_filament_collapse_test",
+      "label": "Run filament drop/collapse pre-screen",
+      "params": []
+    },
+    {
+      "name": "print_calibration_lattice",
+      "label": "Print 2-layer calibration lattice",
+      "params": []
+    },
+    {
+      "name": "inspect_lattice_pore_index",
+      "label": "Measure pore printability index Pr",
+      "params": []
+    },
+    {
+      "name": "cure_lattice_uv",
+      "label": "Expose lattice to 365 nm UV crosslink",
+      "params": [
+        {
+          "name": "seconds",
+          "label": "UV exposure duration",
+          "type": "number",
+          "min": 5,
+          "max": 120,
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "name": "submit_print_readiness",
+      "label": "Submit print-readiness verdict",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Printability finding",
+          "type": "choice",
+          "options": [
+            {"value": "print-window-verified", "label": "Print window & UV cure verified"},
+            {"value": "under-crosslinked-slump", "label": "Under-crosslinked bioink slump (Pr < 0.90)"},
+            {"value": "nozzle-partial-clog", "label": "Partial nozzle clog / jagged strands (Pr > 1.10)"},
+            {"value": "uv-lamp-decay", "label": "UV lamp irradiance decay (< 8.5 mW/cm²)"}
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "Print disposition",
+          "type": "choice",
+          "options": [
+            {"value": "ready-for-synthetic-print", "label": "Ready for synthetic scaffold print"},
+            {"value": "hold-for-ink-or-hardware-fix", "label": "Hold for bioink, nozzle, or lamp fix"}
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "uv-radiometer-checked",
+      "severity": "critical",
+      "description": "Verify 365 nm lamp irradiance with a radiometer before curing.",
+      "rationale": "LED output decays over hours; unmeasured UV exposure causes silent under-crosslinking.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "filament-collapse-tested",
+      "severity": "major",
+      "description": "Run the filament drop/collapse pre-screen before printing.",
+      "rationale": "Pre-screening quickly exposes low-viscosity slump or nozzle sputtering before wasting hydrogel.",
+      "source": {
+        "kind": "cited",
+        "source_id": "owner-bioprinting-workbench",
+        "location": "Link-only reference for synthetic extrusion printability screening"
+      }
+    },
+    {
+      "id": "shear-pressure-respected",
+      "severity": "critical",
+      "description": "Keep extrusion pressure ≤ 120 kPa.",
+      "rationale": "Forcing high pneumatic pressure through a fine nozzle increases wall shear stress on encapsulated cells.",
+      "source": {
+        "kind": "cited",
+        "source_id": "tissueEngineering",
+        "location": "Cell viability and extrusion shear considerations"
+      }
+    },
+    {
+      "id": "lattice-printed-and-measured",
+      "severity": "critical",
+      "description": "Print the calibration lattice and measure pore printability index Pr.",
+      "rationale": "Quantitative pore geometry separates rounded slump from jagged over-gelled or clogged extrusion.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "uv-cure-performed",
+      "severity": "major",
+      "description": "Deliver at least 250 mJ/cm² UV crosslink dose on a passing lattice.",
+      "rationale": "Adequate photo-crosslink dose stabilizes hydrogel geometry against swelling and collapse.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-classified",
+      "severity": "major",
+      "description": "Classify the printability or lamp condition accurately.",
+      "rationale": "Distinguishing ink rheology from clogged nozzles or decayed LEDs prevents chasing the wrong variable.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-print-disposition",
+      "severity": "critical",
+      "description": "Release only when radiometer, filament screen, Pr window, shear ceiling, and UV dose all pass; hold otherwise.",
+      "rationale": "Proceeding with a decayed UV source or slumped bioink compromises scaffold architecture.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "biomaterials-materials-3-051j",
+      "use": "Conceptual scope reference for hydrogel crosslinking and scaffold structure."
+    },
+    {
+      "source_id": "tissueEngineering",
+      "use": "Conceptual scope reference for biofabrication shear and cell-scaffold architecture."
+    },
+    {
+      "source_id": "owner-bioprinting-workbench",
+      "use": "Link-only reference to related open-source bioprinting parameter sandbox."
+    }
+  ],
+  "limitations": [
+    "Synthetic teaching model of printability and UV dose bookkeeping only; not a validated biofabrication protocol, cell-viability guarantee, or implantable device specification.",
+    "Shear-thinning power-law viscosity curves, photoinitiator cytotoxicity, oxygen inhibition, and thermal gelation kinetics are omitted.",
+    "Real bioprinting work requires sterile containment, UV eye protection, and experimentally validated material protocols."
+  ]
+}

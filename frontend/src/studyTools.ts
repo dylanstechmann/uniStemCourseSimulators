@@ -24,7 +24,21 @@ export type StudyToolId =
   | "pipe-reynolds-darcy"
   | "beam-bending-deflection"
   | "second-order-control-response"
-  | "adc-quantization-nyquist";
+  | "adc-quantization-nyquist"
+  | "dose-response-hill-binding"
+  | "cell-population-doublings-passage"
+  | "hardy-weinberg-chi-square"
+  | "beer-lambert-lod-calibration"
+  | "arrhenius-eyring-kinetics"
+  | "rlc-impedance-resonance"
+  | "opamp-gain-gbw-margin"
+  | "digital-logic-timing-power"
+  | "projectile-harmonic-dynamics"
+  | "matrix-2x2-eigen-condition"
+  | "numerical-ode-stability-error"
+  | "sample-size-confidence-interval"
+  | "exponential-logistic-growth"
+  | "bolt-preload-shaft-torsion";
 
 export type StudyToolCategory =
   "foundational" | "regenerative" | "autonomous-labs" | "facilities-nuclear";
@@ -1289,6 +1303,686 @@ export const studyTools: StudyTool[] = [
       "autonomous-labs-automation",
     ],
   },
+  {
+    id: "dose-response-hill-binding",
+    category: "regenerative",
+    title: "Hill receptor–ligand binding",
+    description:
+      "Calculate equilibrium fractional occupancy, synthetic assay response, pKd affinity index, and EC90/EC10 dynamic-range span.",
+    equation:
+      "θ = [L]^n / (Kd^n + [L]^n); pKd = −log₁₀(Kd in M); EC90/EC10 = 81^(1/n)",
+    assumptions:
+      "Equilibrium reversible Hill–Langmuir receptor–ligand binding teaching model for synthetic in-vitro assays only. Excludes ligand depletion, receptor reserve, pharmacokinetics, toxicity, and human or clinical dosing.",
+    fields: [
+      {
+        id: "ligand",
+        label: "Ligand concentration [L] (nM)",
+        initial: "100",
+        minimum: 0,
+      },
+      {
+        id: "kd",
+        label: "Apparent dissociation constant Kd (nM)",
+        initial: "50",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "hillN",
+        label: "Hill coefficient nH",
+        initial: "1",
+        minimum: 0.1,
+        maximum: 10,
+      },
+      {
+        id: "eMax",
+        label: "Maximal synthetic assay response Emax (%)",
+        initial: "100",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 1000,
+      },
+    ],
+    courseIds: [
+      "pharmacology",
+      "medicinal-chemistry",
+      "drug-discovery-translation",
+      "tissue-engineered-drug-discovery",
+    ],
+  },
+  {
+    id: "cell-population-doublings-passage",
+    category: "regenerative",
+    title: "Cell population doublings & split ratio",
+    description:
+      "Compute passage population doubling increment (ΔPDL), cumulative PDL, specific growth rate, doubling time, and next-passage split ratio.",
+    equation:
+      "ΔPDL = log₂(Nf/N₀); μ = ln(Nf/N₀)/Δt; td = ln(2)/μ; split = Nf/Nseed",
+    assumptions:
+      "Balanced exponential growth accounting over one synthetic passage interval; ignores lag phase, contact inhibition, apoptosis, and viability loss. Doubling time is omitted when Nf ≤ N0. Teaching bookkeeping only — not a laboratory release record or cell-bank certification.",
+    fields: [
+      {
+        id: "initialCells",
+        label: "Initial seeded cells N0 (×10⁵)",
+        initial: "2",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "finalCells",
+        label: "Harvested cells Nf (×10⁵)",
+        initial: "16",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "elapsedHours",
+        label: "Culture interval Δt (h)",
+        initial: "72",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "priorPdl",
+        label: "Prior cumulative PDL",
+        initial: "10",
+        minimum: 0,
+      },
+      {
+        id: "targetSeed",
+        label: "Next-passage target seed Nseed (×10⁵)",
+        initial: "2",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    courseIds: [
+      "cell-culture-practice",
+      "cell-culture-stem-cell-lab",
+      "stem-cell-biology",
+      "microbiology",
+      "geroscience",
+      "developmental-biology",
+    ],
+  },
+  {
+    id: "hardy-weinberg-chi-square",
+    category: "regenerative",
+    title: "Hardy–Weinberg & χ² equilibrium test",
+    description:
+      "Estimate biallelic allele frequencies, expected genotype counts, observed vs expected heterozygosity, and 1-df Pearson χ² statistic.",
+    equation:
+      "p = (2nAA + nAa)/(2N); q = 1 − p; E = (Np², 2Npq, Nq²); χ² = Σ(O − E)²/E",
+    assumptions:
+      "Single biallelic autosomal locus with integer genotype counts summing to N > 0 under random mating without selection, drift, mutation, or migration. Pearson χ² (1 df) is omitted for monomorphic samples (p = 0 or 1); expected counts below 5 invalidate the asymptotic χ² approximation.",
+    fields: [
+      {
+        id: "nAA",
+        label: "Observed homozygotes nAA",
+        initial: "45",
+        minimum: 0,
+      },
+      {
+        id: "nAa",
+        label: "Observed heterozygotes nAa",
+        initial: "40",
+        minimum: 0,
+      },
+      {
+        id: "naa",
+        label: "Observed homozygotes naa",
+        initial: "15",
+        minimum: 0,
+      },
+    ],
+    courseIds: ["genetics", "gene-therapy", "immunology"],
+  },
+  {
+    id: "beer-lambert-lod-calibration",
+    category: "foundational",
+    title: "Beer–Lambert & calibration LOD/LOQ",
+    description:
+      "Convert absorbance to percent transmittance and concentration, and compute synthetic linear-calibration LOD and LOQ from blank scatter.",
+    equation:
+      "A = ε b c; T = 10^(−A) × 100%; LOD = 3.3 σ_blank / m; LOQ = 10 σ_blank / m",
+    assumptions:
+      "Dilute monochromatic Beer–Lambert regime (typically A < 1) with negligible stray light, turbidity, or chemical association. Linear calibration LOD/LOQ conventions are synthetic teaching estimates, not analytical method validation.",
+    fields: [
+      {
+        id: "absorbance",
+        label: "Measured net absorbance A",
+        initial: "0.45",
+        minimum: 0,
+        maximum: 5,
+      },
+      {
+        id: "epsilon",
+        label: "Molar absorptivity ε (M⁻¹ cm⁻¹)",
+        initial: "15000",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "pathLength",
+        label: "Cuvette path length b (cm)",
+        initial: "1",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "blankSd",
+        label: "Blank absorbance SD σblank",
+        initial: "0.002",
+        minimum: 0,
+      },
+      {
+        id: "slope",
+        label: "Calibration slope m (abs/μM)",
+        initial: "0.015",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    courseIds: [
+      "analytical-chemistry",
+      "lab-measurement",
+      "organic-chemistry-2",
+      "biotherapeutic-manufacturing",
+    ],
+  },
+  {
+    id: "arrhenius-eyring-kinetics",
+    category: "foundational",
+    title: "Arrhenius kinetics & Q10 scaling",
+    description:
+      "Project a first-order rate constant and half-life to a new temperature using activation energy Ea and compute the local Q10 factor.",
+    equation:
+      "k₂/k₁ = exp[−(Ea/R)(1/T₂ − 1/T₁)]; t₁/₂ = ln(2)/k₂; Q₁₀ = exp[(Ea/R)(10/(T₁(T₁+10)))]",
+    assumptions:
+      "Single rate-limiting elementary first-order step with temperature-independent activation energy Ea (R = 8.314462618×10⁻³ kJ/(mol·K)). Excludes enzyme denaturation, solvent boiling/freezing, and competing pathways.",
+    fields: [
+      {
+        id: "ea",
+        label: "Activation energy Ea (kJ/mol)",
+        initial: "60",
+        minimum: 0,
+      },
+      {
+        id: "t1",
+        label: "Reference temperature T1 (K)",
+        initial: "298.15",
+        minimum: 100,
+        maximum: 2000,
+      },
+      {
+        id: "t2",
+        label: "Target temperature T2 (K)",
+        initial: "310.15",
+        minimum: 100,
+        maximum: 2000,
+      },
+      {
+        id: "k1",
+        label: "Reference rate constant k1 (1/s)",
+        initial: "0.001",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    courseIds: [
+      "organic-chemistry",
+      "organic-chemistry-2",
+      "physical-chemistry",
+      "medicinal-chemistry",
+      "biotherapeutic-manufacturing",
+    ],
+  },
+  {
+    id: "rlc-impedance-resonance",
+    category: "autonomous-labs",
+    title: "Series RLC impedance & resonance",
+    description:
+      "Compute resonant frequency, inductive/capacitive reactances, total impedance magnitude and phase, quality factor Q, and −3 dB bandwidth.",
+    equation:
+      "f₀ = 1/(2π√(LC)); |Z| = √(R² + (ωL − 1/(ωC))²); Q = (1/R)√(L/C); BW = f₀/Q",
+    assumptions:
+      "Ideal lumped linear time-invariant series R–L–C branch driven by a steady-state sinusoid; neglects inductor winding capacitance, core saturation, and capacitor ESR. Teaching calculation only.",
+    fields: [
+      {
+        id: "resistance",
+        label: "Series resistance R (Ω)",
+        initial: "100",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "inductance",
+        label: "Inductance L (mH)",
+        initial: "10",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "capacitance",
+        label: "Capacitance C (μF)",
+        initial: "1",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "frequency",
+        label: "Drive frequency f (Hz)",
+        initial: "1591.55",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    courseIds: ["circuits-1", "circuits-2", "analog-electronics", "physics-em"],
+  },
+  {
+    id: "opamp-gain-gbw-margin",
+    category: "autonomous-labs",
+    title: "Op-amp gain, GBW & slew-rate limit",
+    description:
+      "Compare signal gain, noise gain, small-signal −3 dB bandwidth, and full-power slew-rate bandwidth for inverting and non-inverting op-amp stages.",
+    equation: "1/β = 1 + Rf/Rin; f_−3dB = GBW/(1 + Rf/Rin); f_FP = SR/(2π Vpk)",
+    assumptions:
+      "Single-pole dominant-compensated ideal op-amp model omitting input bias current, DC offset voltage, rail headroom clipping, and capacitive-load phase-margin erosion. Both topologies share noise gain 1 + Rf/Rin for closed-loop bandwidth.",
+    fields: [
+      {
+        id: "rin",
+        label: "Input resistor Rin (kΩ)",
+        initial: "10",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "rf",
+        label: "Feedback resistor Rf (kΩ)",
+        initial: "90",
+        minimum: 0,
+      },
+      {
+        id: "gbwMhz",
+        label: "Gain-bandwidth product GBW (MHz)",
+        initial: "10",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "slewRate",
+        label: "Slew rate SR (V/μs)",
+        initial: "5",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "vPeak",
+        label: "Target output sine amplitude Vpk (V)",
+        initial: "2",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    controls: [
+      {
+        id: "topology",
+        label: "Feedback topology",
+        initial: "non-inverting",
+        options: [
+          {
+            value: "non-inverting",
+            label: "Non-inverting amplifier (ACL = 1 + Rf/Rin)",
+            resultNote:
+              "Non-inverting signal gain equals the noise gain 1 + Rf/Rin. Small-signal bandwidth is GBW / (1 + Rf/Rin).",
+          },
+          {
+            value: "inverting",
+            label: "Inverting amplifier (ACL = −Rf/Rin)",
+            resultNote:
+              "Inverting signal gain is −Rf/Rin, while closed-loop bandwidth is still governed by the noise gain 1 + Rf/Rin.",
+          },
+        ],
+      },
+    ],
+    courseIds: [
+      "analog-electronics",
+      "circuits-2",
+      "instrumentation-and-sensors",
+      "biomedical-engineering-design",
+    ],
+  },
+  {
+    id: "digital-logic-timing-power",
+    category: "autonomous-labs",
+    title: "Digital timing slack & CMOS power",
+    description:
+      "Evaluate synchronous setup and hold timing slacks, maximum clock frequency, and dynamic CMOS switching power.",
+    equation:
+      "Tmin = tcq + tcomb,max + tsetup; Hold slack = tcq + tcomb,min − thold; Pdyn = α C VDD² f",
+    assumptions:
+      "Single synchronous register-to-register path with zero clock skew and jitter; dynamic CMOS power omits static leakage and crowbar current. Negative setup or hold slack indicates a timing violation. Teaching estimate only — not FPGA/ASIC sign-off.",
+    fields: [
+      {
+        id: "clockPeriodNs",
+        label: "Target clock period Tclk (ns)",
+        initial: "10",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "tcqNs",
+        label: "Clock-to-Q delay tcq (ns)",
+        initial: "0.8",
+        minimum: 0,
+      },
+      {
+        id: "tCombMaxNs",
+        label: "Max combinational delay tcomb,max (ns)",
+        initial: "6.5",
+        minimum: 0,
+      },
+      {
+        id: "tCombMinNs",
+        label: "Min combinational delay tcomb,min (ns)",
+        initial: "0.4",
+        minimum: 0,
+      },
+      {
+        id: "tSetupNs",
+        label: "Setup time tsetup (ns)",
+        initial: "0.7",
+        minimum: 0,
+      },
+      {
+        id: "tHoldNs",
+        label: "Hold time thold (ns)",
+        initial: "0.5",
+        minimum: 0,
+      },
+      {
+        id: "capPf",
+        label: "Switched capacitance C (pF)",
+        initial: "50",
+        minimum: 0,
+      },
+      {
+        id: "vdd",
+        label: "Supply voltage VDD (V)",
+        initial: "1.8",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "activity",
+        label: "Activity factor α (0–1)",
+        initial: "0.2",
+        minimum: 0,
+        maximum: 1,
+      },
+    ],
+    courseIds: [
+      "digital-electronics",
+      "computer-architecture-embedded-systems",
+      "embedded-systems",
+    ],
+  },
+  {
+    id: "projectile-harmonic-dynamics",
+    category: "foundational",
+    title: "Damped spring–mass oscillator",
+    description:
+      "Compute natural frequency, period, critical damping, damping ratio, initial stored elastic energy, and damped frequency for a 1-DOF oscillator.",
+    equation: "ωn = √(k/m); T₀ = 2π/ωn; cc = 2√(km); ζ = c/cc; E₀ = ½kx₀²",
+    assumptions:
+      "Linear 1-DOF translational mass–spring–damper with constant stiffness k > 0, viscous damping c ≥ 0, and initial release from rest at displacement x0. Damped frequency ωd is shown only when ζ < 1.",
+    fields: [
+      {
+        id: "mass",
+        label: "Mass m (kg)",
+        initial: "2",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "stiffness",
+        label: "Spring stiffness k (N/m)",
+        initial: "200",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "damping",
+        label: "Viscous damping c (N·s/m)",
+        initial: "4",
+        minimum: 0,
+      },
+      {
+        id: "initialDisp",
+        label: "Initial displacement x0 (m)",
+        initial: "0.1",
+        minimum: 0,
+      },
+    ],
+    courseIds: [
+      "physics-mechanics",
+      "dynamics",
+      "mechanical-design",
+      "statics-materials",
+    ],
+  },
+  {
+    id: "matrix-2x2-eigen-condition",
+    category: "foundational",
+    title: "2×2 matrix eigenvalues & condition number",
+    description:
+      "Evaluate trace, determinant, Frobenius norm, real or complex-conjugate eigenvalues, singular values, and 2-norm condition number κ₂(A).",
+    equation:
+      "tr(A) = a + d; det(A) = ad − bc; λ = (tr ± √(tr² − 4det))/2; κ₂(A) = σmax/σmin",
+    assumptions:
+      "Exact closed-form invariants for a real 2×2 matrix [[a, b], [c, d]]. Singular values come from the eigenvalues of AᵀA; condition number κ₂ is omitted when the matrix is numerically singular (σmin ≈ 0).",
+    fields: [
+      { id: "a", label: "Entry a (row 1, col 1)", initial: "4" },
+      { id: "b", label: "Entry b (row 1, col 2)", initial: "1" },
+      { id: "c", label: "Entry c (row 2, col 1)", initial: "2" },
+      { id: "d", label: "Entry d (row 2, col 2)", initial: "3" },
+    ],
+    courseIds: [
+      "linear-algebra",
+      "differential-equations",
+      "numerical-methods",
+      "programming",
+      "calculus-3",
+    ],
+  },
+  {
+    id: "numerical-ode-stability-error",
+    category: "foundational",
+    title: "ODE Euler vs RK4 stability & error",
+    description:
+      "Compare Forward Euler and classical RK4 against the exact solution of Dahlquist’s test equation y' = −λy across N fixed steps.",
+    equation: "y_exact = y₀e^(−λNh); y_FE = y₀(1 − hλ)^N; FE stable iff hλ ≤ 2",
+    assumptions:
+      "Scalar linear decay test problem y' = −λy (λ > 0) with constant step size h > 0 and integer step count N (1–500). Forward Euler amplifies oscillations whenever |1 − hλ| > 1 (hλ > 2); classical RK4 remains stable up to hλ ≈ 2.785.",
+    fields: [
+      {
+        id: "lambda",
+        label: "Decay rate λ (1/s)",
+        initial: "2",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "stepH",
+        label: "Step size h (s)",
+        initial: "0.25",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "stepsN",
+        label: "Number of steps N",
+        initial: "4",
+        minimum: 1,
+        maximum: 500,
+      },
+      { id: "y0", label: "Initial value y0", initial: "1" },
+    ],
+    courseIds: [
+      "differential-equations",
+      "numerical-methods",
+      "programming",
+      "calculus-1",
+      "calculus-2",
+      "calculus-3",
+    ],
+  },
+  {
+    id: "sample-size-confidence-interval",
+    category: "foundational",
+    title: "Standard error, 95% CI & power sample size",
+    description:
+      "Compute standard error, large-sample 95% CI half-width, standardized effect size (Cohen’s d), and approximate two-arm sample size for 80% power.",
+    equation:
+      "SE = s/√n; HW95 = 1.96 SE; d = Δ/s; n/arm ≈ ⌈2(1.96 + 0.8416)²/d²⌉",
+    assumptions:
+      "Normal large-sample z-approximation assuming independent equal-variance samples and two-sided α = 0.05 with 80% power. Small samples require Student-t quantiles, and real study protocols require prespecified multiplicity and attrition adjustments.",
+    fields: [
+      {
+        id: "sd",
+        label: "Sample standard deviation s",
+        initial: "10",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "nCurrent",
+        label: "Current sample size n (integer ≥ 2)",
+        initial: "25",
+        minimum: 2,
+        maximum: 1000000,
+      },
+      {
+        id: "targetDelta",
+        label: "Target mean difference Δ",
+        initial: "5",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    courseIds: [
+      "statistics",
+      "engineering-design-experimental-methods",
+      "biomedical-engineering-design",
+      "drug-discovery-translation",
+    ],
+  },
+  {
+    id: "exponential-logistic-growth",
+    category: "foundational",
+    title: "Exponential vs logistic growth",
+    description:
+      "Compare unconstrained exponential growth with carrying-capacity logistic saturation, initial doubling time, inflection time, and instantaneous rate.",
+    equation:
+      "N_exp(t) = N₀e^(rt); N_log(t) = K/[1 + ((K − N₀)/N₀)e^(−rt)]; td = ln(2)/r",
+    assumptions:
+      "Continuous autonomous single-species logistic equation dN/dt = rN(1 − N/K) with constant r > 0 and K > 0. Inflection time t* is shown only when N0 < K. Teaching model only — omits time delays, stochastic extinction, and resource depletion.",
+    fields: [
+      {
+        id: "n0",
+        label: "Initial quantity N0",
+        initial: "10",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "carryingK",
+        label: "Carrying capacity K",
+        initial: "1000",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "rateR",
+        label: "Intrinsic rate r (1/time)",
+        initial: "0.2",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "timeT",
+        label: "Elapsed time t",
+        initial: "20",
+        minimum: 0,
+      },
+    ],
+    courseIds: [
+      "precalculus",
+      "calculus-1",
+      "calculus-2",
+      "differential-equations",
+      "geroscience",
+      "microbiology",
+    ],
+  },
+  {
+    id: "bolt-preload-shaft-torsion",
+    category: "facilities-nuclear",
+    title: "Shaft torsion, twist & von Mises stress",
+    description:
+      "Evaluate polar moment of area, maximum torsional shear, elastic twist angle, axial stress, von Mises equivalent stress, and yield margin for a solid circular shaft.",
+    equation: "J = πd⁴/32; τmax = Td/(2J); θ = TL/(GJ); σvM = √(σa² + 3τmax²)",
+    assumptions:
+      "Linear-elastic isotropic solid circular shaft under static uniform torque T and axial tension F; neglects keyway/fillet stress concentrations, bending, buckling, and fatigue. Yield factor is omitted at zero load. Teaching model only — not mechanical design sign-off.",
+    fields: [
+      {
+        id: "torque",
+        label: "Applied torque T (N·m)",
+        initial: "200",
+        minimum: 0,
+      },
+      {
+        id: "axialForce",
+        label: "Axial tensile force F (N)",
+        initial: "10000",
+        minimum: 0,
+      },
+      {
+        id: "diameterMm",
+        label: "Solid shaft diameter d (mm)",
+        initial: "25",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "lengthM",
+        label: "Shaft length L (m)",
+        initial: "0.5",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "shearModGpa",
+        label: "Shear modulus G (GPa)",
+        initial: "79",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "yieldMpa",
+        label: "Yield strength σy (MPa)",
+        initial: "250",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    courseIds: [
+      "mechanical-design",
+      "statics-materials",
+      "mechanics-of-materials",
+      "dynamics",
+    ],
+  },
 ];
 
 export function studyToolsForCourse(courseId: string): StudyTool[] {
@@ -2070,6 +2764,435 @@ export function calculateStudyTool(
           unit: "μs",
         },
       ];
+      break;
+    }
+    case "dose-response-hill-binding": {
+      const theta =
+        values.ligand === 0
+          ? 0
+          : values.ligand >= values.kd
+            ? 1 / (1 + (values.kd / values.ligand) ** values.hillN)
+            : (values.ligand / values.kd) ** values.hillN /
+              (1 + (values.ligand / values.kd) ** values.hillN);
+      const pKd = -Math.log10(values.kd * 1e-9);
+      const spanRatio = 81 ** (1 / values.hillN);
+      result = [
+        {
+          label: "Fractional receptor occupancy θ",
+          value: theta * 100,
+          unit: "%",
+        },
+        {
+          label: "Synthetic assay response E",
+          value: values.eMax * theta,
+          unit: "%",
+        },
+        { label: "Affinity index pKd", value: pKd, unit: "" },
+        { label: "Dynamic-range ratio EC90/EC10", value: spanRatio, unit: "" },
+      ];
+      break;
+    }
+    case "cell-population-doublings-passage": {
+      const ratio = values.finalCells / values.initialCells;
+      const deltaPdl = Math.log2(ratio);
+      const mu = Math.log(ratio) / values.elapsedHours;
+      const splitRatio = values.finalCells / values.targetSeed;
+      result = [
+        { label: "Population doublings ΔPDL", value: deltaPdl, unit: "" },
+        {
+          label: "Updated cumulative PDL",
+          value: values.priorPdl + deltaPdl,
+          unit: "",
+        },
+        { label: "Specific growth rate μ", value: mu, unit: "1/h" },
+      ];
+      if (values.finalCells > values.initialCells) {
+        result.push({
+          label: "Population doubling time td",
+          value: values.elapsedHours / deltaPdl,
+          unit: "h",
+        });
+      }
+      result.push({
+        label: "Next-passage split ratio Nf/Nseed",
+        value: splitRatio,
+        unit: "",
+      });
+      break;
+    }
+    case "hardy-weinberg-chi-square": {
+      for (const id of ["nAA", "nAa", "naa"] as const) {
+        if (!Number.isInteger(values[id])) {
+          throw new Error(
+            `${tool.fields.find((field) => field.id === id)!.label} must be an integer.`,
+          );
+        }
+      }
+      const total = values.nAA + values.nAa + values.naa;
+      if (total <= 0) {
+        throw new Error("Total observed individuals N must be greater than 0.");
+      }
+      const p = (2 * values.nAA + values.nAa) / (2 * total);
+      const q = 1 - p;
+      const eAA = total * p * p;
+      const eAa = 2 * total * p * q;
+      const eaa = total * q * q;
+      result = [
+        { label: "Major/reference allele frequency p", value: p, unit: "" },
+        { label: "Alternate allele frequency q", value: q, unit: "" },
+        { label: "Expected homozygotes E(AA)", value: eAA, unit: "" },
+        { label: "Expected heterozygotes E(Aa)", value: eAa, unit: "" },
+        { label: "Expected homozygotes E(aa)", value: eaa, unit: "" },
+        {
+          label: "Observed heterozygosity Hobs",
+          value: values.nAa / total,
+          unit: "",
+        },
+        { label: "Expected heterozygosity Hexp", value: 2 * p * q, unit: "" },
+      ];
+      if (p > 0 && q > 0) {
+        const chiSq =
+          (values.nAA - eAA) ** 2 / eAA +
+          (values.nAa - eAa) ** 2 / eAa +
+          (values.naa - eaa) ** 2 / eaa;
+        result.push({
+          label: "Pearson χ² statistic (1 df)",
+          value: chiSq,
+          unit: "",
+        });
+      }
+      break;
+    }
+    case "beer-lambert-lod-calibration": {
+      const transmittance = 10 ** -values.absorbance * 100;
+      const concUm =
+        (values.absorbance / (values.epsilon * values.pathLength)) * 1e6;
+      const lodUm = (3.3 * values.blankSd) / values.slope;
+      const loqUm = (10 * values.blankSd) / values.slope;
+      result = [
+        { label: "Percent transmittance T", value: transmittance, unit: "%" },
+        { label: "Estimated concentration c", value: concUm, unit: "μM" },
+        { label: "Calibration LOD (3.3σ/m)", value: lodUm, unit: "μM" },
+        { label: "Calibration LOQ (10σ/m)", value: loqUm, unit: "μM" },
+      ];
+      break;
+    }
+    case "arrhenius-eyring-kinetics": {
+      const rKj = 8.314462618e-3;
+      const ratio = Math.exp(
+        (-values.ea / rKj) * (1 / values.t2 - 1 / values.t1),
+      );
+      const k2 = values.k1 * ratio;
+      const halfLife = Math.LN2 / k2;
+      const q10 = Math.exp(
+        (values.ea / rKj) * (10 / (values.t1 * (values.t1 + 10))),
+      );
+      result = [
+        { label: "Rate constant ratio k2/k1", value: ratio, unit: "" },
+        { label: "Target rate constant k2", value: k2, unit: "1/s" },
+        { label: "First-order half-life at T2", value: halfLife, unit: "s" },
+        { label: "Local Q10 factor around T1", value: q10, unit: "" },
+        {
+          label: "Activation energy Ea (kcal/mol)",
+          value: values.ea / 4.184,
+          unit: "kcal/mol",
+        },
+      ];
+      break;
+    }
+    case "rlc-impedance-resonance": {
+      const lH = values.inductance * 1e-3;
+      const cF = values.capacitance * 1e-6;
+      const f0 = 1 / (2 * Math.PI * Math.sqrt(lH * cF));
+      const omega = 2 * Math.PI * values.frequency;
+      const xL = omega * lH;
+      const xC = 1 / (omega * cF);
+      const netReactance = xL - xC;
+      const zMag = Math.hypot(values.resistance, netReactance);
+      const phaseDeg =
+        (Math.atan2(netReactance, values.resistance) * 180) / Math.PI;
+      const qFactor = (1 / values.resistance) * Math.sqrt(lH / cF);
+      const bandwidth = f0 / qFactor;
+      result = [
+        { label: "Resonant frequency f0", value: f0, unit: "Hz" },
+        { label: "Inductive reactance XL", value: xL, unit: "Ω" },
+        { label: "Capacitive reactance XC", value: xC, unit: "Ω" },
+        { label: "Impedance magnitude |Z|", value: zMag, unit: "Ω" },
+        { label: "Impedance phase angle φ", value: phaseDeg, unit: "°" },
+        { label: "Quality factor Q", value: qFactor, unit: "" },
+        { label: "−3 dB resonance bandwidth", value: bandwidth, unit: "Hz" },
+      ];
+      break;
+    }
+    case "opamp-gain-gbw-margin": {
+      const topology = input.topology ?? "non-inverting";
+      if (!["non-inverting", "inverting"].includes(topology)) {
+        throw new Error("Select a declared op-amp feedback topology.");
+      }
+      const noiseGain = 1 + values.rf / values.rin;
+      const signalGain =
+        topology === "inverting" ? -(values.rf / values.rin) : noiseGain;
+      const bwKhz = (values.gbwMhz * 1000) / noiseGain;
+      const fullPowerKhz =
+        (values.slewRate * 1e6) / (2 * Math.PI * values.vPeak) / 1e3;
+      result = [
+        {
+          label: "Ideal closed-loop signal gain ACL",
+          value: signalGain,
+          unit: "V/V",
+        },
+        { label: "Noise gain 1/β", value: noiseGain, unit: "V/V" },
+        {
+          label: "Small-signal −3 dB bandwidth",
+          value: bwKhz,
+          unit: "kHz",
+        },
+        {
+          label: "Full-power slew-rate bandwidth",
+          value: fullPowerKhz,
+          unit: "kHz",
+        },
+      ];
+      break;
+    }
+    case "digital-logic-timing-power": {
+      const tMin = values.tcqNs + values.tCombMaxNs + values.tSetupNs;
+      const setupSlack = values.clockPeriodNs - tMin;
+      const holdSlack = values.tcqNs + values.tCombMinNs - values.tHoldNs;
+      const fTargetHz = 1e9 / values.clockPeriodNs;
+      const pDynMw =
+        values.activity *
+        (values.capPf * 1e-12) *
+        values.vdd *
+        values.vdd *
+        fTargetHz *
+        1e3;
+      result = [
+        { label: "Minimum clock period Tmin", value: tMin, unit: "ns" },
+        { label: "Setup timing slack", value: setupSlack, unit: "ns" },
+        { label: "Hold timing slack", value: holdSlack, unit: "ns" },
+      ];
+      if (tMin > 0) {
+        result.push({
+          label: "Maximum clock frequency fmax",
+          value: 1000 / tMin,
+          unit: "MHz",
+        });
+      }
+      result.push({
+        label: "Dynamic CMOS power Pdyn",
+        value: pDynMw,
+        unit: "mW",
+      });
+      break;
+    }
+    case "projectile-harmonic-dynamics": {
+      const omegaN = Math.sqrt(values.stiffness / values.mass);
+      const period = (2 * Math.PI) / omegaN;
+      const cCrit = 2 * Math.sqrt(values.stiffness * values.mass);
+      const zeta = values.damping / cCrit;
+      const energy = 0.5 * values.stiffness * values.initialDisp ** 2;
+      const aMax = omegaN * omegaN * values.initialDisp;
+      result = [
+        { label: "Natural frequency ωn", value: omegaN, unit: "rad/s" },
+        { label: "Undamped period T0", value: period, unit: "s" },
+        { label: "Critical damping cc", value: cCrit, unit: "N·s/m" },
+        { label: "Damping ratio ζ", value: zeta, unit: "" },
+        { label: "Initial elastic energy E0", value: energy, unit: "J" },
+        { label: "Peak undamped acceleration amax", value: aMax, unit: "m/s²" },
+      ];
+      if (zeta < 1) {
+        result.push({
+          label: "Damped frequency ωd",
+          value: omegaN * Math.sqrt(1 - zeta * zeta),
+          unit: "rad/s",
+        });
+      }
+      break;
+    }
+    case "matrix-2x2-eigen-condition": {
+      const trace = values.a + values.d;
+      const det = values.a * values.d - values.b * values.c;
+      const frob = Math.hypot(values.a, values.b, values.c, values.d);
+      const disc = trace * trace - 4 * det;
+      const s1 =
+        values.a * values.a +
+        values.b * values.b +
+        values.c * values.c +
+        values.d * values.d;
+      const rad = Math.sqrt(Math.max(0, s1 * s1 - 4 * det * det));
+      const sigmaMax = Math.sqrt(0.5 * (s1 + rad));
+      const sigmaMin = Math.sqrt(Math.max(0, 0.5 * (s1 - rad)));
+      result = [
+        { label: "Trace tr(A)", value: trace, unit: "" },
+        { label: "Determinant det(A)", value: det, unit: "" },
+        { label: "Frobenius norm ‖A‖F", value: frob, unit: "" },
+      ];
+      if (disc >= 0) {
+        const root = Math.sqrt(disc);
+        result.push(
+          {
+            label: "Real eigenvalue λ1",
+            value: 0.5 * (trace + root),
+            unit: "",
+          },
+          {
+            label: "Real eigenvalue λ2",
+            value: 0.5 * (trace - root),
+            unit: "",
+          },
+        );
+      } else {
+        result.push(
+          {
+            label: "Complex eigenvalue real part",
+            value: 0.5 * trace,
+            unit: "",
+          },
+          {
+            label: "Complex eigenvalue imaginary part (±)",
+            value: 0.5 * Math.sqrt(-disc),
+            unit: "",
+          },
+        );
+      }
+      result.push(
+        { label: "Largest singular value σmax", value: sigmaMax, unit: "" },
+        { label: "Smallest singular value σmin", value: sigmaMin, unit: "" },
+      );
+      if (sigmaMin > 1e-12 * Math.max(1, sigmaMax)) {
+        result.push({
+          label: "2-norm condition number κ2(A)",
+          value: sigmaMax / sigmaMin,
+          unit: "",
+        });
+      }
+      break;
+    }
+    case "numerical-ode-stability-error": {
+      if (!Number.isInteger(values.stepsN)) {
+        throw new Error(
+          "Number of steps N must be an integer between 1 and 500.",
+        );
+      }
+      const z = values.lambda * values.stepH;
+      const tEnd = values.stepsN * values.stepH;
+      const yExact = values.y0 * Math.exp(-values.lambda * tEnd);
+      const ampFe = Math.abs(1 - z);
+      const yFe = values.y0 * (1 - z) ** values.stepsN;
+      const gRk4 = 1 - z + (z * z) / 2 - (z * z * z) / 6 + z ** 4 / 24;
+      const yRk4 = values.y0 * gRk4 ** values.stepsN;
+      result = [
+        { label: "Dimensionless step hλ", value: z, unit: "" },
+        { label: "Forward Euler |1 − hλ|", value: ampFe, unit: "" },
+        { label: "Exact solution y(Nh)", value: yExact, unit: "" },
+        { label: "Forward Euler y_FE(Nh)", value: yFe, unit: "" },
+        {
+          label: "Forward Euler absolute error",
+          value: Math.abs(yFe - yExact),
+          unit: "",
+        },
+        { label: "Classical RK4 y_RK4(Nh)", value: yRk4, unit: "" },
+        {
+          label: "Classical RK4 absolute error",
+          value: Math.abs(yRk4 - yExact),
+          unit: "",
+        },
+      ];
+      break;
+    }
+    case "sample-size-confidence-interval": {
+      if (!Number.isInteger(values.nCurrent)) {
+        throw new Error("Current sample size n must be an integer at least 2.");
+      }
+      const se = values.sd / Math.sqrt(values.nCurrent);
+      const zAlpha = 1.959963984540054;
+      const zBeta = 0.8416212335729143;
+      const halfWidth95 = zAlpha * se;
+      const cohensD = values.targetDelta / values.sd;
+      const nPerArm = Math.ceil(
+        (2 * (zAlpha + zBeta) ** 2) / (cohensD * cohensD),
+      );
+      result = [
+        { label: "Standard error SE = s/√n", value: se, unit: "" },
+        {
+          label: "Large-sample 95% CI half-width",
+          value: halfWidth95,
+          unit: "",
+        },
+        {
+          label: "Standardized effect size (Cohen’s d)",
+          value: cohensD,
+          unit: "",
+        },
+        {
+          label: "Approximate n per arm (α=0.05, 80% power)",
+          value: nPerArm,
+          unit: "subjects/arm",
+        },
+      ];
+      break;
+    }
+    case "exponential-logistic-growth": {
+      const expProj = values.n0 * Math.exp(values.rateR * values.timeT);
+      const ratio = (values.carryingK - values.n0) / values.n0;
+      const logProj =
+        values.carryingK / (1 + ratio * Math.exp(-values.rateR * values.timeT));
+      const doubling = Math.LN2 / values.rateR;
+      const instRate =
+        values.rateR * logProj * (1 - logProj / values.carryingK);
+      result = [
+        { label: "Exponential projection Nexp(t)", value: expProj, unit: "" },
+        { label: "Logistic projection Nlog(t)", value: logProj, unit: "" },
+        { label: "Initial doubling time ln(2)/r", value: doubling, unit: "" },
+        {
+          label: "Instantaneous logistic rate dN/dt",
+          value: instRate,
+          unit: "1/time",
+        },
+      ];
+      if (values.carryingK > values.n0) {
+        result.push({
+          label: "Inflection time t*",
+          value: Math.log(ratio) / values.rateR,
+          unit: "",
+        });
+      }
+      break;
+    }
+    case "bolt-preload-shaft-torsion": {
+      const dM = values.diameterMm * 1e-3;
+      const area = (Math.PI * dM * dM) / 4;
+      const polarJ = (Math.PI * dM ** 4) / 32;
+      const sigmaAxialMpa = values.axialForce / area / 1e6;
+      const tauMaxMpa = (values.torque * (dM / 2)) / polarJ / 1e6;
+      const twistDeg =
+        ((values.torque * values.lengthM) /
+          (values.shearModGpa * 1e9 * polarJ)) *
+        (180 / Math.PI);
+      const vonMisesMpa = Math.hypot(sigmaAxialMpa, Math.sqrt(3) * tauMaxMpa);
+      result = [
+        { label: "Polar moment of area J", value: polarJ * 1e8, unit: "cm⁴" },
+        { label: "Axial tensile stress σa", value: sigmaAxialMpa, unit: "MPa" },
+        {
+          label: "Maximum torsional shear τmax",
+          value: tauMaxMpa,
+          unit: "MPa",
+        },
+        { label: "Elastic twist angle θ", value: twistDeg, unit: "°" },
+        {
+          label: "von Mises equivalent stress σvM",
+          value: vonMisesMpa,
+          unit: "MPa",
+        },
+      ];
+      if (vonMisesMpa > 0) {
+        result.push({
+          label: "Elastic yield factor σy/σvM",
+          value: values.yieldMpa / vonMisesMpa,
+          unit: "",
+        });
+      }
       break;
     }
   }
