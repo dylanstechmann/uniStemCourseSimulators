@@ -137,13 +137,13 @@ test("curriculum explorer exposes prerequisite chains and the JHU topic map hone
     }),
   ).toBeVisible();
   await expect(
-    openPathway.getByText("catalog-only", { exact: true }).first(),
+    openPathway.getByText("partial", { exact: true }).first(),
   ).toBeVisible();
   await expect(
-    openPathway
-      .getByText(/Original lessons and assessments have not been authored/)
-      .first(),
-  ).toBeVisible();
+    openPathway.getByRole("link", {
+      name: /Open available partial package: Molecular Biology/,
+    }),
+  ).toHaveAttribute("href", "#/course/molecular-biology");
   await expect(
     page.getByRole("link", {
       name: /Regenerative and Stem Cell Technologies.*Academic Catalogue/,

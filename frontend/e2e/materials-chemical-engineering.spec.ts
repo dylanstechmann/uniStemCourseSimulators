@@ -26,8 +26,8 @@ const fixtures = [
   },
   {
     id: "chemical-process-design-scale-up",
-    lessonCount: 8,
-    learnerResourceCount: 2,
+    lessonCount: 14,
+    learnerResourceCount: 3,
     search: "Chemical Process Design & Scale-Up",
     pathway: "Chemical Process Engineering",
   },
