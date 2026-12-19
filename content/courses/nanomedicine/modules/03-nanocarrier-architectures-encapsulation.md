@@ -1,55 +1,100 @@
 # Module 3: Nanocarrier Architectures — Liposomes, Micelles, LNPs & Encapsulation Stoichiometry
 
-**Scope notice:** All lipid ratios, N/P ratios, and encapsulation efficiencies below are synthetic accounting examples. This module does not supply synthesis recipes, microfluidic mixing settings, or clinical formulation guidance.
+**Scope notice:** All lipid ratios, $\text{N/P}$ ratios, and encapsulation efficiencies below are synthetic accounting examples. This module does not supply synthesis recipes, microfluidic mixing settings, clinical dosing protocols, GMP batch-release criteria, or regulatory guidance.
 
 ## Learning objectives
 
-1. Predict amphiphile self-assembly morphology (spherical micelle, cylindrical micelle, or bilayer vesicle) using Israelachvili's critical packing parameter.
-2. Quantify thermodynamic disassembly risk for micelles versus kinetic entrapment for bilayers and compute liposomal lipid count and internal aqueous volume.
-3. Reconcile encapsulation efficiency (EE), drug loading (DL), drug-to-lipid ratio (D/L), and total mass-balance recovery across feed, encapsulated, and unencapsulated fractions.
+1. Predict amphiphile self-assembly morphology (spherical micelle, cylindrical micelle, bilayer vesicle, or inverted phase) using Israelachvili's critical packing parameter.
+2. Quantify thermodynamic disassembly risk for micelles versus kinetic entrapment for bilayers, and compute liposomal lipid count, internal lumen volume, and LNP $\text{N/P}$ charge stoichiometry.
+3. Reconcile encapsulation efficiency ($\text{EE}$), drug loading ($\text{DL}$), drug-to-lipid ratio ($\text{D/L}$), and total mass-balance recovery ($\text{MBR}$) across feed, encapsulated, and unencapsulated fractions.
 
-## Amphiphile packing geometry and carrier architectures
+## Amphiphile packing geometry and thermodynamic versus kinetic stability
 
-Self-assembled soft nanocarriers fall into distinct structural classes governed by amphiphile geometry and thermodynamic vs kinetic stability. Israelachvili's packing parameter relates hydrophobic tail volume v, optimal headgroup area a_0, and critical tail length l_c:
+Soft nanocarriers self-assemble from amphiphiles whose hydrophobic tails minimize aqueous exposure while hydrophilic headgroups maximize hydration and mutual electrostatic or steric separation. **Israelachvili's critical packing parameter** $P$ compares the effective hydrophobic tail volume $v$ to the cylinder defined by optimal interfacial headgroup area $a_0$ and critical fully extended chain length $l_c$:
 
-P = v / (a_0 l_c).
+$$P = \frac{v}{a_0 l_c}.$$
 
-When P < 1/3 (large headgroup, single tail), molecules pack into high-curvature spherical micelles. When 1/3 < P < 1/2, cylindrical or worm-like micelles form. When 1/2 < P < 1 (two tails, balanced headgroup such as phosphatidylcholine), planar or closed bilayer vesicles—liposomes—are favored because cylindrical curvature frustrates tail packing. When P > 1 (small headgroup, bulky polyunsaturated or branched tails), inverted hexagonal or non-lamellar phases emerge, which are intentionally leveraged inside ionizable lipid nanoparticles (LNPs) upon endosomal acidification.
+Geometric cone-versus-cylinder packing dictates equilibrium curvature:
+- **$P < \frac{1}{3}$ (conical amphiphiles, single tail, bulky headgroup):** Pack into high-curvature spherical micelles (e.g., PEG-lipids, lysolipids, many block-copolymer surfactants).
+- **$\frac{1}{3} < P < \frac{1}{2}$ (truncated cones):** Form elongated cylindrical or worm-like micelles.
+- **$\frac{1}{2} < P < 1$ (nearly cylindrical double-tailed phospholipids such as phosphatidylcholine):** Favor flexible planar sheets that close into hollow spherical bilayers—**liposomes**—eliminating exposed hydrophobic rims.
+- **$P > 1$ (inverted cones, small headgroup, bulky polyunsaturated or branched tails):** Promote negative curvature and inverted hexagonal ($H_{\text{II}}$) non-lamellar phases. Ionizable lipid nanoparticles (LNPs) exploit this geometry when protonated lipids ion-pair with anionic endosomal membrane phospholipids (Module 9).
 
-Architecture dictates stability upon dilution. Polymeric or surfactant micelles exist in dynamic equilibrium with free unimers above their critical micelle concentration (CMC). If a micellar suspension at concentration C_0 is diluted into a large volume such that C_total < CMC, micelles thermodynamically disassemble into unimers, dumping encapsulated hydrophobic cargo prematurely. By contrast, bilayer liposomes and core-crosslinked or LNP nanoparticles have negligible free-lipid solubility (effectively sub-nanomolar CMC), so they remain kinetically intact upon dilution unless disrupted by shear, serum lipases, or surfactant exchange.
+Architecture governs dilution stability in large fluid compartments. Surfactant and uncrosslinked polymeric micelles remain in dynamic reversible equilibrium with dissolved free unimers above the **critical micelle concentration ($\text{CMC}$)**. When a micellar stock of concentration $C_0$ is diluted by a volume factor $D_{\text{dil}}$ into a circulation compartment such that $C_{\text{total}} = C_0 / D_{\text{dil}} < \text{CMC}$, micelles thermodynamically disassemble into unimers and release hydrophobic cargo prematurely. By contrast, double-tailed phospholipid liposomes and multi-component LNPs exhibit ultra-low monomer aqueous solubilities (sub-nanomolar effective $\text{CMC}$), conferring kinetic stability against simple dilution unless disrupted by shear, serum lipases, or amphiphile exchange.
 
-## Liposome geometry and LNP charge stoichiometry
+## First-Principles Derivation
 
-Consider a spherical unilamellar liposome of outer radius R = 50 nm, bilayer thickness t_b = 4.5 nm, and mean lipid headgroup area a_0 = 0.65 nm². Counting both outer leaflet (radius R) and inner leaflet (radius R − t_b = 45.5 nm):
+### Bilayer geometric lipid count, lumen volume, and inner-to-outer leaflet asymmetry
 
-N_lip ≈ 4 π [ R² + (R − t_b)² ] / a_0 = 4π (2500 + 2070.25) / 0.65 ≈ 88,354 lipids per vesicle.
+Consider a spherical unilamellar liposome of outer radius $R$, hydrophobic-plus-headgroup bilayer thickness $t_b$, and average interfacial area per lipid molecule $a_0$. The vesicle shell comprises two concentric spherical monolayers: an outer leaflet of area $A_{\text{out}} = 4\pi R^2$ and an inner leaflet bounding the aqueous lumen at radius $R_{\text{in}} = R - t_b$ with area $A_{\text{in}} = 4\pi (R - t_b)^2$. Assuming equal headgroup packing area $a_0$ on both leaflets (a standard first-order geometric estimate; extreme curvature slightly perturbs $a_0$), the total lipid count per vesicle is:
 
-The internal aqueous lumen radius is R_in = R − t_b = 45.5 nm, giving an internal aqueous volume V_in = (4/3)π (45.5 × 10⁻⁹ m)³ = 3.946 × 10⁻²² m³ = 3.946 × 10⁻¹⁹ L. This geometric limit explains why small liposomes carry far less passive aqueous solute per lipid than larger vesicles unless active remote-loading (such as pH-gradient ion trapping) precipitates drug inside the lumen.
+$$N_{\text{lip}} = \frac{A_{\text{out}} + A_{\text{in}}}{a_0} = \frac{4\pi\left[R^2 + (R - t_b)^2\right]}{a_0}.$$
 
-For nucleic-acid LNPs, complexation relies on the dimensionless N/P ratio: moles of ionizable/cationic amine nitrogen atoms (N) divided by moles of nucleic-acid phosphate groups (P). Each nucleotide carries approximately one phosphate (~330 g/mol average per nucleotide). If 1.0 mg of synthetic nucleic acid contains 1.0 × 10⁻³ / 330 = 3.03 × 10⁻⁶ mol phosphate, achieving N/P = 6.0 with a mono-amine ionizable lipid requires 6.0 × 3.03 × 10⁻⁶ = 1.82 × 10⁻⁵ mol of ionizable lipid.
+The fraction of total lipids residing on the outer leaflet is $f_{\text{out}} = \frac{R^2}{R^2 + (R - t_b)^2}$, which exceeds $50\%$ for small vesicles ($58.1\%$ at $R = 30\text{ nm}$ with $t_b = 4.5\text{ nm}$), quantifying the curvature packing strain of small unilamellar vesicles. Meanwhile, the internal aqueous lumen volume scales with the **inner** radius cubed:
 
-## Encapsulation efficiency, drug loading, and mass balance
+$$V_{\text{in}} = \frac{4}{3}\pi (R - t_b)^3.$$
 
-Three distinct dimensionless metrics quantify payload incorporation and must never be conflated:
+Dividing lumen volume by total lipid count yields the passive trapped aqueous volume per lipid molecule:
 
-EE (%) = (m_encap / m_feed) × 100%,
-DL (%) = [ m_encap / (m_encap + m_carrier) ] × 100%,
-D/L = m_encap / m_carrier.
+$$\frac{V_{\text{in}}}{N_{\text{lip}}} = \frac{a_0}{3}\,\frac{(R - t_b)^3}{R^2 + (R - t_b)^2} \approx \frac{a_0 R}{6} \quad (R \gg t_b).$$
 
-Here m_feed is initial drug mass added, m_encap is drug retained in purified carriers, and m_carrier is total carrier excipient mass (e.g., lipids or polymer). Notice that high EE does not imply high DL: adding excess lipid raises EE toward 100% while driving DL and D/L downward, forcing a larger total excipient burden per unit payload.
+Because $V_{\text{in}} / N_{\text{lip}}$ grows linearly with $R$, passive aqueous encapsulation efficiency per mole of lipid drops steeply for ultra-small liposomes ($R < 35\text{ nm}$). Consequently, high drug-to-lipid loading inside sub-$100\text{ nm}$ liposomes typically relies on active remote-loading equilibria (such as transmembrane pH gradients that precipitate amphipathic weak bases inside the lumen) rather than simple passive trapping.
 
-Mass-balance closure provides an essential conservation check after purification (dialysis or size-exclusion chromatography):
+### Ionizable-lipid $\text{N/P}$ molar charge stoichiometry and coupling to $\text{DL}$
 
-MBR (%) = [ (m_encap + m_free) / m_feed ] × 100%,
+For nucleic-acid lipid nanoparticles, electrostatic complexation during assembly is parameterized by the dimensionless **$\text{N/P}$ ratio**: moles of ionizable amine nitrogen atoms ($n_N$) divided by moles of nucleic-acid backbone phosphate groups ($n_P$). Letting $m_{\text{NA}}$ be feed nucleic-acid mass, $M_{\text{nt}} \approx 330\text{ g/mol}$ be the average molar mass per nucleotide (one phosphate per nucleotide), and $\nu_N$ be the number of ionizable amine nitrogens per ionizable lipid molecule ($\nu_N = 1$ for a mono-amine lipid):
 
-where m_free is unencapsulated drug recovered in the filtrate. If m_feed = 10.0 mg, m_encap = 6.5 mg, and m_free = 2.0 mg, then EE = 65.0%, whereas MBR = 85.0%, leaving 1.5 mg (15.0%) unaccounted for (e.g., adsorbed to membranes, degraded, or mis-assayed). Reporting EE alone without checking MBR hides systematic payload loss.
+$$n_P = \frac{m_{\text{NA}}}{M_{\text{nt}}}, \qquad n_{\text{ion}} = \frac{(\text{N/P})\,n_P}{\nu_N} = \frac{(\text{N/P})\,m_{\text{NA}}}{\nu_N M_{\text{nt}}}.$$
+
+In a multi-component LNP where the ionizable lipid comprises molar fraction $x_{\text{ion}}$ of total lipids (with the remaining $1 - x_{\text{ion}}$ being helper phospholipid, cholesterol, and PEG-lipid of weighted mean molar mass $\bar{M}_{\text{other}}$), total lipid mass is fixed directly by $\text{N/P}$:
+
+$$m_{\text{lipid,total}} = n_{\text{ion}} \left(M_{\text{ion}} + \frac{1 - x_{\text{ion}}}{x_{\text{ion}}}\bar{M}_{\text{other}}\right) = \frac{(\text{N/P})\,m_{\text{NA}}}{\nu_N M_{\text{nt}}}\left(M_{\text{ion}} + \frac{1 - x_{\text{ion}}}{x_{\text{ion}}}\bar{M}_{\text{other}}\right).$$
+
+Combining this stoichiometric identity with encapsulation efficiency $\text{EE} = m_{\text{encap}} / m_{\text{NA}}$ yields an exact algebraic closure linking $\text{N/P}$, $\text{EE}$, and drug-to-lipid mass ratio $\text{D/L}$:
+
+$$\frac{\text{D}}{\text{L}} = \frac{m_{\text{encap}}}{m_{\text{lipid,total}}} = \frac{\text{EE}\,\nu_N M_{\text{nt}}}{(\text{N/P})\left(M_{\text{ion}} + \frac{1 - x_{\text{ion}}}{x_{\text{ion}}}\bar{M}_{\text{other}}\right)}.$$
+
+Notice that $m_{\text{NA}}$ cancels completely: increasing $\text{N/P}$ from $3$ to $6$ doubles the lipid mass per unit nucleic acid, cutting the theoretical upper bound on $\text{D/L}$ in half even at $\text{EE} = 100\%$.
+
+### Encapsulation efficiency, drug loading, and mass-balance closure
+
+Three distinct ratios govern carrier payload accounting and must never be conflated:
+
+$$\text{EE}\ (\%) = \frac{m_{\text{encap}}}{m_{\text{feed}}} \times 100\%, \qquad \text{DL}\ (\%) = \frac{m_{\text{encap}}}{m_{\text{encap}} + m_{\text{carrier}}} \times 100\%, \qquad \frac{\text{D}}{\text{L}} = \frac{m_{\text{encap}}}{m_{\text{carrier}}}.$$
+
+Notice the exact algebraic conversion $\text{DL} = \frac{\text{D/L}}{1 + \text{D/L}}$ (as fractions), which proves $\text{DL}$ is always strictly smaller than $\text{D/L}$. Critically, $\text{EE}$ measures process capture of feed drug, whereas $\text{DL}$ and $\text{D/L}$ measure excipient burden per unit delivered payload. Flooding a batch with excess lipid raises $\text{EE}$ toward $100\%$ while simultaneously depressing $\text{DL}$ and $\text{D/L}$.
+
+Purification (dialysis, ultrafiltration, or size-exclusion chromatography) separates encapsulated drug $m_{\text{encap}}$ from unencapsulated filtrate $m_{\text{free}}$. Conservation of mass defines **mass-balance recovery ($\text{MBR}$)** and unaccounted loss $m_{\text{loss}}$:
+
+$$\text{MBR}\ (\%) = \frac{m_{\text{encap}} + m_{\text{free}}}{m_{\text{feed}}} \times 100\%, \qquad m_{\text{loss}} = m_{\text{feed}} - (m_{\text{encap}} + m_{\text{free}}).$$
+
+Reporting $\text{EE}$ without verifying $\text{MBR} \approx 100\%$ hides membrane adsorption, precipitation, or chemical degradation during purification.
+
+## Worked numerical checks
+
+**1. Unilamellar liposome accounting:** For outer radius $R = 50\text{ nm}$, bilayer thickness $t_b = 4.5\text{ nm}$ ($R_{\text{in}} = 45.5\text{ nm}$), and $a_0 = 0.65\text{ nm}^2$:
+
+$$N_{\text{lip}} = \frac{4\pi\left(50^2 + 45.5^2\right)}{0.65} = \frac{4\pi (4570.25)}{0.65} \approx 88{,}356\text{ lipids}, \qquad V_{\text{in}} = \frac{4}{3}\pi (45.5 \times 10^{-9}\text{ m})^3 = 3.946 \times 10^{-19}\text{ L}.$$
+
+**2. LNP $\text{N/P}$ and $\text{DL}$ closure:** Suppose $1.0\text{ mg}$ of synthetic nucleic acid ($n_P = 1.0 \times 10^{-3} / 330 = 3.030 \times 10^{-6}\text{ mol}$) is complexed at $\text{N/P} = 6.0$ with a mono-amine ionizable lipid: required ionizable lipid is $6.0 \times 3.030 \times 10^{-6} = 1.818 \times 10^{-5}\text{ mol}$. In a separate batch with $m_{\text{feed}} = 10.0\text{ mg}$, $m_{\text{encap}} = 6.5\text{ mg}$, $m_{\text{free}} = 2.0\text{ mg}$, and $m_{\text{carrier}} = 32.5\text{ mg}$: $\text{EE} = 65.0\%$, $\text{D/L} = 0.200$, $\text{DL} = 6.5 / 39.0 = 16.67\%$, and $\text{MBR} = 85.0\%$ ($1.5\text{ mg}$ unaccounted).
+
+## Quantitative Scaling & Design Trade-Off Table
+
+Geometric scaling for spherical unilamellar liposomes ($t_b = 4.5\text{ nm}$, $a_0 = 0.65\text{ nm}^2$) illustrates why vesicular size strongly constrains passive aqueous capacity per lipid.
+
+| Outer Radius $R$ (nm) | Inner Radius $R_{\text{in}}$ (nm) | Total Lipids $N_{\text{lip}}$ | Outer Leaflet Share $f_{\text{out}}$ (%) | Internal Volume $V_{\text{in}}$ ($\text{L}$) | Lumen per Lipid $V_{\text{in}}/N_{\text{lip}}$ ($\text{nm}^3/\text{lipid}$) | Architectural Trade-Off |
+| ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 30 | 25.5 | 29,971 | 58.06 | $6.95 \times 10^{-20}$ | 2.32 | High curvature strain and tiny passive lumen; superior ECM penetration |
+| 50 | 45.5 | 88,356 | 54.70 | $3.95 \times 10^{-19}$ | 4.47 | Balanced bilayer stability and passive lumen; common synthetic baseline |
+| 100 | 95.5 | 369,649 | 52.30 | $3.65 \times 10^{-18}$ | 9.87 | $>2\times$ trapped volume per lipid vs. $50\text{ nm}$, but elevated MPS clearance |
+| 200 | 195.5 | 1,512,223 | 51.14 | $3.13 \times 10^{-17}$ | 20.70 | Near-planar bilayer with high lumen capacity; severe Renkin–Pappenheimer hindrance |
 
 ## Common mistakes
 
-- Confusing Encapsulation Efficiency (m_encap / m_feed) with Drug Loading (m_encap / (m_encap + m_carrier)).
-- Using outer radius R instead of inner radius R − t_b when computing liposome internal aqueous volume.
-- Ignoring dilution below CMC when evaluating micellar stability in large volume compartments.
-- Omitting unencapsulated filtrate mass m_free and thereby failing to verify mass-balance recovery.
+- Confusing Encapsulation Efficiency ($\text{EE} = m_{\text{encap}}/m_{\text{feed}}$) with Drug Loading ($\text{DL} = m_{\text{encap}}/(m_{\text{encap}} + m_{\text{carrier}})$) or $\text{D/L}$ ratio ($m_{\text{encap}}/m_{\text{carrier}}$).
+- Using outer radius $R$ instead of inner lumen radius $R - t_b$ when computing liposomal trapped aqueous volume $V_{\text{in}}$.
+- Treating micellar carriers as kinetically frozen without checking whether post-dilution concentration falls below the $\text{CMC}$.
+- Reporting $\text{EE}$ without recovering unencapsulated filtrate $m_{\text{free}}$ to check whether $\text{MBR}$ closes near $100\%$.
 
 ## Comparator link
 

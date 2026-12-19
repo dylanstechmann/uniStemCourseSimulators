@@ -1,8 +1,8 @@
 # Nanomedicine & Targeted Drug Delivery
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
-This original Year 4 package is an **explicitly partial, unreviewed, and formative-only** quantitative introduction to nanomedicine physics, colloidal stability, nanocarrier architecture, polymer-brush stealth, protein corona exchange, intravascular and interstitial transport, multivalent binding, endosomal escape kinetics, stimulus-responsive release, and synthetic non-clinical compartmental mass balance. All readings, synthetic datasets, worked calculations, formative questions, retrieval cards, and self-assessment cases were developed with substantial AI assistance. No third-party instructional text, figure, dataset, or problem is imported.
+This original Year 4 package is an **explicitly partial, unreviewed, and formative-only** quantitative introduction to nanomedicine physics, colloidal stability, nanocarrier architecture, polymer-brush stealth, protein corona exchange, intravascular and interstitial transport, multivalent binding, endosomal escape kinetics, stimulus-responsive release, and synthetic non-clinical compartmental mass balance. Version `0.2.0` upgrades all 14 core module readings to full KaTeX mathematics with explicit `First-Principles Derivation` sections and quantitative scaling trade-off tables, adds 14 derivation-based numeric practice items (116 total) and 14 retrieval cards (68 total), and deepens the zero-point Lot `NM-FAIL-09` audit rubric. All readings, synthetic datasets, worked calculations, formative questions, retrieval cards, and self-assessment cases were developed with substantial AI assistance. No third-party instructional text, figure, dataset, or problem is imported.
 
 ## Strict non-scope guardrails
 
@@ -30,28 +30,28 @@ These dependency links are project-planned curriculum paths and establish no uni
 
 ## Proposed 14-week schedule
 
-This 14-week calendar is an unmeasured instructional plan, not a verified workload or accredited semester. Every module and activity includes public formative items (6 items per lesson, 102 total) and retrieval cards (54 total) mapped to course outcomes.
+This 14-week calendar is an unmeasured instructional plan, not a verified workload or accredited semester. Every core module includes 7 public formative items and 4 retrieval cards (paired with 6 items and 4 cards each in the virtual lab, project rehearsal, and integrative dossier, totaling 116 items and 68 cards) mapped to course outcomes.
 
 | Week | Module / Activity | Reading & Resources | Items | Cards |
 | --- | --- | --- | ---: | ---: |
-| 1 | Module 1: Nanoscale Scaling Laws | [Surface-to-volume, Kelvin solubility & Laplace pressure](modules/01-nanoscale-scaling-kelvin-laplace.md) | 6 | 3 |
-| 2 | Module 2: Colloidal Stability & Surface Charge | [DLVO potential, Debye screening & zeta potential](modules/02-colloidal-stability-dlvo-zeta.md) | 6 | 3 |
-| 3 | Module 3: Nanocarrier Architectures | [Liposomes, micelles, LNPs, encapsulation & D/L ratio](modules/03-nanocarrier-architectures-encapsulation.md) | 6 | 3 |
-| 4 | Module 4: Polymer-Brush Stealth & PEGylation | [Flory radius & mushroom-to-brush transitions](modules/04-polymer-brush-pegylation-flory.md) | 6 | 3 |
-| 5 | Module 5: Protein Corona & Vroman Exchange | [Competitive Langmuir/kinetic adsorption & masking](modules/05-protein-corona-vroman-kinetics.md) | 6 | 3 |
-| 6 | Module 6: Intravascular Transport & Margination | [Stokes drag, Péclet number, margination & MPS clearance](modules/06-intravascular-transport-margination-mps.md) | 6 | 3 |
-| 7 | Module 7: Tissue Penetration & ECM Hindrance | [Renkin–Pappenheimer hindrance, Darcy flow & EPR heterogeneity](modules/07-tissue-penetration-renkin-darcy-epr.md) | 6 | 3 |
-| 8 | Module 8: Receptor Binding & Multivalent Avidity | [Multivalent cooperativity vs off-target density trade-offs](modules/08-receptor-binding-multivalent-avidity.md) | 6 | 3 |
-| 9 | Module 9: Endosomal Uptake & Escape Bottlenecks | [pH-triggered release & endosomal escape kinetic yield](modules/09-endosomal-uptake-escape-bottleneck.md) | 6 | 3 |
-| 10 | Module 10: Stimulus-Responsive Release Kinetics | [Diffusion, matrix erosion, pH/redox triggers & burst audit](modules/10-stimulus-responsive-release-kinetics.md) | 6 | 3 |
-| 11 | Module 11: Preclinical Compartmental Kinetics | [Synthetic two-compartment AUC, clearance & targeting ratio](modules/11-compartmental-delivery-mass-balance.md) | 6 | 3 |
-| 12 | Module 12 & Virtual Lab 1 | [Colloidal metrology foundations](modules/12-characterization-metrology-and-pdi-statistics.md); [Virtual lab 1: DLS, zeta & mass-balance metrology](labs/nanomedicine-metrology-lab.md) and [CSV](labs/nanoparticle-metrology.csv) | 12 | 7 |
-| 13 | Module 13 & Optional Carrier Project | [Multi-constraint carrier trade-offs](modules/13-multiconstraint-carrier-tradeoffs.md); [Optional carrier design project guide](assignments/nanocarrier-design-project-guide.md) and [CSV](assignments/nanocarrier-candidates.csv) | 12 | 7 |
-| 14 | Module 14 & Integrative Dossier | [Cumulative failure & evidence audit](modules/14-cumulative-failure-and-evidence-audit.md); [Assignment 1: failure & evidence dossier](assignments/coursework-01-failure-and-evidence-dossier.md) | 12 | 7 |
+| 1 | Module 1: Nanoscale Scaling Laws | [Surface-to-volume, Kelvin solubility & Laplace pressure](modules/01-nanoscale-scaling-kelvin-laplace.md) | 7 | 4 |
+| 2 | Module 2: Colloidal Stability & Surface Charge | [DLVO potential, Debye screening & zeta potential](modules/02-colloidal-stability-dlvo-zeta.md) | 7 | 4 |
+| 3 | Module 3: Nanocarrier Architectures | [Liposomes, micelles, LNPs, encapsulation & D/L ratio](modules/03-nanocarrier-architectures-encapsulation.md) | 7 | 4 |
+| 4 | Module 4: Polymer-Brush Stealth & PEGylation | [Flory radius & mushroom-to-brush transitions](modules/04-polymer-brush-pegylation-flory.md) | 7 | 4 |
+| 5 | Module 5: Protein Corona & Vroman Exchange | [Competitive Langmuir/kinetic adsorption & masking](modules/05-protein-corona-vroman-kinetics.md) | 7 | 4 |
+| 6 | Module 6: Intravascular Transport & Margination | [Stokes drag, Péclet number, margination & MPS clearance](modules/06-intravascular-transport-margination-mps.md) | 7 | 4 |
+| 7 | Module 7: Tissue Penetration & ECM Hindrance | [Renkin–Pappenheimer hindrance, Darcy flow & EPR heterogeneity](modules/07-tissue-penetration-renkin-darcy-epr.md) | 7 | 4 |
+| 8 | Module 8: Receptor Binding & Multivalent Avidity | [Multivalent cooperativity vs off-target density trade-offs](modules/08-receptor-binding-multivalent-avidity.md) | 7 | 4 |
+| 9 | Module 9: Endosomal Uptake & Escape Bottlenecks | [pH-triggered release & endosomal escape kinetic yield](modules/09-endosomal-uptake-escape-bottleneck.md) | 7 | 4 |
+| 10 | Module 10: Stimulus-Responsive Release Kinetics | [Diffusion, matrix erosion, pH/redox triggers & burst audit](modules/10-stimulus-responsive-release-kinetics.md) | 7 | 4 |
+| 11 | Module 11: Preclinical Compartmental Kinetics | [Synthetic two-compartment AUC, clearance & targeting ratio](modules/11-compartmental-delivery-mass-balance.md) | 7 | 4 |
+| 12 | Module 12 & Virtual Lab 1 | [Colloidal metrology foundations](modules/12-characterization-metrology-and-pdi-statistics.md); [Virtual lab 1: DLS, zeta & mass-balance metrology](labs/nanomedicine-metrology-lab.md) and [CSV](labs/nanoparticle-metrology.csv) | 13 | 8 |
+| 13 | Module 13 & Optional Carrier Project | [Multi-constraint carrier trade-offs](modules/13-multiconstraint-carrier-tradeoffs.md); [Optional carrier design project guide](assignments/nanocarrier-design-project-guide.md) and [CSV](assignments/nanocarrier-candidates.csv) | 13 | 8 |
+| 14 | Module 14 & Integrative Dossier | [Cumulative failure & evidence audit](modules/14-cumulative-failure-and-evidence-audit.md); [Assignment 1: failure & evidence dossier](assignments/coursework-01-failure-and-evidence-dossier.md) | 13 | 8 |
 
 ## Assessment, case studio, and honest limits
 
-All practice sets (102 items across `numeric`, `single_choice`, `multiple_select`, `data_interpretation`, `file_upload`, and `structured` formats) are public, ungraded formative checks with unlimited retries. Week 12 provides a synthetic-data metrology lab with CSV upload verification and missing-record handling. Week 13 pairs an open rehearsal practice set on synthetic candidates (`NR-01`, `NR-02`) with a zero-point optional project (`type: "project"`, `mode: "self-assessment"`) and five private Case studio self-check milestones (`:project-m1-*` through `:project-m5-*`) on separate candidates (`NP-A`, `NP-B`, `NP-C`). Week 14 concludes with an integrative failure-audit dossier and one zero-point integrative case (`nanomedicine:case`).
+All practice sets (116 items across `numeric`, `single_choice`, `multiple_select`, `data_interpretation`, `file_upload`, and `structured` formats, paired with 68 retrieval cards) are public, ungraded formative checks with unlimited retries. Week 12 provides a synthetic-data metrology lab with CSV upload verification and missing-record handling. Week 13 pairs an open rehearsal practice set on synthetic candidates (`NR-01`, `NR-02`) with a zero-point optional project (`type: "project"`, `mode: "self-assessment"`) and five private Case studio self-check milestones (`:project-m1-*` through `:project-m5-*`) on separate candidates (`NP-A`, `NP-B`, `NP-C`). Week 14 concludes with an integrative failure-audit dossier and one deepened zero-point integrative case (`nanomedicine:case`).
 
 Workload has not been measured (`estimated_total_hours: null`, `estimated_hours_per_week: null`), and qualified domain review has not yet occurred (`review.status: "unreviewed"`).
 

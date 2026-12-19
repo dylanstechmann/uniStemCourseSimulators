@@ -163,7 +163,7 @@ def test_coupled_architecture_window_and_interface_threshold_failure():
 
 
 def test_biomaterials_open_delivery_preserves_partial_boundary():
-    assert len(NEW) == 14 and MANIFEST["version"] == "0.6.0"
+    assert len(NEW) == 14 and MANIFEST["version"] == "0.7.0"
     assert (
         MANIFEST["maturity"] == "partial"
         and MANIFEST["review"]["status"] == "unreviewed"

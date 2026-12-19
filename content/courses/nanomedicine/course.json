@@ -6,7 +6,7 @@
   "domain": "Nanomedicine",
   "level": "Year 4",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "Original Year 4 nanomedicine readings, synthetic metrology/candidate datasets, worked calculations, 102 formative practice items, 54 retrieval cards, and 6 zero-point Case studio entries developed with substantial AI assistance on 2026-12-13. All five MIT OCW comparators are link-only; no external text, figure, code, protocol, problem, or dataset was imported."
+      "Original Year 4 nanomedicine readings, synthetic metrology/candidate datasets, worked calculations, 102 formative practice items, 54 retrieval cards, and 6 zero-point Case studio entries developed with substantial AI assistance on 2026-12-13. All five MIT OCW comparators are link-only; no external text, figure, code, protocol, problem, or dataset was imported.",
+      "Version 0.2.0 Wave 6B quantitative deepening developed with substantial AI assistance on 2026-12-19: upgraded all 14 core module readings (modules 01–14) to full KaTeX mathematics with First-Principles Derivations and Quantitative Scaling & Design Trade-Off Tables (~1,275–1,785 words each), added 14 derivation-based numeric practice items (116 total) and 14 retrieval cards (68 total), deepened the integrative Lot NM-FAIL-09 Case studio audit rubric, and corrected the Module 6 worked-example Pe_shear arithmetic (0.331). All five MIT OCW comparators remain strictly link-only; clinical trial design, human dosing, regulatory pathways, GMP release, and commercialization remain strictly excluded."
     ]
   },
   "prerequisites": {
@@ -667,12 +668,14 @@
             "nanomedicine-1:laplace-pressure",
             "nanomedicine-1:shell-fraction",
             "nanomedicine-1:ostwald-mechanism",
-            "nanomedicine-1:scaling-validity"
+            "nanomedicine-1:scaling-validity",
+            "nanomedicine-1:deep-deriv-calc"
           ],
           "card_ids": [
             "nanomedicine-card-1",
             "nanomedicine-card-2",
-            "nanomedicine-card-3"
+            "nanomedicine-card-3",
+            "nanomedicine-card-55"
           ]
         }
       ]
@@ -700,12 +703,14 @@
             "nanomedicine-2:dlvo-net-5mm",
             "nanomedicine-2:kappa-r-ratio",
             "nanomedicine-2:zeta-water-trap",
-            "nanomedicine-2:henry-regime-di"
+            "nanomedicine-2:henry-regime-di",
+            "nanomedicine-2:deep-deriv-calc"
           ],
           "card_ids": [
             "nanomedicine-card-4",
             "nanomedicine-card-5",
-            "nanomedicine-card-6"
+            "nanomedicine-card-6",
+            "nanomedicine-card-56"
           ]
         }
       ]
@@ -733,12 +738,14 @@
             "nanomedicine-3:encap-efficiency",
             "nanomedicine-3:mass-balance-closure",
             "nanomedicine-3:packing-parameter",
-            "nanomedicine-3:micelle-cmc-dilution"
+            "nanomedicine-3:micelle-cmc-dilution",
+            "nanomedicine-3:deep-deriv-calc"
           ],
           "card_ids": [
             "nanomedicine-card-7",
             "nanomedicine-card-8",
-            "nanomedicine-card-9"
+            "nanomedicine-card-9",
+            "nanomedicine-card-57"
           ]
         }
       ]
@@ -766,12 +773,14 @@
             "nanomedicine-4:brush-thickness",
             "nanomedicine-4:overlap-parameter",
             "nanomedicine-4:mushroom-vs-brush",
-            "nanomedicine-4:peg-tradeoffs"
+            "nanomedicine-4:peg-tradeoffs",
+            "nanomedicine-4:deep-deriv-calc"
           ],
           "card_ids": [
             "nanomedicine-card-10",
             "nanomedicine-card-11",
-            "nanomedicine-card-12"
+            "nanomedicine-card-12",
+            "nanomedicine-card-58"
           ]
         }
       ]
@@ -799,12 +808,14 @@
             "nanomedicine-5:vroman-ratio",
             "nanomedicine-5:tau-relaxation",
             "nanomedicine-5:vroman-mechanism",
-            "nanomedicine-5:corona-masking-di"
+            "nanomedicine-5:corona-masking-di",
+            "nanomedicine-5:deep-deriv-calc"
           ],
           "card_ids": [
             "nanomedicine-card-13",
             "nanomedicine-card-14",
-            "nanomedicine-card-15"
+            "nanomedicine-card-15",
+            "nanomedicine-card-59"
           ]
         }
       ]
@@ -825,19 +836,21 @@
             "nanomedicine-6-objective-2",
             "nanomedicine-6-objective-3"
           ],
-          "worked_example": "At T = 310 K (k_B T = 4.28 × 10⁻²¹ J) in synthetic plasma (η = 1.2 × 10⁻³ Pa·s), a carrier of R_h = 50 nm has Stokes–Einstein diffusivity D = (4.28 × 10⁻²¹) / (6π × 1.2 × 10⁻³ × 5.0 × 10⁻⁸) = 3.78 × 10⁻¹² m²/s. At wall shear rate γ̇_w = 500 s⁻¹, particle shear Péclet number is Pe_shear = γ̇_w R_h² / D = 500 × (5 × 10⁻⁸)² / (3.78 × 10⁻¹²) = 3.31 × 10⁻⁴, whereas wall hydrodynamic drag scales as R_h² γ̇_w.",
+          "worked_example": "At T = 310 K (k_B T = 4.28 × 10⁻²¹ J) in synthetic plasma (η = 1.2 × 10⁻³ Pa·s), a carrier of R_h = 50 nm has Stokes–Einstein diffusivity D = (4.28 × 10⁻²¹) / (6π × 1.2 × 10⁻³ × 5.0 × 10⁻⁸) = 3.78 × 10⁻¹² m²/s. At wall shear rate γ̇_w = 500 s⁻¹, particle shear Péclet number is Pe_shear = γ̇_w R_h² / D = 500 × (5 × 10⁻⁸)² / (3.78 × 10⁻¹²) = 0.331, whereas wall hydrodynamic drag scales as R_h² γ̇_w.",
           "question_ids": [
             "nanomedicine-6:stokes-einstein",
             "nanomedicine-6:rms-diffusion",
             "nanomedicine-6:shear-peclet",
             "nanomedicine-6:drag-scaling",
             "nanomedicine-6:competing-clearance",
-            "nanomedicine-6:renal-cutoff"
+            "nanomedicine-6:renal-cutoff",
+            "nanomedicine-6:deep-deriv-calc"
           ],
           "card_ids": [
             "nanomedicine-card-16",
             "nanomedicine-card-17",
-            "nanomedicine-card-18"
+            "nanomedicine-card-18",
+            "nanomedicine-card-60"
           ]
         }
       ]
@@ -865,12 +878,14 @@
             "nanomedicine-7:darcy-velocity",
             "nanomedicine-7:interstitial-peclet",
             "nanomedicine-7:binding-site-barrier",
-            "nanomedicine-7:epr-heterogeneity"
+            "nanomedicine-7:epr-heterogeneity",
+            "nanomedicine-7:deep-deriv-calc"
           ],
           "card_ids": [
             "nanomedicine-card-19",
             "nanomedicine-card-20",
-            "nanomedicine-card-21"
+            "nanomedicine-card-21",
+            "nanomedicine-card-61"
           ]
         }
       ]
@@ -898,12 +913,14 @@
             "nanomedicine-8:superselectivity-concept",
             "nanomedicine-8:ligand-crowding-risk",
             "nanomedicine-8:targeting-controls",
-            "nanomedicine-8:avidity-slope-di"
+            "nanomedicine-8:avidity-slope-di",
+            "nanomedicine-8:deep-deriv-calc"
           ],
           "card_ids": [
             "nanomedicine-card-22",
             "nanomedicine-card-23",
-            "nanomedicine-card-24"
+            "nanomedicine-card-24",
+            "nanomedicine-card-62"
           ]
         }
       ]
@@ -931,12 +948,14 @@
             "nanomedicine-9:henderson-74",
             "nanomedicine-9:henderson-55",
             "nanomedicine-9:pka-window",
-            "nanomedicine-9:uptake-vs-escape"
+            "nanomedicine-9:uptake-vs-escape",
+            "nanomedicine-9:deep-deriv-calc"
           ],
           "card_ids": [
             "nanomedicine-card-25",
             "nanomedicine-card-26",
-            "nanomedicine-card-27"
+            "nanomedicine-card-27",
+            "nanomedicine-card-63"
           ]
         }
       ]
@@ -964,12 +983,14 @@
             "nanomedicine-10:baseline-leakage",
             "nanomedicine-10:switching-ratio",
             "nanomedicine-10:higuchi-domain",
-            "nanomedicine-10:burst-audit"
+            "nanomedicine-10:burst-audit",
+            "nanomedicine-10:deep-deriv-calc"
           ],
           "card_ids": [
             "nanomedicine-card-28",
             "nanomedicine-card-29",
-            "nanomedicine-card-30"
+            "nanomedicine-card-30",
+            "nanomedicine-card-64"
           ]
         }
       ]
@@ -997,12 +1018,14 @@
             "nanomedicine-11:terminal-auc-share",
             "nanomedicine-11:targeting-efficiency",
             "nanomedicine-11:nonclinical-boundary",
-            "nanomedicine-11:auc-misconception"
+            "nanomedicine-11:auc-misconception",
+            "nanomedicine-11:deep-deriv-calc"
           ],
           "card_ids": [
             "nanomedicine-card-31",
             "nanomedicine-card-32",
-            "nanomedicine-card-33"
+            "nanomedicine-card-33",
+            "nanomedicine-card-65"
           ]
         }
       ]
@@ -1030,12 +1053,14 @@
             "nanomedicine-12:mbr-theory",
             "nanomedicine-12:dz-vs-dnum",
             "nanomedicine-12:missing-zeta-rule",
-            "nanomedicine-12:metrology-interpretation"
+            "nanomedicine-12:metrology-interpretation",
+            "nanomedicine-12:deep-deriv-calc"
           ],
           "card_ids": [
             "nanomedicine-card-34",
             "nanomedicine-card-35",
-            "nanomedicine-card-36"
+            "nanomedicine-card-36",
+            "nanomedicine-card-66"
           ]
         }
       ]
@@ -1098,12 +1123,14 @@
             "nanomedicine-13:relative-gain",
             "nanomedicine-13:hard-constraint-logic",
             "nanomedicine-13:radius-conflict",
-            "nanomedicine-13:coupled-tradeoffs"
+            "nanomedicine-13:coupled-tradeoffs",
+            "nanomedicine-13:deep-deriv-calc"
           ],
           "card_ids": [
             "nanomedicine-card-41",
             "nanomedicine-card-42",
-            "nanomedicine-card-43"
+            "nanomedicine-card-43",
+            "nanomedicine-card-67"
           ]
         }
       ]
@@ -1166,12 +1193,14 @@
             "nanomedicine-14:collapse-factor",
             "nanomedicine-14:evidence-classification",
             "nanomedicine-14:nonscope-audit",
-            "nanomedicine-14:audit-checks"
+            "nanomedicine-14:audit-checks",
+            "nanomedicine-14:deep-deriv-calc"
           ],
           "card_ids": [
             "nanomedicine-card-48",
             "nanomedicine-card-49",
-            "nanomedicine-card-50"
+            "nanomedicine-card-50",
+            "nanomedicine-card-68"
           ]
         }
       ]
@@ -1231,9 +1260,10 @@
         "nanomedicine-1:laplace-pressure",
         "nanomedicine-1:shell-fraction",
         "nanomedicine-1:ostwald-mechanism",
-        "nanomedicine-1:scaling-validity"
+        "nanomedicine-1:scaling-validity",
+        "nanomedicine-1:deep-deriv-calc"
       ],
-      "points": 7
+      "points": 8
     },
     {
       "id": "nanomedicine-2-practice",
@@ -1255,9 +1285,10 @@
         "nanomedicine-2:dlvo-net-5mm",
         "nanomedicine-2:kappa-r-ratio",
         "nanomedicine-2:zeta-water-trap",
-        "nanomedicine-2:henry-regime-di"
+        "nanomedicine-2:henry-regime-di",
+        "nanomedicine-2:deep-deriv-calc"
       ],
-      "points": 7
+      "points": 8
     },
     {
       "id": "nanomedicine-3-practice",
@@ -1279,9 +1310,10 @@
         "nanomedicine-3:encap-efficiency",
         "nanomedicine-3:mass-balance-closure",
         "nanomedicine-3:packing-parameter",
-        "nanomedicine-3:micelle-cmc-dilution"
+        "nanomedicine-3:micelle-cmc-dilution",
+        "nanomedicine-3:deep-deriv-calc"
       ],
-      "points": 6
+      "points": 7
     },
     {
       "id": "nanomedicine-4-practice",
@@ -1302,9 +1334,10 @@
         "nanomedicine-4:brush-thickness",
         "nanomedicine-4:overlap-parameter",
         "nanomedicine-4:mushroom-vs-brush",
-        "nanomedicine-4:peg-tradeoffs"
+        "nanomedicine-4:peg-tradeoffs",
+        "nanomedicine-4:deep-deriv-calc"
       ],
-      "points": 7
+      "points": 8
     },
     {
       "id": "nanomedicine-5-practice",
@@ -1325,9 +1358,10 @@
         "nanomedicine-5:vroman-ratio",
         "nanomedicine-5:tau-relaxation",
         "nanomedicine-5:vroman-mechanism",
-        "nanomedicine-5:corona-masking-di"
+        "nanomedicine-5:corona-masking-di",
+        "nanomedicine-5:deep-deriv-calc"
       ],
-      "points": 7
+      "points": 8
     },
     {
       "id": "nanomedicine-6-practice",
@@ -1348,9 +1382,10 @@
         "nanomedicine-6:shear-peclet",
         "nanomedicine-6:drag-scaling",
         "nanomedicine-6:competing-clearance",
-        "nanomedicine-6:renal-cutoff"
+        "nanomedicine-6:renal-cutoff",
+        "nanomedicine-6:deep-deriv-calc"
       ],
-      "points": 6
+      "points": 7
     },
     {
       "id": "nanomedicine-7-practice",
@@ -1371,9 +1406,10 @@
         "nanomedicine-7:darcy-velocity",
         "nanomedicine-7:interstitial-peclet",
         "nanomedicine-7:binding-site-barrier",
-        "nanomedicine-7:epr-heterogeneity"
+        "nanomedicine-7:epr-heterogeneity",
+        "nanomedicine-7:deep-deriv-calc"
       ],
-      "points": 6
+      "points": 7
     },
     {
       "id": "nanomedicine-8-practice",
@@ -1394,9 +1430,10 @@
         "nanomedicine-8:superselectivity-concept",
         "nanomedicine-8:ligand-crowding-risk",
         "nanomedicine-8:targeting-controls",
-        "nanomedicine-8:avidity-slope-di"
+        "nanomedicine-8:avidity-slope-di",
+        "nanomedicine-8:deep-deriv-calc"
       ],
-      "points": 8
+      "points": 9
     },
     {
       "id": "nanomedicine-9-practice",
@@ -1417,9 +1454,10 @@
         "nanomedicine-9:henderson-74",
         "nanomedicine-9:henderson-55",
         "nanomedicine-9:pka-window",
-        "nanomedicine-9:uptake-vs-escape"
+        "nanomedicine-9:uptake-vs-escape",
+        "nanomedicine-9:deep-deriv-calc"
       ],
-      "points": 6
+      "points": 7
     },
     {
       "id": "nanomedicine-10-practice",
@@ -1440,9 +1478,10 @@
         "nanomedicine-10:baseline-leakage",
         "nanomedicine-10:switching-ratio",
         "nanomedicine-10:higuchi-domain",
-        "nanomedicine-10:burst-audit"
+        "nanomedicine-10:burst-audit",
+        "nanomedicine-10:deep-deriv-calc"
       ],
-      "points": 6
+      "points": 7
     },
     {
       "id": "nanomedicine-11-practice",
@@ -1464,9 +1503,10 @@
         "nanomedicine-11:terminal-auc-share",
         "nanomedicine-11:targeting-efficiency",
         "nanomedicine-11:nonclinical-boundary",
-        "nanomedicine-11:auc-misconception"
+        "nanomedicine-11:auc-misconception",
+        "nanomedicine-11:deep-deriv-calc"
       ],
-      "points": 6
+      "points": 7
     },
     {
       "id": "nanomedicine-12-practice",
@@ -1487,9 +1527,10 @@
         "nanomedicine-12:mbr-theory",
         "nanomedicine-12:dz-vs-dnum",
         "nanomedicine-12:missing-zeta-rule",
-        "nanomedicine-12:metrology-interpretation"
+        "nanomedicine-12:metrology-interpretation",
+        "nanomedicine-12:deep-deriv-calc"
       ],
-      "points": 7
+      "points": 8
     },
     {
       "id": "nanomedicine-week12-metrology-lab",
@@ -1533,9 +1574,10 @@
         "nanomedicine-13:relative-gain",
         "nanomedicine-13:hard-constraint-logic",
         "nanomedicine-13:radius-conflict",
-        "nanomedicine-13:coupled-tradeoffs"
+        "nanomedicine-13:coupled-tradeoffs",
+        "nanomedicine-13:deep-deriv-calc"
       ],
-      "points": 7
+      "points": 8
     },
     {
       "id": "nanomedicine-project-rehearsal-practice",
@@ -1581,9 +1623,10 @@
         "nanomedicine-14:collapse-factor",
         "nanomedicine-14:evidence-classification",
         "nanomedicine-14:nonscope-audit",
-        "nanomedicine-14:audit-checks"
+        "nanomedicine-14:audit-checks",
+        "nanomedicine-14:deep-deriv-calc"
       ],
-      "points": 7
+      "points": 8
     },
     {
       "id": "nanomedicine-15-practice",
@@ -1658,10 +1701,10 @@
   "accessibility": {
     "language": "en",
     "reading_format": "markdown",
-    "math_format": "unicode-text",
-    "diagram_policy": "Version 0.1.0 contains no imported diagrams; future diagrams require text alternatives and explicit license tracking.",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "Version 0.2.0 contains no imported diagrams; future diagrams require text alternatives and explicit license tracking.",
     "known_issues": [
-      "Unicode mathematical expressions await structured MathML/LaTeX alternatives and assistive-technology review."
+      "Core modules 01–14 use KaTeX LaTeX mathematics while practice prompts, retrieval cards, and lab/assignment sheets retain Unicode text math; full MathML/assistive-technology review remains open."
     ],
     "review_status": "unreviewed"
   },
@@ -1670,6 +1713,11 @@
       "version": "0.1.0",
       "date": "2026-12-13",
       "summary": "Initial original Year 4 nanomedicine package (14 weeks, 17 modules/lessons, 102 formative items, 54 retrieval cards, 2 synthetic CSV resources, and 6 zero-point Case studio records). Strictly excludes clinical trial design, human dosing, regulatory pathways, GMP release, distribution, and commercialization; remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-19",
+      "summary": "Deepened all 14 core module readings to full KaTeX mathematics with First-Principles Derivations and Quantitative Scaling & Design Trade-Off Tables, added 14 derivation-based numeric items (102 -> 116) and 14 retrieval cards (54 -> 68), expanded the zero-point nanomedicine:case audit rubric, and reconciled Module 6 shear Péclet worked-example arithmetic while preserving partial maturity, unreviewed status, formative-only grading, and strict non-clinical/non-GMP exclusions."
     }
   ],
   "limitations": [

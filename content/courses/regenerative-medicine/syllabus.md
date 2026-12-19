@@ -1,6 +1,6 @@
 # Regenerative Medicine
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 Quantitative Year 4 regenerative medicine and tissue engineering connecting fibrotic-vs-parenchymal repair ODEs, Gibson-Ashby ECM remodeling, Krogh and Thiele oxygen transport ceilings, VEGF angiogenic sprouting, M1/M2 immune encapsulation, bioreactor shear and viscoelasticity, decellularized ECM mass transfer, power-law biofabrication printability, morphogen-depot receptor occupancy, parenchymal hepatic/renal/cardiac/neural surrogates, organoid necrotic-core scaling, endpoint verification pitfalls, and model-identifiability analysis across synthetic models.
 
@@ -23,24 +23,24 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Regenerative Competence vs. Fibrotic Repair Dynamics](modules/01-regeneration-vs-fibrotic-repair.md) | 6 | 4 |
-| 2 | [ECM Remodeling & Scaffold Degradation-Neotissue Modulus Matching](modules/02-ecm-remodeling-modulus-matching.md) | 6 | 4 |
-| 3 | [Construct Mass Transport Ceilings: Krogh Cylinders & Thiele Hypoxia Bounds](modules/03-construct-oxygen-transport-ceilings.md) | 6 | 4 |
-| 4 | [Vascularization & Angiogenic Sprouting Kinetics](modules/04-vascularization-angiogenic-sprouting.md) | 6 | 4 |
-| 5 | [Biomaterial-Immune Host Response Dynamics: Macrophages & Encapsulation](modules/05-biomaterial-immune-host-response.md) | 6 | 4 |
-| 6 | [Mechanobiological Conditioning in Bioreactors: Shear, Strain & Viscoelasticity](modules/06-mechanobiological-bioreactor-conditioning.md) | 6 | 4 |
-| 7 | [Decellularized ECM (dECM) Matrices: Mass Transfer & Integrity Trade-Offs](modules/07-decellularized-ecm-matrices.md) | 6 | 4 |
-| 8 | [Biofabrication & Cell-Laden Hydrogel Printability vs. Viability Trade-Offs](modules/08-biofabrication-hydrogel-printability.md) | 6 | 4 |
-| 9 | [Morphogen-Releasing Depot Kinetics: Fickian vs. Zero-Order Delivery](modules/09-morphogen-release-depot-kinetics.md) | 6 | 4 |
-| 10 | [Parenchymal Organ-Module Models I: Hepatic Clearance & Renal Filtration](modules/10-hepatic-renal-organ-modules.md) | 6 | 4 |
-| 11 | [Parenchymal Organ-Module Models II: Excitable Cardiac & Neural Constructs](modules/11-cardiac-neural-tissue-constructs.md) | 6 | 4 |
+| 1 | [Regenerative Competence vs. Fibrotic Repair Dynamics](modules/01-regeneration-vs-fibrotic-repair.md) | 7 | 5 |
+| 2 | [ECM Remodeling & Scaffold Degradation-Neotissue Modulus Matching](modules/02-ecm-remodeling-modulus-matching.md) | 7 | 5 |
+| 3 | [Construct Mass Transport Ceilings: Krogh Cylinders & Thiele Hypoxia Bounds](modules/03-construct-oxygen-transport-ceilings.md) | 7 | 5 |
+| 4 | [Vascularization & Angiogenic Sprouting Kinetics](modules/04-vascularization-angiogenic-sprouting.md) | 7 | 5 |
+| 5 | [Biomaterial-Immune Host Response Dynamics: Macrophages & Encapsulation](modules/05-biomaterial-immune-host-response.md) | 7 | 5 |
+| 6 | [Mechanobiological Conditioning in Bioreactors: Shear, Strain & Viscoelasticity](modules/06-mechanobiological-bioreactor-conditioning.md) | 7 | 5 |
+| 7 | [Decellularized ECM (dECM) Matrices: Mass Transfer & Integrity Trade-Offs](modules/07-decellularized-ecm-matrices.md) | 7 | 5 |
+| 8 | [Biofabrication & Cell-Laden Hydrogel Printability vs. Viability Trade-Offs](modules/08-biofabrication-hydrogel-printability.md) | 7 | 5 |
+| 9 | [Morphogen-Releasing Depot Kinetics: Fickian vs. Zero-Order Delivery](modules/09-morphogen-release-depot-kinetics.md) | 7 | 5 |
+| 10 | [Parenchymal Organ-Module Models I: Hepatic Clearance & Renal Filtration](modules/10-hepatic-renal-organ-modules.md) | 7 | 5 |
+| 11 | [Parenchymal Organ-Module Models II: Excitable Cardiac & Neural Constructs](modules/11-cardiac-neural-tissue-constructs.md) | 7 | 5 |
 | 12 | [Virtual Lab: Synthetic Construct Oxygen, Modulus-Retention & Angiogenesis Reconciliation](labs/regen-construct-transport-lab.md) | 6 | 4 |
-| 13 | [Organoid Scaling, Self-Organization & Necrotic-Core Boundaries](modules/12-organoid-scaling-necrotic-boundaries.md); [Multi-Scale Construct Viability, Vascularity & Mechanics Audit Project Guide (Optional, Ungraded)](assignments/regen-construct-audit-project-guide.md) | 12 | 8 |
+| 13 | [Organoid Scaling, Self-Organization & Necrotic-Core Boundaries](modules/12-organoid-scaling-necrotic-boundaries.md); [Multi-Scale Construct Viability, Vascularity & Mechanics Audit Project Guide (Optional, Ungraded)](assignments/regen-construct-audit-project-guide.md) | 13 | 9 |
 | 14 | [Construct Verification & Surrogate-vs-Functional Endpoint Pitfalls](modules/13-surrogate-vs-functional-endpoints.md); [Cumulative Synthesis: Construct-Failure Auditing & Model-Identifiability Case](modules/14-cumulative-synthesis-identifiability-case.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 16 modules/lessons, 96 public practice items (numeric, data interpretation, multiple-select, and single-choice, including 16 `authored-variants-v1` variants), 64 retrieval cards, 1 synthetic construct transport/remodeling CSV lab (`labs/regen-construct-transport-lab.md`), 1 optional multi-scale construct audit project guide (`assignments/regen-construct-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 zero-point Case studio self-checks. All checks are ungraded formative practice with unlimited retries and no academic credit.
+Current formative inventory: 16 modules/lessons, 108 public practice items (numeric, data interpretation, multiple-select, and single-choice, including 16 `authored-variants-v1` variants), 76 retrieval cards, 1 synthetic construct transport/remodeling CSV lab (`labs/regen-construct-transport-lab.md`), 1 optional multi-scale construct audit project guide (`assignments/regen-construct-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 zero-point Case studio self-checks. All checks are ungraded formative practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

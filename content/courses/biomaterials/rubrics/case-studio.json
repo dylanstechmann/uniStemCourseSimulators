@@ -223,12 +223,13 @@
     },
     {
       "id": "biomaterials:fabrication-implant-case",
-      "prompt": "Integrated fabrication, regeneration, and implant dossier (Week 14). Screen synthetic candidate constructs across extrusion wall shear, Krogh oxygen diffusion, bone stress retention, modified Goodman fatigue, and Faraday ion release, then identify the missing experimental evidence and out-of-scope clinical/regulatory boundaries.",
+      "prompt": "Integrated fabrication, regeneration, and implant dossier (Week 14). Screen synthetic candidate constructs across non-compensatory mechanical, transport, and electrochemical gates: Rabinowitsch–Mooney power-law wall shear stress and nozzle driving pressure drop (ΔP = 2 L τ_w / R), both simplified Krogh radius R_max and exact finite-capillary Krogh–Erlang oxygenation C(R), iso-strain bone stress retention, modified Goodman fatigue safety factor and Basquin mean-stress cycle-life penalty, and Faraday ion-release rate with mixed-potential galvanic area-ratio amplification. Document the missing experimental evidence and state explicit out-of-scope clinical translation, regulatory (FDA/EMA), and commercialization boundaries.",
       "mode": "self-assessment",
       "objective_ids": [
         "biomaterials-21-objective-1",
         "biomaterials-22-objective-1",
         "biomaterials-23-objective-1",
+        "biomaterials-23-objective-2",
         "biomaterials-23-objective-3",
         "biomaterials-24-objective-1",
         "biomaterials-24-objective-2"
@@ -236,25 +237,37 @@
       "rubric": [
         {
           "id": "fab-implant-criterion-1",
-          "criterion": "I computed Rabinowitsch power-law wall shear stress and Krogh oxygen radius in consistent SI units before applying gates.",
+          "criterion": "I computed Rabinowitsch–Mooney power-law wall shear stress τ_w, nozzle pressure drop ΔP = 2 L τ_w / R, and both simplified Krogh R_max and finite-capillary Krogh–Erlang C(R) sensitivity in consistent SI units before applying gates.",
           "points": 0,
           "levels": []
         },
         {
           "id": "fab-implant-criterion-2",
-          "criterion": "I evaluated stress retention, Goodman fatigue safety factor, and Faraday ion-release rate without averaging across gates.",
+          "criterion": "I evaluated iso-strain bone stress retention, modified Goodman fatigue safety factor n_G, Basquin mean-stress life penalty (1 − σ_m/σ_uts)^(−1/b), and Faraday ion-release rate without averaging across non-compensatory gates.",
           "points": 0,
           "levels": []
         },
         {
           "id": "fab-implant-criterion-3",
-          "criterion": "I documented missing rheology-viability, immune/capsule, and fretting-fatigue evidence and excluded clinical or FDA/EMA claims.",
+          "criterion": "I analyzed coupled redesign trade-offs (for example, how enlarging nozzle radius R cuts shear as R^(−3n) while lowering resolution, or how porous lattices raise bone stress retention while reducing endurance limit and increasing corrosion area).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "fab-implant-criterion-4",
+          "criterion": "I checked galvanic cathode-to-anode area-ratio amplification (1 + A_c/A_a) and TIMP-buffered MMP / fibrous-capsule transport sensitivity rather than relying on single-point static properties.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "fab-implant-criterion-5",
+          "criterion": "I documented missing experimental evidence (post-print cell viability, in-vivo immune/capsule permeability, fretting-corrosion fatigue) and explicitly excluded clinical translation, FDA/EMA regulatory pathways, and commercialization.",
           "points": 0,
           "levels": []
         }
       ],
       "limitations": [
-        "Optional self-assessment rubric for the Week 14 fabrication, regeneration, and implant dossier. Responses are saved privately and never submitted, scored, or treated as clinical/regulatory review."
+        "Optional self-assessment rubric for the Week 14 fabrication, regeneration, and implant dossier. Responses are saved privately and never submitted, scored, or treated as clinical, regulatory (FDA/EMA), or commercialization review."
       ]
     }
   ]

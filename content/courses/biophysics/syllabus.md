@@ -1,6 +1,6 @@
 # Biophysics
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 Quantitative physical biology connecting statistical thermodynamics, diffusion, polymer elasticity, ionic electrostatics, membrane mechanics, ion-channel transport, molecular motors, reaction-diffusion gradients, optical/single-molecule spectroscopy, and nonequilibrium bounds across synthetic models.
 
@@ -23,24 +23,24 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Thermal Energy, Boltzmann Distributions & Two-State Macromolecular Folding](modules/01-thermal-energy-boltzmann-folding.md) | 6 | 4 |
-| 2 | [Random Walks, Diffusion Scaling, Stokes-Einstein & Smoluchowski Capture](modules/02-random-walks-diffusion-smoluchowski.md) | 6 | 4 |
-| 3 | [Polymer Biophysics: Freely Jointed vs. Worm-Like Chain & Entropic Elasticity](modules/03-polymer-biophysics-fjc-wlc.md) | 6 | 4 |
-| 4 | [Electrostatics in Ionic Solutions: Debye-Huckel Screening, Gouy-Chapman & Donnan Equilibrium](modules/04-electrostatics-debye-donnan.md) | 6 | 4 |
-| 5 | [Membrane Thermodynamics: Packing Parameter, Helfrich Bending & Phase Transitions](modules/05-membrane-thermodynamics-helfrich.md) | 6 | 4 |
-| 6 | [Ion Channels & Electrochemical Transport: Nernst, Goldman-Hodgkin-Katz & PNP Scaling](modules/06-ion-channels-ghk-pnp.md) | 6 | 4 |
-| 7 | [Excitable Membrane Energetics & Stochastic Single-Channel Markov Gating](modules/07-excitable-membranes-markov-gating.md) | 6 | 4 |
-| 8 | [Mechanochemistry & Molecular Motors: Kramers Escape, Bell Unbinding & Brownian Ratchets](modules/08-mechanochemistry-motors-bell-kramers.md) | 6 | 4 |
-| 9 | [Reaction-Diffusion Coupling, Peclet & Damkohler Numbers & Morphogen Decay Lengths](modules/09-reaction-diffusion-peclet-damkohler.md) | 6 | 4 |
-| 10 | [Optical Physics in Biology: Abbe Diffraction Limit, Shot-Noise SNR, Beer-Lambert & FRET](modules/10-optical-biophysics-abbe-fret.md) | 6 | 4 |
-| 11 | [Single-Molecule Force & Fluctuation Spectroscopy: Optical Traps, MSD & FCS](modules/11-single-molecule-traps-msd-fcs.md) | 6 | 4 |
+| 1 | [Thermal Energy, Boltzmann Distributions & Two-State Macromolecular Folding](modules/01-thermal-energy-boltzmann-folding.md) | 7 | 5 |
+| 2 | [Random Walks, Diffusion Scaling, Stokes-Einstein & Smoluchowski Capture](modules/02-random-walks-diffusion-smoluchowski.md) | 7 | 5 |
+| 3 | [Polymer Biophysics: Freely Jointed vs. Worm-Like Chain & Entropic Elasticity](modules/03-polymer-biophysics-fjc-wlc.md) | 7 | 5 |
+| 4 | [Electrostatics in Ionic Solutions: Debye-Huckel Screening, Gouy-Chapman & Donnan Equilibrium](modules/04-electrostatics-debye-donnan.md) | 7 | 5 |
+| 5 | [Membrane Thermodynamics: Packing Parameter, Helfrich Bending & Phase Transitions](modules/05-membrane-thermodynamics-helfrich.md) | 7 | 5 |
+| 6 | [Ion Channels & Electrochemical Transport: Nernst, Goldman-Hodgkin-Katz & PNP Scaling](modules/06-ion-channels-ghk-pnp.md) | 7 | 5 |
+| 7 | [Excitable Membrane Energetics & Stochastic Single-Channel Markov Gating](modules/07-excitable-membranes-markov-gating.md) | 7 | 5 |
+| 8 | [Mechanochemistry & Molecular Motors: Kramers Escape, Bell Unbinding & Brownian Ratchets](modules/08-mechanochemistry-motors-bell-kramers.md) | 7 | 5 |
+| 9 | [Reaction-Diffusion Coupling, Peclet & Damkohler Numbers & Morphogen Decay Lengths](modules/09-reaction-diffusion-peclet-damkohler.md) | 7 | 5 |
+| 10 | [Optical Physics in Biology: Abbe Diffraction Limit, Shot-Noise SNR, Beer-Lambert & FRET](modules/10-optical-biophysics-abbe-fret.md) | 7 | 5 |
+| 11 | [Single-Molecule Force & Fluctuation Spectroscopy: Optical Traps, MSD & FCS](modules/11-single-molecule-traps-msd-fcs.md) | 7 | 5 |
 | 12 | [Virtual Lab: Single-Molecule Optical Trap, FRET Histogram & Force-Rupture Reconciliation](labs/biophysics-single-molecule-lab.md) | 6 | 4 |
-| 13 | [Nonequilibrium Steady States, Entropy Production & Fluctuation-Dissipation Bounds](modules/12-nonequilibrium-fluctuation-dissipation.md); [Integrative Biophysical Assay Design & Multi-Scale Model Reconciliation Project Guide (Optional, Ungraded)](assignments/biophysics-assay-project-guide.md) | 12 | 8 |
+| 13 | [Nonequilibrium Steady States, Entropy Production & Fluctuation-Dissipation Bounds](modules/12-nonequilibrium-fluctuation-dissipation.md); [Integrative Biophysical Assay Design & Multi-Scale Model Reconciliation Project Guide (Optional, Ungraded)](assignments/biophysics-assay-project-guide.md) | 13 | 9 |
 | 14 | [Cumulative Quantitative Synthesis: Multi-Scale Physical Limits in a Synthetic Assembly](modules/13-cumulative-quantitative-synthesis.md); [Case Analysis: Model Discrimination & Experimental Identifiability in Synthetic Assemblies](modules/14-model-discrimination-case-analysis.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 16 modules/lessons, 96 public practice items (numeric, data interpretation, multiple-select, and single-choice), 64 retrieval cards, 1 synthetic single-molecule CSV lab (`labs/biophysics-single-molecule-lab.md`), 1 optional integrative assay project guide (`assignments/biophysics-assay-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.2.0, formative-only): 16 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative regime tables, and model-breakdown diagnostics), 108 public practice items (numeric, data interpretation, multiple-select, and single-choice), 76 retrieval cards, 1 synthetic single-molecule CSV lab (`labs/biophysics-single-molecule-lab.md`), 1 optional integrative assay project guide (`assignments/biophysics-assay-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

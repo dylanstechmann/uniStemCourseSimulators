@@ -1,4 +1,4 @@
-"""Biophysics 0.1.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Biophysics 0.2.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -94,36 +94,80 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     ghk_num = 1.0 * 4.0 + 0.05 * 140.0 + 0.40 * 12.0
     ghk_den = 1.0 * 150.0 + 0.05 * 12.0 + 0.40 * 120.0
 
+    kd_pair = 4.0 * math.pi * 150.0e-12 * 4.50e-9 * (1000.0 * NA_AVOGADRO)
+    keff_pair_giga = (1.0 / (1.0 / kd_pair + 1.0 / 2.00e9)) / 1e9
+    grahame_pref_mc = (2.0 * 8.85419e-12 * 78.4 * 0.025693 / 0.9614e-9) * 1e3
+
     return {
         "biophysics-1:folded-fraction": (1.0 / (1.0 + math.exp(-5.00 / (8.31446e-3 * 300.0))), ""),
         "biophysics-1:melting-temp": (144.0 / 0.450, "K"),
+        "biophysics-1:deep-deriv-calc": (
+            150.0 * (1.0 - 300.0 / 340.0)
+            + 5.00 * ((300.0 - 340.0) - 300.0 * math.log(300.0 / 340.0)),
+            "",
+        ),
         "biophysics-2:diff-time-3d": ((12.0**2) / (6.0 * 40.0), "s"),
         "biophysics-2:stokes-einstein-d": (
             (KB_SI * 298.0 / (6.0 * math.pi * 1.00e-3 * 4.00e-9)) * 1e12,
             "",
         ),
+        "biophysics-2:deep-deriv-calc": (keff_pair_giga, ""),
         "biophysics-3:wlc-force": (wlc_force_pn(40.0, 200.0, 150.0), ""),
         "biophysics-3:kratky-porod-rms": (kp_rms, "nm"),
+        "biophysics-3:deep-deriv-calc": (KBT_298 / (4.0 * 45.0 * (1.0 - 0.920) ** 2), ""),
         "biophysics-4:debye-length-mix": (debye_nm(i_mix), "nm"),
         "biophysics-4:donnan-ratio": (r_donnan, ""),
+        "biophysics-4:deep-deriv-calc": (grahame_pref_mc * math.sinh(1.500), ""),
         "biophysics-5:packing-parameter": (0.420 / (0.850 * 1.60), ""),
         "biophysics-5:tether-radius": (math.sqrt(90.0 / (2.0 * 0.050)), "nm"),
+        "biophysics-5:deep-deriv-calc": (24.0 * 25.0 / (2.0 * math.pi), ""),
         "biophysics-6:nernst-calcium": ((RT_F_MV / 2.0) * math.log(2.00 / 2.00e-4), "mV"),
         "biophysics-6:ghk-potential": (RT_F_MV * math.log(ghk_num / ghk_den), ""),
+        "biophysics-6:deep-deriv-calc": (
+            2.00e-6
+            * 96485.0
+            * (-2.000)
+            * (150.0 - 5.00 * math.exp(2.000))
+            / (1.0 - math.exp(2.000)),
+            "",
+        ),
         "biophysics-7:mean-open-time": ((1.0 / 250.0) * 1e3, "ms"),
         "biophysics-7:binomial-std": (2.00 * math.sqrt(500.0 * 0.400 * 0.600), ""),
+        "biophysics-7:deep-deriv-calc": (
+            (1.0 / (200.0 * math.exp(1.0) + 200.0 * math.exp(-1.0))) * 1e3,
+            "ms",
+        ),
         "biophysics-8:bell-koff": (0.050 * math.exp(10.0 * 0.60 / KBT_298), ""),
         "biophysics-8:motor-stall": ((KBT_298 / 8.00) * math.log(2.00e4), ""),
+        "biophysics-8:deep-deriv-calc": (
+            (KBT_298 / 0.500) * math.log((80.0 * 0.500) / (0.0250 * KBT_298)),
+            "",
+        ),
         "biophysics-9:peclet-number": (0.80 * 150.0 / 24.0, ""),
         "biophysics-9:morphogen-lambda": (rd_lambda_um(36.0, 0.090), "μm"),
+        "biophysics-9:deep-deriv-calc": (
+            2.0 * 25.0 / (math.sqrt(1.50**2 + 4.0 * 25.0 * 0.100) - 1.50),
+            "μm",
+        ),
         "biophysics-10:abbe-limit": (488.0 / (2.0 * 1.22), "nm"),
         "biophysics-10:fret-distance": (5.40 * ((1.0 - 0.200) / 0.200) ** (1.0 / 6.0), ""),
+        "biophysics-10:deep-deriv-calc": (
+            5.60
+            * ((4.00 / (2.0 / 3.0)) ** (1.0 / 6.0))
+            * (((1.0 - 0.750) / 0.750) ** (1.0 / 6.0)),
+            "nm",
+        ),
         "biophysics-11:trap-equipartition": (KBT_298 / 64.0, ""),
         "biophysics-11:fcs-diffusivity": ((0.300**2) / (4.0 * 0.450e-3), ""),
+        "biophysics-11:deep-deriv-calc": (
+            KBT_298 / (math.pi**2 * 8.388e-6 * (1200.0**2 + 1600.0**2)),
+            "",
+        ),
         "biophysics-12:sm02-kequip": (sm02_keq, ""),
         "biophysics-12:sm06-fret-r": (sm06_r, "nm"),
         "biophysics-13:cycle-affinity": (KBT_298 * math.log((80 * 150 * 100) / (8 * 5 * 1)), ""),
         "biophysics-13:tur-cv-min": (math.sqrt(2.0 / 400.0), ""),
+        "biophysics-13:deep-deriv-calc": (2.0 / (0.0500**2 * 2.00), ""),
         "biophysics-project-guide:rehearsal-debye": (debye_nm(float(r_alpha["ionic_strength_m"])), "nm"),
         "biophysics-project-guide:rehearsal-wlc": (
             wlc_force_pn(
@@ -259,13 +303,13 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_biophysics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == ("biophysics", "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == ("biophysics", "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
     assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 96 and len(CARDS) == 64 and len(CASES) == 6
+    assert len(BANK) == 108 and len(CARDS) == 76 and len(CASES) == 6
 
     expected_sources = {
         "mit-ocw-20-430j-fall-2015-calendar",

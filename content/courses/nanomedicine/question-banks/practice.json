@@ -4163,6 +4163,468 @@
           "Original nanomedicine practice item developed with AI assistance on 2026-12-13; all values synthetic."
         ]
       }
+    },
+    {
+      "id": "nanomedicine-1:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "Using the Gibbs–Thomson / Kelvin equation C(R) = C_∞ exp(2γV_m / (R_gas T R)) for a synthetic bimodal crystal suspension with C_∞ = 0.020 mol/m³, γ = 0.030 J/m², V_m = 2.0 × 10⁻⁴ m³/mol, R_gas = 8.314 J/(mol·K), and T = 310 K, compute the Ostwald ripening solubility driving difference ΔC = C(15 nm) − C(150 nm) in mmol/m³.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 6.648814592174498,
+        "unit": "",
+        "tolerance": 0.08,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute the Kelvin length L_K = 2γV_m / (R_gas T) in nm, evaluate C_∞ [exp(L_K/15) − exp(L_K/150)], and multiply by 1000 to convert mol/m³ to mmol/m³.",
+        "solution": "L_K = 4.656 nm, so C(15 nm)/C_∞ = exp(4.656/15) = 1.3640 and C(150 nm)/C_∞ = exp(4.656/150) = 1.0315. Thus ΔC = 20 × (1.3640 − 1.0315) = 6.65 mmol/m³.",
+        "lesson_ids": [
+          "nanomedicine-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine 0.2.0 first-principles derivation numeric item developed with AI assistance on 2026-12-19; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-2:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "From the DLVO critical coagulation conditions V_tot(h_max) = 0 and dV_tot/dh = 0 at κ h_max = 1, the low-potential critical inverse Debye length is κ_crit = 24π ε_0 ε_r ψ_0² / (e A_H) where e = exp(1) ≈ 2.7183. For two identical synthetic spheres with ε_0 ε_r = 6.95 × 10⁻¹⁰ F/m, ψ_0 = −0.025 V, and A_H = 8.0 × 10⁻²¹ J, compute the critical Debye screening length λ_D,crit = κ_crit⁻¹ in nm.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.6639854038808747,
+        "unit": "",
+        "tolerance": 0.01,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Invert κ_crit to obtain λ_D,crit = e A_H / (24π ε_0 ε_r ψ_0²) in meters, then multiply by 10⁹ for nm.",
+        "solution": "λ_D,crit = (2.7183 × 8.0 × 10⁻²¹) / (24π × 6.95 × 10⁻¹⁰ × 0.025²) = 6.640 × 10⁻¹⁰ m = 0.664 nm.",
+        "lesson_ids": [
+          "nanomedicine-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine 0.2.0 first-principles derivation numeric item developed with AI assistance on 2026-12-19; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-3:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic 1.50 mg nucleic-acid feed (average nucleotide molar mass 330 g/mol, one phosphate per nucleotide) is formulated with a mono-amine ionizable lipid (M_w = 720 g/mol) at N/P = 5.0. If the ionizable lipid represents 50.0 mol% of total lipids, the remaining 50.0 mol% structural lipids have average molar mass 640 g/mol, and encapsulation efficiency is EE = 88.0%, compute the resulting drug loading DL = m_encap / (m_encap + m_lipid,total) as a percentage.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4.095678664109219,
+        "unit": "",
+        "tolerance": 0.05,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find moles of phosphate n_P = m_NA / 330, multiply by N/P = 5.0 for ionizable lipid moles n_ion, compute total lipid mass n_ion × (720 + 640), and evaluate 100 × m_encap / (m_encap + m_lipid,total).",
+        "solution": "n_P = 4.545 × 10⁻⁶ mol and n_ion = 2.273 × 10⁻⁵ mol, giving m_lipid,total = 2.273 × 10⁻⁵ × 1360 g = 30.91 mg. With m_encap = 0.880 × 1.50 = 1.320 mg, DL = 100 × 1.320 / (1.320 + 30.91) = 4.10%.",
+        "lesson_ids": [
+          "nanomedicine-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine 0.2.0 first-principles derivation numeric item developed with AI assistance on 2026-12-19; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-4:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "For synthetic PEG3.4k (M_w = 3400 g/mol, monomer molar mass M_0 = 44 g/mol, step length a = 0.35 nm), chains are grafted onto a flat surface at four times the planar mushroom-to-brush crossover density σ_crit = R_F⁻² (so anchor spacing is D = R_F / 2). Using Flory radius R_F = a N^(3/5) and Alexander–de Gennes brush height L_b = N a (a / D)^(2/3), compute L_b in nm.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 7.543457579912527,
+        "unit": "",
+        "tolerance": 0.08,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute N = 3400 / 44, R_F = 0.35 × N^0.6, and D = R_F / 2; equivalently note L_b = 2^(2/3) R_F at D = R_F / 2.",
+        "solution": "N = 77.27 and R_F = 0.35 × 77.27^0.6 = 4.752 nm, so D = 2.376 nm and L_b = 77.27 × 0.35 × (0.35 / 2.376)^(2/3) = 2^(2/3) × 4.752 = 7.54 nm.",
+        "lesson_ids": [
+          "nanomedicine-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine 0.2.0 first-principles derivation numeric item developed with AI assistance on 2026-12-19; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-5:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "In a synthetic Vroman exchange model, abundant protein A (c_A = 4.0 × 10⁻⁴ M, k_on,A = 2.0 × 10⁴ M⁻¹s⁻¹, k_off,A = 2.0 s⁻¹) initially adsorbs onto a bare surface with single-species transient occupancy θ_A(t) = [k_on,A c_A / (k_on,A c_A + k_off,A)] × [1 − exp(−(k_on,A c_A + k_off,A) t)] before scarce high-affinity protein B (K_B c_B = 40.0) equilibrates. Compute the transient overshoot ratio θ_A(0.15 s) / θ_A,eq relative to A's two-component competitive equilibrium coverage θ_A,eq = K_A c_A / (1 + K_A c_A + K_B c_B).",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 6.991828558664132,
+        "unit": "",
+        "tolerance": 0.08,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute k_on,A c_A = 8.0 s⁻¹, K_A c_A = 4.0, τ_A⁻¹ = 10.0 s⁻¹, evaluate θ_A(0.15 s) and θ_A,eq = 4.0 / (1 + 4.0 + 40.0), then take their ratio.",
+        "solution": "θ_A(0.15 s) = (8.0 / 10.0) × (1 − exp(−1.5)) = 0.6215, whereas θ_A,eq = 4.0 / 45.0 = 0.08889; thus the transient overshoot ratio is 0.6215 / 0.08889 = 6.99.",
+        "lesson_ids": [
+          "nanomedicine-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine 0.2.0 first-principles derivation numeric item developed with AI assistance on 2026-12-19; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-6:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic nanocarrier of hydrodynamic radius R_h = 60 nm flows in a cylindrical microvessel of radius R_v = 50 µm at volumetric flow rate Q = 4.0 × 10⁻¹¹ m³/s in plasma of viscosity η = 1.2 × 10⁻³ Pa·s at T = 310 K (k_B T = 4.28 × 10⁻²¹ J). Combining Poiseuille wall shear rate γ̇_w = 4 Q / (π R_v³) with Stokes–Einstein diffusivity D = k_B T / (6π η R_h), compute the dimensionless particle wall-shear Péclet number Pe_s = γ̇_w R_h² / D.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.46510654205607443,
+        "unit": "",
+        "tolerance": 0.008,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert R_h = 60 × 10⁻⁹ m and R_v = 50 × 10⁻⁶ m, or use the exact reduced formula Pe_s = 24 η Q R_h³ / (k_B T R_v³).",
+        "solution": "γ̇_w = 407.4 s⁻¹ and D = 3.154 × 10⁻¹² m²/s, giving Pe_s = 407.4 × (6.0 × 10⁻⁸)² / (3.154 × 10⁻¹²) = 0.465.",
+        "lesson_ids": [
+          "nanomedicine-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine 0.2.0 first-principles derivation numeric item developed with AI assistance on 2026-12-19; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-7:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic nanocarrier of radius R_h = 30 nm and bulk diffusivity D_0 = 6.0 × 10⁻¹² m²/s penetrates an ECM slab of thickness L = 120 µm, effective pore radius r_p = 75 nm, and Darcy hydraulic conductivity K_H = κ_ECM / η = 2.0 × 10⁻¹⁰ m²/(Pa·s) under an elevated-IFP pressure gradient |∇P_i| = 50 Pa/m. Using the full Renkin–Pappenheimer hindered diffusivity D_eff = D_0 (1 − λ)² (1 − 2.104λ + 2.09λ³ − 0.95λ⁵) with λ = R_h / r_p, compute the interstitial Péclet number Pe_i = v_i L / D_eff.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.9670418208827467,
+        "unit": "",
+        "tolerance": 0.03,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute λ = 30 / 75 = 0.40, evaluate Renkin–Pappenheimer D_eff, compute Darcy velocity v_i = K_H |∇P_i|, and form v_i L / D_eff in SI units.",
+        "solution": "At λ = 0.40, D_eff / D_0 = 0.36 × 0.28243 = 0.10168, so D_eff = 6.101 × 10⁻¹³ m²/s. With v_i = 1.00 × 10⁻⁸ m/s and L = 1.20 × 10⁻⁴ m, Pe_i = 1.97.",
+        "lesson_ids": [
+          "nanomedicine-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine 0.2.0 first-principles derivation numeric item developed with AI assistance on 2026-12-19; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-8:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A multivalent synthetic carrier displays N_L = 6 independent weak ligands in its contact patch, each with dimensionless receptor-density weight x = K_1 ρ_R = 1.0, at bulk particle activity z = 0.0050. Using the Martinez-Veracoechea / Frenkel grand-canonical isotherm θ = z q / (1 + z q) with q = (1 + x)^N_L − 1, compute the exact analytical superselectivity exponent α = d(ln θ)/d(ln ρ_R) = (1 − θ) × [N_L x (1 + x)^(N_L − 1)] / [(1 + x)^N_L − 1].",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.317581024805359,
+        "unit": "",
+        "tolerance": 0.03,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate q = 2⁶ − 1 = 63, θ = (0.0050 × 63) / (1 + 0.0050 × 63), and multiply (1 − θ) by (6 × 1.0 × 2⁵) / 63.",
+        "solution": "q = 63 and z q = 0.315 give θ = 0.2395 (1 − θ = 0.7605). With d(ln q)/d(ln x) = 192 / 63 = 3.048, α = 0.7605 × 3.048 = 2.32.",
+        "lesson_ids": [
+          "nanomedicine-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine 0.2.0 first-principles derivation numeric item developed with AI assistance on 2026-12-19; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-9:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic ionizable LNP has apparent pK_a = 6.30, and its pH-gated endosomal escape rate obeys k_esc(pH) = k_max f_BH+(pH) with k_max = 0.25 h⁻¹ and Henderson–Hasselbalch protonated fraction f_BH+ = 1 / (1 + 10^(pH − pK_a)), competing against lysosomal degradation k_deg = 0.80 h⁻¹. Compute the finite-time cytosolic escape yield Y_esc(2.0 h) = [k_esc / (k_esc + k_deg)] × [1 − exp(−(k_esc + k_deg) t)] at late endosomal pH = 5.50 as a percentage.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 18.458538087696514,
+        "unit": "",
+        "tolerance": 0.2,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First compute f_BH+(5.50) = 1 / (1 + 10^(−0.80)), multiply by 0.25 h⁻¹ to obtain k_esc, then plug k_esc and k_deg = 0.80 h⁻¹ into Y_esc(2.0 h) × 100%.",
+        "solution": "f_BH+(5.50) = 0.8632 gives k_esc = 0.2158 h⁻¹ and k_tot = 1.0158 h⁻¹. Thus Y_esc(2.0 h) = 100 × (0.2158 / 1.0158) × (1 − exp(−2.0316)) = 18.46%.",
+        "lesson_ids": [
+          "nanomedicine-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine 0.2.0 first-principles derivation numeric item developed with AI assistance on 2026-12-19; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-10:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic spherical nanocarrier releases an initial surface-adsorbed burst fraction f_burst = 0.20 upon dilution, while the remaining (1 − f_burst) matrix-embedded payload follows Fickian Korsmeyer–Peppas kinetics F_matrix(t) = k_KP t^n with k_KP = 0.15 h⁻ⁿ and n = 0.43 (valid for F_matrix ≤ 0.60). Using the biphasic conservation model F_tot(t) = f_burst + (1 − f_burst) k_KP t^n, compute total cumulative release F_tot(4.0 h) as a percentage.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 41.78045972761186,
+        "unit": "",
+        "tolerance": 0.4,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate F_matrix(4.0 h) = 0.15 × 4.0^0.43 (verify ≤ 0.60), weight by (1 − f_burst) = 0.80, add f_burst = 0.20, and convert to percent.",
+        "solution": "F_matrix(4.0 h) = 0.15 × 1.8150 = 0.2723 (≤ 0.60). Therefore F_tot(4.0 h) = 0.20 + 0.80 × 0.2723 = 0.4178 = 41.78%.",
+        "lesson_ids": [
+          "nanomedicine-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine 0.2.0 first-principles derivation numeric item developed with AI assistance on 2026-12-19; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-11:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic non-clinical linear two-compartment delivery system has micro-rate constants k_10 = 0.40 h⁻¹, k_12 = 0.30 h⁻¹, k_21 = 0.25 h⁻¹, and k_20 = 0.05 h⁻¹. Using the characteristic eigenvalue equation λ² − (k_10 + k_12 + k_21 + k_20) λ + [k_10(k_21 + k_20) + k_12 k_20] = 0, compute the slow terminal elimination eigenvalue β in h⁻¹.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.1608835008437366,
+        "unit": "",
+        "tolerance": 0.003,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute trace sum S = k_10 + k_12 + k_21 + k_20 = 1.00 h⁻¹ and determinant Δ = k_10(k_21 + k_20) + k_12 k_20 = 0.135 h⁻², then evaluate β = (S − √(S² − 4Δ)) / 2.",
+        "solution": "S = 1.00 h⁻¹ and Δ = 0.40 × 0.30 + 0.30 × 0.05 = 0.135 h⁻², so β = (1.00 − √(1.00 − 0.54)) / 2 = (1.00 − 0.6782) / 2 = 0.1609 h⁻¹.",
+        "lesson_ids": [
+          "nanomedicine-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine 0.2.0 first-principles derivation numeric item developed with AI assistance on 2026-12-19; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-12:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "In a synthetic DLS measurement at T = 298 K (k_B T = 4.114 × 10⁻²¹ J), water viscosity η = 0.890 × 10⁻³ Pa·s, refractive index n = 1.333, laser wavelength λ_0 = 632.8 nm, and scattering angle θ = 90°, a second-order cumulant fit of ln|g_1(τ)| = −Γ̄τ + (μ_2/2)τ² returns mean decay rate Γ̄ = 1850 s⁻¹. Using q = (4π n / λ_0) sin(θ/2), D̄ = Γ̄ / q², and d_Z = k_B T / (3π η D̄), compute the intensity-weighted Z-average hydrodynamic diameter d_Z in nm.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 92.88562659176272,
+        "unit": "",
+        "tolerance": 1.0,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute q in m⁻¹ using λ_0 = 632.8 × 10⁻⁹ m and sin(45°) = 0.7071, find D̄ = 1850 / q², then invert Stokes–Einstein and convert meters to nm.",
+        "solution": "q = 1.872 × 10⁷ m⁻¹ (q² = 3.504 × 10¹⁴ m⁻²), giving D̄ = 5.280 × 10⁻¹² m²/s and d_Z = 4.114 × 10⁻²¹ / (3π × 0.890 × 10⁻³ × 5.280 × 10⁻¹²) = 92.89 nm.",
+        "lesson_ids": [
+          "nanomedicine-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine 0.2.0 first-principles derivation numeric item developed with AI assistance on 2026-12-19; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-13:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "In a synthetic multi-constraint Pareto model with ECM pore radius r_p = 100 nm, extravasation survival equals the Renkin–Pappenheimer hindered diffusivity ratio f_extr(λ) = (1 − λ)² (1 − 2.104λ + 2.09λ³ − 0.95λ⁵) where λ = R / r_p. For a carrier of radius R = 35 nm with f_burst = 0.10, f_circ = 0.65, f_exposed = 0.80, k_esc = 0.25 h⁻¹, and k_deg = 0.75 h⁻¹, compute net serial cytosolic delivery yield Y_net = (1 − f_burst) × f_circ × f_extr × f_exposed × Y_esc as a percentage.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.7213344213710942,
+        "unit": "",
+        "tolerance": 0.03,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute λ = 0.35, Renkin–Pappenheimer f_extr(0.35), escape branching ratio Y_esc = 0.25 / (0.25 + 0.75) = 0.25, and multiply all five serial stage factors × 100%.",
+        "solution": "At λ = 0.35, f_extr = 0.4225 × 0.34822 = 0.14712 and Y_esc = 0.25. Thus Y_net = 100 × 0.90 × 0.65 × 0.14712 × 0.80 × 0.25 = 1.721%.",
+        "lesson_ids": [
+          "nanomedicine-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine 0.2.0 first-principles derivation numeric item developed with AI assistance on 2026-12-19; all values synthetic."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-14:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "Under first-order log-variance propagation for the five-stage serial delivery model Y_net = (1 − f_burst) × f_circ × f_extr × f_exposed × Y_esc with independent fractional uncertainties δ_ret = 0.08, δ_circ = 0.15, δ_extr = 0.20, δ_exposed = 0.35, and δ_esc = 0.40, total relative variance is Σ δ_i². Compute the percentage of total log-variance attributable to the two unmeasured corona/escape stages (δ_exposed² + δ_esc²) / (Σ δ_i²) × 100%.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 80.39271485486626,
+        "unit": "",
+        "tolerance": 0.8,
+        "relative_tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Square each fractional uncertainty, sum all five squared terms, and divide (0.35² + 0.40²) by the total sum × 100%.",
+        "solution": "Σ δ_i² = 0.0064 + 0.0225 + 0.0400 + 0.1225 + 0.1600 = 0.3514. The unmeasured corona and escape stages contribute 0.2825 / 0.3514 = 80.39% of total log-variance.",
+        "lesson_ids": [
+          "nanomedicine-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original nanomedicine 0.2.0 first-principles derivation numeric item developed with AI assistance on 2026-12-19; all values synthetic."
+        ]
+      }
     }
   ]
 }

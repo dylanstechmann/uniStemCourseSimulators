@@ -254,6 +254,38 @@
       }
     },
     {
+      "id": "biophysics-1:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic globular domain has melting midpoint Tm = 340.0 K, unfolding enthalpy ΔHm = 150.0 kJ/mol at Tm, and constant unfolding heat capacity ΔCp = 5.00 kJ/(mol·K). Using the Gibbs-Helmholtz stability equation ΔG(T) = ΔHm(1 - T/Tm) + ΔCp[(T - Tm) - T ln(T/Tm)], calculate the unfolding free energy ΔG(300.0 K) in kJ/mol. Enter the numeric value in kJ/mol only.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 5.391773254538489,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate ΔHm(1 - T/Tm) first, then add ΔCp[(T - Tm) - T ln(T/Tm)] with temperatures in kelvin.",
+        "solution": "Linear term = 150.0 × (40.0/340.0) = 17.647 kJ/mol; curvature term = 5.00 × [-40.0 - 300.0 × ln(300.0/340.0)] = 5.00 × (-2.4511) = -12.255 kJ/mol, giving ΔG(300.0 K) = 5.392 kJ/mol.",
+        "lesson_ids": [
+          "biophysics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics derivation practice item developed with AI assistance for Wave 6B (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "biophysics-2:diff-time-3d",
       "type": "numeric",
       "prompt": "A synthetic solute with 3D diffusivity D = 40.0 um^2/s diffuses across a distance L = 12.0 um. Using tau = L^2 / (6D), calculate the characteristic 3D diffusive transit time in seconds. Enter the value and unit.",
@@ -500,6 +532,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-2:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "Two freely diffusing spherical proteins with diffusivities D_A = 60.0 μm²/s and D_B = 90.0 μm²/s bind at capture radius R_cap = 4.50 nm with finite intrinsic contact rate k_rxn = 2.00 × 10⁹ M⁻¹ s⁻¹ (N_A = 6.02214076 × 10²³ mol⁻¹). Using the Smoluchowski diffusion rate k_D = 4π (D_A + D_B) R_cap (1000 N_A) and the Collins-Kimball series relation 1/k_eff = 1/k_D + 1/k_rxn, calculate k_eff in units of 10⁹ M⁻¹ s⁻¹ (divide your M⁻¹ s⁻¹ value by 10⁹). Enter the numeric value only.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.4372665096029722,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert D_rel = D_A + D_B = 150.0 μm²/s = 1.50 × 10⁻¹⁰ m²/s and R_cap = 4.50 × 10⁻⁹ m into SI before combining 1/k_D + 1/k_rxn.",
+        "solution": "D_rel = 1.50 × 10⁻¹⁰ m²/s gives k_D = 4π × (1.50 × 10⁻¹⁰) × (4.50 × 10⁻⁹) × (6.02214 × 10²⁶) = 5.108 × 10⁹ M⁻¹ s⁻¹. Combining in series yields k_eff = (1/5.108 + 1/2.00)⁻¹ × 10⁹ = 1.437 × 10⁹ M⁻¹ s⁻¹, or 1.437 in units of 10⁹ M⁻¹ s⁻¹.",
+        "lesson_ids": [
+          "biophysics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics derivation practice item developed with AI assistance for Wave 6B (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -771,6 +835,38 @@
       }
     },
     {
+      "id": "biophysics-3:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic worm-like chain with persistence length Lp = 45.0 nm is stretched into the high-force transverse bending-mode regime at T = 298.0 K (kB T = 4.114 pN·nm). Using the equipartition Fourier-mode asymptotic relation 1 - x/L = sqrt(kB T / (4 F Lp)), calculate the applied tension F in pN required to reach fractional extension x/L = 0.920. Enter the numeric value in pN only.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3.5711805555555594,
+        "unit": "",
+        "tolerance": 0.04,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Square both sides of 1 - x/L = sqrt(kB T / (4 F Lp)) and solve for F = kB T / (4 Lp (1 - x/L)²).",
+        "solution": "With 1 - x/L = 0.080, (1 - x/L)² = 0.00640 and F = 4.114 / (4 × 45.0 × 0.00640) = 4.114 / 1.152 = 3.571 pN.",
+        "lesson_ids": [
+          "biophysics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics derivation practice item developed with AI assistance for Wave 6B (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "biophysics-4:debye-length-mix",
       "type": "numeric",
       "prompt": "A synthetic aqueous buffer at 298 K contains 80.0 mM NaCl and 20.0 mM CaCl2. Using lambda_D = 0.304 / sqrt(I) nm, compute the Debye screening length in nm. Enter the value and unit.",
@@ -1038,6 +1134,38 @@
       }
     },
     {
+      "id": "biophysics-4:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A planar anionic lipid membrane sits in a symmetric 1:1 aqueous electrolyte (z = 1) at T = 298.15 K with ε₀ = 8.85419 × 10⁻¹² F/m, εᵣ = 78.4, kB T / e = 25.693 mV, and Debye length λ_D = 0.9614 nm. Using the exact 1D nonlinear Gouy-Chapman (Grahame) equation σ = (2 ε₀ εᵣ kB T / (z e λ_D)) sinh(z e ψ₀ / (2 kB T)), compute the magnitude of the surface charge density |σ| in mC/m² when |ψ₀| = 77.079 mV (|e ψ₀ / (kB T)| = 3.000). Enter the numeric value in mC/m² only.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 79.00203135737088,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate the prefactor 2 ε₀ εᵣ (kB T / e) / λ_D in C/m², multiply by sinh(3.000 / 2) = sinh(1.500), and convert to mC/m².",
+        "solution": "Prefactor = 2 × (8.85419 × 10⁻¹²) × 78.4 × 0.025693 / (0.9614 × 10⁻⁹) = 37.103 mC/m². Multiplying by sinh(1.500) = 2.12928 yields |σ| = 79.00 mC/m² (compared with 55.65 mC/m² in the linear Debye-Huckel limit).",
+        "lesson_ids": [
+          "biophysics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics derivation practice item developed with AI assistance for Wave 6B (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "biophysics-5:packing-parameter",
       "type": "numeric",
       "prompt": "A synthetic single-chain surfactant has tail volume v = 0.420 nm^3, headgroup area a0 = 0.850 nm^2, and critical length lc = 1.60 nm. Compute the dimensionless critical packing parameter P. Enter the dimensionless number only.",
@@ -1284,6 +1412,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-5:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "An optical trap holds a symmetric (J₀ = 0) synthetic cylindrical membrane tether at equilibrium pulling force f_t = 24.0 pN while independent optical imaging measures equilibrium tether radius R_t = 25.0 nm. From the variational Helfrich equilibrium relations R_t = sqrt(κ_b / (2 σ)) and f_t = 2π sqrt(2 κ_b σ), solve jointly for the bending modulus κ_b in pN·nm. Enter the numeric value in pN·nm only.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 95.4929658551372,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply f_t and R_t together so lateral tension σ cancels: f_t · R_t = 2π κ_b.",
+        "solution": "Eliminating σ gives κ_b = f_t · R_t / (2π) = (24.0 × 25.0) / (2π) = 600.0 / 6.28319 = 95.49 pN·nm (with σ = f_t / (4π R_t) = 0.0764 pN/nm).",
+        "lesson_ids": [
+          "biophysics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics derivation practice item developed with AI assistance for Wave 6B (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1558,6 +1718,38 @@
       }
     },
     {
+      "id": "biophysics-6:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic K⁺-selective membrane (z = +1, permeability P_K = 2.00 × 10⁻⁶ m/s) separates [K⁺]_i = 150.0 mol/m³ (150.0 mM) from [K⁺]_o = 5.00 mol/m³ (5.00 mM) at T = 298.15 K (RT/F = 25.693 mV, F = 96485 C/mol). Using the constant-field GHK current equation I_K = P_K z² F (z F V_m / RT) ([K⁺]_i - [K⁺]_o exp(-z F V_m / RT)) / (1 - exp(-z F V_m / RT)), calculate the outward current density I_K in A/m² at clamp voltage V_m = -51.386 mV (F V_m / RT = -2.000). Enter the numeric value in A/m² only.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 6.829230761206865,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute u = F V_m / RT = -2.000, so exp(-u) = exp(+2.000) = 7.3891, and track the signs of u and (1 - exp(-u)).",
+        "solution": "With u = -2.000 and exp(-u) = 7.38906, ([K⁺]_i - [K⁺]_o exp(-u)) / (1 - exp(-u)) = (150.0 - 36.945) / (1 - 7.38906) = -17.695 mol/m³. Multiplying by P_K F u = (2.00 × 10⁻⁶)(96485)(-2.000) = -0.38594 gives I_K = +6.829 A/m².",
+        "lesson_ids": [
+          "biophysics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics derivation practice item developed with AI assistance for Wave 6B (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "biophysics-7:mean-open-time",
       "type": "numeric",
       "prompt": "A synthetic two-state Markov ion channel (C <-> O) has opening rate k_o = 50.0 s^-1 and closing rate k_c = 250.0 s^-1 at fixed voltage. Calculate its mean open dwell time in milliseconds (ms). Enter the value and unit.",
@@ -1821,6 +2013,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-7:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic Hodgkin-Huxley voltage-gated activation subunit follows symmetric Eyring rates α_m(V) = 200.0 exp(+0.50 q_g V / (kB T)) s⁻¹ and β_m(V) = 200.0 exp(-0.50 q_g V / (kB T)) s⁻¹ with gating charge q_g = 3.00 e at T = 298.15 K (kB T / e = 25.693 mV). Calculate the activation time constant τ_m(V) = (α_m + β_m)⁻¹ in milliseconds at depolarization V = +17.129 mV (q_g V / (kB T) = +2.000). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.6201356841597137,
+        "unit": "ms",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate α_m = 200 e¹ s⁻¹ and β_m = 200 e⁻¹ s⁻¹, sum them, invert to seconds, and multiply by 1000 for ms.",
+        "solution": "At q_g V / (kB T) = 2.000, α_m = 200 e = 543.66 s⁻¹ and β_m = 200 e⁻¹ = 73.58 s⁻¹, so τ_m = 1 / 617.23 s⁻¹ = 1.620 ms.",
+        "lesson_ids": [
+          "biophysics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics derivation practice item developed with AI assistance for Wave 6B (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2090,6 +2316,38 @@
       }
     },
     {
+      "id": "biophysics-8:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic slip bond with zero-force off-rate k₀ = 0.0250 s⁻¹ and transition-state distance x‡ = 0.500 nm is ramped at constant force-loading rate Ḟ = 80.0 pN/s at T = 298.0 K (kB T = 4.114 pN·nm). Using the Evans-Ritchie dynamic force spectroscopy equation F_mp(Ḟ) = (kB T / x‡) ln(Ḟ x‡ / (k₀ kB T)), calculate the most-probable rupture force F_mp in pN. Enter the numeric value in pN only.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 49.0665517266522,
+        "unit": "",
+        "tolerance": 0.4,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First compute the thermal force scale F_b = kB T / x‡ = 8.228 pN, then evaluate F_b ln(Ḟ / (k₀ F_b)).",
+        "solution": "F_b = 4.114 / 0.500 = 8.228 pN and dimensionless loading ratio Ḟ / (k₀ F_b) = 80.0 / (0.0250 × 8.228) = 388.92, giving F_mp = 8.228 × ln(388.92) = 8.228 × 5.9634 = 49.07 pN.",
+        "lesson_ids": [
+          "biophysics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics derivation practice item developed with AI assistance for Wave 6B (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "biophysics-9:peclet-number",
       "type": "numeric",
       "prompt": "In a synthetic microfluidic channel of length L = 150.0 um, buffer flows at v = 0.80 um/s carrying a solute of diffusivity D = 24.0 um^2/s. Calculate the dimensionless Peclet number Pe. Enter the dimensionless number only.",
@@ -2131,7 +2389,7 @@
       ],
       "solution_spec": {
         "answer": 20.0,
-        "unit": "\u03bcm",
+        "unit": "μm",
         "tolerance": 0.1,
         "unit_required": true,
         "significant_figures": null,
@@ -2353,6 +2611,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-9:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic morphogen with diffusivity D = 25.0 μm²/s and first-order clearance k = 0.100 s⁻¹ is secreted into a semi-infinite tissue (x ≥ 0) experiencing uniform downstream flow v = 1.50 μm/s. Using the exact bounded exponential root of v C' - D C'' + k C = 0, namely λ_down = 2 D / (sqrt(v² + 4 D k) - v), calculate the downstream decay length λ_down in micrometers (μm). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 25.0,
+        "unit": "μm",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute sqrt(v² + 4 D k) = sqrt(2.25 + 10.0) = 3.50 μm/s before subtracting v and dividing into 2 D.",
+        "solution": "sqrt(1.50² + 4 × 25.0 × 0.100) = sqrt(12.25) = 3.50 μm/s, so λ_down = 50.0 / (3.50 - 1.50) = 25.00 μm (stretched from the zero-flow length sqrt(D/k) = 15.81 μm).",
+        "lesson_ids": [
+          "biophysics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics derivation practice item developed with AI assistance for Wave 6B (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2624,6 +2916,40 @@
       }
     },
     {
+      "id": "biophysics-10:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic FRET pair has isotropic Förster radius R₀_iso = 5.60 nm (calibrated for dynamic averaging κ²_iso = 2/3) and yields measured transfer efficiency E = 0.750. If steric tethering instead locks the donor and acceptor dipoles rigidly collinear head-to-tail (κ²_true = 4.00, scaling R₀_true = R₀_iso (κ²_true / (2/3))^(1/6)), calculate the true inter-dye distance r_true in nm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 6.285787470532488,
+        "unit": "nm",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "First rescale R₀_true = 5.60 × 6^(1/6), then invert r_true = R₀_true ((1 - E)/E)^(1/6).",
+        "solution": "κ²_true / (2/3) = 6.00 and (1 - E)/E = 1/3, so r_true = 5.60 × (6 × 1/3)^(1/6) = 5.60 × 2^(1/6) = 6.286 nm (versus apparent isotropic r_app = 4.663 nm).",
+        "lesson_ids": [
+          "biophysics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics derivation practice item developed with AI assistance for Wave 6B (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "biophysics-11:trap-equipartition",
       "type": "numeric",
       "prompt": "A trapped bead exhibits thermal position variance <dx^2> = 64.0 nm^2 at kB T = 4.114 pN*nm. Using the equipartition theorem, compute the optical trap stiffness k_equip in pN/nm. Enter the number only, in pN/nm.",
@@ -2885,6 +3211,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-11:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A microsphere trapped at T = 298.0 K (kB T = 4.114 pN·nm) has Stokes drag γ = 8.388 × 10⁻⁶ pN·s/nm and Lorentzian corner frequency f_c = 1200.0 Hz. Using the one-sided Ornstein-Uhlenbeck power spectral density S_x(f) = kB T / (π² γ (f_c² + f²)), calculate S_x(f) in nm²/Hz evaluated at frequency f = 1600.0 Hz. Enter the numeric value in nm²/Hz only.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.01242356191894902,
+        "unit": "",
+        "tolerance": 0.0002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute f_c² + f² = 1200² + 1600² = 4.00 × 10⁶ Hz² and divide kB T by π² γ (f_c² + f²).",
+        "solution": "f_c² + f² = 4.00 × 10⁶ Hz² and π² × (8.388 × 10⁻⁶) × (4.00 × 10⁶) = 331.145 pN/(nm·s), giving S_x(1600 Hz) = 4.114 / 331.145 = 0.01242 nm²/Hz.",
+        "lesson_ids": [
+          "biophysics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics derivation practice item developed with AI assistance for Wave 6B (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3417,6 +3775,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-13:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic molecular clock operating in a continuous-time Markov nonequilibrium steady state must maintain relative current uncertainty (coefficient of variation) CV = sqrt(Var(N)) / ⟨N⟩ = 0.0500 (5.0%) over an observation window τ = 2.00 s. Using the Thermodynamic Uncertainty Relation CV² (Σ̇ τ / kB) ≥ 2, calculate the minimum steady-state entropy production rate Σ̇_min / kB (equivalently dissipated power in units of kB T / s). Enter the numeric value only.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 399.99999999999994,
+        "unit": "",
+        "tolerance": 3.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Rearrange CV² (Σ̇ τ / kB) ≥ 2 to solve for Σ̇_min / kB = 2 / (CV² τ).",
+        "solution": "With CV² = 0.00250 and τ = 2.00 s, Σ̇_min / kB = 2 / (0.00250 × 2.00) = 400.0 kB T/s.",
+        "lesson_ids": [
+          "biophysics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biophysics derivation practice item developed with AI assistance for Wave 6B (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

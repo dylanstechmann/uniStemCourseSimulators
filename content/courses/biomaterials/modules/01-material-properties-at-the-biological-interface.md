@@ -10,13 +10,48 @@ This distinction guides experimental controls. If two films have the same bulk c
 
 ## Wettability as a measurable interfacial property
 
-For an ideal, smooth, chemically uniform surface at equilibrium, Young's relation connects liquid-vapor, solid-vapor, and solid-liquid interfacial tensions:
+### First-principles Young–Dupré, Wenzel, and Cassie–Baxter derivations
 
-$$\gamma_{SV}-\gamma_{SL}=\gamma_{LV}\cos\theta,$$
+Consider a sessile liquid droplet at equilibrium on an ideal, rigid, smooth, chemically homogeneous solid surface. Displacing the three-phase contact line outward by an infinitesimal horizontal distance $dx$ per unit contact-line length replaces solid–vapor area $dx$ with solid–liquid area $dx$ while extending the liquid–vapor surface by $dx\cos\theta_Y$. Minimizing total Gibbs interfacial free energy $dG = 0$ gives **Young's equation**:
 
-where $\theta$ is the contact angle measured through the liquid. For water, a smaller angle indicates greater wetting under the stated measurement conditions. A contact angle is a useful operational measurement, not a direct measure of protein activity, cell adhesion, or overall biocompatibility.
+$$dG = \left(\gamma_{SL} - \gamma_{SV} + \gamma_{LV}\cos\theta_Y\right) dx = 0 \quad \Longrightarrow \quad \gamma_{SV} - \gamma_{SL} = \gamma_{LV}\cos\theta_Y$$
 
-**Worked example.** If $\gamma_{LV}=72$ mN/m and $\gamma_{SV}-\gamma_{SL}=36$ mN/m, then $\cos\theta=0.5$ and the ideal contact angle is 60°. If a surface treatment changes the tension difference to 54 mN/m with the liquid unchanged, $\cos\theta=0.75$ and $\theta\approx41.4°$, indicating greater wetting in this ideal model. Real rough, porous, heterogeneous, or aging surfaces can show hysteresis and apparent angles that do not equal an intrinsic equilibrium value.
+where $\theta_Y$ is the intrinsic equilibrium contact angle measured through the liquid. Combining Young's relation with Dupré's thermodynamic work of adhesion $W_a = \gamma_{SV} + \gamma_{LV} - \gamma_{SL}$ eliminates the unmeasurable solid interfacial tensions to yield the **Young–Dupré equation**:
+
+$$W_a = \gamma_{LV}\left(1 + \cos\theta_Y\right)$$
+
+For water, a smaller angle indicates greater wetting and stronger liquid–solid work of adhesion under the stated measurement conditions. A contact angle is a useful operational measurement, not a direct measure of protein activity, cell adhesion, or overall biocompatibility.
+
+**Worked example.** If $\gamma_{LV} = 72\text{ mN/m}$ and $\gamma_{SV} - \gamma_{SL} = 36\text{ mN/m}$, then $\cos\theta = 0.5$ and the ideal contact angle is $60^\circ$. If a surface treatment changes the tension difference to $54\text{ mN/m}$ with the liquid unchanged, $\cos\theta = 0.75$ and $\theta \approx 41.4^\circ$, indicating greater wetting in this ideal model.
+
+Real biomaterial surfaces are rarely flat or chemically uniform. Two classical extensions show how micro-roughness and surface heterogeneity shift the apparent angle $\theta_{\text{app}}$:
+
+1. **Wenzel roughness amplification (homogeneous wetting).** When liquid penetrates completely into surface valleys, advancing the projected contact line by $dx$ wets a true solid area $r\,dx$, where the roughness ratio is $r = A_{\text{true}} / A_{\text{projected}} \ge 1$. Repeating the free-energy minimization gives $dG = r(\gamma_{SL} - \gamma_{SV})\,dx + \gamma_{LV}\cos\theta_W\,dx = 0$, which substitutes Young's relation to yield:
+
+$$\cos\theta_W = r\cos\theta_Y$$
+
+Because $r > 1$, roughness amplifies the intrinsic wetting tendency: intrinsically hydrophilic surfaces ($\theta_Y < 90^\circ$, $\cos\theta_Y > 0$) become *more* wettable ($\theta_W < \theta_Y$), whereas intrinsically hydrophobic surfaces ($\theta_Y > 90^\circ$, $\cos\theta_Y < 0$) become *more* water-repellent ($\theta_W > \theta_Y$). For example, roughening a smooth synthetic polymer ($\theta_Y = 72.0^\circ$) to $r = 1.80$ lowers the apparent angle to $\theta_W = \arccos(1.80\cos 72.0^\circ) \approx 56.2^\circ$, whereas the same roughness on a hydrophobic coupon ($\theta_Y = 110.0^\circ$) raises $\theta_W$ to $128.0^\circ$.
+
+2. **Cassie–Baxter composite wetting (heterogeneous or air-trapping surfaces).** On a flat surface composed of area fractions $f_1$ and $f_2$ ($f_1 + f_2 = 1$) with intrinsic angles $\theta_1$ and $\theta_2$, weighting the solid–liquid and solid–vapor energy terms by area fraction yields:
+
+$$\cos\theta_{CB} = f_1\cos\theta_1 + f_2\cos\theta_2$$
+
+When a rough hydrophobic surface traps air pockets underneath the droplet (solid fraction $f_s$, air fraction $f_2 = 1 - f_s$ with $\theta_{\text{air}} = 180^\circ$, $\cos\theta_{\text{air}} = -1$), the relation simplifies to:
+
+$$\cos\theta_{CB}^{\text{air}} = f_s\left(\cos\theta_Y + 1\right) - 1$$
+
+Equating $\cos\theta_W = \cos\theta_{CB}^{\text{air}}$ defines the thermodynamic transition angle $\cos\theta_c = (f_s - 1)/(r - f_s)$ separating Wenzel impalement from suspended Cassie–Baxter states. Real rough, porous, heterogeneous, or aging surfaces also show contact-angle hysteresis ($\theta_{\text{adv}} - \theta_{\text{rec}} > 0$) and apparent angles that do not equal an intrinsic equilibrium value.
+
+### Quantitative wetting and interfacial trade-off table
+
+| Synthetic surface regime | Governing equation | Synthetic parameters | Predicted $\theta_{\text{app}}$ | Work of adhesion / interface implication |
+| --- | --- | --- | ---: | --- |
+| Smooth hydrophilic polymer (Young) | $\cos\theta_Y = (\gamma_{SV} - \gamma_{SL})/\gamma_{LV}$ | $\theta_Y = 72.0^\circ$, $\gamma_{LV} = 72\text{ mN/m}$ | $72.0^\circ$ | $W_a = 94.2\text{ mN/m}$; baseline reference |
+| Smooth hydrophobic polymer (Young) | $\cos\theta_Y = (\gamma_{SV} - \gamma_{SL})/\gamma_{LV}$ | $\theta_Y = 110.0^\circ$, $\gamma_{LV} = 72\text{ mN/m}$ | $110.0^\circ$ | $W_a = 47.4\text{ mN/m}$; strong hydrophobic driving force for protein unfolding |
+| Wenzel rough hydrophilic | $\cos\theta_W = r\cos\theta_Y$ | $\theta_Y = 72.0^\circ$, $r = 1.80$ | $56.2^\circ$ | Full valley wetting increases true area available for adsorption and focal-adhesion pinning |
+| Wenzel rough hydrophobic | $\cos\theta_W = r\cos\theta_Y$ | $\theta_Y = 110.0^\circ$, $r = 1.80$ | $128.0^\circ$ | High contact-angle hysteresis; pinned droplets and trapped shear pockets |
+| Cassie–Baxter chemical mosaic | $\cos\theta_{CB} = f_1\cos\theta_1 + f_2\cos\theta_2$ | $f_1 = 0.60\,(35^\circ)$, $f_2 = 0.40\,(105^\circ)$ | $67.2^\circ$ | Macroscopic angle averages chemistry; cells still sense nanoscale patch domains |
+| Cassie–Baxter air-trapping | $\cos\theta_{CB} = f_s(\cos\theta_Y + 1) - 1$ | $\theta_Y = 110.0^\circ$, $f_s = 0.25$ | $146.7^\circ$ | Minimizes initial solid–liquid contact, but air pockets can collapse under physiological pressure or surfactant proteins |
 
 ## Proteins create the first biological layer
 

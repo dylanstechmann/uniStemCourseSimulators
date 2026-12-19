@@ -1,6 +1,6 @@
 # Nanomedicine Scope Crosswalk
 
-This crosswalk documents version `0.1.0` of `nanomedicine` against five public MIT OpenCourseWare comparator pages. It is an AI-assisted curriculum mapping, not a subject-matter review, accreditation audit, or equivalency claim. All comparators are strictly **link-only** (`reuse_mode: "link-only-comparator"`, `imported_assets: []`, `checksum: null`): zero third-party prose, figures, datasets, code, or problems were imported.
+This crosswalk documents version `0.2.0` of `nanomedicine` (14 deepened KaTeX core readings with first-principles derivations and quantitative scaling tables, 116 formative practice items, 68 retrieval cards, and 6 zero-point Case studio self-checks) against five public MIT OpenCourseWare comparator pages. It is an AI-assisted curriculum mapping, not a subject-matter review, accreditation audit, or equivalency claim. All comparators are strictly **link-only** (`reuse_mode: "link-only-comparator"`, `imported_assets: []`, `checksum: null`): zero third-party prose, figures, datasets, code, or problems were imported.
 
 ## Strict non-scope exclusions
 

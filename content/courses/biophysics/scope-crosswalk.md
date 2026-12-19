@@ -1,6 +1,6 @@
 # Biophysics Scope Crosswalk
 
-This crosswalk covers `biophysics` version `0.1.0` (14 proposed weeks, 16 modules/lessons). It is an AI-assisted comparison against official public MIT OpenCourseWare and OpenStax comparator/reference pages checked on 2026-12-13. It does not constitute scientific review, university equivalency, accreditation, or clinical validation.
+This crosswalk covers `biophysics` version `0.2.0` (14 proposed weeks, 16 modules/lessons, 108 public practice items, 76 retrieval cards, 6 self-assessment Case studio entries; partial, unreviewed, and formative-only). It is an AI-assisted comparison against official public MIT OpenCourseWare and OpenStax comparator/reference pages checked on 2026-12-13, deepened on 2026-12-19 with first-principles KaTeX derivations, quantitative scaling tables, and model-breakdown diagnostics across core modules 01–12. It does not constitute scientific review, university equivalency, accreditation, or clinical validation.
 
 ## Comparator boundaries
 

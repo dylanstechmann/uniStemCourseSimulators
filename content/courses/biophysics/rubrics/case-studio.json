@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "biophysics:case",
-      "prompt": "A synthetic membrane-tether pulling experiment yields F_t = 12.57 pN and a single-particle tracking dataset over one decade of lag time fits MSD ~ tau^0.75. Explain why neither observation uniquely identifies a single physical model and propose two orthogonal measurements or perturbations that break the degeneracies without inventing clinical claims.",
+      "prompt": "A synthetic membrane-tether pulling experiment yields equilibrium holding force f_t = 12.57 pN (4π pN, fixing κ_b · σ = 2.00 pN²), while the optical trap holding the tether reports k_equip = 0.062 pN/nm from position variance versus k_PSD = 0.080 pN/nm from Lorentzian corner frequency f_c. Separately, a single-particle tracking dataset over one decade of lag time fits MSD ~ τ^0.75. Using the variational Helfrich inversion relations (κ_b = f_t R_t / (2π), σ = f_t / (4π R_t)) and Parseval's Lorentzian PSD integral, explain why none of these single-channel observations uniquely identifies one physical model, diagnose the 22.5% trap-calibration discrepancy quantitatively, and propose orthogonal perturbations or measurements that break every degeneracy without inventing clinical or wet-lab protocol claims.",
       "mode": "self-assessment",
       "objective_ids": [
         "biophysics-15-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "biophysics-case-criterion-1",
-          "criterion": "Identifies that F_t = 2 pi sqrt(2 kappa_b sigma) constrains only the product kappa_b * sigma and requires independent radius R_t or tension variation.",
+          "criterion": "Shows that f_t = 2π sqrt(2 κ_b σ) = 12.57 pN constrains only the product κ_b · σ = 2.00 pN² and applies the variational inversions κ_b = f_t R_t / (2π) and σ = f_t / (4π R_t) to demonstrate how independent radius R_t (e.g., 25.0 nm vs. 50.0 nm) or a tension step resolves both parameters.",
           "points": 0,
           "levels": []
         },
         {
           "id": "biophysics-case-criterion-2",
-          "criterion": "Distinguishes true viscoelastic subdiffusion from two-component normal diffusion heterogeneity using multi-decade lags or displacement distributions.",
+          "criterion": "Distinguishes true viscoelastic subdiffusion from two-component normal diffusion heterogeneity and static localization error (+2 d σ_err²) using multi-decade lag coverage or displacement distributions.",
           "points": 0,
           "levels": []
         },
         {
           "id": "biophysics-case-criterion-3",
-          "criterion": "Keeps conclusions bounded to synthetic physical model identifiability without clinical or wet-lab protocol claims.",
+          "criterion": "Diagnoses the 22.5% trap stiffness discrepancy (k_equip < k_PSD) via Parseval's theorem on the Ornstein-Uhlenbeck Lorentzian PSD—showing excess low-frequency variance from stage drift or tether compliance inflates ⟨x²⟩ relative to f_c = k_trap / (2π γ)—and names an orthogonal frequency-domain or dual-axis drift check.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "biophysics-case-criterion-4",
+          "criterion": "Keeps conclusions strictly bounded to synthetic physical model identifiability without clinical, diagnostic, or wet-lab protocol claims.",
           "points": 0,
           "levels": []
         }
