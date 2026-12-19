@@ -1,4 +1,4 @@
-"""Instrumentation and Sensors 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Instrumentation and Sensors 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -94,57 +94,74 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     uc1 = (12.0**2 / 24.0) * math.sqrt((2.0 * 0.060 / 12.0) ** 2 + (0.24 / 24.0) ** 2)
     uexp1 = 2.0 * math.sqrt((0.60 / 3.0) ** 2 + (0.34641 / math.sqrt(3.0)) ** 2)
+    nueff1 = (0.400**2 + 0.300**2) ** 2 / ((0.400**4) / 8.0 + (0.300**4) / 16.0)
 
     # L2
     tau2 = (8000.0 * 480.0 * 1.50e-8) / (300.0 * 3.00e-5)
     t95_2 = tau2 * math.log(20.0)
     amp2 = 1.0 / math.sqrt(1.0 + (2.0 * math.pi * 0.050 * 4.00) ** 2)
+    ramp_err2 = 0.800 * 5.00 * (1.0 - math.exp(-8.00 / 5.00))
 
     # L3
     fn3 = (1.0 / (2.0 * math.pi)) * math.sqrt(2.40 / 3.50e-8)
     wd3 = 2.0 * math.pi * 800.0 * math.sqrt(1.0 - 0.25**2)
     tp3 = (math.pi / wd3) * 1000.0
+    mr3 = 1.0 / (2.0 * 0.200 * math.sqrt(1.0 - 0.200**2))
 
     # L4
     d4 = 2.05 * 1800e-6
     v4_mv = 5.00 * (d4 / (4.0 + 2.0 * d4)) * 1000.0
     dt4_sh = ((4.50 / 2.0) ** 2) / (120.0 * 0.025)
+    d4_deep = 110.0 * 500e-6
+    nl4_pct = (d4_deep / (2.0 + d4_deep)) * 100.0
 
     # L5
     r_ntc5 = 10000.0 * math.exp(3950.0 * (1.0 / 323.15 - 1.0 / 298.15))
     a_cvd, b_cvd = 3.9083e-3, -5.775e-7
     t_k5 = (-a_cvd + math.sqrt(a_cvd**2 - 4.0 * b_cvd * (1.0 - 1573.25 / 1000.0))) / (2.0 * b_cvd) + 273.15
+    dt5_sh = ((0.400e-3) ** 2 * 8000.0) / 2.00e-3
+    dr5_pct = (3900.0 / (298.15**2)) * dt5_sh * 100.0
 
     # L6
     v6_out = (35.0e-12 * 40.0) / 1.00e-9
     fl6 = 1.0 / (2.0 * math.pi * 2.00e8 * 1.00e-9)
+    vh6_mv = ((4.00e-3 * 0.150) / (2.50e22 * Q_E * 2.00e-6)) * 1e3
 
     # L7
     resp7 = (0.82 * Q_E * 850e-9) / (H_PLANCK * C_LIGHT)
     vout7 = resp7 * 15.0e-6 * 200.0e3
     in_rms7_pa = math.sqrt((2.0 * Q_E * (5.00e-6 + 10.0e-9) + (4.0 * K_B * 300.0) / 100.0e3) * 25.0e3) * 1e12
+    icross7_na = ((2.0 * K_B * 300.0) / (Q_E * 250.0e3)) * 1e9
 
     # L8
     e8_mv = ((math.log(10.0) * R_GAS * 310.15) / F_FARADAY) * 1000.0 * (7.00 - 4.50)
     verr8_mv = (80.0e-12 * 150.0e6 + 0.250 * (150.0e6 / 1.15e9)) * 1000.0
+    icorr8_ua = (2.0 * F_FARADAY * 2.00e-6 * 1.50 * math.sqrt(6.40e-10 / (math.pi * 0.500))) * 1e6
 
     # L9
     g9 = 1.0 + 2.0 * 24.5 / 1.00
     vout9 = g9 * 0.020 + (g9 / (10.0 ** (94.0 / 20.0))) * 3.00
     vind9_mv = (2.0 * math.pi * 60.0 * 2.50e-4 * 4.00e-3) * 1000.0
+    cmrr9_db = 20.0 * math.log10(25.0 * (1.0 + 1.00) / (4.0 * 5.00e-4))
 
     # L10
     en10 = math.sqrt((6.0e-9) ** 2 + (1.2e-12 * 15000.0) ** 2 + 4.0 * K_B * 300.0 * 15000.0)
     vn10_uv = en10 * math.sqrt((math.pi / 2.0) * 2000.0) * 1e6
     vn1f10_uv = 20.0e-9 * math.sqrt((1000.0 - 0.10) + 150.0 * math.log(1000.0 / 0.10)) * 1e6
+    nf10_db = 10.0 * math.log10(10.0 ** (2.00 / 10.0) + (10.0 ** (12.0 / 10.0) - 1.0) / 10.0)
 
     # L11
     vdc11_mv = 0.5 * 14.0 * math.cos(math.radians(36.0))
     fs11_khz = (150.0 + 150.0 * ((10.0**6 - 1.0) ** (1.0 / 8.0))) / 1000.0
+    snr_gain11 = math.sqrt(4000.0 / (1.0 / (4.0 * 0.500)))
 
     # L12
     eq12_uv = (5.00 / (2**16) / math.sqrt(12.0)) * 1e6
     tacq12_us = 17.0 * math.log(2.0) * 1200.0 * 40.0e-12 * 1e6
+    sqnr12 = 6.02 * 14.0 + 1.76
+    snrj12 = -20.0 * math.log10(2.0 * math.pi * 100.0e3 * 120.0e-12)
+    sinad12 = -10.0 * math.log10(10.0 ** (-sqnr12 / 10.0) + 10.0 ** (-snrj12 / 10.0))
+    enob12_bits = (sinad12 - 1.76) / 6.02
 
     # L13
     is02, is03 = traces["IS02"], traces["IS03"]
@@ -183,28 +200,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:gum-power-uncertainty": (uc1, "W"),
         f"{CID}-1:expanded-type-ab": (uexp1, "mV"),
+        f"{CID}-1:deep-deriv-calc": (nueff1, ""),
         f"{CID}-2:thermal-probe-settling": (t95_2, "s"),
         f"{CID}-2:sinusoidal-attenuation": (amp2, ""),
+        f"{CID}-2:deep-deriv-calc": (ramp_err2, ""),
         f"{CID}-3:mems-natural-freq": (fn3, "Hz"),
         f"{CID}-3:step-peak-time": (tp3, "ms"),
+        f"{CID}-3:deep-deriv-calc": (mr3, ""),
         f"{CID}-4:quarter-bridge-exact": (v4_mv, "mV"),
         f"{CID}-4:bridge-self-heating": (dt4_sh, "K"),
+        f"{CID}-4:deep-deriv-calc": (nl4_pct, ""),
         f"{CID}-5:ntc-beta-resistance": (r_ntc5, "Ω"),
         f"{CID}-5:rtd-cvd-temp": (t_k5, "K"),
+        f"{CID}-5:deep-deriv-calc": (dr5_pct, ""),
         f"{CID}-6:charge-amp-output": (v6_out, "V"),
         f"{CID}-6:charge-amp-pole": (fl6, "Hz"),
+        f"{CID}-6:deep-deriv-calc": (vh6_mv, ""),
         f"{CID}-7:photodiode-tia-output": (vout7, "V"),
         f"{CID}-7:tia-shot-thermal-noise": (in_rms7_pa, "pA"),
+        f"{CID}-7:deep-deriv-calc": (icross7_na, ""),
         f"{CID}-8:nernst-ph-potential": (e8_mv, "mV"),
         f"{CID}-8:ise-electrometer-loading": (verr8_mv, "mV"),
+        f"{CID}-8:deep-deriv-calc": (icorr8_ua, ""),
         f"{CID}-9:ina-total-output": (vout9, "V"),
         f"{CID}-9:magnetic-loop-pickup": (vind9_mv, "mV"),
+        f"{CID}-9:deep-deriv-calc": (cmrr9_db, ""),
         f"{CID}-10:total-enbw-noise": (vn10_uv, ""),
         f"{CID}-10:flicker-integrated-noise": (vn1f10_uv, ""),
+        f"{CID}-10:deep-deriv-calc": (nf10_db, ""),
         f"{CID}-11:lockin-cosine-dc": (vdc11_mv, "mV"),
         f"{CID}-11:butterworth-min-fs": (fs11_khz, "kHz"),
+        f"{CID}-11:deep-deriv-calc": (snr_gain11, ""),
         f"{CID}-12:adc-quantization-rms": (eq12_uv, ""),
         f"{CID}-12:mux-settling-time": (tacq12_us, "us"),
+        f"{CID}-12:deep-deriv-calc": (enob12_bits, ""),
         f"{CID}-13:is02-bridge-out": (vbr_is02, "V"),
         f"{CID}-13:is03-rtd-voltage": (vrtd_is03, "V"),
         f"{CID}-14:coupled-output-noise-mv": (vn14_mv, "mV"),
@@ -420,7 +449,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_instrumentation_and_sensors_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -428,7 +457,7 @@ def test_instrumentation_and_sensors_package_structure_provenance_and_exclusions
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["analog-electronics", "statistics"]
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     actual_numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}

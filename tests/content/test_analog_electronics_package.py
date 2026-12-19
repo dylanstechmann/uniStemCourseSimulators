@@ -1,4 +1,4 @@
-"""Analog Electronics 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Analog Electronics 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -43,6 +43,8 @@ VT_25 = 0.0250
 NI_SI = 1.0e10
 KB = 1.380649e-23
 T_300 = 300.0
+Q_E = 1.602176634e-19
+EPS_SI = 1.036e-12
 
 
 def load_csv(relative: str) -> list[dict[str, str]]:
@@ -131,16 +133,25 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     vbi_1 = VT_300 * math.log((2.0e17 * 5.0e15) / (NI_SI**2))
     rd_1 = (1.25 * VT_300) / 1.50e-3
+    vbi_1d = VT_300 * math.log((1.0e17 * 1.0e16) / (NI_SI**2))
+    w_1d = math.sqrt((2.0 * EPS_SI / Q_E) * (1.0 / 1.0e17 + 1.0 / 1.0e16) * (vbi_1d + 4.00))
+    cj_1d = (EPS_SI * 2.50e-4 / w_1d) * 1.0e12
 
     # L2
     vr_2 = 0.045 / (120.0 * 1200.0e-6)
     rout_2 = (120.0 * 9.0) / (120.0 + 9.0)
+    vp_out_2d = 16.4 - 2.0 * 0.70
+    vr_2d = 0.040 / (120.0 * 1000.0e-6)
+    id_peak_2d = (0.040 * (1.0 + 2.0 * math.pi * math.sqrt(vp_out_2d / (2.0 * vr_2d)))) * 1.0e3
 
     # L3
     vbb_3 = 15.0 * (10.0 / 50.0)
     rb_3 = (40.0 * 10.0) / 50.0
     ic_3 = (100.0 / 101.0) * (vbb_3 - 0.700) / (1.20 + rb_3 / 101.0)
     vce_3 = 12.0 - 1.80 * 3.00 - (1.80 * 91.0 / 90.0) * 1.00
+    vbb_3d = 12.0 * (15.0 / 45.0)
+    rb_3d = (30.0 * 15.0) / 45.0
+    s_beta_3d = ((vbb_3d - 0.700) * (rb_3d + 1.50) / ((rb_3d + 81.0 * 1.50) ** 2)) * 1.0e3
 
     # L4
     gm_4 = 1.25e-3 / VT_25
@@ -148,42 +159,74 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     av_4 = (100.0 * 2.50e3) / (rpi_4 + 101.0 * 150.0)
     rpi_4b = 100.0 / (1.00e-3 / VT_25)
     rout_4 = (1500.0 + rpi_4b) / 101.0
+    gm_4d = 1.00e-3 / VT_25
+    rpi_4d = 100.0 / gm_4d
+    ro_4d = 80.0 / 1.00e-3
+    re_eff_4d = (500.0 * (rpi_4d + 2000.0)) / (500.0 + rpi_4d + 2000.0)
+    roc_4d = (re_eff_4d + ro_4d * (1.0 + 100.0 * 500.0 / (500.0 + rpi_4d + 2000.0))) / 1.0e3
 
     # L5
     vov_5 = solve_vov(3.60, 0.700, 2.50, 1.20)
     id_tri_5 = 3.00 * ((2.20 - 0.70) * 0.400 - 0.5 * (0.400**2))
+    id_sub_5d = 1.20e-6 * math.exp((0.450 - 0.600) / (1.40 * VT_300)) * 1.0e9
 
     # L6
     rcas_6 = 40.0 + 30.0 + 2.50 * 40.0 * 30.0
     av_cd_6 = (4.00 * 2.00) / (1.0 + (4.00 + 0.80) * 2.00)
+    chi_6d = 0.50 / (2.0 * math.sqrt(0.64 + 0.80))
+    av0_cas_6d = 2.40e-3 * 45.0e3 * (1.0 + (2.00e-3 * (1.0 + chi_6d)) * 50.0e3)
 
     # L7
     iout_7 = 2.00 / (1.0 + 2.0 / 50.0)
     ron_7 = 1.0 / (0.040 * 0.500)
     rop_7 = 1.0 / (0.060 * 0.500)
     av0_7 = 3.50 * (ron_7 * rop_7) / (ron_7 + rop_7)
+    r2_7d = (VT_300 / 50.0e-6) * math.log(1.00e-3 / 50.0e-6)
+    gm2_7d = 50.0e-6 / VT_300
+    rpi2_7d = 100.0 / gm2_7d
+    ro2_7d = 80.0 / 50.0e-6
+    re_eff_7d = (r2_7d * rpi2_7d) / (r2_7d + rpi2_7d)
+    rout_widlar_7d = (re_eff_7d + ro2_7d * (1.0 + gm2_7d * re_eff_7d)) / 1.0e6
 
     # L8
     cmrr_8 = calc_cmrr_db(2.50, 4.00, 80.0)
     dic_8 = 1.20 * math.tanh(20.0e-3 / (2.0 * VT_300))
+    cmrr_diff_8d = 20.0 * math.log10((1.0 + 2.0 * 3.00e-3 * 100.0e3) / 0.020)
 
     # L9
     f3_9 = calc_octc_mhz(5.00, 1.50, 4.00, 2.50, 0.50, 3.00)
     ft_9 = (40.0e-3) / (2.0 * math.pi * 14.0e-12) / 1.0e6
+    b1_9d = (
+        2.00e3 * (2.00e-12 + 0.500e-12)
+        + 5.00e3 * (3.00e-12 + 0.500e-12)
+        + 6.00e-3 * 2.00e3 * 5.00e3 * 0.500e-12
+    )
+    b2_9d = 2.00e3 * 5.00e3 * (2.00e-12 * 3.00e-12 + 2.00e-12 * 0.500e-12 + 3.00e-12 * 0.500e-12)
+    fp2_9d = (b1_9d / (2.0 * math.pi * b2_9d)) / 1.0e6
 
     # L10
     eta_10 = 100.0 * (math.pi / 4.0) * (12.0 / 15.0)
     pdmax_10 = (15.0**2) / ((math.pi**2) * 8.00)
     tj_10 = 25.0 + pdmax_10 * 15.0
+    eta_ab_10d = 100.0 * ((10.0**2) / (2.0 * 8.00)) / (2.0 * 15.0 * (10.0 / (math.pi * 8.00) + 0.050))
 
     # L11
     pm_11 = 90.0 - math.degrees(math.atan(1.20 / 2.40))
     zport_11 = 2000.0 * (1.0 + 0.0) / (1.0 + 99.0)
+    fu_11d = (1.00 * 0.500e-3) / (2.0 * math.pi * 10.0e-12)
+    fp2_11d = 3.00e-3 / (2.0 * math.pi * 40.0e-12)
+    fz_11d = 3.00e-3 / (2.0 * math.pi * 10.0e-12)
+    pm_rhp_11d = 90.0 - math.degrees(math.atan(fu_11d / fp2_11d)) - math.degrees(math.atan(fu_11d / fz_11d))
 
     # L12
     ffp_12 = (5.00e6 / (2.0 * math.pi * 4.00)) / 1.0e3
     en_tot_12 = math.sqrt((6.00e-9) ** 2 + 4.0 * KB * T_300 * 1.80e3)
     vn_out_12 = 10.0 * en_tot_12 * math.sqrt((math.pi / 2.0) * 500.0e3) * 1.0e6
+    s_white_12d = (8.00e-9) ** 2 + (0.800e-12 * 5.00e3) ** 2 + 4.0 * KB * T_300 * 5.00e3
+    var_tot_12d = s_white_12d * (math.pi / 2.0) * 2.00e3 + ((8.00e-9) ** 2) * 1.00e3 * math.log(
+        2.00e3 / 0.100
+    )
+    vn_in_12d = math.sqrt(var_tot_12d) * 1.0e6
 
     # L13
     m_ae02 = eval_trace(traces["AE02"])
@@ -211,28 +254,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:junction-vbi": (vbi_1, "V"),
         f"{CID}-1:diode-rd": (rd_1, "Ω"),
+        f"{CID}-1:deep-deriv-calc": (cj_1d, ""),
         f"{CID}-2:bridge-ripple": (vr_2, "V"),
         f"{CID}-2:zener-rout": (rout_2, "Ω"),
+        f"{CID}-2:deep-deriv-calc": (id_peak_2d, "mA"),
         f"{CID}-3:bjt-divider-ic": (ic_3, "mA"),
         f"{CID}-3:bjt-vce": (vce_3, "V"),
+        f"{CID}-3:deep-deriv-calc": (s_beta_3d, ""),
         f"{CID}-4:ce-degen-gain": (av_4, ""),
         f"{CID}-4:cc-rout": (rout_4, "Ω"),
+        f"{CID}-4:deep-deriv-calc": (roc_4d, ""),
         f"{CID}-5:nmos-degen-vov": (vov_5, "V"),
         f"{CID}-5:mos-triode-id": (id_tri_5, "mA"),
+        f"{CID}-5:deep-deriv-calc": (id_sub_5d, ""),
         f"{CID}-6:cascode-rout": (rcas_6, ""),
         f"{CID}-6:source-follower-av": (av_cd_6, ""),
+        f"{CID}-6:deep-deriv-calc": (av0_cas_6d, ""),
         f"{CID}-7:bjt-mirror-error": (iout_7, "mA"),
         f"{CID}-7:active-load-av": (av0_7, ""),
+        f"{CID}-7:deep-deriv-calc": (rout_widlar_7d, ""),
         f"{CID}-8:diff-cmrr-db": (cmrr_8, ""),
         f"{CID}-8:bjt-tanh-steering": (dic_8, "mA"),
+        f"{CID}-8:deep-deriv-calc": (cmrr_diff_8d, ""),
         f"{CID}-9:octc-f3db": (f3_9, ""),
         f"{CID}-9:bjt-ft": (ft_9, ""),
+        f"{CID}-9:deep-deriv-calc": (fp2_9d, ""),
         f"{CID}-10:class-b-eff": (eta_10, "%"),
         f"{CID}-10:class-b-tj": (tj_10, ""),
+        f"{CID}-10:deep-deriv-calc": (eta_ab_10d, "%"),
         f"{CID}-11:two-pole-pm": (pm_11, ""),
         f"{CID}-11:blackman-zport": (zport_11, "Ω"),
+        f"{CID}-11:deep-deriv-calc": (pm_rhp_11d, ""),
         f"{CID}-12:full-power-bw": (ffp_12, "kHz"),
         f"{CID}-12:opamp-noise-rms": (vn_out_12, ""),
+        f"{CID}-12:deep-deriv-calc": (vn_in_12d, ""),
         f"{CID}-13:ae02-f3db": (m_ae02["f3db_khz"], "kHz"),
         f"{CID}-13:ae03-vn-out": (m_ae03["vn_out_mv"], ""),
         f"{CID}-14:coupled-pm": (pm_14, ""),
@@ -410,7 +465,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_analog_electronics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -418,7 +473,7 @@ def test_analog_electronics_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["calculus-2"]
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
     assert {qid for qid, q in BANK.items() if q["type"] == "numeric"} == set(expected_numeric_map())
     assert {

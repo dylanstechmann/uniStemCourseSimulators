@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "autonomous-labs-automation:case",
-      "prompt": "A synthetic closed-loop assay plate reports mean optical absorbance 50% below nominal target while triggering a CUSUM alarm. Explain why absorbance alone cannot distinguish a clogged pipette tip, an air-cushion seal leak, a plate-barcode swap, and missing-channel zero imputation, and specify how orthogonal pressure, gravimetric, and raw-CSV provenance channels uniquely resolve the failure without claiming regulatory or clinical certification.",
+      "prompt": "A synthetic closed-loop 96-well assay plate reports mean optical absorbance 50% below nominal target (dropping from 0.800 AU to 0.400 AU with reported CV% surging from 0.8% to 75.6%) while simultaneously triggering an upper tabular CUSUM alarm and stalling a downstream Bayesian optimization update. Using first-principles fluidics (Hagen-Poiseuille suction and air-cushion Boyle expansion), evaporation- and buoyancy-corrected gravimetric Z-factor verification, dual-wavelength NIR optical pathlength calibration, Merkle/SHA-256 barcode-to-well foreign-key provenance checks, and the closed-form zero-imputation variance floor, explain why scalar absorbance cannot uniquely separate a clogged pipette tip, an air-cushion seal leak, a 180-degree plate-barcode orientation swap, and silent missing-channel zero imputation; specify the orthogonal measurements and fail-closed FSM actions that resolve all four defects without claiming regulatory or clinical certification.",
       "mode": "self-assessment",
       "objective_ids": [
         "autonomous-labs-automation-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "autolab-case-criterion-1",
-          "criterion": "Explains why scalar absorbance drop is non-identifiable across fluidic, hardware-swap, and software-imputation defects.",
+          "criterion": "Demonstrates quantitatively why a 50% scalar absorbance drop is non-identifiable across viscous tip clogs, air-cushion leaks, barcode/180-degree plate swaps, meniscus/pathlength shrinkage, and silent zero imputation of blank wells.",
           "points": 0,
           "levels": []
         },
         {
           "id": "autolab-case-criterion-2",
-          "criterion": "Uses pressure waveform |p_min| sign, gravimetric V_grav reconciliation, and raw-vs-summary CSV inspection to separate all four mechanisms.",
+          "criterion": "Applies orthogonal physical and provenance channels—pressure waveform |p_min| and integral I_p sign (high for clogs vs. collapsed for air leaks), evaporation- and buoyancy-corrected V_grav, dual-wavelength 977/900 nm pathlength check, Merkle/SHA-256 barcode-key verification, and raw-vs-summary CSV comparison against the closed-form zero-imputation CV floor—to separate all four mechanisms uniquely.",
           "points": 0,
           "levels": []
         },
         {
           "id": "autolab-case-criterion-3",
-          "criterion": "Explicitly excludes FDA/GLP/GMP/21 CFR Part 11 compliance, physical safety certification, and clinical claims.",
+          "criterion": "Specifies fail-closed supervisory recovery: holding FAULT_LOCKED instead of auto-retrying dispenses, preventing zero-imputed or unverified records from corrupting GP hyperparameter fits or resetting CUSUM accumulators blindly, and preserving blank channels with explicit evidence_status tags.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "autolab-case-criterion-4",
+          "criterion": "Explicitly bounds all conclusions to synthetic workcell models and excludes FDA/GLP/GMP/21 CFR Part 11 compliance, physical robot safety certification, clinical diagnostics, and human dosing claims.",
           "points": 0,
           "levels": []
         }

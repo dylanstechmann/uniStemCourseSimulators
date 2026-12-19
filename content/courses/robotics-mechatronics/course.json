@@ -6,7 +6,7 @@
   "domain": "Mechanical engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-14 (0.1.0): Initial AI-assisted original Robotics and Mechatronics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV actuator/EKF telemetry virtual lab, 1 optional coupled 2-DOF manipulator and drive audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-14 (0.1.0): Initial AI-assisted original Robotics and Mechatronics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV actuator/EKF telemetry virtual lab, 1 optional coupled 2-DOF manipulator and drive audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-19 (0.2.0): Wave 6C quantitative deepening of 12 core readings (modules 01-12) to MIT 2.12 / Modern Robotics (Lynch-Park) derivation depth with step-by-step KaTeX proofs (SO(3) Rodrigues & quaternion kinematics, SE(3) screw exponential & adjoint duality, DH vs PoE & calibration sensitivity, space Jacobian & SVD condition number, virtual work & DLS/null-space proofs, Euler-Lagrange & M_dot-2C passivity, motor K_m & impedance-matched N*, encoder quantization RMS & Allan variance/ZOH lag, cubic/minimum-jerk quintic bounds, computed-torque mismatch sensitivity, Hogan impedance passivity & Raibert-Craig selection matrices, nonholonomic Lie bracket & Joseph-form EKF), quantitative regime tables, hardware confounders, 12 new derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 new retrieval cards (68 -> 80), and a deepened Case studio identifiability prompt (6 cases preserved). Remains partial, unreviewed, and formative-only."
     ]
   },
   "prerequisites": {
@@ -661,13 +662,15 @@
             "robotics-mechatronics-1:so3-quaternion-table",
             "robotics-mechatronics-1:so3-properties-select",
             "robotics-mechatronics-1:euler-gimbal-lock",
-            "robotics-mechatronics-1:slerp-advantage"
+            "robotics-mechatronics-1:slerp-advantage",
+            "robotics-mechatronics-1:deep-deriv-calc"
           ],
           "card_ids": [
             "robotics-mechatronics-1-card-1",
             "robotics-mechatronics-1-card-2",
             "robotics-mechatronics-1-card-3",
-            "robotics-mechatronics-1-card-4"
+            "robotics-mechatronics-1-card-4",
+            "robotics-mechatronics-1-card-5"
           ]
         }
       ]
@@ -696,13 +699,15 @@
             "robotics-mechatronics-2:se3-inverse-adjoint-table",
             "robotics-mechatronics-2:se3-twist-select",
             "robotics-mechatronics-2:se3-bottom-row",
-            "robotics-mechatronics-2:screw-axis-frame"
+            "robotics-mechatronics-2:screw-axis-frame",
+            "robotics-mechatronics-2:deep-deriv-calc"
           ],
           "card_ids": [
             "robotics-mechatronics-2-card-1",
             "robotics-mechatronics-2-card-2",
             "robotics-mechatronics-2-card-3",
-            "robotics-mechatronics-2-card-4"
+            "robotics-mechatronics-2-card-4",
+            "robotics-mechatronics-2-card-5"
           ]
         }
       ]
@@ -732,13 +737,15 @@
             "robotics-mechatronics-3:dh-poe-table",
             "robotics-mechatronics-3:dh-poe-select",
             "robotics-mechatronics-3:dh-transform-order",
-            "robotics-mechatronics-3:poe-home-matrix"
+            "robotics-mechatronics-3:poe-home-matrix",
+            "robotics-mechatronics-3:deep-deriv-calc"
           ],
           "card_ids": [
             "robotics-mechatronics-3-card-1",
             "robotics-mechatronics-3-card-2",
             "robotics-mechatronics-3-card-3",
-            "robotics-mechatronics-3-card-4"
+            "robotics-mechatronics-3-card-4",
+            "robotics-mechatronics-3-card-5"
           ]
         }
       ]
@@ -768,13 +775,15 @@
             "robotics-mechatronics-4:jacobian-singularity-table",
             "robotics-mechatronics-4:jacobian-properties-select",
             "robotics-mechatronics-4:spatial-vs-body-jacobian",
-            "robotics-mechatronics-4:condition-number-meaning"
+            "robotics-mechatronics-4:condition-number-meaning",
+            "robotics-mechatronics-4:deep-deriv-calc"
           ],
           "card_ids": [
             "robotics-mechatronics-4-card-1",
             "robotics-mechatronics-4-card-2",
             "robotics-mechatronics-4-card-3",
-            "robotics-mechatronics-4-card-4"
+            "robotics-mechatronics-4-card-4",
+            "robotics-mechatronics-4-card-5"
           ]
         }
       ]
@@ -804,13 +813,15 @@
             "robotics-mechatronics-5:statics-nullspace-table",
             "robotics-mechatronics-5:ik-redundancy-select",
             "robotics-mechatronics-5:ik-branch-continuity",
-            "robotics-mechatronics-5:pseudoinverse-norm"
+            "robotics-mechatronics-5:pseudoinverse-norm",
+            "robotics-mechatronics-5:deep-deriv-calc"
           ],
           "card_ids": [
             "robotics-mechatronics-5-card-1",
             "robotics-mechatronics-5-card-2",
             "robotics-mechatronics-5-card-3",
-            "robotics-mechatronics-5-card-4"
+            "robotics-mechatronics-5-card-4",
+            "robotics-mechatronics-5-card-5"
           ]
         }
       ]
@@ -840,13 +851,15 @@
             "robotics-mechatronics-6:dynamics-terms-table",
             "robotics-mechatronics-6:lagrangian-select",
             "robotics-mechatronics-6:coriolis-vs-centrifugal",
-            "robotics-mechatronics-6:lagrangian-potential"
+            "robotics-mechatronics-6:lagrangian-potential",
+            "robotics-mechatronics-6:deep-deriv-calc"
           ],
           "card_ids": [
             "robotics-mechatronics-6-card-1",
             "robotics-mechatronics-6-card-2",
             "robotics-mechatronics-6-card-3",
-            "robotics-mechatronics-6-card-4"
+            "robotics-mechatronics-6-card-4",
+            "robotics-mechatronics-6-card-5"
           ]
         }
       ]
@@ -876,13 +889,15 @@
             "robotics-mechatronics-7:actuator-budget-table",
             "robotics-mechatronics-7:actuator-physics-select",
             "robotics-mechatronics-7:no-load-speed",
-            "robotics-mechatronics-7:motor-constant-km"
+            "robotics-mechatronics-7:motor-constant-km",
+            "robotics-mechatronics-7:deep-deriv-calc"
           ],
           "card_ids": [
             "robotics-mechatronics-7-card-1",
             "robotics-mechatronics-7-card-2",
             "robotics-mechatronics-7-card-3",
-            "robotics-mechatronics-7-card-4"
+            "robotics-mechatronics-7-card-4",
+            "robotics-mechatronics-7-card-5"
           ]
         }
       ]
@@ -911,13 +926,15 @@
             "robotics-mechatronics-8:sampled-sensor-table",
             "robotics-mechatronics-8:sensors-select",
             "robotics-mechatronics-8:nyquist-criterion",
-            "robotics-mechatronics-8:imu-gyro-bias"
+            "robotics-mechatronics-8:imu-gyro-bias",
+            "robotics-mechatronics-8:deep-deriv-calc"
           ],
           "card_ids": [
             "robotics-mechatronics-8-card-1",
             "robotics-mechatronics-8-card-2",
             "robotics-mechatronics-8-card-3",
-            "robotics-mechatronics-8-card-4"
+            "robotics-mechatronics-8-card-4",
+            "robotics-mechatronics-8-card-5"
           ]
         }
       ]
@@ -947,13 +964,15 @@
             "robotics-mechatronics-9:trajectory-profiles-table",
             "robotics-mechatronics-9:trajectory-select",
             "robotics-mechatronics-9:quintic-boundary-count",
-            "robotics-mechatronics-9:joint-vs-task-space"
+            "robotics-mechatronics-9:joint-vs-task-space",
+            "robotics-mechatronics-9:deep-deriv-calc"
           ],
           "card_ids": [
             "robotics-mechatronics-9-card-1",
             "robotics-mechatronics-9-card-2",
             "robotics-mechatronics-9-card-3",
-            "robotics-mechatronics-9-card-4"
+            "robotics-mechatronics-9-card-4",
+            "robotics-mechatronics-9-card-5"
           ]
         }
       ]
@@ -983,13 +1002,15 @@
             "robotics-mechatronics-10:computed-torque-table",
             "robotics-mechatronics-10:motion-control-select",
             "robotics-mechatronics-10:gravity-comp-advantage",
-            "robotics-mechatronics-10:feedforward-acceleration"
+            "robotics-mechatronics-10:feedforward-acceleration",
+            "robotics-mechatronics-10:deep-deriv-calc"
           ],
           "card_ids": [
             "robotics-mechatronics-10-card-1",
             "robotics-mechatronics-10-card-2",
             "robotics-mechatronics-10-card-3",
-            "robotics-mechatronics-10-card-4"
+            "robotics-mechatronics-10-card-4",
+            "robotics-mechatronics-10-card-5"
           ]
         }
       ]
@@ -1019,13 +1040,15 @@
             "robotics-mechatronics-11:interaction-control-table",
             "robotics-mechatronics-11:interaction-select",
             "robotics-mechatronics-11:impedance-vs-admittance",
-            "robotics-mechatronics-11:stiff-contact-hazard"
+            "robotics-mechatronics-11:stiff-contact-hazard",
+            "robotics-mechatronics-11:deep-deriv-calc"
           ],
           "card_ids": [
             "robotics-mechatronics-11-card-1",
             "robotics-mechatronics-11-card-2",
             "robotics-mechatronics-11-card-3",
-            "robotics-mechatronics-11-card-4"
+            "robotics-mechatronics-11-card-4",
+            "robotics-mechatronics-11-card-5"
           ]
         }
       ]
@@ -1054,13 +1077,15 @@
             "robotics-mechatronics-12:ekf-mobile-table",
             "robotics-mechatronics-12:ekf-localization-select",
             "robotics-mechatronics-12:ekf-innovation-s",
-            "robotics-mechatronics-12:unicycle-f-jacobian"
+            "robotics-mechatronics-12:unicycle-f-jacobian",
+            "robotics-mechatronics-12:deep-deriv-calc"
           ],
           "card_ids": [
             "robotics-mechatronics-12-card-1",
             "robotics-mechatronics-12-card-2",
             "robotics-mechatronics-12-card-3",
-            "robotics-mechatronics-12-card-4"
+            "robotics-mechatronics-12-card-4",
+            "robotics-mechatronics-12-card-5"
           ]
         }
       ]
@@ -1264,9 +1289,10 @@
         "robotics-mechatronics-1:so3-quaternion-table",
         "robotics-mechatronics-1:so3-properties-select",
         "robotics-mechatronics-1:euler-gimbal-lock",
-        "robotics-mechatronics-1:slerp-advantage"
+        "robotics-mechatronics-1:slerp-advantage",
+        "robotics-mechatronics-1:deep-deriv-calc"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "robotics-mechatronics-2-practice",
@@ -1287,9 +1313,10 @@
         "robotics-mechatronics-2:se3-inverse-adjoint-table",
         "robotics-mechatronics-2:se3-twist-select",
         "robotics-mechatronics-2:se3-bottom-row",
-        "robotics-mechatronics-2:screw-axis-frame"
+        "robotics-mechatronics-2:screw-axis-frame",
+        "robotics-mechatronics-2:deep-deriv-calc"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "robotics-mechatronics-3-practice",
@@ -1310,9 +1337,10 @@
         "robotics-mechatronics-3:dh-poe-table",
         "robotics-mechatronics-3:dh-poe-select",
         "robotics-mechatronics-3:dh-transform-order",
-        "robotics-mechatronics-3:poe-home-matrix"
+        "robotics-mechatronics-3:poe-home-matrix",
+        "robotics-mechatronics-3:deep-deriv-calc"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "robotics-mechatronics-4-practice",
@@ -1333,9 +1361,10 @@
         "robotics-mechatronics-4:jacobian-singularity-table",
         "robotics-mechatronics-4:jacobian-properties-select",
         "robotics-mechatronics-4:spatial-vs-body-jacobian",
-        "robotics-mechatronics-4:condition-number-meaning"
+        "robotics-mechatronics-4:condition-number-meaning",
+        "robotics-mechatronics-4:deep-deriv-calc"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "robotics-mechatronics-5-practice",
@@ -1356,9 +1385,10 @@
         "robotics-mechatronics-5:statics-nullspace-table",
         "robotics-mechatronics-5:ik-redundancy-select",
         "robotics-mechatronics-5:ik-branch-continuity",
-        "robotics-mechatronics-5:pseudoinverse-norm"
+        "robotics-mechatronics-5:pseudoinverse-norm",
+        "robotics-mechatronics-5:deep-deriv-calc"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "robotics-mechatronics-6-practice",
@@ -1379,9 +1409,10 @@
         "robotics-mechatronics-6:dynamics-terms-table",
         "robotics-mechatronics-6:lagrangian-select",
         "robotics-mechatronics-6:coriolis-vs-centrifugal",
-        "robotics-mechatronics-6:lagrangian-potential"
+        "robotics-mechatronics-6:lagrangian-potential",
+        "robotics-mechatronics-6:deep-deriv-calc"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "robotics-mechatronics-7-practice",
@@ -1402,9 +1433,10 @@
         "robotics-mechatronics-7:actuator-budget-table",
         "robotics-mechatronics-7:actuator-physics-select",
         "robotics-mechatronics-7:no-load-speed",
-        "robotics-mechatronics-7:motor-constant-km"
+        "robotics-mechatronics-7:motor-constant-km",
+        "robotics-mechatronics-7:deep-deriv-calc"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "robotics-mechatronics-8-practice",
@@ -1425,9 +1457,10 @@
         "robotics-mechatronics-8:sampled-sensor-table",
         "robotics-mechatronics-8:sensors-select",
         "robotics-mechatronics-8:nyquist-criterion",
-        "robotics-mechatronics-8:imu-gyro-bias"
+        "robotics-mechatronics-8:imu-gyro-bias",
+        "robotics-mechatronics-8:deep-deriv-calc"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "robotics-mechatronics-9-practice",
@@ -1448,9 +1481,10 @@
         "robotics-mechatronics-9:trajectory-profiles-table",
         "robotics-mechatronics-9:trajectory-select",
         "robotics-mechatronics-9:quintic-boundary-count",
-        "robotics-mechatronics-9:joint-vs-task-space"
+        "robotics-mechatronics-9:joint-vs-task-space",
+        "robotics-mechatronics-9:deep-deriv-calc"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "robotics-mechatronics-10-practice",
@@ -1471,9 +1505,10 @@
         "robotics-mechatronics-10:computed-torque-table",
         "robotics-mechatronics-10:motion-control-select",
         "robotics-mechatronics-10:gravity-comp-advantage",
-        "robotics-mechatronics-10:feedforward-acceleration"
+        "robotics-mechatronics-10:feedforward-acceleration",
+        "robotics-mechatronics-10:deep-deriv-calc"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "robotics-mechatronics-11-practice",
@@ -1494,9 +1529,10 @@
         "robotics-mechatronics-11:interaction-control-table",
         "robotics-mechatronics-11:interaction-select",
         "robotics-mechatronics-11:impedance-vs-admittance",
-        "robotics-mechatronics-11:stiff-contact-hazard"
+        "robotics-mechatronics-11:stiff-contact-hazard",
+        "robotics-mechatronics-11:deep-deriv-calc"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "robotics-mechatronics-12-practice",
@@ -1517,9 +1553,10 @@
         "robotics-mechatronics-12:ekf-mobile-table",
         "robotics-mechatronics-12:ekf-localization-select",
         "robotics-mechatronics-12:ekf-innovation-s",
-        "robotics-mechatronics-12:unicycle-f-jacobian"
+        "robotics-mechatronics-12:unicycle-f-jacobian",
+        "robotics-mechatronics-12:deep-deriv-calc"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "robotics-mechatronics-13-lab",
@@ -1697,10 +1734,15 @@
       "version": "0.1.0",
       "date": "2026-12-14",
       "summary": "Initial AI-assisted original Robotics and Mechatronics course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV actuator/EKF virtual lab, optional coupled drive-audit project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-19",
+      "summary": "Wave 6C quantitative deepening of modules 01-12 to MIT 2.12 / Modern Robotics (Lynch-Park) rigor with first-principles KaTeX derivations, quantitative regime comparison tables, hardware-confounder analyses, 12 new recalculated derivation practice items (114 total, 17 variants preserved), 12 new retrieval cards (80 total), and deepened Case studio identifiability rubric (6 cases). Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All manipulators, motor/gearhead parameters, sensor traces, and EKF covariance matrices are synthetic teaching models rather than physical dyno or field measurements.",
     "Physical robot safety certification, regulatory approval (ISO 10218, ISO/TS 15066, ANSI/RIA R15.06, UL 1740, CE Machinery Regulation, IEC 61508 SIL / ISO 13849 PL), human-robot collaborative contact-force qualification, clinical surgical device clearance, and autonomous vehicle road-deployment approval are explicitly out of scope.",

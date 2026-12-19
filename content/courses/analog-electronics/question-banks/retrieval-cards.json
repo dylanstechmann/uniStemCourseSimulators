@@ -43,6 +43,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "analog-electronics-1-card-5",
+      "lesson_id": "analog-electronics-1",
+      "front": "Poisson depletion capacitance and Shockley small-signal validity limit",
+      "back": "Integrating Poisson's equation across abrupt space charge gives W(V_R) = sqrt[(2 ε_s / q)(1/N_A + 1/N_D)(V_bi + V_R)] and C_j = ε_s A / W(V_R). Keeping Shockley quadratic distortion below 10% bounds small-signal swing to |v_d| <= 0.2 n V_T (~5-10 mV).",
+      "objective_ids": [
+        "analog-electronics-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "analog-electronics-2-card-1",
       "lesson_id": "analog-electronics-2",
       "front": "Full-wave bridge ripple voltage",
@@ -79,6 +89,16 @@
       "back": "Placing a diode inside negative feedback shrinks effective turn-on voltage to V_gamma / A_OL.",
       "objective_ids": [
         "analog-electronics-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-2-card-5",
+      "lesson_id": "analog-electronics-2",
+      "front": "Full-wave conduction angle and repetitive peak diode surge current",
+      "back": "Expanding cos(Δθ) ≈ 1 - Δθ²/2 at V_m - V_r yields Δθ ≈ sqrt(2 V_r / V_m); pairing i_C = ω C V_m sin(Δθ) with V_r = I_L / (2 f C) proves I_D,peak ≈ I_L [1 + 2π sqrt(V_m / (2 V_r))].",
+      "objective_ids": [
+        "analog-electronics-2-objective-1"
       ],
       "license": "CC-BY-4.0"
     },
@@ -123,6 +143,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "analog-electronics-3-card-5",
+      "lesson_id": "analog-electronics-3",
+      "front": "Four-resistor BJT stability factor S_β and DC negative-feedback loop gain",
+      "back": "Differentiating I_C(β_F) yields S_β = ∂I_C / ∂β_F = (V_BB - V_BE)(R_B + R_E) / [R_B + (β_F + 1) R_E]². Emitter degeneration creates DC return ratio T_DC = β_F R_E / (R_B + R_E), dividing fractional β_F and V_BE drift by (1 + T_DC).",
+      "objective_ids": [
+        "analog-electronics-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "analog-electronics-4-card-1",
       "lesson_id": "analog-electronics-4",
       "front": "BJT hybrid-pi parameters",
@@ -157,6 +187,16 @@
       "lesson_id": "analog-electronics-4",
       "front": "Common-base (CB) properties",
       "back": "Input into emitter gives low R_ie ~ r_e = alpha_0/g_m, current gain alpha_0 ~ 1, and no Miller C_mu boost.",
+      "objective_ids": [
+        "analog-electronics-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-4-card-5",
+      "lesson_id": "analog-electronics-4",
+      "front": "Exact emitter-degenerated collector output resistance R_oc with finite R_sig'",
+      "back": "With base resistance R_sig' and R_E' = R_E || (r_π + R_sig'), base voltage division yields R_oc = R_E' + r_o [1 + β_0 R_E / (R_E + r_π + R_sig')]. It caps at (1 + β_0) r_o when R_sig' = 0 and drops to R_E + r_o if the base is open.",
       "objective_ids": [
         "analog-electronics-4-objective-2"
       ],
@@ -203,6 +243,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "analog-electronics-5-card-5",
+      "lesson_id": "analog-electronics-5",
+      "front": "MOSFET g_m/I_D trade-off across strong vs. weak inversion",
+      "back": "Gradual-channel saturation yields g_m/I_D = 2/V_ov with W/L ∝ (g_m/I_D)² and f_T ∝ V_ov/L². Below V_th, diffusion yields I_D = I_D0(W/L) exp[(V_GS - V_th)/(n V_T)], capping g_m/I_D at 1/(n V_T) with swing S = n V_T ln(10) >= 60 mV/dec.",
+      "objective_ids": [
+        "analog-electronics-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "analog-electronics-6-card-1",
       "lesson_id": "analog-electronics-6",
       "front": "MOSFET small-signal g_m and r_o",
@@ -237,6 +287,16 @@
       "lesson_id": "analog-electronics-6",
       "front": "Telescopic cascode output resistance",
       "back": "R_out_cas = r_o2 + r_o1 + (g_m2 + g_mb2)*r_o2*r_o1 ~ g_m2*r_o2*r_o1, requiring V_ov1 + V_ov2 headroom.",
+      "objective_ids": [
+        "analog-electronics-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-6-card-5",
+      "lesson_id": "analog-electronics-6",
+      "front": "Exact telescopic cascode Norton factorization and (g_m r_o)² gain boost",
+      "back": "Test-source KCL gives R_out,cas = r_o1 + r_o2 + (g_m2 + g_mb2) r_o1 r_o2, whose denominator cancels identically in G_m to yield exact open-circuit gain |A_v0| = g_m1 r_o1 [1 + (g_m2 + g_mb2) r_o2] ~ (g_m r_o)² at minimum swing V_ov1 + V_ov2.",
       "objective_ids": [
         "analog-electronics-6-objective-3"
       ],
@@ -283,6 +343,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "analog-electronics-7-card-5",
+      "lesson_id": "analog-electronics-7",
+      "front": "Active-load differential-to-single-ended conversion and mirror error suppression",
+      "back": "A PMOS mirror load reflects -g_m1(v_id/2) into phase with +g_m1(v_id/2) at the single-ended drain, doubling gain to A_v0 = g_m1 (r_on || r_op). Wilson BJT error drops to 2/[β_F(β_F + 2)], and cascode MOS shields ΔV_DS2 by 1/(g_m4 r_o4).",
+      "objective_ids": [
+        "analog-electronics-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "analog-electronics-8-card-1",
       "lesson_id": "analog-electronics-8",
       "front": "BJT differential pair steering",
@@ -323,6 +393,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "analog-electronics-8-card-5",
+      "lesson_id": "analog-electronics-8",
+      "front": "Differential-output mismatch CMRR and tail-capacitance roll-off",
+      "back": "Load mismatch ΔR_D converts common-mode tail modulation into differential error A_cm→dm = -g_m ΔR_D / (1 + 2 g_m R_SS), capping differential CMRR at (1 + 2 g_m R_SS)/(ΔR_D/R_D). Tail capacitance C_SS degrades CMRR above f_z,cm = 1/(2π R_SS C_SS).",
+      "objective_ids": [
+        "analog-electronics-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "analog-electronics-9-card-1",
       "lesson_id": "analog-electronics-9",
       "front": "Transition frequency f_T",
@@ -357,6 +437,16 @@
       "lesson_id": "analog-electronics-9",
       "front": "Cascode Miller suppression",
       "back": "Clamping stage-1 drain load to ~1/g_m2 holds stage-1 gain near -1, removing Miller boost on C_gd1.",
+      "objective_ids": [
+        "analog-electronics-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-9-card-5",
+      "lesson_id": "analog-electronics-9",
+      "front": "Exact two-node pole splitting (b_1, b_2) vs. naive Miller output pole",
+      "back": "Exact two-node KCL gives H(s) = -g_m R_L'(1 - s C_f/g_m)/(1 + b_1 s + b_2 s²) with b_2 = R_sig' R_L'(C_1 C_2 + C_1 C_f + C_2 C_f). Non-dominant pole f_p2 ≈ b_1/(2π b_2) moves outward as C_f rises, exposing naive Miller's output-pole error.",
       "objective_ids": [
         "analog-electronics-9-objective-2"
       ],
@@ -403,6 +493,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "analog-electronics-10-card-5",
+      "lesson_id": "analog-electronics-10",
+      "front": "Class B peak dissipation proof and Class AB thermal stabilization",
+      "back": "Maximizing P_D,tot(V_p) = 2 V_CC V_p/(π R_L) - V_p²/(2 R_L) gives V_p* = 2 V_CC/π (50% efficiency) and P_D,max = V_CC²/(π² R_L) per device. Class AB avoids crossover distortion with trickle I_Q and uses thermally coupled V_BE-multipliers plus emitter ballasting against thermal runaway.",
+      "objective_ids": [
+        "analog-electronics-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "analog-electronics-11-card-1",
       "lesson_id": "analog-electronics-11",
       "front": "Negative feedback sensitivity & scaling",
@@ -443,6 +543,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "analog-electronics-11-card-5",
+      "lesson_id": "analog-electronics-11",
+      "front": "Blackman impedance theorem and uncanceled Miller RHP zero penalty",
+      "back": "Linear superposition proves Z_cl = Z_ol (1 + T_sc)/(1 + T_oc). In Miller compensation with nulling resistor R_z, ω_z = 1/[C_c (1/g_m2 - R_z)]; setting R_z = 0 leaves an RHP zero at g_m2/C_c that subtracts arctan(f_u/f_z) from phase margin.",
+      "objective_ids": [
+        "analog-electronics-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "analog-electronics-12-card-1",
       "lesson_id": "analog-electronics-12",
       "front": "Gain-bandwidth & slew rate limits",
@@ -477,6 +587,16 @@
       "lesson_id": "analog-electronics-12",
       "front": "Brickwall equivalent noise bandwidth",
       "back": "For a single-pole LPF with -3 dB cutoff f_c, Delta_f_n = (pi/2)*f_c ~ 1.571*f_c.",
+      "objective_ids": [
+        "analog-electronics-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "analog-electronics-12-card-5",
+      "lesson_id": "analog-electronics-12",
+      "front": "Op-amp noise-gain bandwidth, slew-GBW link, and optimal noise resistance",
+      "back": "Both inverting and non-inverting stages follow f_-3dB = GBW / NG (NG = 1 + R_f/R_1); MOSFET input stages link SR = 2π · GBW · V_ov1. Integrating white + 1/f noise gives v_n,in² = (e_nw² + i_nw² R_s² + 4 k_B T R_s)(π/2) f_c + e_nw² f_ce ln(f_c/f_L), with minimum noise figure at R_s,opt = e_nw / i_nw.",
       "objective_ids": [
         "analog-electronics-12-objective-3"
       ],

@@ -1,6 +1,6 @@
 # Robotics and Mechatronics Scope Crosswalk
 
-This crosswalk covers `robotics-mechatronics` version `0.1.0` (14 proposed weeks, 17 modules/lessons). It is an AI-assisted comparison against official public MIT OpenCourseWare, Northwestern Modern Robotics, and Engineering LibreTexts pages checked on 2026-12-14. It does not constitute academic peer review, university equivalency, accreditation, or physical robot safety/regulatory certification.
+This crosswalk covers `robotics-mechatronics` version `0.2.0` (14 proposed weeks, 17 modules/lessons, 114 public practice items with 17 seeded variants, 80 retrieval cards, and 6 self-assessment Case studio entries; core modules 01–12 deepened on 2026-12-19 with MIT 2.12 / Modern Robotics first-principles KaTeX derivations, quantitative scaling tables, and hardware-confounder analyses). It is an AI-assisted comparison against official public MIT OpenCourseWare, Northwestern Modern Robotics, and Engineering LibreTexts pages checked on 2026-12-14. It does not constitute academic peer review, university equivalency, accreditation, or physical robot safety/regulatory certification.
 
 ## Comparator boundaries
 
